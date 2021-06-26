@@ -1,14 +1,12 @@
-import React, {useContext, useEffect} from 'react'
-// import SplashScreen from 'react-native-splash-screen'
+import React, {useContext} from 'react'
 import {
   NavigationContainer,
   NavigationContainerRef,
 } from '@react-navigation/native'
-import { createStackNavigator } from '@react-navigation/stack';
+import { createStackNavigator } from '@react-navigation/stack'
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
-import { AuthContext } from '../contexts/auth/auth.context';
-// import {AuthContext} from '../contexts/auth/auth.context'
+import { AuthContext } from '../contexts/auth/auth.context'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -20,12 +18,7 @@ const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
   const {isLoggedIn, loading} = useContext(AuthContext)
-
-  // useEffect(() => {
-  //   if(!loading)
-  //     SplashScreen.hide()
-  // }, [loading])
-
+  // Add splash screen functionality
   if(loading) return null
 
   return (
