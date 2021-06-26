@@ -1,1 +1,1 @@
-export {default} from './use-init-app'
+export { default } from './use-init-app'

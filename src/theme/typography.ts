@@ -1,5 +1,3 @@
-import {Platform} from 'react-native'
-
 /**
  * Just the font names.
  *

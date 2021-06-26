@@ -1,4 +1,3 @@
-
 export const palette = {
   primary: '#014991',
   secondary: '#3874C2',
@@ -15,5 +14,5 @@ export const palette = {
     secondary: '#8E8E93',
     tertiary: '#FFFFFF',
     error: '#E01213',
-  }
+  },
 }

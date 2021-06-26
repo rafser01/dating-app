@@ -1,5 +1,5 @@
-import {palette} from './palette'
-import {THEME_DARK, THEME_LIGHT, ColorTheme, Palette} from './types'
+import { palette } from './palette'
+import { THEME_DARK, THEME_LIGHT, ColorTheme, Palette } from './types'
 
 const lightTheme: Palette = palette
 const darkTheme: Palette = palette

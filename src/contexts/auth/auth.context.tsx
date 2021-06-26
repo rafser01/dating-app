@@ -1,42 +1,33 @@
 import React, { useEffect } from 'react'
-import {createContext, useState} from 'react'
-// Modules
-// import axios from 'axios'
-// Models
-import {User} from '../../models/user.model'
-import {AuthContextType, AuthProviderProps} from './auth.types'
-import {axios} from '../../api/axios'
+import { createContext, useState } from 'react'
+import { User } from '../../models/user.model'
+import { AuthContextType, AuthProviderProps } from './auth.types'
+import { axios } from '../../api/axios'
 import { storage } from '../../utils/storage'
 import { AUTH_STORAGE } from '../../constants/storage'
-import { SignInRequest, SignInResponse } from '../../api/auth'
+import { SignInResponse } from '../../api/auth'
 
-export const AuthContext = createContext<AuthContextType>({
-  loading: false,
-  user: null,
-  auth: null,
-  isLoggedIn: false,
-  logout: () => {},
-  signIn: (data) => {},
-  signUp: () => {}
-})
+export const AuthContext = createContext<AuthContextType | null>(null)
 
 const Provider = AuthContext.Provider
 
-export const AuthProvider = ({children}: AuthProviderProps) => {
+export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [user, setUser] = useState<User | null>(null)
   const [auth, setAuth] = useState<SignInResponse | null>(null)
   const [isLoggedIn, setLoggedIn] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(false)
-  
+
   useEffect(() => {
     verifySession()
   }, [])
 
-  const signIn = (auth: SignInResponse, cached: boolean = true) => {
-    axios.defaults.headers.common['Authorization'] = `${auth.tokenType} ${auth.accessToken}`
+  const signIn = (auth: SignInResponse, cached = true) => {
+    axios.defaults.headers.common[
+      'Authorization'
+    ] = `${auth.tokenType} ${auth.accessToken}`
     setAuth(auth)
     setLoggedIn(true)
-    if(cached) storage.setObject<SignInResponse>(AUTH_STORAGE, auth)
+    if (cached) storage.setObject<SignInResponse>(AUTH_STORAGE, auth)
   }
 
   const signUp = () => {
@@ -44,15 +35,15 @@ export const AuthProvider = ({children}: AuthProviderProps) => {
   }
 
   const verifySession = async () => {
-    if(auth) return
+    if (auth) return
     setLoading(true)
     const _auth = await storage.getObject<SignInResponse>(AUTH_STORAGE)
-    if(!_auth) {
+    if (!_auth) {
       setLoading(false)
       return
     }
     const expirationDate = new Date(_auth.accessTokenExpiresAt)
-    if(new Date().getTime() < expirationDate.getTime()) {
+    if (new Date().getTime() < expirationDate.getTime()) {
       signIn(_auth, false)
     } else {
       // Use refresh-token

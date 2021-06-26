@@ -1,4 +1,4 @@
-import React, {useContext} from 'react'
+import React, { useContext } from 'react'
 import {
   NavigationContainer,
   NavigationContainerRef,
@@ -17,15 +17,15 @@ export type RootParamList = {
 const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
-  const {isLoggedIn, loading} = useContext(AuthContext)
+  const { isLoggedIn, loading } = useContext(AuthContext)
   // Add splash screen functionality
-  if(loading) return null
+  if (loading) return null
 
   return (
     <Stack.Navigator
       initialRouteName="AUTH_NAVIGATOR"
       screenOptions={{
-        gestureEnabled: true
+        gestureEnabled: true,
       }}>
       {!isLoggedIn ? (
         <Stack.Screen
@@ -33,7 +33,7 @@ const RootStack = () => {
           component={AuthNavigator}
           options={{
             headerShown: false,
-            animationTypeForReplace: isLoggedIn? 'push' : 'pop',
+            animationTypeForReplace: isLoggedIn ? 'push' : 'pop',
           }}
         />
       ) : (

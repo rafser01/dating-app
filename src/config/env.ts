@@ -1,4 +1,3 @@
-
 export type TargetsName = 'dev' | 'staging' | 'production'
 
 type Environment = {
@@ -10,5 +9,5 @@ type Environment = {
 export const env: Environment = {
   IS_PRODUCTION: !__DEV__,
   API_URL: '',
-  TARGET_NAME: __DEV__? 'production' : 'dev',
+  TARGET_NAME: __DEV__ ? 'production' : 'dev',
 }

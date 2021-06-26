@@ -1,5 +1,5 @@
 import React from 'react'
-import {createNativeStackNavigator} from 'react-native-screens/native-stack'
+import { createNativeStackNavigator } from 'react-native-screens/native-stack'
 import SignInScreen from '../screens/SignIn'
 
 export type AuthParamList = {
@@ -14,7 +14,7 @@ export function AuthNavigator() {
       initialRouteName="SIGN_IN_SCREEN"
       screenOptions={{
         headerShown: false,
-        gestureEnabled: true
+        gestureEnabled: true,
       }}>
       <Stack.Screen name="SIGN_IN_SCREEN" component={SignInScreen} />
     </Stack.Navigator>

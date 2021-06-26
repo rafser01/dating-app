@@ -1,9 +1,9 @@
 export * from './types'
-import {colors} from './color'
-import React, {FC} from 'react'
-import {typography} from './typography'
-import {Theme, ThemeUpdate, THEME_DARK, THEME_LIGHT} from './types'
-import {ThemeProvider as StyledProvider} from 'styled-components'
+import { colors } from './color'
+import React, { FC } from 'react'
+import { typography } from './typography'
+import { Theme, ThemeUpdate, THEME_DARK, THEME_LIGHT } from './types'
+import { ThemeProvider as StyledProvider } from 'styled-components'
 
 export const theme: Theme = {
   colors: colors.THEME_LIGHT,
@@ -11,13 +11,13 @@ export const theme: Theme = {
   typography,
 }
 
-export const changeTheme: ThemeUpdate = ({colors, colorTheme, ...rest}) => ({
+export const changeTheme: ThemeUpdate = ({ colors, colorTheme, ...rest }) => ({
   ...rest,
   colorTheme,
   colors: colorTheme[THEME_DARK] === colors ? colorTheme[THEME_LIGHT] : colors,
 })
 
-export const ThemeProvider: FC = ({children}) => (
+export const ThemeProvider: FC = ({ children }) => (
   <StyledProvider theme={theme}>
     <StyledProvider theme={changeTheme}>{children}</StyledProvider>
   </StyledProvider>

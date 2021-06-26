@@ -1,11 +1,11 @@
-import {useEffect, useRef} from 'react'
-import {BackHandler} from 'react-native'
-import {NavigationContainerRef} from '@react-navigation/native'
+import { useEffect, useRef } from 'react'
+import { BackHandler } from 'react-native'
+import { NavigationContainerRef } from '@react-navigation/native'
 import getActiveRouteName from '../../navigation/utils/get-active-routename'
 
 function useBackButtonHandler(
   ref: React.RefObject<NavigationContainerRef> | undefined,
-  canExit: (routeName: string) => boolean,
+  canExit: (routeName: string) => boolean
 ) {
   const canExitRef = useRef(canExit)
 
@@ -49,6 +49,5 @@ function useBackButtonHandler(
       BackHandler.removeEventListener('hardwareBackPress', onBackPress)
   }, [ref])
 }
-
 
 export default useBackButtonHandler

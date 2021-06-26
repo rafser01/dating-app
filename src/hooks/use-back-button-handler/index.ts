@@ -1,1 +1,1 @@
-export {default} from './use-back-button-handler'
+export { default } from './use-back-button-handler'

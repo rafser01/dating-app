@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-class StorageHandler  {
-    /**
+class StorageHandler {
+  /**
    * Loads a string from storage.
    *
    * @param key The key to fetch.
@@ -38,7 +38,7 @@ class StorageHandler  {
   async getObject<T>(key: string): Promise<T | null> {
     try {
       const data = await AsyncStorage.getItem(key)
-      if(!data) return null;
+      if (!data) return null
       return JSON.parse(data) as T
     } catch {
       return null

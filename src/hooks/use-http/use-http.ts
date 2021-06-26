@@ -1,17 +1,18 @@
-import {useState, useEffect, useContext} from 'react'
-// import { AuthContext } from '../../contexts/auth/auth.context'
+import { useState, useEffect } from 'react'
+import { logger } from '../../utils/logger'
 import {
   HttpRequest,
   HttpCallback,
   HttpConfig,
   HttpHook,
   HttpError,
+  HttpBody,
 } from './use-http.types'
 
-function useStartHttp<T>(
+function useStartHttp<T extends { data: T }>(
   request: HttpRequest<T>,
   cb: HttpCallback<T>,
-  config?: HttpConfig<T>,
+  config?: HttpConfig
 ): HttpHook<T> {
   const [fetchApi, loading] = useHttp<T>(request, cb, config)
 
@@ -22,50 +23,48 @@ function useStartHttp<T>(
   return [fetchApi, loading]
 }
 
-export function useHttp<T>(
+export function useHttp<T extends { data: T }>(
   request: HttpRequest<T>,
   cb?: HttpCallback<T>,
-  config?: HttpConfig<T>,
+  config?: HttpConfig
 ): HttpHook<T> {
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<HttpError | null>(null)
   const [response, setResponse] = useState<T | null>(null)
   // const { logout } = useContext(AuthContext)
+  logger.log('Config: ', config)
 
-  async function fetchApi(body?: any): Promise<[T | null, HttpError | null]> {
+  async function fetchApi(body?: HttpBody): Promise<[T | null, HttpError | null]> {
     setLoading(true)
-    let err: HttpError | null = null
+    let error: HttpError | null = null
     let data: T | null = null
     try {
-      const response: any = await request(body)
-      if(response.data) {
-        data = response.data;
-      } else {
-        data = response;
-      }
-    } catch (_err) {
-      if(_err.response.data) err = new HttpError(_err.response.status, _err.response.data.message || _err.response.data.error)
-      else err = _err
-    } finally {
-      setLoading(false)
-      if(err && err.status === 401) {
-        // logout()
-        return [null, err];
-      }
-      if (err) {
-        setError(err)
+      const response = await request(body)
+      data = response.data? response.data : response as T
+      setResponse(data)
+      setError(null)
+      if (cb) cb(data as T)
+      return [data, error]
+    } catch (err) {
+      if (err.response.data) {
+        error = new HttpError(
+          err.response.status,
+          err.response.data.message || err.response.data.error
+        )
+      } else error = err
+      if (error) {
+        setError(error)
         setResponse(null)
-        if(cb) cb({} as T, err)
-      } else {
-        setError(null)
-        setResponse(data)
-        if(cb) cb(data as T)
       }
-      return [data, err];
+      // if (error && error.status === 401) logout()
+      if (cb) cb({} as T, error as HttpError)
+      return [null, error]
+    } finally {
+      setLoading(false)      
     }
   }
 
-  return [fetchApi, {loading, data: response, error}]
+  return [fetchApi, { loading, data: response, error }]
 }
 
 export default useStartHttp

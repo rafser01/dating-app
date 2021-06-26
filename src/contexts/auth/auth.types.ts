@@ -1,7 +1,7 @@
 // Models
-import {User} from '../../models/user.model'
-import {ReactNode} from 'react'
-import { SignInRequest, SignInResponse } from '../../api/auth'
+import { User } from '../../models/user.model'
+import { ReactNode } from 'react'
+import { SignInResponse } from '../../api/auth'
 
 export type AuthContextType = {
   loading: boolean
@@ -11,7 +11,7 @@ export type AuthContextType = {
   logout: () => void
   signIn: (data: SignInResponse) => void
   signUp: () => void
-}
+} 
 
 export type AuthProviderProps = {
   children: ReactNode

@@ -1,8 +1,8 @@
 const chars =
   'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/='
 
-export const btoa = (input: string = '') => {
-  let str = input
+export const btoa = (input = '') => {
+  const str = input
   let output = ''
 
   for (
@@ -14,7 +14,7 @@ export const btoa = (input: string = '') => {
 
     if (charCode > 0xff) {
       throw new Error(
-        "'btoa' failed: The string to be encoded contains characters outside of the Latin1 range.",
+        "'btoa' failed: The string to be encoded contains characters outside of the Latin1 range."
       )
     }
 

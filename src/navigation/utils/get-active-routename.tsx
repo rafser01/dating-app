@@ -1,8 +1,8 @@
-import {NavigationState, PartialState} from '@react-navigation/native'
+import { NavigationState, PartialState } from '@react-navigation/native'
 
 // Gets the current screen from navigation state
 export default function getActiveRouteName(
-  state: NavigationState | PartialState<NavigationState>,
+  state: NavigationState | PartialState<NavigationState>
 ): string | null {
   const index = state.index ? state.index : null
   if (!index) return null

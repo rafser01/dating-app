@@ -10,9 +10,7 @@ export type Palette = {
   secondary: string
 }
 
-export type Colors =
-  | 'primary'
-  | 'secondary'
+export type Colors = 'primary' | 'secondary'
 
 export type ColorTheme = {
   [THEME_LIGHT]: Palette

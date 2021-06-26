@@ -1,4 +1,4 @@
-import { env } from "../../config/env";
+import { env } from '../../config/env'
 
 /**
  * The options used to configure the API.

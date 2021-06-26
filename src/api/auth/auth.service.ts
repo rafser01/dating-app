@@ -1,8 +1,10 @@
-import {axios} from './axios'
-import { SignInRequest } from './auth.types'
+// import { axios } from './axios'
+// import { SignInRequest } from './auth.types'
 
-export class AuthService {
-  signIn = (data: SignInRequest) => {
+class AuthService {
+  signIn = (
+    // data: SignInRequest
+  ) => {
     return new Promise(res => res(null))
   }
 }
