@@ -1,21 +1,51 @@
-import { StatusBar } from 'expo-status-bar';
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import './src/i18n'
+import 'react-native-gesture-handler'
+import React, { useRef, useState, RefObject } from 'react'
+import {
+  SafeAreaProvider,
+  initialWindowMetrics
+} from 'react-native-safe-area-context'
+import { NavigationContainerRef } from '@react-navigation/native'
+import { enableScreens } from 'react-native-screens'
+import { RootNavigator, setRootNavigation } from './src/navigation'
+import { exitRoutes } from './src/navigation/constants/exit-routes'
+import { ThemeProvider } from './src/theme'
+import { AuthProvider } from './src/contexts/auth/auth.context'
+import useBackButtonHandler from './src/hooks/use-back-button-handler'
 
-export default function App() {
+enableScreens()
+
+const canExit = (routeName: string) => exitRoutes.includes(routeName)
+
+declare const global: { HermesInternal: null | {} }
+
+const App: React.FunctionComponent<{}> = () => {
+  const navigationRef = useRef<NavigationContainerRef>()
+  const [initialNavigationState, setInitialNavigationState] = useState()
+  const [isRestoringNavigationState, setIsRestoringNavigationState] = useState(
+    true,
+  )
+
+  setRootNavigation(navigationRef as RefObject<NavigationContainerRef>)
+  useBackButtonHandler(
+    navigationRef as RefObject<NavigationContainerRef>,
+    canExit,
+  )
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+      <ThemeProvider>
+        <AuthProvider>
+          <RootNavigator
+            ref={navigationRef}
+            initialState={initialNavigationState}
+            // onStateChange={onNavigationStateChange}
+          />
+        </AuthProvider>
+      </ThemeProvider>
+      {/* <FlashMessage position="top" /> */}
+    </SafeAreaProvider>
+  )
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default App
