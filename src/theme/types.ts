@@ -7,10 +7,10 @@ export type Themes = ThemeLight | ThemeDark
 
 export type Palette = {
   primary: string
-  secondary: string
+  accent: string
 }
 
-export type Colors = 'primary' | 'secondary'
+export type Colors = 'primary' | 'accent'
 
 export type ColorTheme = {
   [THEME_LIGHT]: Palette
