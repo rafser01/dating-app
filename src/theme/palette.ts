@@ -1,8 +1,9 @@
 export const palette = {
-  primary: '#014991',
-  accent: '#3874C2',
-  activeLink: '#3774C1',
+  primary: '#842BD7',
+  accent: '#842BD7',
+  activeLink: '#842BD7',
+  divider: '#B4B4B4',
   error: '#E01213',
   background: 'white',
-  font: 'black'
+  font: '#000000'
 }

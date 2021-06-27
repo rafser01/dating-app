@@ -18,9 +18,8 @@ const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
   const { isLoggedIn, loading } = useContext(AuthContext)
-  // Add splash screen functionality
-  if (loading) return null
 
+  if (loading) return null
   return (
     <Stack.Navigator
       initialRouteName="AUTH_NAVIGATOR"

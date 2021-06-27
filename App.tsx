@@ -1,6 +1,7 @@
 import './src/i18n'
 import 'react-native-gesture-handler'
 import React, { useRef, useState, RefObject } from 'react'
+import { View } from 'react-native'
 import {
   SafeAreaProvider,
   initialWindowMetrics,
@@ -14,38 +15,68 @@ import { AuthProvider } from './src/contexts/auth/auth.context'
 import useBackButtonHandler from './src/hooks/use-back-button-handler'
 import { Provider as PaperProvider } from 'react-native-paper'
 import paperTheme from './src/theme/paper-theme'
+import { useEffect } from 'react'
+import * as SplashScreen from 'expo-splash-screen'
+import { logger } from './src/utils/logger'
+import { useCallback } from 'react'
+import { useFonts } from 'expo-font'
 
 enableScreens()
 
 const canExit = (routeName: string) => exitRoutes.includes(routeName)
 
 const App = () => {
+  const [fontsLoaded] = useFonts({
+    'Aclonica-Regular': require('./src/assets/fonts/Aclonica-Regular.ttf'),
+    'Alata-Regular': require('./src/assets/fonts/Alata-Regular.ttf'),
+  })
+  const [appIsReady, setAppIsReady] = useState(false)
   const navigationRef = useRef<NavigationContainerRef>(null)
   const [initialNavigationState] = useState()
-  // const [isRestoringNavigationState, setIsRestoringNavigationState] = useState(
-  //   true,
-  // )
-
   setRootNavigation(navigationRef as RefObject<NavigationContainerRef>)
   useBackButtonHandler(
     navigationRef as RefObject<NavigationContainerRef>,
     canExit
   )
 
+  useEffect(() => {
+    async function prepare() {
+      try {
+        await new Promise(resolve => setTimeout(resolve, 2000))
+      } catch (err) {
+        logger.warn(err)
+      } finally {
+        setAppIsReady(true)
+      }
+    }
+
+    prepare()
+  }, [fontsLoaded])
+
+  const onLayoutRootView = useCallback(async () => {
+    if (appIsReady) await SplashScreen.hideAsync()
+  }, [appIsReady])
+
+  if (!appIsReady && !fontsLoaded) {
+    return null
+  }
+
   return (
-    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <ThemeProvider>
-        <AuthProvider>
-          <PaperProvider theme={paperTheme}>
-            <RootNavigator
-              ref={navigationRef}
-              initialState={initialNavigationState}
-            />
-          </PaperProvider>
-        </AuthProvider>
-      </ThemeProvider>
-      {/* <FlashMessage position="top" /> */}
-    </SafeAreaProvider>
+    <View onLayout={onLayoutRootView} style={{ flex: 1 }}>
+      <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+        <ThemeProvider>
+          <AuthProvider>
+            <PaperProvider theme={paperTheme}>
+              <RootNavigator
+                ref={navigationRef}
+                initialState={initialNavigationState}
+              />
+            </PaperProvider>
+          </AuthProvider>
+        </ThemeProvider>
+        {/* <FlashMessage position="top" /> */}
+      </SafeAreaProvider>
+    </View>
   )
 }
 
