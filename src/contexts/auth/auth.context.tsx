@@ -7,7 +7,15 @@ import { storage } from '../../utils/storage'
 import { AUTH_STORAGE } from '../../constants/storage'
 import { SignInResponse } from '../../api/auth'
 
-export const AuthContext = createContext<AuthContextType | null>(null)
+export const AuthContext = createContext<AuthContextType>({
+  isLoggedIn: false,
+  loading: false,
+  user: null,
+  auth: null,
+  signIn: () => null,
+  signUp: () => null,
+  logout: () => null,
+})
 
 const Provider = AuthContext.Provider
 

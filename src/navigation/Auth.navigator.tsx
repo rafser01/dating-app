@@ -1,9 +1,30 @@
 import React from 'react'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
+import LandingScreen from '../screens/Landing'
 import SignInScreen from '../screens/SignIn'
+import SignUpBirthdayScreen from '../screens/SignUpBirthday'
+import SignUpGenderScreen from '../screens/SignUpGender'
+import SignUpLocationScreen from '../screens/SignUpLocation'
+import SignUpModeScreen from '../screens/SignUpMode'
+import SignUpNameScreen from '../screens/SignUpName'
+import SignUpOTPScreen from '../screens/SignUpOTP'
+import SignUpPhoneNumberScreen from '../screens/SignUpPhoneNumber'
+import SignUpPhotosScreen from '../screens/SignUpPhotos'
+import SignUpProfileAnswers from '../screens/SignUpProfileAnswers'
+import { palette } from '../theme/palette'
 
 export type AuthParamList = {
+  LANDING_SCREEN: undefined
   SIGN_IN_SCREEN: undefined
+  SIGN_UP_PHONE_NUMBER_SCREEN: undefined
+  SIGN_UP_OTP_SCREEN: undefined
+  SIGN_UP_NAME_SCREEN: undefined
+  SIGN_UP_BIRTHDAY_SCREEN: undefined
+  SIGN_UP_LOCATION_SCREEN: undefined
+  SIGN_UP_GENDER_SCREEN: undefined
+  SIGN_UP_PHOTOS_SCREEN: undefined
+  SIGN_UP_PROFILE_ANSWERS_SCREEN: undefined
+  SIGN_UP_MODE_SCREEN: undefined
 }
 
 const Stack = createNativeStackNavigator<AuthParamList>()
@@ -11,12 +32,43 @@ const Stack = createNativeStackNavigator<AuthParamList>()
 export function AuthNavigator() {
   return (
     <Stack.Navigator
-      initialRouteName="SIGN_IN_SCREEN"
+      initialRouteName="LANDING_SCREEN"
       screenOptions={{
-        headerShown: false,
         gestureEnabled: true,
+        headerShown: false,
+        contentStyle: {
+          backgroundColor: palette.background,
+        },
       }}>
+      <Stack.Screen name="LANDING_SCREEN" component={LandingScreen} />
       <Stack.Screen name="SIGN_IN_SCREEN" component={SignInScreen} />
+      <Stack.Screen
+        name="SIGN_UP_PHONE_NUMBER_SCREEN"
+        component={SignUpPhoneNumberScreen}
+      />
+      <Stack.Screen name="SIGN_UP_OTP_SCREEN" component={SignUpOTPScreen} />
+      <Stack.Screen name="SIGN_UP_NAME_SCREEN" component={SignUpNameScreen} />
+      <Stack.Screen
+        name="SIGN_UP_BIRTHDAY_SCREEN"
+        component={SignUpBirthdayScreen}
+      />
+      <Stack.Screen
+        name="SIGN_UP_LOCATION_SCREEN"
+        component={SignUpLocationScreen}
+      />
+      <Stack.Screen
+        name="SIGN_UP_GENDER_SCREEN"
+        component={SignUpGenderScreen}
+      />
+      <Stack.Screen
+        name="SIGN_UP_PHOTOS_SCREEN"
+        component={SignUpPhotosScreen}
+      />
+      <Stack.Screen
+        name="SIGN_UP_PROFILE_ANSWERS_SCREEN"
+        component={SignUpProfileAnswers}
+      />
+      <Stack.Screen name="SIGN_UP_MODE_SCREEN" component={SignUpModeScreen} />
     </Stack.Navigator>
   )
 }

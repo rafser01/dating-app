@@ -1,3 +1,5 @@
+import { palette } from "./palette"
+
 export const THEME_LIGHT = 'THEME_LIGHT'
 export const THEME_DARK = 'THEME_DARK'
 
@@ -5,10 +7,7 @@ export type ThemeLight = 'THEME_LIGHT'
 export type ThemeDark = 'THEME_DARK'
 export type Themes = ThemeLight | ThemeDark
 
-export type Palette = {
-  primary: string
-  accent: string
-}
+export type Palette = typeof palette
 
 export type Colors = 'primary' | 'accent'
 
