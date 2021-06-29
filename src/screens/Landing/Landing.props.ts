@@ -1,6 +1,6 @@
 import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
-import { ParamListBase } from '@react-navigation/native'
+import { AuthParamList } from '../../navigation/Auth.navigator'
 
 export interface LandingProps {
-  navigation: NativeStackNavigationProp<ParamListBase>
+  navigation: NativeStackNavigationProp<AuthParamList>
 }

@@ -29,7 +29,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             mode="contained"
             uppercase={false}
             style={{ marginTop: 20 }}
-            onPress={() => navigation.push('SIGN_UP_SCREEN')}>
+            onPress={() => navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN')}>
             Create account
           </Button>
           <Button
