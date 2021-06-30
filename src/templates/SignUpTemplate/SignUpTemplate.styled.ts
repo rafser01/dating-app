@@ -42,12 +42,3 @@ export const SignUpTemplateIcon = styled.TouchableOpacity`
   position: absolute;
   right: ${ICON_OFFSET}px;
 `
-
-export const SignUpLocationError = styled(Text)`
-  font-style: normal;
-  font-weight: normal;
-  width: 75%;
-  font-size: 20px;
-  letter-spacing: -0.3px;
-  color: #414141;
-`

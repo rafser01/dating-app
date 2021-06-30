@@ -6,7 +6,9 @@
 //   Permission,
 // } from 'react-native-permissions'
 // import {Platform} from 'react-native'
-
+import * as Location from 'expo-location'
+import { LocationObject } from 'expo-location'
+// import { LocationObject } from 'expo-location'
 export class PermissionHandler {
   // async requestCameraPermission(): Promise<boolean> {
   //   const permission = Platform.select({
@@ -22,4 +24,16 @@ export class PermissionHandler {
   //   if (result === RESULTS.GRANTED) return true
   //   return false
   // }
+
+  static requestLocationPermission = async (): Promise<
+    LocationObject | undefined
+  > => {
+    const { status } = await Location.requestForegroundPermissionsAsync()
+    // Check if the permissions is granted
+    if (status !== 'granted') {
+      return undefined
+    }
+    const location: LocationObject = await Location.getCurrentPositionAsync({})
+    return location
+  }
 }
