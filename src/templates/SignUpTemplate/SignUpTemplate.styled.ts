@@ -31,13 +31,6 @@ export const SignUpTemplateTitle = styled(Text)`
   font-size: 25px;
 `
 
-export const SignUpTemplateSubtitle = styled(Text)`
-  font-style: normal;
-  font-weight: normal;
-  font-size: 18px;
-  color: #414141;
-`
-
 export const SignUpTemplateIcon = styled.TouchableOpacity`
   background-color: ${({ theme, disabled }) =>
     disabled ? theme.colors.disabled : theme.colors.accent};

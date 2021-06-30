@@ -1,13 +1,13 @@
-import React, { useState } from 'react'
-import { Photo, UploadImageProps } from './UploadImage.props'
+import React, { useState, Fragment } from 'react'
+import { UploadImagePhoto, UploadImageProps } from './UploadImage.props'
 import {
-  UploadContainer,
-  UploadCard,
-  UploadIcon,
-  UploadAvatar,
+  UploadImageContainer,
+  UploadImageCard,
+  UploadImageIcon,
+  UploadImageAvatar,
   RemoveAvatarContainer,
   RemoveIcon,
-  UploadRequiredMessage,
+  UploadImageRequiredMessage,
 } from './UploadImage.styled'
 import * as ImagePicker from 'expo-image-picker'
 import { useEffect } from 'react'
@@ -15,7 +15,7 @@ import { Platform } from 'react-native'
 import { find } from 'lodash'
 
 const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
-  const [image, setImage] = useState<Photo[] | null>(null)
+  const [image, setImage] = useState<UploadImagePhoto[] | null>(null)
 
   useEffect(() => {
     (async () => {
@@ -63,9 +63,9 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
 
   const handleRemove = (elementId: number) => {
     if (image) {
-      const newPhotos: Photo[] = []
+      const newPhotos: UploadImagePhoto[] = []
       const photos = [...image]
-      photos.forEach((img: Photo) => {
+      photos.forEach((img: UploadImagePhoto) => {
         if (img.id !== elementId) {
           newPhotos.push(img)
         }
@@ -75,18 +75,18 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
   }
 
   return (
-    <>
-      <UploadContainer>
+    <Fragment>
+      <UploadImageContainer>
         {[...Array(qty).keys()].map(id => {
           return (
-            <UploadCard
+            <UploadImageCard
               onPress={() => pickImage(id)}
               loaded={existImage(id)}
               key={id}
               disabled={existImage(id)}>
               {existImage(id) ? (
                 <>
-                  <UploadAvatar
+                  <UploadImageAvatar
                     source={{ uri: find(image, { id })?.uri }}
                     style={{ resizeMode: 'cover' }}
                   />
@@ -109,14 +109,16 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
                   </RemoveAvatarContainer>
                 </>
               ) : (
-                <UploadIcon source={require('../../assets/icons/plus.png')} />
+                <UploadImageIcon
+                  source={require('../../assets/icons/plus.png')}
+                />
               )}
-            </UploadCard>
+            </UploadImageCard>
           )
         })}
-      </UploadContainer>
-      <UploadRequiredMessage>{qty} Required</UploadRequiredMessage>
-    </>
+      </UploadImageContainer>
+      <UploadImageRequiredMessage>{qty} Required</UploadImageRequiredMessage>
+    </Fragment>
   )
 }
 

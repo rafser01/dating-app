@@ -1,15 +1,14 @@
 import React from 'react'
 import { useState } from 'react'
-import UploadImage, { Photo } from '../../components/upload'
+import UploadImage, { UploadImagePhoto } from '../../components/UploadImage'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import { SignUpTemplateSubtitle } from '../../templates/SignUpTemplate/SignUpTemplate.styled'
 import { SignUpPhotosProps } from './SignUpPhotos.props'
+import { SignUpPhotosTemplateSubtitle } from './SignUpPhotos.styled'
 
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const [disabled, setDisabled] = useState(true)
 
-  const handlePhotos = (photos: Photo[]) => {
-    console.log(`photos`, photos)
+  const handlePhotos = (photos: UploadImagePhoto[]) => {
     setDisabled(photos.length === 6 ? false : true)
   }
   return (
@@ -17,9 +16,9 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
       title="Use your best photos & show who you are!"
       disabled={disabled}
       onNextPress={() => navigation.navigate('SIGN_UP_PROFILE_ANSWERS_SCREEN')}>
-      <SignUpTemplateSubtitle>
+      <SignUpPhotosTemplateSubtitle>
         Just be yourself & show some personality! :)
-      </SignUpTemplateSubtitle>
+      </SignUpPhotosTemplateSubtitle>
       <UploadImage qty={6} onLoaded={handlePhotos} />
     </SignUpTemplate>
   )
