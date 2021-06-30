@@ -16,17 +16,14 @@ const SignUpLocationScreen = ({ navigation }: SignUpLocationProps) => {
 
   useEffect(() => {
     (async () => {
-      const location = await PermissionHandler.requestLocationPermission()
-      setDisabled(location ? false : true)
+      const permission = await PermissionHandler.requestLocationPermission()
+      const location: LocationObject = await Location.getCurrentPositionAsync(
+        {}
+      )
+      setDisabled(permission ? false : true)
       setLocation(location)
     })()
   }, [])
-
-  useEffect(() => {
-    console.log(`location`, location)
-  }, [location])
-
-  console.log(`location`, location)
 
   return (
     <>
