@@ -5,8 +5,8 @@ import {
   UploadImageCard,
   UploadImageIcon,
   UploadImageAvatar,
-  RemoveAvatarContainer,
-  RemoveIcon,
+  UploadImageRemoveAvatarContainer,
+  UploadImageRemoveIcon,
   UploadImageRequiredMessage,
 } from './UploadImage.styled'
 import * as ImagePicker from 'expo-image-picker'
@@ -90,7 +90,7 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
                     source={{ uri: find(image, { id })?.uri }}
                     style={{ resizeMode: 'cover' }}
                   />
-                  <RemoveAvatarContainer
+                  <UploadImageRemoveAvatarContainer
                     style={{
                       shadowColor: '#000',
                       shadowOffset: {
@@ -103,10 +103,10 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
                       elevation: 5,
                     }}
                     onPress={() => handleRemove(id)}>
-                    <RemoveIcon
+                    <UploadImageRemoveIcon
                       source={require('../../assets/icons/remove.png')}
                     />
-                  </RemoveAvatarContainer>
+                  </UploadImageRemoveAvatarContainer>
                 </>
               ) : (
                 <UploadImageIcon

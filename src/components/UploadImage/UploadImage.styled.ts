@@ -24,7 +24,7 @@ export const UploadImageIcon = styled(Image)`
   width: 50px;
   height: 50px;
 `
-export const RemoveIcon = styled(Image)`
+export const UploadImageRemoveIcon = styled(Image)`
   width: 12px;
   height: 12px;
 `
@@ -33,7 +33,7 @@ export const UploadImageAvatar = styled(Image)`
   width: 100%;
   height: 100%;
 `
-export const RemoveAvatarContainer = styled(TouchableOpacity)`
+export const UploadImageRemoveAvatarContainer = styled(TouchableOpacity)`
   position: absolute;
   width: 30px;
   height: 30px;
