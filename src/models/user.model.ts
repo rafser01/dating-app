@@ -1,1 +1,32 @@
-export type User = Record<string, unknown>
+export type User = {
+  id: string
+  mobile_number: string
+  verified: boolean
+
+  age?: null | number,
+  birth_date?: null | string | Date,
+  cannabis?: null | string | string
+  company?: null | string | string
+  created_at?: Date | string
+  drinker?: null | string
+  drugs?: null | string
+  education_level?: null | string
+  ethnicity?: null | string
+  existing_kids?: null | string
+  first_name?: null | string
+  frequent_workout?: null | string
+  gender?: null | string
+  height?: null | string
+  hometown?: null | string
+  last_name?: null | string
+  latitude?: null | string
+  location?: null | string
+  longitude?: null | string
+  match_mode?: null | string
+  occupation?: null | string
+  politics?: null | string
+  religion?: null | string
+  smoker?: null | string
+  want_family?: null | string
+  push_enabled?: null | boolean
+}

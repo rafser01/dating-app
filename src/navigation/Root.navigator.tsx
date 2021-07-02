@@ -6,7 +6,7 @@ import {
 import { createStackNavigator } from '@react-navigation/stack'
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
-import { AuthContext } from '../contexts/auth/auth.context'
+import { useAuthContext } from '../contexts/auth/auth.context'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -17,9 +17,9 @@ export type RootParamList = {
 const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
-  const { isLoggedIn, loading } = useContext(AuthContext)
+  const { isLoggedIn } = useAuthContext()
 
-  if (loading) return null
+  // if (loading) return null
   return (
     <Stack.Navigator
       initialRouteName="AUTH_NAVIGATOR"

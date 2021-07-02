@@ -19,6 +19,7 @@ export type AuthParamList = {
   SIGN_UP_PHONE_NUMBER_SCREEN: undefined
   SIGN_UP_OTP_SCREEN: {
     phone: string
+    requestId: string
   }
   SIGN_UP_NAME_SCREEN: undefined
   SIGN_UP_BIRTHDAY_SCREEN: undefined
