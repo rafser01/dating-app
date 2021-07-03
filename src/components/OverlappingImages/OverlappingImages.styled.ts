@@ -6,29 +6,21 @@ export const OverlappingImagesContainer = styled.View`
   align-items: center;
   justify-content: center;
   flex-direction: row;
-  ${() =>
-    Platform.OS === 'ios'
-      ? `
-    shadowColor: '#000',
-    shadowRadius: 2,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.16,
 `
-      : `
-    elevation: 8;
-`}
-`
-export const OverlappingImagesItem = styled.Image<{ isOverlapp: boolean }>`
-  width: 120px;
-  height: 120px;
+export const OverlappingImagesItem = styled.Image<{
+  isOverlapp: boolean
+  size: number
+}>`
+  width: ${({ size }) => size}px;
+  height: ${({ size }) => size}px;
   resize-mode: cover;
-  border-radius: 60px;
+  border-radius: ${({ size }) => `${size * 0.5}px`};
   border-width: 4px;
   border-color: ${({ theme }) => theme.colors.primary};
 
-  ${({ isOverlapp }) =>
+  ${({ isOverlapp, size }) =>
     isOverlapp &&
     `
-    margin-left: -40px;
+    margin-left: -${size * 0.29}px;
   `}
 `
