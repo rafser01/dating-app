@@ -20,6 +20,7 @@ import * as SplashScreen from 'expo-splash-screen'
 import { logger } from './src/utils/logger'
 import { useCallback } from 'react'
 import { useFonts } from 'expo-font'
+import FlashMessage from 'react-native-flash-message'
 
 enableScreens()
 
@@ -74,8 +75,8 @@ const App = () => {
             </PaperProvider>
           </AuthProvider>
         </ThemeProvider>
-        {/* <FlashMessage position="top" /> */}
       </SafeAreaProvider>
+      <FlashMessage position="top" />
     </View>
   )
 }

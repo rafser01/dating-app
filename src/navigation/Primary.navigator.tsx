@@ -1,25 +1,69 @@
 import React from 'react'
-import {
-  createNativeStackNavigator,
-  // NativeStackNavigationProp,
-} from 'react-native-screens/native-stack'
-// import { ParamListBase } from '@react-navigation/native'
-import HomeScreen from '../screens/Home'
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+import { HomeNavigator } from './Home.navigator'
+import { MessagesNavigator } from './Messages.navigator'
+import { UserNavigator } from './User.navigator'
+import styled from 'styled-components/native'
+import HomeIcon from '../assets/icons/home.png'
+import MessagesIcon from '../assets/icons/messages.png'
+import UserIcon from '../assets/icons/user.png'
+
+const Image = styled.Image<{ focused: boolean }>`
+  width: 25px;
+  height: 25px;
+  ${({ focused }) => focused && 'tint-color: white;'}
+`
 
 export type PrimaryParamList = {
-  HOME_SCREEN: undefined
+  HOME_NAVIGATOR: undefined
+  MESSAGES_NAVIGATOR: undefined
+  USER_NAVIGATOR: undefined
 }
 
-// Create primary drawer navigator
-const StackNavigator = createNativeStackNavigator<PrimaryParamList>()
+const Tab = createBottomTabNavigator()
 
-// type PrimaryNavigatorProps = {
-//   navigation: NativeStackNavigationProp<ParamListBase>
-// }
 export const PrimaryNavigator = () => {
   return (
-    <StackNavigator.Navigator initialRouteName="HOME_SCREEN">
-      <StackNavigator.Screen name="HOME_SCREEN" component={HomeScreen} />
-    </StackNavigator.Navigator>
+    <Tab.Navigator
+      initialRouteName="HOME_NAVIGATOR"
+      tabBarOptions={{
+        style: {
+          backgroundColor: '#191919',
+        },
+        labelStyle: {
+          display: 'none',
+        },
+        iconStyle: {
+          marginTop: 15,
+        },
+      }}>
+      <Tab.Screen
+        name="HOME_NAVIGATOR"
+        component={HomeNavigator}
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <Image source={HomeIcon} focused={focused} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="MESSAGES_NAVIGATOR"
+        component={MessagesNavigator}
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <Image source={MessagesIcon} focused={focused} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="USER_NAVIGATOR"
+        component={UserNavigator}
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <Image source={UserIcon} focused={focused} />
+          ),
+        }}
+      />
+    </Tab.Navigator>
   )
 }

@@ -1,33 +1,22 @@
-import React from 'react'
-import { View } from 'react-native'
+import styled, { css } from 'styled-components/native'
 import { MarginProps } from './Margin.props'
 
-const Margin = ({
-  children,
-  m,
-  mv,
-  mh,
-  mt,
-  mb,
-  ml,
-  mr,
-  style,
-  ...props
-}: MarginProps) => {
-  const margins = {}
-  if (m) margins['margin'] = m
-  if (mv) margins['marginVertical'] = mv
-  if (mh) margins['marginHorizontal'] = mh
-  if (mt) margins['marginTop'] = mt
-  if (mb) margins['marginBottom'] = mb
-  if (ml) margins['marginLeft'] = mb
-  if (mr) margins['marginRight'] = mb
+export const margin = css<MarginProps>`
+  ${({ mt }) => mt && `margin-top: ${typeof mt === 'string' ? mt : `${mt}px`}`};
+  ${({ ml }) =>
+    ml && `margin-left: ${typeof ml === 'string' ? ml : `${ml}px`}`};
+  ${({ mr }) =>
+    mr && `margin-right: ${typeof mr === 'string' ? mr : `${mr}px`}`};
+  ${({ mb }) =>
+    mb && `margin-bottom: ${typeof mb === 'string' ? mb : `${mb}px`}`};
+  ${({ mh }) =>
+    mh && `margin-horizontal: ${typeof mh === 'string' ? mh : `${mh}px`};`};
+  ${({ mv }) =>
+    mv && `margin-vertical: ${typeof mv === 'string' ? mv : `${mv}px`};`};
+`
 
-  return (
-    <View {...props} style={[style, margins]}>
-      {children}
-    </View>
-  )
-}
+const Margin = styled.View<MarginProps>`
+  ${margin}
+`
 
 export default Margin

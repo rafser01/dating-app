@@ -40,7 +40,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
     setAccessToken(token)
     setUser(user)
-    // Set isLoggedIn to true once the SignUp flow is complete
+    // Set isLoggedIn to true if the SignUp flow has been completed
   }
 
   useEffect(() => {
@@ -64,6 +64,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
         loadingLogIn,
         logout,
         user,
+        setIsLoggedIn,
       }}>
       {children}
     </AuthContextProvider>
