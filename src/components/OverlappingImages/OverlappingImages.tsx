@@ -1,15 +1,13 @@
 import React from 'react'
 
-//PROPS TYPE
 import { OverlappingImagesProps } from './OverlappingImages.props'
 
-//STYLES
 import {
   OverlappingImagesContainer,
   OverlappingImagesItem,
 } from './OverlappingImages.styled'
 
-const OverlappingImages = ({ srcs }: OverlappingImagesProps) => {
+const OverlappingImages = ({ srcs, size = 120 }: OverlappingImagesProps) => {
   return (
     <OverlappingImagesContainer>
       {srcs.map((item, index) => (
@@ -17,6 +15,7 @@ const OverlappingImages = ({ srcs }: OverlappingImagesProps) => {
           key={item}
           source={{ uri: item }}
           isOverlapp={srcs.length - 1 === index}
+          size={size}
         />
       ))}
     </OverlappingImagesContainer>
