@@ -1,8 +1,4 @@
-import { ReactNode } from 'react'
-import { ViewProps } from 'react-native'
-
-export type MarginProps = ViewProps & {
-  children?: ReactNode
+export type MarginProps = {
   mt?: string | number
   mb?: string | number
   ml?: string | number

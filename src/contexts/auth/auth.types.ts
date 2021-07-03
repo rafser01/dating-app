@@ -7,6 +7,7 @@ export type AuthContextType = {
   loadingOTP: boolean
   registerUserOrLogin: (phone: RegisterUserOrLoginRequest) => Promise<RegisterUserOrLoginResponse>
   loadingLogIn: boolean
+  setIsLoggedIn: (logged: boolean) => void
   isLoggedIn: boolean
   logout: () => void
   user: User | null

@@ -5,6 +5,7 @@ import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { logger } from '../../utils/logger'
+import messageHandler, { message } from '../../utils/message-handler'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { SignUpPhoneNumberProps } from './SignUpPhoneNumber.props'
 import {
@@ -29,8 +30,8 @@ const SignUpPhoneNumberScreen = ({ navigation }: SignUpPhoneNumberProps) => {
           requestId: res.request_id,
         })
       })
-      .catch(() => {
-        // Show error message
+      .catch(err => {
+        messageHandler.danger(err.message, false)
       })
   }
 

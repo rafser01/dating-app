@@ -1,10 +1,11 @@
 import styled from 'styled-components/native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { Text, IconButton } from 'react-native-paper'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 export const ICON_OFFSET = SCREEN_WIDTH * 0.05
 
-export const SignUpTemplateContainer = styled.SafeAreaView`
+export const SignUpTemplateContainer = styled(SafeAreaView)`
   flex: 1;
 `
 

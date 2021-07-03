@@ -14,6 +14,7 @@ import {
   useBlurOnFulfill,
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field'
+import messageHandler from '../../utils/message-handler'
 
 const CELL_COUNT = 6
 
@@ -33,8 +34,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       .then(res => {
         logger.info('OTP', res.otp)
       })
-      .catch(() => {
-        // Show error message
+      .catch(err => {
+        messageHandler.danger(err.message, false)
       })
   }
 
@@ -46,8 +47,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       .then(() => {
         navigation.navigate('SIGN_UP_NAME_SCREEN')
       })
-      .catch(() => {
-        // Show error message
+      .catch(err => {
+        messageHandler.danger(err.message, false)
       })
   }
 
