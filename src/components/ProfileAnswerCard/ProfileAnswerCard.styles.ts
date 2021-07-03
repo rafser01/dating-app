@@ -2,6 +2,7 @@ import styled from 'styled-components/native'
 import { Platform } from 'react-native'
 import { typography } from '../../theme/typography'
 import { SCREEN_WIDTH } from '../../constants/layout'
+import Text from '../Text'
 
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
 const QUESTION_FONT_SIZE = SCREEN_WIDTH * 0.0375
@@ -25,14 +26,16 @@ export const ProfileAnswerCardContainer = styled.View`
         elevation: 8;
     `}
 `
-export const ProfileAnswerCardQuestion = styled.Text`
-  font-size: ${QUESTION_FONT_SIZE}px;
+export const ProfileAnswerCardQuestion = styled(Text).attrs(() => ({
+  size: QUESTION_FONT_SIZE,
+}))`
   line-height: ${QUESTION_FONT_SIZE}px;
   font-family: ${typography.primary};
   margin-bottom: ${SCREEN_WIDTH * 0.05}px;
 `
-export const ProfileAnswerCardAnswer = styled.Text`
+export const ProfileAnswerCardAnswer = styled(Text).attrs(() => ({
+  size: ANSWER_FONT_SIZE,
+}))`
   font-family: ${typography.secondary};
-  font-size: ${ANSWER_FONT_SIZE}px;
   line-height: ${ANSWER_FONT_SIZE}px;
 `
