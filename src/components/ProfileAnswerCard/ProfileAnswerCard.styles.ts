@@ -3,15 +3,15 @@ import { Platform } from 'react-native'
 import { typography } from '../../theme/typography'
 import { SCREEN_WIDTH } from '../../constants/layout'
 
-const paddingContainer = SCREEN_WIDTH * 0.0625
-const questionFontSize = SCREEN_WIDTH * 0.0375
-const answerFontSize = SCREEN_WIDTH * 0.0675
+const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
+const QUESTION_FONT_SIZE = SCREEN_WIDTH * 0.0375
+const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0675
 
 export const ProfileAnswerCardContainer = styled.View`
   border-radius: 8px;
   background-color: ${({ theme }) => theme.colors.background};
-  padding-horizontal: ${paddingContainer}px;
-  padding-vertical: ${paddingContainer * 2}px;
+  padding-horizontal: ${PADDING_CONTAINER}px;
+  padding-vertical: ${PADDING_CONTAINER * 2}px;
 
   ${() =>
     Platform.OS === 'ios'
@@ -26,13 +26,13 @@ export const ProfileAnswerCardContainer = styled.View`
     `}
 `
 export const ProfileAnswerCardQuestion = styled.Text`
-  font-size: ${questionFontSize}px;
-  font-size: ${questionFontSize}px;
+  font-size: ${QUESTION_FONT_SIZE}px;
+  line-height: ${QUESTION_FONT_SIZE}px;
   font-family: ${typography.primary};
   margin-bottom: ${SCREEN_WIDTH * 0.05}px;
 `
 export const ProfileAnswerCardAnswer = styled.Text`
   font-family: ${typography.secondary};
-  font-size: ${answerFontSize}px;
-  font-size: ${answerFontSize}px;
+  font-size: ${ANSWER_FONT_SIZE}px;
+  line-height: ${ANSWER_FONT_SIZE}px;
 `
