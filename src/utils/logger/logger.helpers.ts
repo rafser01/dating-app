@@ -1,6 +1,6 @@
 import { Log, LOG_TYPE } from './logger.types'
 
-export const formatMessage = (log: Log) => `${log.createdAt} - ${log.tag}: `
+export const formatMessage = (log: Log) => `${log.createdAt} - ${log.tag}:`
 
 export const prepareLog = (
   type: LOG_TYPE,

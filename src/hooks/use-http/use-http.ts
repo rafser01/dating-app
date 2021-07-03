@@ -1,50 +1,43 @@
-import { useState, useEffect } from 'react'
-import { logger } from '../../utils/logger'
+import { useCallback, useState } from 'react'
 import {
   HttpRequest,
   HttpCallback,
-  HttpConfig,
   HttpHook,
   HttpError,
-  HttpBody,
 } from './use-http.types'
 
-function useStartHttp<T extends { data: T }>(
-  request: HttpRequest<T>,
-  cb: HttpCallback<T>,
-  config?: HttpConfig
-): HttpHook<T> {
-  const [fetchApi, loading] = useHttp<T>(request, cb, config)
+// export function useStartHttp<T, B>(
+//   request: HttpRequest<T, B>,
+//   cb: HttpCallback<T>,
+//   config?: HttpConfig
+// ): HttpHook<T, B> {
+//   const [fetchApi, loading] = useHttp<T, B>(request, cb, config)
 
-  useEffect(() => {
-    fetchApi()
-  }, [])
+//   useEffect(() => {
+//     fetchApi()
+//   }, [])
 
-  return [fetchApi, loading]
-}
+//   return [fetchApi, loading]
+// }
 
-export function useHttp<T extends { data: T }>(
-  request: HttpRequest<T>,
+export function useHttp<T, B>(
+  request: HttpRequest<T, B>,
   cb?: HttpCallback<T>,
-  config?: HttpConfig
-): HttpHook<T> {
+): HttpHook<T, B> {
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<HttpError | null>(null)
   const [response, setResponse] = useState<T | null>(null)
-  // const { logout } = useContext(AuthContext)
-  logger.log('Config: ', config)
 
-  async function fetchApi(body?: HttpBody): Promise<[T | null, HttpError | null]> {
+  const fetchApi = useCallback(async (body: B): Promise<T> => {
     setLoading(true)
     let error: HttpError | null = null
-    let data: T | null = null
     try {
       const response = await request(body)
-      data = response.data? response.data : response as T
+      const data = response as T
       setResponse(data)
       setError(null)
-      if (cb) cb(data as T)
-      return [data, error]
+      if (cb) cb(data)
+      return data
     } catch (err) {
       if (err.response.data) {
         error = new HttpError(
@@ -56,15 +49,12 @@ export function useHttp<T extends { data: T }>(
         setError(error)
         setResponse(null)
       }
-      // if (error && error.status === 401) logout()
       if (cb) cb({} as T, error as HttpError)
-      return [null, error]
+      throw error
     } finally {
       setLoading(false)      
     }
-  }
+  }, [request])
 
   return [fetchApi, { loading, data: response, error }]
 }
-
-export default useStartHttp

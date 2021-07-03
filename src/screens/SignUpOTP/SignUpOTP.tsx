@@ -1,21 +1,117 @@
 import React from 'react'
 import { useState } from 'react'
-import { TextInput } from 'react-native'
+import Text from '../../components/Text'
+import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
+import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
+import { TouchableOpacity, StyleSheet, View } from 'react-native'
+import { logger } from '../../utils/logger'
 import { SignUpOTPProps } from './SignUpOTP.props'
+import { palette } from '../../theme'
+import {
+  CodeField,
+  Cursor,
+  useBlurOnFulfill,
+  useClearByFocusCell,
+} from 'react-native-confirmation-code-field'
+
+const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
-  const [disabled, setDisabled] = useState(false)
-  const { phone } = route.params
+  const [code, setCode] = useState('')
+  const ref = useBlurOnFulfill({ value: code, cellCount: CELL_COUNT })
+  const [props, getCellOnLayoutHandler] = useClearByFocusCell({
+    value: code,
+    setValue: setCode,
+  })
+  const { createOTP, registerUserOrLogin, loadingOTP, loadingLogIn } =
+    useAuthContext()
+  const { phone, requestId } = route.params
+
+  const handleGetCode = () => {
+    createOTP(phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, ''))
+      .then(res => {
+        logger.info('OTP', res.otp)
+      })
+      .catch(() => {
+        // Show error message
+      })
+  }
+
+  const handleConfirmOTP = () => {
+    registerUserOrLogin({
+      requestId,
+      otp: code,
+    })
+      .then(() => {
+        navigation.navigate('SIGN_UP_NAME_SCREEN')
+      })
+      .catch(() => {
+        // Show error message
+      })
+  }
 
   return (
     <SignUpTemplate
       title="Enter your verification code"
-      disabled={disabled}
-      onNextPress={() => navigation.navigate('SIGN_UP_NAME_SCREEN')}>
-      <TextInput placeholder="Type here" value={phone} />
+      disabled={code.length < 6}
+      loading={loadingOTP || loadingLogIn}
+      onNextPress={handleConfirmOTP}>
+      <Text color="paragraph">
+        Sent to {phone.replace(/\(|\)/g, '').replace('-', ' ')}
+        <Text color="primary" onPress={() => navigation.goBack()}>
+          {' '}
+          Edit
+        </Text>
+      </Text>
+      <CodeField
+        ref={ref}
+        {...props}
+        value={code}
+        onChangeText={setCode}
+        cellCount={CELL_COUNT}
+        rootStyle={styles.inputRoot}
+        keyboardType="number-pad"
+        textContentType="oneTimeCode"
+        onEndEditing={handleConfirmOTP}
+        renderCell={({ index, symbol, isFocused }) => (
+          <View
+            key={index}
+            style={[
+              styles.inputCell,
+              isFocused && styles.inputCellHighLighted,
+            ]}>
+            <Text
+              size={20}
+              weight="400"
+              align="center"
+              onLayout={getCellOnLayoutHandler(index)}>
+              {symbol || (isFocused ? <Cursor /> : null)}
+            </Text>
+          </View>
+        )}
+      />
+      <TouchableOpacity onPress={handleGetCode}>
+        <Text color="primary">Didn&#39;t get a code?</Text>
+      </TouchableOpacity>
     </SignUpTemplate>
   )
 }
+
+const styles = StyleSheet.create({
+  inputRoot: {
+    marginVertical: 30,
+  },
+  inputCell: {
+    fontSize: 40,
+    width: 40,
+    height: 35,
+    borderBottomColor: 'black',
+    borderBottomWidth: 1,
+  },
+  inputCellHighLighted: {
+    borderBottomColor: palette.primary,
+  },
+})
 
 export default SignUpOTPScreen
