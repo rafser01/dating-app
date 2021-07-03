@@ -1,15 +1,15 @@
 import styled from 'styled-components/native'
 import { SCREEN_WIDTH } from '../../constants/layout'
 
-const imageSize = SCREEN_WIDTH - 40
+const IMAGE_SIZE = SCREEN_WIDTH * 0.9
 
 export const PhotoCardContainer = styled.View`
   display: flex;
   align-items: center;
   justify-content: center;
 `
-export const PhotoCardimage = styled.Image`
-  width: ${imageSize}px;
-  height: ${imageSize}px;
+export const PhotoCardImage = styled.Image`
+  width: ${IMAGE_SIZE}px;
+  height: ${IMAGE_SIZE}px;
   border-radius: 8px;
 `

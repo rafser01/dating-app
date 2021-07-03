@@ -1,13 +1,12 @@
 import React from 'react'
 import { PhotoCardProps } from './PhotoCard.props'
 
-//STYLES
-import { PhotoCardContainer, PhotoCardimage } from './PhotoCard.styled'
+import { PhotoCardContainer, PhotoCardImage } from './PhotoCard.styled'
 
-function PhotoCard({ src }: PhotoCardProps) {
+const PhotoCard = ({ src }: PhotoCardProps) => {
   return (
     <PhotoCardContainer>
-      <PhotoCardimage
+      <PhotoCardImage
         source={{
           uri: src,
         }}
