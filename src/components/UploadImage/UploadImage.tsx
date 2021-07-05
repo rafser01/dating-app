@@ -1,4 +1,4 @@
-import React, { useState, Fragment } from 'react'
+import React, { useState } from 'react'
 import { UploadImagePhoto, UploadImageProps } from './UploadImage.props'
 import {
   UploadImageContainer,
@@ -13,7 +13,7 @@ import * as ImagePicker from 'expo-image-picker'
 import { useEffect } from 'react'
 import { Platform } from 'react-native'
 import { find } from 'lodash'
-
+import { View } from 'react-native'
 const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
   const [image, setImage] = useState<UploadImagePhoto[] | null>(null)
 
@@ -75,7 +75,7 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
   }
 
   return (
-    <Fragment>
+    <View>
       <UploadImageContainer>
         {[...Array(qty).keys()].map(id => {
           return (
@@ -118,7 +118,7 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
         })}
       </UploadImageContainer>
       <UploadImageRequiredMessage>{qty} Required</UploadImageRequiredMessage>
-    </Fragment>
+    </View>
   )
 }
 
