@@ -3,7 +3,8 @@ import React from 'react'
 import { useState } from 'react'
 import { useEffect } from 'react'
 import { Keyboard } from 'react-native'
-import { IconButton } from 'react-native-paper'
+import { ActivityIndicator, IconButton } from 'react-native-paper'
+import { palette } from '../../theme/palette'
 import { SignUpTemplateProps } from './SignUpTemplate.props'
 import {
   SignUpTemplateContainer,
@@ -18,6 +19,7 @@ const SignUpTemplate = ({
   children,
   onNextPress,
   disabled = true,
+  loading = false,
   title,
 }: SignUpTemplateProps) => {
   const [inputPadding, setInputPadding] = useState(0)
@@ -51,7 +53,11 @@ const SignUpTemplate = ({
           style={{
             bottom: inputPadding,
           }}>
-          <IconButton icon="arrow-right" color="white" size={20} />
+          {loading ? (
+            <ActivityIndicator color={palette.background} />
+          ) : (
+            <IconButton icon="arrow-right" color="white" size={20} />
+          )}
         </SignUpTemplateIcon>
       </SignUpTemplateKeyboard>
     </SignUpTemplateContainer>

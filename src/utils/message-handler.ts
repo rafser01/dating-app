@@ -1,19 +1,19 @@
-// import { showMessage } from "react-native-flash-message";
-// import { translate } from "../i18n";
+import { showMessage } from "react-native-flash-message";
+import { translate } from "../i18n";
 
-class MessageHandler {
-  //   info(message: string) {
-  //     showMessage({
-  //       type: 'info',
-  //       message: translate(message)
-  //     })
-  //   }
-  //   danger(message: string) {
-  //     showMessage({
-  //       type: 'danger',
-  //       message: translate(message)
-  //     })
-  //   }
+export class MessageHandler {
+  info(message: string, shouldTranslate = true) {
+    showMessage({
+      type: 'info',
+      message: shouldTranslate? translate(message) : message
+    })
+  }
+  danger(message: string, shouldTranslate = true) {
+    showMessage({
+      type: 'danger',
+      message: shouldTranslate? translate(message) : message
+    })
+  }
 }
 
-export const message = new MessageHandler()
+export default new MessageHandler()

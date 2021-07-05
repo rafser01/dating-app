@@ -1,16 +1,16 @@
-// Models
-import { User } from '../../models/user.model'
 import { ReactNode } from 'react'
-import { SignInResponse } from '../../api/auth'
+import { CreateOTPResponse, RegisterUserOrLoginRequest, RegisterUserOrLoginResponse } from '../../api/auth'
+import { User } from '../../models/user.model'
 
 export type AuthContextType = {
-  loading: boolean
-  user: User | null
-  auth: SignInResponse | null
+  createOTP: (phone: string) => Promise<CreateOTPResponse>
+  loadingOTP: boolean
+  registerUserOrLogin: (phone: RegisterUserOrLoginRequest) => Promise<RegisterUserOrLoginResponse>
+  loadingLogIn: boolean
+  setIsLoggedIn: (logged: boolean) => void
   isLoggedIn: boolean
   logout: () => void
-  signIn: (data: SignInResponse) => void
-  signUp: () => void
+  user: User | null
 } 
 
 export type AuthProviderProps = {

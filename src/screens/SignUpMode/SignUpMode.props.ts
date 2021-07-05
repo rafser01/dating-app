@@ -1,6 +1,6 @@
 import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
-import { AuthParamList } from '../../navigation/Auth.navigator'
+import { RootParamList } from '../../navigation'
 
 export interface SignUpModeProps {
-  navigation: NativeStackNavigationProp<AuthParamList>
+  navigation: NativeStackNavigationProp<RootParamList>
 }

@@ -1,5 +1,6 @@
 import { View } from "react-native";
 import { Title, Text } from "react-native-paper";
+import { SafeAreaView } from "react-native-safe-area-context";
 import styled from "styled-components/native";
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../../constants/layout";
 import { typography } from "../../theme/typography";
@@ -7,7 +8,7 @@ import { typography } from "../../theme/typography";
 export const LandingContainer = styled.ImageBackground`
   flex: 1;
 `
-export const LandingSafeArea = styled.SafeAreaView`
+export const LandingSafeArea = styled(SafeAreaView)`
   flex: 1;
 `
 export const LandingTitle = styled(Title)`

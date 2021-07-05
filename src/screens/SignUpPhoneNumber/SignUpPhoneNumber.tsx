@@ -1,18 +1,56 @@
 import React from 'react'
 import { useState } from 'react'
-import { TextInput } from 'react-native'
+import Input from '../../components/Input'
+import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
+import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
+import { logger } from '../../utils/logger'
+import messageHandler, { message } from '../../utils/message-handler'
+import { normalizePhone } from '../../utils/normalize-phone'
 import { SignUpPhoneNumberProps } from './SignUpPhoneNumber.props'
+import {
+  SignUpPhoneNumberContainer,
+  SignUpPhoneNumberCountryCode,
+} from './SignUpPhoneNumber.styled'
 
 const SignUpPhoneNumberScreen = ({ navigation }: SignUpPhoneNumberProps) => {
-  const [disabled, setDisabled] = useState(false)
+  const [phone, setPhone] = useState('')
+  const { createOTP, loadingOTP } = useAuthContext()
+
+  const handlePhoneChange = (text: string) => {
+    setPhone(normalizePhone(text))
+  }
+
+  const handleNextPress = () => {
+    createOTP(phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, ''))
+      .then(res => {
+        logger.info('OTP', res.otp)
+        navigation.navigate('SIGN_UP_OTP_SCREEN', {
+          phone,
+          requestId: res.request_id,
+        })
+      })
+      .catch(err => {
+        messageHandler.danger(err.message, false)
+      })
+  }
 
   return (
     <SignUpTemplate
       title="What's your phone number?"
-      disabled={disabled}
-      onNextPress={() => navigation.navigate('SIGN_UP_OTP_SCREEN')}>
-      <TextInput placeholder="Type here" />
+      disabled={phone.length < 14}
+      loading={loadingOTP}
+      onNextPress={handleNextPress}>
+      <SignUpPhoneNumberContainer>
+        <SignUpPhoneNumberCountryCode />
+        <Input
+          value={phone}
+          onChangeText={handlePhoneChange}
+          style={{ flex: 1 }}
+          maxLength={14}
+          keyboardType="numeric"
+        />
+      </SignUpPhoneNumberContainer>
     </SignUpTemplate>
   )
 }

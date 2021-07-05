@@ -1,5 +1,3 @@
-import { palette } from "./palette"
-
 export const THEME_LIGHT = 'THEME_LIGHT'
 export const THEME_DARK = 'THEME_DARK'
 
@@ -7,9 +5,23 @@ export type ThemeLight = 'THEME_LIGHT'
 export type ThemeDark = 'THEME_DARK'
 export type Themes = ThemeLight | ThemeDark
 
-export type Palette = typeof palette
+const COLORS = [
+  'primary',
+  'accent',
+  'activeLink',
+  'divider',
+  'error',
+  'background',
+  'font',
+  'paragraph',
+  'disabled'
+]
+export type Colors = typeof COLORS[number]
+export function isColor(key: string): key is Colors {
+  return COLORS.includes(key as Colors)
+}
 
-export type Colors = 'primary' | 'accent'
+export type Palette = Record<Colors, string>
 
 export type ColorTheme = {
   [THEME_LIGHT]: Palette

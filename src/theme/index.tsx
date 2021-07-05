@@ -4,6 +4,9 @@ import React, { FC } from 'react'
 import { typography } from './typography'
 import { Theme, ThemeUpdate, THEME_DARK, THEME_LIGHT } from './types'
 import { ThemeProvider as StyledProvider } from 'styled-components'
+export * from './types'
+export * from './palette'
+export * from './typography'
 
 export const theme: Theme = {
   colors: colors.THEME_LIGHT,
