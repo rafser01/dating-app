@@ -1,4 +1,4 @@
 export interface OverlappingImagesProps {
-  srcs: string[]
+  sources: string[]
   size?: number
 }

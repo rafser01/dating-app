@@ -7,14 +7,14 @@ import {
   OverlappingImagesItem,
 } from './OverlappingImages.styled'
 
-const OverlappingImages = ({ srcs, size = 120 }: OverlappingImagesProps) => {
+const OverlappingImages = ({ sources, size = 120 }: OverlappingImagesProps) => {
   return (
     <OverlappingImagesContainer>
-      {srcs.map((item, index) => (
+      {sources.map((item, index) => (
         <OverlappingImagesItem
           key={item}
           source={{ uri: item }}
-          isOverlapp={srcs.length - 1 === index}
+          isOverlapp={sources.length - 1 === index}
           size={size}
         />
       ))}
