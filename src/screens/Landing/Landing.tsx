@@ -8,8 +8,8 @@ import {
   LandingPolicy,
 } from './Loading.styled'
 import LandingBackgroundImage from '../../assets/images/landing.png'
-import { Button } from 'react-native-paper'
 import { LandingProps } from './Landing.props'
+import Button from '../../components/Button'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   return (
@@ -26,18 +26,14 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             <LandingPolicy underline>Cookie Policy</LandingPolicy>.
           </LandingPolicy>
           <Button
-            mode="contained"
-            uppercase={false}
-            style={{ marginTop: 20 }}
-            onPress={() => navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN')}>
+            onPress={() => navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN')}
+            mt={20}>
             Create account
           </Button>
           <Button
-            mode="text"
-            uppercase={false}
-            color="white"
-            style={{ marginTop: 10 }}
-            onPress={() => navigation.push('SIGN_IN_SCREEN')}>
+            variant="text"
+            onPress={() => navigation.push('SIGN_IN_SCREEN')}
+            mt={10}>
             Sign in
           </Button>
         </LandingActions>
