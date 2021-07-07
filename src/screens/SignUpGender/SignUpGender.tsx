@@ -23,7 +23,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
         <UserGenderStepButton
           onPress={() => setSelectedGender('MAN')}
           touched={seletedGender === 'MAN'}>
-          <UserGenderStepButtonText touched={seletedGender === 'MAN'}>
+          <UserGenderStepButtonText size={16} touched={seletedGender === 'MAN'}>
             Man
           </UserGenderStepButtonText>
         </UserGenderStepButton>
@@ -31,13 +31,17 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
         <UserGenderStepButton
           onPress={() => setSelectedGender('WOMAN')}
           touched={seletedGender === 'WOMAN'}>
-          <UserGenderStepButtonText touched={seletedGender === 'WOMAN'}>
+          <UserGenderStepButtonText
+            size={16}
+            touched={seletedGender === 'WOMAN'}>
             Woman
           </UserGenderStepButtonText>
         </UserGenderStepButton>
       </UserGenderStepContainerButtons>
 
-      <UserGenderStepText>{"This can't be changed later"}</UserGenderStepText>
+      <UserGenderStepText color="paragraph" size={16}>
+        {"This can't be changed later"}
+      </UserGenderStepText>
     </SignUpTemplate>
   )
 }
