@@ -1,18 +1,49 @@
 import React from 'react'
 import { useState } from 'react'
-import { Text, TextInput } from 'react-native'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpBirthdayProps } from './SignUpBirthday.props'
+import DateTimePicker from '@react-native-community/datetimepicker'
+import getAge from '../../utils/get-age'
+import { useUserContext } from '../../contexts/user/user.context'
+import messageHandler from '../../utils/message-handler'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
-  const [disabled, setDisabled] = useState(false)
+  const { updateUserProfile, loadingUpdateUser } = useUserContext()
+  const [birthdate, setBirthdate] = useState(new Date())
+  const [disabled, setDisabled] = useState(true)
+
+  const handleBirthdayChange = (_: unknown, date?: Date) => {
+    if (date) {
+      setBirthdate(date)
+      setDisabled(getAge(date) < 18)
+    }
+  }
+
+  const handleNext = () => {
+    const iso8601 = `${birthdate.getFullYear()}-${
+      birthdate.getMonth() + 1
+    }-${birthdate.getDate()}`
+    updateUserProfile({ birth_date: iso8601 })
+      .then(() => {
+        navigation.navigate('SIGN_UP_LOCATION_SCREEN')
+      })
+      .catch(err => {
+        messageHandler.danger(err.message, false)
+      })
+  }
 
   return (
     <SignUpTemplate
       title="What's your date of birth?"
       disabled={disabled}
-      onNextPress={() => navigation.navigate('SIGN_UP_LOCATION_SCREEN')}>
-      <TextInput placeholder="Type here" />
+      loading={loadingUpdateUser}
+      onNextPress={handleNext}>
+      <DateTimePicker
+        testID="dateTimePicker"
+        value={birthdate}
+        display="spinner"
+        onChange={handleBirthdayChange}
+      />
     </SignUpTemplate>
   )
 }

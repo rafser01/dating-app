@@ -21,6 +21,7 @@ import { logger } from './src/utils/logger'
 import { useCallback } from 'react'
 import { useFonts } from 'expo-font'
 import FlashMessage from 'react-native-flash-message'
+import { UserProvider } from './src/contexts/user/user.context'
 
 enableScreens()
 
@@ -67,12 +68,14 @@ const App = () => {
       <SafeAreaProvider initialMetrics={initialWindowMetrics}>
         <ThemeProvider>
           <AuthProvider>
-            <PaperProvider theme={paperTheme}>
-              <RootNavigator
-                ref={navigationRef}
-                initialState={initialNavigationState}
-              />
-            </PaperProvider>
+            <UserProvider>
+              <PaperProvider theme={paperTheme}>
+                <RootNavigator
+                  ref={navigationRef}
+                  initialState={initialNavigationState}
+                />
+              </PaperProvider>
+            </UserProvider>
           </AuthProvider>
         </ThemeProvider>
       </SafeAreaProvider>

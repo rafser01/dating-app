@@ -14,6 +14,10 @@ export class MessageHandler {
       message: shouldTranslate? translate(message) : message
     })
   }
+
+  format(message: string, key: string) {
+    return JSON.parse(message)
+  }
 }
 
 export default new MessageHandler()
