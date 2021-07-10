@@ -10,12 +10,12 @@ import messageHandler from '../../utils/message-handler'
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
   const [birthdate, setBirthdate] = useState(new Date())
-  const [disabled, setDisabled] = useState(true)
+  const [age, setAge] = useState(0)
 
   const handleBirthdayChange = (_: unknown, date?: Date) => {
     if (date) {
       setBirthdate(date)
-      setDisabled(getAge(date) < 18)
+      setAge(getAge(date))
     }
   }
 
@@ -23,7 +23,9 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
     const iso8601 = `${birthdate.getFullYear()}-${
       birthdate.getMonth() + 1
     }-${birthdate.getDate()}`
-    updateUserProfile({ birth_date: iso8601 })
+    updateUserProfile({
+      birth_date: iso8601,
+    })
       .then(() => {
         navigation.navigate('SIGN_UP_LOCATION_SCREEN')
       })
@@ -35,7 +37,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   return (
     <SignUpTemplate
       title="What's your date of birth?"
-      disabled={disabled}
+      disabled={age < 18}
       loading={loadingUpdateUser}
       onNextPress={handleNext}>
       <DateTimePicker

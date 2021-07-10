@@ -32,7 +32,9 @@ const LandingScreen = ({ navigation }: LandingProps) => {
           </Button>
           <Button
             variant="text"
-            onPress={() => navigation.push('SIGN_IN_SCREEN')}
+            onPress={() =>
+              navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN', { login: true })
+            }
             mt={10}>
             Sign in
           </Button>

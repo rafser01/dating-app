@@ -5,7 +5,7 @@ import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { logger } from '../../utils/logger'
-import messageHandler, { message } from '../../utils/message-handler'
+import messageHandler from '../../utils/message-handler'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { SignUpPhoneNumberProps } from './SignUpPhoneNumber.props'
 import {
@@ -13,7 +13,10 @@ import {
   SignUpPhoneNumberCountryCode,
 } from './SignUpPhoneNumber.styled'
 
-const SignUpPhoneNumberScreen = ({ navigation }: SignUpPhoneNumberProps) => {
+const SignUpPhoneNumberScreen = ({
+  navigation,
+  route,
+}: SignUpPhoneNumberProps) => {
   const [phone, setPhone] = useState('')
   const { createOTP, loadingOTP } = useAuthContext()
 
@@ -28,6 +31,7 @@ const SignUpPhoneNumberScreen = ({ navigation }: SignUpPhoneNumberProps) => {
         navigation.navigate('SIGN_UP_OTP_SCREEN', {
           phone,
           requestId: res.request_id,
+          login: route.params ? route.params.login : false,
         })
       })
       .catch(err => {

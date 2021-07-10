@@ -25,8 +25,13 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     value: code,
     setValue: setCode,
   })
-  const { createOTP, registerUserOrLogin, loadingOTP, loadingLogIn } =
-    useAuthContext()
+  const {
+    setIsLoggedIn,
+    createOTP,
+    registerUserOrLogin,
+    loadingOTP,
+    loadingLogIn,
+  } = useAuthContext()
   const { phone, requestId } = route.params
 
   const handleGetCode = () => {
@@ -45,7 +50,11 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       otp: code,
     })
       .then(() => {
-        navigation.navigate('SIGN_UP_NAME_SCREEN')
+        if (route.params.login) {
+          setIsLoggedIn(true)
+        } else {
+          navigation.navigate('SIGN_UP_NAME_SCREEN')
+        }
       })
       .catch(err => {
         messageHandler.danger(err.message, false)

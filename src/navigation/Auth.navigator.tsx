@@ -16,10 +16,13 @@ import { palette } from '../theme/palette'
 export type AuthParamList = {
   LANDING_SCREEN: undefined
   SIGN_IN_SCREEN: undefined
-  SIGN_UP_PHONE_NUMBER_SCREEN: undefined
+  SIGN_UP_PHONE_NUMBER_SCREEN?: {
+    login: boolean
+  }
   SIGN_UP_OTP_SCREEN: {
     phone: string
     requestId: string
+    login?: boolean
   }
   SIGN_UP_NAME_SCREEN: undefined
   SIGN_UP_BIRTHDAY_SCREEN: undefined
