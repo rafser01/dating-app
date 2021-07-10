@@ -1,18 +1,42 @@
 import React from 'react'
 import { useState } from 'react'
-import { TextInput } from 'react-native'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpNameProps } from './SignUpName.props'
+import Input from '../../components/Input'
+import { SignUpPhoneNameContainer } from './SignUpName.styled'
+import { useUserContext } from '../../contexts/user/user.context'
+import messageHandler from '../../utils/message-handler'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
-  const [disabled, setDisabled] = useState(false)
+  const [name, setName] = useState('')
+  const { updateUserProfile, loadingUpdateUser } = useUserContext()
+
+  const handleNextPress = () => {
+    updateUserProfile({
+      first_name: name,
+    })
+      .then(() => {
+        navigation.navigate('SIGN_UP_BIRTHDAY_SCREEN')
+      })
+      .catch(err => {
+        messageHandler.danger(err.message)
+      })
+  }
 
   return (
     <SignUpTemplate
       title="What's your name?"
-      disabled={disabled}
-      onNextPress={() => navigation.navigate('SIGN_UP_BIRTHDAY_SCREEN')}>
-      <TextInput placeholder="Type here" />
+      disabled={name.trim().length < 3}
+      loading={loadingUpdateUser}
+      onNextPress={handleNextPress}>
+      <SignUpPhoneNameContainer>
+        <Input
+          mt={24}
+          value={name}
+          onChangeText={setName}
+          style={{ flex: 1 }}
+        />
+      </SignUpPhoneNameContainer>
     </SignUpTemplate>
   )
 }
