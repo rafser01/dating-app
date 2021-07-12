@@ -36,7 +36,11 @@ export const SignUpModeOptionText = styled(Text)<{checked: boolean}>`
 export const SignUpModeOptionCheck = styled(Text)<{checked: boolean}>`
     position: absolute;
     background: ${({checked}) => checked ? '#ffffff' : 'transparent'};
-    border-radius: 50px;
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+    overflow: hidden;
     border-width: 2px;
     border-color: ${({checked}) => checked ? ({ theme }) => theme.colors.primary : '#d5d5d5'};
     right: 10px;
