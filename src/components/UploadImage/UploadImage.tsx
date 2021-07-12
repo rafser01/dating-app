@@ -1,9 +1,8 @@
 import React, { useState } from 'react'
-import { UploadImagePhoto, UploadImageProps } from './UploadImage.props'
+import { UploadImageProps } from './UploadImage.props'
 import {
   UploadImageContainer,
   UploadImageCard,
-  UploadImageIcon,
   UploadImageAvatar,
   UploadImageRemoveAvatarContainer,
   UploadImageRemoveIcon,
@@ -14,19 +13,29 @@ import { useEffect } from 'react'
 import { Platform } from 'react-native'
 import { find } from 'lodash'
 import { View } from 'react-native'
+import { PermissionHandler } from '../../utils/permission-handler'
+import { useMemo } from 'react'
+import RemoveIcon from '../../assets/icons/remove.png'
+import { IconButton } from 'react-native-paper'
+import { useTheme } from 'styled-components'
+import { UploadImageType } from '../../types/upload-image'
+
 const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
-  const [image, setImage] = useState<UploadImagePhoto[] | null>(null)
+  const theme = useTheme()
+  const [image, setImage] = useState<UploadImageType[] | null>(null)
+  const imagesRender = useMemo(() => [...Array(qty).keys()], [qty])
+
+  const requestPermission = async () => {
+    if (Platform.OS !== 'web') {
+      const granted = PermissionHandler.requestMediaLibraryPermissionsAsync()
+      if (!granted) {
+        alert('Sorry, we need camera roll permissions to make this work!')
+      }
+    }
+  }
 
   useEffect(() => {
-    (async () => {
-      if (Platform.OS !== 'web') {
-        const { status } =
-          await ImagePicker.requestMediaLibraryPermissionsAsync()
-        if (status !== 'granted') {
-          alert('Sorry, we need camera roll permissions to make this work!')
-        }
-      }
-    })()
+    requestPermission()
   }, [])
 
   useEffect(() => {
@@ -36,6 +45,7 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
   }, [image])
 
   const pickImage = async (elementId: number) => {
+    await requestPermission()
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.All,
       allowsEditing: true,
@@ -63,9 +73,9 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
 
   const handleRemove = (elementId: number) => {
     if (image) {
-      const newPhotos: UploadImagePhoto[] = []
+      const newPhotos: UploadImageType[] = []
       const photos = [...image]
-      photos.forEach((img: UploadImagePhoto) => {
+      photos.forEach((img: UploadImageType) => {
         if (img.id !== elementId) {
           newPhotos.push(img)
         }
@@ -77,7 +87,7 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
   return (
     <View>
       <UploadImageContainer>
-        {[...Array(qty).keys()].map(id => {
+        {imagesRender.map(id => {
           return (
             <UploadImageCard
               onPress={() => pickImage(id)}
@@ -103,21 +113,21 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
                       elevation: 5,
                     }}
                     onPress={() => handleRemove(id)}>
-                    <UploadImageRemoveIcon
-                      source={require('../../assets/icons/remove.png')}
-                    />
+                    <UploadImageRemoveIcon source={RemoveIcon} />
                   </UploadImageRemoveAvatarContainer>
                 </>
               ) : (
-                <UploadImageIcon
-                  source={require('../../assets/icons/plus.png')}
+                <IconButton
+                  icon="plus"
+                  size={48}
+                  color={theme.colors.primary}
                 />
               )}
             </UploadImageCard>
           )
         })}
       </UploadImageContainer>
-      <UploadImageRequiredMessage>{qty} Required</UploadImageRequiredMessage>
+      <UploadImageRequiredMessage>{qty} required</UploadImageRequiredMessage>
     </View>
   )
 }

@@ -10,7 +10,8 @@ export type AuthContextType = {
   setIsLoggedIn: (logged: boolean) => void
   isLoggedIn: boolean
   logout: () => void
-  user: User | null
+  user: User | null,
+  accessToken: string | null
 } 
 
 export type AuthProviderProps = {

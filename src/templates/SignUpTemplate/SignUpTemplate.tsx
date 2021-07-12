@@ -49,7 +49,7 @@ const SignUpTemplate = ({
         </SignUpTemplateContent>
         <SignUpTemplateIcon
           disabled={disabled}
-          onPress={onNextPress}
+          onPress={() => !loading && onNextPress && onNextPress()}
           style={{
             bottom: inputPadding,
           }}>

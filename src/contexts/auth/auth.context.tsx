@@ -65,6 +65,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
         logout,
         user,
         setIsLoggedIn,
+        accessToken,
       }}>
       {children}
     </AuthContextProvider>

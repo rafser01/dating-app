@@ -1,5 +1,6 @@
-import { View, Image, TouchableOpacity, Text } from 'react-native'
+import { View, Image, TouchableOpacity } from 'react-native'
 import styled from 'styled-components/native'
+import Text from '../Text'
 
 export const UploadImageContainer = styled(View)`
   width: 100%;
@@ -8,6 +9,7 @@ export const UploadImageContainer = styled(View)`
   justify-content: space-between;
   flex-wrap: wrap;
 `
+
 export const UploadImageCard = styled(TouchableOpacity)<{
   loaded: boolean
 }>`
@@ -20,19 +22,18 @@ export const UploadImageCard = styled(TouchableOpacity)<{
   align-items: center;
   justify-content: center;
 `
-export const UploadImageIcon = styled(Image)`
-  width: 50px;
-  height: 50px;
-`
+
 export const UploadImageRemoveIcon = styled(Image)`
   width: 12px;
   height: 12px;
 `
+
 export const UploadImageAvatar = styled(Image)`
   border-radius: 20px;
   width: 100%;
   height: 100%;
 `
+
 export const UploadImageRemoveAvatarContainer = styled(TouchableOpacity)`
   position: absolute;
   width: 30px;
@@ -44,8 +45,10 @@ export const UploadImageRemoveAvatarContainer = styled(TouchableOpacity)`
   align-items: center;
   justify-content: center;
 `
+
 export const UploadImageRequiredMessage = styled(Text)`
   font-size: 18px;
   line-height: 50px;
   color: #767676;
+  font-size: 16px;
 `

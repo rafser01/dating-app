@@ -1,32 +1,17 @@
-// import {
-//   check,
-//   PERMISSIONS,
-//   RESULTS,
-//   request,
-//   Permission,
-// } from 'react-native-permissions'
-// import {Platform} from 'react-native'
 import * as Location from 'expo-location'
-// import { LocationObject } from 'expo-location'
+import * as ImagePicker from 'expo-image-picker'
+
+
 export class PermissionHandler {
-  // async requestCameraPermission(): Promise<boolean> {
-  //   const permission = Platform.select({
-  //     ios: PERMISSIONS.IOS.CAMERA,
-  //     android: PERMISSIONS.ANDROID.CAMERA,
-  //   }) as Permission
-  //   // Check if the permissions is granted
-  //   const granted = await check(permission)
-  //   if (granted === RESULTS.BLOCKED) return false
-  //   if (granted === RESULTS.GRANTED) return true
-  //   // Request the required permission
-  //   const result = await request(permission)
-  //   if (result === RESULTS.GRANTED) return true
-  //   return false
-  // }
 
   static requestLocationPermission = async (): Promise<boolean> => {
     const { status } = await Location.requestForegroundPermissionsAsync()
-    // Check if the permissions is granted
     return status !== 'granted' ? false : true
   }
+
+  static requestMediaLibraryPermissionsAsync = async (): Promise<boolean> => {
+    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync()
+    return status === 'granted'
+  }
+
 }

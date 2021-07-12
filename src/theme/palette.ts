@@ -2,7 +2,7 @@ import { Palette } from "./types";
 
 export const palette: Palette = {
   primary: '#842BD7',
-  accent: '#842BD7',
+  accent: '#842bd7',
   activeLink: '#842BD7',
   divider: '#ededed',
   error: '#E01213',

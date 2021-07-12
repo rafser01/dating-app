@@ -13,14 +13,14 @@ const Text = ({
 }: TextProps) => {
   return (
     <TextStyled
-      color={color}
       {...props}
+      color={color}
+      size={size}
       style={[
         style,
         {
           fontWeight: weight,
           textAlign: align,
-          fontSize: size,
         },
       ]}>
       {children}

@@ -37,9 +37,9 @@ export function useHttp<T, B>(
       setResponse(data)
       setError(null)
       if (cb) cb(data)
-      return data
+      return response
     } catch (err) {
-      if (err.response.data) {
+      if (err.response && err.response.data) {
         error = new HttpError(
           err.response.status,
           err.response.data.message || err.response.data.error

@@ -1,9 +1,6 @@
-export interface UploadImagePhoto {
-  id: number
-  uri: string
-}
+import { UploadImageType } from "../../types/upload-image";
 
 export interface UploadImageProps {
   qty: number
-  onLoaded: (images: UploadImagePhoto[]) => void
+  onLoaded: (images: UploadImageType[]) => void
 }

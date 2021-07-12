@@ -22,6 +22,7 @@ import { useCallback } from 'react'
 import { useFonts } from 'expo-font'
 import FlashMessage from 'react-native-flash-message'
 import { UserProvider } from './src/contexts/user/user.context'
+import { UserImageContext } from './src/contexts/user-image'
 
 enableScreens()
 
@@ -69,12 +70,14 @@ const App = () => {
         <ThemeProvider>
           <AuthProvider>
             <UserProvider>
-              <PaperProvider theme={paperTheme}>
-                <RootNavigator
-                  ref={navigationRef}
-                  initialState={initialNavigationState}
-                />
-              </PaperProvider>
+              <UserImageContext>
+                <PaperProvider theme={paperTheme}>
+                  <RootNavigator
+                    ref={navigationRef}
+                    initialState={initialNavigationState}
+                  />
+                </PaperProvider>
+              </UserImageContext>
             </UserProvider>
           </AuthProvider>
         </ThemeProvider>
