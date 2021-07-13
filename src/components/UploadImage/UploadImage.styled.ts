@@ -1,9 +1,10 @@
 import { View, Image, TouchableOpacity } from 'react-native'
 import styled from 'styled-components/native'
+import { SCREEN_WIDTH } from '../../constants/layout'
 import Text from '../Text'
 
+const IMAGE_SIZE = SCREEN_WIDTH * 0.25
 export const UploadImageContainer = styled(View)`
-  width: 100%;
   margin-top: 10px;
   flex-direction: row;
   justify-content: space-between;
@@ -14,8 +15,8 @@ export const UploadImageCard = styled(TouchableOpacity)<{
   loaded: boolean
 }>`
   margin-top: 15px;
-  width: 120px;
-  height: 120px;
+  width: ${IMAGE_SIZE}px;
+  height: ${IMAGE_SIZE}px;
   ${({ loaded, theme }) =>
     !loaded && `border: dashed 2px ${theme.colors.disabled};`}
   border-radius: 20px;
