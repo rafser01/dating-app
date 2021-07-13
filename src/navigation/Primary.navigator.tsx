@@ -29,6 +29,7 @@ export const PrimaryNavigator = () => {
       tabBarOptions={{
         style: {
           backgroundColor: '#191919',
+          paddingBottom: 15,
         },
         labelStyle: {
           display: 'none',
