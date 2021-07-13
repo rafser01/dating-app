@@ -34,7 +34,7 @@ const SignUpModeScreen = () => {
       onNextPress={handleLogin}>
       <SignUpModeContainer>
         <SignUpModeSubtitle color="paragraph" size={16}>
-          {"You'll be able to swaitch modes later"}
+          {"You'll be able to switch modes later"}
         </SignUpModeSubtitle>
 
         <SignUpModeOptionContainer>
