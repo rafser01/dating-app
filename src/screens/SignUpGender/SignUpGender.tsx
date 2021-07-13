@@ -1,6 +1,8 @@
 import React from 'react'
 import { useState } from 'react'
+import { useUserContext } from '../../contexts/user/user.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
+import messageHandler from '../../utils/message-handler'
 import { SignUpGenderProps } from './SignUpGender.props'
 
 import {
@@ -12,28 +14,40 @@ import {
 
 const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const [disabled, setDisabled] = useState(false)
-  const [seletedGender, setSelectedGender] = useState<'MAN' | 'WOMAN'>()
+  const [selectedGender, setSelectedGender] = useState<'MALE' | 'FEMALE'>()
+  const { updateUserProfile, loadingUpdateUser } = useUserContext()
+
+  const handleGender = async () => {
+    await updateUserProfile({
+      gender: selectedGender,
+    })
+      .then(() => {
+        navigation.navigate('SIGN_UP_PHOTOS_SCREEN')
+      })
+      .catch((err: { message: string }) => {
+        messageHandler.danger(err.message, false)
+      })
+  }
 
   return (
     <SignUpTemplate
       title="What's your gender?"
-      disabled={disabled || !seletedGender}
-      onNextPress={() => navigation.navigate('SIGN_UP_PHOTOS_SCREEN')}>
+      disabled={disabled || !selectedGender}
+      loading={loadingUpdateUser}
+      onNextPress={handleGender}>
       <UserGenderStepContainerButtons>
         <UserGenderStepButton
-          onPress={() => setSelectedGender('MAN')}
-          touched={seletedGender === 'MAN'}>
-          <UserGenderStepButtonText size={16} touched={seletedGender === 'MAN'}>
+          onPress={() => setSelectedGender('MALE')}
+          touched={selectedGender === 'MALE'}>
+          <UserGenderStepButtonText touched={selectedGender === 'MALE'}>
             Man
           </UserGenderStepButtonText>
         </UserGenderStepButton>
 
         <UserGenderStepButton
-          onPress={() => setSelectedGender('WOMAN')}
-          touched={seletedGender === 'WOMAN'}>
-          <UserGenderStepButtonText
-            size={16}
-            touched={seletedGender === 'WOMAN'}>
+          onPress={() => setSelectedGender('FEMALE')}
+          touched={selectedGender === 'FEMALE'}>
+          <UserGenderStepButtonText touched={selectedGender === 'FEMALE'}>
             Woman
           </UserGenderStepButtonText>
         </UserGenderStepButton>

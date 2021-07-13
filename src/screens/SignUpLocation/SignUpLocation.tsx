@@ -7,8 +7,6 @@ import { useEffect } from 'react'
 import { SignUpLocationError } from './SignUpLocation.styled'
 import { PermissionHandler } from '../../utils/permission-handler'
 
-import userService from '../../api/user'
-import { useHttp } from '../../hooks/use-http/use-http'
 import messageHandler from '../../utils/message-handler'
 import { useUserContext } from '../../contexts/user/user.context'
 
