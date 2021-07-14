@@ -19,7 +19,7 @@ export const ItsAMatchTitle = styled(Text).attrs(() => ({
   color: 'primary',
 }))`
   line-height: 80px;
-  font-family: ${typography.secondary};
+  font-family: ${typography.aclonica};
   margin-bottom: ${MARGIN_BOTTOM_BASE}px;
 `
 export const ItsAMatchText = styled(Text).attrs(() => ({
@@ -28,7 +28,7 @@ export const ItsAMatchText = styled(Text).attrs(() => ({
   color: 'font',
 }))`
   line-height: 24px;
-  font-family: ${typography.primary};
+  font-family: ${typography.alata};
   margin-bottom: ${MARGIN_BOTTOM_BASE}px;
   font-weight: bold;
 `
@@ -45,7 +45,7 @@ export const ItsAMatchButton = styled(Button).attrs(({ theme }) => ({
     style: { lineHeight: 28 },
   },
 }))`
-  font-family: ${typography.primary};
+  font-family: ${typography.alata};
   padding-vertical: 28px;
   padding-horizontal: 48px;
 `
@@ -56,6 +56,6 @@ export const ItsAMatchButtonStart = styled(Text).attrs(() => ({
   color: 'font',
 }))`
   line-height: 18px;
-  font-family: ${typography.primary};
+  font-family: ${typography.alata};
   font-weight: bold;
 `

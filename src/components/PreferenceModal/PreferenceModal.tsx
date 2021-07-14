@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react'
-
 import { Portal } from 'react-native-paper'
-
 import { PreferenceModalProps } from './PreferenceModal.props'
 import {
   PREFERENCE_MODAL_MARGIN,
@@ -19,7 +17,6 @@ import {
 } from './PreferenceModal.styled'
 import { View } from 'react-native'
 import { SCREEN_WIDTH } from '../../constants/layout'
-
 import MultiSlider, { LabelProps } from '@ptomasroos/react-native-multi-slider'
 import Slider from '@react-native-community/slider'
 import RemoveIcon from '../../assets/icons/remove.png'

@@ -1,9 +1,13 @@
+import { Fonts } from "./types";
+
+
 /**
  * Just the font names.
  *
  * The various styles of fonts are defined in the <Text /> component.
  */
-export const typography = {
-  primary: 'Alata-Regular',
-  secondary: 'Aclonica-Regular'
+export const typography: Record<Fonts, string> = {
+  alata: 'Alata-Regular',
+  aclonica: 'Aclonica-Regular',
+  system: 'system font'
 }

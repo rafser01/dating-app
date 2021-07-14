@@ -27,13 +27,13 @@ export const DiscoverEmptyStateText = styled(Text).attrs(() => ({
   align: 'center',
 }))`
   line-height: 24px;
-  font-family: ${typography.primary};
+  font-family: ${typography.alata};
   margin-bottom: ${MARGIN_BOTTOM}px;
 `
 export const DiscoverEmptyStateButton = styled.Pressable.attrs(({ theme }) => ({
   color: theme.colors.primary,
 }))`
-  font-family: ${typography.primary};
+  font-family: ${typography.alata};
   padding-vertical: 16px;
   padding-horizontal: 56px;
   background-color: ${({ theme }) => theme.colors.primary};

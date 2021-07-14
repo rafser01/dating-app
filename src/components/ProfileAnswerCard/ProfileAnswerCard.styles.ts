@@ -30,12 +30,12 @@ export const ProfileAnswerCardQuestion = styled(Text).attrs(() => ({
   size: QUESTION_FONT_SIZE,
 }))`
   line-height: ${QUESTION_FONT_SIZE}px;
-  font-family: ${typography.primary};
+  font-family: ${typography.alata};
   margin-bottom: ${SCREEN_WIDTH * 0.05}px;
 `
 export const ProfileAnswerCardAnswer = styled(Text).attrs(() => ({
   size: ANSWER_FONT_SIZE,
 }))`
-  font-family: ${typography.secondary};
+  font-family: ${typography.aclonica};
   line-height: ${ANSWER_FONT_SIZE}px;
 `

@@ -5,55 +5,55 @@ import { typography } from './typography';
 const fontConfig = {
   web: {
     regular: {
-      fontFamily: typography.primary,
+      fontFamily: typography.alata,
       fontWeight: 'normal',
     },
     medium: {
-      fontFamily: typography.primary,
+      fontFamily: typography.alata,
       fontWeight: '500',
     },
     light: {
-      fontFamily: typography.primary,
+      fontFamily: typography.alata,
       fontWeight: '300',
     },
     thin: {
-      fontFamily: typography.primary,
+      fontFamily: typography.alata,
       fontWeight: '200',
     },
   },
   ios: {
     regular: {
-      fontFamily: typography.primary,
+      fontFamily: typography.alata,
       fontWeight: 'normal',
     },
     medium: {
-      fontFamily: typography.primary,
+      fontFamily: typography.alata,
       fontWeight: '500',
     },
     light: {
-      fontFamily: typography.primary,
+      fontFamily: typography.alata,
       fontWeight: '300',
     },
     thin: {
-      fontFamily: typography.primary,
+      fontFamily: typography.alata,
       fontWeight: '200',
     },
   },
   android: {
     regular: {
-      fontFamily: typography.primary,
+      fontFamily: typography.alata,
       fontWeight: 'normal',
     },
     medium: {
-      fontFamily: typography.primary,
+      fontFamily: typography.alata,
       fontWeight: '500',
     },
     light: {
-      fontFamily: typography.primary,
+      fontFamily: typography.alata,
       fontWeight: '300',
     },
     thin: {
-      fontFamily: typography.primary,
+      fontFamily: typography.alata,
       fontWeight: '200',
     },
   }

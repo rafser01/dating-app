@@ -13,7 +13,7 @@ export const LandingSafeArea = styled(SafeAreaView)`
 `
 export const LandingTitle = styled(Title)`
   margin-top: ${SCREEN_HEIGHT * 0.05}px;
-  font-family: ${typography.secondary};
+  font-family: ${typography.aclonica};
   line-height: 65px;
   font-size: 65px;
   text-align: center;

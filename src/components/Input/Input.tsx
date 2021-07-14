@@ -7,7 +7,7 @@ import { InputProps } from './Input.props'
 const Input = styled.TextInput.attrs({
   selectionColor: palette.accent,
 })<InputProps>`
-  font-family: ${typography.primary};
+  font-family: ${typography.alata};
   font-size: 24px;
   border-bottom-width: 1px;
   border-bottom-color: black;

@@ -17,6 +17,6 @@ export const MatchesEmptyStateText = styled(Text).attrs(() => ({
   align: 'center',
 }))`
   line-height: 24px;
-  font-family: ${typography.primary};
+  font-family: ${typography.alata};
   margin-bottom: ${SCREEN_WIDTH * 0.06125}px;
 `

@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 import { TextProps as RNTextProps } from 'react-native'
-import { Colors } from '../../theme'
+import { Colors, Fonts } from '../../theme'
 
 export type TextProps = RNTextProps & {
   children?: ReactNode
@@ -19,4 +19,5 @@ export type TextProps = RNTextProps & {
   size?: number
   color?: Colors | string
   align?: 'left' | 'center' | 'right'
+  font?: Fonts
 }
