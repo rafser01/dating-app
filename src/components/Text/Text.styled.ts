@@ -6,5 +6,5 @@ import { TextProps } from './Text.props'
 export const TextStyled = styled(Text)<TextProps>`
   color: ${({ color, theme }) => color && isColor(color)? theme.colors[color] : color};
   font-size: ${({ size }) => String(size)}px;
-  font-family: ${({ font }) => font? typography[font] : typography.alata}px;
+  font-family: ${({ font }) => font? typography[font] : typography.alata};
 `
