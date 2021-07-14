@@ -17,15 +17,16 @@ const DiscoverEmptyState = ({ isLocationEnabled }: DiscoverEmptyStateProps) => {
     <DiscoverEmptyStateConatainer>
       <DiscoverEmptyStateIcon source={DiscoverEmptyStateImage} />
       <DiscoverEmptyStateTexts>
-        <DiscoverEmptyStateText>
-          You&apos;re seen eveyone who fits your preferences, but check back
-          soon for new people!
-        </DiscoverEmptyStateText>
-        {isLocationEnabled && (
+        {!isLocationEnabled ? (
           <DiscoverEmptyStateText>
             Your location is not enabled! Please grant Gather location access in
             your phone&apos;s Settings panel so you can discover people in your
             area.
+          </DiscoverEmptyStateText>
+        ) : (
+          <DiscoverEmptyStateText>
+            You&apos;re seen eveyone who fits your preferences, but check back
+            soon for new people!
           </DiscoverEmptyStateText>
         )}
       </DiscoverEmptyStateTexts>
