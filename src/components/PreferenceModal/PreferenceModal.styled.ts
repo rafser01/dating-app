@@ -48,11 +48,11 @@ export const ModalPreferenceContentDivider = styled(Divider)`
 
 export const ModalPreferenceLabel = styled(Text)<{ left: number }>`
   position: absolute;
-  left: ${({ left }) => left + 35}px;
+  left: ${({ left }) => left + 30}px;
   top: -15px;
 `
 
-export const ModalPreferenceSliderTitle = styled.Text<{ left: number }>`
+export const ModalPreferenceSliderTitle = styled(Text)<{ left: number }>`
   width: 50px;
   margin-top: 20px;
   text-align: center;

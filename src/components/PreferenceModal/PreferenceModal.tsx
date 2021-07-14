@@ -54,7 +54,12 @@ const PreferenceModal = ({ visible, onHandleModal }: PreferenceModalProps) => {
     setMultiSliderValue(values)
   return (
     <Portal>
-      <ModalPreference visible={visible} onDismiss={onHandleModal}>
+      <ModalPreference
+        visible={visible}
+        onDismiss={onHandleModal}
+        contentContainerStyle={{
+          shadowColor: 'transparent',
+        }}>
         <ModalPreferenceHeader>
           <ModalPreferenceTitle>Preferences</ModalPreferenceTitle>
           <ModalPreferenceClose onPress={onHandleModal}>
