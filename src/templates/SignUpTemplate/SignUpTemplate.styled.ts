@@ -1,4 +1,5 @@
 import styled from 'styled-components/native'
+import { Platform } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { Text, IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -7,6 +8,12 @@ export const ICON_OFFSET = SCREEN_WIDTH * 0.05
 
 export const SignUpTemplateContainer = styled(SafeAreaView)`
   flex: 1;
+
+  ${() =>
+    Platform.OS !== 'ios' &&
+    `
+      padding-bottom: 18px;
+    `}
 `
 
 export const SignUpTemplateCloseIcon = styled(IconButton).attrs({
