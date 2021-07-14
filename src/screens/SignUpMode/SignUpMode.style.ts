@@ -1,3 +1,4 @@
+import { View } from "react-native"
 import styled from "styled-components/native"
 import Text from '../../components/Text'
 
@@ -33,18 +34,18 @@ export const SignUpModeOptionText = styled(Text)<{checked: boolean}>`
     padding-right: 20px;
     color: ${({checked}) => checked ? '#ffffff' : '#545454'};
 `
-export const SignUpModeOptionCheck = styled(Text)<{checked: boolean}>`
+export const SignUpModeOptionCheck = styled(View)<{checked: boolean}>`
     position: absolute;
     background: ${({checked}) => checked ? '#ffffff' : 'transparent'};
-    border-top-left-radius: 50px;
-    border-top-right-radius: 50px;
-    border-bottom-left-radius: 50px;
-    border-bottom-right-radius: 50px;
     overflow: hidden;
     border-width: 2px;
+    border-radius: 20px;
+    right: 10px;
     border-color: ${({checked}) => checked ? ({ theme }) => theme.colors.primary : '#d5d5d5'};
     right: 10px;
-    top: 25px;
-    width: 30px;
-    height: 31px;
+    top: 20px;
+    width: 35px;
+    height: 35px;
+    justify-content: center;
+    align-items: center;
 `
