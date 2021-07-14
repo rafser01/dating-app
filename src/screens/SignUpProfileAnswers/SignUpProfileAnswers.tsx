@@ -16,9 +16,13 @@ import {
   SignUpProfileAnswersModalBody,
   SignUpProfileAnswersModalBodyTextInput,
   SignUpProfileAnswersModalBodyGroupInput,
+  SignUpProfileAnswersText,
 } from './SignUpProfileAnswers.styled'
 
-import { Text, FlatList, Modal } from 'react-native'
+import { FlatList, Modal, Image, Text } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { useTheme } from 'styled-components'
+import CloseIcon from '../../assets/icons/close.png'
 
 type Answer = {
   id: number
@@ -49,6 +53,7 @@ const data: Array<string> = [
 const SignUpProfileAnswersScreen = ({
   navigation,
 }: SignUpProfileAnswersProps) => {
+  const theme = useTheme()
   const [dataPrompt, setDataPrompt] = useState<Array<string>>(data)
   const [showModal, setShowModal] = useState<boolean>(false)
   const [disabled, setDisabled] = useState<boolean>(false)
@@ -75,8 +80,19 @@ const SignUpProfileAnswersScreen = ({
     },
   ])
 
+  const checkIsComplete = () => {
+    const completedAnswer = answers.filter((answer: Answer) => {
+      if (answer.required && answer.title !== '') {
+        return answer
+      }
+    })
+    return completedAnswer.length === answersRequired ? true : false
+  }
+
   useEffect(() => {
     setAnswersRequired(answers.filter(answer => answer.required).length)
+    checkIsComplete()
+    setDisabled(!checkIsComplete())
   }, [answers])
 
   const handleAddAnswer = (id: number) => {
@@ -152,13 +168,27 @@ const SignUpProfileAnswersScreen = ({
           renderItem={({ item }) => (
             <SignUpProfileAnswersRow
               valid={item.title !== '' && item.text !== ''}>
-              <SignUpProfileAnswersRowText>
+              <SignUpProfileAnswersRowText
+                isItalic={item.title !== '' ? false : true}>
                 {item.title !== '' ? item.title : 'Select a Prompt'}
               </SignUpProfileAnswersRowText>
-              <SignUpProfileAnswersRowText>
+
+              <SignUpProfileAnswersText
+                isItalic={item.text !== '' ? false : true}>
                 {item.text !== '' ? item.text : 'And write your own answer'}
-              </SignUpProfileAnswersRowText>
+              </SignUpProfileAnswersText>
               <SignUpProfileAnswersRowButtonRound
+                style={{
+                  shadowColor: '#000',
+                  shadowOffset: {
+                    width: 0,
+                    height: 2,
+                  },
+                  shadowOpacity: 0.25,
+                  shadowRadius: 3.84,
+
+                  elevation: 5,
+                }}
                 valid={item.title !== '' && item.text !== ''}
                 onPress={() =>
                   item.title !== '' && item.text !== ''
@@ -182,102 +212,113 @@ const SignUpProfileAnswersScreen = ({
         )}
 
         <Modal animationType="slide" transparent={false} visible={showModal}>
-          <SignUpProfileAnswersModalContainer>
-            {!(currentAnswer && currentAnswer.title) ? (
-              <SignUpProfileAnswersModalContainer>
-                <SignUpProfileAnswersModalHeader>
-                  <SignUpProfileAnswersModalHeaderTitle>
-                    Select a Prompt
-                  </SignUpProfileAnswersModalHeaderTitle>
-                  <SignUpProfileAnswersModalHeaderButton
-                    style={{ top: 10, right: 20 }}
-                    onPress={() => handleCloseModal()}>
-                    <Text style={{ fontSize: 20, fontWeight: 'bold' }}>X</Text>
-                  </SignUpProfileAnswersModalHeaderButton>
-                </SignUpProfileAnswersModalHeader>
+          <SafeAreaView>
+            <SignUpProfileAnswersModalContainer>
+              {!(currentAnswer && currentAnswer.title) ? (
+                <SignUpProfileAnswersModalContainer>
+                  <SignUpProfileAnswersModalHeader>
+                    <SignUpProfileAnswersModalHeaderTitle>
+                      Select a Prompt
+                    </SignUpProfileAnswersModalHeaderTitle>
+                    <SignUpProfileAnswersModalHeaderButton
+                      style={{ top: 10, right: 20 }}
+                      onPress={() => handleCloseModal()}>
+                      <Image
+                        source={CloseIcon}
+                        style={{ width: 20, height: 20 }}
+                      />
+                    </SignUpProfileAnswersModalHeaderButton>
+                  </SignUpProfileAnswersModalHeader>
 
-                <FlatList
-                  data={dataPrompt}
-                  keyExtractor={(item, index) => index.toString()}
-                  renderItem={({ item, index }) => (
-                    <SignUpProfileAnswersModalHeaderRow
-                      onPress={() => handleSeletedPrompt(index)}>
-                      <Text style={{ color: '#000000' }}>{item}</Text>
-                    </SignUpProfileAnswersModalHeaderRow>
-                  )}
-                />
-              </SignUpProfileAnswersModalContainer>
-            ) : (
-              <SignUpProfileAnswersModalContainer>
-                <SignUpProfileAnswersModalHeader>
-                  <SignUpProfileAnswersModalHeaderTitle>
-                    Write Answer
-                  </SignUpProfileAnswersModalHeaderTitle>
-                  <SignUpProfileAnswersModalHeaderButton
-                    style={{ position: 'absolute', top: 15, left: 20 }}
-                    onPress={() => handleCloseModal()}>
-                    <Text style={{ fontSize: 15, fontWeight: 'bold' }}>
-                      Cancel
-                    </Text>
-                  </SignUpProfileAnswersModalHeaderButton>
-                  <SignUpProfileAnswersModalHeaderButton
-                    disabled={!currentAnswer.text}
-                    style={{ position: 'absolute', top: 15, right: 20 }}
-                    onPress={() => handleCloseModal()}>
-                    <Text
-                      style={{
-                        fontSize: 15,
-                        fontWeight: 'bold',
-                        color: currentAnswer.text ? '#000000' : '#bbbbbb',
-                      }}
-                      onPress={() => handleDone()}>
-                      Done
-                    </Text>
-                  </SignUpProfileAnswersModalHeaderButton>
-                </SignUpProfileAnswersModalHeader>
+                  <FlatList
+                    data={dataPrompt}
+                    keyExtractor={(item, index) => index.toString()}
+                    renderItem={({ item, index }) => (
+                      <SignUpProfileAnswersModalHeaderRow
+                        onPress={() => handleSeletedPrompt(index)}>
+                        <Text style={{ color: '#000' }}>{item}</Text>
+                      </SignUpProfileAnswersModalHeaderRow>
+                    )}
+                  />
+                </SignUpProfileAnswersModalContainer>
+              ) : (
+                <SignUpProfileAnswersModalContainer>
+                  <SignUpProfileAnswersModalHeader>
+                    <SignUpProfileAnswersModalHeaderTitle>
+                      Write Answer
+                    </SignUpProfileAnswersModalHeaderTitle>
+                    <SignUpProfileAnswersModalHeaderButton
+                      style={{ position: 'absolute', top: 15, left: 20 }}
+                      onPress={() => handleCloseModal()}>
+                      <Text
+                        style={{ fontSize: 15, color: theme.colors.primary }}>
+                        Cancel
+                      </Text>
+                    </SignUpProfileAnswersModalHeaderButton>
+                    <SignUpProfileAnswersModalHeaderButton
+                      disabled={!currentAnswer.text}
+                      style={{ position: 'absolute', top: 15, right: 20 }}
+                      onPress={() => handleCloseModal()}>
+                      <Text
+                        style={{
+                          fontSize: 15,
+                          color: currentAnswer.text
+                            ? theme.colors.primary
+                            : '#bbbbbb',
+                        }}
+                        onPress={() => handleDone()}>
+                        Done
+                      </Text>
+                    </SignUpProfileAnswersModalHeaderButton>
+                  </SignUpProfileAnswersModalHeader>
 
-                <SignUpProfileAnswersModalBody>
-                  <SignUpProfileAnswersModalBodyGroupInput>
+                  <SignUpProfileAnswersModalBody>
+                    <SignUpProfileAnswersModalBodyGroupInput>
+                      <SignUpProfileAnswersModalBodyTextInput
+                        multiline
+                        editable={false}
+                        numberOfLines={1}
+                        defaultValue={currentAnswer.title}
+                        style={{
+                          textAlignVertical: 'center',
+                          paddingRight: 60,
+                          color: '#000000',
+                        }}
+                      />
+                      <SignUpProfileAnswersModalHeaderButton
+                        style={{
+                          padding: 10,
+                          right: 8,
+                          borderColor: '#ebebeb',
+                          justifyContent: 'center',
+                          borderLeftWidth: 1,
+                          top: 4,
+                        }}
+                        onPress={() => handleEditPrompt()}>
+                        <Image
+                          source={require('../../assets/icons/editPen.png')}
+                          style={{ width: 22, height: 22 }}
+                        />
+                      </SignUpProfileAnswersModalHeaderButton>
+                    </SignUpProfileAnswersModalBodyGroupInput>
                     <SignUpProfileAnswersModalBodyTextInput
                       multiline
-                      editable={false}
-                      numberOfLines={1}
-                      defaultValue={currentAnswer.title}
-                      style={{
-                        textAlignVertical: 'center',
-                        paddingRight: 60,
-                        color: '#000000',
-                      }}
+                      numberOfLines={4}
+                      onChangeText={text =>
+                        setCurrentAnswer({ ...currentAnswer, text })
+                      }
+                      maxLength={160}
+                      defaultValue={currentAnswer.text}
                     />
-                    <SignUpProfileAnswersModalHeaderButton
-                      style={{
-                        padding: 15,
-                        right: 10,
-                        borderColor: '#ebebeb',
-                        justifyContent: 'center',
-                        borderLeftWidth: 1,
-                        height: 60,
-                      }}
-                      onPress={() => handleEditPrompt()}>
-                      <Text>🖊️</Text>
-                    </SignUpProfileAnswersModalHeaderButton>
-                  </SignUpProfileAnswersModalBodyGroupInput>
-                  <SignUpProfileAnswersModalBodyTextInput
-                    multiline
-                    numberOfLines={4}
-                    onChangeText={text =>
-                      setCurrentAnswer({ ...currentAnswer, text })
-                    }
-                    maxLength={160}
-                    defaultValue={currentAnswer.text}
-                  />
-                  <Text style={{ position: 'absolute', bottom: 30, right: 25 }}>
-                    {160 - currentAnswer.text.length}
-                  </Text>
-                </SignUpProfileAnswersModalBody>
-              </SignUpProfileAnswersModalContainer>
-            )}
-          </SignUpProfileAnswersModalContainer>
+                    <Text
+                      style={{ position: 'absolute', bottom: 30, right: 25 }}>
+                      {160 - currentAnswer.text.length}
+                    </Text>
+                  </SignUpProfileAnswersModalBody>
+                </SignUpProfileAnswersModalContainer>
+              )}
+            </SignUpProfileAnswersModalContainer>
+          </SafeAreaView>
         </Modal>
       </SignUpProfileAnswersContainer>
     </SignUpTemplate>

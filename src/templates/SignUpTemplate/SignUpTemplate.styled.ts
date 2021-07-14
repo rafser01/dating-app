@@ -49,4 +49,5 @@ export const SignUpTemplateIcon = styled.TouchableOpacity`
   align-items: center;
   position: absolute;
   right: ${ICON_OFFSET}px;
+  margin-bottom: 15px;
 `
