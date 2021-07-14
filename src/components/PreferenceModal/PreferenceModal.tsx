@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import { Portal } from 'react-native-paper'
 
@@ -24,6 +24,7 @@ import MultiSlider, { LabelProps } from '@ptomasroos/react-native-multi-slider'
 import Slider from '@react-native-community/slider'
 import RemoveIcon from '../../assets/icons/remove.png'
 import { useTheme } from 'styled-components'
+import { useAuthContext } from '../../contexts/auth'
 
 const CustomLabelModal = ({
   oneMarkerLeftPosition,
@@ -47,11 +48,19 @@ const PreferenceModal = ({ visible, onHandleModal }: PreferenceModalProps) => {
   const [multiSliderValue, setMultiSliderValue] = useState<number[]>([24, 28])
   const [maxDistance, setMaxDistance] = useState<number>(100)
   const [minDistance, setMinDistance] = useState<number>(0)
-  const [distance, setDistance] = React.useState(25)
+  const [distance, setDistance] = React.useState(50)
   const theme = useTheme()
-  const left = (distance * (SCREEN_WIDTH - 60)) / 100 - 15
+  const { user } = useAuthContext()
+  const left = (distance * (SCREEN_WIDTH - 60)) / 100 - 30
   const multiSliderValuesChange = (values: number[]) =>
     setMultiSliderValue(values)
+
+  useEffect(() => {
+    if (user && user.age) {
+      setMultiSliderValue([user.age - 4, user.age + 4])
+    }
+  }, [user])
+
   return (
     <Portal>
       <ModalPreference
@@ -77,8 +86,8 @@ const PreferenceModal = ({ visible, onHandleModal }: PreferenceModalProps) => {
             borderColor: 'transparent',
           }}
           onValuesChange={multiSliderValuesChange}
-          min={20}
-          max={32}
+          min={18}
+          max={80}
           enableLabel={true}
           customLabel={CustomLabelModal}
           unselectedStyle={{
