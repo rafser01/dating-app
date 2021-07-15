@@ -2,7 +2,11 @@
   "expo": {
     "name": "come-gather",
     "slug": "come-gather",
-    "version": "1.0.0",
+    "version": "2.0.0",
+    "platforms": [
+      "ios",
+      "android"
+    ],
     "sdkVersion": "41.0.0",
     "orientation": "portrait",
     "icon": "./src/assets/icons/app-icon.png",
@@ -16,13 +20,46 @@
     },
     "assetBundlePatterns": ["**/*"],
     "ios": {
-      "supportsTablet": true
+      "userInterfaceStyle": "light",
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bauhauslabs.koin",
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Come Gather requires access to your camera to let you add pictures to your groups, events, and profile",
+        "NSPhotoLibraryUsageDescription": "Come Gather needs to access your camera roll so that you can upload images to your groups, events, and profile. Your images will not be shared without your permission",
+        "NSPhotoLibraryAddUsageDescription": "Come Gather needs to access your camera roll so that you can upload images to your groups, events, and profile. Your images will not be shared without your permission"
+      },
+      "associatedDomains": [
+        "applinks:koinapp.test-app.link",
+        "applinks:koinapp-alternate.test-app.link",
+        "applinks:koinapp.app.link",
+        "applinks:koinapp-alternate.app.link"
+      ]
     },
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#FFFFFF"
-      }
+      "config": {
+        "branch": {
+          "apiKey": "key_live_joKPrBVAO7rgHXDgY7svsgbfvwiOrCdS"
+        }
+      },
+      "package": "com.bauhauslabs.koin",
+      "permissions": [],
+      "versionCode": 81,
+      "icon": "./src/assets/icons/app-icon.png",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "koin"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
