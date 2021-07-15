@@ -1,3 +1,4 @@
+import { Platform } from "react-native";
 import { Fonts } from "./types";
 
 
@@ -9,5 +10,5 @@ import { Fonts } from "./types";
 export const typography: Record<Fonts, string> = {
   alata: 'Alata-Regular',
   aclonica: 'Aclonica-Regular',
-  system: 'system font'
+  system: 'System'
 }
