@@ -12,6 +12,7 @@ import { RootNavigator, setRootNavigation } from './src/navigation'
 import { exitRoutes } from './src/navigation/constants/exit-routes'
 import { ThemeProvider } from './src/theme'
 import { AuthProvider } from './src/contexts/auth/auth.context'
+import { ActionSheetProvider } from '@expo/react-native-action-sheet'
 import useBackButtonHandler from './src/hooks/use-back-button-handler'
 import { Provider as PaperProvider } from 'react-native-paper'
 import paperTheme from './src/theme/paper-theme'
@@ -67,6 +68,7 @@ const App = () => {
   return (
     <View onLayout={onLayoutRootView} style={{ flex: 1 }}>
       <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+      <ActionSheetProvider>
         <ThemeProvider>
           <AuthProvider>
             <UserProvider>
@@ -81,6 +83,7 @@ const App = () => {
             </UserProvider>
           </AuthProvider>
         </ThemeProvider>
+        </ActionSheetProvider>
       </SafeAreaProvider>
       <FlashMessage position="top" />
     </View>

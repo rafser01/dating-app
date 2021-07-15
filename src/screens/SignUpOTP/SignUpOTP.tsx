@@ -8,6 +8,7 @@ import { TouchableOpacity, StyleSheet, View } from 'react-native'
 import { logger } from '../../utils/logger'
 import { SignUpOTPProps } from './SignUpOTP.props'
 import { palette } from '../../theme'
+import { useActionSheet } from '@expo/react-native-action-sheet'
 import {
   CodeField,
   Cursor,
@@ -19,7 +20,11 @@ import messageHandler from '../../utils/message-handler'
 const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
+  const { showActionSheetWithOptions } = useActionSheet()
+
+  const { phone, requestId } = route.params
   const [code, setCode] = useState('')
+  const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
   const ref = useBlurOnFulfill({ value: code, cellCount: CELL_COUNT })
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     value: code,
@@ -32,12 +37,12 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     loadingOTP,
     loadingLogIn,
   } = useAuthContext()
-  const { phone, requestId } = route.params
 
   const handleGetCode = () => {
     createOTP(phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, ''))
       .then(res => {
         logger.info('OTP', res.otp)
+        setRequestIdCode(res.request_id)
       })
       .catch(err => {
         messageHandler.danger(err.message, false)
@@ -46,7 +51,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
 
   const handleConfirmOTP = () => {
     registerUserOrLogin({
-      requestId,
+      requestId: requestIdCode,
       otp: code,
     })
       .then(() => {
@@ -59,6 +64,38 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       .catch(err => {
         messageHandler.danger(err.message, false)
       })
+  }
+
+  const handleNavigateEditNumber = () => {
+    navigation.navigate('SIGN_UP_PHONE_NUMBER_SCREEN')
+    setCode('')
+    setRequestIdCode('')
+  }
+
+  const handleShowActionSheetWithOptions = () => {
+    const options = ['Send Again', 'Edit Number', 'Cancel']
+    const destructiveButtonIndex = 0
+    const cancelButtonIndex = 2
+
+    showActionSheetWithOptions(
+      {
+        options,
+        cancelButtonIndex,
+        destructiveButtonIndex,
+      },
+      buttonIndex => {
+        switch (buttonIndex) {
+          case 0:
+            handleGetCode()
+            break
+          case 1:
+            handleNavigateEditNumber()
+            break
+          default:
+            break
+        }
+      }
+    )
   }
 
   return (
@@ -101,7 +138,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           </View>
         )}
       />
-      <TouchableOpacity onPress={handleGetCode}>
+      <TouchableOpacity onPress={handleShowActionSheetWithOptions}>
         <Text color="primary">Didn&#39;t get a code?</Text>
       </TouchableOpacity>
     </SignUpTemplate>
