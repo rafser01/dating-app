@@ -48,7 +48,7 @@ const DiscoverScreen = () => {
       />
       <DiscoverContent>
         <DiscoverEmptyState
-          isLocationEnabled={location}
+          isLocationEnabled={isLocationEnabled}
           onPreferencePopup={handlePreferencesPopup}
         />
       </DiscoverContent>
