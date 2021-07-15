@@ -32,6 +32,10 @@ const DiscoverScreen = () => {
     }
   }, [])
 
+  const handlePreferencesPopup = () => {
+    setVisible(!visible)
+  }
+
   return (
     <View>
       <TabHeader
@@ -43,7 +47,10 @@ const DiscoverScreen = () => {
         }
       />
       <DiscoverContent>
-        <DiscoverEmptyState isLocationEnabled={isLocationEnabled} />
+        <DiscoverEmptyState
+          isLocationEnabled={location}
+          onPreferencePopup={handlePreferencesPopup}
+        />
       </DiscoverContent>
       <PreferenceModal
         visible={visible}

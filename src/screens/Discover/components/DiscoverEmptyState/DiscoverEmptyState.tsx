@@ -12,7 +12,10 @@ import {
 
 import DiscoverEmptyStateImage from '../../../../assets/icons/thee-dots.png'
 
-const DiscoverEmptyState = ({ isLocationEnabled }: DiscoverEmptyStateProps) => {
+const DiscoverEmptyState = ({
+  isLocationEnabled,
+  onPreferencePopup,
+}: DiscoverEmptyStateProps) => {
   return (
     <DiscoverEmptyStateConatainer>
       <DiscoverEmptyStateIcon source={DiscoverEmptyStateImage} />
@@ -31,7 +34,7 @@ const DiscoverEmptyState = ({ isLocationEnabled }: DiscoverEmptyStateProps) => {
         )}
       </DiscoverEmptyStateTexts>
 
-      <DiscoverEmptyStateButton onPress={() => console.log('press')}>
+      <DiscoverEmptyStateButton onPress={onPreferencePopup}>
         <DiscoverEmptyStateButtonText>
           Widen Preferences
         </DiscoverEmptyStateButtonText>
