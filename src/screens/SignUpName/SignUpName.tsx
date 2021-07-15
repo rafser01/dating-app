@@ -12,8 +12,12 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
 
   const handleNextPress = () => {
+    const fullName = name.split(' ').filter(item => item !== '')
+
     updateUserProfile({
-      first_name: name,
+      first_name: fullName[0],
+      last_name:
+        fullName.length > 1 ? fullName.slice(1, fullName.length).join(' ') : '',
     })
       .then(() => {
         navigation.navigate('SIGN_UP_BIRTHDAY_SCREEN')
