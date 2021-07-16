@@ -10,11 +10,29 @@ https://www.figma.com/file/bLQt0zwr5iBdc2jcqxGuVc/Pivot?node-id=0%3A498
 
 ### Setup:
 
+- Clone repository
+
 ```
-git clone
+git clone https://github.com/Come-Gather/gather-app.git
+```
+
+- Change directory
+
+```
 cd gather
+```
+
+- Install dependencies
+
+```
+yarn install
 yarn add expo-cli
-yarn && yarn start
+```
+
+- Run locally
+
+```
+yarn start
 ```
 
 Note: Use OTP in command line for verification code
