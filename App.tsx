@@ -68,21 +68,21 @@ const App = () => {
   return (
     <View onLayout={onLayoutRootView} style={{ flex: 1 }}>
       <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <ActionSheetProvider>
-        <ThemeProvider>
-          <AuthProvider>
-            <UserProvider>
-              <UserImageContext>
-                <PaperProvider theme={paperTheme}>
-                  <RootNavigator
-                    ref={navigationRef}
-                    initialState={initialNavigationState}
-                  />
-                </PaperProvider>
-              </UserImageContext>
-            </UserProvider>
-          </AuthProvider>
-        </ThemeProvider>
+        <ActionSheetProvider>
+          <ThemeProvider>
+            <AuthProvider>
+              <UserProvider>
+                <UserImageContext>
+                  <PaperProvider theme={paperTheme}>
+                    <RootNavigator
+                      ref={navigationRef}
+                      initialState={initialNavigationState}
+                    />
+                  </PaperProvider>
+                </UserImageContext>
+              </UserProvider>
+            </AuthProvider>
+          </ThemeProvider>
         </ActionSheetProvider>
       </SafeAreaProvider>
       <FlashMessage position="top" />

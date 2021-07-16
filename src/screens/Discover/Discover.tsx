@@ -3,6 +3,7 @@ import { View } from 'react-native'
 import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
 import TabHeader from '../../navigation/components/TabHeader'
+import { useUserContext } from '../../contexts/user/user.context'
 import { DiscoverPreference, DiscoverPreferenceIcon } from './Discover.styled'
 import PreferenceIcon from '../../assets/icons/preference.png'
 // import { DiscoverProps } from './Discover.props'
@@ -14,6 +15,8 @@ const DiscoverScreen = () => {
   const { user } = useAuthContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   const [visible, setVisible] = useState<boolean>(false)
+
+  const { getUserPreference, userPreference } = useUserContext()
 
   useEffect(() => {
     if (user) {
@@ -30,6 +33,11 @@ const DiscoverScreen = () => {
         )
       })()
     }
+    (async () => {
+      if (!userPreference) {
+        await getUserPreference()
+      }
+    })()
   }, [])
 
   const handlePreferencesPopup = () => {
@@ -53,8 +61,11 @@ const DiscoverScreen = () => {
         />
       </DiscoverContent>
       <PreferenceModal
+        userPreference={userPreference}
         visible={visible}
-        onHandleModal={() => setVisible(!visible)}
+        onHandleModal={() => {
+          setVisible(!visible)
+        }}
       />
     </View>
   )

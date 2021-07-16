@@ -1,2 +1,3 @@
 export const TOKEN_STORAGE = 'TOKEN'
 export const USER_STORAGE = 'USER'
+export const USER_PREFERENCE_STORAGE = 'USER_PREFERENCE'

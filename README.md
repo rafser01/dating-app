@@ -11,7 +11,7 @@ https://www.figma.com/file/bLQt0zwr5iBdc2jcqxGuVc/Pivot?node-id=0%3A498
 ### Setup:
 
 ```
-git clone 
+git clone
 cd gather
 yarn add expo-cli
 yarn && yarn start

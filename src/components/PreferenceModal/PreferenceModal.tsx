@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Portal } from 'react-native-paper'
+import { Divider, Portal } from 'react-native-paper'
 import { PreferenceModalProps } from './PreferenceModal.props'
 import {
   PREFERENCE_MODAL_MARGIN,
@@ -7,7 +7,6 @@ import {
   ModalPreferenceClose,
   ModalPreferenceCloseIcon,
   ModalPreferenceContentDivider,
-  ModalPreferenceDivider,
   ModalPreferenceHeader,
   ModalPreferenceLabel,
   ModalPreferenceSliderContainer,
@@ -15,12 +14,13 @@ import {
   ModalPreferenceSubtitle,
   ModalPreferenceTitle,
 } from './PreferenceModal.styled'
-import { View } from 'react-native'
+import { Alert, View } from 'react-native'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import MultiSlider, { LabelProps } from '@ptomasroos/react-native-multi-slider'
 import Slider from '@react-native-community/slider'
 import RemoveIcon from '../../assets/icons/remove.png'
 import { useTheme } from 'styled-components'
+import { useUserContext } from '../../contexts/user/user.context'
 import { useAuthContext } from '../../contexts/auth'
 
 const CustomLabelModal = ({
@@ -41,22 +41,77 @@ const CustomLabelModal = ({
   )
 }
 
-const PreferenceModal = ({ visible, onHandleModal }: PreferenceModalProps) => {
-  const [multiSliderValue, setMultiSliderValue] = useState<number[]>([24, 28])
-  const [maxDistance, setMaxDistance] = useState<number>(100)
-  const [minDistance, setMinDistance] = useState<number>(0)
-  const [distance, setDistance] = React.useState(50)
+const PreferenceModal = ({
+  visible,
+  userPreference,
+  onHandleModal,
+}: PreferenceModalProps) => {
   const theme = useTheme()
+  const { updateUserPreference } = useUserContext()
+  const [modalChange, setModalChange] = useState<boolean>(false)
+  const [multiSliderValue, setMultiSliderValue] = useState<number[]>([24, 28])
+  const [minAge, setMinAge] = useState<number>(18)
+  const [maxAge, setMaxAge] = useState<number>(40)
+  const [distance, setDistance] = React.useState(25)
   const { user } = useAuthContext()
-  const left = (distance * (SCREEN_WIDTH - 60)) / 100 - 30
-  const multiSliderValuesChange = (values: number[]) =>
-    setMultiSliderValue(values)
+  const left = (distance * (SCREEN_WIDTH - 60)) / 100 - 15
 
   useEffect(() => {
     if (user && user.age) {
       setMultiSliderValue([user.age - 4, user.age + 4])
     }
   }, [user])
+
+  const handleMultiSliderValuesChange = (values: number[]) =>
+    setMultiSliderValue(values)
+
+  const handleCloseModal = async () => {
+    if (modalChange) {
+      modifyPreferenceConfirmation()
+    } else {
+      setModalChange(false)
+      onHandleModal()
+    }
+  }
+
+  const modifyPreferenceConfirmation = () =>
+    Alert.alert(
+      'Confirmation',
+      'Do you want to save your settings?',
+      [
+        {
+          text: 'Cancel',
+          onPress: () => {
+            setModalChange(false)
+            onHandleModal()
+          },
+          style: 'cancel',
+        },
+        {
+          text: 'Continue',
+          onPress: async () => {
+            await updateUserPreference({
+              max_distance: distance,
+              min_age: multiSliderValue[0],
+              max_age: multiSliderValue[1],
+            })
+            setModalChange(false)
+            onHandleModal()
+          },
+        },
+      ],
+      { cancelable: false }
+    )
+
+  useEffect(() => {
+    if (userPreference) {
+      const { max_age, max_distance, min_age } = userPreference
+      setMultiSliderValue([min_age, max_age])
+      setMaxAge(maxAge)
+      setMinAge(minAge)
+      setDistance(max_distance)
+    }
+  }, [userPreference])
 
   return (
     <Portal>
@@ -68,11 +123,11 @@ const PreferenceModal = ({ visible, onHandleModal }: PreferenceModalProps) => {
         }}>
         <ModalPreferenceHeader>
           <ModalPreferenceTitle>Preferences</ModalPreferenceTitle>
-          <ModalPreferenceClose onPress={onHandleModal}>
+          <ModalPreferenceClose onPress={handleCloseModal}>
             <ModalPreferenceCloseIcon source={RemoveIcon} />
           </ModalPreferenceClose>
         </ModalPreferenceHeader>
-        <ModalPreferenceDivider />
+        <Divider />
 
         <ModalPreferenceSubtitle>Age range</ModalPreferenceSubtitle>
         <ModalPreferenceContentDivider style={{ marginBottom: 25 }} />
@@ -82,9 +137,12 @@ const PreferenceModal = ({ visible, onHandleModal }: PreferenceModalProps) => {
             backgroundColor: theme.colors.primary,
             borderColor: 'transparent',
           }}
-          onValuesChange={multiSliderValuesChange}
-          min={18}
-          max={80}
+          onValuesChange={(values: number[]) => {
+            setModalChange(true)
+            handleMultiSliderValuesChange(values)
+          }}
+          min={minAge}
+          max={maxAge}
           enableLabel={true}
           customLabel={CustomLabelModal}
           unselectedStyle={{
@@ -108,10 +166,14 @@ const PreferenceModal = ({ visible, onHandleModal }: PreferenceModalProps) => {
           </ModalPreferenceSliderTitle>
           <Slider
             thumbTintColor={theme.colors.primary}
-            minimumValue={minDistance}
-            onValueChange={setDistance}
+            minimumValue={0}
+            onValueChange={(value: number) => {
+              setModalChange(true)
+              setDistance(value)
+            }}
+            step={1}
             value={distance}
-            maximumValue={maxDistance}
+            maximumValue={100}
             minimumTrackTintColor={theme.colors.primary}
             maximumTrackTintColor={theme.colors.font}
           />
