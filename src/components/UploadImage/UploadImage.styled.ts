@@ -3,7 +3,8 @@ import styled from 'styled-components/native'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import Text from '../Text'
 
-const IMAGE_SIZE = SCREEN_WIDTH * 0.25
+const IMAGE_SIZE = SCREEN_WIDTH * 0.29
+
 export const UploadImageContainer = styled(View)`
   margin-top: 10px;
   flex-direction: row;
@@ -14,7 +15,7 @@ export const UploadImageContainer = styled(View)`
 export const UploadImageCard = styled(TouchableOpacity)<{
   loaded: boolean
 }>`
-  margin-top: 15px;
+  margin-top: 11px;
   width: ${IMAGE_SIZE}px;
   height: ${IMAGE_SIZE}px;
   ${({ loaded, theme }) =>
@@ -50,6 +51,6 @@ export const UploadImageRemoveAvatarContainer = styled(TouchableOpacity)`
 export const UploadImageRequiredMessage = styled(Text)`
   font-size: 18px;
   line-height: 50px;
-  color: #767676;
+  color: ${({ theme }) => theme.colors.paragraph};
   font-size: 16px;
 `

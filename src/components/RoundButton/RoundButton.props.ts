@@ -1,5 +1,5 @@
 import { ReactNode } from 'react'
-import { ImageSourcePropType, ViewProps } from 'react-native'
+import { ImageSourcePropType } from 'react-native'
 import { Colors } from '../../theme'
 
 export interface RoundButtonProps {

@@ -13,24 +13,37 @@ import {
   SignUpModeOptionTitle,
   SignUpModeOptionText,
   SignUpModeOptionCheck,
+  SignUpModeOptionTexts,
 } from './SignUpMode.style'
 import { theme } from '../../theme'
+import { useUserContext } from '../../contexts/user'
+import { MatchOption } from '../../types/api/match-option'
+import messageHandler from '../../utils/message-handler'
 
 const SignUpModeScreen = () => {
+  const { updateUserProfile, loadingUpdateUser } = useUserContext()
   const { setIsLoggedIn } = useAuthContext()
-  const [disabled, setDisabled] = useState(false)
-  const [option, setOption] = useState<'DATE' | 'FRIENDS'>()
-  const isDate = option === 'DATE'
+  const [option, setOption] = useState<MatchOption>()
   const isFriends = option === 'FRIENDS'
+  const isDate = option === 'DATE'
 
   const handleLogin = () => {
-    setIsLoggedIn(true)
+    updateUserProfile({
+      match_mode: option,
+    })
+      .then(() => {
+        setIsLoggedIn(true)
+      })
+      .catch(err => {
+        messageHandler.danger(err.message)
+      })
   }
 
   return (
     <SignUpTemplate
       title="Pick a mode"
-      disabled={disabled}
+      loading={loadingUpdateUser}
+      disabled={option === undefined}
       onNextPress={handleLogin}>
       <SignUpModeContainer>
         <SignUpModeSubtitle color="paragraph" size={16}>
@@ -39,12 +52,14 @@ const SignUpModeScreen = () => {
 
         <SignUpModeOptionContainer>
           <SignUpModeOption checked={isDate} onPress={() => setOption('DATE')}>
-            <SignUpModeOptionTitle size={20} checked={isDate}>
-              Date
-            </SignUpModeOptionTitle>
-            <SignUpModeOptionText checked={isDate}>
-              Spark something special
-            </SignUpModeOptionText>
+            <SignUpModeOptionTexts>
+              <SignUpModeOptionTitle checked={isDate}>
+                Date
+              </SignUpModeOptionTitle>
+              <SignUpModeOptionText checked={isDate}>
+                Spark something special
+              </SignUpModeOptionText>
+            </SignUpModeOptionTexts>
             <SignUpModeOptionCheck checked={isDate}>
               <IconButton
                 icon="check"
@@ -56,12 +71,14 @@ const SignUpModeScreen = () => {
           <SignUpModeOption
             checked={isFriends}
             onPress={() => setOption('FRIENDS')}>
-            <SignUpModeOptionTitle size={20} checked={isFriends}>
-              Friends
-            </SignUpModeOptionTitle>
-            <SignUpModeOptionText checked={isFriends}>
-              Make new friends at every stage of life
-            </SignUpModeOptionText>
+            <SignUpModeOptionTexts>
+              <SignUpModeOptionTitle size={20} checked={isFriends}>
+                Friends
+              </SignUpModeOptionTitle>
+              <SignUpModeOptionText checked={isFriends}>
+                Make new friends at every stage of life
+              </SignUpModeOptionText>
+            </SignUpModeOptionTexts>
             <SignUpModeOptionCheck checked={isFriends}>
               <IconButton
                 icon="check"

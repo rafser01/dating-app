@@ -9,5 +9,7 @@ export const palette: Palette = {
   background: 'white',
   font: '#000000',
   paragraph: '#939393',
-  disabled: '#B4B4B4'
+  bold: '#545454',
+  disabled: '#B4B4B4',
+  white: '#ffffff'
 }

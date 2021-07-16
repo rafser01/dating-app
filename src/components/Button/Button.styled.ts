@@ -1,5 +1,4 @@
 import styled, { css, ThemeProps } from "styled-components/native";
-import { Pressable } from 'react-native'
 import { margin } from "../Margin/Margin";
 import { ButtonVariant } from "./Button.props";
 import { FlattenInterpolation } from "styled-components";
@@ -25,7 +24,7 @@ const containerStyles: Record<ButtonVariant, FlattenInterpolation<ContainerProps
   'text': textStyle
 }
 
-export const ButtonContainer = styled(Pressable)<ContainerProps>`
+export const ButtonContainer = styled.TouchableOpacity<ContainerProps>`
   ${margin}
   background-color: ${({ theme }) => theme.colors.primary};
   height: 44px;

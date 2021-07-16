@@ -1,3 +1,5 @@
+import { MatchOption } from "../types/api/match-option";
+
 export type User = {
   id: string
   mobile_number: string
@@ -22,7 +24,7 @@ export type User = {
   latitude?: null | string
   location?: null | string
   longitude?: null | string
-  match_mode?: null | string
+  match_mode?: null | MatchOption
   occupation?: null | string
   politics?: null | string
   religion?: null | string

@@ -1,51 +1,52 @@
-import { View } from "react-native"
-import styled from "styled-components/native"
+import styled from 'styled-components/native'
 import Text from '../../components/Text'
+
+type CheckedProps = {
+  checked: boolean
+}
 
 export const SignUpModeContainer = styled.View``
 
 export const SignUpModeSubtitle = styled(Text)`
-    font-weight: 400;
-    color: #414141;
+  color: #414141;
 `
 
 export const SignUpModeOptionContainer = styled.View`
-    margin-top: 40px;
+  margin-top: 40px;
 `
 
-export const SignUpModeOption = styled.TouchableOpacity<{checked: boolean}>`
-    position: relative;
-    background: ${({checked}) => checked ? ({ theme }) => theme.colors.primary : '#eeeeee'};
-    padding: 10px 0px 20px 0px;
-    margin: 10px 0px;
-    border-radius: 10px;
-    padding-left: 20px;
+export const SignUpModeOption = styled.TouchableOpacity<CheckedProps>`
+  background: ${({ checked, theme }) => checked ? theme.colors.primary : theme.colors.divider};
+  margin: 10px 0px;
+  border-radius: 10px;
+  padding-left: 15px;
+  flex-direction: row;
+  align-items: center;
+  padding-top: 20px;
+  padding-bottom: 20px;
 `
 
-export const SignUpModeOptionTitle = styled(Text)<{checked: boolean}>`
-    font-weight: 400;
-    letter-spacing: -0.36px;
-    color: ${({checked}) => checked ? '#ffffff' : '#545454'};
+export const SignUpModeOptionTexts = styled.View`
+  flex: 1;
 `
 
-export const SignUpModeOptionText = styled(Text)<{checked: boolean}>`
-    font-weight: 400;
-    letter-spacing: -0.23px;
-    padding-right: 20px;
-    color: ${({checked}) => checked ? '#ffffff' : '#545454'};
+export const SignUpModeOptionTitle = styled(Text) <CheckedProps>`
+  font-size: 20px;
+  line-height: 20px;
+  color: ${({ checked, theme }) => checked ? theme.colors.white : theme.colors.bold};
 `
-export const SignUpModeOptionCheck = styled(View)<{checked: boolean}>`
-    position: absolute;
-    background: ${({checked}) => checked ? '#ffffff' : 'transparent'};
-    overflow: hidden;
-    border-width: 2px;
-    border-radius: 20px;
-    right: 10px;
-    border-color: ${({checked}) => checked ? ({ theme }) => theme.colors.primary : '#d5d5d5'};
-    right: 10px;
-    top: 20px;
-    width: 35px;
-    height: 35px;
-    justify-content: center;
-    align-items: center;
+
+export const SignUpModeOptionText = styled(Text) <CheckedProps>`
+  color: ${({ checked, theme }) => checked ? theme.colors.white : theme.colors.bold};
+`
+export const SignUpModeOptionCheck = styled.View<CheckedProps>`
+  background-color: ${({ checked, theme }) => checked ? theme.colors.white : 'transparent'};
+  border-color: ${({ checked, theme }) => checked ? theme.colors.primary : '#D5D5D5'};
+  border-width: 2px;
+  border-radius: 20px;
+  justify-content: center;
+  align-items: center;
+  margin-right: 10px;
+  width: 37.5px;
+  height: 37.5px;
 `

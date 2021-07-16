@@ -14,7 +14,9 @@ const COLORS = [
   'background',
   'font',
   'paragraph',
-  'disabled'
+  'disabled',
+  'bold',
+  'white'
 ]
 export type Colors = typeof COLORS[number]
 export function isColor(key: string): key is Colors {
