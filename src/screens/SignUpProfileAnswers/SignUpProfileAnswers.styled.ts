@@ -13,16 +13,6 @@ export const SignUpProfileAnswersRow = styled.View<{valid: boolean}>`
     border-color: ${({ theme }) => theme.colors.disabled};;
 `
 
-export const SignUpProfileAnswersRowText = styled.Text<{isItalic: boolean}>`
-    font-style: ${({isItalic}) => isItalic ? 'italic' : 'normal'};
-    color: ${({isItalic}) => isItalic ? theme.colors.disabled : theme.colors.font};
-`
-
-export const SignUpProfileAnswersText = styled.Text<{isItalic: boolean}>`
-    font-style: ${({isItalic}) => isItalic ? 'italic' : 'normal'};
-    color: ${({ theme }) => theme.colors.disabled};;
-`
-
 export const SignUpProfileAnswersRowButtonRound = styled.TouchableOpacity<{valid: boolean}>`
     position: absolute;
     right: -5px;
@@ -45,7 +35,7 @@ export const SignUpProfileAnswersModalContainer = styled.View``
 export const SignUpProfileAnswersModalHeader = styled.View`
     position: relative;
     padding: 10px;
-    border-bottom-color: ${({ theme }) => theme.colors.disabled};;
+    border-bottom-color: ${({ theme }) => theme.colors.disabled};
     border-bottom-width: 1px;
 `
 

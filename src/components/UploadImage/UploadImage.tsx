@@ -6,6 +6,7 @@ import {
   UploadImageAvatar,
   UploadImageRemoveAvatarContainer,
   UploadImageRemoveIcon,
+  UploadImagePromptContainer,
   UploadImageRequiredMessage,
 } from './UploadImage.styled'
 import * as ImagePicker from 'expo-image-picker'
@@ -19,8 +20,14 @@ import RemoveIcon from '../../assets/icons/remove.png'
 import { IconButton } from 'react-native-paper'
 import { useTheme } from 'styled-components'
 import { UploadImageType } from '../../types/upload-image'
+import Text from '../Text'
 
-const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
+const UploadImage = ({
+  qty,
+  onLoaded,
+  showRequired = true,
+  showPrompt = false,
+}: UploadImageProps) => {
   const theme = useTheme()
   const [image, setImage] = useState<UploadImageType[] | null>(null)
   const imagesRender = useMemo(() => [...Array(qty).keys()], [qty])
@@ -87,7 +94,7 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
   return (
     <View>
       <UploadImageContainer>
-        {imagesRender.map(id => {
+        {imagesRender.map((id, index) => {
           return (
             <UploadImageCard
               onPress={() => pickImage(id)}
@@ -115,6 +122,23 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
                     onPress={() => handleRemove(id)}>
                     <UploadImageRemoveIcon source={RemoveIcon} />
                   </UploadImageRemoveAvatarContainer>
+                  {showPrompt && index === imagesRender.length - 1 && (
+                    <UploadImagePromptContainer>
+                      <IconButton
+                        icon="check"
+                        color="#ffffff"
+                        size={12}
+                        style={{ justifyContent: 'center' }}
+                      />
+                      <Text
+                        size={12}
+                        color="#ffffff"
+                        weight="bold"
+                        style={{ paddingRight: 15 }}>
+                        Prompt
+                      </Text>
+                    </UploadImagePromptContainer>
+                  )}
                 </>
               ) : (
                 <IconButton
@@ -127,7 +151,9 @@ const UploadImage = ({ qty, onLoaded }: UploadImageProps) => {
           )
         })}
       </UploadImageContainer>
-      <UploadImageRequiredMessage>{qty} required</UploadImageRequiredMessage>
+      {showRequired && (
+        <UploadImageRequiredMessage>{qty} required</UploadImageRequiredMessage>
+      )}
     </View>
   )
 }

@@ -5,11 +5,11 @@ export const SettingsContainer = styled.View`
     flex-direction: column;
     flex:1;
 `
-export const SettingsContainerItem = styled.View`
+export const SettingsContainerItem = styled.TouchableOpacity`
     flex-direction: row;
     justify-content: space-between;
     border-bottom-width: 2px;
-    border-color: #d8d8d8;
+    border-color: ${({theme}) => theme.colors.divider};
     padding: 10px 0px;
     align-items: center;
 `

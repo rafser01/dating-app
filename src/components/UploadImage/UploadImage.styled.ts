@@ -19,15 +19,24 @@ export const UploadImageCard = styled(TouchableOpacity)<{
   width: ${IMAGE_SIZE}px;
   height: ${IMAGE_SIZE}px;
   ${({ loaded, theme }) =>
-    !loaded && `border: dashed 2px ${theme.colors.disabled};`}
+    !loaded && `border: dashed 2px ${theme.colors.divider};`}
   border-radius: 20px;
   align-items: center;
   justify-content: center;
 `
-
 export const UploadImageRemoveIcon = styled(Image)`
   width: 12px;
   height: 12px;
+`
+
+export const UploadImagePromptContainer = styled.View`
+  position: absolute;
+  top: 70px;
+  left: 5px;
+  background-color: #1a1d15d6;
+  border-radius: 10px;
+  flex-direction: row;
+  align-items: center;
 `
 
 export const UploadImageAvatar = styled(Image)`
