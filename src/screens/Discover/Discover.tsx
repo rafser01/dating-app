@@ -10,6 +10,7 @@ import PreferenceIcon from '../../assets/icons/preference.png'
 import DiscoverEmptyState from './components/DiscoverEmptyState'
 import { DiscoverContent } from './Discover.styled'
 import { useAuthContext } from '../../contexts/auth/auth.context'
+import { useRecommendationContext } from '../../contexts/recommendation'
 
 const DiscoverScreen = () => {
   const { user } = useAuthContext()
@@ -17,6 +18,8 @@ const DiscoverScreen = () => {
   const [visible, setVisible] = useState<boolean>(false)
 
   const { getUserPreference, userPreference } = useUserContext()
+  const { userRecommendations, getUserRecommendations } =
+    useRecommendationContext()
 
   useEffect(() => {
     if (user) {
@@ -36,6 +39,11 @@ const DiscoverScreen = () => {
     (async () => {
       if (!userPreference) {
         await getUserPreference()
+      }
+    })()
+    ;(async () => {
+      if (!userRecommendations) {
+        await getUserRecommendations()
       }
     })()
   }, [])

@@ -24,6 +24,8 @@ import { useFonts } from 'expo-font'
 import FlashMessage from 'react-native-flash-message'
 import { UserProvider } from './src/contexts/user/user.context'
 import { UserImageContext } from './src/contexts/user-image'
+import { RecommendationProvider } from './src/contexts/recommendation'
+import { GradeProvider } from './src/contexts/grade'
 
 enableScreens()
 
@@ -72,14 +74,18 @@ const App = () => {
           <ThemeProvider>
             <AuthProvider>
               <UserProvider>
-                <UserImageContext>
-                  <PaperProvider theme={paperTheme}>
-                    <RootNavigator
-                      ref={navigationRef}
-                      initialState={initialNavigationState}
-                    />
-                  </PaperProvider>
-                </UserImageContext>
+                <RecommendationProvider>
+                  <GradeProvider>
+                    <UserImageContext>
+                      <PaperProvider theme={paperTheme}>
+                        <RootNavigator
+                          ref={navigationRef}
+                          initialState={initialNavigationState}
+                        />
+                      </PaperProvider>
+                    </UserImageContext>
+                  </GradeProvider>
+                </RecommendationProvider>
               </UserProvider>
             </AuthProvider>
           </ThemeProvider>
