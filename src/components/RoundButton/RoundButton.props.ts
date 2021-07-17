@@ -1,8 +1,8 @@
 import { ReactNode } from 'react'
-import { ImageSourcePropType } from 'react-native'
+import { ImageSourcePropType, TouchableOpacityProps } from 'react-native'
 import { Colors } from '../../theme'
 
-export interface RoundButtonProps {
+export interface RoundButtonProps extends TouchableOpacityProps {
   children?: ReactNode
   icon?: string
   iconColor?: string | Colors

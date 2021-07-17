@@ -7,24 +7,15 @@ import Text from '../Text'
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
 const QUESTION_FONT_SIZE = SCREEN_WIDTH * 0.0375
 const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0675
+const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
 
 export const ProfileAnswerCardContainer = styled.View`
   border-radius: 8px;
   background-color: ${({ theme }) => theme.colors.background};
+  width: ${CONTAINER_WIDTH}px;
+  margin-top: 15px;
   padding-horizontal: ${PADDING_CONTAINER}px;
   padding-vertical: ${PADDING_CONTAINER * 2}px;
-
-  ${() =>
-    Platform.OS === 'ios'
-      ? `
-        shadowColor: '#000',
-        shadowRadius: 2,
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.16,
-    `
-      : `
-        elevation: 8;
-    `}
 `
 export const ProfileAnswerCardQuestion = styled(Text).attrs(() => ({
   size: QUESTION_FONT_SIZE,

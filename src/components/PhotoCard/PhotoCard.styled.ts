@@ -4,6 +4,7 @@ import { SCREEN_WIDTH } from '../../constants/layout'
 const IMAGE_SIZE = SCREEN_WIDTH * 0.9
 
 export const PhotoCardContainer = styled.View`
+  margin-top: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
