@@ -2,7 +2,7 @@
   "expo": {
     "name": "come-gather",
     "slug": "come-gather",
-    "version": "2.0.2",
+    "version": "2.0.3",
     "platforms": [
       "ios",
       "android"
@@ -44,7 +44,7 @@
       },
       "package": "com.bauhauslabs.koin",
       "permissions": [],
-      "versionCode": 82,
+      "versionCode": 83,
       "icon": "./src/assets/icons/app-icon.png",
       "intentFilters": [
         {
