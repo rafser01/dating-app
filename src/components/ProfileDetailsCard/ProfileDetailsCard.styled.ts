@@ -29,7 +29,7 @@ export const ProfileDetailsContent = styled.View`
 `
 export const ProfileDetailsVerticalDivider = styled.View`
   height: 38px;
-  width: 1.2;
+  width: 1.2px;
   background-color: ${({ theme }) => theme.colors.divider};
 `
 

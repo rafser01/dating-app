@@ -21,6 +21,7 @@ import DislikeIcon from '../../assets/icons/dislike.png'
 import { useAuthContext } from '../../contexts/auth'
 import { UserProfile } from '../../models/user-profile.model'
 import { useRecommendationContext } from '../../contexts/recommendation'
+import { useUserContext } from '../../contexts/user'
 
 const mockUserList: UserProfile[] = [
   {
