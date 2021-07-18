@@ -1,20 +1,34 @@
 import React, { useState } from 'react'
 import { SafeAreaView } from 'react-native'
-import {
-  SettingsEditPofileHeader,
-  SettingsEditPofileContent,
-  SettingsEditPofileModalHeaderButton,
-} from './SettingsEditPofile.styled'
-import { SettingsEditPofileProps } from './SettingsEditPofile.props'
-import Text from '../../../../components/Text'
-import { theme } from '../../../../theme'
-import UploadImage from '../../../../components/UploadImage'
-import { Answer } from '../../../../models/answer.model'
-import ProfileAnswers from '../../../../components/ProfileAnswers'
-import { UploadImageType } from '../../../../types/upload-image'
+import Text from '../../../components/Text'
+import { theme } from '../../../theme'
+import UploadImage from '../../../components/UploadImage'
+import { Answer } from '../../../models/answer.model'
+import ProfileAnswers from '../../../components/ProfileAnswers'
+import { UploadImageType } from '../../../types/upload-image'
 import { Divider } from 'react-native-paper'
-import { useAuthContext } from '../../../../contexts/auth'
+import { useAuthContext } from '../../../contexts/auth'
 import { ScrollView } from 'react-native-gesture-handler'
+import styled from 'styled-components/native'
+import { useUserImageContext } from '../../../contexts/user-image'
+import Loader from '../../../components/Loader'
+
+const Header = styled.View`
+  position: relative;
+  padding: 10px 5px;
+`
+const Content = styled.View`
+  padding: 0px 20px;
+`
+
+const HeaderButton = styled.TouchableOpacity`
+  position: absolute;
+`
+
+interface Props {
+  onCancel: () => void
+  onDone: () => void
+}
 
 const initialAnswers: Answer[] = [
   {
@@ -37,60 +51,60 @@ const initialAnswers: Answer[] = [
   },
 ]
 
-const SettingsEditPofile = ({ onCancel, onDone }: SettingsEditPofileProps) => {
+const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
   const { user } = useAuthContext()
+  const { uploadImages, uploadImagesLoading, userImages, userImagesLoading } =
+    useUserImageContext()
   const [photos, setPhotos] = useState<UploadImageType[]>([])
   const [answers, setAnswers] = useState<Answer[]>([])
-  const [isPhotoValid, setIsPhotoValid] = useState<boolean>(false)
-  const [isAnswersValid, setIsAnswersValid] = useState<boolean>(false)
   const [showMessageInValid, setShowMessageInValid] = useState<boolean>(false)
 
-  const handlePhotos = (photos: UploadImageType[]) => {
-    setPhotos(photos)
-    setIsPhotoValid(photos.length === 6)
-  }
-
-  const handleAnswers = (answers: Answer[]) => {
-    setAnswers(answers)
-    setIsAnswersValid(answers.length === 3)
-  }
-
-  const handleDone = () => {
-    if (photos.length < 6 || answers.length < 3) {
+  const handleDone = async () => {
+    if (
+      photos.length < 6 &&
+      userImages.length === 0
+      // || answers.length < 3
+    ) {
       setShowMessageInValid(true)
       setInterval(() => {
         setShowMessageInValid(false)
       }, 5000)
     } else {
+      await uploadImages(photos.filter(photo => !photo.remote))
+      setPhotos([])
       onDone()
     }
   }
 
   return (
     <SafeAreaView>
-      <SettingsEditPofileHeader>
+      <Header>
         <Text size={20} align="center" weight="bold">
           {(user && user.first_name) || ''}
         </Text>
-        <SettingsEditPofileModalHeaderButton
+        <HeaderButton
           style={{ position: 'absolute', top: 15, left: 20 }}
           onPress={() => onCancel()}>
           <Text size={15} color="primary">
             Cancel
           </Text>
-        </SettingsEditPofileModalHeaderButton>
-        <SettingsEditPofileModalHeaderButton
+        </HeaderButton>
+        <HeaderButton
           disabled={false}
           style={{ position: 'absolute', top: 15, right: 20 }}
           onPress={() => handleDone()}>
-          <Text
-            size={15}
-            color="primary"
-            style={{ color: theme.colors.primary }}>
-            Done
-          </Text>
-        </SettingsEditPofileModalHeaderButton>
-      </SettingsEditPofileHeader>
+          {uploadImagesLoading || userImagesLoading ? (
+            <Loader />
+          ) : (
+            <Text
+              size={15}
+              color="primary"
+              style={{ color: theme.colors.primary }}>
+              Done
+            </Text>
+          )}
+        </HeaderButton>
+      </Header>
       <Text
         align="center"
         size={25}
@@ -102,7 +116,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: SettingsEditPofileProps) => {
       </Text>
       <Divider />
       <ScrollView>
-        <SettingsEditPofileContent style={{ marginBottom: 100 }}>
+        <Content style={{ marginBottom: 100 }}>
           {showMessageInValid && (
             <Text
               size={12}
@@ -126,14 +140,13 @@ const SettingsEditPofile = ({ onCancel, onDone }: SettingsEditPofileProps) => {
             }}>
             My Photos
           </Text>
-
           <UploadImage
             showPrompt={true}
             showRequired={false}
             qty={6}
-            onLoaded={handlePhotos}
+            onLoaded={setPhotos}
+            userImages={userImages}
           />
-
           <Text
             font="system"
             size={16}
@@ -144,13 +157,12 @@ const SettingsEditPofile = ({ onCancel, onDone }: SettingsEditPofileProps) => {
             }}>
             My Answers
           </Text>
-
           <ProfileAnswers
             showRequired={false}
             initialAnswers={initialAnswers}
-            onChangeAnswers={handleAnswers}
+            onChangeAnswers={setAnswers}
           />
-        </SettingsEditPofileContent>
+        </Content>
       </ScrollView>
     </SafeAreaView>
   )

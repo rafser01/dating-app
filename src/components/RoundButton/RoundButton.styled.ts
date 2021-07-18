@@ -2,11 +2,7 @@ import styled from 'styled-components/native'
 import { Colors, isColor } from '../../theme'
 import { IconButton } from 'react-native-paper'
 
-export const RoundButtonContainer = styled.TouchableOpacity<{
-  backgroundColor: Colors | string
-  size: number
-  shadowBackground: boolean
-}>`
+export const RoundButtonContainer = styled.TouchableOpacity<{ backgroundColor: Colors | string }>`
   background-color: ${({ backgroundColor, theme }) =>
     isColor(backgroundColor) ? theme.colors[backgroundColor] : backgroundColor};
   display: flex;
@@ -14,29 +10,21 @@ export const RoundButtonContainer = styled.TouchableOpacity<{
   align-items: center;
   align-self: flex-start;
   border-radius: 1000px;
-  ${({ shadowBackground }) =>
-    shadowBackground &&
-    `shadow-color: #000;
-  shadow-offset: { width: 0, height: 6 };
-  shadow-opacity: 0.2;
-  shadow-radius: 7px;
-  elevation: 12;`}
 `
-export const RoundButtonImgContent = styled.View<{
-  size: number
-}>`
+
+export const RoundButtonImgContent = styled.View<{ padding: number }>`
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: ${({ size }) => `${size * 0.375}px`};
+  padding: ${({ padding }) => padding}px;
 `
-export const RoundButtonImg = styled.Image<{
-  size: number
-}>`
+
+export const RoundButtonImg = styled.Image<{ size: number }>`
+  resize-mode: center;
   width: ${({ size }) => `${size}px`};
   height: ${({ size }) => `${size}px`};
-  resize-mode: center;
 `
+
 export const RoundButtonIcon = styled(IconButton).attrs(
   ({ theme, icon, color = 'white', size }) => ({
     icon: icon,

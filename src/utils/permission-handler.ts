@@ -1,5 +1,6 @@
 import * as Location from 'expo-location'
 import * as ImagePicker from 'expo-image-picker'
+import { Platform } from 'react-native'
 
 
 export class PermissionHandler {
@@ -10,8 +11,11 @@ export class PermissionHandler {
   }
 
   static requestMediaLibraryPermissionsAsync = async (): Promise<boolean> => {
-    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync()
-    return status === 'granted'
+    if (Platform.OS !== 'web') {
+      const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync()
+      return status === 'granted'
+    }
+    return false
   }
 
 }

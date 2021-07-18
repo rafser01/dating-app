@@ -9,11 +9,14 @@ import userImageService from '../../api/user-image'
 import { UploadImageType } from '../../types/upload-image'
 import { useState } from 'react'
 import { logger } from '../../utils/logger'
+import { UserImage } from '../../models'
 
 const [useUserImageContext, UserImageContextProvider] =
   createGenericContext<ImageUploadContextType>()
 
 const UserImageContext = ({ children }: ImageUploadProviderProps) => {
+  const [uploadImagesLoading, setUploadImagesLoading] = useState(false)
+  const [userImages, setUserImages] = useState<UserImage[]>([])
   const [generateUploadPresignedURL, { loading: presignedUrlLoading }] =
     useHttp(userImageService.generateUploadPresignedURL)
   const [s3PresignedUpload, { loading: s3PresignedUploadLoading }] = useHttp(
@@ -22,17 +25,20 @@ const UserImageContext = ({ children }: ImageUploadProviderProps) => {
   const [updateUserImage, { loading: updateUserImageLoading }] = useHttp(
     userImageService.updateUserImage
   )
-  const [uploadImagesLoading, setUploadImagesLoading] = useState(false)
+  const [getUserImagesRequest, { loading: userImagesLoading }] = useHttp<
+    UserImage[],
+    string | undefined
+  >(userImageService.getUserImages)
 
   const uploadImages = async (images: UploadImageType[]) => {
     setUploadImagesLoading(true)
-    const promises = images.map(async (image, i) => {
+    const promises = images.map(async image => {
       const contentType = `image/${image.uri.substr(
         image.uri.lastIndexOf('.') + 1
       )}`
       try {
         const body = {
-          order_index: String(i + 1),
+          order_index: String(image.orderIndex),
           content_type: contentType,
         }
         const data = await generateUploadPresignedURL(body)
@@ -42,14 +48,25 @@ const UserImageContext = ({ children }: ImageUploadProviderProps) => {
           file: image.uri,
         })
         await updateUserImage({ ...body, visible: true })
-        console.log(`Image-${i} uploaded`)
+        await getUserImages()
+        logger.info(`Image-${image.orderIndex}`, 'uploaded')
       } catch (err) {
-        logger.info(`Image: ${i} failed to upload: `, err)
+        logger.info(`Image-${image.orderIndex}`, 'failed to upload')
       }
     })
 
     await Promise.all(promises)
     setUploadImagesLoading(false)
+  }
+
+  const getUserImages = async (id?: string) => {
+    try {
+      const images = await getUserImagesRequest(id)
+      if (!id) setUserImages(images)
+      return images
+    } catch (err) {
+      logger.info('getUserImages', err)
+    }
   }
 
   return (
@@ -63,6 +80,9 @@ const UserImageContext = ({ children }: ImageUploadProviderProps) => {
         updateUserImageLoading,
         uploadImages,
         uploadImagesLoading,
+        getUserImages,
+        userImagesLoading,
+        userImages,
       }}>
       {children}
     </UserImageContextProvider>

@@ -1,6 +1,4 @@
 import React from 'react'
-import { GestureResponderEvent } from 'react-native'
-
 import { RoundButtonProps } from './RoundButton.props'
 import {
   RoundButtonContainer,
@@ -10,27 +8,40 @@ import {
 } from './RoundButton.styled'
 
 const RoundButton = ({
-  size = 70,
+  size = 15,
   backgroundColor = 'background',
   shadowBackground = false,
   image,
   icon,
   iconColor,
   children,
+  padding = 10,
   ...props
 }: RoundButtonProps) => {
   return (
     <RoundButtonContainer
       {...props}
       backgroundColor={backgroundColor}
-      size={size}
-      shadowBackground={shadowBackground}>
+      style={
+        shadowBackground
+          ? {
+              shadowColor: '#000',
+              shadowOffset: {
+                width: 0,
+                height: 1,
+              },
+              shadowOpacity: 0.125,
+              shadowRadius: 2.5,
+              elevation: 2,
+            }
+          : undefined
+      }>
       {children ? (
         children
       ) : (
         <>
           {image && (
-            <RoundButtonImgContent size={size}>
+            <RoundButtonImgContent padding={padding}>
               <RoundButtonImg source={image} size={size} />
             </RoundButtonImgContent>
           )}

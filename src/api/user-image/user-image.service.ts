@@ -2,6 +2,7 @@ import { UserImage } from '../../models'
 import { axios } from '../axios'
 import {
   GenerateUploadPresignedURLRequest,
+  GenerateUploadPresignedURLResponse,
   S3PresignedUploadRequest,
   UpdateUserImageRequest
 } from './user-image.types'
@@ -10,7 +11,7 @@ import * as FileSystem from 'expo-file-system'
 class UserImageService {
   url = '/user_images'
 
-  generateUploadPresignedURL = async (body: GenerateUploadPresignedURLRequest): Promise<UserImage> => {
+  generateUploadPresignedURL = async (body: GenerateUploadPresignedURLRequest): Promise<GenerateUploadPresignedURLResponse> => {
     const { data } = await axios.post(this.url, body)
     return data.data
   }
@@ -25,6 +26,11 @@ class UserImageService {
       httpMethod: 'PUT',
       headers: { 'Content-Type': contentType
     }})
+  }
+
+  getUserImages = async (id?: string): Promise<UserImage[]> => {
+    const { data } = await axios.get(`${this.url}${id? `?user_id=${id}` : ''}`)
+    return data.data
   }
 }
 

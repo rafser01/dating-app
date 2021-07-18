@@ -6,12 +6,9 @@ import {
   SettingsContainerItem,
   SettingsContainerItemIcon,
 } from './Settings.styled'
-// import { SettingsProps } from './Settings.props'
 import Text from '../../components/Text'
-import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 import EditIcon from '../../assets/icons/edit.png'
-import SettingIcon from '../../assets/icons/settings.png'
-import SettingsEditPofile from './components/SettingsEditPofile/SettingsEditPofile'
+import SettingsEditPofile from './components/SettingsEditPofile'
 
 const SettingsScreen = () => {
   const [showModalEditProfile, setShowModalEditProfile] =

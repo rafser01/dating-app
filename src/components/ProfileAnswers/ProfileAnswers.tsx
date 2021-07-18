@@ -8,7 +8,6 @@ import {
   ProfileAnswersRowButtonRound,
   ProfileAnswersModalHeader,
   ProfileAnswersModalHeaderButton,
-  ProfileAnswersModalHeaderButtonIcon,
   ProfileAnswersModalButtonEdit,
   ProfileAnswersModalButtonEditIcon,
   ProfileAnswersModalHeaderRow,
@@ -20,26 +19,27 @@ import {
 import Text from '../../components/Text'
 import { SafeAreaView, FlatList, Modal, View } from 'react-native'
 import EditPenIcon from '../../assets/icons/editPen.png'
-import RemoveIcon from '../../assets/icons/remove.png'
 import PlusWhiteIcon from '../../assets/icons/plus-white.png'
 import { ANSWER_MAX_LENGTH } from '../../constants/answer'
 import { useTheme } from '@react-navigation/native'
 import Divider from '../Divider'
+import RemoveIcon from '../RemoveIcon/RemoveIcon'
+import RoundButton from '../RoundButton'
 
 const data: Array<string> = [
-  'A Shower Thought i recently had',
+  'A Shower Thought I recently had',
   'A life goal of mine',
-  'A random fact i love is',
-  'A social cause i care about',
-  'All i ask is that you',
+  'A random fact I love is',
+  'A social cause I care about',
+  'All I ask is that you',
   'An overshare',
   'Believe it or not, I',
   'Best travel story',
-  "Biggest risk i've taken",
+  "Biggest risk I've taken",
   'Change my mind about',
   'Dating me is like',
   'Do you agree or disagree that',
-  "Don't hate me if i",
+  "Don't hate me if I",
   'Fact about me that surprises people',
   'First round is on me if',
   'Give me travel tips for',
@@ -146,28 +146,18 @@ const ProfileAnswers = ({
             {item.text !== '' ? item.text : 'And write your own answer'}
           </ProfileAnswersRowText>
           <ProfileAnswersRowButtonRound
-            valid={item.title !== '' && item.text !== ''}
-            style={{
-              shadowColor: '#000',
-              shadowOffset: {
-                width: 0,
-                height: 2,
-              },
-              shadowOpacity: 0.25,
-              shadowRadius: 3.84,
-
-              elevation: 3,
-              zIndex: 3,
-            }}
-            onPress={() =>
-              item.title !== '' && item.text !== ''
-                ? handleRemoveAnswer(item.id)
-                : handleAddAnswer(item.id)
-            }>
+            valid={item.title !== '' && item.text !== ''}>
             {item.title !== '' && item.text !== '' ? (
-              <ProfileAnswersModalHeaderButtonIcon source={RemoveIcon} />
+              <RemoveIcon onPress={() => handleRemoveAnswer(item.id)} />
             ) : (
-              <ProfileAnswersModalHeaderButtonIcon source={PlusWhiteIcon} />
+              <RoundButton
+                onPress={() => handleAddAnswer(item.id)}
+                shadowBackground
+                size={15}
+                padding={6.25}
+                image={PlusWhiteIcon}
+                backgroundColor="primary"
+              />
             )}
           </ProfileAnswersRowButtonRound>
         </ProfileAnswersRow>
@@ -188,10 +178,13 @@ const ProfileAnswers = ({
                 <Text align="center" size={20} weight="bold">
                   Select a Prompt
                 </Text>
-                <ProfileAnswersModalHeaderButton
-                  style={{ top: 18, right: 20 }}
-                  onPress={handleCloseModal}>
-                  <ProfileAnswersModalHeaderButtonIcon source={RemoveIcon} />
+                <ProfileAnswersModalHeaderButton style={{ top: 18, right: 20 }}>
+                  <RemoveIcon
+                    onPress={handleCloseModal}
+                    size={12}
+                    padding={0}
+                    shadowBackground={false}
+                  />
                 </ProfileAnswersModalHeaderButton>
               </ProfileAnswersModalHeader>
               <Divider />

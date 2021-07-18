@@ -1,4 +1,6 @@
 export interface UploadImageType {
-  id: number
+  id: string
   uri: string
+  orderIndex: number
+  remote?: boolean
 }

@@ -3,8 +3,8 @@ export interface UserImage {
   created_at: string
   id: string
   order_index: number
-  presigned_upload_url: string
   url: string
   user_id: string
   visible: boolean
+  // presigned_upload_url?: string
 }

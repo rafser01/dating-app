@@ -16,6 +16,9 @@ export type ImageUploadContextType = {
   updateUserImageLoading: boolean
   uploadImages: (images: UploadImageType[]) => Promise<void> 
   uploadImagesLoading: boolean
+  userImages: UserImage[]
+  getUserImages: () => Promise<UserImage[]>
+  userImagesLoading: boolean
 }
 
 export type ImageUploadProviderProps = {

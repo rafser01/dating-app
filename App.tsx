@@ -26,6 +26,7 @@ import { UserProvider } from './src/contexts/user/user.context'
 import { UserImageContext } from './src/contexts/user-image'
 import { RecommendationProvider } from './src/contexts/recommendation'
 import { GradeProvider } from './src/contexts/grade'
+import InitApp from './InitApp'
 
 enableScreens()
 
@@ -78,6 +79,7 @@ const App = () => {
                   <GradeProvider>
                     <UserImageContext>
                       <PaperProvider theme={paperTheme}>
+                        <InitApp />
                         <RootNavigator
                           ref={navigationRef}
                           initialState={initialNavigationState}
