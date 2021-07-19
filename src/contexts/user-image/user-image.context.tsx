@@ -66,6 +66,7 @@ const UserImageContext = ({ children }: ImageUploadProviderProps) => {
       return images
     } catch (err) {
       logger.info('getUserImages', err)
+      throw err
     }
   }
 

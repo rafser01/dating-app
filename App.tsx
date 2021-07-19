@@ -27,6 +27,7 @@ import { UserImageContext } from './src/contexts/user-image'
 import { RecommendationProvider } from './src/contexts/recommendation'
 import { GradeProvider } from './src/contexts/grade'
 import InitApp from './InitApp'
+import { UserQuoteContext } from './src/contexts/user-quote/user-quote.context'
 
 enableScreens()
 
@@ -78,13 +79,15 @@ const App = () => {
                 <RecommendationProvider>
                   <GradeProvider>
                     <UserImageContext>
-                      <PaperProvider theme={paperTheme}>
-                        <InitApp />
-                        <RootNavigator
-                          ref={navigationRef}
-                          initialState={initialNavigationState}
-                        />
-                      </PaperProvider>
+                      <UserQuoteContext>
+                        <PaperProvider theme={paperTheme}>
+                          <InitApp />
+                          <RootNavigator
+                            ref={navigationRef}
+                            initialState={initialNavigationState}
+                          />
+                        </PaperProvider>
+                      </UserQuoteContext>
                     </UserImageContext>
                   </GradeProvider>
                 </RecommendationProvider>
