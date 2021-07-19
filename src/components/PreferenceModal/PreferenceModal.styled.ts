@@ -1,6 +1,6 @@
 import styled from 'styled-components/native'
-import { Image, View } from 'react-native'
-import { Divider, Modal, Text } from 'react-native-paper'
+import { View } from 'react-native'
+import { Divider, Modal, Text, IconButton } from 'react-native-paper'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 
 export const PREFERENCE_MODAL_MARGIN = SCREEN_WIDTH * 0.1
@@ -15,20 +15,22 @@ export const ModalPreferenceHeader = styled(View)`
   justify-content: center;
   flex-direction: row;
   position: relative;
+  border-bottom-width: 1px;
+  border-bottom-color: ${({ theme }) => theme.colors.divider};
 `
 export const ModalPreferenceTitle = styled(Text)`
-  padding: 20px 0;
+  padding: 15px 0;
   font-size: 25px;
 `
-export const ModalPreferenceClose = styled.TouchableOpacity`
+export const ModalPreferenceCloseIcon = styled(IconButton).attrs({
+  icon: 'close',
+  color: 'black',
+  size: 24,
+})`
   position: absolute;
-  top: 20px;
+  top: 15px;
   right: 20px;
-`
-
-export const ModalPreferenceCloseIcon = styled(Image)`
-  width: 15px;
-  height: 15px;
+  align-self: flex-end;
 `
 
 export const ModalPreferenceDivider = styled(Divider)`

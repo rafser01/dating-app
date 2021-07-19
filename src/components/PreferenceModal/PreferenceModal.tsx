@@ -4,7 +4,6 @@ import { PreferenceModalProps } from './PreferenceModal.props'
 import {
   PREFERENCE_MODAL_MARGIN,
   ModalPreference,
-  ModalPreferenceClose,
   ModalPreferenceCloseIcon,
   ModalPreferenceContentDivider,
   ModalPreferenceHeader,
@@ -18,7 +17,6 @@ import { Alert, View } from 'react-native'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import MultiSlider, { LabelProps } from '@ptomasroos/react-native-multi-slider'
 import Slider from '@react-native-community/slider'
-import RemoveIcon from '../../assets/icons/remove.png'
 import { useTheme } from 'styled-components'
 import { useUserContext } from '../../contexts/user/user.context'
 import { useAuthContext } from '../../contexts/auth'
@@ -123,9 +121,7 @@ const PreferenceModal = ({
         }}>
         <ModalPreferenceHeader>
           <ModalPreferenceTitle>Preferences</ModalPreferenceTitle>
-          <ModalPreferenceClose onPress={handleCloseModal}>
-            <ModalPreferenceCloseIcon source={RemoveIcon} />
-          </ModalPreferenceClose>
+          <ModalPreferenceCloseIcon onPress={handleCloseModal} />
         </ModalPreferenceHeader>
         <Divider />
 
