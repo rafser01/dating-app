@@ -12,16 +12,16 @@ export const LandingSafeArea = styled(SafeAreaView)`
   flex: 1;
 `
 export const LandingTitle = styled(Title)`
-  margin-top: ${SCREEN_HEIGHT * 0.05}px;
+  margin-top: ${SCREEN_HEIGHT * 0.12}px;
   font-family: ${typography.aclonica};
   line-height: 65px;
-  font-size: 65px;
+  font-size: 55px;
   text-align: center;
 `
 
 export const LandingSubTitle = styled(Text)`
   text-align: center;
-  font-size: 17.5px;
+  font-size: 15.5px;
   margin-top: 7.5px;
 `
 
@@ -33,6 +33,7 @@ export const LandingActions = styled(View)`
 
 export const LandingPolicy = styled(Text)<{ underline?: boolean }>`
   color: white;
+  font-size: 12px;
   text-align: center;
   textDecorationLine: ${({ underline }) => underline? 'underline' : 'none'};
 `
