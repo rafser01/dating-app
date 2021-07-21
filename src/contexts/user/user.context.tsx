@@ -11,8 +11,6 @@ const [useUserContext, UserContextProvider] =
 
 const UserProvider = ({ children }: UserProviderProps) => {
   const [userPreference, setUserPreference] = useState<UserPreference>()
-  // const [userQuotes, setUserQuotes] = useState<Record<string, UserPreference>>()
-
   const [updateUserProfile, { loading: loadingUpdateUser }] = useHttp(
     userService.updateUserProfile
   )

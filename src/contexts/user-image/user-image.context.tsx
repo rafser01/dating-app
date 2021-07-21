@@ -10,13 +10,17 @@ import { UploadImageType } from '../../types/upload-image'
 import { useState } from 'react'
 import { logger } from '../../utils/logger'
 import { UserImage } from '../../models'
+import { useAuthContext } from '../auth'
 
 const [useUserImageContext, UserImageContextProvider] =
   createGenericContext<ImageUploadContextType>()
 
 const UserImageContext = ({ children }: ImageUploadProviderProps) => {
+  const { user } = useAuthContext()
   const [uploadImagesLoading, setUploadImagesLoading] = useState(false)
-  const [userImages, setUserImages] = useState<UserImage[]>([])
+  const [usersImages, setUsersImages] = useState<Record<string, UserImage[]>>(
+    {}
+  )
   const [generateUploadPresignedURL, { loading: presignedUrlLoading }] =
     useHttp(userImageService.generateUploadPresignedURL)
   const [s3PresignedUpload, { loading: s3PresignedUploadLoading }] = useHttp(
@@ -59,10 +63,15 @@ const UserImageContext = ({ children }: ImageUploadProviderProps) => {
     setUploadImagesLoading(false)
   }
 
-  const getUserImages = async (id?: string) => {
+  const getUserImages = async (_id?: string) => {
+    const id = _id ? _id : user ? user.id : undefined
     try {
       const images = await getUserImagesRequest(id)
-      if (!id) setUserImages(images)
+      if (id)
+        setUsersImages(usersImages => ({
+          ...usersImages,
+          [id]: images,
+        }))
       return images
     } catch (err) {
       logger.info('getUserImages', err)
@@ -83,11 +92,16 @@ const UserImageContext = ({ children }: ImageUploadProviderProps) => {
         uploadImagesLoading,
         getUserImages,
         userImagesLoading,
-        userImages,
+        usersImages,
       }}>
       {children}
     </UserImageContextProvider>
   )
+}
+
+export function useUserImages(id?: string) {
+  const { usersImages } = useUserImageContext()
+  return id && usersImages[id] ? usersImages[id] : []
 }
 
 export { useUserImageContext, UserImageContext }

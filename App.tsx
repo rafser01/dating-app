@@ -28,6 +28,7 @@ import { RecommendationProvider } from './src/contexts/recommendation'
 import { GradeProvider } from './src/contexts/grade'
 import InitApp from './InitApp'
 import { UserQuoteContext } from './src/contexts/user-quote/user-quote.context'
+import { PromptProvider } from './src/contexts/prompt'
 
 enableScreens()
 
@@ -75,23 +76,25 @@ const App = () => {
         <ActionSheetProvider>
           <ThemeProvider>
             <AuthProvider>
-              <UserProvider>
-                <RecommendationProvider>
-                  <GradeProvider>
-                    <UserImageContext>
-                      <UserQuoteContext>
-                        <PaperProvider theme={paperTheme}>
-                          <InitApp />
-                          <RootNavigator
-                            ref={navigationRef}
-                            initialState={initialNavigationState}
-                          />
-                        </PaperProvider>
-                      </UserQuoteContext>
-                    </UserImageContext>
-                  </GradeProvider>
-                </RecommendationProvider>
-              </UserProvider>
+              <PromptProvider>
+                <UserProvider>
+                  <RecommendationProvider>
+                    <GradeProvider>
+                      <UserImageContext>
+                        <UserQuoteContext>
+                          <PaperProvider theme={paperTheme}>
+                            <InitApp />
+                            <RootNavigator
+                              ref={navigationRef}
+                              initialState={initialNavigationState}
+                            />
+                          </PaperProvider>
+                        </UserQuoteContext>
+                      </UserImageContext>
+                    </GradeProvider>
+                  </RecommendationProvider>
+                </UserProvider>
+              </PromptProvider>
             </AuthProvider>
           </ThemeProvider>
         </ActionSheetProvider>

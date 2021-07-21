@@ -50,7 +50,8 @@ export function useHttp<T, B>(
         setResponse(null)
       }
       if (cb) cb({} as T, error as HttpError)
-      throw error
+      else throw error
+      return {} as T
     } finally {
       setLoading(false)      
     }

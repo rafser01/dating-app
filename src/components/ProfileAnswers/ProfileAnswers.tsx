@@ -1,262 +1,143 @@
 import React, { useEffect } from 'react'
 import { useState } from 'react'
-import { Answer } from '../../models/answer.model'
-import { ProfileAnswersProps } from './ProfileAnswers.props'
 import {
-  ProfileAnswersRow,
-  ProfileAnswersRowText,
-  ProfileAnswersRowButtonRound,
-  ProfileAnswersModalHeader,
-  ProfileAnswersModalHeaderButton,
-  ProfileAnswersModalButtonEdit,
-  ProfileAnswersModalButtonEditIcon,
-  ProfileAnswersModalHeaderRow,
-  ProfileAnswersModalBody,
-  ProfileAnswersModalBodyTextInput,
-  ProfileAnswersModalBodyTextArea,
-  ProfileAnswersModalBodyGroupInput,
-} from './ProfileAnswers.styled'
+  ProfileAnswersProps,
+  ProfileAnswersQuote,
+} from './ProfileAnswers.props'
 import Text from '../../components/Text'
-import { SafeAreaView, FlatList, Modal, View } from 'react-native'
-import EditPenIcon from '../../assets/icons/editPen.png'
-import PlusWhiteIcon from '../../assets/icons/plus-white.png'
-import { ANSWER_MAX_LENGTH } from '../../constants/answer'
-import { useTheme } from '@react-navigation/native'
-import Divider from '../Divider'
-import RemoveIcon from '../RemoveIcon/RemoveIcon'
-import RoundButton from '../RoundButton'
+import { SafeAreaView } from 'react-native'
+import { Prompt } from '../../models/prompt.model'
+import { useMemo } from 'react'
+import ProfileAnswersModal from './ProfileAnswersModal'
+import ProfileAnswer from './ProfileAnswer'
 
-const data: Array<string> = [
-  'A Shower Thought I recently had',
-  'A life goal of mine',
-  'A random fact I love is',
-  'A social cause I care about',
-  'All I ask is that you',
-  'An overshare',
-  'Believe it or not, I',
-  'Best travel story',
-  "Biggest risk I've taken",
-  'Change my mind about',
-  'Dating me is like',
-  'Do you agree or disagree that',
-  "Don't hate me if I",
-  'Fact about me that surprises people',
-  'First round is on me if',
-  'Give me travel tips for',
-]
+const emptyUserQuote = (orderIndex: number): ProfileAnswersQuote => ({
+  order_index: orderIndex,
+  quote: '',
+  prompt: null,
+  remote: false,
+})
 
 const ProfileAnswers = ({
   showRequired = true,
-  initialAnswers = [],
-  onChangeAnswers,
+  initialQuotes = [],
+  onUserQuotesChange,
+  quotesQuantity = 3,
 }: ProfileAnswersProps) => {
-  const theme = useTheme()
-  const [dataPrompt, setDataPrompt] = useState<Array<string>>(data)
+  const quotesToRender = useMemo(
+    () => [...Array(quotesQuantity).keys()].map(emptyUserQuote),
+    [quotesQuantity]
+  )
   const [showModal, setShowModal] = useState<boolean>(false)
-  const [answersRequired, setAnswersRequired] = useState<number | undefined>()
-  const [currentAnswer, setCurrentAnswer] = useState<Answer | undefined>()
-  const [answers, setAnswers] = useState<Answer[]>(initialAnswers)
+  const [currentOrderIndex, setCurrentOrderIndex] = useState<number | null>(
+    null
+  )
+  const [userQuotes, setUserQuotes] = useState<ProfileAnswersQuote[]>([])
 
   useEffect(() => {
-    if (onChangeAnswers) {
-      onChangeAnswers(
-        answers.filter(
-          answer => answer.required && answer.title !== '' && answer.text !== ''
+    const existingQuotes = initialQuotes.map(quote => ({
+      prompt: quote.prompt,
+      order_index: quote.order_index,
+      quote: quote.quote,
+      remote: true,
+    }))
+    setUserQuotes(
+      existingQuotes.length < quotesToRender.length
+        ? [
+            ...existingQuotes,
+            ...quotesToRender.slice(
+              existingQuotes.length,
+              quotesToRender.length
+            ),
+          ]
+        : existingQuotes
+    )
+  }, [initialQuotes])
+
+  const handleAddAnswer = (orderIndex: number) => {
+    setShowModal(true)
+    setCurrentOrderIndex(orderIndex)
+  }
+
+  const handleRemoveAnswer = (orderIndex: number) => {
+    setUserQuotes(
+      userQuotes.map(answer =>
+        answer.order_index === orderIndex ? emptyUserQuote(orderIndex) : answer
+      )
+    )
+  }
+
+  const handleSelectPrompt = (prompt: Prompt) => {
+    if (currentOrderIndex !== null) {
+      const answer = { ...userQuotes[currentOrderIndex], prompt }
+      setUserQuotes(
+        userQuotes.map(value =>
+          value.order_index === currentOrderIndex ? answer : value
         )
       )
     }
-    setAnswersRequired(answers.filter(answer => answer.required).length)
-  }, [answers])
+  }
 
-  const handleAddAnswer = (id: number) => {
-    const _answer: Answer | undefined = answers.find(answer => answer.id === id)
-    if (_answer) {
-      setCurrentAnswer(_answer)
-      setShowModal(true)
+  const handleAnswerTextChange = (text: string) => {
+    if (currentOrderIndex !== null) {
+      const answer = { ...userQuotes[currentOrderIndex], quote: text }
+      setUserQuotes(
+        userQuotes.map(value =>
+          value.order_index === currentOrderIndex ? answer : value
+        )
+      )
     }
-  }
-
-  const handleRemoveAnswer = (id: number) => {
-    const _answers: Answer[] = answers.map(answer => {
-      if (answer.id === id) return { ...answer, title: '', text: '' }
-      return answer
-    })
-    setAnswers(_answers.map(answer => answer))
-  }
-
-  const handleSeletedPrompt = (index: number) => {
-    if (dataPrompt[index] && currentAnswer) {
-      const _answers: Answer[] = answers.map(answer => {
-        if (answer.id === currentAnswer.id) {
-          answer.title = dataPrompt[index]
-          setCurrentAnswer({ ...answer, text: currentAnswer.text })
-        }
-        return answer
-      })
-      setAnswers(_answers.map(answer => answer))
-    }
-  }
-
-  const handleEditPrompt = () => {
-    if (currentAnswer) setCurrentAnswer({ ...currentAnswer, title: '' })
   }
 
   const handleDone = () => {
-    if (currentAnswer) {
-      const _answers: Answer[] = answers.map(answer => {
-        if (answer.id === currentAnswer.id) answer.text = currentAnswer.text
-        return answer
-      })
-      setAnswers(_answers.map(answer => answer))
-    }
-
-    setAnswers(answers.map(answer => answer))
     setShowModal(false)
-    setCurrentAnswer(undefined)
+    if (onUserQuotesChange)
+      onUserQuotesChange(
+        userQuotes
+          .filter(
+            userQuote =>
+              userQuote.quote !== '' && userQuote.prompt && !userQuote.remote
+          )
+          .map(userQuote => ({
+            prompt_id: userQuote.prompt ? userQuote.prompt.id : '',
+            quote: userQuote.quote,
+            order_index: userQuote.order_index,
+          }))
+      )
   }
 
   const handleCloseModal = () => {
-    if (currentAnswer && !(currentAnswer.title && currentAnswer.text)) {
-      const _answers: Answer[] = answers.map(answer => {
-        if (answer.id === currentAnswer.id)
-          return { ...answer, title: '', text: '' }
-        return answer
-      })
-      setAnswers(_answers.map(answer => answer))
-    }
+    if (currentOrderIndex !== null) handleRemoveAnswer(currentOrderIndex)
     setShowModal(false)
-    setCurrentAnswer(undefined)
   }
 
   return (
     <SafeAreaView>
-      {answers.map((item, key) => (
-        <ProfileAnswersRow
-          key={key}
-          valid={item.title !== '' && item.text !== ''}>
-          <ProfileAnswersRowText
-            font="system"
-            isItalic={item.title !== '' ? false : true}
-            valid={item.title !== ''}>
-            {item.title !== '' ? item.title : 'Select a Prompt'}
-          </ProfileAnswersRowText>
-          <ProfileAnswersRowText
-            font="system"
-            isItalic={item.title !== '' ? false : true}>
-            {item.text !== '' ? item.text : 'And write your own answer'}
-          </ProfileAnswersRowText>
-          <ProfileAnswersRowButtonRound
-            valid={item.title !== '' && item.text !== ''}>
-            {item.title !== '' && item.text !== '' ? (
-              <RemoveIcon onPress={() => handleRemoveAnswer(item.id)} />
-            ) : (
-              <RoundButton
-                onPress={() => handleAddAnswer(item.id)}
-                shadowBackground
-                size={15}
-                padding={6.25}
-                image={PlusWhiteIcon}
-                backgroundColor="primary"
-              />
-            )}
-          </ProfileAnswersRowButtonRound>
-        </ProfileAnswersRow>
+      {userQuotes.map((userQuote, i) => (
+        <ProfileAnswer
+          key={i}
+          onAddAnswer={handleAddAnswer}
+          onRemoveAnswer={handleRemoveAnswer}
+          quote={userQuote}
+        />
       ))}
-      {showRequired && answersRequired && (
+      {showRequired && (
         <Text
           color="paragraph"
           style={{
             marginLeft: 5,
-          }}>{`${answersRequired} required`}</Text>
+          }}>{`${quotesQuantity} required`}</Text>
       )}
-
-      <Modal animationType="slide" transparent={false} visible={showModal}>
-        <SafeAreaView>
-          {!(currentAnswer && currentAnswer.title) ? (
-            <View>
-              <ProfileAnswersModalHeader>
-                <Text align="center" size={20} weight="bold">
-                  Select a Prompt
-                </Text>
-                <ProfileAnswersModalHeaderButton style={{ top: 18, right: 20 }}>
-                  <RemoveIcon
-                    onPress={handleCloseModal}
-                    size={12}
-                    padding={0}
-                    shadowBackground={false}
-                  />
-                </ProfileAnswersModalHeaderButton>
-              </ProfileAnswersModalHeader>
-              <Divider />
-
-              <FlatList
-                data={dataPrompt}
-                keyExtractor={(item, index) => index.toString()}
-                renderItem={({ item, index }) => (
-                  <ProfileAnswersModalHeaderRow
-                    onPress={() => handleSeletedPrompt(index)}>
-                    <Text color="font">{item}</Text>
-                  </ProfileAnswersModalHeaderRow>
-                )}
-              />
-            </View>
-          ) : (
-            <View>
-              <ProfileAnswersModalHeader>
-                <Text align="center" size={20} weight="bold">
-                  Write Answer
-                </Text>
-                <ProfileAnswersModalHeaderButton
-                  style={{ position: 'absolute', top: 15, left: 20 }}
-                  onPress={handleCloseModal}>
-                  <Text size={15} weight="bold">
-                    Cancel
-                  </Text>
-                </ProfileAnswersModalHeaderButton>
-                <ProfileAnswersModalHeaderButton
-                  disabled={!currentAnswer.text}
-                  style={{ position: 'absolute', top: 15, right: 20 }}
-                  onPress={handleDone}>
-                  <Text
-                    size={15}
-                    weight="bold"
-                    color={currentAnswer.text ? 'font' : 'paragraph'}>
-                    Done
-                  </Text>
-                </ProfileAnswersModalHeaderButton>
-              </ProfileAnswersModalHeader>
-              <Divider />
-
-              <ProfileAnswersModalBody>
-                <ProfileAnswersModalBodyGroupInput>
-                  <ProfileAnswersModalBodyTextInput
-                    multiline
-                    editable={false}
-                    numberOfLines={1}
-                    defaultValue={currentAnswer.title}
-                  />
-                  <ProfileAnswersModalButtonEdit onPress={handleEditPrompt}>
-                    <ProfileAnswersModalButtonEditIcon source={EditPenIcon} />
-                  </ProfileAnswersModalButtonEdit>
-                </ProfileAnswersModalBodyGroupInput>
-                <ProfileAnswersModalBodyTextArea
-                  style={{ minHeight: 150 }}
-                  multiline
-                  numberOfLines={4}
-                  onChangeText={text =>
-                    setCurrentAnswer({ ...currentAnswer, text })
-                  }
-                  maxLength={160}
-                  defaultValue={currentAnswer.text}
-                />
-                <Text style={{ position: 'absolute', bottom: 30, right: 25 }}>
-                  {ANSWER_MAX_LENGTH - currentAnswer.text.length}
-                </Text>
-              </ProfileAnswersModalBody>
-            </View>
-          )}
-        </SafeAreaView>
-      </Modal>
+      <ProfileAnswersModal
+        onAnswerTextChange={handleAnswerTextChange}
+        onDone={handleDone}
+        onClose={handleCloseModal}
+        onSeletPrompt={handleSelectPrompt}
+        visible={showModal}
+        currentAnswer={
+          currentOrderIndex !== null ? userQuotes[currentOrderIndex] : null
+        }
+      />
     </SafeAreaView>
   )
 }
