@@ -7,6 +7,7 @@ import styled from 'styled-components/native'
 import HomeIcon from '../assets/icons/home.png'
 import MessagesIcon from '../assets/icons/messages.png'
 import UserIcon from '../assets/icons/user.png'
+import { MatchesNavigator } from './Matches.navigator'
 
 const Image = styled.Image<{ focused: boolean }>`
   width: 25px;
@@ -48,8 +49,8 @@ export const PrimaryNavigator = () => {
         }}
       />
       <Tab.Screen
-        name="MESSAGES_NAVIGATOR"
-        component={MessagesNavigator}
+        name="MATCHES_SCREEN"
+        component={MatchesNavigator}
         options={{
           tabBarIcon: ({ focused }) => (
             <Image source={MessagesIcon} focused={focused} />

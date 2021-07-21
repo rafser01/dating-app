@@ -12,10 +12,10 @@ import {
   ChatListTitle,
 } from './ChatList.styled'
 
-const ChatList = ({ chats }: ChatListProps) => {
+const ChatList = ({ chats, onSelected }: ChatListProps) => {
   return chats.map((chat: Message, index) => (
     <View key={`chat_${index}`}>
-      <ChatListContainer>
+      <ChatListContainer onPress={() => onSelected()}>
         <Avatar.Image
           size={60}
           source={{

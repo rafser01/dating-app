@@ -1,10 +1,10 @@
 import React from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 import ChatList from '../../components/ChatList'
 import { Message } from '../../models/message.model'
-// import { MatchesProps } from './Matches.props'
 
 import MatchesEmptyState from './components/MatchesEmptyState'
+import { MatchesProps } from './Matches.props'
 
 const mockChats: Message[] = [
   {
@@ -31,10 +31,17 @@ const mockChats: Message[] = [
   },
 ]
 
-const MatchesScreen = () => {
+const MatchesScreen = ({ navigation }: MatchesProps) => {
   return (
     <View>
-      {mockChats ? <ChatList chats={mockChats} /> : <MatchesEmptyState />}
+      {mockChats ? (
+        <ChatList
+          chats={mockChats}
+          onSelected={() => navigation.push('MESSAGES_NAVIGATOR')}
+        />
+      ) : (
+        <MatchesEmptyState />
+      )}
     </View>
   )
 }
