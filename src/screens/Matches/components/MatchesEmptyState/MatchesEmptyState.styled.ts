@@ -20,3 +20,9 @@ export const MatchesEmptyStateText = styled(Text).attrs(() => ({
   font-family: ${typography.alata};
   margin-bottom: ${SCREEN_WIDTH * 0.06125}px;
 `
+
+export const MatchesEmptyStateIcon = styled.Image`
+  width: 120px
+  height: 100px
+  margin: 15px
+`

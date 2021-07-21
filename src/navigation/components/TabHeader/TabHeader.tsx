@@ -37,7 +37,7 @@ const TabHeader = ({ title, iconProps, renderIcon }: TabHeaderProps) => {
           {renderIcon ? renderIcon : null}
         </TabHeaderIconContainer>
       )}
-      <Margin mt={shouldRenderIcon ? 2.5 : SCREEN_HEIGHT * 0.055} />
+      <Margin mt={SCREEN_HEIGHT * 0.055} />
       <TabHeaderTitle>{title}</TabHeaderTitle>
       <Divider mt={7.5} />
     </TabHeaderContainer>

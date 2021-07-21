@@ -49,8 +49,9 @@ const PreferenceModal = ({
   const [modalChange, setModalChange] = useState<boolean>(false)
   const [multiSliderValue, setMultiSliderValue] = useState<number[]>([24, 28])
   const [minAge, setMinAge] = useState<number>(18)
-  const [maxAge, setMaxAge] = useState<number>(80)
-  const [distance, setDistance] = React.useState(25)
+  const [maxAge, setMaxAge] = useState<number>(40)
+  const [distance, setDistance] = useState(25)
+
   const { user } = useAuthContext()
   const left = (distance * (SCREEN_WIDTH - 60)) / 100 - 15
 
@@ -80,8 +81,13 @@ const PreferenceModal = ({
         {
           text: 'Cancel',
           onPress: () => {
+            const { max_age, max_distance, min_age } = userPreference
             setModalChange(false)
             onHandleModal()
+            setMultiSliderValue([min_age, max_age])
+            setMaxAge(maxAge)
+            setMinAge(minAge)
+            setDistance(max_distance)
           },
           style: 'cancel',
         },
