@@ -38,10 +38,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
       {mockChats ? (
         <ChatList
           chats={mockChats}
-          onSelected={() => {
-            console.log('me ejecute')
-            navigation.push('MESSAGES_NAVIGATOR')
-          }}
+          onSelected={() => navigation.push('MESSAGES_NAVIGATOR')}
         />
       ) : (
         <MatchesEmptyState />
