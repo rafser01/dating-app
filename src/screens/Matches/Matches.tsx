@@ -1,12 +1,13 @@
 import React from 'react'
 import { View } from 'react-native'
 import ChatList from '../../components/ChatList'
-import { Message } from '../../models/message.model'
+import { Chat } from '../../models/message.model'
+// import { MatchesProps } from './Matches.props'
 
 import MatchesEmptyState from './components/MatchesEmptyState'
 import { MatchesProps } from './Matches.props'
 
-const mockChats: Message[] = [
+const mockChats: Chat[] = [
   {
     firstName: 'Amanda',
     lastName: 'Shepherd',
