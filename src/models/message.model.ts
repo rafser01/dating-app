@@ -1,4 +1,4 @@
-export type Message = {
+export type Chat = {
   firstName: string
   lastName: string
   read: boolean
