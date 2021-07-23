@@ -1,7 +1,6 @@
 import React from 'react'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { HomeNavigator } from './Home.navigator'
-import { MessagesNavigator } from './Messages.navigator'
 import { UserNavigator } from './User.navigator'
 import styled from 'styled-components/native'
 import HomeIcon from '../assets/icons/home.png'
@@ -17,7 +16,7 @@ const Image = styled.Image<{ focused: boolean }>`
 
 export type PrimaryParamList = {
   HOME_NAVIGATOR: undefined
-  MESSAGES_NAVIGATOR: undefined
+  MATCHES_NAVIGATOR: undefined
   USER_NAVIGATOR: undefined
 }
 
@@ -49,7 +48,7 @@ export const PrimaryNavigator = () => {
         }}
       />
       <Tab.Screen
-        name="MATCHES_SCREEN"
+        name="MATCHES_NAVIGATOR"
         component={MatchesNavigator}
         options={{
           tabBarIcon: ({ focused }) => (
