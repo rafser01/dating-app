@@ -16,14 +16,14 @@ const COLORS = [
   'paragraph',
   'disabled',
   'bold',
-  'white'
+  'white',
 ]
 export type Colors = typeof COLORS[number]
 export function isColor(key: string): key is Colors {
   return COLORS.includes(key as Colors)
 }
 
-export type Fonts = 'alata' | 'aclonica' | 'system'
+export type Fonts = 'alata' | 'aclonica' | 'system' | 'helvetica'
 export type Palette = Record<Colors, string>
 
 export type ColorTheme = {
