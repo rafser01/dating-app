@@ -1,16 +1,16 @@
 import React from 'react'
-import { View } from 'react-native'
+import { TouchableOpacity } from 'react-native'
 import { Chat } from '../../models/message.model'
 import MatchesEmptyState from '../../screens/Matches/components/MatchesEmptyState'
 import ChatItem from '../ChatItem/ChatItem'
 import { FlatListProps } from './FlatList.props'
 
-const FlatList = ({ chats }: FlatListProps) => {
+const FlatList = ({ chats, onSelected }: FlatListProps) => {
   return chats && chats.length > 0 ? (
     chats.map((chat: Chat, index) => (
-      <View key={`chat_${index}`}>
+      <TouchableOpacity key={`chat_${index}`} onPress={onSelected}>
         <ChatItem chat={chat} />
-      </View>
+      </TouchableOpacity>
     ))
   ) : (
     <MatchesEmptyState />
