@@ -20,19 +20,34 @@ export function MatchesNavigator() {
     <Stack.Navigator
       initialRouteName="MATCHES_SCREEN"
       headerMode="screen"
-      screenOptions={{
-        header: stack =>
-          stack.scene.route.name === 'MATCHES_SCREEN' ? (
-            <TabHeader title="Matches" />
-          ) : (
-            <MessageHeader onBack={() => stack.navigation.goBack()} />
+      // screenOptions={{
+      //   header: stack =>
+      //     stack.scene.route.name === 'MATCHES_SCREEN' ? (
+      //       <TabHeader title="Matches" />
+      //     ) : (
+      //       <MessageHeader onBack={() => stack.navigation.goBack()} />
+      //     ),
+      //   cardStyle: {
+      //     backgroundColor: palette.background,
+      //   },
+      // }}
+    >
+      <Stack.Screen
+        name="MATCHES_SCREEN"
+        component={MatchesScreen}
+        options={{
+          header: () => <TabHeader title="Matches" />,
+        }}
+      />
+      <Stack.Screen
+        name="MESSAGES_NAVIGATOR"
+        component={MessagesNavigator}
+        options={{
+          header: ({ navigation }) => (
+            <MessageHeader onBack={navigation.goBack} />
           ),
-        cardStyle: {
-          backgroundColor: palette.background,
-        },
-      }}>
-      <Stack.Screen name="MATCHES_SCREEN" component={MatchesScreen} />
-      <Stack.Screen name="MESSAGES_NAVIGATOR" component={MessagesNavigator} />
+        }}
+      />
     </Stack.Navigator>
   )
 }
