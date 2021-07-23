@@ -6,7 +6,8 @@ import { Image } from 'react-native'
 export const MessageHeaderContainer = styled.TouchableOpacity`
   flex-direction: row;
   background-color: ${({ theme }) => theme.colors.background};
-  padding-vertical: 20px;
+  padding-top: 20px;
+  padding-bottom: 5px;
   padding-horizontal: ${SCREEN_WIDTH * 0.035}px;
   align-items: center;
 `
