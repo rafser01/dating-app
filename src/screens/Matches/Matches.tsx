@@ -1,10 +1,8 @@
 import React from 'react'
-import { View, Text } from 'react-native'
-import ChatList from '../../components/ChatList'
+import { View } from 'react-native'
+import FlatList from '../../components/FlatList'
 import { Chat } from '../../models/message.model'
 // import { MatchesProps } from './Matches.props'
-
-import MatchesEmptyState from './components/MatchesEmptyState'
 
 const mockChats: Chat[] = [
   {
@@ -34,7 +32,7 @@ const mockChats: Chat[] = [
 const MatchesScreen = () => {
   return (
     <View>
-      {mockChats ? <ChatList chats={mockChats} /> : <MatchesEmptyState />}
+      <FlatList chats={mockChats} />
     </View>
   )
 }
