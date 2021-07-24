@@ -11,5 +11,7 @@ export const typography: Record<Fonts, string> = {
   alata: 'Alata-Regular',
   aclonica: 'Aclonica-Regular',
   system: 'System',
-  helvetica: 'HelveticaNeue-Bold',
+  helvetica: 'HelveticaNeue-Regular',
+  helveticaBold: 'HelveticaNeue-Bold',
+  helveticaItalic: 'HelveticaNeue-Italic',
 }

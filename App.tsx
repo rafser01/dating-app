@@ -37,7 +37,9 @@ const App = () => {
   const [fontsLoaded] = useFonts({
     'Aclonica-Regular': require('./src/assets/fonts/Aclonica-Regular.ttf'),
     'Alata-Regular': require('./src/assets/fonts/Alata-Regular.ttf'),
-    'HelveticaNeue-Regular': require('./src/assets/fonts/HelveticaNeue-Bold.ttf'),
+    'HelveticaNeue-Regular': require('./src/assets/fonts/HelveticaNeue-Regular.ttf'),
+    'HelveticaNeue-Bold': require('./src/assets/fonts/HelveticaNeue-Bold.ttf'),
+    'HelveticaNeue-Italic': require('./src/assets/fonts/HelveticaNeue-Italic.ttf'),
   })
   const [appIsReady, setAppIsReady] = useState(false)
   const navigationRef = useRef<NavigationContainerRef>(null)

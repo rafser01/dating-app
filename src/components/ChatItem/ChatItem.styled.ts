@@ -19,11 +19,10 @@ export const ChatItemTitle = styled(Text)<{ read: boolean }>`
 `
 
 export const ChatItemMessage = styled(Text)<{ read: boolean }>`
-  font-family: ${typography.helvetica};
+  font-family: HelveticaNeue-Bold;
   margin-top: 5px;
   color: ${({ read, theme }) =>
     read ? theme.colors.paragraph : theme.colors.font};
-    /* font-weight: bold; */
-    font-size: 15px;
+  font-size: 14px;
   font-weight: ${({ read }) => (read ? 'normal' : 'bold')};
 `
