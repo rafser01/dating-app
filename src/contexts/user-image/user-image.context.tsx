@@ -23,12 +23,14 @@ const UserImageContext = ({ children }: ImageUploadProviderProps) => {
   )
   const [generateUploadPresignedURL, { loading: presignedUrlLoading }] =
     useHttp(userImageService.generateUploadPresignedURL)
+
   const [s3PresignedUpload, { loading: s3PresignedUploadLoading }] = useHttp(
     userImageService.s3PresignedUpload
   )
   const [updateUserImage, { loading: updateUserImageLoading }] = useHttp(
     userImageService.updateUserImage
   )
+
   const [getUserImagesRequest, { loading: userImagesLoading }] = useHttp<
     UserImage[],
     string | undefined
