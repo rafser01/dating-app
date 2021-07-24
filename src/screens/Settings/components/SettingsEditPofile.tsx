@@ -19,6 +19,10 @@ import {
   useUserQuoteContext,
 } from '../../../contexts/user-quote/user-quote.context'
 import { UpsertUserQuoteRequest } from '../../../api/user-quote'
+import {
+  PHOTOS_QUANTITY,
+  REQUIRED_PHOTOS_QUANTITY,
+} from '../../../constants/photo'
 
 const Header = styled.View`
   position: relative;
@@ -134,7 +138,8 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
           <UploadImage
             showPrompt={true}
             showRequired={false}
-            qty={6}
+            qty={PHOTOS_QUANTITY}
+            required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={setPhotosToUpload}
             userImages={userImages}
           />
