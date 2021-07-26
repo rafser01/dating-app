@@ -17,7 +17,7 @@ const Image = styled.Image<{ focused: boolean }>`
 
 export type PrimaryParamList = {
   HOME_NAVIGATOR: undefined
-  MESSAGES_NAVIGATOR: undefined
+  MATCHES_NAVIGATOR: undefined
   USER_NAVIGATOR: undefined
 }
 
@@ -49,7 +49,7 @@ export const PrimaryNavigator = () => {
         }}
       />
       <Tab.Screen
-        name="MATCHES_SCREEN"
+        name="MATCHES_NAVIGATOR"
         component={MatchesNavigator}
         options={{
           tabBarIcon: ({ focused }) => (

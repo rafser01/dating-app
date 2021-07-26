@@ -1,9 +1,8 @@
 import styled from 'styled-components/native'
-import { View } from 'react-native'
+import { TouchableOpacity, View } from 'react-native'
 import Text from '../Text'
-import { typography } from '../../theme'
 
-export const ChatItemContainer = styled(View)`
+export const ChatItemContainer = styled(TouchableOpacity)`
   flex-direction: row;
   margin-left: 15px;
   margin-top: 15px;

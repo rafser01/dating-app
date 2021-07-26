@@ -10,10 +10,14 @@ import {
 import { ChatItemProps } from './ChatItem.props'
 import Divider from '../Divider'
 
-const ChatItem = ({ chat }: ChatItemProps) => {
+const ChatItem = ({ chat, onSelected }: ChatItemProps) => {
+  const handleSelected = () => {
+    onSelected()
+  }
+
   return (
     <View>
-      <ChatItemContainer>
+      <ChatItemContainer onPress={handleSelected}>
         <Avatar.Image
           size={60}
           source={{

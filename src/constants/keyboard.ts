@@ -1,0 +1,4 @@
+import { SCREEN_HEIGHT } from "./layout"
+
+export const KEYBOARD_OFFSET_BIG_SCREEN = SCREEN_HEIGHT * 0.07
+export const KEYBOARD_OFFSET_SMALL_SCREEN = SCREEN_HEIGHT * 0.05

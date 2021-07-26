@@ -6,13 +6,20 @@ import {
   MessageHeaderTitle,
 } from './MessageHeader.styled'
 import BackIcon from '../../../assets/icons/back.png'
+import { Chat } from '../../../models/chat.model'
 
 export interface MessageHeaderProps {
   onBack: () => void
+  params?: {
+    chat?: {
+      item: Chat
+    }
+  }
 }
 
-const MessageHeader = ({ onBack }: MessageHeaderProps) => {
-  const title = 'Amanda Shepherd'
+const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
+  const user = params && params.chat && params.chat.item
+  const title = user ? `${user.firstName} ${user.lastName}` : ''
 
   return (
     <SafeAreaView>

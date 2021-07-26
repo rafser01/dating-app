@@ -37,7 +37,16 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     <View>
       <FlatList
         data={mockChats}
-        renderItem={chat => <ChatItem chat={chat.item} />}
+        renderItem={chat => (
+          <ChatItem
+            chat={chat.item}
+            onSelected={() =>
+              navigation.push('MESSAGES_NAVIGATOR', {
+                chat,
+              })
+            }
+          />
+        )}
         keyExtractor={item => item.id}
       />
     </View>

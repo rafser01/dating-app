@@ -25,7 +25,10 @@ export function MatchesNavigator() {
           stack.scene.route.name === 'MATCHES_SCREEN' ? (
             <TabHeader title="Matches" />
           ) : (
-            <MessageHeader onBack={() => stack.navigation.goBack()} />
+            <MessageHeader
+              onBack={() => stack.navigation.goBack()}
+              params={stack.scene.route.params}
+            />
           ),
         cardStyle: {
           backgroundColor: palette.background,
