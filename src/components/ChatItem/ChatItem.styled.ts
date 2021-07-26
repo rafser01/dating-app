@@ -1,9 +1,8 @@
 import styled from 'styled-components/native'
-import { View } from 'react-native'
+import { TouchableOpacity, View } from 'react-native'
 import Text from '../Text'
-import { typography } from '../../theme'
 
-export const ChatItemContainer = styled(View)`
+export const ChatItemContainer = styled(TouchableOpacity)`
   flex-direction: row;
   margin-left: 15px;
   margin-top: 15px;
@@ -18,9 +17,11 @@ export const ChatItemTitle = styled(Text)<{ read: boolean }>`
   font-size: ${({ read }) => (read ? 18 : 20)}px;
 `
 
-export const ChatItemMessage = styled.Text<{ read: boolean }>`
+export const ChatItemMessage = styled(Text)<{ read: boolean }>`
+  font-family: HelveticaNeue-Bold;
   margin-top: 5px;
   color: ${({ read, theme }) =>
     read ? theme.colors.paragraph : theme.colors.font};
+  font-size: 14px;
   font-weight: ${({ read }) => (read ? 'normal' : 'bold')};
 `

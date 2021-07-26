@@ -4,7 +4,6 @@ export type User = {
   id: string
   mobile_number: string
   verified: boolean
-
   age?: null | number,
   birth_date?: null | string | Date,
   cannabis?: null | string | string

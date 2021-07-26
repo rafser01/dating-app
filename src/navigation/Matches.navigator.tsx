@@ -17,21 +17,7 @@ const Stack = createStackNavigator<MatchesParamList>()
 
 export function MatchesNavigator() {
   return (
-    <Stack.Navigator
-      initialRouteName="MATCHES_SCREEN"
-      headerMode="screen"
-      // screenOptions={{
-      //   header: stack =>
-      //     stack.scene.route.name === 'MATCHES_SCREEN' ? (
-      //       <TabHeader title="Matches" />
-      //     ) : (
-      //       <MessageHeader onBack={() => stack.navigation.goBack()} />
-      //     ),
-      //   cardStyle: {
-      //     backgroundColor: palette.background,
-      //   },
-      // }}
-    >
+    <Stack.Navigator initialRouteName="MATCHES_SCREEN" headerMode="screen">
       <Stack.Screen
         name="MATCHES_SCREEN"
         component={MatchesScreen}
@@ -43,8 +29,11 @@ export function MatchesNavigator() {
         name="MESSAGES_NAVIGATOR"
         component={MessagesNavigator}
         options={{
-          header: ({ navigation }) => (
-            <MessageHeader onBack={navigation.goBack} />
+          header: ({ navigation, scene }) => (
+            <MessageHeader
+              onBack={navigation.goBack}
+              params={scene.route.params}
+            />
           ),
         }}
       />

@@ -67,9 +67,9 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   }
 
   const handleNavigateEditNumber = () => {
-    navigation.navigate('SIGN_UP_PHONE_NUMBER_SCREEN')
-    setCode('')
     setRequestIdCode('')
+    setCode('')
+    navigation.navigate('SIGN_UP_PHONE_NUMBER_SCREEN')
   }
 
   const handleShowActionSheetWithOptions = () => {

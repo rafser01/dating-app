@@ -3,15 +3,26 @@ import { SafeAreaView } from 'react-native'
 import Text from '../../../components/Text'
 import { theme } from '../../../theme'
 import UploadImage from '../../../components/UploadImage'
-import { Answer } from '../../../models/answer.model'
 import ProfileAnswers from '../../../components/ProfileAnswers'
 import { UploadImageType } from '../../../types/upload-image'
 import { Divider } from 'react-native-paper'
 import { useAuthContext } from '../../../contexts/auth'
 import { ScrollView } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
-import { useUserImageContext } from '../../../contexts/user-image'
+import {
+  useUserImageContext,
+  useUserImages,
+} from '../../../contexts/user-image'
 import Loader from '../../../components/Loader'
+import {
+  useUserQuotes,
+  useUserQuoteContext,
+} from '../../../contexts/user-quote/user-quote.context'
+import { UpsertUserQuoteRequest } from '../../../api/user-quote'
+import {
+  PHOTOS_QUANTITY,
+  REQUIRED_PHOTOS_QUANTITY,
+} from '../../../constants/photo'
 
 const Header = styled.View`
   position: relative;
@@ -20,58 +31,40 @@ const Header = styled.View`
 const Content = styled.View`
   padding: 0px 20px;
 `
-
 const HeaderButton = styled.TouchableOpacity`
   position: absolute;
 `
-
 interface Props {
   onCancel: () => void
   onDone: () => void
 }
 
-const initialAnswers: Answer[] = [
-  {
-    id: 1,
-    title: '',
-    text: '',
-    required: true,
-  },
-  {
-    id: 2,
-    title: '',
-    text: '',
-    required: true,
-  },
-  {
-    id: 3,
-    title: '',
-    text: '',
-    required: true,
-  },
-]
-
 const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
   const { user } = useAuthContext()
-  const { uploadImages, uploadImagesLoading, userImages, userImagesLoading } =
-    useUserImageContext()
-  const [photos, setPhotos] = useState<UploadImageType[]>([])
-  const [answers, setAnswers] = useState<Answer[]>([])
   const [showMessageInValid, setShowMessageInValid] = useState<boolean>(false)
+  const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
+  const { uploadImages, uploadImagesLoading, userImagesLoading } =
+    useUserImageContext()
+  const userImages = useUserImages(user?.id)
+  const [userQuotesToUpdate, setUserQuotesToUpdate] = useState<
+    UpsertUserQuoteRequest[]
+  >([])
+  const userQuotes = useUserQuotes(user?.id)
+  const { upsertUserQuotes, loadingUpsertUserQuotes } = useUserQuoteContext()
 
   const handleDone = async () => {
     if (
-      photos.length < 6 &&
-      userImages.length === 0
-      // || answers.length < 3
+      (photosToUpload.length < 6 && userImages.length < 6) ||
+      (userQuotesToUpdate.length < 3 && userQuotes.length < 3)
     ) {
       setShowMessageInValid(true)
       setInterval(() => {
         setShowMessageInValid(false)
       }, 5000)
     } else {
-      await uploadImages(photos.filter(photo => !photo.remote))
-      setPhotos([])
+      await uploadImages(photosToUpload.filter(photo => !photo.remote))
+      // setPhotosToUpload([])
+      await upsertUserQuotes(userQuotesToUpdate)
       onDone()
     }
   }
@@ -84,7 +77,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
         </Text>
         <HeaderButton
           style={{ position: 'absolute', top: 15, left: 20 }}
-          onPress={() => onCancel()}>
+          onPress={onCancel}>
           <Text size={15} color="primary">
             Cancel
           </Text>
@@ -92,8 +85,10 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
         <HeaderButton
           disabled={false}
           style={{ position: 'absolute', top: 15, right: 20 }}
-          onPress={() => handleDone()}>
-          {uploadImagesLoading || userImagesLoading ? (
+          onPress={handleDone}>
+          {uploadImagesLoading ||
+          loadingUpsertUserQuotes ||
+          userImagesLoading ? (
             <Loader />
           ) : (
             <Text
@@ -143,8 +138,9 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
           <UploadImage
             showPrompt={true}
             showRequired={false}
-            qty={6}
-            onLoaded={setPhotos}
+            qty={PHOTOS_QUANTITY}
+            required={REQUIRED_PHOTOS_QUANTITY}
+            onLoaded={setPhotosToUpload}
             userImages={userImages}
           />
           <Text
@@ -159,8 +155,8 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
           </Text>
           <ProfileAnswers
             showRequired={false}
-            initialAnswers={initialAnswers}
-            onChangeAnswers={setAnswers}
+            initialQuotes={userQuotes}
+            onUserQuotesChange={setUserQuotesToUpdate}
           />
         </Content>
       </ScrollView>
