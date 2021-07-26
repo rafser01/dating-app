@@ -1,5 +1,5 @@
 import React from 'react'
-import { Platform } from 'react-native'
+import { Platform, View } from 'react-native'
 import { ProfileDetailsCardProps } from '.'
 import {
   ProfileDetailsCardContainer,
@@ -26,20 +26,25 @@ function ProfileDetailsCard({ age, location }: ProfileDetailsCardProps) {
           : { elevation: 8 }
       }>
       <ProfileDetailsContentContainer>
-        <ProfileDetailsContent>
-          <ProfileDetailsIcon source={AgeIcon} />
-          <ProfileDetailsText style={{ marginLeft: 10, marginRight: 10 }}>
-            {age}
-          </ProfileDetailsText>
-        </ProfileDetailsContent>
+        {age && (
+          <ProfileDetailsContent>
+            <ProfileDetailsIcon source={AgeIcon} />
+            <ProfileDetailsText style={{ marginLeft: 10, marginRight: 10 }}>
+              {age}
+            </ProfileDetailsText>
+          </ProfileDetailsContent>
+        )}
         <ProfileDetailsVerticalDivider />
-        <ProfileDetailsContent>
-          <ProfileDetailsIcon
-            source={LocationIcon}
-            style={{ marginLeft: 10, marginRight: 5, width: 20, height: 20 }}
-          />
-          <ProfileDetailsText>{location}</ProfileDetailsText>
-        </ProfileDetailsContent>
+
+        {location && (
+          <ProfileDetailsContent>
+            <ProfileDetailsIcon
+              source={LocationIcon}
+              style={{ marginLeft: 10, marginRight: 5, width: 20, height: 20 }}
+            />
+            <ProfileDetailsText>{location}</ProfileDetailsText>
+          </ProfileDetailsContent>
+        )}
       </ProfileDetailsContentContainer>
     </ProfileDetailsCardContainer>
   )

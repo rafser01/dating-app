@@ -1,12 +1,9 @@
 {
   "expo": {
-    "name": "come-gather",
-    "slug": "come-gather",
-    "version": "2.0.3",
-    "platforms": [
-      "ios",
-      "android"
-    ],
+    "name": "Gather",
+    "slug": "gather",
+    "version": "2.0.4",
+    "platforms": ["ios", "android"],
     "sdkVersion": "41.0.0",
     "orientation": "portrait",
     "icon": "./src/assets/icons/app-icon.png",
@@ -44,7 +41,7 @@
       },
       "package": "com.bauhauslabs.koin",
       "permissions": [],
-      "versionCode": 83,
+      "versionCode": 84,
       "icon": "./src/assets/icons/app-icon.png",
       "intentFilters": [
         {
@@ -54,10 +51,7 @@
               "scheme": "koin"
             }
           ],
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ]
+          "category": ["BROWSABLE", "DEFAULT"]
         }
       ]
     },

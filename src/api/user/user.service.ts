@@ -1,6 +1,6 @@
 import { User } from '../../models/user.model'
 import { axios } from '../axios'
-import {  UserUpdateRequest } from './user.types'
+import { UserProfileResponse, UserUpdateRequest } from './user.types'
 import { UserPreference } from '../../models/user-preference.model'
 
 class UserService {
@@ -20,7 +20,11 @@ class UserService {
     const res = await axios.post(`${this.url}/update_preferences`, body)
     return res.data.data
   }
-  
+
+  getUserProfile = async (userId: string): Promise<UserProfileResponse> => {
+    const res = await axios.get(`/users/${userId}/profile`)
+    return res.data.data
+  }
 }
 
 export default new UserService()
