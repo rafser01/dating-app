@@ -1,4 +1,4 @@
 export interface ProfileDetailsCardProps {
-  age: string
-  location: string
+  age?: number | null
+  location?: string | null
 }

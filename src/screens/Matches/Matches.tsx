@@ -1,11 +1,12 @@
 import React from 'react'
-import { View } from 'react-native'
-import FlatList from '../../components/FlatList'
-import { Chat } from '../../models/message.model'
+import { FlatList, View } from 'react-native'
+import ChatItem from '../../components/ChatItem/ChatItem'
+import { Chat } from '../../models/chat.model'
 import { MatchesProps } from './Matches.props'
 
 const mockChats: Chat[] = [
   {
+    id: '123qwe',
     firstName: 'Amanda',
     lastName: 'Shepherd',
     photo: 'https://media.resources.festicket.com/www/artists/alicia-keys.jpg',
@@ -13,6 +14,7 @@ const mockChats: Chat[] = [
     lastMessage: `How's your weekend going?`,
   },
   {
+    id: '123aasd1',
     firstName: 'Charlotte',
     lastName: '',
     photo:
@@ -20,6 +22,7 @@ const mockChats: Chat[] = [
     read: true,
   },
   {
+    id: '123dfg',
     firstName: 'Gabby',
     lastName: 'Bradshaw',
     photo:
@@ -33,8 +36,9 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   return (
     <View>
       <FlatList
-        chats={mockChats}
-        onSelected={() => navigation.push('MESSAGES_NAVIGATOR')}
+        data={mockChats}
+        renderItem={chat => <ChatItem chat={chat.item} />}
+        keyExtractor={item => item.id}
       />
     </View>
   )

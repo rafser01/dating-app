@@ -11,9 +11,14 @@ import { PermissionHandler } from '../../utils/permission-handler'
 import { useMemo } from 'react'
 import { UploadImageType } from '../../types/upload-image'
 import ImageCard from '../ImageCard/ImageCard'
+import {
+  PHOTOS_QUANTITY,
+  REQUIRED_PHOTOS_QUANTITY,
+} from '../../constants/photo'
 
 const UploadImage = ({
-  qty = 6,
+  qty = PHOTOS_QUANTITY,
+  required = REQUIRED_PHOTOS_QUANTITY,
   onLoaded,
   showRequired = true,
   showPrompt = false,
@@ -73,7 +78,9 @@ const UploadImage = ({
         ))}
       </UploadImageContainer>
       {showRequired && (
-        <UploadImageRequiredMessage>{qty} required</UploadImageRequiredMessage>
+        <UploadImageRequiredMessage>
+          {required} required
+        </UploadImageRequiredMessage>
       )}
     </View>
   )

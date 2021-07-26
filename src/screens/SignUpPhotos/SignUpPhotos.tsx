@@ -1,6 +1,10 @@
 import React from 'react'
 import { useState } from 'react'
 import UploadImage from '../../components/UploadImage'
+import {
+  PHOTOS_QUANTITY,
+  REQUIRED_PHOTOS_QUANTITY,
+} from '../../constants/photo'
 import { useUserImageContext } from '../../contexts/user-image'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { UploadImageType } from '../../types/upload-image'
@@ -13,7 +17,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const [images, setImages] = useState<UploadImageType[]>([])
 
   const handlePhotos = (photos: UploadImageType[]) => {
-    setDisabled(photos.length === 6 ? false : true)
+    setDisabled(photos.length === REQUIRED_PHOTOS_QUANTITY ? false : true)
     setImages(photos)
   }
 
@@ -31,7 +35,11 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
       <SignUpPhotosTemplateSubtitle>
         Just be yourself & show some personality! :)
       </SignUpPhotosTemplateSubtitle>
-      <UploadImage qty={6} onLoaded={handlePhotos} />
+      <UploadImage
+        qty={PHOTOS_QUANTITY}
+        required={REQUIRED_PHOTOS_QUANTITY}
+        onLoaded={handlePhotos}
+      />
     </SignUpTemplate>
   )
 }

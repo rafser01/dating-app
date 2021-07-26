@@ -1,6 +1,8 @@
 import styled from 'styled-components/native'
-import { Text } from 'react-native-paper'
 
+import Text from '../../components/Text'
+
+export const SignUpLocationContainer = styled.View``
 export const SignUpLocationError = styled(Text)`
   font-style: normal;
   font-weight: normal;

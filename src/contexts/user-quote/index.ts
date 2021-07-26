@@ -1,2 +1,2 @@
-export * from './user-image.context'
-export * from './user-image.types'
+export * from './user-quote.context'
+export * from './user-quote.types'

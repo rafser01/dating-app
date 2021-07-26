@@ -15,10 +15,6 @@ export const DiscoverTitle = styled(Text)`
   margin-top: ${SCREEN_HEIGHT * 0.05}px;
   margin-left: ${DISCOVER_MARGIN}px;
 `
-export const DiscoverUserName = styled(Text)`
-  margin-top: 10px;
-  font-size: 20px;
-`
 
 export const DiscoverDivider = styled(Divider)`
   margin-top: ${SCREEN_HEIGHT * 0.025}px;

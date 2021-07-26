@@ -4,7 +4,7 @@ import {
   GenerateUploadPresignedURLRequest,
   GenerateUploadPresignedURLResponse,
   S3PresignedUploadRequest,
-  UpdateUserImageRequest
+  UpdateUserImageRequest,
 } from './user-image.types'
 import * as FileSystem from 'expo-file-system'
 
@@ -16,16 +16,22 @@ class UserImageService {
     return data.data
   }
 
-  updateUserImage = async (body: UpdateUserImageRequest): Promise<UserImage> => {
+  updateUserImage = async (
+    body: UpdateUserImageRequest
+  ): Promise<UserImage> => {
     const { data } = await axios.put(`${this.url}/update`, body)
     return data.data
   }
 
-  s3PresignedUpload = async ({ presignedURL, contentType, file }: S3PresignedUploadRequest): Promise<void> => {
+  s3PresignedUpload = async ({
+    presignedURL,
+    contentType,
+    file,
+  }: S3PresignedUploadRequest): Promise<void> => {
     await FileSystem.uploadAsync(presignedURL, file, {
       httpMethod: 'PUT',
-      headers: { 'Content-Type': contentType
-    }})
+      headers: { 'Content-Type': contentType },
+    })
   }
 
   getUserImages = async (id?: string): Promise<UserImage[]> => {

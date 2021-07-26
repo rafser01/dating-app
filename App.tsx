@@ -28,6 +28,7 @@ import { RecommendationProvider } from './src/contexts/recommendation'
 import { GradeProvider } from './src/contexts/grade'
 import InitApp from './InitApp'
 import { UserQuoteContext } from './src/contexts/user-quote/user-quote.context'
+import { PromptProvider } from './src/contexts/prompt'
 
 enableScreens()
 
@@ -37,6 +38,9 @@ const App = () => {
   const [fontsLoaded] = useFonts({
     'Aclonica-Regular': require('./src/assets/fonts/Aclonica-Regular.ttf'),
     'Alata-Regular': require('./src/assets/fonts/Alata-Regular.ttf'),
+    'HelveticaNeue-Regular': require('./src/assets/fonts/HelveticaNeue-Regular.ttf'),
+    'HelveticaNeue-Bold': require('./src/assets/fonts/HelveticaNeue-Bold.ttf'),
+    'HelveticaNeue-Italic': require('./src/assets/fonts/HelveticaNeue-Italic.ttf'),
   })
   const [appIsReady, setAppIsReady] = useState(false)
   const navigationRef = useRef<NavigationContainerRef>(null)
@@ -75,23 +79,25 @@ const App = () => {
         <ActionSheetProvider>
           <ThemeProvider>
             <AuthProvider>
-              <UserProvider>
-                <RecommendationProvider>
-                  <GradeProvider>
-                    <UserImageContext>
-                      <UserQuoteContext>
-                        <PaperProvider theme={paperTheme}>
-                          <InitApp />
-                          <RootNavigator
-                            ref={navigationRef}
-                            initialState={initialNavigationState}
-                          />
-                        </PaperProvider>
-                      </UserQuoteContext>
-                    </UserImageContext>
-                  </GradeProvider>
-                </RecommendationProvider>
-              </UserProvider>
+              <PromptProvider>
+                <UserProvider>
+                  <RecommendationProvider>
+                    <GradeProvider>
+                      <UserImageContext>
+                        <UserQuoteContext>
+                          <PaperProvider theme={paperTheme}>
+                            <InitApp />
+                            <RootNavigator
+                              ref={navigationRef}
+                              initialState={initialNavigationState}
+                            />
+                          </PaperProvider>
+                        </UserQuoteContext>
+                      </UserImageContext>
+                    </GradeProvider>
+                  </RecommendationProvider>
+                </UserProvider>
+              </PromptProvider>
             </AuthProvider>
           </ThemeProvider>
         </ActionSheetProvider>

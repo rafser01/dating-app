@@ -7,5 +7,6 @@ export interface UploadImageProps {
   showRequired?: boolean
   showPrompt?: boolean
   qty: number
+  required?: number
   onLoaded: (images: UploadImageType[]) => void
 }
