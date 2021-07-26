@@ -1,13 +1,48 @@
 import React from 'react'
-import { View, Text } from 'react-native'
-// import { MatchesProps } from './Matches.props'
+import { View } from 'react-native'
+import ChatList from '../../components/ChatList'
+import { Chat } from '../../models/chat.model'
+import { MatchesProps } from './Matches.props'
 
-import MatchesEmptyState from './components/MatchesEmptyState'
+const mockChats: Chat[] = [
+  {
+    id: '123qwe',
+    firstName: 'Amanda',
+    lastName: 'Shepherd',
+    photo: 'https://media.resources.festicket.com/www/artists/alicia-keys.jpg',
+    read: false,
+    lastMessage: `How's your weekend going?`,
+  },
+  {
+    id: '123aasd1',
+    firstName: 'Charlotte',
+    lastName: '',
+    photo:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcB0jYNNpxhQD9JxRJ2HjMRR8-kzhVE3pr4w&usqp=CAU',
+    read: true,
+  },
+  {
+    id: '123dfg',
+    firstName: 'Gabby',
+    lastName: 'Bradshaw',
+    photo:
+      'https://static.wikia.nocookie.net/transformers/images/6/63/MeganFox.jpg/revision/latest/scale-to-width-down/645?cb=20140424184434&path-prefix=es',
+    read: false,
+    lastMessage: `How are you?`,
+  },
+]
 
-const MatchesScreen = () => {
+const MatchesScreen = ({ navigation }: MatchesProps) => {
   return (
     <View>
-      <MatchesEmptyState />
+      <ChatList
+        chats={mockChats}
+        onChatPress={(chat: Chat) => {
+          navigation.push('MESSAGES_NAVIGATOR', {
+            chat,
+          })
+        }}
+      />
     </View>
   )
 }
