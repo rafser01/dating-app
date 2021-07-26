@@ -8,7 +8,9 @@ import {
 } from './Settings.styled'
 import Text from '../../components/Text'
 import EditIcon from '../../assets/icons/edit.png'
+import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 import SettingsEditPofile from './components/SettingsEditPofile'
+import SettingIcon from '../../assets/icons/settings.png'
 
 const SettingsScreen = () => {
   const [showModalEditProfile, setShowModalEditProfile] =
@@ -20,7 +22,7 @@ const SettingsScreen = () => {
 
   return (
     <SettingsContainer>
-      {/* <SettingsContainerItem onPress={handleMode}>
+      <SettingsContainerItem onPress={handleMode}>
         <Text size={22}>Mode</Text>
         <TouchableOpacity onPress={handleMode} style={{ flexDirection: 'row' }}>
           <Text size={18} style={{ color: '#ababab', fontWeight: 'bold' }}>
@@ -31,24 +33,24 @@ const SettingsScreen = () => {
             style={{
               width: 20,
               height: 20,
-              marginTop: 8,
+              marginTop: 6,
               tintColor: '#ababab',
             }}
           />
         </TouchableOpacity>
-      </SettingsContainerItem> */}
+      </SettingsContainerItem>
       <SettingsContainerItem onPress={handleEdit}>
         <Text size={22}>Edit Profile</Text>
         <TouchableOpacity onPress={handleEdit}>
           <SettingsContainerItemIcon source={EditIcon} />
         </TouchableOpacity>
       </SettingsContainerItem>
-      {/* <SettingsContainerItem onPress={handleSetting}>
+      <SettingsContainerItem onPress={handleSetting}>
         <Text size={22}>Account</Text>
         <TouchableOpacity onPress={handleSetting}>
           <SettingsContainerItemIcon source={SettingIcon} />
         </TouchableOpacity>
-      </SettingsContainerItem> */}
+      </SettingsContainerItem>
 
       <Modal
         animationType="slide"
