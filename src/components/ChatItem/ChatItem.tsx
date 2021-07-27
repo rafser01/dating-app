@@ -12,7 +12,7 @@ import Divider from '../Divider'
 
 const ChatItem = ({ chat, onSelected }: ChatItemProps) => {
   const handleSelected = () => {
-    onSelected()
+    onSelected(chat)
   }
 
   return (

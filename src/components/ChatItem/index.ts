@@ -1,2 +1,2 @@
-export {default} from './ChatItem'
+export { default } from './ChatItem'
 export * from './ChatItem.props'

@@ -11,14 +11,12 @@ import { Chat } from '../../../models/chat.model'
 export interface MessageHeaderProps {
   onBack: () => void
   params?: {
-    chat?: {
-      item: Chat
-    }
+    chat?: Chat
   }
 }
 
 const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
-  const user = params && params.chat && params.chat.item
+  const user = params && params.chat
   const title = user ? `${user.firstName} ${user.lastName}` : ''
 
   return (

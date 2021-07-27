@@ -3,5 +3,5 @@ import { Chat } from '../../models/chat.model'
 
 export type ChatItemProps = TouchableOpacityProps & {
   chat: Chat
-  onSelected: () => void
+  onSelected: (chat: Chat) => void
 }
