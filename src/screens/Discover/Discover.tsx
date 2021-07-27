@@ -92,7 +92,7 @@ const DiscoverScreen = () => {
           setVisible(!visible)
         }}
       />
-      {userRecommendations && (
+      {userRecommendations && userRecommendations.length > 0 && (
         <DiscoverDislikeContainer>
           <RoundButton image={DislikeIcon} size={35} shadowBackground />
         </DiscoverDislikeContainer>
