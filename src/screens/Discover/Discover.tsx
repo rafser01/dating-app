@@ -71,7 +71,6 @@ const DiscoverScreen = () => {
     if (userRecommendations && userRecommendations.length > 0) {
       const recommendations: User[] = [...userRecommendations]
       const currentUser = userRecommendations[0]
-      console.log(`recommendations`, recommendations)
       const newUserRecommendations = recommendations.filter(
         recommendation => recommendation.id !== currentUser.id
       )
@@ -85,8 +84,6 @@ const DiscoverScreen = () => {
         })
     }
   }
-
-  console.log(`userRecommendations`, userRecommendations)
 
   return (
     <View>
