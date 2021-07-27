@@ -1,0 +1,68 @@
+import { useFonts } from 'expo-font'
+import React, { ReactNode, useEffect } from 'react'
+import { useCallback } from 'react'
+import { useState } from 'react'
+import { View } from 'react-native'
+import FlashMessage from 'react-native-flash-message'
+import { useAuthContext } from './src/contexts/auth'
+import { usePromptContext } from './src/contexts/prompt'
+import { useUserImageContext } from './src/contexts/user-image'
+import { useUserQuoteContext } from './src/contexts/user-quote'
+import { logger } from './src/utils/logger'
+import * as SplashScreen from 'expo-splash-screen'
+
+type Props = {
+  children: ReactNode
+}
+
+const AppWrapper = ({ children }: Props) => {
+  const { isLoggedIn } = useAuthContext()
+  const { getUserImages } = useUserImageContext()
+  const { getUserQuotes } = useUserQuoteContext()
+  const { getPrompts } = usePromptContext()
+  const [appIsReady, setAppIsReady] = useState(false)
+  const [fontsLoaded] = useFonts({
+    'Aclonica-Regular': require('./src/assets/fonts/Aclonica-Regular.ttf'),
+    'Alata-Regular': require('./src/assets/fonts/Alata-Regular.ttf'),
+    'HelveticaNeue-Regular': require('./src/assets/fonts/HelveticaNeue-Regular.ttf'),
+    'HelveticaNeue-Bold': require('./src/assets/fonts/HelveticaNeue-Bold.ttf'),
+    'HelveticaNeue-Italic': require('./src/assets/fonts/HelveticaNeue-Italic.ttf'),
+  })
+
+  const handleIsLogged = () => {
+    getUserImages()
+    getUserQuotes()
+    getPrompts()
+  }
+
+  useEffect(() => {
+    if (isLoggedIn) handleIsLogged()
+  }, [isLoggedIn])
+
+  useEffect(() => {
+    (async () => {
+      try {
+        await new Promise(resolve => setTimeout(resolve, 2000))
+      } catch (err) {
+        logger.warn(err)
+      } finally {
+        setAppIsReady(true)
+      }
+    })()
+  }, [fontsLoaded])
+
+  const onLayoutRootView = useCallback(async () => {
+    if (appIsReady) await SplashScreen.hideAsync()
+  }, [appIsReady])
+
+  if (!appIsReady && !fontsLoaded) return null
+
+  return (
+    <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
+      <FlashMessage position="top" />
+      {children}
+    </View>
+  )
+}
+
+export default AppWrapper

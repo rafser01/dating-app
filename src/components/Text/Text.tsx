@@ -10,6 +10,7 @@ const Text = ({
   children,
   style,
   font = 'alata',
+  italic = false,
   ...props
 }: TextProps) => {
   return (
@@ -18,6 +19,7 @@ const Text = ({
       color={color}
       size={size}
       font={font}
+      italic={italic}
       style={[
         style,
         {

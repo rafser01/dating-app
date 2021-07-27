@@ -17,6 +17,7 @@ export type TextProps = RNTextProps & {
     | '800'
     | '900'
   size?: number
+  italic?: boolean
   color?: Colors | string
   align?: 'left' | 'center' | 'right'
   font?: Fonts

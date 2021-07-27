@@ -28,8 +28,8 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     setAccessToken(access_token)
     await storage.setString(TOKEN_STORAGE, access_token)
     await storage.setObject<User>(USER_STORAGE, user)
-    // Set isLoggedIn to true if the user has already signed up
     axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`
+    setIsLoggedIn(true)
     return data
   }
 
@@ -37,21 +37,22 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     if (accessToken) return
     const token = await storage.getString(TOKEN_STORAGE)
     const user = await storage.getObject<User>(USER_STORAGE)
+    if (!user || !token) return
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
     setAccessToken(token)
     setUser(user)
-    // Set isLoggedIn to true if the SignUp flow has been completed
+    setIsLoggedIn(true)
   }
 
   useEffect(() => {
     verifySession()
   }, [])
 
-  const logout = () => {
+  const logout = async () => {
     setIsLoggedIn(false)
     setAccessToken(null)
     setUser(null)
-    storage.clear()
+    await storage.clear()
   }
 
   return (

@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react'
-import { Modal } from 'react-native'
-import { TouchableOpacity } from 'react-native'
+import React, { useState } from 'react'
+import { Modal, View } from 'react-native'
 import {
   SettingsContainer,
   SettingsContainerItem,
@@ -16,7 +15,7 @@ import { useAuthContext } from '../../contexts/auth'
 import { MatchOption } from '../../types/api/match-option'
 
 const SettingsScreen = () => {
-  const { user } = useAuthContext()
+  const { user, logout } = useAuthContext()
   const [mode, setMode] = useState<MatchOption | null | undefined>(
     (user && user.match_mode) || null
   )
@@ -42,7 +41,7 @@ const SettingsScreen = () => {
     <SettingsContainer>
       <SettingsContainerItem onPress={handleMode}>
         <Text size={22}>Mode</Text>
-        <TouchableOpacity onPress={handleMode} style={{ flexDirection: 'row' }}>
+        <View style={{ flexDirection: 'row' }}>
           <Text size={18} style={{ color: '#ababab', fontWeight: 'bold' }}>
             {mode ? toCapitalizeFirstLetter(mode) : 'Select Mode'}
           </Text>
@@ -55,28 +54,25 @@ const SettingsScreen = () => {
               tintColor: '#ababab',
             }}
           />
-        </TouchableOpacity>
+        </View>
       </SettingsContainerItem>
       <SettingsContainerItem onPress={handleEdit}>
         <Text size={22}>Edit Profile</Text>
-        <TouchableOpacity onPress={handleEdit}>
-          <SettingsContainerItemIcon source={EditIcon} />
-        </TouchableOpacity>
+        <SettingsContainerItemIcon source={EditIcon} />
       </SettingsContainerItem>
       <SettingsContainerItem onPress={handleSetting}>
         <Text size={22}>Account</Text>
-        <TouchableOpacity onPress={handleSetting}>
-          <SettingsContainerItemIcon source={SettingIcon} />
-        </TouchableOpacity>
+        <SettingsContainerItemIcon source={SettingIcon} />
       </SettingsContainerItem>
-
+      <SettingsContainerItem onPress={logout}>
+        <Text size={22}>Logout</Text>
+      </SettingsContainerItem>
       <Modal
         animationType="slide"
         transparent={false}
         visible={showModalEditProfile}>
         <SettingsEditPofile onDone={handleEdit} onCancel={handleEdit} />
       </Modal>
-
       <Modal animationType="slide" transparent={false} visible={showModalMode}>
         <SettingsMode
           value={mode}
