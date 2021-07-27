@@ -42,14 +42,16 @@ const UploadImage = ({
   }, [])
 
   useEffect(() => {
-    setImages(
-      userImages.map(image => ({
-        id: image.id,
-        uri: image.url,
-        orderIndex: image.order_index,
-        remote: true,
-      }))
-    )
+    if (userImages.length > 0) {
+      setImages(
+        userImages.map(image => ({
+          id: image.id,
+          uri: image.url,
+          orderIndex: image.order_index,
+          remote: true,
+        }))
+      )
+    }
   }, [userImages])
 
   const handlePickImage = async (image: UploadImageType) => {
