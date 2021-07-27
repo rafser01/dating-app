@@ -1,30 +1,21 @@
 import React from 'react'
 import { View } from 'react-native'
-import { GiftedChat, InputToolbar } from 'react-native-gifted-chat'
+import { GiftedChat } from 'react-native-gifted-chat'
 import { ChatSendButton, ChatSendButtonText } from './Chat.styled'
-import { useTheme } from 'styled-components'
-import { keyboardOffset } from '../../utils/keyboard-offset'
+import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
+import InputChat from '../../components/InputChat'
 
 const ChatScreen = () => {
-  const theme = useTheme()
   return (
     <View style={{ flex: 1 }}>
       <GiftedChat
         messages={[]}
         placeholder={'Send a message'}
         alwaysShowSend
-        onSend={messages => console.log(`messages`, messages)}
-        bottomOffset={keyboardOffset()}
+        bottomOffset={giftedKeyboardOffset()}
         renderInputToolbar={props => (
-          <InputToolbar
-            {...props}
-            containerStyle={{
-              borderTopWidth: 0.25,
-              borderTopColor: theme.colors.divider,
-              justifyContent: 'center',
-              height: 60,
-            }}
-            primaryStyle={{ height: '100%', paddingBottom: 1.8 }}
+          <InputChat
+            onSend={(message: string) => console.log(`message`, message)}
           />
         )}
         renderSend={sendProps => {

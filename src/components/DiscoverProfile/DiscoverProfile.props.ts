@@ -1,5 +1,4 @@
-
-
 export interface DiscoverProfileProps {
-    userId: string
+  userId: string
+  hideUserTitle?: boolean
 }
