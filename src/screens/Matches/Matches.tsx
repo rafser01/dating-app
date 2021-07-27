@@ -1,6 +1,6 @@
 import React from 'react'
-import { FlatList, View } from 'react-native'
-import ChatItem from '../../components/ChatItem/ChatItem'
+import { View } from 'react-native'
+import ChatList from '../../components/ChatList'
 import { Chat } from '../../models/chat.model'
 import { MatchesProps } from './Matches.props'
 
@@ -35,19 +35,13 @@ const mockChats: Chat[] = [
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   return (
     <View>
-      <FlatList
-        data={mockChats}
-        renderItem={chat => (
-          <ChatItem
-            chat={chat.item}
-            onSelected={() =>
-              navigation.push('MESSAGES_NAVIGATOR', {
-                chat,
-              })
-            }
-          />
-        )}
-        keyExtractor={item => item.id}
+      <ChatList
+        chats={mockChats}
+        onChatPress={(chat: Chat) => {
+          navigation.push('MESSAGES_NAVIGATOR', {
+            chat,
+          })
+        }}
       />
     </View>
   )
