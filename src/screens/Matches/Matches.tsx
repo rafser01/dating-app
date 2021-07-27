@@ -1,7 +1,9 @@
 import React from 'react'
 import { View } from 'react-native'
+import { useTheme } from 'styled-components'
 import ChatList from '../../components/ChatList'
 import { Chat } from '../../models/chat.model'
+import { theme } from '../../theme'
 import { MatchesProps } from './Matches.props'
 
 const mockChats: Chat[] = [
@@ -33,8 +35,10 @@ const mockChats: Chat[] = [
 ]
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
+  const theme = useTheme()
+
   return (
-    <View>
+    <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
       <ChatList
         chats={mockChats}
         onChatPress={(chat: Chat) => {

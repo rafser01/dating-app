@@ -32,7 +32,7 @@ const TabHeader = ({ title, iconProps, renderIcon }: TabHeaderProps) => {
   return (
     <TabHeaderContainer style={{ paddingTop: top }}>
       {shouldRenderIcon && (
-        <TabHeaderIconContainer>
+        <TabHeaderIconContainer top={top}>
           {iconProps && <IconButton {...iconProps} />}
           {renderIcon ? renderIcon : null}
         </TabHeaderIconContainer>

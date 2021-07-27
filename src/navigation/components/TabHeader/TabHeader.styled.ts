@@ -8,11 +8,11 @@ export const TabHeaderContainer = styled.View`
   position: relative;
 `
 
-export const TabHeaderIconContainer = styled.View`
+export const TabHeaderIconContainer = styled.View<{ top: number }>`
   align-self: flex-end;
   position: absolute;
   right: 10px;
-  top: 40px;
+  top: ${({ top }) => top * 1}px;
 `
 
 export const TabHeaderTitle = styled(Text)`
