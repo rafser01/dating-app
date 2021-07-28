@@ -1,6 +1,7 @@
-import { User } from '../../models'
+
+import { ConversationMember } from '../../models/conversation.model'
 
 export type ChatListProps = {
-  users: User[]
-  onChatPress: (user: User) => void
+  users: ConversationMember[]
+  onChatPress: (user: ConversationMember) => void
 }
