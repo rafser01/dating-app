@@ -8,6 +8,7 @@ const DISCOVER_MARGIN = SCREEN_WIDTH * 0.1
 
 export const DiscoverContainer = styled(View)`
   position: relative;
+  flex: 1;
 `
 
 export const DiscoverTitle = styled(Text)`
@@ -40,5 +41,5 @@ export const DiscoverContent = styled.View`
 export const DiscoverDislikeContainer = styled(View)`
   position: absolute;
   left: 15px;
-  bottom: 0px;
+  bottom: ${SCREEN_HEIGHT * 0.025}px;
 `

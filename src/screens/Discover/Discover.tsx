@@ -4,6 +4,7 @@ import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
 import TabHeader from '../../navigation/components/TabHeader'
 import {
+  DiscoverContainer,
   DiscoverDislikeContainer,
   DiscoverPreference,
   DiscoverPreferenceIcon,
@@ -62,7 +63,7 @@ const DiscoverScreen = () => {
   }
 
   return (
-    <View>
+    <DiscoverContainer>
       <TabHeader
         title="Discover"
         renderIcon={
@@ -97,7 +98,7 @@ const DiscoverScreen = () => {
           <RoundButton image={DislikeIcon} size={35} shadowBackground />
         </DiscoverDislikeContainer>
       )}
-    </View>
+    </DiscoverContainer>
   )
 }
 
