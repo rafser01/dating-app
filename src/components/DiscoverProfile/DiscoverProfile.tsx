@@ -8,10 +8,9 @@ import ProfileDetailsCard from '../ProfileDetailsCard'
 import { DiscoverProfileProps } from './DiscoverProfile.props'
 import { DiscoverProfileUserName } from './DiscoverProfile.styled'
 
-const DiscoverProfile = ({ userId }: DiscoverProfileProps) => {
+const DiscoverProfile = ({ userId, hideUserTitle }: DiscoverProfileProps) => {
   const { getUserProfile } = useUserContext()
   const userProfile = useUserProfile(userId)
-
   useEffect(() => {
     if (!userProfile) {
       (async () => {
@@ -22,7 +21,7 @@ const DiscoverProfile = ({ userId }: DiscoverProfileProps) => {
 
   return (
     <View>
-      {userProfile && (
+      {!hideUserTitle && userProfile && (
         <DiscoverProfileUserName>
           {userProfile.first_name}
         </DiscoverProfileUserName>

@@ -136,7 +136,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
             My Photos
           </Text>
           <UploadImage
-            showPrompt={true}
+            showPrompt={false}
             showRequired={false}
             qty={PHOTOS_QUANTITY}
             required={REQUIRED_PHOTOS_QUANTITY}
