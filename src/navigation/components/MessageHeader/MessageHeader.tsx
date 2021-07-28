@@ -17,7 +17,7 @@ export interface MessageHeaderProps {
 
 const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const user = params && params.user
-  const fullName = user?.nickname
+  const fullName = user && user?.nickname
 
   const title = fullName ? `${fullName}` : ''
 
