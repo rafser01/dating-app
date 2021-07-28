@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { View } from 'react-native'
 import { Avatar } from 'react-native-paper'
 import {
@@ -9,29 +9,47 @@ import {
 } from '../ChatItem/ChatItem.styled'
 import { ChatItemProps } from './ChatItem.props'
 import Divider from '../Divider'
+import { useUserImageContext } from '../../contexts/user-image'
 
-const ChatItem = ({ chat, onSelected }: ChatItemProps) => {
+const ChatItem = ({ user, onSelected }: ChatItemProps) => {
+  const { getUserImages, usersImages } = useUserImageContext()
+  const avatar =
+    usersImages[user.id] &&
+    usersImages[user.id].length > 0 &&
+    usersImages[user.id][0].url
+
+  useEffect(() => {
+    if (!usersImages[user.id]) {
+      (async () => {
+        await getUserImages(user.id)
+      })()
+    }
+  }, [usersImages])
+
   const handleSelected = () => {
-    onSelected(chat)
+    onSelected(user)
   }
 
   return (
     <View>
       <ChatItemContainer onPress={handleSelected}>
-        <Avatar.Image
-          size={60}
-          source={{
-            uri: chat.photo,
-          }}
-        />
+        {avatar && (
+          <Avatar.Image
+            size={60}
+            source={{
+              uri: avatar,
+            }}
+          />
+        )}
         <ChatItemTextContainer>
-          <ChatItemTitle read={chat.read}>
-            {chat.firstName} {chat.lastName}
+          <ChatItemTitle read={false}>
+            {user.first_name} {user.last_name}
           </ChatItemTitle>
-          <ChatItemMessage read={chat.read}>
-            {chat.lastMessage
+          <ChatItemMessage read={false}>
+            You invited {user.first_name} to start the chat.
+            {/* {chat.lastMessage
               ? chat.lastMessage
-              : `You invited ${chat.firstName} to start the chat.`}
+              : `You invited ${chat.firstName} to start the chat.`} */}
           </ChatItemMessage>
         </ChatItemTextContainer>
       </ChatItemContainer>
