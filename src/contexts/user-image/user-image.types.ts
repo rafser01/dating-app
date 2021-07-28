@@ -17,7 +17,7 @@ export type ImageUploadContextType = {
   uploadImages: (images: UploadImageType[]) => Promise<void> 
   uploadImagesLoading: boolean
   usersImages: Record<string, UserImage[]>
-  getUserImages: (_id?: string) => Promise<UserImage[]>
+  getUserImages: (id?: string) => Promise<UserImage[]>
   userImagesLoading: boolean
 }
 

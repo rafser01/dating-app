@@ -16,12 +16,13 @@ const ConversationProvider = ({ children }: ConversationProviderProps) => {
     Conversation[] | undefined
   >()
 
-  const [getConversationsRequest, { loading: loadingConversations }] = useHttp(
-    conversationService.getConversations
-  )
+  const [getConversationsRequest, { loading: loadingConversations }] = useHttp<
+    Conversation[],
+    void
+  >(conversationService.getConversations)
 
   const getConversations = async () => {
-    const data = await getConversationsRequest('')
+    const data = await getConversationsRequest()
     setConversations(data)
     return data
   }

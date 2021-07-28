@@ -19,7 +19,7 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
     usersImages[user.id][0].url
 
   useEffect(() => {
-    if (!usersImages[user.id]) {
+    if (!avatar) {
       (async () => {
         await getUserImages(user.id)
       })()
