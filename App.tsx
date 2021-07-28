@@ -22,6 +22,7 @@ import { GradeProvider } from './src/contexts/grade'
 import AppWrapper from './AppWrapper'
 import { UserQuoteContext } from './src/contexts/user-quote/user-quote.context'
 import { PromptProvider } from './src/contexts/prompt'
+import { ConversationProvider } from './src/contexts/conversation'
 
 enableScreens()
 
@@ -43,22 +44,24 @@ const App = () => {
           <PromptProvider>
             <UserProvider>
               <RecommendationProvider>
-                <GradeProvider>
-                  <UserImageContext>
-                    <UserQuoteContext>
-                      <AppWrapper>
-                        <ThemeProvider>
-                          <PaperProvider theme={paperTheme}>
-                            <RootNavigator
-                              ref={navigationRef}
-                              initialState={initialNavigationState}
-                            />
-                          </PaperProvider>
-                        </ThemeProvider>
-                      </AppWrapper>
-                    </UserQuoteContext>
-                  </UserImageContext>
-                </GradeProvider>
+                <ConversationProvider>
+                  <GradeProvider>
+                    <UserImageContext>
+                      <UserQuoteContext>
+                        <AppWrapper>
+                          <ThemeProvider>
+                            <PaperProvider theme={paperTheme}>
+                              <RootNavigator
+                                ref={navigationRef}
+                                initialState={initialNavigationState}
+                              />
+                            </PaperProvider>
+                          </ThemeProvider>
+                        </AppWrapper>
+                      </UserQuoteContext>
+                    </UserImageContext>
+                  </GradeProvider>
+                </ConversationProvider>
               </RecommendationProvider>
             </UserProvider>
           </PromptProvider>
