@@ -10,18 +10,26 @@ import {
 import { ChatItemProps } from './ChatItem.props'
 import Divider from '../Divider'
 import { useUserImageContext } from '../../contexts/user-image'
+import { useConversationContext } from '../../contexts/conversation'
+import { find } from 'lodash'
 
 const ChatItem = ({ user, onSelected }: ChatItemProps) => {
+  const { conversations } = useConversationContext()
   const { getUserImages, usersImages } = useUserImageContext()
+  const currentConversation =
+    conversations && find(conversations, { channel_url: user.channel_url })
+  const lastMessage = currentConversation && currentConversation.last_message
+  const unreadMessage =
+    currentConversation && !!currentConversation.unread_message_count
   const avatar =
-    usersImages[user.id] &&
-    usersImages[user.id].length > 0 &&
-    usersImages[user.id][0].url
+    usersImages[user.user_id] &&
+    usersImages[user.user_id].length > 0 &&
+    usersImages[user.user_id][0].url
 
   useEffect(() => {
     if (!avatar) {
       (async () => {
-        await getUserImages(user.id)
+        await getUserImages(user.user_id)
       })()
     }
   }, [usersImages])
@@ -42,15 +50,12 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
           />
         )}
         <ChatItemTextContainer>
-          <ChatItemTitle read={false}>
-            {user.first_name} {user.last_name}
-          </ChatItemTitle>
-          <ChatItemMessage read={false}>
-            You invited {user.first_name} to start the chat.
-            {/* {chat.lastMessage
-              ? chat.lastMessage
-              : `You invited ${chat.firstName} to start the chat.`} */}
-          </ChatItemMessage>
+          <ChatItemTitle read={!unreadMessage}>{user.nickname}</ChatItemTitle>
+          {lastMessage && (
+            <ChatItemMessage read={!unreadMessage}>
+              {lastMessage?.message}
+            </ChatItemMessage>
+          )}
         </ChatItemTextContainer>
       </ChatItemContainer>
       <Divider mt={7.5} ml={12} mr={11} />

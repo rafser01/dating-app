@@ -6,20 +6,18 @@ import {
   MessageHeaderTitle,
 } from './MessageHeader.styled'
 import BackIcon from '../../../assets/icons/back.png'
-import { User } from '../../../models'
+import { ConversationMember } from '../../../models/conversation-member.model'
 
 export interface MessageHeaderProps {
   onBack: () => void
   params?: {
-    user?: User
+    user?: ConversationMember
   }
 }
 
 const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const user = params && params.user
-  const fullName = `${user?.first_name ? user.first_name : ''} ${
-    user?.last_name ? user.last_name : ''
-  }`
+  const fullName = user && user?.nickname
 
   const title = fullName ? `${fullName}` : ''
 

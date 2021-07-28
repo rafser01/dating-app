@@ -5,14 +5,14 @@ import { useTheme } from 'styled-components'
 import ChatList from '../../components/ChatList'
 import { useAuthContext } from '../../contexts/auth'
 import { useConversationContext } from '../../contexts/conversation'
-import { User } from '../../models'
+import { ConversationMember } from '../../models/conversation-member.model'
 import { MatchesProps } from './Matches.props'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const theme = useTheme()
   const { getConversations, conversations } = useConversationContext()
   const { user } = useAuthContext()
-  const [matchList, setMatchList] = useState<User[] | []>([])
+  const [matchList, setMatchList] = useState<ConversationMember[] | []>([])
 
   useEffect(() => {
     if (!conversations || conversations.length === 0) {
@@ -21,10 +21,14 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
       })()
     } else {
       if (user) {
-        const matches = conversations.map(
-          conversation =>
-            conversation.users.filter(userMatch => userMatch.id !== user.id)[0]
-        )
+        const matches = conversations.map(conversation => {
+          const member = conversation.members.filter(
+            userMatch => userMatch.user_id !== user.id
+          )[0]
+          member.channel_url = conversation.channel_url
+          return member
+        })
+        console.log(`matches`, matches)
         setMatchList(matches)
       }
     }
@@ -34,7 +38,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
       <ChatList
         users={matchList}
-        onChatPress={(user: User) => {
+        onChatPress={(user: ConversationMember) => {
           navigation.push('MESSAGES_NAVIGATOR', {
             user,
           })

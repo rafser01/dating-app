@@ -1,6 +1,6 @@
 import React from 'react'
 import { FlatList } from 'react-native'
-import { User } from '../../models'
+import { ConversationMember } from '../../models/conversation-member.model'
 import ChatItem from '../ChatItem'
 import { ChatListProps } from './ChatList.props'
 
@@ -11,10 +11,10 @@ const ChatList = ({ users, onChatPress }: ChatListProps) => {
       renderItem={user => (
         <ChatItem
           user={user.item}
-          onSelected={(user: User) => onChatPress(user)}
+          onSelected={(user: ConversationMember) => onChatPress(user)}
         />
       )}
-      keyExtractor={item => item.id}
+      keyExtractor={item => item.user_id}
     />
   )
 }
