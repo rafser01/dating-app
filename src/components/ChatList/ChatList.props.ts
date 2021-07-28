@@ -1,5 +1,6 @@
+import { ConversationMember } from "../../models/conversation-member.model";
 
-import { ConversationMember } from '../../models/conversation.model'
+
 
 export type ChatListProps = {
   users: ConversationMember[]

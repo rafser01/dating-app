@@ -6,7 +6,7 @@ import {
   MessageHeaderTitle,
 } from './MessageHeader.styled'
 import BackIcon from '../../../assets/icons/back.png'
-import { ConversationMember } from '../../../models/conversation.model'
+import { ConversationMember } from '../../../models/conversation-member.model'
 
 export interface MessageHeaderProps {
   onBack: () => void

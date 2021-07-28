@@ -5,7 +5,7 @@ import { useTheme } from 'styled-components'
 import ChatList from '../../components/ChatList'
 import { useAuthContext } from '../../contexts/auth'
 import { useConversationContext } from '../../contexts/conversation'
-import { ConversationMember } from '../../models/conversation.model'
+import { ConversationMember } from '../../models/conversation-member.model'
 import { MatchesProps } from './Matches.props'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {

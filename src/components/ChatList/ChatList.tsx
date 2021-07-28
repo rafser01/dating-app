@@ -1,6 +1,6 @@
 import React from 'react'
 import { FlatList } from 'react-native'
-import { ConversationMember } from '../../models/conversation.model'
+import { ConversationMember } from '../../models/conversation-member.model'
 import ChatItem from '../ChatItem'
 import { ChatListProps } from './ChatList.props'
 
