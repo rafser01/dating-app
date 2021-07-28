@@ -115,6 +115,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         ref={ref}
         {...props}
         value={code}
+        autoFocus={true}
         onChangeText={setCode}
         cellCount={CELL_COUNT}
         rootStyle={styles.inputRoot}

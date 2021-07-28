@@ -53,6 +53,7 @@ const SignUpPhoneNumberScreen = ({
           style={{ flex: 1 }}
           maxLength={14}
           keyboardType="numeric"
+          autoFocus={true}
         />
       </SignUpPhoneNumberContainer>
     </SignUpTemplate>
