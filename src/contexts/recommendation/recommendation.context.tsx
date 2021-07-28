@@ -27,11 +27,16 @@ const RecommendationProvider = ({ children }: RecommendationProviderProps) => {
     return data
   }
 
+  const updateUserRecommendations = async (user: User[]) => {
+    setUserRecommendations(user)
+  }
+
   return (
     <RecommendationContextProvider
       value={{
         userRecommendations,
         getUserRecommendations,
+        updateUserRecommendations,
         loadingUserRecommendations,
       }}>
       {children}

@@ -32,14 +32,13 @@ export const DiscoverPreferenceIcon = styled(Image)`
 `
 
 export const DiscoverContent = styled.View`
-  display: flex;
   justify-content: center;
   align-items: center;
-  height: ${SCREEN_HEIGHT * 0.7}px;
+  height: ${SCREEN_HEIGHT * 0.85}px;
 `
 
 export const DiscoverDislikeContainer = styled(View)`
   position: absolute;
-  left: 15px;
-  bottom: ${SCREEN_HEIGHT * 0.025}px;
+  left: 8px;
+  bottom: ${SCREEN_HEIGHT * 0.10}px;
 `
