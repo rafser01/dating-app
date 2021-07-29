@@ -12,6 +12,7 @@ const COLORS = [
   'divider',
   'error',
   'background',
+  'backgroundGray',
   'font',
   'paragraph',
   'disabled',
@@ -23,7 +24,13 @@ export function isColor(key: string): key is Colors {
   return COLORS.includes(key as Colors)
 }
 
-export type Fonts = 'alata' | 'aclonica' | 'system' | 'helvetica' | 'helveticaBold' | 'helveticaItalic'
+export type Fonts =
+  | 'alata'
+  | 'aclonica'
+  | 'system'
+  | 'helvetica'
+  | 'helveticaBold'
+  | 'helveticaItalic'
 export type Palette = Record<Colors, string>
 
 export type ColorTheme = {

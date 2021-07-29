@@ -9,6 +9,7 @@ import Text from '../../components/Text'
 import EditIcon from '../../assets/icons/edit.png'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 import SettingsEditPofile from './components/SettingsEditPofile'
+import AccountModal from '../../components/AccountModal'
 import SettingIcon from '../../assets/icons/settings.png'
 import SettingsMode from './components/SettingsMode'
 import { useAuthContext } from '../../contexts/auth'
@@ -22,10 +23,13 @@ const SettingsScreen = () => {
   const [showModalEditProfile, setShowModalEditProfile] =
     useState<boolean>(false)
   const [showModalMode, setShowModalMode] = useState<boolean>(false)
+  const [showModalAccount, setShowModalAccount] = useState<boolean>(false)
 
   const handleMode = () => setShowModalMode(preValue => !preValue)
   const handleEdit = () => setShowModalEditProfile(preValue => !preValue)
-  const handleSetting = () => null
+  const handleSetting = () => {
+    setShowModalAccount(!showModalAccount)
+  }
 
   const handleDoneMode = (updateMode: MatchOption) => {
     setMode(updateMode)
@@ -80,6 +84,12 @@ const SettingsScreen = () => {
           onCancel={handleMode}
         />
       </Modal>
+
+      <AccountModal
+        userNumber={(user && user.mobile_number) || ''}
+        visible={showModalAccount}
+        onRequestClose={() => setShowModalAccount(false)}
+      />
     </SettingsContainer>
   )
 }
