@@ -24,7 +24,9 @@ function ProfileAnswerCard({ question, answer }: ProfileAnswerCardProps) {
             }
           : { elevation: 8 }
       }>
-      <ProfileAnswerCardQuestion>{question}</ProfileAnswerCardQuestion>
+      <ProfileAnswerCardQuestion weight={answer ? 'bold' : 'normal'}>
+        {question}
+      </ProfileAnswerCardQuestion>
       <ProfileAnswerCardAnswer>{answer}</ProfileAnswerCardAnswer>
     </ProfileAnswerCardContainer>
   )
