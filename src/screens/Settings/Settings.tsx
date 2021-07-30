@@ -68,9 +68,6 @@ const SettingsScreen = () => {
         <Text size={22}>Account</Text>
         <SettingsContainerItemIcon source={SettingIcon} />
       </SettingsContainerItem>
-      <SettingsContainerItem onPress={logout}>
-        <Text size={22}>Logout</Text>
-      </SettingsContainerItem>
       <Modal
         animationType="slide"
         transparent={false}
@@ -86,7 +83,6 @@ const SettingsScreen = () => {
       </Modal>
 
       <AccountModal
-        userNumber={(user && user.mobile_number) || ''}
         visible={showModalAccount}
         onRequestClose={() => setShowModalAccount(false)}
       />

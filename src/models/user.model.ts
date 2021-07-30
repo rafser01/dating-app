@@ -1,11 +1,11 @@
-import { MatchOption } from "../types/api/match-option";
+import { MatchOption } from '../types/api/match-option'
 
 export type User = {
   id: string
   mobile_number: string
   verified: boolean
-  age?: null | number,
-  birth_date?: null | string | Date,
+  age?: null | number
+  birth_date?: null | string | Date
   cannabis?: null | string | string
   company?: null | string | string
   created_at?: Date | string

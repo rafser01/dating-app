@@ -45,9 +45,9 @@ export const AccountModalSubHeader = styled(Text).attrs(() => ({
   padding: ${({ tall }) => (tall ? '48px 0 10px' : '14px 0 10px')}
   background-color: ${({ theme }) => theme.colors.backgroundGray};
 `
-export const AccountModalText = styled(Text).attrs(() => ({
+export const AccountModalText = styled(Text).attrs(({ color }) => ({
   size: 16,
-  color: 'font',
+  color: color ? color : 'font',
 }))`
   padding: 16px 0;
   background-color: ${({ theme }) => theme.colors.backgroundGray};
