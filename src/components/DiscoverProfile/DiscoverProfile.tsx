@@ -6,9 +6,19 @@ import PhotoCard from '../PhotoCard'
 import ProfileAnswerCard from '../ProfileAnswerCard'
 import ProfileDetailsCard from '../ProfileDetailsCard'
 import { DiscoverProfileProps } from './DiscoverProfile.props'
-import { DiscoverProfileUserName } from './DiscoverProfile.styled'
+import {
+  DiscoverProfileLikeCard,
+  DiscoverProfileLikeContainer,
+  DiscoverProfileUserName,
+} from './DiscoverProfile.styled'
+import HeartIcon from '../../assets/icons/heartXs.png'
+import RoundButton from '../RoundButton'
 
-const DiscoverProfile = ({ userId, hideUserTitle }: DiscoverProfileProps) => {
+const DiscoverProfile = ({
+  userId,
+  onPressLike,
+  hideUserTitle,
+}: DiscoverProfileProps) => {
   const { getUserProfile } = useUserContext()
   const userProfile = useUserProfile(userId)
   useEffect(() => {
@@ -27,20 +37,45 @@ const DiscoverProfile = ({ userId, hideUserTitle }: DiscoverProfileProps) => {
         </DiscoverProfileUserName>
       )}
       {userProfile && userProfile.images && userProfile.images?.length > 0 && (
-        <PhotoCard src={userProfile.images[0].url} />
+        <View>
+          <PhotoCard src={userProfile.images[0].url} />
+          <DiscoverProfileLikeContainer>
+            <RoundButton image={HeartIcon} size={20} onPress={onPressLike} />
+          </DiscoverProfileLikeContainer>
+        </View>
       )}
       {userProfile && userProfile.quotes && userProfile.quotes?.length > 0 ? (
-        <ProfileAnswerCard
-          question={userProfile.quotes[0].prompt.text}
-          answer={userProfile.quotes[0].quote}
-        />
+        <View>
+          <ProfileAnswerCard
+            question={userProfile.quotes[0].prompt.text}
+            answer={userProfile.quotes[0].quote}
+          />
+          <DiscoverProfileLikeCard>
+            <RoundButton
+              image={HeartIcon}
+              size={20}
+              onPress={onPressLike}
+              shadowBackground
+            />
+          </DiscoverProfileLikeCard>
+        </View>
       ) : (
         userProfile &&
         (userProfile.age || userProfile.location) && (
-          <ProfileDetailsCard
-            age={userProfile.age}
-            location={userProfile.location}
-          />
+          <View>
+            <ProfileDetailsCard
+              age={userProfile.age}
+              location={userProfile.location}
+            />
+            <DiscoverProfileLikeCard>
+              <RoundButton
+                image={HeartIcon}
+                size={20}
+                onPress={onPressLike}
+                shadowBackground
+              />
+            </DiscoverProfileLikeCard>
+          </View>
         )
       )}
     </View>

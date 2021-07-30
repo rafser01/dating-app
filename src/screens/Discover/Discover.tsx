@@ -12,22 +12,25 @@ import {
 import PreferenceIcon from '../../assets/icons/preference.png'
 import DiscoverEmptyState from './components/DiscoverEmptyState'
 import { DiscoverContent } from './Discover.styled'
-import { ScrollView } from 'react-native-gesture-handler'
+import { FlatList, ScrollView } from 'react-native-gesture-handler'
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
+import ClapIcon from '../../assets/icons/clap-symbol.png'
+import HeartIcon from '../../assets/icons/heart.png'
 import { useAuthContext } from '../../contexts/auth'
 import { useRecommendationContext } from '../../contexts/recommendation'
 import { useUserContext } from '../../contexts/user'
 import DiscoverProfile from '../../components/DiscoverProfile'
-import messageHandler from '../../utils/message-handler'
+import TimeoutModal from '../../components/TimeoutModal'
 import { useGradeContext } from '../../contexts/grade'
+import messageHandler from '../../utils/message-handler'
 import { User } from '../../models'
 
 const DiscoverScreen = () => {
   const { user } = useAuthContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   const [visible, setVisible] = useState<boolean>(false)
-
+  const [likeModalVisible, setLikeModalVisible] = useState<boolean>(false)
   const { getUserPreference, userPreference } = useUserContext()
   const {
     userRecommendations,
@@ -68,6 +71,17 @@ const DiscoverScreen = () => {
     setVisible(!visible)
   }
 
+  const handleLike = async (userId: string) => {
+    await upsertGrade({
+      recipient_user_id: userId,
+      liked: true,
+    })
+      .then(() => setLikeModalVisible(true))
+      .catch((err: { message: string }) => {
+        messageHandler.danger(err.message, false)
+      })
+  }
+
   const handleDislike = async () => {
     if (userRecommendations && userRecommendations.length > 0) {
       const recommendations: User[] = [...userRecommendations]
@@ -97,6 +111,17 @@ const DiscoverScreen = () => {
         }
       />
       <DiscoverContent>
+        {user && user.match_mode && (
+          <TimeoutModal
+            icon={user.match_mode === 'FRIENDS' ? ClapIcon : HeartIcon}
+            width={user.match_mode === 'FRIENDS' ? 60 : 77}
+            height={70}
+            ms={500}
+            visible={likeModalVisible}
+            onClose={() => setLikeModalVisible(false)}
+          />
+        )}
+
         {!userRecommendations || userRecommendations?.length === 0 ? (
           <DiscoverEmptyState
             isLocationEnabled={isLocationEnabled}
@@ -104,7 +129,18 @@ const DiscoverScreen = () => {
           />
         ) : (
           <ScrollView>
-            <DiscoverProfile userId={userRecommendations[0].id} />
+            <FlatList
+              data={userRecommendations}
+              keyExtractor={item => item.id}
+              renderItem={({ item }) => (
+                <DiscoverProfile
+                  userId={item.id}
+                  onPressLike={() => {
+                    handleLike(item.id)
+                  }}
+                />
+              )}
+            />
           </ScrollView>
         )}
         {userRecommendations && userRecommendations.length > 0 && (
