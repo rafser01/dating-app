@@ -25,9 +25,11 @@ import TimeoutModal from '../../components/TimeoutModal'
 import { useGradeContext } from '../../contexts/grade'
 import messageHandler from '../../utils/message-handler'
 import { User } from '../../models'
+import { useConversationContext } from '../../contexts/conversation'
 
 const DiscoverScreen = () => {
   const { user } = useAuthContext()
+  const { getConversations, conversations } = useConversationContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   const [visible, setVisible] = useState<boolean>(false)
   const [likeModalVisible, setLikeModalVisible] = useState<boolean>(false)
@@ -65,6 +67,11 @@ const DiscoverScreen = () => {
         await getUserRecommendations()
       }
     })()
+    if (!conversations || conversations.length === 0) {
+      (async () => {
+        await getConversations()
+      })()
+    }
   }, [])
 
   const handlePreferencesPopup = () => {

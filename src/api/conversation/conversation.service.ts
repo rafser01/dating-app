@@ -1,11 +1,11 @@
-import { Conversation } from '../../models/conversation.model'
 import { axios } from '../axios'
+import { ConversationResponse } from './conversation.types'
 
 class ConversationService {
   url = 'conversations'
-  getConversations = async (): Promise<Conversation[]> => {
+  getConversations = async (): Promise<ConversationResponse> => {
     const res = await axios.get(this.url)
-    return res.data.data
+    return res.data
   }
 }
 

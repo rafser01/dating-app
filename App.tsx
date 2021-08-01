@@ -10,7 +10,7 @@ import { enableScreens } from 'react-native-screens'
 import { RootNavigator, setRootNavigation } from './src/navigation'
 import { exitRoutes } from './src/navigation/constants/exit-routes'
 import { ThemeProvider } from './src/theme'
-import { AuthProvider } from './src/contexts/auth/auth.context'
+import { AuthProvider, useAuthContext } from './src/contexts/auth/auth.context'
 import { ActionSheetProvider } from '@expo/react-native-action-sheet'
 import useBackButtonHandler from './src/hooks/use-back-button-handler'
 import { Provider as PaperProvider } from 'react-native-paper'
@@ -23,6 +23,7 @@ import AppWrapper from './AppWrapper'
 import { UserQuoteContext } from './src/contexts/user-quote/user-quote.context'
 import { PromptProvider } from './src/contexts/prompt'
 import { ConversationProvider } from './src/contexts/conversation'
+import { SendbirdProvider } from './src/contexts/senbird'
 
 enableScreens()
 
@@ -44,24 +45,26 @@ const App = () => {
           <PromptProvider>
             <UserProvider>
               <RecommendationProvider>
-                <ConversationProvider>
-                  <GradeProvider>
-                    <UserImageContext>
-                      <UserQuoteContext>
-                        <AppWrapper>
-                          <ThemeProvider>
-                            <PaperProvider theme={paperTheme}>
-                              <RootNavigator
-                                ref={navigationRef}
-                                initialState={initialNavigationState}
-                              />
-                            </PaperProvider>
-                          </ThemeProvider>
-                        </AppWrapper>
-                      </UserQuoteContext>
-                    </UserImageContext>
-                  </GradeProvider>
-                </ConversationProvider>
+                <SendbirdProvider>
+                  <ConversationProvider>
+                    <GradeProvider>
+                      <UserImageContext>
+                        <UserQuoteContext>
+                          <AppWrapper>
+                            <ThemeProvider>
+                              <PaperProvider theme={paperTheme}>
+                                <RootNavigator
+                                  ref={navigationRef}
+                                  initialState={initialNavigationState}
+                                />
+                              </PaperProvider>
+                            </ThemeProvider>
+                          </AppWrapper>
+                        </UserQuoteContext>
+                      </UserImageContext>
+                    </GradeProvider>
+                  </ConversationProvider>
+                </SendbirdProvider>
               </RecommendationProvider>
             </UserProvider>
           </PromptProvider>
