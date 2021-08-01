@@ -39,9 +39,11 @@ const DiscoverProfile = ({
       {userProfile && userProfile.images && userProfile.images?.length > 0 && (
         <View>
           <PhotoCard src={userProfile.images[0].url} />
-          <DiscoverProfileLikeContainer>
-            <RoundButton image={HeartIcon} size={20} onPress={onPressLike} />
-          </DiscoverProfileLikeContainer>
+          {!hideUserTitle && (
+            <DiscoverProfileLikeContainer>
+              <RoundButton image={HeartIcon} size={20} onPress={onPressLike} />
+            </DiscoverProfileLikeContainer>
+          )}
         </View>
       )}
       {userProfile && userProfile.quotes && userProfile.quotes?.length > 0 ? (
@@ -50,14 +52,16 @@ const DiscoverProfile = ({
             question={userProfile.quotes[0].prompt.text}
             answer={userProfile.quotes[0].quote}
           />
-          <DiscoverProfileLikeCard>
-            <RoundButton
-              image={HeartIcon}
-              size={20}
-              onPress={onPressLike}
-              shadowBackground
-            />
-          </DiscoverProfileLikeCard>
+          {!hideUserTitle && (
+            <DiscoverProfileLikeCard>
+              <RoundButton
+                image={HeartIcon}
+                size={20}
+                onPress={onPressLike}
+                shadowBackground
+              />
+            </DiscoverProfileLikeCard>
+          )}
         </View>
       ) : (
         userProfile &&
@@ -67,14 +71,16 @@ const DiscoverProfile = ({
               age={userProfile.age}
               location={userProfile.location}
             />
-            <DiscoverProfileLikeCard>
-              <RoundButton
-                image={HeartIcon}
-                size={20}
-                onPress={onPressLike}
-                shadowBackground
-              />
-            </DiscoverProfileLikeCard>
+            {!hideUserTitle && (
+              <DiscoverProfileLikeCard>
+                <RoundButton
+                  image={HeartIcon}
+                  size={20}
+                  onPress={onPressLike}
+                  shadowBackground
+                />
+              </DiscoverProfileLikeCard>
+            )}
           </View>
         )
       )}

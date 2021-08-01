@@ -12,6 +12,7 @@ const [useConversationContext, ConversationContextProvider] =
   createGenericContext<ConversationContextType>()
 
 const ConversationProvider = ({ children }: ConversationProviderProps) => {
+  const [selectedUser, setSelectedUser] = useState<string>('')
   const [conversations, setConversations] = useState<
     Conversation[] | undefined
   >()
@@ -26,6 +27,9 @@ const ConversationProvider = ({ children }: ConversationProviderProps) => {
     setConversations(data)
     return data
   }
+  const updateSelectedUser = async (userId: string) => {
+    setSelectedUser(userId)
+  }
 
   return (
     <ConversationContextProvider
@@ -33,6 +37,8 @@ const ConversationProvider = ({ children }: ConversationProviderProps) => {
         conversations,
         getConversations,
         loadingConversations,
+        selectedUser,
+        updateSelectedUser,
       }}>
       {children}
     </ConversationContextProvider>

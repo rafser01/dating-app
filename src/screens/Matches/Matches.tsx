@@ -10,7 +10,8 @@ import { MatchesProps } from './Matches.props'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const theme = useTheme()
-  const { getConversations, conversations } = useConversationContext()
+  const { getConversations, conversations, updateSelectedUser } =
+    useConversationContext()
   const { user } = useAuthContext()
   const [matchList, setMatchList] = useState<ConversationMember[] | []>([])
 
@@ -28,22 +29,21 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
           member.channel_url = conversation.channel_url
           return member
         })
-        console.log(`matches`, matches)
         setMatchList(matches)
       }
     }
   }, [conversations])
 
+  const handleChat = (user: ConversationMember) => {
+    navigation.push('MESSAGES_NAVIGATOR', {
+      user,
+    })
+    updateSelectedUser(user.user_id)
+  }
+
   return (
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
-      <ChatList
-        users={matchList}
-        onChatPress={(user: ConversationMember) => {
-          navigation.push('MESSAGES_NAVIGATOR', {
-            user,
-          })
-        }}
-      />
+      <ChatList users={matchList} onChatPress={handleChat} />
     </View>
   )
 }

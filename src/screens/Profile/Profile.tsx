@@ -4,18 +4,17 @@ import { Keyboard } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import DiscoverProfile from '../../components/DiscoverProfile'
 import InputChat from '../../components/InputChat'
+import { useConversationContext } from '../../contexts/conversation'
 import { ProfileProps } from './Profile.props'
 
 import { ProfileContainer, ProfileInputContainer } from './Profile.styled'
 
 const ProfileScreen = ({ navigation }: ProfileProps) => {
+  const { selectedUser } = useConversationContext()
   return (
     <ProfileContainer>
       <ScrollView>
-        <DiscoverProfile
-          userId={'30a6266e-5e94-4cde-9eee-554b085d29c5'}
-          hideUserTitle
-        />
+        <DiscoverProfile userId={selectedUser} hideUserTitle />
       </ScrollView>
       <ProfileInputContainer>
         <InputChat

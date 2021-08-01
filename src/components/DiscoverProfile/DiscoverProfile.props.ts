@@ -1,5 +1,5 @@
 export interface DiscoverProfileProps {
   userId: string
-  onPressLike: () => void
+  onPressLike?: () => void
   hideUserTitle?: boolean
 }

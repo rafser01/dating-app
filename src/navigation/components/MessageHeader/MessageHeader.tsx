@@ -6,6 +6,7 @@ import {
   MessageHeaderTitle,
 } from './MessageHeader.styled'
 import BackIcon from '../../../assets/icons/back.png'
+import { useConversationContext } from '../../../contexts/conversation'
 import { ConversationMember } from '../../../models/conversation-member.model'
 
 export interface MessageHeaderProps {
@@ -16,14 +17,19 @@ export interface MessageHeaderProps {
 }
 
 const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
+  const { updateSelectedUser } = useConversationContext()
   const user = params && params.user
   const fullName = user && user?.nickname
 
   const title = fullName ? `${fullName}` : ''
 
+  const handleBack = () => {
+    onBack()
+    updateSelectedUser('')
+  }
   return (
     <SafeAreaView>
-      <MessageHeaderContainer onPress={onBack}>
+      <MessageHeaderContainer onPress={handleBack}>
         <MessageHeaderIcon source={BackIcon} />
         <MessageHeaderTitle>{title}</MessageHeaderTitle>
       </MessageHeaderContainer>
