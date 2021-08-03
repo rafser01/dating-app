@@ -1,10 +1,9 @@
-import React from 'react'
-import { useMemo } from 'react'
-import { ReactNode } from 'react'
+import React, { useMemo, ReactNode, useState } from 'react'
+import { Animated } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Divider, Margin } from '../../../components'
-import { SCREEN_HEIGHT } from '../../../constants/layout'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import {
   TabHeaderContainer,
   TabHeaderIconContainer,
@@ -19,9 +18,23 @@ export interface TabHeaderProps {
     color?: string
     onPress?: () => void
   }
+  height?: any
+  width?: any
+  fontSize?: any
+  onLayout?: any
+  discoverTab?: boolean
 }
 
-const TabHeader = ({ title, iconProps, renderIcon }: TabHeaderProps) => {
+const TabHeader = ({
+  title,
+  iconProps,
+  renderIcon,
+  height,
+  fontSize,
+  onLayout,
+  width,
+  discoverTab,
+}: TabHeaderProps) => {
   const { top } = useSafeAreaInsets()
 
   const shouldRenderIcon = useMemo(
@@ -30,7 +43,17 @@ const TabHeader = ({ title, iconProps, renderIcon }: TabHeaderProps) => {
   )
 
   return (
-    <TabHeaderContainer style={{ paddingTop: top }}>
+    <TabHeaderContainer
+      style={
+        discoverTab
+          ? {
+              paddingTop: top,
+              paddingHorizontal: SCREEN_WIDTH * 0.05,
+              height,
+            }
+          : { paddingTop: top }
+      }
+      as={Animated.View}>
       {shouldRenderIcon && (
         <TabHeaderIconContainer top={top}>
           {iconProps && <IconButton {...iconProps} />}
@@ -38,7 +61,13 @@ const TabHeader = ({ title, iconProps, renderIcon }: TabHeaderProps) => {
         </TabHeaderIconContainer>
       )}
       <Margin mt={SCREEN_HEIGHT * 0.055} />
-      <TabHeaderTitle>{title}</TabHeaderTitle>
+      <TabHeaderTitle
+        as={Animated.Text}
+        style={discoverTab && { fontSize }}
+        onLayout={discoverTab && onLayout}>
+        {title}
+      </TabHeaderTitle>
+      <Animated.View style={discoverTab && { width }} />
       <Divider mt={7.5} />
     </TabHeaderContainer>
   )

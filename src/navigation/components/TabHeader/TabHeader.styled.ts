@@ -5,7 +5,11 @@ import { SCREEN_WIDTH, SCREEN_HEIGHT } from '../../../constants/layout'
 export const TabHeaderContainer = styled.View`
   background-color: ${({ theme }) => theme.colors.background};
   padding-horizontal: ${SCREEN_WIDTH * 0.035}px;
-  position: relative;
+  display: flex;
+  width: ${SCREEN_WIDTH}px;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
 `
 
 export const TabHeaderIconContainer = styled.View<{ top: number }>`
