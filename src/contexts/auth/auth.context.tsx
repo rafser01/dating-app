@@ -29,7 +29,6 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     await storage.setString(TOKEN_STORAGE, access_token)
     await storage.setObject<User>(USER_STORAGE, user)
     axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`
-    setIsLoggedIn(true)
     return data
   }
 
