@@ -11,6 +11,11 @@ class UserService {
     return res.data.data
   }
 
+  getMe = async (): Promise<User> => {
+    const res = await axios.get(`${this.url}/me`)
+    return res.data.data
+  }
+
   getUserPreference = async (): Promise<UserPreference> => {
     const res = await axios.get(`${this.url}/preferences`)
     return res.data.data

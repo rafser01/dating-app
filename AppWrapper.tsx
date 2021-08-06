@@ -16,7 +16,7 @@ type Props = {
 }
 
 const AppWrapper = ({ children }: Props) => {
-  const { isLoggedIn } = useAuthContext()
+  const { isLoggedIn, getMe } = useAuthContext()
   const { getUserImages } = useUserImageContext()
   const { getUserQuotes } = useUserQuoteContext()
   const { getPrompts } = usePromptContext()
@@ -33,6 +33,7 @@ const AppWrapper = ({ children }: Props) => {
     getUserImages()
     getUserQuotes()
     getPrompts()
+    getMe()
   }
 
   useEffect(() => {

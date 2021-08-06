@@ -8,6 +8,7 @@ import { USER_STORAGE, TOKEN_STORAGE } from '../../constants/storage'
 import authService, { RegisterUserOrLoginRequest } from '../../api/auth'
 import { useHttp } from '../../hooks/use-http/use-http'
 import { createGenericContext } from '../../utils/create-generic-context'
+import userService from '../../api/user'
 
 const [useAuthContext, AuthContextProvider] =
   createGenericContext<AuthContextType>()
@@ -19,6 +20,9 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   const [createOTP, { loading: loadingOTP }] = useHttp(authService.createOTP)
   const [registerUserOrLoginRequest, { loading: loadingLogIn }] = useHttp(
     authService.registerUserOrLogin
+  )
+  const [getMeRequest, { loading: loadingGetMe }] = useHttp<User, void>(
+    userService.getMe
   )
 
   const registerUserOrLogin = async (body: RegisterUserOrLoginRequest) => {
@@ -43,6 +47,11 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     setIsLoggedIn(true)
   }
 
+  const getMe = async () => {
+    const data = await getMeRequest()
+    setUser(data)
+  }
+
   useEffect(() => {
     verifySession()
   }, [])
@@ -59,6 +68,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
       value={{
         createOTP,
         registerUserOrLogin,
+        getMe,
         loadingOTP,
         isLoggedIn,
         loadingLogIn,
