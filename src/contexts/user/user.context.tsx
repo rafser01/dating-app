@@ -5,6 +5,7 @@ import { createGenericContext } from '../../utils/create-generic-context'
 import userService, { UserProfileResponse } from '../../api/user'
 import { useState } from 'react'
 import { UserPreference } from '../../models/user-preference.model'
+import * as Location from 'expo-location'
 
 const [useUserContext, UserContextProvider] =
   createGenericContext<UserContextType>()
@@ -34,10 +35,22 @@ const UserProvider = ({ children }: UserProviderProps) => {
     setUserPreference(data)
     return data
   }
+
   const getUserProfile = async (id: string) => {
     const user = await getUserProfileRequest(id)
     setUsersProfiles(users => ({ ...users, [id]: user }))
     return user
+  }
+
+  const updateUserLocation = async () => {
+    const location = await Location.getCurrentPositionAsync({
+      accuracy: Location.Accuracy.High,
+    })
+    const { latitude, longitude } = location.coords
+    updateUserProfile({
+      latitude: latitude.toString(),
+      longitude: longitude.toString(),
+    })
   }
 
   const updateUserPreference = async (body: UserPreference) => {
@@ -55,6 +68,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
         updateUserProfile,
         updateUserPreference,
         getUserPreference,
+        updateUserLocation,
         loadingUserProfile,
         loadingUpdatePreference,
         loadingUpdateUser,

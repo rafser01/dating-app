@@ -2,20 +2,17 @@ import React from 'react'
 import { useState } from 'react'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpLocationProps } from './SignUpLocation.props'
-import * as Location from 'expo-location'
 import { useEffect } from 'react'
 import {
   SignUpLocationContainer,
   SignUpLocationError,
 } from './SignUpLocation.styled'
 import { PermissionHandler } from '../../utils/permission-handler'
-
-import messageHandler from '../../utils/message-handler'
 import { useUserContext } from '../../contexts/user/user.context'
 
 const SignUpLocationScreen = ({ navigation }: SignUpLocationProps) => {
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(false)
-  const { updateUserProfile, loadingUpdateUser } = useUserContext()
+  const { updateUserLocation, loadingUpdateUser } = useUserContext()
 
   useEffect(() => {
     (async () => {
@@ -26,20 +23,8 @@ const SignUpLocationScreen = ({ navigation }: SignUpLocationProps) => {
 
   const handleUserLocation = async () => {
     if (isLocationEnabled) {
-      const location = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.High,
-      })
-      const { latitude, longitude } = location.coords
-      await updateUserProfile({
-        latitude: latitude.toString(),
-        longitude: longitude.toString(),
-      })
-        .then(() => {
-          navigation.navigate('SIGN_UP_GENDER_SCREEN')
-        })
-        .catch(err => {
-          messageHandler.danger(err.message, false)
-        })
+      updateUserLocation()
+      navigation.navigate('SIGN_UP_GENDER_SCREEN')
     } else {
       navigation.navigate('SIGN_UP_GENDER_SCREEN')
     }
