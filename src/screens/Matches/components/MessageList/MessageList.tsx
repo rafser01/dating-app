@@ -1,26 +1,32 @@
-import React, { useState, useCallback, useEffect } from 'react'
-import {
-  MessageListContainer,
-  MessageListSentText,
-  MessageListSentContainer,
-} from './MessageList.styled'
+import React, { useState, useCallback } from 'react'
+import { MessageListContainer } from './MessageList.styled'
 
 import { GiftedChat, IMessage, Day } from 'react-native-gifted-chat'
 import { typography } from '../../../../theme'
 import MessageBubble from '../../../../components/MessageBubble'
+import InputChat from '../../../../components/InputChat'
+import { ChatSendButton, ChatSendButtonText } from '../../../Chat/Chat.styled'
+import { giftedKeyboardOffset } from '../../../../utils/keyboard-offset'
+import { useEffect } from 'react'
 
 const MessageList = ({
   previousMessages,
   id,
 }: {
-  previousMessages: IMessage[]
-  id: number
+  previousMessages: IMessage[] | null
+  id?: string
 }) => {
-  const [messages, setMessages] = useState<IMessage[]>(previousMessages)
+  const [messages, setMessages] = useState<IMessage[] | null | []>(
+    previousMessages
+  )
+  useEffect(() => {
+    setMessages(previousMessages)
+  }, [previousMessages])
 
   const onSend = useCallback((messages = []) => {
-    setMessages(previousMessages =>
-      GiftedChat.append(previousMessages, messages)
+    setMessages(
+      previousMessages =>
+        previousMessages && GiftedChat.append(previousMessages, messages)
     )
   }, [])
 
@@ -29,11 +35,13 @@ const MessageList = ({
       <GiftedChat
         scrollToBottom
         infiniteScroll
-        alwaysShowSend={false}
-        messages={messages}
+        placeholder={'Send a message'}
+        alwaysShowSend
+        bottomOffset={giftedKeyboardOffset()}
+        messages={messages ? messages : []}
         onSend={(messages: IMessage[]) => onSend(messages)}
         user={{
-          _id: id,
+          _id: id ? id : '',
         }}
         renderDay={props => (
           <Day
@@ -42,13 +50,20 @@ const MessageList = ({
           />
         )}
         renderBubble={props => <MessageBubble {...props} />}
-        renderChatFooter={() =>
-          messages[0].user._id === id && (
-            <MessageListSentContainer>
-              <MessageListSentText>Sent</MessageListSentText>
-            </MessageListSentContainer>
+        renderInputToolbar={props => (
+          <InputChat
+            onSend={(message: string) => console.log(`message`, message)}
+          />
+        )}
+        renderSend={sendProps => {
+          return (
+            <ChatSendButton>
+              <ChatSendButtonText text={sendProps.text}>
+                Send
+              </ChatSendButtonText>
+            </ChatSendButton>
           )
-        }
+        }}
       />
     </MessageListContainer>
   )

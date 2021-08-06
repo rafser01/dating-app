@@ -8,6 +8,7 @@ import {
 import BackIcon from '../../../assets/icons/back.png'
 import { useConversationContext } from '../../../contexts/conversation'
 import { ConversationMember } from '../../../models/conversation-member.model'
+import { useSendbirdContext } from '../../../contexts/senbird'
 
 export interface MessageHeaderProps {
   onBack: () => void
@@ -18,6 +19,7 @@ export interface MessageHeaderProps {
 
 const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const { updateSelectedUser } = useConversationContext()
+  const { setCurrentUserChannel } = useSendbirdContext()
   const user = params && params.user
   const fullName = user && user?.nickname
 
@@ -26,6 +28,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const handleBack = () => {
     onBack()
     updateSelectedUser('')
+    setCurrentUserChannel('')
   }
   return (
     <SafeAreaView>

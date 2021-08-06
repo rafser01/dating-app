@@ -7,11 +7,13 @@ import {
 
 export type SendBirdContextType = {
   sendBirdCredentials?: SendBirdCredentials
-  messages?: Record<string, (SendBird.UserMessage | SendBird.FileMessage | SendBird.AdminMessage)[]> | []
+  currentChannel: string | null
+  messages?: Record<string, (SendBird.UserMessage | SendBird.FileMessage | SendBird.AdminMessage)[]> 
   collections: Record<string, unknown>
   channels:  Record<string, SendBird.GroupChannel>
   updateSendBirdCredentials: (credentials: SendBirdCredentials) => void
   sendMessage: (message: SendBirdMessageParams) => void
+  setCurrentUserChannel: (channelUrl: string) => void
 }
 
 export type SendBirdProviderProps = {

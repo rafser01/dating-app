@@ -17,6 +17,7 @@ const [useSendbirdContext, SendBirdContextProvider] =
 
 const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   const { user } = useAuthContext()
+  const [currentChannel, setCurrentChannel] = useState<string | null>(null)
   const [sendBirdCredentials, setSendBirdCredentials] = useState<
     SendBirdCredentials | undefined
   >()
@@ -25,13 +26,10 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   const [channels, setChannels] = useState<
     Record<string, SendBird.GroupChannel>
   >({})
-  const [messages, setMessages] = useState<
-    | Record<
-        string,
-        (SendBird.UserMessage | SendBird.FileMessage | SendBird.AdminMessage)[]
-      >
-    | []
-  >([])
+  const [messages, setMessages] = useState<Record<
+    string,
+    (SendBird.UserMessage | SendBird.FileMessage | SendBird.AdminMessage)[]
+  >>()
   const [sb, setSb] = useState<SendBird.SendBirdInstance>()
 
   const [isConnected, setIsConnected] = useState<boolean>(false)
@@ -134,6 +132,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       new SendBirdSyncManager.MessageCollection.CollectionHandler()
     collection.limit = 1000
     const listQuery = channel.createPreviousMessageListQuery()
+    listQuery.reverse = true
     listQuery.load(listMessages => {
       setMessages(messages => ({
         ...messages,
@@ -176,6 +175,9 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     }
   }
 
+  const setCurrentUserChannel = (channelUrl: string) => {
+    setCurrentChannel(channelUrl)
+  }
   return (
     <SendBirdContextProvider
       value={{
@@ -183,8 +185,10 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         messages,
         collections,
         channels,
+        currentChannel,
         updateSendBirdCredentials,
         sendMessage,
+        setCurrentUserChannel,
       }}>
       {children}
     </SendBirdContextProvider>

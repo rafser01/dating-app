@@ -1,33 +1,28 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
-import { GiftedChat } from 'react-native-gifted-chat'
-import { ChatSendButton, ChatSendButtonText } from './Chat.styled'
-import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
-import InputChat from '../../components/InputChat'
+import { IMessage } from 'react-native-gifted-chat'
+import { useAuthContext } from '../../contexts/auth'
+import { useSendbirdContext } from '../../contexts/senbird'
+import formatMessages from '../../utils/format-messages'
+import MessageList from '../Matches/components/MessageList'
 
 const ChatScreen = () => {
+  const { user } = useAuthContext()
+  const { messages, currentChannel } = useSendbirdContext()
+  const [previousMessages, setPreviousMessages] = useState<IMessage[] | null>(
+    null
+  )
+  useEffect(() => {
+    messages &&
+      currentChannel &&
+      setPreviousMessages(formatMessages(messages[currentChannel]))
+  }, [messages, currentChannel])
+
   return (
     <View style={{ flex: 1 }}>
-      <GiftedChat
-        messages={[]}
-        placeholder={'Send a message'}
-        alwaysShowSend
-        bottomOffset={giftedKeyboardOffset()}
-        renderInputToolbar={props => (
-          <InputChat
-            onSend={(message: string) => console.log(`message`, message)}
-          />
-        )}
-        renderSend={sendProps => {
-          return (
-            <ChatSendButton>
-              <ChatSendButtonText text={sendProps.text}>
-                Send
-              </ChatSendButtonText>
-            </ChatSendButton>
-          )
-        }}
-      />
+      {user && (
+        <MessageList previousMessages={previousMessages} id={user?.id} />
+      )}
     </View>
   )
 }

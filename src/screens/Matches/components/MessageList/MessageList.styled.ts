@@ -5,7 +5,7 @@ import { typography } from '../../../../theme'
 export const MessageListContainer = styled.View`
   display: flex;
   height: ${SCREEN_HEIGHT}px;
-  padding-bottom: 225px;
+  padding-bottom: ${SCREEN_HEIGHT * 0.27}px;
   width: ${SCREEN_WIDTH}px;
 `
 export const MessageListSentText = styled.Text`

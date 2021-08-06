@@ -5,6 +5,7 @@ import { useTheme } from 'styled-components'
 import ChatList from '../../components/ChatList'
 import { useAuthContext } from '../../contexts/auth'
 import { useConversationContext } from '../../contexts/conversation'
+import { useSendbirdContext } from '../../contexts/senbird'
 import { ConversationMember } from '../../models/conversation-member.model'
 import { MatchesProps } from './Matches.props'
 
@@ -13,6 +14,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { getConversations, conversations, updateSelectedUser } =
     useConversationContext()
   const { user } = useAuthContext()
+  const { setCurrentUserChannel } = useSendbirdContext()
   const [matchList, setMatchList] = useState<ConversationMember[] | []>([])
 
   useEffect(() => {
@@ -39,6 +41,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
       user,
     })
     updateSelectedUser(user.user_id)
+    user.channel_url && setCurrentUserChannel(user.channel_url)
   }
 
   return (
