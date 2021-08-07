@@ -16,27 +16,25 @@ const [useConversationContext, ConversationContextProvider] =
 const ConversationProvider = ({ children }: ConversationProviderProps) => {
   const { updateSendBirdCredentials } = useSendbirdContext()
   const [selectedUser, setSelectedUser] = useState<string>('')
-  const [conversations, setConversations] = useState<
-    Conversation[] | undefined
-  >()
-
+  const [conversations, setConversations] = useState<Conversation[]>([])
   const [getConversationsRequest, { loading: loadingConversations }] = useHttp<
     ConversationResponse,
     void
   >(conversationService.getConversations)
 
   const getConversations = async () => {
-    const data = await getConversationsRequest()
-    const { sb_app_id, sb_user_access_token } = data
-    updateSendBirdCredentials({
-      sb_app_id,
-      sb_user_access_token,
-    })
-    setConversations(data.data)
-    return data.data
-  }
-  const updateSelectedUser = async (userId: string) => {
-    setSelectedUser(userId)
+    try {
+      const res = await getConversationsRequest()
+      updateSendBirdCredentials(res)
+      const data = res.data
+      setConversations(data)
+      // data.forEach(chat => {
+      //   Image.prefetch(chat.members[0].)
+      // })
+      return data
+    } catch (err) {
+      return []
+    }
   }
 
   return (
@@ -46,7 +44,7 @@ const ConversationProvider = ({ children }: ConversationProviderProps) => {
         getConversations,
         loadingConversations,
         selectedUser,
-        updateSelectedUser,
+        setSelectedUser,
       }}>
       {children}
     </ConversationContextProvider>

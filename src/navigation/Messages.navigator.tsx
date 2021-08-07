@@ -15,6 +15,7 @@ const Tab = createMaterialTopTabNavigator()
 
 export function MessagesNavigator() {
   const theme = useTheme()
+
   return (
     <Tab.Navigator
       initialRouteName="CHATS_SCREEN"
@@ -25,24 +26,28 @@ export function MessagesNavigator() {
           fontSize: 16,
           textTransform: 'capitalize',
           fontWeight: 'bold',
-          marginBottom: -12,
+          marginBottom: -7.5,
         },
         indicatorStyle: {
           backgroundColor: theme.colors.primary,
-          width: 65,
-          height: 1.5,
           left: INDICATOR_MARGIN,
+          height: 1.5,
+          width: 65,
         },
       }}>
       <Tab.Screen
         name="CHATS_SCREEN"
         component={ChatScreen}
-        options={{ tabBarLabel: 'Chat' }}
+        options={{
+          tabBarLabel: 'Chat',
+        }}
       />
       <Tab.Screen
         name="PROFILE_SCREEN"
         component={ProfileScreen}
-        options={{ tabBarLabel: 'Profile' }}
+        options={{
+          tabBarLabel: 'Profile',
+        }}
       />
     </Tab.Navigator>
   )

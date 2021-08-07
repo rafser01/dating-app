@@ -1,4 +1,4 @@
-import React, { useMemo, ReactNode, useState } from 'react'
+import React, { useMemo, ReactNode } from 'react'
 import { Animated } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'

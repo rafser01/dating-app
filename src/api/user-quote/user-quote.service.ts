@@ -1,21 +1,26 @@
 import { UserQuote } from '../../models/user-quote.model'
-import { logger } from '../../utils/logger'
 import { axios } from '../axios'
 import { UpsertUserQuoteRequest } from './user-quote.types'
 
 
 class UserQuoteService {
-  url = '/user_quotes'
+  private url = '/user_quotes'
 
   getUserQuotes = async (id?: string): Promise<UserQuote[]> => {
     const { data } = await axios.get(`${this.url}${id? `?user_id=${id}` : ''}`)
-    logger.info('Quotes', `for user with ID: ${id}`, data)
     return data.data
   }
 
   upsertUserQuote = async (quote: UpsertUserQuoteRequest): Promise<UserQuote> => {
-    const { data } = await axios.post(this.url, quote)
-    return data.data
+    
+    try {
+      const { data } = await axios.post(this.url, quote)
+      return data.data
+
+    } catch(err) {
+      console.log('errr2: ',err)
+      throw err
+    }
   }
 }
 

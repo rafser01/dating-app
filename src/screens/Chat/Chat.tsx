@@ -1,29 +1,26 @@
 import React, { useEffect, useState } from 'react'
-import { View } from 'react-native'
 import { IMessage } from 'react-native-gifted-chat'
 import { useAuthContext } from '../../contexts/auth'
 import { useSendbirdContext } from '../../contexts/senbird'
 import formatMessages from '../../utils/format-messages'
 import MessageList from '../Matches/components/MessageList'
+import { ChatContainer } from './Chat.styled'
 
 const ChatScreen = () => {
   const { user } = useAuthContext()
   const { messages, currentChannel } = useSendbirdContext()
-  const [previousMessages, setPreviousMessages] = useState<IMessage[] | null>(
-    null
-  )
+  const [previousMessages, setPreviousMessages] = useState<IMessage[]>([])
+
   useEffect(() => {
-    messages &&
-      currentChannel &&
+    if (messages && currentChannel) {
       setPreviousMessages(formatMessages(messages[currentChannel]))
+    }
   }, [messages, currentChannel])
 
   return (
-    <View style={{ flex: 1 }}>
-      {user && (
-        <MessageList previousMessages={previousMessages} id={user?.id} />
-      )}
-    </View>
+    <ChatContainer>
+      {user && <MessageList previousMessages={previousMessages} id={user.id} />}
+    </ChatContainer>
   )
 }
 

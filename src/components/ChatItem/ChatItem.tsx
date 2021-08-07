@@ -9,30 +9,25 @@ import {
 } from '../ChatItem/ChatItem.styled'
 import { ChatItemProps } from './ChatItem.props'
 import Divider from '../Divider'
-import { useUserImageContext } from '../../contexts/user-image'
 import { useConversationContext } from '../../contexts/conversation'
 import { find } from 'lodash'
+import { useUserProfile, useUserContext } from '../../contexts/user'
 
 const ChatItem = ({ user, onSelected }: ChatItemProps) => {
   const { conversations } = useConversationContext()
-  const { getUserImages, usersImages } = useUserImageContext()
+  const userProfile = useUserProfile(user.user_id)
+  const { getUserProfile } = useUserContext()
   const currentConversation =
     conversations && find(conversations, { channel_url: user.channel_url })
   const lastMessage = currentConversation && currentConversation.last_message
   const unreadMessage =
     currentConversation && !!currentConversation.unread_message_count
   const avatar =
-    usersImages[user.user_id] &&
-    usersImages[user.user_id].length > 0 &&
-    usersImages[user.user_id][0].url
+    userProfile && userProfile.images.length > 0 && userProfile.images[0].url
 
   useEffect(() => {
-    if (!avatar) {
-      (async () => {
-        await getUserImages(user.user_id)
-      })()
-    }
-  }, [usersImages])
+    if (!userProfile) getUserProfile(user.user_id)
+  }, [userProfile])
 
   const handleSelected = () => {
     onSelected(user)

@@ -19,26 +19,23 @@ const DiscoverProfile = ({
   onPressLike,
   hideUserTitle,
 }: DiscoverProfileProps) => {
+  const user = useUserProfile(userId)
   const { getUserProfile } = useUserContext()
-  const userProfile = useUserProfile(userId)
+
   useEffect(() => {
-    if (!userProfile) {
-      (async () => {
-        await getUserProfile(userId)
-      })()
+    if (userId === '' && !user) {
+      getUserProfile(userId)
     }
   }, [userId])
 
   return (
     <View>
-      {!hideUserTitle && userProfile && (
-        <DiscoverProfileUserName>
-          {userProfile.first_name}
-        </DiscoverProfileUserName>
+      {!hideUserTitle && user && (
+        <DiscoverProfileUserName>{user.first_name}</DiscoverProfileUserName>
       )}
-      {userProfile && userProfile.images && userProfile.images?.length > 0 && (
+      {user && user.images && user.images.length > 0 && (
         <View>
-          <PhotoCard src={userProfile.images[0].url} />
+          <PhotoCard src={user.images[0].url} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               <RoundButton image={HeartIcon} size={20} onPress={onPressLike} />
@@ -46,11 +43,11 @@ const DiscoverProfile = ({
           )}
         </View>
       )}
-      {userProfile && userProfile.quotes && userProfile.quotes?.length > 0 ? (
+      {user && user.quotes && user.quotes?.length > 0 ? (
         <View>
           <ProfileAnswerCard
-            question={userProfile.quotes[0].prompt.text}
-            answer={userProfile.quotes[0].quote}
+            question={user.quotes[0].prompt.text}
+            answer={user.quotes[0].quote}
           />
           {!hideUserTitle && (
             <DiscoverProfileLikeCard>
@@ -64,13 +61,10 @@ const DiscoverProfile = ({
           )}
         </View>
       ) : (
-        userProfile &&
-        (userProfile.age || userProfile.location) && (
+        user &&
+        (user.age || user.location) && (
           <View>
-            <ProfileDetailsCard
-              age={userProfile.age}
-              location={userProfile.location}
-            />
+            <ProfileDetailsCard age={user.age} location={user.location} />
             {!hideUserTitle && (
               <DiscoverProfileLikeCard>
                 <RoundButton

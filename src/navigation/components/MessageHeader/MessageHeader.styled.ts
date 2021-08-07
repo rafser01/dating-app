@@ -3,14 +3,18 @@ import { SCREEN_WIDTH } from '../../../constants/layout'
 import { Text } from '../../../components'
 import { Image } from 'react-native'
 
-export const MessageHeaderContainer = styled.TouchableOpacity`
-  flex-direction: row;
+export const MessageHeaderContainer = styled.SafeAreaView`
   background-color: ${({ theme }) => theme.colors.background};
+`
+
+export const MessageHeaderContent = styled.TouchableOpacity`
+  flex-direction: row;
   padding-top: 20px;
   padding-bottom: 5px;
   padding-horizontal: ${SCREEN_WIDTH * 0.035}px;
   align-items: center;
 `
+
 export const MessageHeaderTitle = styled(Text)`
   margin-left: 15px;
   font-size: 23px;

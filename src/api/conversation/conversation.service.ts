@@ -2,7 +2,8 @@ import { axios } from '../axios'
 import { ConversationResponse } from './conversation.types'
 
 class ConversationService {
-  url = 'conversations'
+  private url = '/conversations'
+
   getConversations = async (): Promise<ConversationResponse> => {
     const res = await axios.get(this.url)
     return res.data

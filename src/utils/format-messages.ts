@@ -7,23 +7,21 @@ function formatMessages(
     | SendBird.FileMessage
     | SendBird.AdminMessage
   )[]
-): IMessage[] | null {
+): IMessage[] {
   if (messages.length > 0) {
-    const listMessages = messages as SendBird.UserMessage[];
-    const formattedMsgs: IMessage[] = listMessages.map((chat) => {
-      return {
-        _id: chat.channelUrl,
-        text: chat.message,
-        createdAt: chat.createdAt,
-        user: {
-          _id: chat.sender.userId,
-          name: chat.sender.nickname,
-        },
-      }
-    })
+    const userMessages = messages as SendBird.UserMessage[]
+    const formattedMsgs: IMessage[] = userMessages.map(chat => ({
+      _id: chat.messageId,
+      text: chat.message,
+      createdAt: chat.createdAt,
+      user: {
+        _id: chat.sender.userId,
+        name: chat.sender.nickname,
+      },
+    }))
     return formattedMsgs
   }
-  return null
+  return []
 }
 
 export default formatMessages

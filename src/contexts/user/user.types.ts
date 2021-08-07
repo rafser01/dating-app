@@ -11,7 +11,7 @@ export type UserContextType = {
   updateUserProfile: (user: UserUpdateRequest) => Promise<User>
   updateUserPreference: (preference: UserPreference) => Promise<UserPreference>
   getUserPreference: () => Promise<UserPreference>
-  getUserProfile: (userId: string) => Promise<UserProfileResponse>
+  getUserProfile: (userId: string) => Promise<UserProfileResponse | null>
   updateUserLocation: () => void
   loadingUpdateUser: boolean
   loadingUserProfile: boolean

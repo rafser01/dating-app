@@ -1,6 +1,5 @@
 import React, { useState, useCallback } from 'react'
 import { MessageListContainer } from './MessageList.styled'
-
 import { GiftedChat, IMessage, Day } from 'react-native-gifted-chat'
 import { typography } from '../../../../theme'
 import MessageBubble from '../../../../components/MessageBubble'
@@ -9,24 +8,21 @@ import { ChatSendButton, ChatSendButtonText } from '../../../Chat/Chat.styled'
 import { giftedKeyboardOffset } from '../../../../utils/keyboard-offset'
 import { useEffect } from 'react'
 
-const MessageList = ({
-  previousMessages,
-  id,
-}: {
-  previousMessages: IMessage[] | null
-  id?: string
-}) => {
-  const [messages, setMessages] = useState<IMessage[] | null | []>(
-    previousMessages
-  )
+type Props = {
+  previousMessages: IMessage[]
+  id: string
+}
+
+const MessageList = ({ previousMessages, id }: Props) => {
+  const [messages, setMessages] = useState<IMessage[]>(previousMessages)
+
   useEffect(() => {
     setMessages(previousMessages)
   }, [previousMessages])
 
   const onSend = useCallback((messages = []) => {
-    setMessages(
-      previousMessages =>
-        previousMessages && GiftedChat.append(previousMessages, messages)
+    setMessages(previousMessages =>
+      GiftedChat.append(previousMessages, messages)
     )
   }, [])
 
@@ -38,11 +34,9 @@ const MessageList = ({
         placeholder={'Send a message'}
         alwaysShowSend
         bottomOffset={giftedKeyboardOffset()}
-        messages={messages ? messages : []}
-        onSend={(messages: IMessage[]) => onSend(messages)}
-        user={{
-          _id: id ? id : '',
-        }}
+        messages={messages}
+        onSend={onSend}
+        user={{ _id: id }}
         renderDay={props => (
           <Day
             {...props}
@@ -50,17 +44,15 @@ const MessageList = ({
           />
         )}
         renderBubble={props => <MessageBubble {...props} />}
-        renderInputToolbar={props => (
+        renderInputToolbar={() => (
           <InputChat
             onSend={(message: string) => console.log(`message`, message)}
           />
         )}
-        renderSend={sendProps => {
+        renderSend={({ text }) => {
           return (
             <ChatSendButton>
-              <ChatSendButtonText text={sendProps.text}>
-                Send
-              </ChatSendButtonText>
+              <ChatSendButtonText text={text}>Send</ChatSendButtonText>
             </ChatSendButton>
           )
         }}

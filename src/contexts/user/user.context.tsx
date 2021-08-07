@@ -6,6 +6,7 @@ import userService, { UserProfileResponse } from '../../api/user'
 import { useState } from 'react'
 import { UserPreference } from '../../models/user-preference.model'
 import * as Location from 'expo-location'
+import { Image } from 'react-native'
 
 const [useUserContext, UserContextProvider] =
   createGenericContext<UserContextType>()
@@ -15,7 +16,6 @@ const UserProvider = ({ children }: UserProviderProps) => {
   const [usersProfiles, setUsersProfiles] = useState<
     Record<string, UserProfileResponse>
   >({})
-  // const [userQuotes, setUserQuotes] = useState<Record<string, UserPreference>>()
 
   const [updateUserProfile, { loading: loadingUpdateUser }] = useHttp(
     userService.updateUserProfile
@@ -37,9 +37,15 @@ const UserProvider = ({ children }: UserProviderProps) => {
   }
 
   const getUserProfile = async (id: string) => {
-    const user = await getUserProfileRequest(id)
-    setUsersProfiles(users => ({ ...users, [id]: user }))
-    return user
+    try {
+      const user = await getUserProfileRequest(id)
+      setUsersProfiles(users => ({ ...users, [id]: user }))
+      const image = user.images.length > 0 ? user.images[0] : null
+      if (image) await Image.prefetch(image.url)
+      return user
+    } catch (err) {
+      return null
+    }
   }
 
   const updateUserLocation = async () => {

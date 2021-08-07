@@ -7,7 +7,6 @@ class PromptService {
 
   getPrompts = async (): Promise<Prompt[]> => {
     const { data } = await axios.get(this.url)
-    logger.info('Prompts: ', data)
     return data.data
   }
 }
