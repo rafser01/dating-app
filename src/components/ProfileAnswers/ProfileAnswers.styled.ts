@@ -27,7 +27,9 @@ export const ProfileAnswersRowButtonRound = styled.TouchableOpacity<{ valid: boo
 
 export const ProfileAnswersModalHeader = styled.View`
   position: relative;
-  padding: 10px;
+  padding: 10px 10px 5px 10px;
+  background-color: white;
+
 `
 
 export const ProfileAnswersModalHeaderButton = styled.TouchableOpacity`

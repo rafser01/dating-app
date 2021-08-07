@@ -1,6 +1,6 @@
 import React from 'react'
 import { Modal, View } from 'react-native'
-import { FlatList } from 'react-native-gesture-handler'
+import { FlatList, ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { ANSWER_MAX_LENGTH } from '../../constants/answer'
 import Divider from '../Divider'
@@ -63,32 +63,33 @@ const ProfileAnswersModal = ({
     <Modal animationType="slide" transparent={false} visible={visible}>
       <SafeAreaView>
         {mode === 'prompt' ? (
-          <View>
-            <ProfileAnswersModalHeader>
-              <Text align="center" size={20} weight="bold">
-                Select a Prompt
-              </Text>
-              <ProfileAnswersModalHeaderButton style={{ top: 18, right: 20 }}>
-                <RemoveIcon
-                  onPress={handleClose}
-                  size={12}
-                  padding={0}
-                  shadowBackground={false}
-                />
-              </ProfileAnswersModalHeaderButton>
-            </ProfileAnswersModalHeader>
-            <Divider />
-            <FlatList
-              data={prompts}
-              keyExtractor={item => item.id}
-              renderItem={({ item }) => (
-                <ProfileAnswersModalHeaderRow
-                  onPress={() => handleSelectPrompt(item)}>
-                  <Text color="font">{item.text}</Text>
-                </ProfileAnswersModalHeaderRow>
-              )}
-            />
-          </View>
+          <FlatList
+            stickyHeaderIndices={[0]}
+            ListHeaderComponent={
+              <ProfileAnswersModalHeader>
+                <Text align="center" size={20} weight="bold">
+                  Select a Prompt
+                </Text>
+                <ProfileAnswersModalHeaderButton style={{ top: 18, right: 20 }}>
+                  <RemoveIcon
+                    onPress={handleClose}
+                    size={12}
+                    padding={0}
+                    shadowBackground={false}
+                  />
+                </ProfileAnswersModalHeaderButton>
+                <Divider mt="15px" />
+              </ProfileAnswersModalHeader>
+            }
+            data={prompts}
+            keyExtractor={item => item.id}
+            renderItem={({ item }) => (
+              <ProfileAnswersModalHeaderRow
+                onPress={() => handleSelectPrompt(item)}>
+                <Text color="font">{item.text}</Text>
+              </ProfileAnswersModalHeaderRow>
+            )}
+          />
         ) : (
           <View>
             <ProfileAnswersModalHeader>
