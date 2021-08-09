@@ -43,6 +43,9 @@ const SettingsScreen = () => {
 
   return (
     <SettingsContainer>
+      <Text size={34} style={{ marginBottom: 30, marginTop: -20 }}>
+        Settings
+      </Text>
       <SettingsContainerItem onPress={handleMode}>
         <Text size={22}>Mode</Text>
         <View style={{ flexDirection: 'row' }}>
@@ -52,9 +55,9 @@ const SettingsScreen = () => {
           <SettingsContainerItemIcon
             source={ArrowRightIcon}
             style={{
-              width: 20,
-              height: 20,
-              marginTop: 5,
+              width: 16,
+              height: 16,
+              marginTop: 7,
               tintColor: '#ababab',
             }}
           />

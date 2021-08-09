@@ -15,7 +15,7 @@ export function UserNavigator() {
     <Stack.Navigator
       initialRouteName="SETTINGS_SCREEN"
       screenOptions={{
-        header: () => <TabHeader title="Settings" />,
+        header: () => <TabHeader title="" />,
         cardStyle: {
           backgroundColor: palette.background,
         },
