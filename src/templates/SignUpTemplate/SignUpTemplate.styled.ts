@@ -31,23 +31,24 @@ export const SignUpTemplateKeyboard = styled.KeyboardAvoidingView`
 export const SignUpTemplateContent = styled.View`
   flex: 1;
   padding-horizontal: 20px;
+  margin-left: 25px;
 `
 
 export const SignUpTemplateTitle = styled(Text)`
-  margin-top: ${SCREEN_HEIGHT * 0.05}px;
-  margin-bottom: 20px;
-  font-size: 25px;
+  margin-top: ${SCREEN_HEIGHT * 0.1}px;
+  margin-bottom: 40px;
+  font-size: 34px;
 `
 
 export const SignUpTemplateIcon = styled.TouchableOpacity`
   background-color: ${({ theme, disabled }) =>
     disabled ? theme.colors.disabled : theme.colors.accent};
   border-radius: 50px;
-  width: 45px;
-  height: 45px;
+  width: 55px;
+  height: 55px;
   justify-content: center;
   align-items: center;
   position: absolute;
   right: ${ICON_OFFSET}px;
-  margin-bottom: 15px;
+  margin-bottom: -20px;
 `

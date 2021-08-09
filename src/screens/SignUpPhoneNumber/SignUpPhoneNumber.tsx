@@ -41,8 +41,8 @@ const SignUpPhoneNumberScreen = ({
 
   return (
     <SignUpTemplate
-      title="What's your phone number?"
-      disabled={phone.length < 14}
+      title="What’s your phone number?"
+      disabled={phone.length < 12}
       loading={loadingOTP}
       onNextPress={handleNextPress}>
       <SignUpPhoneNumberContainer>
@@ -50,10 +50,9 @@ const SignUpPhoneNumberScreen = ({
         <Input
           value={phone}
           onChangeText={handlePhoneChange}
-          style={{ flex: 1 }}
-          maxLength={14}
+          style={{ width: '62%', fontSize: 34, paddingBottom: 0 }}
           keyboardType="numeric"
-          autoFocus={true}
+          autoFocus
         />
       </SignUpPhoneNumberContainer>
     </SignUpTemplate>

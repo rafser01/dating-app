@@ -56,7 +56,7 @@ const SignUpTemplate = ({
           {loading ? (
             <ActivityIndicator color={palette.background} />
           ) : (
-            <IconButton icon="arrow-right" color="white" size={20} />
+            <IconButton icon="chevron-right" color="white" size={38} />
           )}
         </SignUpTemplateIcon>
       </SignUpTemplateKeyboard>
