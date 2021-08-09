@@ -10,6 +10,10 @@ export const ModalPreference = styled(Modal)`
   background: white;
 `
 
+export const ModalPreferenceContainerSubtitle = styled(View)`
+  padding: 0px 20px;
+`
+
 export const ModalPreferenceHeader = styled(View)`
   align-items: center;
   justify-content: center;
@@ -20,7 +24,7 @@ export const ModalPreferenceHeader = styled(View)`
 `
 export const ModalPreferenceTitle = styled(Text)`
   padding: 15px 0;
-  font-size: 25px;
+  font-size: 18px;
 `
 export const ModalPreferenceCloseIcon = styled(IconButton).attrs({
   icon: 'close',
@@ -28,7 +32,7 @@ export const ModalPreferenceCloseIcon = styled(IconButton).attrs({
   size: 24,
 })`
   position: absolute;
-  top: 15px;
+  top: 5px;
   right: 20px;
   align-self: flex-end;
 `
@@ -38,14 +42,12 @@ export const ModalPreferenceDivider = styled(Divider)`
 `
 
 export const ModalPreferenceSubtitle = styled(Text)`
-  font-size: 25px;
+  font-size: 20px;
   margin-top: ${SCREEN_HEIGHT * 0.05}px;
-  margin-left: ${PREFERENCE_MODAL_MARGIN}px;
 `
 
 export const ModalPreferenceContentDivider = styled(Divider)`
   margin-top: ${SCREEN_HEIGHT * 0.025}px;
-  margin-left: ${PREFERENCE_MODAL_MARGIN}px;
 `
 
 export const ModalPreferenceLabel = styled(Text)<{ left: number }>`
@@ -63,6 +65,5 @@ export const ModalPreferenceSliderTitle = styled(Text)<{ left: number }>`
 
 export const ModalPreferenceSliderContainer = styled(View)`
   justify-content: center;
-  width: 85%;
-  margin-left: ${PREFERENCE_MODAL_MARGIN}px;
+  width: 100%;
 `

@@ -10,6 +10,7 @@ import {
   ModalPreferenceLabel,
   ModalPreferenceSliderContainer,
   ModalPreferenceSliderTitle,
+  ModalPreferenceContainerSubtitle,
   ModalPreferenceSubtitle,
   ModalPreferenceTitle,
 } from './PreferenceModal.styled'
@@ -29,10 +30,10 @@ const CustomLabelModal = ({
 }: LabelProps) => {
   return (
     <View>
-      <ModalPreferenceLabel left={oneMarkerLeftPosition}>
+      <ModalPreferenceLabel left={oneMarkerLeftPosition - 40}>
         {oneMarkerValue}
       </ModalPreferenceLabel>
-      <ModalPreferenceLabel left={twoMarkerLeftPosition}>
+      <ModalPreferenceLabel left={twoMarkerLeftPosition - 40}>
         {twoMarkerValue}
       </ModalPreferenceLabel>
     </View>
@@ -73,39 +74,15 @@ const PreferenceModal = ({
     }
   }
 
-  const modifyPreferenceConfirmation = () =>
-    Alert.alert(
-      'Confirmation',
-      'Do you want to save your settings?',
-      [
-        {
-          text: 'Cancel',
-          onPress: () => {
-            const { max_age, max_distance, min_age } = userPreference
-            setModalChange(false)
-            onHandleModal()
-            setMultiSliderValue([min_age, max_age])
-            setMaxAge(maxAge)
-            setMinAge(minAge)
-            setDistance(max_distance)
-          },
-          style: 'cancel',
-        },
-        {
-          text: 'Continue',
-          onPress: async () => {
-            await updateUserPreference({
-              max_distance: distance,
-              min_age: multiSliderValue[0],
-              max_age: multiSliderValue[1],
-            })
-            setModalChange(false)
-            onHandleModal()
-          },
-        },
-      ],
-      { cancelable: false }
-    )
+  const modifyPreferenceConfirmation = async () => {
+    await updateUserPreference({
+      max_distance: distance,
+      min_age: multiSliderValue[0],
+      max_age: multiSliderValue[1],
+    })
+    setModalChange(false)
+    onHandleModal()
+  }
 
   useEffect(() => {
     if (userPreference) {
@@ -120,6 +97,7 @@ const PreferenceModal = ({
   return (
     <Portal>
       <ModalPreference
+        style={{ height: '100%' }}
         visible={visible}
         onDismiss={onHandleModal}
         contentContainerStyle={{
@@ -131,55 +109,59 @@ const PreferenceModal = ({
         </ModalPreferenceHeader>
         <Divider />
 
-        <ModalPreferenceSubtitle>Age range</ModalPreferenceSubtitle>
-        <ModalPreferenceContentDivider style={{ marginBottom: 25 }} />
-        <MultiSlider
-          values={[multiSliderValue[0], multiSliderValue[1]]}
-          markerStyle={{
-            backgroundColor: theme.colors.primary,
-            borderColor: 'transparent',
-          }}
-          onValuesChange={(values: number[]) => {
-            setModalChange(true)
-            handleMultiSliderValuesChange(values)
-          }}
-          min={minAge}
-          max={maxAge}
-          enableLabel={true}
-          customLabel={CustomLabelModal}
-          unselectedStyle={{
-            borderWidth: 1.85,
-          }}
-          selectedStyle={{
-            borderWidth: 1.85,
-            borderColor: theme.colors.primary,
-          }}
-          containerStyle={{
-            marginLeft: PREFERENCE_MODAL_MARGIN,
-          }}
-          sliderLength={SCREEN_WIDTH * 0.85}
-        />
-
-        <ModalPreferenceSubtitle>Distance</ModalPreferenceSubtitle>
-        <ModalPreferenceContentDivider />
-        <ModalPreferenceSliderContainer>
-          <ModalPreferenceSliderTitle left={left}>
-            {Math.floor(distance)} mi
-          </ModalPreferenceSliderTitle>
-          <Slider
-            thumbTintColor={theme.colors.primary}
-            minimumValue={0}
-            onValueChange={(value: number) => {
-              setModalChange(true)
-              setDistance(value)
-            }}
-            step={1}
-            value={distance}
-            maximumValue={100}
-            minimumTrackTintColor={theme.colors.primary}
-            maximumTrackTintColor={theme.colors.font}
+        <ModalPreferenceContainerSubtitle>
+          <ModalPreferenceSubtitle>Age range</ModalPreferenceSubtitle>
+          <ModalPreferenceContentDivider
+            style={{ marginBottom: 25, height: 2 }}
           />
-        </ModalPreferenceSliderContainer>
+
+          <MultiSlider
+            values={[multiSliderValue[0], multiSliderValue[1]]}
+            markerStyle={{
+              backgroundColor: theme.colors.primary,
+              borderColor: 'transparent',
+            }}
+            onValuesChange={(values: number[]) => {
+              setModalChange(true)
+              handleMultiSliderValuesChange(values)
+            }}
+            min={minAge}
+            max={maxAge}
+            enableLabel={true}
+            customLabel={CustomLabelModal}
+            unselectedStyle={{
+              borderWidth: 1.85,
+            }}
+            selectedStyle={{
+              borderWidth: 1.85,
+              borderColor: theme.colors.primary,
+            }}
+            sliderLength={SCREEN_WIDTH * 0.9}
+          />
+        </ModalPreferenceContainerSubtitle>
+        <ModalPreferenceContainerSubtitle>
+          <ModalPreferenceSubtitle>Distance</ModalPreferenceSubtitle>
+          <ModalPreferenceContentDivider style={{ height: 2 }} />
+
+          <ModalPreferenceSliderContainer>
+            <ModalPreferenceSliderTitle left={left}>
+              {Math.floor(distance)} mi
+            </ModalPreferenceSliderTitle>
+            <Slider
+              thumbTintColor={theme.colors.primary}
+              minimumValue={0}
+              onValueChange={(value: number) => {
+                setModalChange(true)
+                setDistance(value)
+              }}
+              step={1}
+              value={distance}
+              maximumValue={100}
+              minimumTrackTintColor={theme.colors.primary}
+              maximumTrackTintColor={theme.colors.font}
+            />
+          </ModalPreferenceSliderContainer>
+        </ModalPreferenceContainerSubtitle>
       </ModalPreference>
     </Portal>
   )
