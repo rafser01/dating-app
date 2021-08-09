@@ -7,6 +7,7 @@ import {
   DiscoverContainer,
   DiscoverDislikeContainer,
   DiscoverPreference,
+  DiscoverContentTitle,
   DiscoverPreferenceIcon,
 } from './Discover.styled'
 import PreferenceIcon from '../../assets/icons/preference.png'
@@ -27,6 +28,8 @@ import { useGradeContext } from '../../contexts/grade'
 import messageHandler from '../../utils/message-handler'
 import { User } from '../../models'
 import { useConversationContext } from '../../contexts/conversation'
+import { Text } from '../../components'
+import { Divider } from 'react-native-paper'
 
 const DiscoverScreen = () => {
   const { user } = useAuthContext()
@@ -148,7 +151,7 @@ const DiscoverScreen = () => {
   return (
     <DiscoverContainer>
       <TabHeader
-        title="Discover"
+        title=""
         renderIcon={
           <DiscoverPreference onPress={() => setVisible(!visible)}>
             <DiscoverPreferenceIcon source={PreferenceIcon} />
@@ -160,6 +163,12 @@ const DiscoverScreen = () => {
         onLayout={onLayout}
         discoverTab
       />
+      <DiscoverContentTitle>
+        <Text size={34} align="left">
+          Discover
+        </Text>
+        <Divider />
+      </DiscoverContentTitle>
       <DiscoverContent>
         {user && user.match_mode && (
           <TimeoutModal
