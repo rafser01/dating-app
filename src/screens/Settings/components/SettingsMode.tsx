@@ -9,10 +9,12 @@ import { MatchOption } from '../../../types/api/match-option'
 import { theme } from '../../../theme'
 import { useUserContext } from '../../../contexts/user'
 import messageHandler from '../../../utils/message-handler'
+import { SCREEN_HEIGHT } from '../../../constants/layout'
 
 const SettingsModeHeader = styled.View`
   position: relative;
   padding: 15px 5px;
+  margin-top: 5px;
 `
 
 const SettingsModeIcon = styled.Image`
@@ -75,8 +77,8 @@ const SettingsMode = ({ value, onCancel, onDone }: SettingsModeProps) => {
               tintColor: '#ababab',
             }}
           />
-          <Text align="center" color="bold" font="system" size={20}>
-            Chose mode
+          <Text align="center" color="bold" font="system" size={22}>
+            Choose mode
           </Text>
         </TouchableOpacity>
       </SettingsModeHeader>
@@ -84,12 +86,12 @@ const SettingsMode = ({ value, onCancel, onDone }: SettingsModeProps) => {
 
       <SettingsModeContent>
         <Text
-          size={25}
+          size={30}
           align="center"
           color="primary"
           weight="bold"
           style={{ marginTop: 20 }}>
-          What king of connection are you loking for ?
+          What kind of connection are you looking for ?
         </Text>
 
         <Text size={16} align="center" color="bold" style={{ marginTop: 25 }}>
@@ -104,13 +106,19 @@ const SettingsMode = ({ value, onCancel, onDone }: SettingsModeProps) => {
         />
       </SettingsModeContent>
 
-      <View style={{ alignItems: 'center', marginTop: 100 }}>
+      <View
+        style={{
+          position: 'absolute',
+          alignSelf: 'center',
+          alignItems: 'center',
+          top: SCREEN_HEIGHT - 100,
+        }}>
         <SettingsModeButton onPress={handleDone} disabled={loadingUpdateUser}>
           <Text
             size={20}
             align="center"
             color="white"
-            weight="bold">{`Continue With ${
+            weight="bold">{`Continue with ${
             (selectedMode && toCapitalizeFirstLetter(selectedMode)) || ''
           }`}</Text>
         </SettingsModeButton>

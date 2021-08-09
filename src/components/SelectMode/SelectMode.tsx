@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import { IconButton } from 'react-native-paper'
 import {
   SelectModeContainer,
   SelectModeSubtitle,
@@ -8,6 +7,7 @@ import {
   SelectModeOptionTitle,
   SelectModeOptionText,
   SelectModeOptionCheck,
+  SelectModeOptionCheckIcon,
   SelectModeOptionTexts,
 } from './SelectMode.styled'
 import { SelectModeProps } from './SelectMode.props'
@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { theme } from '../../theme'
 import { MatchOption } from '../../types/api/match-option'
 import { useEffect } from 'react'
+import CheckIcon from '../../assets/icons/check-icon.png'
 
 const SelectMode = ({
   showSubTitle = true,
@@ -49,10 +50,11 @@ const SelectMode = ({
               </SelectModeOptionText>
             </SelectModeOptionTexts>
             <SelectModeOptionCheck checked={isDate}>
-              <IconButton
-                icon="check"
-                color={isDate ? theme.colors.primary : 'transparent'}
-                size={20}
+              <SelectModeOptionCheckIcon
+                source={CheckIcon}
+                style={{
+                  tintColor: isDate ? theme.colors.primary : 'transparent',
+                }}
               />
             </SelectModeOptionCheck>
           </SelectModeOption>
@@ -68,10 +70,11 @@ const SelectMode = ({
               </SelectModeOptionText>
             </SelectModeOptionTexts>
             <SelectModeOptionCheck checked={isFriends}>
-              <IconButton
-                icon="check"
-                color={isFriends ? theme.colors.primary : 'transparent'}
-                size={20}
+              <SelectModeOptionCheckIcon
+                source={CheckIcon}
+                style={{
+                  tintColor: isFriends ? theme.colors.primary : 'transparent',
+                }}
               />
             </SelectModeOptionCheck>
           </SelectModeOption>

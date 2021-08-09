@@ -50,3 +50,8 @@ export const SelectModeOptionCheck = styled.View<CheckedProps>`
   width: 37.5px;
   height: 37.5px;
 `
+
+export const SelectModeOptionCheckIcon = styled.Image`
+  width: 20px;
+  height: 20px;
+`
