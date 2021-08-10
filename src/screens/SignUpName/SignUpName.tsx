@@ -39,6 +39,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
           value={name}
           onChangeText={setName}
           style={{ flex: 1 }}
+          autoFocus
         />
       </SignUpPhoneNameContainer>
     </SignUpTemplate>
