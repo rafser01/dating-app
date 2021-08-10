@@ -3,7 +3,10 @@
     "name": "Gather",
     "slug": "gather",
     "version": "2.0.6",
-    "platforms": ["ios", "android"],
+    "platforms": [
+      "ios",
+      "android"
+    ],
     "sdkVersion": "41.0.0",
     "orientation": "portrait",
     "icon": "./src/assets/icons/app-icon.png",
@@ -15,7 +18,9 @@
     "updates": {
       "fallbackToCacheTimeout": 0
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "userInterfaceStyle": "light",
       "supportsTablet": true,
@@ -51,12 +56,30 @@
               "scheme": "koin"
             }
           ],
-          "category": ["BROWSABLE", "DEFAULT"]
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
       ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "hooks": {
+      "postPublish": [
+        {
+          "file": "sentry-expo/upload-sourcemaps",
+          "config": {
+            "organization": "bauhaus-labs",
+            "project": "gather",
+            "authToken": "0868c041d24545ba8db752a18eac9cc22733eee78b2d4c9caca96e051ec5b9e1"
+          }
+        }
+      ]
+    },
+    "plugins": [
+      "sentry-expo"
+    ]
   }
 }

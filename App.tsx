@@ -25,6 +25,15 @@ import { PromptProvider } from './src/contexts/prompt'
 import { ConversationProvider } from './src/contexts/conversation'
 import { SendbirdProvider } from './src/contexts/senbird'
 
+import * as Sentry from 'sentry-expo'
+import { SENTRY_DSN } from './src/constants/sentry'
+
+Sentry.init({
+  dsn: SENTRY_DSN,
+  enableInExpoDevelopment: true,
+  debug: true, // Sentry will try to print out useful debugging information if something goes wrong with sending an event. Set this to `false` in production.
+})
+
 enableScreens()
 
 const canExit = (routeName: string) => exitRoutes.includes(routeName)
