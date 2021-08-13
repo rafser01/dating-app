@@ -7,6 +7,7 @@ export const UserGenderStepText = styled(Text)`
     color: #939393;
     margin-vertical: 20px;
     letter-spacing: -0.3px;
+    font-size: 20px;
 `
 
 export const UserGenderStepContainerButtons = styled.View`
@@ -24,4 +25,5 @@ export const UserGenderStepButtonText = styled(Text)<{touched: boolean}>`
     color:  ${({touched}) => touched ? '#ffffff' : '#000000'}; ;
     font-weight: bold;
     align-self: center;
+    font-size: 20px;
 `

@@ -31,10 +31,11 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
 
   return (
     <SignUpTemplate
-      title="What's your gender?"
+      title="What’s your gender?"
       disabled={disabled || !selectedGender}
       loading={loadingUpdateUser}
-      onNextPress={handleGender}>
+      onNextPress={handleGender}
+      closeIcon={false}>
       <UserGenderStepContainerButtons>
         <UserGenderStepButton
           onPress={() => setSelectedGender('MALE')}
