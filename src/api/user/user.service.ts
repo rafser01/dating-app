@@ -27,7 +27,7 @@ class UserService {
   }
 
   getUserProfile = async (userId: string): Promise<UserProfileResponse> => {
-    const res = await axios.get(`/users/${userId}/profile`)
+    const res = await axios.get(`${this.url}/${userId}/profile`)
     return res.data.data
   }
 }

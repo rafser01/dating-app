@@ -1,12 +1,22 @@
 import React, { useState, useCallback } from 'react'
 import { MessageListContainer } from './MessageList.styled'
-import { GiftedChat, IMessage, Day } from 'react-native-gifted-chat'
+
+import {
+  GiftedChat,
+  IMessage,
+  Day,
+  User,
+  GiftedChatProps,
+} from 'react-native-gifted-chat'
 import { typography } from '../../../../theme'
 import MessageBubble from '../../../../components/MessageBubble'
 import InputChat from '../../../../components/InputChat'
 import { ChatSendButton, ChatSendButtonText } from '../../../Chat/Chat.styled'
 import { giftedKeyboardOffset } from '../../../../utils/keyboard-offset'
 import { useEffect } from 'react'
+import { useSendbirdContext } from '../../../../contexts/senbird'
+import { useConversationContext } from '../../../../contexts/conversation'
+import formatMessages from '../../../../utils/format-messages'
 
 type Props = {
   previousMessages: IMessage[]
@@ -15,15 +25,39 @@ type Props = {
 
 const MessageList = ({ previousMessages, id }: Props) => {
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
+  const {
+    sendMessage,
+    channels,
+    currentChannel,
+    fetchMessages,
+    messages: listMessage,
+  } = useSendbirdContext()
+  const { getConversations } = useConversationContext()
 
   useEffect(() => {
-    setMessages(previousMessages)
-  }, [previousMessages])
+    if (currentChannel && listMessage && listMessage[currentChannel]) {
+      const formatMsgs = formatMessages(listMessage[currentChannel])
+      setMessages(formatMsgs)
+    }
+  }, [listMessage])
 
-  const onSend = useCallback((messages = []) => {
-    setMessages(previousMessages =>
-      GiftedChat.append(previousMessages, messages)
+  const onSend = useCallback((message: string, user: User) => {
+    const newMsg = {
+      _id: Date.now(),
+      text: message,
+      createdAt: Date.now(),
+      user,
+    }
+    setMessages(
+      previousMessages =>
+        previousMessages && GiftedChat.append(previousMessages, [newMsg])
     )
+
+    if (currentChannel) {
+      sendMessage({ message, channelUrl: currentChannel })
+      fetchMessages(channels[currentChannel])
+      getConversations()
+    }
   }, [])
 
   return (
@@ -35,7 +69,6 @@ const MessageList = ({ previousMessages, id }: Props) => {
         alwaysShowSend
         bottomOffset={giftedKeyboardOffset()}
         messages={messages}
-        onSend={onSend}
         user={{ _id: id }}
         renderDay={props => (
           <Day
@@ -44,9 +77,11 @@ const MessageList = ({ previousMessages, id }: Props) => {
           />
         )}
         renderBubble={props => <MessageBubble {...props} />}
-        renderInputToolbar={() => (
+        renderInputToolbar={(props: GiftedChatProps) => (
           <InputChat
-            onSend={(message: string) => console.log(`message`, message)}
+            onSend={(message: string) =>
+              props.user && onSend(message, props.user)
+            }
           />
         )}
         renderSend={({ text }) => {

@@ -26,10 +26,13 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   const [channels, setChannels] = useState<
     Record<string, SendBird.GroupChannel>
   >({})
-  const [messages, setMessages] = useState<Record<
-    string,
-    (SendBird.UserMessage | SendBird.FileMessage | SendBird.AdminMessage)[]
-  >>()
+  const [messages, setMessages] =
+    useState<
+      Record<
+        string,
+        (SendBird.UserMessage | SendBird.FileMessage | SendBird.AdminMessage)[]
+      >
+    >()
   const [sb, setSb] = useState<SendBird.SendBirdInstance>()
 
   const [isConnected, setIsConnected] = useState<boolean>(false)
@@ -189,6 +192,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         updateSendBirdCredentials,
         sendMessage,
         setCurrentUserChannel,
+        fetchMessages,
       }}>
       {children}
     </SendBirdContextProvider>

@@ -13,6 +13,7 @@ export type SendBirdContextType = {
   channels:  Record<string, SendBird.GroupChannel>
   updateSendBirdCredentials: (credentials: SendBirdCredentials) => void
   sendMessage: (message: SendBirdMessageParams) => void
+  fetchMessages: (channel: SendBird.GroupChannel) => void
   setCurrentUserChannel: (channelUrl: string) => void
 }
 
