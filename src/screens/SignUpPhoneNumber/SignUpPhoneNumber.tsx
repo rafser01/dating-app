@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState } from 'react'
 import Input from '../../components/Input'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
@@ -50,7 +51,11 @@ const SignUpPhoneNumberScreen = ({
         <Input
           value={phone}
           onChangeText={handlePhoneChange}
-          style={{ width: '62%', fontSize: 34, paddingBottom: 0 }}
+          style={{
+            width: '62%',
+            fontSize: IS_BIG_SCREEN ? 34 : 25,
+            paddingBottom: 0,
+          }}
           keyboardType="numeric"
           autoFocus
         />
