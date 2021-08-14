@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Modal, View } from 'react-native'
 import { FlatList, ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -22,6 +22,7 @@ import { usePromptContext } from '../../contexts/prompt'
 import { Prompt } from '../../models/prompt.model'
 import { ProfileAnswersQuote } from './ProfileAnswers.props'
 import { useState } from 'react'
+import { IconButton } from 'react-native-paper'
 
 type Props = {
   visible: boolean
@@ -41,8 +42,13 @@ const ProfileAnswersModal = ({
   onAnswerTextChange,
 }: Props) => {
   const [mode, setMode] = useState<'prompt' | 'answer'>('prompt')
-  const { prompts } = usePromptContext()
+  const { prompts, getPrompts } = usePromptContext()
 
+  useEffect(() => {
+    if (prompts.length === 0) {
+      getPrompts()
+    }
+  }, [prompts])
   const handleClose = () => {
     setMode('prompt')
     onClose()
@@ -70,12 +76,11 @@ const ProfileAnswersModal = ({
                 <Text align="center" size={20} weight="bold">
                   Select a Prompt
                 </Text>
-                <ProfileAnswersModalHeaderButton style={{ top: 18, right: 20 }}>
-                  <RemoveIcon
+                <ProfileAnswersModalHeaderButton style={{ right: 10, top: 6 }}>
+                  <IconButton
+                    icon="close-thick"
+                    size={18}
                     onPress={handleClose}
-                    size={12}
-                    padding={0}
-                    shadowBackground={false}
                   />
                 </ProfileAnswersModalHeaderButton>
                 <Divider mt="15px" />
