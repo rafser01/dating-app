@@ -2,7 +2,7 @@ import { createStackNavigator } from '@react-navigation/stack'
 import React from 'react'
 import LikesScreen from '../screens/Likes'
 import { palette } from '../theme/palette'
-import TabHeader from './components/TabHeader'
+import LikeHeader from './components/LikeHeader'
 
 export type LikesParamList = {
   LIKES_SCREEN: undefined
@@ -17,7 +17,7 @@ export function LikesNavigator() {
       screenOptions={{
         // headerShown: false,
 
-        header: () => <TabHeader title="" />,
+        header: () => <LikeHeader title="Likes You" />,
 
         cardStyle: {
           backgroundColor: palette.background,
