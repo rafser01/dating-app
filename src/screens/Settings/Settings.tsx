@@ -16,7 +16,7 @@ import { useAuthContext } from '../../contexts/auth'
 import { MatchOption } from '../../types/api/match-option'
 
 const SettingsScreen = () => {
-  const { user, logout } = useAuthContext()
+  const { user } = useAuthContext()
   const [mode, setMode] = useState<MatchOption | null | undefined>(
     (user && user.match_mode) || null
   )

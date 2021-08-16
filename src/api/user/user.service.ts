@@ -21,13 +21,24 @@ class UserService {
     return res.data.data
   }
 
-  updateUserPreference = async (body: UserPreference): Promise<UserPreference> => {
+  updateUserPreference = async (
+    body: UserPreference
+  ): Promise<UserPreference> => {
     const res = await axios.post(`${this.url}/update_preferences`, body)
     return res.data.data
   }
 
   getUserProfile = async (userId: string): Promise<UserProfileResponse> => {
     const res = await axios.get(`${this.url}/${userId}/profile`)
+    return res.data.data
+  }
+
+  deleteUserAccount = async (
+    reasons: string[]
+  ): Promise<{ message: string }> => {
+    const res = await axios.post(`${this.url}/delete`, {
+      delete_reasons: reasons,
+    })
     return res.data.data
   }
 }

@@ -24,6 +24,7 @@ import { UserQuoteContext } from './src/contexts/user-quote/user-quote.context'
 import { PromptProvider } from './src/contexts/prompt'
 import { ConversationProvider } from './src/contexts/conversation'
 import { SendbirdProvider } from './src/contexts/senbird'
+import { RouteProvider } from './src/contexts/route'
 
 import * as Sentry from 'sentry-expo'
 import { SENTRY_DSN } from './src/constants/sentry'
@@ -52,30 +53,32 @@ const App = () => {
       <ActionSheetProvider>
         <AuthProvider>
           <PromptProvider>
-            <UserProvider>
-              <RecommendationProvider>
-                <SendbirdProvider>
-                  <ConversationProvider>
-                    <GradeProvider>
-                      <UserImageContext>
-                        <UserQuoteContext>
-                          <AppWrapper>
-                            <ThemeProvider>
-                              <PaperProvider theme={paperTheme}>
-                                <RootNavigator
-                                  ref={navigationRef}
-                                  initialState={initialNavigationState}
-                                />
-                              </PaperProvider>
-                            </ThemeProvider>
-                          </AppWrapper>
-                        </UserQuoteContext>
-                      </UserImageContext>
-                    </GradeProvider>
-                  </ConversationProvider>
-                </SendbirdProvider>
-              </RecommendationProvider>
-            </UserProvider>
+            <RouteProvider>
+              <UserProvider>
+                <RecommendationProvider>
+                  <SendbirdProvider>
+                    <ConversationProvider>
+                      <GradeProvider>
+                        <UserImageContext>
+                          <UserQuoteContext>
+                            <AppWrapper>
+                              <ThemeProvider>
+                                <PaperProvider theme={paperTheme}>
+                                  <RootNavigator
+                                    ref={navigationRef}
+                                    initialState={initialNavigationState}
+                                  />
+                                </PaperProvider>
+                              </ThemeProvider>
+                            </AppWrapper>
+                          </UserQuoteContext>
+                        </UserImageContext>
+                      </GradeProvider>
+                    </ConversationProvider>
+                  </SendbirdProvider>
+                </RecommendationProvider>
+              </UserProvider>
+            </RouteProvider>
           </PromptProvider>
         </AuthProvider>
       </ActionSheetProvider>

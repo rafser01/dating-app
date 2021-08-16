@@ -2,8 +2,6 @@ import styled from 'styled-components/native'
 import Input from '../../components/Input'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 
-
-
 export const SignUpPhoneNumberContainer = styled.View`
   flex-direction: row;
   margin-top: 35px;
