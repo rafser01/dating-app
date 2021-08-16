@@ -20,6 +20,7 @@ const SignUpTemplate = ({
   onNextPress,
   disabled = true,
   loading = false,
+  closeIcon = true,
   title,
 }: SignUpTemplateProps) => {
   const [inputPadding, setInputPadding] = useState(0)
@@ -43,7 +44,7 @@ const SignUpTemplate = ({
     <SignUpTemplateContainer>
       <SignUpTemplateKeyboard behavior="height">
         <SignUpTemplateContent>
-          <SignUpTemplateCloseIcon onPress={navigation.goBack} />
+          {closeIcon && <SignUpTemplateCloseIcon onPress={navigation.goBack} />}
           <SignUpTemplateTitle>{title}</SignUpTemplateTitle>
           {children}
         </SignUpTemplateContent>

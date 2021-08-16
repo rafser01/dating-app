@@ -54,7 +54,7 @@ const ProfileAnswers = ({
           : existingQuotes
       )
     }
-  }, [initialQuotes])
+  }, [initialQuotes, userQuotes])
 
   const handleAddAnswer = (orderIndex: number) => {
     setShowModal(true)

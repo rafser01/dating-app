@@ -66,8 +66,23 @@ const ImageCard = ({
               <Loader />
             </ImageCardLoader>
           )}
-          <ImageCardRemoveIcon>
-            <RemoveIcon onPress={() => onImageRemove && onImageRemove(order)} />
+          <ImageCardRemoveIcon
+            style={{
+              shadowColor: '#000',
+              shadowOffset: {
+                width: 0,
+                height: 1,
+              },
+              shadowOpacity: 0.125,
+              shadowRadius: 2.5,
+              elevation: 2,
+            }}>
+            <IconButton
+              icon="close-thick"
+              color={theme.colors.font}
+              size={16}
+              onPress={() => onImageRemove && onImageRemove(order)}
+            />
           </ImageCardRemoveIcon>
           {prompt && !loading && (
             <ImageCardPrompt>

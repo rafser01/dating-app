@@ -3,12 +3,13 @@ import {
   ProfileAnswersRow,
   ProfileAnswersRowText,
   ProfileAnswersRowButtonRound,
+  ProfileAnswersButton,
+  ProfileAnswersButtonContainer,
 } from './ProfileAnswers.styled'
-import PlusWhiteIcon from '../../assets/icons/plus-white.png'
-import RemoveIcon from '../RemoveIcon/RemoveIcon'
-import RoundButton from '../RoundButton'
-import { ProfileAnswersQuote } from './ProfileAnswers.props'
 
+import { ProfileAnswersQuote } from './ProfileAnswers.props'
+import { IconButton } from 'react-native-paper'
+import { theme } from '../../theme'
 type Props = {
   onRemoveAnswer: (orderIndex: number) => void
   onAddAnswer: (orderIndex: number) => void
@@ -37,27 +38,34 @@ const ProfileAnswer = ({ onRemoveAnswer, onAddAnswer, quote }: Props) => {
           : 'And write your own answer'}
       </ProfileAnswersRowText>
       <ProfileAnswersRowButtonRound
-        valid={
-          !!quote.prompt &&
-          quote.prompt.text !== '' &&
-          quote.prompt &&
-          quote.prompt.text !== ''
-        }>
-        {quote &&
-        quote.prompt &&
-        quote.prompt.text !== '' &&
-        quote.prompt &&
-        quote.prompt.text !== '' ? (
-          <RemoveIcon onPress={() => onRemoveAnswer(quote.order_index)} />
+        valid={!!quote.prompt && quote.prompt.text !== ''}>
+        {quote && quote.prompt && quote.prompt.text !== '' ? (
+          <ProfileAnswersButtonContainer
+            style={{
+              shadowColor: '#000',
+              shadowOffset: {
+                width: 0,
+                height: 1,
+              },
+              shadowOpacity: 0.125,
+              shadowRadius: 2.5,
+              elevation: 2,
+            }}>
+            <IconButton
+              icon="close-thick"
+              size={16}
+              onPress={() => onRemoveAnswer(quote.order_index)}
+            />
+          </ProfileAnswersButtonContainer>
         ) : (
-          <RoundButton
-            onPress={() => onAddAnswer(quote.order_index)}
-            shadowBackground
-            size={15}
-            padding={6.25}
-            image={PlusWhiteIcon}
-            backgroundColor="primary"
-          />
+          <ProfileAnswersButtonContainer>
+            <ProfileAnswersButton
+              icon="plus-thick"
+              color={theme.colors.white}
+              size={16}
+              onPress={() => onAddAnswer(quote.order_index)}
+            />
+          </ProfileAnswersButtonContainer>
         )}
       </ProfileAnswersRowButtonRound>
     </ProfileAnswersRow>

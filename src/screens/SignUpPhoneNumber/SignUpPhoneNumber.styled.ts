@@ -1,5 +1,8 @@
 import styled from 'styled-components/native'
 import Input from '../../components/Input'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+
+
 
 export const SignUpPhoneNumberContainer = styled.View`
   flex-direction: row;
@@ -9,7 +12,12 @@ export const SignUpPhoneNumberContainer = styled.View`
 export const SignUpPhoneNumberCountryCode = styled(Input).attrs({
   value: '+1',
 })`
-  margin-right: 25px;
-  font-size: 34px;
+  margin-right: 6%;
   padding-bottom: 0;
+  ${() =>
+    IS_BIG_SCREEN &&
+    `
+      margin-right: 8%;
+      font-size: 34px;
+    `}
 `

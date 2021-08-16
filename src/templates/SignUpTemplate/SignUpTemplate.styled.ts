@@ -3,6 +3,8 @@ import { Platform } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { Text, IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+
 
 export const ICON_OFFSET = SCREEN_WIDTH * 0.05
 
@@ -31,24 +33,24 @@ export const SignUpTemplateKeyboard = styled.KeyboardAvoidingView`
 export const SignUpTemplateContent = styled.View`
   flex: 1;
   padding-horizontal: 20px;
-  margin-left: 25px;
+  margin-left: ${() => (IS_BIG_SCREEN ? 5 : 0)}%;
 `
 
 export const SignUpTemplateTitle = styled(Text)`
   margin-top: ${SCREEN_HEIGHT * 0.1}px;
-  margin-bottom: 40px;
-  font-size: 34px;
+  margin-bottom: ${() => (IS_BIG_SCREEN ? 8 : 4)}%;
+  font-size: ${() => (IS_BIG_SCREEN ? 34 : 28)}px;
 `
 
 export const SignUpTemplateIcon = styled.TouchableOpacity`
   background-color: ${({ theme, disabled }) =>
     disabled ? theme.colors.disabled : theme.colors.accent};
-  border-radius: 50px;
-  width: 55px;
-  height: 55px;
+  border-radius: 1000px;
+  width: ${() => (IS_BIG_SCREEN ? 55 : 45)}px;
+  height: ${() => (IS_BIG_SCREEN ? 55 : 45)}px;
   justify-content: center;
   align-items: center;
   position: absolute;
   right: ${ICON_OFFSET}px;
-  margin-bottom: -20px;
+  margin-bottom: ${() => (IS_BIG_SCREEN ? 0 : 15)}px;
 `

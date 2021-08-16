@@ -1,7 +1,8 @@
 import styled from "styled-components/native"
-import { Image } from 'react-native'
+import { Image, View } from 'react-native'
 import Text from '../../components/Text'
 import { theme } from '../../theme'
+import { IconButton } from "react-native-paper"
 
 export const ProfileAnswersRow = styled.View<{ valid: boolean }>`
   position: relative;
@@ -23,6 +24,7 @@ export const ProfileAnswersRowButtonRound = styled.TouchableOpacity<{ valid: boo
   position: absolute;
   top: -10px;
   right: -5px;
+  color: ${({theme}) => theme.colors.primary}
 `
 
 export const ProfileAnswersModalHeader = styled.View`
@@ -88,4 +90,17 @@ export const ProfileAnswersModalBodyTextArea = styled.TextInput`
   border-radius: 10px;
   border-color: ${({ theme }) => theme.colors.divider};
   margin-bottom: 12px;
+`
+
+
+export const ProfileAnswersButtonContainer = styled(View)`
+  background: ${({theme}) => theme.colors.white};
+  width: 25px;
+  height: 25px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 100px;
+`
+export const ProfileAnswersButton = styled(IconButton)`
+  background: ${({theme}) => theme.colors.primary};
 `

@@ -9,7 +9,10 @@ import { useUserImageContext } from '../../contexts/user-image'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { UploadImageType } from '../../types/upload-image'
 import { SignUpPhotosProps } from './SignUpPhotos.props'
-import { SignUpPhotosTemplateSubtitle } from './SignUpPhotos.styled'
+import {
+  SignUpPhotosContainer,
+  SignUpPhotosTemplateSubtitle,
+} from './SignUpPhotos.styled'
 
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const { uploadImages, uploadImagesLoading } = useUserImageContext()
@@ -17,7 +20,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const [images, setImages] = useState<UploadImageType[]>([])
 
   const handlePhotos = (photos: UploadImageType[]) => {
-    setDisabled(photos.length === REQUIRED_PHOTOS_QUANTITY ? false : true)
+    setDisabled(photos.length >= REQUIRED_PHOTOS_QUANTITY ? false : true)
     setImages(photos)
   }
 
@@ -35,11 +38,13 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
       <SignUpPhotosTemplateSubtitle>
         Just be yourself & show some personality! :)
       </SignUpPhotosTemplateSubtitle>
-      <UploadImage
-        qty={PHOTOS_QUANTITY}
-        required={REQUIRED_PHOTOS_QUANTITY}
-        onLoaded={handlePhotos}
-      />
+      <SignUpPhotosContainer>
+        <UploadImage
+          qty={PHOTOS_QUANTITY}
+          required={REQUIRED_PHOTOS_QUANTITY}
+          onLoaded={handlePhotos}
+        />
+      </SignUpPhotosContainer>
     </SignUpTemplate>
   )
 }

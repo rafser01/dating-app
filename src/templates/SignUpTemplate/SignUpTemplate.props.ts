@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode } from 'react'
 
 export type SignUpTemplateProps = {
   children: ReactNode
@@ -6,4 +6,5 @@ export type SignUpTemplateProps = {
   onNextPress?: () => void
   title?: string
   loading?: boolean
+  closeIcon?: boolean
 }
