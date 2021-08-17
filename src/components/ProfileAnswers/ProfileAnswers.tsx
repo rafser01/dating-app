@@ -35,26 +35,24 @@ const ProfileAnswers = ({
   const [userQuotes, setUserQuotes] = useState<ProfileAnswersQuote[]>([])
 
   useEffect(() => {
-    if (initialQuotes.length > 0) {
-      const existingQuotes = initialQuotes.map(quote => ({
-        prompt: quote.prompt,
-        order_index: quote.order_index,
-        quote: quote.quote,
-        remote: true,
-      }))
-      setUserQuotes(
-        existingQuotes.length < quotesToRender.length
-          ? [
-              ...existingQuotes,
-              ...quotesToRender.slice(
-                existingQuotes.length,
-                quotesToRender.length
-              ),
-            ]
-          : existingQuotes
-      )
-    }
-  }, [initialQuotes, userQuotes])
+    const existingQuotes = initialQuotes.map(quote => ({
+      prompt: quote.prompt,
+      order_index: quote.order_index,
+      quote: quote.quote,
+      remote: true,
+    }))
+    setUserQuotes(
+      existingQuotes.length < quotesToRender.length
+        ? [
+            ...existingQuotes,
+            ...quotesToRender.slice(
+              existingQuotes.length,
+              quotesToRender.length
+            ),
+          ]
+        : existingQuotes
+    )
+  }, [...initialQuotes])
 
   const handleAddAnswer = (orderIndex: number) => {
     setShowModal(true)
