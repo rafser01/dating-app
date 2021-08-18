@@ -2,7 +2,7 @@
   "expo": {
     "name": "Gather",
     "slug": "gather",
-    "version": "2.0.8",
+    "version": "2.0.9",
     "platforms": [
       "ios",
       "android"
@@ -46,7 +46,7 @@
       },
       "package": "com.bauhauslabs.koin",
       "permissions": [],
-      "versionCode": 88,
+      "versionCode": 89,
       "icon": "./src/assets/icons/app-icon.png",
       "intentFilters": [
         {
