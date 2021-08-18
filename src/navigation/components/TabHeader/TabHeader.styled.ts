@@ -1,15 +1,9 @@
-import { Text } from 'react-native-paper'
 import styled from 'styled-components/native'
-import { SCREEN_WIDTH, SCREEN_HEIGHT } from '../../../constants/layout'
+import { Text } from '../../../components'
 
 export const TabHeaderContainer = styled.View`
   background-color: ${({ theme }) => theme.colors.background};
-  padding-horizontal: ${SCREEN_WIDTH * 0.035}px;
-  display: flex;
-  width: ${SCREEN_WIDTH}px;
-  flex-direction: row;
-  align-items: flex-end;
-  justify-content: center;
+  padding-top: 11%;
 `
 
 export const TabHeaderIconContainer = styled.View<{ top: number }>`

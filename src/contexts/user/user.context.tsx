@@ -12,6 +12,7 @@ const [useUserContext, UserContextProvider] =
   createGenericContext<UserContextType>()
 
 const UserProvider = ({ children }: UserProviderProps) => {
+  const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
   const [userPreference, setUserPreference] = useState<UserPreference>()
   const [usersProfiles, setUsersProfiles] = useState<
     Record<string, UserProfileResponse>
@@ -70,6 +71,8 @@ const UserProvider = ({ children }: UserProviderProps) => {
     return data
   }
 
+  const setShowModal = (show: boolean) => setShowPreferenceModal(show)
+
   return (
     <UserContextProvider
       value={{
@@ -81,6 +84,8 @@ const UserProvider = ({ children }: UserProviderProps) => {
         getUserPreference,
         updateUserLocation,
         deleteUserAccount,
+        setShowModal,
+        showPreferenceModal,
         loadingUserProfile,
         loadingUpdatePreference,
         loadingUpdateUser,
