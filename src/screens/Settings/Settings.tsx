@@ -16,7 +16,7 @@ import { useAuthContext } from '../../contexts/auth'
 import { MatchOption } from '../../types/api/match-option'
 
 const SettingsScreen = () => {
-  const { user, logout } = useAuthContext()
+  const { user } = useAuthContext()
   const [mode, setMode] = useState<MatchOption | null | undefined>(
     (user && user.match_mode) || null
   )
@@ -43,9 +43,6 @@ const SettingsScreen = () => {
 
   return (
     <SettingsContainer>
-      <Text size={34} style={{ marginBottom: 30, marginTop: -20 }}>
-        Settings
-      </Text>
       <SettingsContainerItem onPress={handleMode}>
         <Text size={22}>Mode</Text>
         <View style={{ flexDirection: 'row' }}>

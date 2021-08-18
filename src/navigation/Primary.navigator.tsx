@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
@@ -9,6 +9,8 @@ import MessagesIcon from '../assets/icons/messages.png'
 import UserIcon from '../assets/icons/user.png'
 import { MatchesNavigator } from './Matches.navigator'
 import { LikesNavigator } from './Likes.navigator'
+import { useState } from 'react'
+import { useRouteContext } from '../contexts/route'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -26,6 +28,25 @@ export type PrimaryParamList = {
 const Tab = createBottomTabNavigator()
 
 export const PrimaryNavigator = () => {
+  const { currentRoute } = useRouteContext()
+  const [showTab, setShowTab] = useState<boolean>(true)
+
+  useEffect(() => {
+    if (currentRoute) {
+      if (
+        currentRoute === 'SURVEY_SCREEN' ||
+        currentRoute === 'DELETE_ACCOUNT_LANDING_SCREEN'
+      ) {
+        currentRoute
+        setShowTab(false)
+      } else {
+        setShowTab(true)
+      }
+    } else {
+      setShowTab(true)
+    }
+  }, [currentRoute])
+
   return (
     <Tab.Navigator
       initialRouteName="HOME_NAVIGATOR"
@@ -72,6 +93,7 @@ export const PrimaryNavigator = () => {
         name="USER_NAVIGATOR"
         component={UserNavigator}
         options={{
+          tabBarVisible: showTab,
           tabBarIcon: ({ focused }) => (
             <Image source={UserIcon} focused={focused} />
           ),

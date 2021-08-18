@@ -1,9 +1,9 @@
 import { createStackNavigator } from '@react-navigation/stack'
 import React from 'react'
 import DiscoverScreen from '../screens/Discover'
+
 import ItsAMatchScreen from '../screens/ItsAMatch'
 import { palette } from '../theme/palette'
-import TabHeader from './components/TabHeader'
 
 export type HomeParamList = {
   DISCOVER_SCREEN: undefined
@@ -11,7 +11,6 @@ export type HomeParamList = {
 }
 
 const Stack = createStackNavigator<HomeParamList>()
-
 export function HomeNavigator() {
   return (
     <Stack.Navigator

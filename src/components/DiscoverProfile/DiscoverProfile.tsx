@@ -13,6 +13,7 @@ import {
 } from './DiscoverProfile.styled'
 import HeartIcon from '../../assets/icons/heartXs.png'
 import RoundButton from '../RoundButton'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const DiscoverProfile = ({
   userId,
@@ -21,15 +22,14 @@ const DiscoverProfile = ({
 }: DiscoverProfileProps) => {
   const user = useUserProfile(userId)
   const { getUserProfile } = useUserContext()
-
   useEffect(() => {
-    if (userId === '' && !user) {
+    if (userId !== '' && !user) {
       getUserProfile(userId)
     }
   }, [userId])
 
   return (
-    <View>
+    <SafeAreaView>
       {!hideUserTitle && user && (
         <DiscoverProfileUserName>{user.first_name}</DiscoverProfileUserName>
       )}
@@ -78,7 +78,7 @@ const DiscoverProfile = ({
           </View>
         )
       )}
-    </View>
+    </SafeAreaView>
   )
 }
 

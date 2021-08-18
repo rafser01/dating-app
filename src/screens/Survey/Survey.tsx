@@ -1,0 +1,79 @@
+import React, { useState } from 'react'
+import { FlatList, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import Checkbox from '../../components/Checkbox'
+import { SURVEY_LIST } from '../../constants/survey'
+import { useUserContext } from '../../contexts/user'
+import { SurveyCheckbox } from '../../types/survey-checkbox'
+import { SurveyProps } from './Survey.props'
+import {
+  SurveyButton,
+  SurveyButtonContainer,
+  SurveyCenterContainer,
+  SurveyContainer,
+  SurveyDivider,
+  SurveySubtitle,
+  SurveyTitle,
+} from './Survey.styled'
+
+const SurveyScreen = ({ navigation }: SurveyProps) => {
+  const { deleteUserAccount } = useUserContext()
+  const [surveyList, setSurveyList] = useState<SurveyCheckbox[]>(SURVEY_LIST)
+
+  const handleCheck = (checkbox: SurveyCheckbox) => {
+    const list = [...surveyList]
+    const index = list.findIndex(({ id }) => id === checkbox.id)
+    list[index] = { ...list[index], checked: checkbox.checked }
+    setSurveyList(list)
+  }
+
+  const handleDeleteAccount = async () => {
+    const reasonsList = surveyList.filter(item => item.checked)
+    if (reasonsList.length > 0) {
+      const reasons: string[] = reasonsList.map(item => {
+        if (item.title) {
+          return item.title
+        }
+        return ''
+      })
+      if (reasons.length > 0) {
+        await deleteUserAccount(reasons).then(() =>
+          navigation.navigate('DELETE_ACCOUNT_LANDING_SCREEN')
+        )
+      }
+    }
+  }
+  return (
+    <SafeAreaView>
+      <SurveyContainer>
+        <FlatList
+          ListHeaderComponent={
+            <View>
+              <SurveyTitle align="center">
+                Your account has been deleted
+              </SurveyTitle>
+              <SurveyCenterContainer>
+                <SurveyDivider />
+              </SurveyCenterContainer>
+              <SurveySubtitle>Why did you delete Gather?</SurveySubtitle>
+            </View>
+          }
+          data={surveyList}
+          renderItem={({ item }) => (
+            <Checkbox
+              title={item.title}
+              checked={item.checked}
+              onCheckChange={() => handleCheck({ ...item, checked: true })}
+            />
+          )}
+          keyExtractor={item => item.id}
+        />
+        <SurveyButtonContainer>
+          <SurveyButton text="Submit" onPress={handleDeleteAccount} />
+        </SurveyButtonContainer>
+      </SurveyContainer>
+    </SafeAreaView>
+  )
+}
+
+export default SurveyScreen

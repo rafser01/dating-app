@@ -22,7 +22,7 @@ export function MatchesNavigator() {
         name="MATCHES_SCREEN"
         component={MatchesScreen}
         options={{
-          header: () => <TabHeader title="Matches" />,
+          header: () => <TabHeader title="Messages" divider />,
         }}
       />
       <Stack.Screen

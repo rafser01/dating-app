@@ -1,39 +1,20 @@
-import React, { useMemo, ReactNode } from 'react'
-import { Animated } from 'react-native'
+import React, { useMemo } from 'react'
 import { IconButton } from 'react-native-paper'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Divider, Margin } from '../../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
+import { TabHeaderProps } from './TabHeader.props'
 import {
   TabHeaderContainer,
   TabHeaderIconContainer,
   TabHeaderTitle,
 } from './TabHeader.styled'
 
-export interface TabHeaderProps {
-  title: string
-  renderIcon?: ReactNode
-  iconProps?: {
-    icon: string
-    color?: string
-    onPress?: () => void
-  }
-  height?: any
-  width?: any
-  fontSize?: any
-  onLayout?: any
-  discoverTab?: boolean
-}
-
 const TabHeader = ({
   title,
   iconProps,
   renderIcon,
-  height,
-  fontSize,
-  onLayout,
-  width,
-  discoverTab,
+  divider,
 }: TabHeaderProps) => {
   const { top } = useSafeAreaInsets()
 
@@ -43,17 +24,7 @@ const TabHeader = ({
   )
 
   return (
-    <TabHeaderContainer
-      style={
-        discoverTab
-          ? {
-              paddingTop: top,
-              paddingHorizontal: SCREEN_WIDTH * 0.05,
-              height,
-            }
-          : { paddingTop: top }
-      }
-      as={Animated.View}>
+    <TabHeaderContainer>
       {shouldRenderIcon && (
         <TabHeaderIconContainer top={top}>
           {iconProps && <IconButton {...iconProps} />}
@@ -61,14 +32,10 @@ const TabHeader = ({
         </TabHeaderIconContainer>
       )}
       <Margin mt={SCREEN_HEIGHT * 0.055} />
-      <TabHeaderTitle
-        as={Animated.Text}
-        style={discoverTab && { fontSize }}
-        onLayout={discoverTab && onLayout}>
-        {title}
-      </TabHeaderTitle>
-      <Animated.View style={discoverTab && { width }} />
-      <Divider mt={7.5} />
+
+      <TabHeaderTitle>{title}</TabHeaderTitle>
+
+      {divider && <Divider mt={7.5} style={{ width: SCREEN_WIDTH }} />}
     </TabHeaderContainer>
   )
 }

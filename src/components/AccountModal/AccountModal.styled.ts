@@ -64,3 +64,7 @@ export const AccountModalLogOut = styled.View`
   left: 0;
   right: 0;
 `
+
+export const AccountModalRemoveContainer = styled.View`
+  margin-top: 15px;
+`

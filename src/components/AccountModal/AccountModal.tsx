@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useAuthContext } from '../../contexts/auth'
@@ -15,10 +15,15 @@ import {
   AccountModalText,
   AccountModalAction,
   AccountModalLogOut,
+  AccountModalRemoveContainer,
 } from './AccountModal.styled'
+import DeleteAccountModal from '../DeleteAccountModal'
+import { useNavigation } from '@react-navigation/native'
 
 const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
+  const navigation = useNavigation()
   const { user, logout } = useAuthContext()
+  const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
 
   return (
     <AccountModalContent
@@ -41,8 +46,6 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
                   user.mobile_number.slice(user.mobile_number.length - 10)
                 )}
             </AccountModalText>
-            {/* <Divider /> */}
-            {/* <AccountModalText>ericsniehaus@gmail.com</AccountModalText> */}
             <Divider />
             <AccountModalSubHeader tall={true}>
               Notifications
@@ -71,9 +74,26 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
               <AccountModalText>Log out</AccountModalText>
             </AccountModalAction>
             <Divider />
+            <AccountModalRemoveContainer>
+              <Divider />
+              <AccountModalAction
+                center={true}
+                onPress={() => setShowDeleteModal(true)}>
+                <AccountModalText>Delete account</AccountModalText>
+              </AccountModalAction>
+              <Divider />
+            </AccountModalRemoveContainer>
           </AccountModalLogOut>
         </AccountModalContainer>
       </SafeAreaView>
+      <DeleteAccountModal
+        visible={showDeleteModal}
+        onCloseModal={redirect => {
+          setShowDeleteModal(false)
+          if (redirect && onRequestClose) onRequestClose()
+          navigation.navigate('SURVEY_SCREEN')
+        }}
+      />
     </AccountModalContent>
   )
 }

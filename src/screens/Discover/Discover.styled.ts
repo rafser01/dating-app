@@ -39,11 +39,22 @@ export const DiscoverContentTitle = styled.View`
 export const DiscoverContent = styled.View`
   justify-content: center;
   align-items: center;
+`
+
+export const DiscoverEmptyContainer = styled.View`
   height: ${SCREEN_HEIGHT * 0.65}px;
 `
 
 export const DiscoverDislikeContainer = styled(View)`
   position: absolute;
-  left: 8px;
-  bottom: ${SCREEN_HEIGHT * 0.10}px;
+  left: 5%;
+  bottom: 2%;
+`
+export const DiscoverHeaderContainer = styled(View)`
+  position: absolute;
+  top: 0;
+`
+
+export const DiscoverProfileContainer = styled(View)`
+  margin-top: -5%;
 `

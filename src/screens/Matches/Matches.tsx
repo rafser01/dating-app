@@ -1,12 +1,14 @@
 import React, { useEffect } from 'react'
 import { useState } from 'react'
 import ChatList from '../../components/ChatList'
+import EmptySection from '../../components/EmptySection'
 import { useAuthContext } from '../../contexts/auth'
 import { useConversationContext } from '../../contexts/conversation'
 import { useSendbirdContext } from '../../contexts/senbird'
 import { ConversationMember } from '../../models/conversation-member.model'
 import { MatchesProps } from './Matches.props'
-import { MatchesContainer } from './Matches.styled'
+import { MatchesContainer, MatchesEmptyContainer } from './Matches.styled'
+import MessageIcon from '../../assets/icons/message.png'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { getConversations, conversations, setSelectedUser } =
@@ -32,17 +34,26 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
         setMatchList(matches)
       }
     }
-  }, [conversations])
+  }, [...conversations])
 
   const handleChatPress = (user: ConversationMember) => {
     if (user.channel_url) setCurrentUserChannel(user.channel_url)
     setSelectedUser(user.user_id)
     navigation.push('MESSAGES_NAVIGATOR', { user })
   }
-
   return (
     <MatchesContainer>
-      <ChatList users={matchList} onChatPress={handleChatPress} />
+      {matchList.length === 0 ? (
+        <MatchesEmptyContainer>
+          <EmptySection
+            message="You’re new here! No messages yet. Keep liking people to start chatting!"
+            image={MessageIcon}
+            size={120}
+          />
+        </MatchesEmptyContainer>
+      ) : (
+        <ChatList users={matchList} onChatPress={handleChatPress} />
+      )}
     </MatchesContainer>
   )
 }

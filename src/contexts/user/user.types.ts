@@ -8,10 +8,13 @@ import { User } from '../../models/user.model'
 export type UserContextType = {
   usersProfiles: Record<string, UserProfileResponse>
   userPreference?: UserPreference
+  showPreferenceModal: boolean
+  setShowModal: (show: boolean) => void
   updateUserProfile: (user: UserUpdateRequest) => Promise<User>
   updateUserPreference: (preference: UserPreference) => Promise<UserPreference>
   getUserPreference: () => Promise<UserPreference>
   getUserProfile: (userId: string) => Promise<UserProfileResponse | null>
+  deleteUserAccount: (reasons: string[]) => Promise<{ message: string }>
   updateUserLocation: () => void
   loadingUpdateUser: boolean
   loadingUserProfile: boolean

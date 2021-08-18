@@ -12,6 +12,7 @@ const [useUserContext, UserContextProvider] =
   createGenericContext<UserContextType>()
 
 const UserProvider = ({ children }: UserProviderProps) => {
+  const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
   const [userPreference, setUserPreference] = useState<UserPreference>()
   const [usersProfiles, setUsersProfiles] = useState<
     Record<string, UserProfileResponse>
@@ -26,6 +27,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
   const [getUserProfileRequest, { loading: loadingUserProfile }] = useHttp(
     userService.getUserProfile
   )
+  const [deleteUserAccountRequest] = useHttp(userService.deleteUserAccount)
 
   const [updateUserPreferenceRequest, { loading: loadingUpdatePreference }] =
     useHttp(userService.updateUserPreference)
@@ -64,6 +66,12 @@ const UserProvider = ({ children }: UserProviderProps) => {
     setUserPreference(data)
     return data
   }
+  const deleteUserAccount = async (reasons: string[]) => {
+    const data = await deleteUserAccountRequest(reasons)
+    return data
+  }
+
+  const setShowModal = (show: boolean) => setShowPreferenceModal(show)
 
   return (
     <UserContextProvider
@@ -75,6 +83,9 @@ const UserProvider = ({ children }: UserProviderProps) => {
         updateUserPreference,
         getUserPreference,
         updateUserLocation,
+        deleteUserAccount,
+        setShowModal,
+        showPreferenceModal,
         loadingUserProfile,
         loadingUpdatePreference,
         loadingUpdateUser,

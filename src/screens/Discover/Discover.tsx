@@ -1,19 +1,20 @@
-import React, { useState, useEffect, useRef } from 'react'
-import { View, Animated } from 'react-native'
+import React, { useState, useEffect } from 'react'
+import { NativeScrollEvent, NativeSyntheticEvent } from 'react-native'
 import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
-import TabHeader from '../../navigation/components/TabHeader'
+
 import {
   DiscoverContainer,
   DiscoverDislikeContainer,
+  DiscoverEmptyContainer,
   DiscoverPreference,
-  DiscoverContentTitle,
   DiscoverPreferenceIcon,
+  DiscoverProfileContainer,
 } from './Discover.styled'
-import PreferenceIcon from '../../assets/icons/preference.png'
+
 import DiscoverEmptyState from './components/DiscoverEmptyState'
 import { DiscoverContent } from './Discover.styled'
-import { FlatList, ScrollView } from 'react-native-gesture-handler'
+import { ScrollView } from 'react-native-gesture-handler'
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
 import ClapIcon from '../../assets/icons/clap-symbol.png'
@@ -21,15 +22,15 @@ import HeartIcon from '../../assets/icons/heart.png'
 import { useAuthContext } from '../../contexts/auth'
 import { useRecommendationContext } from '../../contexts/recommendation'
 import { useUserContext } from '../../contexts/user'
-import { SCREEN_WIDTH } from '../../constants/layout'
+import { SCREEN_HEIGHT } from '../../constants/layout'
 import DiscoverProfile from '../../components/DiscoverProfile'
 import TimeoutModal from '../../components/TimeoutModal'
 import { useGradeContext } from '../../contexts/grade'
 import messageHandler from '../../utils/message-handler'
 import { User } from '../../models'
 import { useConversationContext } from '../../contexts/conversation'
-import { Text } from '../../components'
-import { Divider } from 'react-native-paper'
+import DiscoverHeader from '../../navigation/components/DiscoverHeader'
+import PreferenceIcon from '../../assets/icons/preference.png'
 
 const DiscoverScreen = () => {
   const { user } = useAuthContext()
@@ -37,10 +38,14 @@ const DiscoverScreen = () => {
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   const [visible, setVisible] = useState<boolean>(false)
   const [likeModalVisible, setLikeModalVisible] = useState<boolean>(false)
-  const { getUserPreference, userPreference } = useUserContext()
-  const [titleWidth, setTitleWidth] = useState(0)
-  const [scrollOffset] = useState(new Animated.Value(0))
-  const [offset, setOffSet] = useState(0)
+  const [scrolled, setScrolled] = useState<boolean>(false)
+  const {
+    getUserPreference,
+    userPreference,
+    showPreferenceModal,
+    setShowModal,
+  } = useUserContext()
+
   const {
     userRecommendations,
     getUserRecommendations,
@@ -48,10 +53,6 @@ const DiscoverScreen = () => {
   } = useRecommendationContext()
 
   const { upsertGrade } = useGradeContext()
-
-  useEffect(() => {
-    scrollOffset.addListener(({ value }) => setOffSet(value))
-  })
 
   useEffect(() => {
     if (user) {
@@ -89,45 +90,28 @@ const DiscoverScreen = () => {
     setVisible(!visible)
   }
 
-  const onScroll = (e: any) => {
+  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollSensitivity = 4 / 3
     const offset = e.nativeEvent.contentOffset.y / scrollSensitivity
-    scrollOffset.setValue(offset)
-  }
-
-  const height = scrollOffset.interpolate({
-    inputRange: [0, 200],
-    outputRange: [110, 74],
-    extrapolate: 'clamp',
-  })
-
-  const fontSize = scrollOffset.interpolate({
-    inputRange: [0, 200],
-    outputRange: [26, 20],
-    extrapolate: 'clamp',
-  })
-
-  const width = scrollOffset.interpolate({
-    inputRange: [0, 200],
-    outputRange: [SCREEN_WIDTH * 0.9 - titleWidth, 0],
-    extrapolate: 'clamp',
-  })
-
-  const onLayout = (e: any) => {
-    if (offset === 0 && titleWidth === 0) {
-      setTitleWidth(e.nativeEvent.layout.width)
-    }
+    const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
+    setScrolled(scrolledPercent > 4 ? true : false)
   }
 
   const handleLike = async (userId: string) => {
-    await upsertGrade({
-      recipient_user_id: userId,
-      liked: true,
-    })
-      .then(() => setLikeModalVisible(true))
-      .catch((err: { message: string }) => {
-        messageHandler.danger(err.message, false)
+    if (userRecommendations && userRecommendations.length > 0) {
+      const recommendations: User[] = [...userRecommendations]
+      const newUserRecommendations = recommendations.filter(
+        recommendation => recommendation.id !== userId
+      )
+      await upsertGrade({
+        recipient_user_id: userId,
+        liked: true,
       })
+        .then(() => updateUserRecommendations(newUserRecommendations))
+        .catch(err => {
+          messageHandler.danger(err.message, false)
+        })
+    }
   }
 
   const handleDislike = async () => {
@@ -150,77 +134,73 @@ const DiscoverScreen = () => {
 
   return (
     <DiscoverContainer>
-      <TabHeader
-        title=""
+      <DiscoverHeader
+        title="Discover"
+        remove={
+          userRecommendations && userRecommendations.length > 0 ? true : false
+        }
+        scrolled={scrolled}
+        name={
+          userRecommendations &&
+          userRecommendations[0] &&
+          userRecommendations[0].first_name
+        }
         renderIcon={
-          <DiscoverPreference onPress={() => setVisible(!visible)}>
+          <DiscoverPreference onPress={() => setShowModal(true)}>
             <DiscoverPreferenceIcon source={PreferenceIcon} />
           </DiscoverPreference>
         }
-        height={height}
-        width={width}
-        fontSize={fontSize}
-        onLayout={onLayout}
-        discoverTab
       />
-      <DiscoverContentTitle>
-        <Text size={34} align="left">
-          Discover
-        </Text>
-        <Divider />
-      </DiscoverContentTitle>
-      <DiscoverContent>
-        {user && user.match_mode && (
-          <TimeoutModal
-            icon={user.match_mode === 'FRIENDS' ? ClapIcon : HeartIcon}
-            width={user.match_mode === 'FRIENDS' ? 60 : 77}
-            height={70}
-            ms={500}
-            visible={likeModalVisible}
-            onClose={() => setLikeModalVisible(false)}
-          />
-        )}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        scrollEventThrottle={20}
+        onScroll={onScroll}>
+        <DiscoverContent>
+          {user && user.match_mode && (
+            <TimeoutModal
+              icon={user.match_mode === 'FRIENDS' ? ClapIcon : HeartIcon}
+              width={user.match_mode === 'FRIENDS' ? 60 : 77}
+              height={70}
+              ms={500}
+              visible={likeModalVisible}
+              onClose={() => setLikeModalVisible(false)}
+            />
+          )}
 
-        {!userRecommendations || userRecommendations?.length === 0 ? (
-          <DiscoverEmptyState
-            isLocationEnabled={isLocationEnabled}
-            onPreferencePopup={handlePreferencesPopup}
+          {!userRecommendations || userRecommendations?.length === 0 ? (
+            <DiscoverEmptyContainer>
+              <DiscoverEmptyState
+                isLocationEnabled={isLocationEnabled}
+                onPreferencePopup={handlePreferencesPopup}
+              />
+            </DiscoverEmptyContainer>
+          ) : (
+            <DiscoverProfileContainer>
+              <DiscoverProfile
+                userId={userRecommendations[0].id}
+                onPressLike={() => {
+                  handleLike(userRecommendations[0].id)
+                }}
+              />
+            </DiscoverProfileContainer>
+          )}
+        </DiscoverContent>
+      </ScrollView>
+      {userRecommendations && userRecommendations.length > 0 && (
+        <DiscoverDislikeContainer>
+          <RoundButton
+            image={DislikeIcon}
+            size={35}
+            shadowBackground
+            onPress={handleDislike}
           />
-        ) : (
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            scrollEventThrottle={20}
-            onScroll={onScroll}>
-            <FlatList
-              data={userRecommendations}
-              keyExtractor={item => item.id}
-              renderItem={({ item }) => (
-                <DiscoverProfile
-                  userId={item.id}
-                  onPressLike={() => {
-                    handleLike(item.id)
-                  }}
-                />
-              )}
-            />
-          </ScrollView>
-        )}
-        {userRecommendations && userRecommendations.length > 0 && (
-          <DiscoverDislikeContainer>
-            <RoundButton
-              image={DislikeIcon}
-              size={35}
-              shadowBackground
-              onPress={handleDislike}
-            />
-          </DiscoverDislikeContainer>
-        )}
-      </DiscoverContent>
+        </DiscoverDislikeContainer>
+      )}
       <PreferenceModal
         userPreference={userPreference}
-        visible={visible}
+        visible={showPreferenceModal}
         onHandleModal={() => {
-          setVisible(!visible)
+          setShowModal(!showPreferenceModal)
         }}
       />
     </DiscoverContainer>
