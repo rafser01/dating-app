@@ -7,30 +7,27 @@ import Button from '../../components/Button'
 const MARGIN_BOTTOM_BASE = SCREEN_HEIGHT * 0.05
 
 export const ItsAMatchContainer = styled.View`
-  padding-horizontal: 20px;
+  padding-horizontal: 15%;
   height: ${SCREEN_HEIGHT}px;
   display: flex;
   justify-content: center;
   align-items: center;
 `
 export const ItsAMatchTitle = styled(Text).attrs(() => ({
-  size: 64,
+  size: 48,
   align: 'center',
   color: 'primary',
 }))`
-  line-height: 80px;
   font-family: ${typography.aclonica};
   margin-bottom: ${MARGIN_BOTTOM_BASE}px;
 `
 export const ItsAMatchText = styled(Text).attrs(() => ({
-  size: 24,
+  size: 18,
   align: 'center',
   color: 'font',
 }))`
-  line-height: 24px;
   font-family: ${typography.alata};
   margin-bottom: ${MARGIN_BOTTOM_BASE}px;
-  font-weight: bold;
 `
 
 export const ItsAMatchOverlappingImageContent = styled.View`
@@ -38,24 +35,23 @@ export const ItsAMatchOverlappingImageContent = styled.View`
 `
 
 export const ItsAMatchButton = styled(Button).attrs(({ theme }) => ({
-  color: theme.colors.primary,
   mb: MARGIN_BOTTOM_BASE,
   textProps: {
-    size: 22,
-    style: { lineHeight: 28 },
+    size: 18,
+    style: {
+      marginLeft: 25,
+      marginRight: 25,
+    },
   },
 }))`
   font-family: ${typography.alata};
-  padding-vertical: 28px;
-  padding-horizontal: 48px;
 `
 
 export const ItsAMatchButtonStart = styled(Text).attrs(() => ({
-  size: 18,
+  size: 16,
   align: 'center',
   color: 'font',
 }))`
-  line-height: 18px;
+  margin-top: -5%;
   font-family: ${typography.alata};
-  font-weight: bold;
 `

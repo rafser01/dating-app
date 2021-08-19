@@ -1,5 +1,6 @@
 import React from 'react'
 import OverlappingImages from '../../components/OverlappingImages'
+import { ItsAMatchProps } from './ItsAMatch.props'
 import {
   ItsAMatchContainer,
   ItsAMatchTitle,
@@ -9,13 +10,10 @@ import {
   ItsAMatchButtonStart,
 } from './ItsAMatch.styled'
 
-const ItsAMatch = () => {
+const ItsAMatch = ({ navigation }: ItsAMatchProps) => {
   return (
     <ItsAMatchContainer>
-      <ItsAMatchTitle>
-        {`It's a
-match!`}
-      </ItsAMatchTitle>
+      <ItsAMatchTitle>{`It's a match!`}</ItsAMatchTitle>
       <ItsAMatchText>You and Jen matched!</ItsAMatchText>
       <ItsAMatchOverlappingImageContent>
         <OverlappingImages
@@ -23,10 +21,10 @@ match!`}
             'https://picsum.photos/id/1062/1080/1080',
             'https://picsum.photos/id/433/1080/1080',
           ]}
-          size={140}
+          size={120}
         />
       </ItsAMatchOverlappingImageContent>
-      <ItsAMatchButton onPress={() => console.log('press')}>
+      <ItsAMatchButton onPress={() => navigation.goBack()}>
         Keep Matching
       </ItsAMatchButton>
       <ItsAMatchButtonStart>Start the chat</ItsAMatchButtonStart>
