@@ -50,6 +50,18 @@
       "icon": "./src/assets/icons/app-icon.png",
       "intentFilters": [
         {
+          "autoVerify": true,
+          "action": "VIEW",
+          "data": [{
+            "scheme": "https",
+            "host": "it003.app.link"
+          }],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        },
+        {
           "action": "VIEW",
           "data": [
             {
