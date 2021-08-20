@@ -10,6 +10,12 @@ import { useUserImageContext } from './src/contexts/user-image'
 import { useUserQuoteContext } from './src/contexts/user-quote'
 import { logger } from './src/utils/logger'
 import * as SplashScreen from 'expo-splash-screen'
+import * as Amplitude from 'expo-analytics-amplitude'
+import {
+  AMPLITUDE_API_KEY,
+  AMPLITUDE_REFERRAL_LINK_EVENT,
+} from './src/constants/amplitude'
+import Constants from 'expo-constants'
 
 type Props = {
   children: ReactNode
@@ -35,6 +41,25 @@ const AppWrapper = ({ children }: Props) => {
     getPrompts()
     getMe()
   }
+
+  useEffect(() => {
+    if (Constants.appOwnership === 'standalone') {
+      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      const branch = require('expo-branch')
+      branch.subscribe(({ error, params, uri }: Record<string, unknown>) => {
+        if (error) {
+          console.error('Error from Branch: ')
+          return
+        }
+        Amplitude.logEventAsync(AMPLITUDE_REFERRAL_LINK_EVENT)
+      })
+    }
+    const init = async () => {
+      await Amplitude.initializeAsync(AMPLITUDE_API_KEY)
+      Amplitude.setTrackingOptionsAsync({ disableCarrier: true })
+    }
+    init()
+  }, [])
 
   useEffect(() => {
     if (isLoggedIn) handleIsLogged()

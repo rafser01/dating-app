@@ -9,6 +9,7 @@ import authService, { RegisterUserOrLoginRequest } from '../../api/auth'
 import { useHttp } from '../../hooks/use-http/use-http'
 import { createGenericContext } from '../../utils/create-generic-context'
 import userService from '../../api/user'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 const [useAuthContext, AuthContextProvider] =
   createGenericContext<AuthContextType>()
@@ -21,9 +22,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   const [registerUserOrLoginRequest, { loading: loadingLogIn }] = useHttp(
     authService.registerUserOrLogin
   )
-  const [getMeRequest, { loading: loadingGetMe }] = useHttp<User, void>(
-    userService.getMe
-  )
+  const [getMeRequest] = useHttp<User, void>(userService.getMe)
 
   const registerUserOrLogin = async (body: RegisterUserOrLoginRequest) => {
     const data = await registerUserOrLoginRequest(body)
@@ -48,8 +47,17 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   }
 
   const getMe = async () => {
-    const data = await getMeRequest()
-    setUser(data)
+    try {
+      const data = await getMeRequest()
+      setUser(data)
+      await Amplitude.setUserIdAsync(data.id)
+      await Amplitude.setUserPropertiesAsync({
+        id: data.id,
+        mobile_number: data.mobile_number,
+      })
+    } catch (err) {
+      console.log(err)
+    }
   }
 
   useEffect(() => {

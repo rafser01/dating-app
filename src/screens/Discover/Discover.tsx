@@ -107,7 +107,10 @@ const DiscoverScreen = () => {
         recipient_user_id: userId,
         liked: true,
       })
-        .then(() => updateUserRecommendations(newUserRecommendations))
+        .then(() => {
+          Amplitude.logEventAsync(AMPLITUDE_LIKE_EVENT)
+          updateUserRecommendations(newUserRecommendations)
+        })
         .catch(err => {
           messageHandler.danger(err.message, false)
         })

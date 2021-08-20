@@ -1,6 +1,5 @@
 import React, { useState, useCallback } from 'react'
 import { MessageListContainer } from './MessageList.styled'
-
 import {
   GiftedChat,
   IMessage,
@@ -17,6 +16,8 @@ import { useEffect } from 'react'
 import { useSendbirdContext } from '../../../../contexts/senbird'
 import { useConversationContext } from '../../../../contexts/conversation'
 import formatMessages from '../../../../utils/format-messages'
+import * as Amplitude from 'expo-analytics-amplitude'
+import { AMPLITUDE_MESSAGE_SENT_EVENT } from '../../../../constants/amplitude'
 
 type Props = {
   previousMessages: IMessage[]
@@ -41,9 +42,9 @@ const MessageList = ({ previousMessages, id }: Props) => {
     }
   }, [listMessage])
 
-  const onSend = useCallback((message: string, user: User) => {
+  const handleSend = useCallback(async (message: string, user: User) => {
     const newMsg = {
-      _id: Date.now(),
+      _id: new Date().toISOString(),
       text: message,
       createdAt: Date.now(),
       user,
@@ -52,12 +53,12 @@ const MessageList = ({ previousMessages, id }: Props) => {
       previousMessages =>
         previousMessages && GiftedChat.append(previousMessages, [newMsg])
     )
-
     if (currentChannel) {
       sendMessage({ message, channelUrl: currentChannel })
       fetchMessages(channels[currentChannel])
       getConversations()
     }
+    await Amplitude.logEventAsync(AMPLITUDE_MESSAGE_SENT_EVENT)
   }, [])
 
   return (
@@ -80,17 +81,15 @@ const MessageList = ({ previousMessages, id }: Props) => {
         renderInputToolbar={(props: GiftedChatProps) => (
           <InputChat
             onSend={(message: string) =>
-              props.user && onSend(message, props.user)
+              props.user && handleSend(message, props.user)
             }
           />
         )}
-        renderSend={({ text }) => {
-          return (
-            <ChatSendButton>
-              <ChatSendButtonText text={text}>Send</ChatSendButtonText>
-            </ChatSendButton>
-          )
-        }}
+        renderSend={({ text }) => (
+          <ChatSendButton>
+            <ChatSendButtonText text={text}>Send</ChatSendButtonText>
+          </ChatSendButton>
+        )}
       />
     </MessageListContainer>
   )
