@@ -2,7 +2,7 @@
   "expo": {
     "name": "Gather",
     "slug": "gather",
-    "version": "2.0.9",
+    "version": "2.1.1",
     "platforms": [
       "ios",
       "android"
@@ -24,7 +24,7 @@
     "ios": {
       "userInterfaceStyle": "light",
       "supportsTablet": true,
-      "bundleIdentifier": "com.bauhauslabs.gather",
+      "bundleIdentifier": "com.bauhauslabs.koin",
       "usesAppleSignIn": true,
       "infoPlist": {
         "NSCameraUsageDescription": "Come Gather requires access to your camera to let you add pictures to your groups, events, and profile",
@@ -32,27 +32,23 @@
         "NSPhotoLibraryAddUsageDescription": "Come Gather needs to access your camera roll so that you can upload images to your groups, events, and profile. Your images will not be shared without your permission"
       },
       "associatedDomains": [
-        "applinks:it003.test-app.link",
-        "applinks:it003-alternate.test-app.link"
-      ],
-      "config": {
-        "branch": {
-          "apiKey": "key_test_abWDFlbQ8iANgg8PyEX3xmbhBCa8mhzx"
-        }
-      }
+        "applinks:koinapp.test-app.link",
+        "applinks:koinapp-alternate.test-app.link",
+        "applinks:koinapp.app.link",
+        "applinks:koinapp-alternate.app.link"
+      ]
     },
     "android": {
       "config": {
         "branch": {
-          "apiKey": "key_test_abWDFlbQ8iANgg8PyEX3xmbhBCa8mhzx"
+          "apiKey": "key_live_joKPrBVAO7rgHXDgY7svsgbfvwiOrCdS"
         }
       },
-      "package": "com.bauhauslabs.gather",
+      "package": "com.bauhauslabs.koin",
       "permissions": [],
-      "versionCode": 89,
+      "versionCode": 91,
       "icon": "./src/assets/icons/app-icon.png",
       "intentFilters": [
-        "link-domain",
         {
           "action": "VIEW",
           "data": [
