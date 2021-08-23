@@ -41,6 +41,11 @@ class UserService {
     })
     return res.data.data
   }
+
+  getUserInterested = async (): Promise<User[]> => {
+    const res = await axios.get(`${this.url}/interested`)
+    return res.data.data
+  }
 }
 
 export default new UserService()

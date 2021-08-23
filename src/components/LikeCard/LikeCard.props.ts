@@ -1,5 +1,6 @@
+import { User } from "../../models";
+
 export interface LikeCardProps {
-  name: string
-  uri: string
+  user: User
   onPressed: () => void
 }

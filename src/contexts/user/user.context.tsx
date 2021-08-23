@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { UserPreference } from '../../models/user-preference.model'
 import * as Location from 'expo-location'
 import { Image } from 'react-native'
+import { User } from '../../models'
 
 const [useUserContext, UserContextProvider] =
   createGenericContext<UserContextType>()
@@ -17,6 +18,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
   const [usersProfiles, setUsersProfiles] = useState<
     Record<string, UserProfileResponse>
   >({})
+  const [interestedUsers, setInterestedUsers] = useState<User[]>([])
 
   const [updateUserProfile, { loading: loadingUpdateUser }] = useHttp(
     userService.updateUserProfile
@@ -27,6 +29,10 @@ const UserProvider = ({ children }: UserProviderProps) => {
   const [getUserProfileRequest, { loading: loadingUserProfile }] = useHttp(
     userService.getUserProfile
   )
+
+  const [getUserInterestedRequest, { loading: loadingUserInterested }] =
+    useHttp<User[], void>(userService.getUserInterested)
+
   const [deleteUserAccountRequest] = useHttp(userService.deleteUserAccount)
 
   const [updateUserPreferenceRequest, { loading: loadingUpdatePreference }] =
@@ -73,6 +79,15 @@ const UserProvider = ({ children }: UserProviderProps) => {
 
   const setShowModal = (show: boolean) => setShowPreferenceModal(show)
 
+  const getUserInterested = async () => {
+    const data = await getUserInterestedRequest()
+    setInterestedUsers(data)
+  }
+
+  const updateUserInterested = (users: User[]) => {
+    setInterestedUsers(users)
+  }
+
   return (
     <UserContextProvider
       value={{
@@ -85,6 +100,10 @@ const UserProvider = ({ children }: UserProviderProps) => {
         updateUserLocation,
         deleteUserAccount,
         setShowModal,
+        getUserInterested,
+        updateUserInterested,
+        loadingUserInterested,
+        interestedUsers,
         showPreferenceModal,
         loadingUserProfile,
         loadingUpdatePreference,

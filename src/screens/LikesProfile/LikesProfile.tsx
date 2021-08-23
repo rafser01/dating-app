@@ -5,7 +5,6 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { LikesProfileProps } from '.'
 import DiscoverProfile from '../../components/DiscoverProfile'
 import RoundButton from '../../components/RoundButton'
-import { useRecommendationContext } from '../../contexts/recommendation'
 import { DiscoverDislikeContainer } from '../Discover/Discover.styled'
 import DislikeIcon from '../../assets/icons/dislike.png'
 import {
@@ -13,9 +12,33 @@ import {
   LikesProfileContainer,
   LikesProfileDiscoverContainer,
 } from './LikesProfile.styled'
+import { useGradeContext } from '../../contexts/grade'
+import messageHandler from '../../utils/message-handler'
+import { useUserContext } from '../../contexts/user'
 
-const LikesProfileScreen = ({ navigation }: LikesProfileProps) => {
-  const { userRecommendations } = useRecommendationContext()
+const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
+  const { user } = route.params
+  const { interestedUsers, updateUserInterested } = useUserContext()
+  const { upsertGrade } = useGradeContext()
+
+  const handleAction = async (isLike: boolean) => {
+    const interestedList = [...interestedUsers]
+    const newList = interestedList.filter(
+      interestedUser => interestedUser.id !== user.id
+    )
+    await upsertGrade({
+      recipient_user_id: user.id,
+      liked: isLike,
+    })
+      .then(() => {
+        navigation.goBack()
+        updateUserInterested(newList)
+      })
+      .catch(err => {
+        messageHandler.danger(err.message, false)
+      })
+  }
+
   return (
     <SafeAreaView>
       <LikesProfileContainer>
@@ -27,13 +50,11 @@ const LikesProfileScreen = ({ navigation }: LikesProfileProps) => {
           />
         </LikesProfileBackContainer>
         <ScrollView>
-          {userRecommendations && userRecommendations.length > 0 && (
+          {user && (
             <LikesProfileDiscoverContainer>
               <DiscoverProfile
-                userId={userRecommendations[0].id}
-                onPressLike={() => {
-                  //   handleLike(userRecommendations[0].id)
-                }}
+                userId={user.id}
+                onPressLike={() => handleAction(true)}
               />
             </LikesProfileDiscoverContainer>
           )}
@@ -44,7 +65,8 @@ const LikesProfileScreen = ({ navigation }: LikesProfileProps) => {
             size={35}
             shadowBackground
             onPress={() => {
-              navigation.navigate('ITS_A_MATCH_SCREEN')
+              handleAction(false)
+              // navigation.navigate('ITS_A_MATCH_SCREEN')
             }}
           />
         </DiscoverDislikeContainer>

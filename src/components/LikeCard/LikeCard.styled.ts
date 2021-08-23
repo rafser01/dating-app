@@ -20,14 +20,24 @@ export const LikeCardName = styled(Text)`
   margin-left: 10px;
   font-size: 18px;
 `
-export const LikeCardImageContainer = styled(View)`
+export const LikeCardImageContainer = styled(View)<{ haveImage: boolean }>`
   height: 75%;
+  justify-content: center;
+  align-items: center;
+  ${({ haveImage, theme }) =>
+    !haveImage &&
+    `
+  border: 1px solid ${theme.colors.divider};
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  `}
 `
 
 export const LikeCardImage = styled(Image)`
-  resize-mode: center;
+  resize-mode: cover;
   height: 100%;
   width: 100%;
+  
   border-bottom-left-radius: 10px;
   border-bottom-right-radius: 10px;
 `

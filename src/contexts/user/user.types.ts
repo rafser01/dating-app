@@ -9,6 +9,7 @@ export type UserContextType = {
   usersProfiles: Record<string, UserProfileResponse>
   userPreference?: UserPreference
   showPreferenceModal: boolean
+  interestedUsers: User[],
   setShowModal: (show: boolean) => void
   updateUserProfile: (user: UserUpdateRequest) => Promise<User>
   updateUserPreference: (preference: UserPreference) => Promise<UserPreference>
@@ -16,6 +17,9 @@ export type UserContextType = {
   getUserProfile: (userId: string) => Promise<UserProfileResponse | null>
   deleteUserAccount: (reasons: string[]) => Promise<{ message: string }>
   updateUserLocation: () => void
+  getUserInterested: () => void, 
+  updateUserInterested: (users: User[]) => void, 
+  loadingUserInterested: boolean,
   loadingUpdateUser: boolean
   loadingUserProfile: boolean
   loadingUpdatePreference: boolean

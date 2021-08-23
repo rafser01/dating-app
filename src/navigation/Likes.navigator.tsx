@@ -5,10 +5,11 @@ import LikesProfileScreen from '../screens/LikesProfile/LikesProfile'
 import { palette } from '../theme/palette'
 import TabHeader from './components/TabHeader'
 import ItsAMatchScreen from '../screens/ItsAMatch'
+import { User } from '../models'
 
 export type LikesParamList = {
   LIKES_SCREEN: undefined
-  LIKES_PROFILE_SCREEN: undefined
+  LIKES_PROFILE_SCREEN: { user: User }
   ITS_A_MATCH_SCREEN: undefined
 }
 

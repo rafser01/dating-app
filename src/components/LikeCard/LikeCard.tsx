@@ -1,4 +1,7 @@
 import React from 'react'
+import { useEffect } from 'react'
+import { useUserImageContext, useUserImages } from '../../contexts/user-image'
+import Text from '../Text'
 import { LikeCardProps } from './LikeCard.props'
 import {
   LikeCardContainer,
@@ -8,14 +11,25 @@ import {
   LikeCardNameContainer,
 } from './LikeCard.styled'
 
-const LikeCard = ({ name, uri, onPressed }: LikeCardProps) => {
+const LikeCard = ({ user, onPressed }: LikeCardProps) => {
+  const { getUserImages } = useUserImageContext()
+  const userImages = useUserImages(user.id)
+  useEffect(() => {
+    if (userImages.length === 0) {
+      getUserImages(user.id)
+    }
+  }, [])
   return (
     <LikeCardContainer onPress={onPressed}>
       <LikeCardNameContainer>
-        <LikeCardName>{name}</LikeCardName>
+        <LikeCardName>{user && user.first_name}</LikeCardName>
       </LikeCardNameContainer>
-      <LikeCardImageContainer>
-        <LikeCardImage source={{ uri }} />
+      <LikeCardImageContainer haveImage={userImages.length > 0 ? true : false}>
+        {userImages.length > 0 ? (
+          <LikeCardImage source={{ uri: userImages[0].url }} />
+        ) : (
+          <Text>No image available</Text>
+        )}
       </LikeCardImageContainer>
     </LikeCardContainer>
   )
