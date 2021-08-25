@@ -31,6 +31,8 @@ import { User } from '../../models'
 import { useConversationContext } from '../../contexts/conversation'
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
 import PreferenceIcon from '../../assets/icons/preference.png'
+import { AMPLITUDE_LIKE_EVENT } from '../../constants/amplitude'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 const DiscoverScreen = () => {
   const { user } = useAuthContext()
