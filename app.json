@@ -46,7 +46,7 @@
       },
       "package": "com.bauhauslabs.koin",
       "permissions": [],
-      "versionCode": 94,
+      "versionCode": 91,
       "icon": "./src/assets/icons/app-icon.png",
       "intentFilters": [
         {
