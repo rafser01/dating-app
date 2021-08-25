@@ -45,14 +45,14 @@ const AppWrapper = ({ children }: Props) => {
   useEffect(() => {
     if (Constants.appOwnership === 'standalone') {
       // eslint-disable-next-line @typescript-eslint/no-var-requires
-      const branch = require('expo-branch')
-      branch.subscribe(({ error, params, uri }: Record<string, unknown>) => {
-        if (error) {
-          console.error('Error from Branch: ')
-          return
-        }
-        Amplitude.logEventAsync(AMPLITUDE_REFERRAL_LINK_EVENT)
-      })
+      // const branch = require('expo-branch')
+      // branch.subscribe(({ error, params, uri }: Record<string, unknown>) => {
+      //   if (error) {
+      //     console.error('Error from Branch: ')
+      //     return
+      //   }
+      //   Amplitude.logEventAsync(AMPLITUDE_REFERRAL_LINK_EVENT)
+      // })
     }
     const init = async () => {
       await Amplitude.initializeAsync(AMPLITUDE_API_KEY)
