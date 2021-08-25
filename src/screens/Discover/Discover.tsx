@@ -31,8 +31,6 @@ import { User } from '../../models'
 import { useConversationContext } from '../../contexts/conversation'
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
 import PreferenceIcon from '../../assets/icons/preference.png'
-import * as Amplitude from 'expo-analytics-amplitude'
-import { AMPLITUDE_LIKE_EVENT } from '../../constants/amplitude'
 
 const DiscoverScreen = () => {
   const { user } = useAuthContext()
@@ -55,6 +53,7 @@ const DiscoverScreen = () => {
   } = useRecommendationContext()
 
   const { upsertGrade } = useGradeContext()
+
   useEffect(() => {
     if (user) {
       const { latitude, longitude } = user
