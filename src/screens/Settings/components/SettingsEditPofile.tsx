@@ -22,7 +22,12 @@ import { UpsertUserQuoteRequest } from '../../../api/user-quote'
 import {
   PHOTOS_QUANTITY,
   REQUIRED_PHOTOS_QUANTITY,
+  REQUIRED_PHOTOS_QUANTITY_TEXT,
 } from '../../../constants/photo'
+import {
+  REQUIRED_ANSWERS_QUANTITY,
+  REQUIRED_ANSWERS_QUANTITY_TEXT,
+} from '../../../constants/answer'
 
 const Header = styled.View`
   position: relative;
@@ -54,8 +59,10 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
 
   const handleDone = async () => {
     if (
-      (photosToUpload.length < 6 && userImages.length < 6) ||
-      (userQuotesToUpdate.length < 3 && userQuotes.length < 3)
+      (photosToUpload.length < REQUIRED_PHOTOS_QUANTITY &&
+        userImages.length < REQUIRED_PHOTOS_QUANTITY) ||
+      (userQuotesToUpdate.length < REQUIRED_ANSWERS_QUANTITY &&
+        userQuotes.length < REQUIRED_ANSWERS_QUANTITY)
     ) {
       setShowMessageInValid(true)
       setInterval(() => {
@@ -120,8 +127,9 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
               style={{
                 marginBottom: -15,
               }}>
-              Gather requires six user images and three responses to ensure you
-              get the best matches possible
+              Gather requires {REQUIRED_PHOTOS_QUANTITY_TEXT} user images and{' '}
+              {REQUIRED_ANSWERS_QUANTITY_TEXT} responses to ensure you get the
+              best matches possible
             </Text>
           )}
           <Text

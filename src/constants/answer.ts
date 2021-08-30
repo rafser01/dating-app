@@ -1,2 +1,3 @@
 export const ANSWER_MAX_LENGTH = 160
 export const REQUIRED_ANSWERS_QUANTITY = 3
+export const REQUIRED_ANSWERS_QUANTITY_TEXT = 'three'
