@@ -2,7 +2,7 @@ import { ReactNode } from 'react'
 
 export type RouteContextType = {
   currentRoute: string | null
-  setCurrentUserRoute: (route: string) => void
+  setCurrentUserRoute: (route: string | null) => void
 }
 
 export type RouteProviderProps = {

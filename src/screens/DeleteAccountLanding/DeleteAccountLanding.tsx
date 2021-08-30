@@ -12,9 +12,11 @@ import {
 } from './DeleteAccountLanding.styled'
 import GroupImage from '../../assets/images/group.png'
 import { useAuthContext } from '../../contexts/auth'
+import { useRouteContext } from '../../contexts/route'
 
 const DeleteAccountLandingScreen = () => {
   const { logout } = useAuthContext()
+  const { setCurrentUserRoute } = useRouteContext()
   return (
     <SafeAreaView>
       <DeleteAccountLandingContainer>
@@ -28,7 +30,11 @@ const DeleteAccountLandingScreen = () => {
         </DeleteAccountLandingTitleContainer>
         <DeleteAccountLandingContentContainer>
           <DeleteAccountLandingImage source={GroupImage} />
-          <DeleteAccountLandingButton onPress={logout}>
+          <DeleteAccountLandingButton
+            onPress={() => {
+              logout()
+              setCurrentUserRoute(null)
+            }}>
             <DeleteAccountLandingButtonTitle>
               ta ta for now!
             </DeleteAccountLandingButtonTitle>

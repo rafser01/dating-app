@@ -34,7 +34,6 @@ export const PrimaryNavigator = () => {
         currentRoute === 'SURVEY_SCREEN' ||
         currentRoute === 'DELETE_ACCOUNT_LANDING_SCREEN'
       ) {
-        currentRoute
         setShowTab(false)
       } else {
         setShowTab(true)
