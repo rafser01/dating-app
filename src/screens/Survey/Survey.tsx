@@ -63,7 +63,9 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
             <Checkbox
               title={item.title}
               checked={item.checked}
-              onCheckChange={() => handleCheck({ ...item, checked: true })}
+              onCheckChange={checked =>
+                handleCheck({ ...item, checked: checked })
+              }
             />
           )}
           keyExtractor={item => item.id}
