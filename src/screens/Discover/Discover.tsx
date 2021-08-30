@@ -40,7 +40,6 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const { user } = useAuthContext()
   const { getConversations, conversations } = useConversationContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
-  const [visible, setVisible] = useState<boolean>(false)
   const [likeModalVisible, setLikeModalVisible] = useState<boolean>(false)
   const [scrolled, setScrolled] = useState<boolean>(false)
   const {
@@ -90,7 +89,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   }, [])
 
   const handlePreferencesPopup = () => {
-    setVisible(!visible)
+    setShowModal(!showPreferenceModal)
   }
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
