@@ -33,8 +33,10 @@ import DiscoverHeader from '../../navigation/components/DiscoverHeader'
 import PreferenceIcon from '../../assets/icons/preference.png'
 import { AMPLITUDE_LIKE_EVENT } from '../../constants/amplitude'
 import * as Amplitude from 'expo-analytics-amplitude'
+import { UpsertGradeResponse } from '../../api/grade'
+import { DiscoverProps } from '.'
 
-const DiscoverScreen = () => {
+const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const { user } = useAuthContext()
   const { getConversations, conversations } = useConversationContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
@@ -55,7 +57,6 @@ const DiscoverScreen = () => {
   } = useRecommendationContext()
 
   const { upsertGrade } = useGradeContext()
-
   useEffect(() => {
     if (user) {
       const { latitude, longitude } = user
@@ -109,9 +110,15 @@ const DiscoverScreen = () => {
         recipient_user_id: userId,
         liked: true,
       })
-        .then(() => {
+        .then(async (response: UpsertGradeResponse) => {
           Amplitude.logEventAsync(AMPLITUDE_LIKE_EVENT)
           updateUserRecommendations(newUserRecommendations)
+          if (response.matched_user) {
+            await getConversations()
+            navigation.navigate('ITS_A_MATCH_SCREEN', {
+              matchedUser: response.matched_user,
+            })
+          }
         })
         .catch(err => {
           messageHandler.danger(err.message, false)

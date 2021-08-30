@@ -1,5 +1,9 @@
 import React from 'react'
+import { useEffect } from 'react'
 import OverlappingImages from '../../components/OverlappingImages'
+import { useAuthContext } from '../../contexts/auth'
+import { useUserImageContext, useUserImages } from '../../contexts/user-image'
+import { ItsAMatchProps } from './ItsAMatch.props'
 import {
   ItsAMatchContainer,
   ItsAMatchTitle,
@@ -9,24 +13,30 @@ import {
   ItsAMatchButtonStart,
 } from './ItsAMatch.styled'
 
-const ItsAMatch = () => {
+const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
+  const { user } = useAuthContext()
+  const { getUserImages } = useUserImageContext()
+  const { matchedUser } = route.params
+  const userImages = useUserImages(user?.id)
+  const matchedImages = useUserImages(matchedUser.id)
+  useEffect(() => {
+    if (matchedImages.length === 0) {
+      getUserImages(matchedUser.id)
+    }
+  }, [matchedImages])
   return (
     <ItsAMatchContainer>
-      <ItsAMatchTitle>
-        {`It's a
-match!`}
-      </ItsAMatchTitle>
-      <ItsAMatchText>You and Jen matched!</ItsAMatchText>
+      <ItsAMatchTitle>{`It's a match!`}</ItsAMatchTitle>
+      <ItsAMatchText>You and {matchedUser.first_name} matched!</ItsAMatchText>
       <ItsAMatchOverlappingImageContent>
-        <OverlappingImages
-          sources={[
-            'https://picsum.photos/id/1062/1080/1080',
-            'https://picsum.photos/id/433/1080/1080',
-          ]}
-          size={140}
-        />
+        {userImages.length > 0 && matchedImages.length > 0 && (
+          <OverlappingImages
+            sources={[userImages[0].url, matchedImages[0].url]}
+            size={120}
+          />
+        )}
       </ItsAMatchOverlappingImageContent>
-      <ItsAMatchButton onPress={() => console.log('press')}>
+      <ItsAMatchButton onPress={() => navigation.goBack()}>
         Keep Matching
       </ItsAMatchButton>
       <ItsAMatchButtonStart>Start the chat</ItsAMatchButtonStart>
