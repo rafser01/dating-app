@@ -2,7 +2,7 @@ import { Image, TouchableOpacity } from 'react-native'
 import styled from 'styled-components/native'
 import { SCREEN_WIDTH } from '../../constants/layout'
 
-const IMAGE_SIZE = SCREEN_WIDTH * 0.29
+const IMAGE_SIZE = SCREEN_WIDTH * 0.27
 
 export const ImageCardContainer = styled(TouchableOpacity)<{
   loaded: boolean
