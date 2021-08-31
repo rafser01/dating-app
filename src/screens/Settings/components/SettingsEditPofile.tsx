@@ -55,7 +55,6 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
     UpsertUserQuoteRequest[]
   >([])
   const userQuotes = useUserQuotes(user?.id)
-  console.log(`userQuotes`, userQuotes)
   const { upsertUserQuotes, loadingUpsertUserQuotes, getUserQuotes } =
     useUserQuoteContext()
 
