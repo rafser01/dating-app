@@ -38,7 +38,12 @@ const DiscoverProfile = ({
           <PhotoCard src={user.images[0].url} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
-              <RoundButton image={HeartIcon} size={20} onPress={onPressLike} />
+              <RoundButton
+                image={HeartIcon}
+                size={20}
+                imageSize={20}
+                onPress={onPressLike}
+              />
             </DiscoverProfileLikeContainer>
           )}
         </View>
@@ -54,6 +59,7 @@ const DiscoverProfile = ({
               <RoundButton
                 image={HeartIcon}
                 size={20}
+                imageSize={20}
                 onPress={onPressLike}
                 shadowBackground
               />
@@ -70,6 +76,7 @@ const DiscoverProfile = ({
                 <RoundButton
                   image={HeartIcon}
                   size={20}
+                  imageSize={20}
                   onPress={onPressLike}
                   shadowBackground
                 />

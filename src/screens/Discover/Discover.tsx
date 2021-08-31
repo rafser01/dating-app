@@ -202,6 +202,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
           <RoundButton
             image={DislikeIcon}
             size={35}
+            imageSize={35}
             shadowBackground
             onPress={handleDislike}
           />

@@ -20,7 +20,6 @@ export const RoundButtonImgContent = styled.View<{ padding: number }>`
 `
 
 export const RoundButtonImg = styled.Image<{ size: number }>`
-  resize-mode: center;
   width: ${({ size }) => `${size}px`};
   height: ${({ size }) => `${size}px`};
 `

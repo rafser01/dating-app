@@ -11,4 +11,5 @@ export interface RoundButtonProps extends TouchableOpacityProps {
   backgroundColor?: Colors | string
   image?: ImageSourcePropType
   shadowBackground?: boolean
+  imageSize?: number
 }

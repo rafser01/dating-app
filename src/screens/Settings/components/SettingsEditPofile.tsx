@@ -55,7 +55,8 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
     UpsertUserQuoteRequest[]
   >([])
   const userQuotes = useUserQuotes(user?.id)
-  const { upsertUserQuotes, loadingUpsertUserQuotes } = useUserQuoteContext()
+  const { upsertUserQuotes, loadingUpsertUserQuotes, getUserQuotes } =
+    useUserQuoteContext()
 
   const handleDone = async () => {
     if (
@@ -68,12 +69,16 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
       setInterval(() => {
         setShowMessageInValid(false)
       }, 5000)
-    } else {
-      await uploadImages(photosToUpload.filter(photo => !photo.remote))
-      // setPhotosToUpload([])
-      await upsertUserQuotes(userQuotesToUpdate)
-      onDone()
     }
+    if (photosToUpload.length > REQUIRED_PHOTOS_QUANTITY) {
+      await uploadImages(photosToUpload.filter(photo => !photo.remote))
+    }
+    if (userQuotesToUpdate.length === REQUIRED_ANSWERS_QUANTITY) {
+      await upsertUserQuotes(userQuotesToUpdate).then(() =>
+        getUserQuotes(user?.id)
+      )
+    }
+    onDone()
   }
 
   return (
