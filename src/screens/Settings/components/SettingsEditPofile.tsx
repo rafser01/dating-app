@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { SafeAreaView } from 'react-native'
 import Text from '../../../components/Text'
 import { theme } from '../../../theme'
@@ -57,6 +57,12 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
   const userQuotes = useUserQuotes(user?.id)
   const { upsertUserQuotes, loadingUpsertUserQuotes, getUserQuotes } =
     useUserQuoteContext()
+
+  useEffect(() => {
+    if (userQuotes.length === 0 && user) {
+      getUserQuotes(user?.id)
+    }
+  }, [])
 
   const handleDone = async () => {
     if (
