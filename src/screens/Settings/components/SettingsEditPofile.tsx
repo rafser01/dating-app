@@ -64,9 +64,31 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
     }
   }, [])
 
+  useEffect(() => {
+    validateRequired()
+  }, [photosToUpload, userQuotes])
+
   const handleDone = async () => {
+    validateRequired()
+    if (photosToUpload.length >= REQUIRED_PHOTOS_QUANTITY) {
+      const photos = photosToUpload.filter(photo => !photo.remote)
+      await uploadImages(
+        photosToUpload.length !== userImages.length ? photosToUpload : photos
+      )
+    }
+    if (userQuotesToUpdate.length === REQUIRED_ANSWERS_QUANTITY) {
+      await upsertUserQuotes(userQuotesToUpdate).then(() =>
+        getUserQuotes(user?.id)
+      )
+    }
+    onDone()
+  }
+
+  const validateRequired = () => {
     if (
-      (photosToUpload.length < REQUIRED_PHOTOS_QUANTITY &&
+      (userImages.length < REQUIRED_PHOTOS_QUANTITY &&
+        userImages.length < REQUIRED_PHOTOS_QUANTITY) ||
+      (userImages.length < REQUIRED_PHOTOS_QUANTITY &&
         userImages.length < REQUIRED_PHOTOS_QUANTITY) ||
       (userQuotesToUpdate.length < REQUIRED_ANSWERS_QUANTITY &&
         userQuotes.length < REQUIRED_ANSWERS_QUANTITY)
@@ -76,15 +98,6 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
         setShowMessageInValid(false)
       }, 5000)
     }
-    if (photosToUpload.length > REQUIRED_PHOTOS_QUANTITY) {
-      await uploadImages(photosToUpload.filter(photo => !photo.remote))
-    }
-    if (userQuotesToUpdate.length === REQUIRED_ANSWERS_QUANTITY) {
-      await upsertUserQuotes(userQuotesToUpdate).then(() =>
-        getUserQuotes(user?.id)
-      )
-    }
-    onDone()
   }
 
   return (
@@ -160,6 +173,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
             qty={PHOTOS_QUANTITY}
             required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={setPhotosToUpload}
+            showMessage={setShowMessageInValid}
             userImages={userImages}
           />
           <Text

@@ -1,6 +1,5 @@
-import { UserImage } from "../../models";
-import { UploadImageType } from "../../types/upload-image";
-
+import { UserImage } from '../../models'
+import { UploadImageType } from '../../types/upload-image'
 
 export interface UploadImageProps {
   userImages?: UserImage[]
@@ -9,4 +8,5 @@ export interface UploadImageProps {
   qty: number
   required?: number
   onLoaded: (images: UploadImageType[]) => void
+  showMessage?: (show: boolean) => void
 }

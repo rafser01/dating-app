@@ -23,6 +23,7 @@ const UploadImage = ({
   showRequired = true,
   showPrompt = false,
   userImages = [],
+  showMessage,
 }: UploadImageProps) => {
   const [images, setImages] = useState<UploadImageType[]>([])
   const imagesRender = useMemo(() => [...Array(qty).keys()], [qty])
@@ -40,6 +41,15 @@ const UploadImage = ({
   useEffect(() => {
     requestPermission()
   }, [])
+
+  useEffect(() => {
+    if (images.length >= required) {
+      onLoaded(images)
+      showMessage && showMessage(false)
+    } else {
+      showMessage && showMessage(true)
+    }
+  }, [images])
 
   useEffect(() => {
     if (userImages.length > 0) {
