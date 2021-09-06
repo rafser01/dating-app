@@ -84,7 +84,6 @@ const UploadImage = ({
     }
   }
 
-  console.log(images)
   return (
     <View>
       <UploadImageContainer>
