@@ -19,6 +19,7 @@ import {
 const UploadImage = ({
   qty = PHOTOS_QUANTITY,
   required = REQUIRED_PHOTOS_QUANTITY,
+  onRemove,
   onLoaded,
   showRequired = true,
   showPrompt = false,
@@ -58,6 +59,7 @@ const UploadImage = ({
           id: image.id,
           uri: image.url,
           orderIndex: image.order_index,
+          visible: image.visible,
           remote: true,
         }))
       )
@@ -72,9 +74,17 @@ const UploadImage = ({
   }
 
   const handleRemove = (order: number) => {
-    setImages(images => images.filter(image => image.orderIndex !== order))
+    const photos = [...images]
+    if (images[order].uri.includes('https://') && onRemove) {
+      photos[order].visible = false
+      onRemove(photos)
+      setImages(images => images.filter(image => image.orderIndex !== order))
+    } else {
+      setImages(images => images.filter(image => image.orderIndex !== order))
+    }
   }
 
+  console.log(images)
   return (
     <View>
       <UploadImageContainer>
@@ -83,7 +93,11 @@ const UploadImage = ({
             key={order}
             order={order}
             prompt={showPrompt && i === images.length - 1 ? 'Prompt' : null}
-            image={images.find(image => image.orderIndex === order)}
+            image={images.find(image => {
+              if (image.orderIndex === order && image.visible) {
+                return image
+              }
+            })}
             onImagePick={handlePickImage}
             onImageRemove={handleRemove}
           />

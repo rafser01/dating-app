@@ -8,5 +8,6 @@ export interface UploadImageProps {
   qty: number
   required?: number
   onLoaded: (images: UploadImageType[]) => void
+  onRemove?: (images: UploadImageType[]) => void
   showMessage?: (show: boolean) => void
 }

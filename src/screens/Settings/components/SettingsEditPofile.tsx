@@ -48,8 +48,15 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
   const { user } = useAuthContext()
   const [showMessageInValid, setShowMessageInValid] = useState<boolean>(false)
   const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
-  const { uploadImages, uploadImagesLoading, userImagesLoading } =
-    useUserImageContext()
+  const [photosToRemove, setPhotosToRemove] = useState<UploadImageType[]>([])
+  const {
+    uploadImages,
+    updateUserImage,
+    getUserImages,
+    uploadImagesLoading,
+    userImagesLoading,
+    updateUserImageLoading,
+  } = useUserImageContext()
   const userImages = useUserImages(user?.id)
   const [userQuotesToUpdate, setUserQuotesToUpdate] = useState<
     UpsertUserQuoteRequest[]
@@ -71,6 +78,17 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
   const handleDone = async () => {
     validateRequired()
     if (photosToUpload.length >= REQUIRED_PHOTOS_QUANTITY) {
+      if (photosToRemove.length > 0 && user) {
+        const photosToHide = photosToRemove.filter(photos => !photos.visible)
+        photosToHide.forEach(async photo => {
+          await updateUserImage({
+            content_type: `image/com/${photo.uri.split('.com/')[1]}`,
+            order_index: photo.orderIndex.toString(),
+            visible: false,
+          })
+        })
+        await getUserImages(user.id)
+      }
       const photos = photosToUpload.filter(photo => !photo.remote)
       await uploadImages(
         photosToUpload.length !== userImages.length ? photosToUpload : photos
@@ -87,9 +105,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
   const validateRequired = () => {
     if (
       (userImages.length < REQUIRED_PHOTOS_QUANTITY &&
-        userImages.length < REQUIRED_PHOTOS_QUANTITY) ||
-      (userImages.length < REQUIRED_PHOTOS_QUANTITY &&
-        userImages.length < REQUIRED_PHOTOS_QUANTITY) ||
+        photosToUpload.length < REQUIRED_PHOTOS_QUANTITY) ||
       (userQuotesToUpdate.length < REQUIRED_ANSWERS_QUANTITY &&
         userQuotes.length < REQUIRED_ANSWERS_QUANTITY)
     ) {
@@ -119,6 +135,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
           onPress={handleDone}>
           {uploadImagesLoading ||
           loadingUpsertUserQuotes ||
+          updateUserImageLoading ||
           userImagesLoading ? (
             <Loader />
           ) : (
@@ -173,6 +190,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
             qty={PHOTOS_QUANTITY}
             required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={setPhotosToUpload}
+            onRemove={setPhotosToRemove}
             showMessage={setShowMessageInValid}
             userImages={userImages}
           />

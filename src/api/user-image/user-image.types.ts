@@ -1,4 +1,4 @@
-import { UserImage } from "../../models"
+import { UserImage } from '../../models'
 
 export type GenerateUploadPresignedURLRequest = {
   content_type: string
@@ -9,9 +9,10 @@ export type GenerateUploadPresignedURLResponse = UserImage & {
   presigned_upload_url: string
 }
 
-export type UpdateUserImageRequest = GenerateUploadPresignedURLRequest & {
-  visible: boolean
-}
+export type UpdateUserImageRequest = GenerateUploadPresignedURLRequest &
+  Omit<GenerateUploadPresignedURLRequest, 'content_type'> & {
+    visible: boolean
+  }
 
 export type S3PresignedUploadRequest = {
   presignedURL: string
