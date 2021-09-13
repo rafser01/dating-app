@@ -15,6 +15,9 @@ import {
 import { useGradeContext } from '../../contexts/grade'
 import messageHandler from '../../utils/message-handler'
 import { useUserContext } from '../../contexts/user'
+import { UpsertGradeResponse } from '../../api/grade'
+import { AMPLITUDE_LIKE_EVENT } from '../../constants/amplitude'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   const { user } = route.params
@@ -30,9 +33,20 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       recipient_user_id: user.id,
       liked: isLike,
     })
-      .then(() => {
-        navigation.goBack()
-        updateUserInterested(newList)
+      .then(async (response: UpsertGradeResponse) => {
+        if (isLike) {
+          Amplitude.logEventAsync(AMPLITUDE_LIKE_EVENT)
+          updateUserInterested(newList)
+          if (response.matched_user) {
+            navigation.navigate('ITS_A_MATCH_SCREEN', {
+              matchedUser: response.matched_user,
+              goBackTo: 'LIKES_SCREEN',
+            })
+          }
+        } else {
+          navigation.goBack()
+          updateUserInterested(newList)
+        }
       })
       .catch(err => {
         messageHandler.danger(err.message, false)
@@ -63,10 +77,10 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
           <RoundButton
             image={DislikeIcon}
             size={35}
+            imageSize={35}
             shadowBackground
             onPress={() => {
               handleAction(false)
-              // navigation.navigate('ITS_A_MATCH_SCREEN')
             }}
           />
         </DiscoverDislikeContainer>

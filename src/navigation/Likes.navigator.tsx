@@ -10,7 +10,10 @@ import { User } from '../models'
 export type LikesParamList = {
   LIKES_SCREEN: undefined
   LIKES_PROFILE_SCREEN: { user: User }
-  ITS_A_MATCH_SCREEN: undefined
+  ITS_A_MATCH_SCREEN: {
+    matchedUser: User
+    goBackTo?: 'LIKES_SCREEN'
+  }
 }
 
 const Stack = createStackNavigator<LikesParamList>()
