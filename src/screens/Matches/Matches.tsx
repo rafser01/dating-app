@@ -41,6 +41,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     setSelectedUser(user.user_id)
     navigation.push('MESSAGES_NAVIGATOR', { user })
   }
+
   return (
     <MatchesContainer>
       {matchList.length === 0 ? (
@@ -48,7 +49,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
           <EmptySection
             message="You’re new here! No messages yet. Keep liking people to start chatting!"
             image={MessageIcon}
-            size={120}
+            size={80}
           />
         </MatchesEmptyContainer>
       ) : (

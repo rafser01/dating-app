@@ -1,3 +1,5 @@
+import { User } from '../../models'
+
 export type UpsertGradeRequest = {
   recipient_user_id: string
   liked: boolean
@@ -9,4 +11,5 @@ export type UpsertGradeResponse = {
   recipient_user_id: string
   user_id: string
   created_at: string
+  matched_user?: User
 }

@@ -1,5 +1,6 @@
 import { createStackNavigator } from '@react-navigation/stack'
 import React from 'react'
+import { User } from '../models'
 import DiscoverScreen from '../screens/Discover'
 
 import ItsAMatchScreen from '../screens/ItsAMatch'
@@ -7,7 +8,9 @@ import { palette } from '../theme/palette'
 
 export type HomeParamList = {
   DISCOVER_SCREEN: undefined
-  ITS_A_MATCH_SCREEN: undefined
+  ITS_A_MATCH_SCREEN: {
+    matchedUser: User
+  }
 }
 
 const Stack = createStackNavigator<HomeParamList>()

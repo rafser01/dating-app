@@ -1,5 +1,4 @@
 import { Prompt } from '../../models/prompt.model'
-import { logger } from '../../utils/logger'
 import { axios } from '../axios'
 
 class PromptService {

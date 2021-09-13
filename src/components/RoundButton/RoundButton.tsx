@@ -15,6 +15,7 @@ const RoundButton = ({
   icon,
   iconColor,
   children,
+  imageSize = 15,
   padding = 10,
   ...props
 }: RoundButtonProps) => {
@@ -42,7 +43,11 @@ const RoundButton = ({
         <>
           {image && (
             <RoundButtonImgContent padding={padding}>
-              <RoundButtonImg source={image} size={size} />
+              <RoundButtonImg
+                source={image}
+                size={imageSize}
+                resizeMode="contain"
+              />
             </RoundButtonImgContent>
           )}
           {icon && (

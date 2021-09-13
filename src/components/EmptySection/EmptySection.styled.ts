@@ -9,7 +9,6 @@ export const EmptySectionContainer = styled(View)`
 export const EmptySectionImageContainer = styled(View)``
 
 export const EmptySectionImage = styled(Image)<{ size: number }>`
-  resize-mode: center;
   width: ${({ size }) => `${size}px`};
   height: ${({ size }) => `${size}px`};
 `

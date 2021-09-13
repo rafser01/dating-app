@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { SafeAreaView } from 'react-native'
 import Text from '../../../components/Text'
 import { theme } from '../../../theme'
@@ -22,7 +22,12 @@ import { UpsertUserQuoteRequest } from '../../../api/user-quote'
 import {
   PHOTOS_QUANTITY,
   REQUIRED_PHOTOS_QUANTITY,
+  REQUIRED_PHOTOS_QUANTITY_TEXT,
 } from '../../../constants/photo'
+import {
+  REQUIRED_ANSWERS_QUANTITY,
+  REQUIRED_ANSWERS_QUANTITY_TEXT,
+} from '../../../constants/answer'
 
 const Header = styled.View`
   position: relative;
@@ -43,29 +48,71 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
   const { user } = useAuthContext()
   const [showMessageInValid, setShowMessageInValid] = useState<boolean>(false)
   const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
-  const { uploadImages, uploadImagesLoading, userImagesLoading } =
-    useUserImageContext()
+  const [photosToRemove, setPhotosToRemove] = useState<UploadImageType[]>([])
+  const {
+    uploadImages,
+    updateUserImage,
+    getUserImages,
+    uploadImagesLoading,
+    userImagesLoading,
+    updateUserImageLoading,
+  } = useUserImageContext()
   const userImages = useUserImages(user?.id)
   const [userQuotesToUpdate, setUserQuotesToUpdate] = useState<
     UpsertUserQuoteRequest[]
   >([])
   const userQuotes = useUserQuotes(user?.id)
-  const { upsertUserQuotes, loadingUpsertUserQuotes } = useUserQuoteContext()
+  const { upsertUserQuotes, loadingUpsertUserQuotes, getUserQuotes } =
+    useUserQuoteContext()
+
+  useEffect(() => {
+    if (userQuotes.length === 0 && user) {
+      getUserQuotes(user?.id)
+    }
+  }, [])
+
+  useEffect(() => {
+    validateRequired()
+  }, [photosToUpload, userQuotes])
 
   const handleDone = async () => {
+    validateRequired()
+    if (photosToUpload.length >= REQUIRED_PHOTOS_QUANTITY) {
+      if (photosToRemove.length > 0 && user) {
+        const photosToHide = photosToRemove.filter(photos => !photos.visible)
+        photosToHide.forEach(async photo => {
+          await updateUserImage({
+            content_type: `image/com/${photo.uri.split('.com/')[1]}`,
+            order_index: photo.orderIndex.toString(),
+            visible: false,
+          })
+        })
+        await getUserImages(user.id)
+      }
+      const photos = photosToUpload.filter(photo => !photo.remote)
+      await uploadImages(
+        photosToUpload.length !== userImages.length ? photosToUpload : photos
+      )
+    }
+    if (userQuotesToUpdate.length === REQUIRED_ANSWERS_QUANTITY) {
+      await upsertUserQuotes(userQuotesToUpdate).then(() =>
+        getUserQuotes(user?.id)
+      )
+    }
+    onDone()
+  }
+
+  const validateRequired = () => {
     if (
-      (photosToUpload.length < 6 && userImages.length < 6) ||
-      (userQuotesToUpdate.length < 3 && userQuotes.length < 3)
+      (userImages.length < REQUIRED_PHOTOS_QUANTITY &&
+        photosToUpload.length < REQUIRED_PHOTOS_QUANTITY) ||
+      (userQuotesToUpdate.length < REQUIRED_ANSWERS_QUANTITY &&
+        userQuotes.length < REQUIRED_ANSWERS_QUANTITY)
     ) {
       setShowMessageInValid(true)
       setInterval(() => {
         setShowMessageInValid(false)
       }, 5000)
-    } else {
-      await uploadImages(photosToUpload.filter(photo => !photo.remote))
-      // setPhotosToUpload([])
-      await upsertUserQuotes(userQuotesToUpdate)
-      onDone()
     }
   }
 
@@ -88,6 +135,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
           onPress={handleDone}>
           {uploadImagesLoading ||
           loadingUpsertUserQuotes ||
+          updateUserImageLoading ||
           userImagesLoading ? (
             <Loader />
           ) : (
@@ -120,8 +168,9 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
               style={{
                 marginBottom: -15,
               }}>
-              Gather requires six user images and three responses to ensure you
-              get the best matches possible
+              Gather requires {REQUIRED_PHOTOS_QUANTITY_TEXT} user images and{' '}
+              {REQUIRED_ANSWERS_QUANTITY_TEXT} responses to ensure you get the
+              best matches possible
             </Text>
           )}
           <Text
@@ -141,6 +190,8 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
             qty={PHOTOS_QUANTITY}
             required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={setPhotosToUpload}
+            onRemove={setPhotosToRemove}
+            showMessage={setShowMessageInValid}
             userImages={userImages}
           />
           <Text
