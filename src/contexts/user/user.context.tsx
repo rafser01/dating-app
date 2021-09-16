@@ -12,6 +12,7 @@ const [useUserContext, UserContextProvider] =
   createGenericContext<UserContextType>()
 
 const UserProvider = ({ children }: UserProviderProps) => {
+  const [location, setLocation] = useState<Location.LocationObject | null>(null)
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
   const [userPreference, setUserPreference] = useState<UserPreference>()
   const [usersProfiles, setUsersProfiles] = useState<
@@ -54,6 +55,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
     const location = await Location.getCurrentPositionAsync({
       accuracy: Location.Accuracy.High,
     })
+    setLocation(location)
     const { latitude, longitude } = location.coords
     updateUserProfile({
       latitude: latitude.toString(),
@@ -78,6 +80,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
       value={{
         userPreference,
         usersProfiles,
+        location,
         getUserProfile,
         updateUserProfile,
         updateUserPreference,

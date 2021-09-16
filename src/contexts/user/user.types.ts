@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 import { UserProfileResponse, UserUpdateRequest } from '../../api/user'
-
+import * as Location from 'expo-location'
 import { UserPreference } from '../../models/user-preference.model'
 
 import { User } from '../../models/user.model'
@@ -20,6 +20,7 @@ export type UserContextType = {
   loadingUserProfile: boolean
   loadingUpdatePreference: boolean
   loadingUserPreference: boolean
+  location: Location.LocationObject | null
 }
 
 export type UserProviderProps = {

@@ -12,8 +12,8 @@ import { useUserContext } from '../../contexts/user/user.context'
 
 const SignUpLocationScreen = ({ navigation }: SignUpLocationProps) => {
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(false)
-  const { updateUserLocation, loadingUpdateUser } = useUserContext()
-
+  const { updateUserLocation, loadingUpdateUser, location } = useUserContext()
+  console.log(`location`, location)
   useEffect(() => {
     (async () => {
       const permission = await PermissionHandler.requestLocationPermission()
