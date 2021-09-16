@@ -33,7 +33,6 @@ const ProfileAnswers = ({
     null
   )
   const [userQuotes, setUserQuotes] = useState<ProfileAnswersQuote[]>([])
-
   useEffect(() => {
     const existingQuotes = initialQuotes.map(quote => ({
       prompt: quote.prompt,
@@ -60,6 +59,26 @@ const ProfileAnswers = ({
   }
 
   const handleRemoveAnswer = (orderIndex: number) => {
+    const quotes = [...userQuotes]
+    const newQuotes = quotes.filter(quote => {
+      if (quote.order_index !== orderIndex) {
+        return quote
+      }
+    })
+    if (onUserQuotesChange && newQuotes) {
+      onUserQuotesChange(
+        newQuotes
+          .filter(
+            userQuote =>
+              userQuote.quote !== '' && userQuote.prompt && !userQuote.remote
+          )
+          .map(userQuote => ({
+            prompt_id: userQuote.prompt ? userQuote.prompt.id : '',
+            quote: userQuote.quote,
+            order_index: userQuote.order_index,
+          }))
+      )
+    }
     setUserQuotes(
       userQuotes.map(answer =>
         answer.order_index === orderIndex ? emptyUserQuote(orderIndex) : answer
