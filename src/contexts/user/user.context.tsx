@@ -30,7 +30,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
     userService.getUserProfile
   )
 
-  const [getUserInterestedRequest, { loading: loadingUserInterested }] =
+  const [getUserInterestedRequest, { loading: loadingInterestedUsers }] =
     useHttp<User[], void>(userService.getUserInterested)
 
   const [deleteUserAccountRequest] = useHttp(userService.deleteUserAccount)
@@ -79,12 +79,12 @@ const UserProvider = ({ children }: UserProviderProps) => {
 
   const setShowModal = (show: boolean) => setShowPreferenceModal(show)
 
-  const getUserInterested = async () => {
+  const getInterestedUsers = async () => {
     const data = await getUserInterestedRequest()
     setInterestedUsers(data)
   }
 
-  const updateUserInterested = (users: User[]) => {
+  const updateInterestedUser = (users: User[]) => {
     setInterestedUsers(users)
   }
 
@@ -100,9 +100,9 @@ const UserProvider = ({ children }: UserProviderProps) => {
         updateUserLocation,
         deleteUserAccount,
         setShowModal,
-        getUserInterested,
-        updateUserInterested,
-        loadingUserInterested,
+        getInterestedUsers,
+        updateInterestedUser,
+        loadingInterestedUsers,
         interestedUsers,
         showPreferenceModal,
         loadingUserProfile,

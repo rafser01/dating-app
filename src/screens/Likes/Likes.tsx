@@ -15,15 +15,14 @@ import {
 } from './Likes.styled'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
-  const { interestedUsers, getUserInterested } = useUserContext()
+  const { interestedUsers, getInterestedUsers } = useUserContext()
 
   useEffect(() => {
     if (interestedUsers.length === 0) {
-      getUserInterested()
+      getInterestedUsers()
     }
   }, [])
 
-  console.log(`interestedUsers`, interestedUsers)
   return (
     <SafeAreaView>
       <LikesContainer>

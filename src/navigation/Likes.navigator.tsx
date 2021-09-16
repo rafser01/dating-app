@@ -12,7 +12,7 @@ export type LikesParamList = {
   LIKES_PROFILE_SCREEN: { user: User }
   ITS_A_MATCH_SCREEN: {
     matchedUser: User
-    goBackTo?: 'LIKES_SCREEN'
+    from?: 'LIKES_SCREEN'
   }
 }
 

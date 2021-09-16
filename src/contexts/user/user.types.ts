@@ -17,9 +17,9 @@ export type UserContextType = {
   getUserProfile: (userId: string) => Promise<UserProfileResponse | null>
   deleteUserAccount: (reasons: string[]) => Promise<{ message: string }>
   updateUserLocation: () => void
-  getUserInterested: () => void, 
-  updateUserInterested: (users: User[]) => void, 
-  loadingUserInterested: boolean,
+  getInterestedUsers: () => void, 
+  updateInterestedUser: (users: User[]) => void, 
+  loadingInterestedUsers: boolean,
   loadingUpdateUser: boolean
   loadingUserProfile: boolean
   loadingUpdatePreference: boolean

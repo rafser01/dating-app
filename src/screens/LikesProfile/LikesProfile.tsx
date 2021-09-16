@@ -21,7 +21,7 @@ import * as Amplitude from 'expo-analytics-amplitude'
 
 const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   const { user } = route.params
-  const { interestedUsers, updateUserInterested } = useUserContext()
+  const { interestedUsers, updateInterestedUser } = useUserContext()
   const { upsertGrade } = useGradeContext()
 
   const handleAction = async (isLike: boolean) => {
@@ -36,16 +36,16 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       .then(async (response: UpsertGradeResponse) => {
         if (isLike) {
           Amplitude.logEventAsync(AMPLITUDE_LIKE_EVENT)
-          updateUserInterested(newList)
+          updateInterestedUser(newList)
           if (response.matched_user) {
             navigation.navigate('ITS_A_MATCH_SCREEN', {
               matchedUser: response.matched_user,
-              goBackTo: 'LIKES_SCREEN',
+              from: 'LIKES_SCREEN',
             })
           }
         } else {
           navigation.goBack()
-          updateUserInterested(newList)
+          updateInterestedUser(newList)
         }
       })
       .catch(err => {

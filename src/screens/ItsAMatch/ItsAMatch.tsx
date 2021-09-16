@@ -16,7 +16,7 @@ import {
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { user } = useAuthContext()
   const { getUserImages } = useUserImageContext()
-  const { matchedUser, goBackTo } = route.params
+  const { matchedUser, from } = route.params
   const userImages = useUserImages(user?.id)
   const matchedImages = useUserImages(matchedUser.id)
 
@@ -39,8 +39,8 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
       </ItsAMatchOverlappingImageContent>
       <ItsAMatchButton
         onPress={() => {
-          if (goBackTo) {
-            navigation.navigate(goBackTo)
+          if (from) {
+            navigation.navigate(from)
           } else {
             navigation.goBack()
           }
