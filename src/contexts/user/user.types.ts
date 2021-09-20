@@ -4,6 +4,7 @@ import * as Location from 'expo-location'
 import { UserPreference } from '../../models/user-preference.model'
 
 import { User } from '../../models/user.model'
+import { GetUserLocationRequest } from '../../api/map'
 
 export type UserContextType = {
   usersProfiles: Record<string, UserProfileResponse>
@@ -16,6 +17,8 @@ export type UserContextType = {
   getUserProfile: (userId: string) => Promise<UserProfileResponse | null>
   deleteUserAccount: (reasons: string[]) => Promise<{ message: string }>
   updateUserLocation: () => void
+  getUserLocation: (location: GetUserLocationRequest) => void
+  userLocation: string | null
   loadingUpdateUser: boolean
   loadingUserProfile: boolean
   loadingUpdatePreference: boolean

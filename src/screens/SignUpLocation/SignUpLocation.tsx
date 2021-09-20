@@ -6,26 +6,49 @@ import { useEffect } from 'react'
 import {
   SignUpLocationContainer,
   SignUpLocationError,
+  SignUpLocationMapButton,
+  SignUpLocationMapContainer,
 } from './SignUpLocation.styled'
 import { PermissionHandler } from '../../utils/permission-handler'
 import { useUserContext } from '../../contexts/user/user.context'
 
 const SignUpLocationScreen = ({ navigation }: SignUpLocationProps) => {
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(false)
-  const { updateUserLocation, loadingUpdateUser, location } = useUserContext()
-  console.log(`location`, location)
+  const {
+    updateUserLocation,
+    loadingUpdateUser,
+    location,
+    getUserLocation,
+    updateUserProfile,
+    userLocation,
+  } = useUserContext()
+
   useEffect(() => {
-    (async () => {
-      const permission = await PermissionHandler.requestLocationPermission()
-      setIsLocationEnabled(permission)
-    })()
-  })
+    if (location) {
+      (async () => {
+        getUserLocation({
+          lat: location.coords.latitude.toString(),
+          lng: location.coords.longitude.toString(),
+        })
+      })()
+    }
+  }, [location])
 
   const handleUserLocation = async () => {
-    if (isLocationEnabled) {
+    const permission = await PermissionHandler.requestLocationPermission()
+    setIsLocationEnabled(permission)
+    if (permission) {
       updateUserLocation()
-      navigation.navigate('SIGN_UP_GENDER_SCREEN')
-    } else {
+    }
+  }
+
+  const nextStep = async () => {
+    if (isLocationEnabled && userLocation && location) {
+      await updateUserProfile({
+        longitude: location?.coords.longitude.toString(),
+        latitude: location?.coords.latitude.toString(),
+        location: userLocation,
+      })
       navigation.navigate('SIGN_UP_GENDER_SCREEN')
     }
   }
@@ -34,8 +57,8 @@ const SignUpLocationScreen = ({ navigation }: SignUpLocationProps) => {
     <>
       <SignUpTemplate
         title="Enable location"
-        disabled={false}
-        onNextPress={handleUserLocation}
+        disabled={!location || !userLocation}
+        onNextPress={nextStep}
         loading={loadingUpdateUser}>
         <SignUpLocationContainer>
           {!isLocationEnabled && (
@@ -43,6 +66,16 @@ const SignUpLocationScreen = ({ navigation }: SignUpLocationProps) => {
               You&apos;ll need to enable your location in order to use Gather
             </SignUpLocationError>
           )}
+          {userLocation && (
+            <SignUpLocationError>
+              Current Location: {userLocation}
+            </SignUpLocationError>
+          )}
+          <SignUpLocationMapContainer>
+            <SignUpLocationMapButton onPress={handleUserLocation}>
+              Detect my location
+            </SignUpLocationMapButton>
+          </SignUpLocationMapContainer>
         </SignUpLocationContainer>
       </SignUpTemplate>
     </>

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import {
   LandingContainer,
   LandingSafeArea,
@@ -17,28 +17,11 @@ import {
   PRIVACY_POLICY_URL,
   TERMS_OF_SERVICE_URL,
 } from '../../constants/urls'
-import { useUserContext } from '../../contexts/user'
-import { PermissionHandler } from '../../utils/permission-handler'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
-  const { updateUserLocation } = useUserContext()
-  const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(false)
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
   const [cookiePolicyVisible, setCookiePolicyVisible] = useState(false)
   const [privacyPolicyVisible, setPrivacyPolicyVisible] = useState(false)
-
-  useEffect(() => {
-    (async () => {
-      const permission = await PermissionHandler.requestLocationPermission()
-      setIsLocationEnabled(permission)
-    })()
-  })
-
-  useEffect(() => {
-    if (isLocationEnabled) {
-      updateUserLocation()
-    }
-  }, [isLocationEnabled])
 
   return (
     <LandingContainer source={LandingBackgroundImage}>
