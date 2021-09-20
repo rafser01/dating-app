@@ -83,6 +83,9 @@ const UserProvider = ({ children }: UserProviderProps) => {
 
   const setShowModal = (show: boolean) => setShowPreferenceModal(show)
 
+  const updateUserLocationName = (locationName: string) =>
+    setUserLocation(locationName)
+
   return (
     <UserContextProvider
       value={{
@@ -98,6 +101,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
         deleteUserAccount,
         setShowModal,
         getUserLocation,
+        updateUserLocationName,
         showPreferenceModal,
         loadingUserProfile,
         loadingUpdatePreference,

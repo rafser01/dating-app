@@ -12,7 +12,8 @@ import {
 import { PermissionHandler } from '../../utils/permission-handler'
 import { useUserContext } from '../../contexts/user/user.context'
 
-const SignUpLocationScreen = ({ navigation }: SignUpLocationProps) => {
+const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
+  const { from } = route.params
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(false)
   const {
     updateUserLocation,
@@ -34,6 +35,15 @@ const SignUpLocationScreen = ({ navigation }: SignUpLocationProps) => {
     }
   }, [location])
 
+  useEffect(() => {
+    if (from === 'settings') {
+      (async () => {
+        const permission = await PermissionHandler.requestLocationPermission()
+        setIsLocationEnabled(permission)
+      })()
+    }
+  }, [from])
+
   const handleUserLocation = async () => {
     const permission = await PermissionHandler.requestLocationPermission()
     setIsLocationEnabled(permission)
@@ -49,10 +59,17 @@ const SignUpLocationScreen = ({ navigation }: SignUpLocationProps) => {
         latitude: location?.coords.latitude.toString(),
         location: userLocation,
       })
-      navigation.navigate('SIGN_UP_GENDER_SCREEN')
+      if (from === 'auth') {
+        navigation.navigate('SIGN_UP_GENDER_SCREEN')
+      }
+      if (from === 'settings') {
+        setIsLocationEnabled(false)
+        navigation.goBack()
+      }
     }
   }
-
+  console.log(`location`, location)
+  console.log(`userLocation`, userLocation)
   return (
     <>
       <SignUpTemplate

@@ -8,14 +8,16 @@ import {
 import Text from '../../components/Text'
 import EditIcon from '../../assets/icons/edit.png'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
+import MapIcon from '../../assets/icons/map-marker.png'
 import SettingsEditPofile from './components/SettingsEditPofile'
 import AccountModal from '../../components/AccountModal'
 import SettingIcon from '../../assets/icons/settings.png'
 import SettingsMode from './components/SettingsMode'
 import { useAuthContext } from '../../contexts/auth'
 import { MatchOption } from '../../types/api/match-option'
+import { SettingsProps } from '.'
 
-const SettingsScreen = () => {
+const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { user } = useAuthContext()
   const [mode, setMode] = useState<MatchOption | null | undefined>(
     (user && user.match_mode) || null
@@ -67,6 +69,13 @@ const SettingsScreen = () => {
       <SettingsContainerItem onPress={handleSetting}>
         <Text size={22}>Account</Text>
         <SettingsContainerItemIcon source={SettingIcon} />
+      </SettingsContainerItem>
+      <SettingsContainerItem
+        onPress={() =>
+          navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'settings' })
+        }>
+        <Text size={22}>Location</Text>
+        <SettingsContainerItemIcon source={MapIcon} />
       </SettingsContainerItem>
       <Modal
         animationType="slide"
