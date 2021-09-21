@@ -68,12 +68,11 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       }
     }
   }
-  console.log(`location`, location)
-  console.log(`userLocation`, userLocation)
+
   return (
     <>
       <SignUpTemplate
-        title="Enable location"
+        title={from === 'auth' ? 'Enable location' : 'Location'}
         disabled={!location || !userLocation}
         onNextPress={nextStep}
         loading={loadingUpdateUser}>
@@ -84,15 +83,24 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
             </SignUpLocationError>
           )}
           {userLocation && (
-            <SignUpLocationError>
+            <SignUpLocationError style={{ marginTop: 15 }}>
               Current Location: {userLocation}
             </SignUpLocationError>
           )}
-          <SignUpLocationMapContainer>
-            <SignUpLocationMapButton onPress={handleUserLocation}>
-              Detect my location
-            </SignUpLocationMapButton>
-          </SignUpLocationMapContainer>
+          {from === 'settings' && (
+            <SignUpLocationMapContainer>
+              <SignUpLocationMapButton onPress={handleUserLocation}>
+                Update my location
+              </SignUpLocationMapButton>
+            </SignUpLocationMapContainer>
+          )}
+          {from === 'auth' && (!userLocation || !location) && (
+            <SignUpLocationMapContainer>
+              <SignUpLocationMapButton onPress={handleUserLocation}>
+                Enable my location
+              </SignUpLocationMapButton>
+            </SignUpLocationMapContainer>
+          )}
         </SignUpLocationContainer>
       </SignUpTemplate>
     </>

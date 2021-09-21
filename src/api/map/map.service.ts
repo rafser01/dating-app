@@ -3,7 +3,7 @@ import { axios } from '../axios'
 
 class MapService {
   private url = 'https://maps.googleapis.com/maps/api/place/nearbysearch/json'
-  private googleMapsKey = ''
+  private googleMapsKey = 'AIzaSyDQOU5VVg9y7oyzSpxZvwcB3eFqk63GKjc'
 
   getLocationName = async (
     location: GetUserLocationRequest
