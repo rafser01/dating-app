@@ -7,11 +7,15 @@ import { useState } from 'react'
 import { UserPreference } from '../../models/user-preference.model'
 import * as Location from 'expo-location'
 import { Image } from 'react-native'
+import mapService, { GetUserLocationRequest } from '../../api/map'
+import { result } from 'lodash'
 
 const [useUserContext, UserContextProvider] =
   createGenericContext<UserContextType>()
 
 const UserProvider = ({ children }: UserProviderProps) => {
+  const [location, setLocation] = useState<Location.LocationObject | null>(null)
+  const [userLocation, setUserLocation] = useState<string | null>(null)
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
   const [userPreference, setUserPreference] = useState<UserPreference>()
   const [usersProfiles, setUsersProfiles] = useState<
@@ -28,6 +32,8 @@ const UserProvider = ({ children }: UserProviderProps) => {
     userService.getUserProfile
   )
   const [deleteUserAccountRequest] = useHttp(userService.deleteUserAccount)
+
+  const [getUserLocationRequest] = useHttp(mapService.getLocationName)
 
   const [updateUserPreferenceRequest, { loading: loadingUpdatePreference }] =
     useHttp(userService.updateUserPreference)
@@ -54,11 +60,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
     const location = await Location.getCurrentPositionAsync({
       accuracy: Location.Accuracy.High,
     })
-    const { latitude, longitude } = location.coords
-    updateUserProfile({
-      latitude: latitude.toString(),
-      longitude: longitude.toString(),
-    })
+    setLocation(location)
   }
 
   const updateUserPreference = async (body: UserPreference) => {
@@ -71,13 +73,26 @@ const UserProvider = ({ children }: UserProviderProps) => {
     return data
   }
 
+  const getUserLocation = async (location: GetUserLocationRequest) => {
+    await getUserLocationRequest(location).then(async result => {
+      if (result.length > 0) {
+        setUserLocation(result[0].name)
+      }
+    })
+  }
+
   const setShowModal = (show: boolean) => setShowPreferenceModal(show)
+
+  const updateUserLocationName = (locationName: string) =>
+    setUserLocation(locationName)
 
   return (
     <UserContextProvider
       value={{
         userPreference,
         usersProfiles,
+        location,
+        userLocation,
         getUserProfile,
         updateUserProfile,
         updateUserPreference,
@@ -85,6 +100,8 @@ const UserProvider = ({ children }: UserProviderProps) => {
         updateUserLocation,
         deleteUserAccount,
         setShowModal,
+        getUserLocation,
+        updateUserLocationName,
         showPreferenceModal,
         loadingUserProfile,
         loadingUpdatePreference,

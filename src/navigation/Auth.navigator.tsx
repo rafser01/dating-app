@@ -26,7 +26,9 @@ export type AuthParamList = {
   }
   SIGN_UP_NAME_SCREEN: undefined
   SIGN_UP_BIRTHDAY_SCREEN: undefined
-  SIGN_UP_LOCATION_SCREEN: undefined
+  SIGN_UP_LOCATION_SCREEN: {
+    from: 'auth' | 'settings'
+  }
   SIGN_UP_GENDER_SCREEN: undefined
   SIGN_UP_PHOTOS_SCREEN: undefined
   SIGN_UP_PROFILE_ANSWERS_SCREEN: undefined

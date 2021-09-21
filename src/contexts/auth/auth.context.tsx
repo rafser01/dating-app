@@ -10,11 +10,13 @@ import { useHttp } from '../../hooks/use-http/use-http'
 import { createGenericContext } from '../../utils/create-generic-context'
 import userService from '../../api/user'
 import * as Amplitude from 'expo-analytics-amplitude'
+import { useUserContext } from '../user'
 
 const [useAuthContext, AuthContextProvider] =
   createGenericContext<AuthContextType>()
 
 const AuthProvider = ({ children }: AuthProviderProps) => {
+  const { updateUserLocationName } = useUserContext()
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
   const [user, setUser] = useState<User | null>(null)
   const [accessToken, setAccessToken] = useState<string | null>(null)
@@ -28,6 +30,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     const data = await registerUserOrLoginRequest(body)
     const { access_token, ...user } = data
     setUser(user)
+    user.location && updateUserLocationName(user.location)
     setAccessToken(access_token)
     await storage.setString(TOKEN_STORAGE, access_token)
     await storage.setObject<User>(USER_STORAGE, user)
@@ -43,6 +46,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
     setAccessToken(token)
     setUser(user)
+    user.location && updateUserLocationName(user.location)
     setIsLoggedIn(true)
   }
 
@@ -50,6 +54,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     try {
       const data = await getMeRequest()
       setUser(data)
+      data.location && updateUserLocationName(data.location)
       await Amplitude.setUserIdAsync(data.id)
       await Amplitude.setUserPropertiesAsync({
         id: data.id,
