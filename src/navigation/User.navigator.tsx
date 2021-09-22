@@ -8,6 +8,7 @@ import { useEffect } from 'react'
 import { useRouteContext } from '../contexts/route'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import SettingsScreen from '../screens/Settings'
+import SignUpLocationScreen from '../screens/SignUpLocation'
 import SurveyScreen from '../screens/Survey'
 import { palette } from '../theme/palette'
 import TabHeader from './components/TabHeader'
@@ -16,6 +17,9 @@ export type UserParamList = {
   SETTINGS_SCREEN: undefined
   SURVEY_SCREEN: undefined
   DELETE_ACCOUNT_LANDING_SCREEN: undefined
+  SIGN_UP_LOCATION_SCREEN: {
+    from: 'auth' | 'settings'
+  }
 }
 
 const Stack = createStackNavigator<UserParamList>()
@@ -55,6 +59,13 @@ export function UserNavigator() {
       <Stack.Screen
         name="DELETE_ACCOUNT_LANDING_SCREEN"
         component={DeleteAccountLandingScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="SIGN_UP_LOCATION_SCREEN"
+        component={SignUpLocationScreen}
         options={{
           headerShown: false,
         }}

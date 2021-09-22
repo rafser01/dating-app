@@ -27,7 +27,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
       birth_date: iso8601,
     })
       .then(() => {
-        navigation.navigate('SIGN_UP_LOCATION_SCREEN')
+        navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'auth' })
       })
       .catch(err => {
         messageHandler.danger(err.message, false)

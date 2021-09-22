@@ -1,9 +1,10 @@
 import { ReactNode } from 'react'
 import { UserProfileResponse, UserUpdateRequest } from '../../api/user'
-
+import * as Location from 'expo-location'
 import { UserPreference } from '../../models/user-preference.model'
 
 import { User } from '../../models/user.model'
+import { GetUserLocationRequest } from '../../api/map'
 
 export type UserContextType = {
   usersProfiles: Record<string, UserProfileResponse>
@@ -20,10 +21,14 @@ export type UserContextType = {
   getInterestedUsers: () => void, 
   updateInterestedUser: (users: User[]) => void, 
   loadingInterestedUsers: boolean,
+  getUserLocation: (location: GetUserLocationRequest) => void
+  updateUserLocationName: (locationName: string) => void
+  userLocation: string | null
   loadingUpdateUser: boolean
   loadingUserProfile: boolean
   loadingUpdatePreference: boolean
   loadingUserPreference: boolean
+  location: Location.LocationObject | null
 }
 
 export type UserProviderProps = {
