@@ -10,6 +10,7 @@ export const palette: Palette = {
   backgroundGray: '#FEFDFD',
   font: '#000000',
   paragraph: '#939393',
+  paragraphSecondary: '#676767',
   bold: '#545454',
   disabled: '#B4B4B4',
   white: '#ffffff',

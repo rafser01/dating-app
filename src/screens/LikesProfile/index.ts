@@ -1,2 +1,2 @@
-export { default } from './LikesProfile.props'
+export { default } from './LikesProfile'
 export * from './LikesProfile.props'
