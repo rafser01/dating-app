@@ -51,10 +51,10 @@ const App = () => {
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <ActionSheetProvider>
-        <AuthProvider>
-          <PromptProvider>
-            <RouteProvider>
-              <UserProvider>
+        <UserProvider>
+          <AuthProvider>
+            <PromptProvider>
+              <RouteProvider>
                 <RecommendationProvider>
                   <SendbirdProvider>
                     <ConversationProvider>
@@ -77,10 +77,10 @@ const App = () => {
                     </ConversationProvider>
                   </SendbirdProvider>
                 </RecommendationProvider>
-              </UserProvider>
-            </RouteProvider>
-          </PromptProvider>
-        </AuthProvider>
+              </RouteProvider>
+            </PromptProvider>
+          </AuthProvider>
+        </UserProvider>
       </ActionSheetProvider>
     </SafeAreaProvider>
   )

@@ -1,0 +1,48 @@
+import { createStackNavigator } from '@react-navigation/stack'
+import React from 'react'
+import LikesScreen from '../screens/Likes'
+import LikesProfileScreen from '../screens/LikesProfile/LikesProfile'
+import { palette } from '../theme/palette'
+import TabHeader from './components/TabHeader'
+import ItsAMatchScreen from '../screens/ItsAMatch'
+import { User } from '../models'
+
+export type LikesParamList = {
+  LIKES_SCREEN: undefined
+  LIKES_PROFILE_SCREEN: { user: User }
+  ITS_A_MATCH_SCREEN: {
+    matchedUser: User
+    from?: 'LIKES_SCREEN'
+  }
+}
+
+const Stack = createStackNavigator<LikesParamList>()
+
+export function LikesNavigator() {
+  return (
+    <Stack.Navigator
+      initialRouteName="LIKES_SCREEN"
+      headerMode="screen"
+      screenOptions={{
+        cardStyle: {
+          backgroundColor: palette.background,
+        },
+      }}>
+      <Stack.Screen
+        name="LIKES_SCREEN"
+        component={LikesScreen}
+        options={{ header: () => <TabHeader title="Likes You" /> }}
+      />
+      <Stack.Screen
+        name="LIKES_PROFILE_SCREEN"
+        component={LikesProfileScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="ITS_A_MATCH_SCREEN"
+        component={ItsAMatchScreen}
+        options={{ headerShown: false }}
+      />
+    </Stack.Navigator>
+  )
+}

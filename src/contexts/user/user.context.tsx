@@ -7,16 +7,22 @@ import { useState } from 'react'
 import { UserPreference } from '../../models/user-preference.model'
 import * as Location from 'expo-location'
 import { Image } from 'react-native'
+import { User } from '../../models'
+import mapService, { GetUserLocationRequest } from '../../api/map'
+import { result } from 'lodash'
 
 const [useUserContext, UserContextProvider] =
   createGenericContext<UserContextType>()
 
 const UserProvider = ({ children }: UserProviderProps) => {
+  const [location, setLocation] = useState<Location.LocationObject | null>(null)
+  const [userLocation, setUserLocation] = useState<string | null>(null)
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
   const [userPreference, setUserPreference] = useState<UserPreference>()
   const [usersProfiles, setUsersProfiles] = useState<
     Record<string, UserProfileResponse>
   >({})
+  const [interestedUsers, setInterestedUsers] = useState<User[]>([])
 
   const [updateUserProfile, { loading: loadingUpdateUser }] = useHttp(
     userService.updateUserProfile
@@ -27,7 +33,13 @@ const UserProvider = ({ children }: UserProviderProps) => {
   const [getUserProfileRequest, { loading: loadingUserProfile }] = useHttp(
     userService.getUserProfile
   )
+
+  const [getUserInterestedRequest, { loading: loadingInterestedUsers }] =
+    useHttp<User[], void>(userService.getUserInterested)
+
   const [deleteUserAccountRequest] = useHttp(userService.deleteUserAccount)
+
+  const [getUserLocationRequest] = useHttp(mapService.getLocationName)
 
   const [updateUserPreferenceRequest, { loading: loadingUpdatePreference }] =
     useHttp(userService.updateUserPreference)
@@ -54,11 +66,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
     const location = await Location.getCurrentPositionAsync({
       accuracy: Location.Accuracy.High,
     })
-    const { latitude, longitude } = location.coords
-    updateUserProfile({
-      latitude: latitude.toString(),
-      longitude: longitude.toString(),
-    })
+    setLocation(location)
   }
 
   const updateUserPreference = async (body: UserPreference) => {
@@ -71,13 +79,35 @@ const UserProvider = ({ children }: UserProviderProps) => {
     return data
   }
 
+  const getUserLocation = async (location: GetUserLocationRequest) => {
+    await getUserLocationRequest(location).then(async result => {
+      if (result.length > 0) {
+        setUserLocation(result[0].name)
+      }
+    })
+  }
+
   const setShowModal = (show: boolean) => setShowPreferenceModal(show)
+
+  const getInterestedUsers = async () => {
+    const data = await getUserInterestedRequest()
+    setInterestedUsers(data)
+  }
+
+  const updateInterestedUser = (users: User[]) => {
+    setInterestedUsers(users)
+  }
+
+  const updateUserLocationName = (locationName: string) =>
+    setUserLocation(locationName)
 
   return (
     <UserContextProvider
       value={{
         userPreference,
         usersProfiles,
+        location,
+        userLocation,
         getUserProfile,
         updateUserProfile,
         updateUserPreference,
@@ -85,6 +115,12 @@ const UserProvider = ({ children }: UserProviderProps) => {
         updateUserLocation,
         deleteUserAccount,
         setShowModal,
+        getInterestedUsers,
+        updateInterestedUser,
+        loadingInterestedUsers,
+        interestedUsers,
+        getUserLocation,
+        updateUserLocationName,
         showPreferenceModal,
         loadingUserProfile,
         loadingUpdatePreference,

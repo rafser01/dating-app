@@ -14,6 +14,7 @@ import {
 import HeartIcon from '../../assets/icons/heartXs.png'
 import RoundButton from '../RoundButton'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { useTheme } from 'styled-components'
 
 const DiscoverProfile = ({
   userId,
@@ -48,7 +49,7 @@ const DiscoverProfile = ({
           )}
         </View>
       )}
-      {user && user.quotes && user.quotes?.length > 0 ? (
+      {user && user.quotes && user.quotes.length > 0 && (
         <View>
           <ProfileAnswerCard
             question={user.quotes[0].prompt.text}
@@ -66,25 +67,81 @@ const DiscoverProfile = ({
             </DiscoverProfileLikeCard>
           )}
         </View>
-      ) : (
-        user &&
-        (user.age || user.location) && (
-          <View>
-            <ProfileDetailsCard age={user.age} location={user.location} />
-            {!hideUserTitle && (
-              <DiscoverProfileLikeCard>
-                <RoundButton
-                  image={HeartIcon}
-                  size={20}
-                  imageSize={20}
-                  onPress={onPressLike}
-                  shadowBackground
-                />
-              </DiscoverProfileLikeCard>
-            )}
-          </View>
-        )
       )}
+      {user && user.images && user.images.length > 1 && (
+        <View style={{ marginTop: 15 }}>
+          <PhotoCard src={user.images[1].url} />
+          {!hideUserTitle && (
+            <DiscoverProfileLikeContainer>
+              <RoundButton
+                image={HeartIcon}
+                size={20}
+                imageSize={20}
+                onPress={onPressLike}
+              />
+            </DiscoverProfileLikeContainer>
+          )}
+        </View>
+      )}
+
+      {user && (user.age || user.location) && (
+        <View>
+          <ProfileDetailsCard age={user.age} location={user.location} />
+          {!hideUserTitle && (
+            <DiscoverProfileLikeCard>
+              <RoundButton
+                image={HeartIcon}
+                size={20}
+                imageSize={20}
+                onPress={onPressLike}
+                shadowBackground
+              />
+            </DiscoverProfileLikeCard>
+          )}
+        </View>
+      )}
+      {user &&
+        user.quotes &&
+        user.images.length > 1 &&
+        user.quotes.length > 1 &&
+        user.quotes.map((quote, index) => {
+          if (index + 1 - user.quotes.length) {
+            return (
+              <View key={quote.id}>
+                {user.images[index + 2] && (
+                  <View style={{ marginTop: 15 }}>
+                    <PhotoCard src={user.images[index + 2].url} />
+                    {!hideUserTitle && (
+                      <DiscoverProfileLikeContainer>
+                        <RoundButton
+                          image={HeartIcon}
+                          size={20}
+                          imageSize={20}
+                          onPress={onPressLike}
+                        />
+                      </DiscoverProfileLikeContainer>
+                    )}
+                  </View>
+                )}
+                <ProfileAnswerCard
+                  question={user.quotes[index + 1].prompt.text}
+                  answer={user.quotes[index + 1].quote}
+                />
+                {!hideUserTitle && (
+                  <DiscoverProfileLikeCard>
+                    <RoundButton
+                      image={HeartIcon}
+                      size={20}
+                      imageSize={20}
+                      onPress={onPressLike}
+                      shadowBackground
+                    />
+                  </DiscoverProfileLikeCard>
+                )}
+              </View>
+            )
+          }
+        })}
     </SafeAreaView>
   )
 }

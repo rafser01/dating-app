@@ -15,6 +15,7 @@ const SignUpProfileAnswersScreen = ({
   const [quotes, setQuotes] = useState<UpsertUserQuoteRequest[]>([])
   const { upsertUserQuotes, loadingUpsertUserQuotes } = useUserQuoteContext()
 
+  console.log(`quotes`, quotes)
   useEffect(() => {
     (async () => {
       if (quotes.length === REQUIRED_ANSWERS_QUANTITY) {

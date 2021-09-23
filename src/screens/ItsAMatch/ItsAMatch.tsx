@@ -16,9 +16,10 @@ import {
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { user } = useAuthContext()
   const { getUserImages } = useUserImageContext()
-  const { matchedUser } = route.params
+  const { matchedUser, from } = route.params
   const userImages = useUserImages(user?.id)
   const matchedImages = useUserImages(matchedUser.id)
+
   useEffect(() => {
     if (matchedImages.length === 0) {
       getUserImages(matchedUser.id)
@@ -36,7 +37,14 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
           />
         )}
       </ItsAMatchOverlappingImageContent>
-      <ItsAMatchButton onPress={() => navigation.goBack()}>
+      <ItsAMatchButton
+        onPress={() => {
+          if (from) {
+            navigation.navigate(from)
+          } else {
+            navigation.goBack()
+          }
+        }}>
         Keep Matching
       </ItsAMatchButton>
       <ItsAMatchButtonStart>Start the chat</ItsAMatchButtonStart>
