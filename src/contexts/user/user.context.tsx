@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { UserPreference } from '../../models/user-preference.model'
 import * as Location from 'expo-location'
 import { Image } from 'react-native'
+import { User } from '../../models'
 import mapService, { GetUserLocationRequest } from '../../api/map'
 import { result } from 'lodash'
 
@@ -21,6 +22,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
   const [usersProfiles, setUsersProfiles] = useState<
     Record<string, UserProfileResponse>
   >({})
+  const [interestedUsers, setInterestedUsers] = useState<User[]>([])
 
   const [updateUserProfile, { loading: loadingUpdateUser }] = useHttp(
     userService.updateUserProfile
@@ -31,6 +33,10 @@ const UserProvider = ({ children }: UserProviderProps) => {
   const [getUserProfileRequest, { loading: loadingUserProfile }] = useHttp(
     userService.getUserProfile
   )
+
+  const [getUserInterestedRequest, { loading: loadingInterestedUsers }] =
+    useHttp<User[], void>(userService.getUserInterested)
+
   const [deleteUserAccountRequest] = useHttp(userService.deleteUserAccount)
 
   const [getUserLocationRequest] = useHttp(mapService.getLocationName)
@@ -83,6 +89,15 @@ const UserProvider = ({ children }: UserProviderProps) => {
 
   const setShowModal = (show: boolean) => setShowPreferenceModal(show)
 
+  const getInterestedUsers = async () => {
+    const data = await getUserInterestedRequest()
+    setInterestedUsers(data)
+  }
+
+  const updateInterestedUser = (users: User[]) => {
+    setInterestedUsers(users)
+  }
+
   const updateUserLocationName = (locationName: string) =>
     setUserLocation(locationName)
 
@@ -100,6 +115,10 @@ const UserProvider = ({ children }: UserProviderProps) => {
         updateUserLocation,
         deleteUserAccount,
         setShowModal,
+        getInterestedUsers,
+        updateInterestedUser,
+        loadingInterestedUsers,
+        interestedUsers,
         getUserLocation,
         updateUserLocationName,
         showPreferenceModal,

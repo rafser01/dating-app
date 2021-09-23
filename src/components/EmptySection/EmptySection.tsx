@@ -12,7 +12,7 @@ const EmptySection = ({ message, image, size }: EmptySectionProps) => {
   return (
     <EmptySectionContainer>
       <EmptySectionImageContainer>
-        <EmptySectionImage source={image} size={size} />
+        <EmptySectionImage source={image} size={size} resizeMode={'contain'} />
       </EmptySectionImageContainer>
       <EmptySectionMessageContainer>
         <EmptySectionMessage align={'center'}>{message}</EmptySectionMessage>

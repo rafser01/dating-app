@@ -10,6 +10,7 @@ export type HomeParamList = {
   DISCOVER_SCREEN: undefined
   ITS_A_MATCH_SCREEN: {
     matchedUser: User
+    from?: 'DISCOVER_SCREEN'
   }
 }
 
