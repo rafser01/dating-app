@@ -12,4 +12,5 @@ export type UpsertGradeResponse = {
   user_id: string
   created_at: string
   matched_user?: User
+  msg?: string
 }
