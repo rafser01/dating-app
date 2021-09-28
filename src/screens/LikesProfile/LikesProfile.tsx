@@ -34,7 +34,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       liked: isLike,
     })
       .then(async (response: UpsertGradeResponse) => {
-        if (response.msg === 'out of like') {
+        if (response.msg === 'Out of likes') {
           navigation.navigate('OUT_OF_LIKES_SCREEN')
         }
         if (isLike) {
