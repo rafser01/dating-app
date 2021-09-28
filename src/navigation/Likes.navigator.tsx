@@ -6,6 +6,7 @@ import { palette } from '../theme/palette'
 import TabHeader from './components/TabHeader'
 import ItsAMatchScreen from '../screens/ItsAMatch'
 import { User } from '../models'
+import OutOfLikesScreen from '../screens/OutOfLikes'
 
 export type LikesParamList = {
   LIKES_SCREEN: undefined
@@ -14,6 +15,7 @@ export type LikesParamList = {
     matchedUser: User
     from?: 'LIKES_SCREEN'
   }
+  OUT_OF_LIKES_SCREEN: undefined
 }
 
 const Stack = createStackNavigator<LikesParamList>()
@@ -41,6 +43,11 @@ export function LikesNavigator() {
       <Stack.Screen
         name="ITS_A_MATCH_SCREEN"
         component={ItsAMatchScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="OUT_OF_LIKES_SCREEN"
+        component={OutOfLikesScreen}
         options={{ headerShown: false }}
       />
     </Stack.Navigator>

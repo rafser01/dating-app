@@ -30,6 +30,7 @@ const AppWrapper = ({ children }: Props) => {
   const [fontsLoaded] = useFonts({
     'Aclonica-Regular': require('./src/assets/fonts/Aclonica-Regular.ttf'),
     'Alata-Regular': require('./src/assets/fonts/Alata-Regular.ttf'),
+    'NATS-Regular': require('./src/assets/fonts/NATS-Regular.ttf'),
     'HelveticaNeue-Regular': require('./src/assets/fonts/HelveticaNeue-Regular.ttf'),
     'HelveticaNeue-Bold': require('./src/assets/fonts/HelveticaNeue-Bold.ttf'),
     'HelveticaNeue-Italic': require('./src/assets/fonts/HelveticaNeue-Italic.ttf'),

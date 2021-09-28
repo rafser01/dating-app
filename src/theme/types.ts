@@ -27,6 +27,7 @@ export function isColor(key: string): key is Colors {
 export type Fonts =
   | 'alata'
   | 'aclonica'
+  | 'nats'
   | 'system'
   | 'helvetica'
   | 'helveticaBold'

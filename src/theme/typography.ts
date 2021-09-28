@@ -9,6 +9,7 @@ import { Fonts } from "./types";
  */
 export const typography: Record<Fonts, string> = {
   alata: 'Alata-Regular',
+  nats: 'NATS-Regular',
   aclonica: 'Aclonica-Regular',
   system: 'System',
   helvetica: 'HelveticaNeue-Regular',
