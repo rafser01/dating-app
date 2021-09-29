@@ -22,5 +22,8 @@ export const SignUpLocationMapContainer = styled.View`
 `
 
 export const SignUpLocationMapButton = styled(Button)`
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 95%;
 `
