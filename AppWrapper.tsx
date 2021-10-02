@@ -16,12 +16,14 @@ import {
   AMPLITUDE_REFERRAL_LINK_EVENT,
 } from './src/constants/amplitude'
 import Constants from 'expo-constants'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 type Props = {
   children: ReactNode
 }
 
 const AppWrapper = ({ children }: Props) => {
+  const { top } = useSafeAreaInsets()
   const { isLoggedIn, getMe } = useAuthContext()
   const { getUserImages } = useUserImageContext()
   const { getUserQuotes } = useUserQuoteContext()
@@ -36,23 +38,27 @@ const AppWrapper = ({ children }: Props) => {
     'HelveticaNeue-Italic': require('./src/assets/fonts/HelveticaNeue-Italic.ttf'),
   })
 
-  const handleIsLogged = () => {
+  const handleIsLogged = useCallback(() => {
     getUserImages()
     getUserQuotes()
     getPrompts()
     getMe()
-  }
+  }, [])
+
+  useEffect(() => {
+    if (isLoggedIn) handleIsLogged()
+  }, [isLoggedIn])
 
   useEffect(() => {
     const init = async () => {
       if (Constants.appOwnership === 'standalone') {
         const { default: Branch } = await import('expo-branch')
-        Branch.subscribe(({ error, params, uri }: Record<string, unknown>) => {
+        Branch.subscribe(({ error }: Record<string, unknown>) => {
           if (error) {
-            console.error('Error from Branch: ')
-            return
+            logger.error('Error from Branch: ')
+          } else {
+            Amplitude.logEventAsync(AMPLITUDE_REFERRAL_LINK_EVENT)
           }
-          Amplitude.logEventAsync(AMPLITUDE_REFERRAL_LINK_EVENT)
         })
       }
       await Amplitude.initializeAsync(AMPLITUDE_API_KEY)
@@ -62,15 +68,11 @@ const AppWrapper = ({ children }: Props) => {
   }, [])
 
   useEffect(() => {
-    if (isLoggedIn) handleIsLogged()
-  }, [isLoggedIn])
-
-  useEffect(() => {
     (async () => {
       try {
         await new Promise(resolve => setTimeout(resolve, 2000))
       } catch (err) {
-        logger.warn(err)
+        logger.warn('SetAppReady', err)
       } finally {
         setAppIsReady(true)
       }
@@ -82,10 +84,9 @@ const AppWrapper = ({ children }: Props) => {
   }, [appIsReady])
 
   if (!appIsReady && !fontsLoaded) return null
-
   return (
     <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
-      <FlashMessage position="top" />
+      <FlashMessage position="top" style={{ paddingTop: top }} />
       {children}
     </View>
   )

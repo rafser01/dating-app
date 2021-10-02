@@ -14,7 +14,7 @@ const ChatList = ({ users, onChatPress }: ChatListProps) => {
           onSelected={(user: ConversationMember) => onChatPress(user)}
         />
       )}
-      keyExtractor={item => item.user_id}
+      keyExtractor={(item, i) => `${item.user_id}-${i}`}
     />
   )
 }

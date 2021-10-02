@@ -15,38 +15,37 @@ import SendBirdSyncManager from 'sendbird-syncmanager'
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
 
+const collections: Record<string, unknown> = {}
+
 const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   const { user } = useAuthContext()
   const [currentChannel, setCurrentChannel] = useState<string | null>(null)
-  const [sendBirdCredentials, setSendBirdCredentials] = useState<
-    SendBirdCredentials | undefined
-  >()
-
-  const [collections, setCollections] = useState<Record<string, unknown>>({})
+  const [sendBirdCredentials, setSendBirdCredentials] =
+    useState<SendBirdCredentials | null>(null)
   const [channels, setChannels] = useState<
     Record<string, SendBird.GroupChannel>
   >({})
-  const [messages, setMessages] =
-    useState<
-      Record<
-        string,
-        (SendBird.UserMessage | SendBird.FileMessage | SendBird.AdminMessage)[]
-      >
-    >()
+  const [messages, setMessages] = useState<
+    Record<
+      string,
+      (SendBird.UserMessage | SendBird.FileMessage | SendBird.AdminMessage)[]
+    >
+  >({})
   const [sb, setSb] = useState<SendBird.SendBirdInstance>()
 
   const [isConnected, setIsConnected] = useState<boolean>(false)
 
   useEffect(() => {
-    if (user && user.id && sendBirdCredentials) {
+    if (sendBirdCredentials && user && user.id) {
       const sendbird = new SendBird({ appId: sendBirdCredentials.sb_app_id })
       if (sendbird) {
         SendBirdSyncManager.useReactNative(AsyncStorage)
         SendBirdSyncManager.sendBird = sendbird
         setSb(sendbird)
       }
-      if (!isConnected)
+      if (!isConnected) {
         sendBirdInitialization(user.id, sendbird, sendBirdCredentials)
+      }
     }
   }, [sendBirdCredentials, user])
 
@@ -61,11 +60,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     SendBirdSyncManager.setup(userId, options)
       .then(() => {
         logger.info('SyncManager set up done')
-
         if (sb) {
-          /**
-           * Log level and connection handler
-           */
+          // Log level and connection handler
           SendBird.setLogLevel(SendBird.LogLevel.NONE)
           const handler = new sb.ConnectionHandler()
           handler.onReconnectStarted = () => {
@@ -75,10 +71,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
             SendBirdSyncManager.getInstance().resumeSync()
           }
           sb.addConnectionHandler(`${userId}_handlerId`, handler)
-
-          /**
-           * Connect to sendbird
-           */
+          // Connect to sendbird
           if (sendBirdCredentials) {
             sb.connect(
               userId,
@@ -102,9 +95,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       })
   }
 
-  /**
-   * Fetch conversations once connected
-   */
+  // Fetch conversations once connected
   const fetchConversations = async (sb: SendBird.SendBirdInstance) => {
     if (sb) {
       const listQuery = sb.GroupChannel.createMyGroupChannelListQuery()
@@ -116,7 +107,9 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       handler.onChannelEvent = (action, conversations) => {
         switch (action) {
           case 'insert':
-            conversations.map(async c => await fetchMessages(c))
+            conversations.map(
+              async conversation => await fetchMessages(conversation)
+            )
             break
           case 'update':
             break
@@ -130,32 +123,27 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   }
 
   const fetchMessages = async (channel: SendBird.GroupChannel) => {
-    const collection = new SendBirdSyncManager.MessageCollection(channel)
-    const handler =
-      new SendBirdSyncManager.MessageCollection.CollectionHandler()
-    collection.limit = 1000
-    const listQuery = channel.createPreviousMessageListQuery()
-    listQuery.reverse = true
-    listQuery.load(listMessages => {
-      setMessages(messages => ({
-        ...messages,
-        [channel.url]: listMessages,
+    if (channel) {
+      const collection = new SendBirdSyncManager.MessageCollection(channel)
+      const handler =
+        new SendBirdSyncManager.MessageCollection.CollectionHandler()
+      collection.limit = 1000
+      const listQuery = channel.createPreviousMessageListQuery()
+      listQuery.reverse = true
+      listQuery.load(listMessages => {
+        setMessages(messages => ({
+          ...messages,
+          [channel.url]: listMessages,
+        }))
+      })
+      // Add here handler events
+      collection.setCollectionHandler(handler)
+      collections[channel.url] = collection
+      setChannels(channels => ({
+        ...channels,
+        [channel.url]: channel,
       }))
-    })
-
-    /**
-     * Add here handler events
-     */
-
-    collection.setCollectionHandler(handler)
-    setCollections(collections => ({
-      ...collections,
-      [channel.url]: collection,
-    }))
-    setChannels(channels => ({
-      ...channels,
-      [channel.url]: channel,
-    }))
+    }
   }
 
   const updateSendBirdCredentials = (credentials: SendBirdCredentials) => {
@@ -166,15 +154,18 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     if (sb) {
       const collection: any = collections[channelUrl]
       const channel = channels[channelUrl]
-      const params = new sb.UserMessageParams()
-      if (!collection || !channel) {
-        return
+      if (channel && collection) {
+        const params = new sb.UserMessageParams()
+        params.message = message
+        const pendingMessage = channel.sendUserMessage(
+          params,
+          (message, error) => {
+            collection.handleSendMessageResponse(error, message)
+          }
+        )
+        collection.appendMessage(pendingMessage)
+        fetchMessages(channel)
       }
-      params.message = message
-      const pendingMessage = channel.sendUserMessage(params, (m, error) => {
-        collection.handleSendMessageResponse(error, m)
-      })
-      collection.appendMessage(pendingMessage)
     }
   }
 
@@ -186,7 +177,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       value={{
         sendBirdCredentials,
         messages,
-        collections,
         channels,
         currentChannel,
         updateSendBirdCredentials,
