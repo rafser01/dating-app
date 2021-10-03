@@ -8,7 +8,7 @@ function formatMessages(
     | SendBird.AdminMessage
   )[]
 ): IMessage[] {
-  if (messages.length > 0) {
+  if (messages && messages.length > 0) {
     const userMessages = messages as SendBird.UserMessage[]
     const formattedMsgs: IMessage[] = userMessages.map(chat => ({
       _id: chat.messageId,

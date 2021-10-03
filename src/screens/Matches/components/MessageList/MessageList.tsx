@@ -24,42 +24,44 @@ type Props = {
   id: string
 }
 
-const MessageList = ({ previousMessages, id }: Props) => {
+const MessageList = ({ previousMessages = [], id }: Props) => {
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
   const {
     sendMessage,
     channels,
     currentChannel,
     fetchMessages,
-    messages: listMessage,
+    messages: messagesList,
   } = useSendbirdContext()
   const { getConversations } = useConversationContext()
 
   useEffect(() => {
-    if (currentChannel && listMessage && listMessage[currentChannel]) {
-      const formatMsgs = formatMessages(listMessage[currentChannel])
+    if (currentChannel && messagesList[currentChannel]) {
+      const formatMsgs = formatMessages(messagesList[currentChannel])
       setMessages(formatMsgs)
     }
-  }, [listMessage])
+  }, [messagesList])
 
-  const handleSend = useCallback(async (message: string, user: User) => {
-    const newMsg = {
-      _id: new Date().toISOString(),
-      text: message,
-      createdAt: Date.now(),
-      user,
-    }
-    setMessages(
-      previousMessages =>
-        previousMessages && GiftedChat.append(previousMessages, [newMsg])
-    )
-    if (currentChannel) {
-      sendMessage({ message, channelUrl: currentChannel })
-      fetchMessages(channels[currentChannel])
-      getConversations()
-    }
-    await Amplitude.logEventAsync(AMPLITUDE_MESSAGE_SENT_EVENT)
-  }, [])
+  const handleSend = useCallback(
+    async (message: string, user: User) => {
+      if (currentChannel) {
+        const newMsg = {
+          _id: new Date().toISOString(),
+          text: message,
+          createdAt: Date.now(),
+          user,
+        }
+        setMessages(previousMessages =>
+          GiftedChat.append(previousMessages, [newMsg])
+        )
+        sendMessage({ message, channelUrl: currentChannel })
+        const channel = channels[currentChannel]
+        if (channel) getConversations()
+      }
+      await Amplitude.logEventAsync(AMPLITUDE_MESSAGE_SENT_EVENT)
+    },
+    [channels, currentChannel]
+  )
 
   return (
     <MessageListContainer>

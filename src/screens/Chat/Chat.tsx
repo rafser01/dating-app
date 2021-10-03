@@ -19,7 +19,7 @@ const ChatScreen = () => {
 
   return (
     <ChatContainer>
-      {user && <MessageList previousMessages={previousMessages} id={user.id} />}
+      {user && <MessageList id={user.id} previousMessages={previousMessages} />}
     </ChatContainer>
   )
 }
