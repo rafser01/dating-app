@@ -41,7 +41,6 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     setSelectedUser(user.user_id)
     navigation.push('MESSAGES_NAVIGATOR', { user })
   }
-
   return (
     <MatchesContainer>
       {matchList.length === 0 ? (

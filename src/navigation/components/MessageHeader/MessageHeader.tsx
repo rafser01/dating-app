@@ -20,6 +20,7 @@ export interface MessageHeaderProps {
 const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const { setSelectedUser } = useConversationContext()
   const { setCurrentUserChannel } = useSendbirdContext()
+
   const user = params && params.user
   const fullName = user && user?.nickname
   const title = fullName ? `${fullName}` : ''

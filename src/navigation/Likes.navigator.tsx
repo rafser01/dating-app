@@ -7,6 +7,8 @@ import TabHeader from './components/TabHeader'
 import ItsAMatchScreen from '../screens/ItsAMatch'
 import { User } from '../models'
 import OutOfLikesScreen from '../screens/OutOfLikes'
+import { MessagesNavigator } from './Messages.navigator'
+import MessageHeader from './components/MessageHeader'
 
 export type LikesParamList = {
   LIKES_SCREEN: undefined
@@ -16,6 +18,7 @@ export type LikesParamList = {
     from?: 'LIKES_SCREEN'
   }
   OUT_OF_LIKES_SCREEN: undefined
+  MESSAGES_NAVIGATOR: undefined
 }
 
 const Stack = createStackNavigator<LikesParamList>()
@@ -49,6 +52,18 @@ export function LikesNavigator() {
         name="OUT_OF_LIKES_SCREEN"
         component={OutOfLikesScreen}
         options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="MESSAGES_NAVIGATOR"
+        component={MessagesNavigator}
+        options={{
+          header: ({ navigation, scene }) => (
+            <MessageHeader
+              onBack={navigation.goBack}
+              params={scene.route.params}
+            />
+          ),
+        }}
       />
     </Stack.Navigator>
   )

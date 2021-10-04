@@ -5,6 +5,8 @@ import DiscoverScreen from '../screens/Discover'
 
 import ItsAMatchScreen from '../screens/ItsAMatch'
 import { palette } from '../theme/palette'
+import MessageHeader from './components/MessageHeader'
+import { MessagesNavigator } from './Messages.navigator'
 
 export type HomeParamList = {
   DISCOVER_SCREEN: undefined
@@ -12,6 +14,7 @@ export type HomeParamList = {
     matchedUser: User
     from?: 'DISCOVER_SCREEN'
   }
+  MESSAGES_NAVIGATOR: undefined
 }
 
 const Stack = createStackNavigator<HomeParamList>()
@@ -19,14 +22,34 @@ export function HomeNavigator() {
   return (
     <Stack.Navigator
       initialRouteName="DISCOVER_SCREEN"
+      headerMode="screen"
       screenOptions={{
-        headerShown: false,
         cardStyle: {
           backgroundColor: palette.background,
         },
       }}>
-      <Stack.Screen name="DISCOVER_SCREEN" component={DiscoverScreen} />
-      <Stack.Screen name="ITS_A_MATCH_SCREEN" component={ItsAMatchScreen} />
+      <Stack.Screen
+        name="DISCOVER_SCREEN"
+        component={DiscoverScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="ITS_A_MATCH_SCREEN"
+        component={ItsAMatchScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="MESSAGES_NAVIGATOR"
+        component={MessagesNavigator}
+        options={{
+          header: ({ navigation, scene }) => (
+            <MessageHeader
+              onBack={() => navigation.push('DISCOVER_SCREEN')}
+              params={scene.route.params}
+            />
+          ),
+        }}
+      />
     </Stack.Navigator>
   )
 }

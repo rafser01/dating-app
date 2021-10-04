@@ -1,8 +1,12 @@
-import React from 'react'
+import { findIndex } from 'lodash'
+import React, { useState } from 'react'
 import { useEffect } from 'react'
 import OverlappingImages from '../../components/OverlappingImages'
 import { useAuthContext } from '../../contexts/auth'
+import { useConversationContext } from '../../contexts/conversation'
+import { useSendbirdContext } from '../../contexts/senbird'
 import { useUserImageContext, useUserImages } from '../../contexts/user-image'
+import { ConversationMember } from '../../models/conversation-member.model'
 import { ItsAMatchProps } from './ItsAMatch.props'
 import {
   ItsAMatchContainer,
@@ -16,15 +20,51 @@ import {
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { user } = useAuthContext()
   const { getUserImages } = useUserImageContext()
+  const { setCurrentUserChannel } = useSendbirdContext()
+  const { getConversations, conversations, setSelectedUser } =
+    useConversationContext()
   const { matchedUser, from } = route.params
   const userImages = useUserImages(user?.id)
   const matchedImages = useUserImages(matchedUser.id)
+  const [memberMatched, setMemberMatched] = useState<ConversationMember>()
+
+  useEffect(() => {
+    (async () => {
+      await getConversations()
+    })()
+  }, [])
+
+  useEffect(() => {
+    if (conversations.length > 0) {
+      conversations.forEach((user, index) => {
+        if (user.members) {
+          const memberIndex = findIndex(user.members, {
+            user_id: matchedUser.id,
+          })
+          const conversationMember = conversations[index].members[memberIndex]
+          if (conversationMember) {
+            setMemberMatched(conversationMember)
+          }
+        }
+      })
+    }
+  }, [conversations])
 
   useEffect(() => {
     if (matchedImages.length === 0) {
       getUserImages(matchedUser.id)
     }
   }, [matchedImages])
+
+  const handleChat = () => {
+    if (memberMatched) {
+      if (memberMatched.channel_url)
+        setCurrentUserChannel(memberMatched.channel_url)
+      setSelectedUser(memberMatched.user_id)
+      navigation.push('MESSAGES_NAVIGATOR', { user: memberMatched })
+    }
+  }
+
   return (
     <ItsAMatchContainer>
       <ItsAMatchTitle>{`It's a match!`}</ItsAMatchTitle>
@@ -47,7 +87,9 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
         }}>
         Keep Matching
       </ItsAMatchButton>
-      <ItsAMatchButtonStart>Start the chat</ItsAMatchButtonStart>
+      <ItsAMatchButtonStart onPress={handleChat}>
+        Start the chat
+      </ItsAMatchButtonStart>
     </ItsAMatchContainer>
   )
 }
