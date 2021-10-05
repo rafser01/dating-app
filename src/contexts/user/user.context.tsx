@@ -2,20 +2,25 @@ import React from 'react'
 import { UserContextType, UserProviderProps } from './user.types'
 import { useHttp } from '../../hooks/use-http/use-http'
 import { createGenericContext } from '../../utils/create-generic-context'
-import userService, { UserProfileResponse } from '../../api/user'
+import userService, {
+  UserProfileCompletedResponse,
+  UserProfileResponse,
+} from '../../api/user'
 import { useState } from 'react'
 import { UserPreference } from '../../models/user-preference.model'
 import * as Location from 'expo-location'
 import { Image } from 'react-native'
 import { User } from '../../models'
 import mapService, { GetUserLocationRequest } from '../../api/map'
-import { result } from 'lodash'
 
 const [useUserContext, UserContextProvider] =
   createGenericContext<UserContextType>()
 
 const UserProvider = ({ children }: UserProviderProps) => {
   const [location, setLocation] = useState<Location.LocationObject | null>(null)
+  const [userProfileCompleted, setUserProfileCompleted] = useState<
+    boolean | null
+  >(null)
   const [userLocation, setUserLocation] = useState<string | null>(null)
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
   const [userPreference, setUserPreference] = useState<UserPreference>()
@@ -38,6 +43,11 @@ const UserProvider = ({ children }: UserProviderProps) => {
     useHttp<User[], void>(userService.getUserInterested)
 
   const [deleteUserAccountRequest] = useHttp(userService.deleteUserAccount)
+
+  const [validateUserProfileRequest] = useHttp<
+    UserProfileCompletedResponse,
+    void
+  >(userService.validateUserProfile)
 
   const [getUserLocationRequest] = useHttp(mapService.getLocationName)
 
@@ -94,6 +104,11 @@ const UserProvider = ({ children }: UserProviderProps) => {
     setInterestedUsers(data)
   }
 
+  const validateUserProfile = async () => {
+    const data = await validateUserProfileRequest()
+    setUserProfileCompleted(data.profile_completed)
+  }
+
   const updateInterestedUser = (users: User[]) => {
     setInterestedUsers(users)
   }
@@ -108,6 +123,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
         usersProfiles,
         location,
         userLocation,
+        userProfileCompleted,
         getUserProfile,
         updateUserProfile,
         updateUserPreference,
@@ -120,6 +136,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
         loadingInterestedUsers,
         interestedUsers,
         getUserLocation,
+        validateUserProfile,
         updateUserLocationName,
         showPreferenceModal,
         loadingUserProfile,

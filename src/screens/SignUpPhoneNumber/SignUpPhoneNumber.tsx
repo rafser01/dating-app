@@ -19,7 +19,7 @@ const SignUpPhoneNumberScreen = ({
   route,
 }: SignUpPhoneNumberProps) => {
   const [phone, setPhone] = useState('')
-  const { createOTP, loadingOTP } = useAuthContext()
+  const { createOTP, loadingOTP, setInCompletedSession } = useAuthContext()
 
   const handlePhoneChange = (text: string) => {
     setPhone(normalizePhone(text))
@@ -27,8 +27,9 @@ const SignUpPhoneNumberScreen = ({
 
   const handleNextPress = () => {
     createOTP(phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, ''))
-      .then(res => {
+      .then(async res => {
         logger.info('OTP', res.otp)
+        setInCompletedSession('SIGN_UP_OTP_SCREEN')
         navigation.navigate('SIGN_UP_OTP_SCREEN', {
           phone,
           requestId: res.request_id,

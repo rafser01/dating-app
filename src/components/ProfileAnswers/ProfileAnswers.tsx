@@ -10,6 +10,7 @@ import { Prompt } from '../../models/prompt.model'
 import { useMemo } from 'react'
 import ProfileAnswersModal from './ProfileAnswersModal'
 import ProfileAnswer from './ProfileAnswer'
+import user from '../../api/user'
 
 const emptyUserQuote = (orderIndex: number): ProfileAnswersQuote => ({
   order_index: orderIndex,
@@ -40,18 +41,20 @@ const ProfileAnswers = ({
       quote: quote.quote,
       remote: true,
     }))
-    setUserQuotes(
-      existingQuotes.length < quotesToRender.length
-        ? [
-            ...existingQuotes,
-            ...quotesToRender.slice(
-              existingQuotes.length,
-              quotesToRender.length
-            ),
-          ]
-        : existingQuotes
-    )
-  }, [initialQuotes])
+    if (userQuotes.length === 0) {
+      setUserQuotes(
+        existingQuotes.length < quotesToRender.length
+          ? [
+              ...existingQuotes,
+              ...quotesToRender.slice(
+                existingQuotes.length,
+                quotesToRender.length
+              ),
+            ]
+          : existingQuotes
+      )
+    }
+  }, [initialQuotes, userQuotes])
 
   const handleAddAnswer = (orderIndex: number) => {
     setShowModal(true)

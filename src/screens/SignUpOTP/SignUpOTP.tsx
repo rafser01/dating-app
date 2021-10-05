@@ -21,7 +21,7 @@ const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const { showActionSheetWithOptions } = useActionSheet()
-
+  const { setInCompletedSession } = useAuthContext()
   const { phone, requestId } = route.params
   const [code, setCode] = useState('')
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
@@ -54,10 +54,11 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       requestId: requestIdCode,
       otp: code,
     })
-      .then(() => {
+      .then(async () => {
         if (route.params.login) {
           setIsLoggedIn(true)
         } else {
+          setInCompletedSession('SIGN_UP_NAME_SCREEN')
           navigation.navigate('SIGN_UP_NAME_SCREEN')
         }
       })
