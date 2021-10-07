@@ -30,7 +30,6 @@ const MessageList = ({ previousMessages = [], id }: Props) => {
     sendMessage,
     channels,
     currentChannel,
-    fetchMessages,
     messages: messagesList,
   } = useSendbirdContext()
   const { getConversations } = useConversationContext()
@@ -40,7 +39,7 @@ const MessageList = ({ previousMessages = [], id }: Props) => {
       const formatMsgs = formatMessages(messagesList[currentChannel])
       setMessages(formatMsgs)
     }
-  }, [messagesList])
+  }, [currentChannel && messagesList[currentChannel]])
 
   const handleSend = useCallback(
     async (message: string, user: User) => {
