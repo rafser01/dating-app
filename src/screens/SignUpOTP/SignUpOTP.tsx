@@ -57,6 +57,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       .then(async () => {
         if (route.params.login) {
           setIsLoggedIn(true)
+          setInCompletedSession(null)
         } else {
           setInCompletedSession('SIGN_UP_NAME_SCREEN')
           navigation.navigate('SIGN_UP_NAME_SCREEN')
