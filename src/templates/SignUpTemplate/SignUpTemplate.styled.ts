@@ -4,6 +4,7 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { Text, IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import { typography } from "../../theme/typography";
 
 
 export const ICON_OFFSET = SCREEN_WIDTH * 0.05
@@ -43,11 +44,12 @@ export const SignUpTemplateTitle = styled(Text)`
 `
 
 export const SignUpTemplateSubText = styled(Text)`
-  margin-top: ${SCREEN_HEIGHT * 0.01}px;
-  margin-bottom: ${() => (IS_BIG_SCREEN ? 8 : 4)}%;
-  font-size: ${() => (IS_BIG_SCREEN ? 14 : 12)}px;
+  margin-top: ${SCREEN_HEIGHT * 0.02}px;
+  font-size: ${() => (IS_BIG_SCREEN ? 15 : 13)}px;
   color: gray;
-  width: ${SCREEN_WIDTH * 0.7}px;
+  font-family: ${typography.nats};
+  line-height: 22px;
+  width: ${SCREEN_WIDTH * 0.65}px;
 `
 
 export const SignUpTemplateIcon = styled.TouchableOpacity`
