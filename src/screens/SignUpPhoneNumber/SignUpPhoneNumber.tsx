@@ -43,6 +43,7 @@ const SignUpPhoneNumberScreen = ({
   return (
     <SignUpTemplate
       title="What’s your phone number?"
+      subtext="We'll send you a text with a verification code to make sure you're real. Message and data rates may apply."
       disabled={phone.length < 12}
       loading={loadingOTP}
       onNextPress={handleNextPress}>

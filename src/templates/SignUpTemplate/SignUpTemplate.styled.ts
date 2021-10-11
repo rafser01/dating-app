@@ -42,6 +42,14 @@ export const SignUpTemplateTitle = styled(Text)`
   font-size: ${() => (IS_BIG_SCREEN ? 34 : 28)}px;
 `
 
+export const SignUpTemplateSubText = styled(Text)`
+  margin-top: ${SCREEN_HEIGHT * 0.01}px;
+  margin-bottom: ${() => (IS_BIG_SCREEN ? 8 : 4)}%;
+  font-size: ${() => (IS_BIG_SCREEN ? 14 : 12)}px;
+  color: gray;
+  width: ${SCREEN_WIDTH * 0.7}px;
+`
+
 export const SignUpTemplateIcon = styled.TouchableOpacity`
   background-color: ${({ theme, disabled }) =>
     disabled ? theme.colors.disabled : theme.colors.accent};

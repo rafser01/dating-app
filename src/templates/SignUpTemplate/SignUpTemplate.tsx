@@ -12,6 +12,7 @@ import {
   SignUpTemplateContent,
   SignUpTemplateIcon,
   SignUpTemplateTitle,
+  SignUpTemplateSubText,
   SignUpTemplateCloseIcon,
 } from './SignUpTemplate.styled'
 
@@ -22,6 +23,7 @@ const SignUpTemplate = ({
   loading = false,
   closeIcon = true,
   title,
+  subtext,
 }: SignUpTemplateProps) => {
   const [inputPadding, setInputPadding] = useState(0)
   const navigation = useNavigation()
@@ -47,6 +49,7 @@ const SignUpTemplate = ({
           {closeIcon && <SignUpTemplateCloseIcon onPress={navigation.goBack} />}
           <SignUpTemplateTitle>{title}</SignUpTemplateTitle>
           {children}
+          <SignUpTemplateSubText>{subtext}</SignUpTemplateSubText>
         </SignUpTemplateContent>
         <SignUpTemplateIcon
           disabled={disabled}

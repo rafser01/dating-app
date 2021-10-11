@@ -5,6 +5,7 @@ export type SignUpTemplateProps = {
   disabled?: boolean
   onNextPress?: () => void
   title?: string
+  subtext?: string
   loading?: boolean
   closeIcon?: boolean
 }
