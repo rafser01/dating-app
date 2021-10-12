@@ -1,0 +1,27 @@
+/* gather */
+
+position: absolute;
+width: 583px;
+height: 176px;
+left: 122px;
+top: 629px;
+
+font-family: NATS;
+font-style: normal;
+font-weight: normal;
+font-size: 150px;
+line-height: 317px;
+text-align: center;
+letter-spacing: -1.07143px;
+
+color: #FFFFFF;
+
+/* output-onlinepngtools 3 */
+
+position: absolute;
+width: 171px;
+height: 179px;
+left: 330px;
+top: 514px;
+
+background: url(output-onlinepngtools.png);

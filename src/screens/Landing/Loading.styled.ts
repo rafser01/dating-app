@@ -5,18 +5,22 @@ import styled from "styled-components/native";
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../../constants/layout";
 import { typography } from "../../theme/typography";
 
-export const LandingContainer = styled.ImageBackground`
+export const LandingContainer = styled(View)`
   flex: 1;
 `
 export const LandingSafeArea = styled(SafeAreaView)`
   flex: 1;
+  background-color: #842BD7;
 `
 export const LandingTitle = styled(Title)`
-  margin-top: ${SCREEN_HEIGHT * 0.12}px;
-  font-family: ${typography.aclonica};
-  line-height: 65px;
-  font-size: 55px;
+  font-family: ${typography.nats};
+  bottom: ${SCREEN_HEIGHT * 0.5}px;
+  position: absolute;
+  line-height: 100px;
+  font-size: 65px;
   text-align: center;
+  align-self: center;
+  color: white;
 `
 
 export const LandingSubTitle = styled(Text)`
@@ -28,8 +32,9 @@ export const LandingSubTitle = styled(Text)`
 export const LandingActions = styled(View)`
   margin-top: auto;
   padding-horizontal: ${SCREEN_WIDTH * 0.125}px;
-  margin-bottom: ${SCREEN_HEIGHT * 0.035}px;
+  margin-bottom: ${SCREEN_HEIGHT * 0.125}px;
 `
+
 
 export const LandingPolicy = styled(Text)<{ underline?: boolean }>`
   color: white;

@@ -21,4 +21,5 @@ export type TextProps = RNTextProps & {
   color?: Colors | string
   align?: 'left' | 'center' | 'right'
   font?: Fonts
+  isPrimary: Boolean,
 }

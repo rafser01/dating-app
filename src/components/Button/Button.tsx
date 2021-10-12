@@ -9,14 +9,15 @@ const Button = ({
   variant = 'contained',
   children,
   textProps,
-  color = 'primary',
+  isPrimary,
+  color = 'white',
   ...props
 }: ButtonProps) => {
   const content = tx ? translate(tx) : children ? children : text
 
   return (
     <ButtonContainer color={color} variant={variant} {...props}>
-      <ButtonText {...textProps}>{content}</ButtonText>
+      <ButtonText {...textProps} isPrimary={isPrimary}>{content}</ButtonText>
     </ButtonContainer>
   )
 }

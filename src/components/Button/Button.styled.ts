@@ -8,7 +8,10 @@ import Text from "../Text";
 
 type ContainerProps = {
   variant: ButtonVariant,
-  color: Colors | string
+  color: Colors | string,
+}
+type TextColorProps = {
+  isPrimary: Boolean,
 }
 
 const containedStyle = css<ContainerProps>`
@@ -34,9 +37,9 @@ export const ButtonContainer = styled.TouchableOpacity<ContainerProps>`
   ${({ variant }) => containerStyles[variant]};
 `
 
-export const ButtonText = styled(Text).attrs((props ) => ({
+export const ButtonText = styled(Text).attrs((props) => ({
   size: 16,
   ...props
-}))`
-  color: white;
+}))<TextColorProps>`
+  color: ${({ isPrimary }) => isPrimary ? "#842BD7" : "white"};
 `
