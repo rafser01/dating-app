@@ -6,9 +6,11 @@ import DateTimePicker from '@react-native-community/datetimepicker'
 import getAge from '../../utils/get-age'
 import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
+import { useAuthContext } from '../../contexts/auth'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
+  const { setInCompletedSession } = useAuthContext()
   const [birthdate, setBirthdate] = useState(new Date())
   const [age, setAge] = useState(0)
 
@@ -26,7 +28,8 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
     updateUserProfile({
       birth_date: iso8601,
     })
-      .then(() => {
+      .then(async () => {
+        setInCompletedSession('SIGN_UP_LOCATION_SCREEN')
         navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'auth' })
       })
       .catch(err => {

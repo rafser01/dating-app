@@ -66,8 +66,13 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
     useUserQuoteContext()
 
   useEffect(() => {
-    if (userQuotes.length === 0 && user) {
-      getUserQuotes(user?.id)
+    if (user) {
+      if (userQuotes.length === 0) {
+        getUserQuotes(user.id)
+      }
+      if (userImages.length === 0) {
+        getUserImages(user.id)
+      }
     }
   }, [])
 
@@ -204,11 +209,13 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
             }}>
             My Answers
           </Text>
-          <ProfileAnswers
-            showRequired={false}
-            initialQuotes={userQuotes}
-            onUserQuotesChange={setUserQuotesToUpdate}
-          />
+          {userQuotes.length > 0 && (
+            <ProfileAnswers
+              showRequired={false}
+              initialQuotes={userQuotes}
+              onUserQuotesChange={setUserQuotesToUpdate}
+            />
+          )}
         </Content>
       </ScrollView>
     </SafeAreaView>

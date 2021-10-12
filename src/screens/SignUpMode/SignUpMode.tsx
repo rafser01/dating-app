@@ -1,21 +1,7 @@
 import React from 'react'
 import { useState } from 'react'
-import { View } from 'react-native'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import { IconButton } from 'react-native-paper'
-// import { SignUpModeProps } from './SignUpMode.props'
-import {
-  SignUpModeContainer,
-  SignUpModeSubtitle,
-  SignUpModeOptionContainer,
-  SignUpModeOption,
-  SignUpModeOptionTitle,
-  SignUpModeOptionText,
-  SignUpModeOptionCheck,
-  SignUpModeOptionTexts,
-} from './SignUpMode.style'
-import { theme } from '../../theme'
 import { useUserContext } from '../../contexts/user'
 import { MatchOption } from '../../types/api/match-option'
 import messageHandler from '../../utils/message-handler'
@@ -23,14 +9,15 @@ import SelectMode from '../../components/SelectMode'
 
 const SignUpModeScreen = () => {
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
-  const { setIsLoggedIn } = useAuthContext()
+  const { setIsLoggedIn, setInCompletedSession } = useAuthContext()
   const [option, setOption] = useState<MatchOption>()
 
   const handleLogin = () => {
     updateUserProfile({
       match_mode: option,
     })
-      .then(() => {
+      .then(async () => {
+        setInCompletedSession(null)
         setIsLoggedIn(true)
       })
       .catch(err => {

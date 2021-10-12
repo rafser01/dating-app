@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React, { useEffect } from 'react'
 import {
   NavigationContainer,
   NavigationContainerRef,
@@ -17,16 +17,30 @@ export type RootParamList = {
 const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
-  const { isLoggedIn } = useAuthContext()
+  const { isLoggedIn, isInCompleted } = useAuthContext()
 
-  // if (loading) return null
+  const handleNavigator = (): boolean => {
+    if (isInCompleted && !isLoggedIn) {
+      return true
+    }
+    if (isInCompleted && isLoggedIn) {
+      return true
+    }
+    if (!isInCompleted && isLoggedIn) {
+      return false
+    }
+    if (!isInCompleted && !isLoggedIn) {
+      return true
+    }
+    return false
+  }
   return (
     <Stack.Navigator
       initialRouteName="AUTH_NAVIGATOR"
       screenOptions={{
         gestureEnabled: true,
       }}>
-      {!isLoggedIn ? (
+      {handleNavigator() ? (
         <Stack.Screen
           name="AUTH_NAVIGATOR"
           component={AuthNavigator}

@@ -13,10 +13,12 @@ import { PermissionHandler } from '../../utils/permission-handler'
 import { useUserContext } from '../../contexts/user/user.context'
 import { ActivityIndicator } from 'react-native'
 import { palette } from '../../theme'
+import { useAuthContext } from '../../contexts/auth'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
-  const { from } = route.params
+  const from = route.params ? route.params.from : 'auth'
   const [loading, setLoading] = useState<boolean>(false)
+  const { setInCompletedSession } = useAuthContext()
   const [settingsLocation, setSettingsLocation] = useState<boolean>(false)
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(false)
   const {
@@ -68,6 +70,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
         location: userLocation,
       })
       if (from === 'auth') {
+        setInCompletedSession('SIGN_UP_GENDER_SCREEN')
         navigation.navigate('SIGN_UP_GENDER_SCREEN')
       }
       if (from === 'settings') {

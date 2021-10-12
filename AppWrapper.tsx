@@ -24,9 +24,9 @@ type Props = {
 
 const AppWrapper = ({ children }: Props) => {
   const { top } = useSafeAreaInsets()
-  const { isLoggedIn, getMe } = useAuthContext()
-  const { getUserImages } = useUserImageContext()
-  const { getUserQuotes } = useUserQuoteContext()
+  const { isLoggedIn, getMe, getAuthStatus, user } = useAuthContext()
+  const { getUserImages, usersImages } = useUserImageContext()
+  const { getUserQuotes, usersQuotes } = useUserQuoteContext()
   const { getPrompts } = usePromptContext()
   const [appIsReady, setAppIsReady] = useState(false)
   const [fontsLoaded] = useFonts({
@@ -43,6 +43,7 @@ const AppWrapper = ({ children }: Props) => {
     getUserQuotes()
     getPrompts()
     getMe()
+    getAuthStatus()
   }, [])
 
   useEffect(() => {

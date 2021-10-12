@@ -1,5 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
+import { useAuthContext } from '../../contexts/auth'
 import { useUserContext } from '../../contexts/user/user.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import messageHandler from '../../utils/message-handler'
@@ -14,6 +15,7 @@ import {
 
 const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const [disabled, setDisabled] = useState(false)
+  const { setInCompletedSession } = useAuthContext()
   const [selectedGender, setSelectedGender] = useState<'MALE' | 'FEMALE'>()
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
 
@@ -21,7 +23,8 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
     await updateUserProfile({
       gender: selectedGender,
     })
-      .then(() => {
+      .then(async () => {
+        setInCompletedSession('SIGN_UP_PHOTOS_SCREEN')
         navigation.navigate('SIGN_UP_PHOTOS_SCREEN')
       })
       .catch((err: { message: string }) => {

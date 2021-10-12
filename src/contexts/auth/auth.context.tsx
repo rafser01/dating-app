@@ -4,7 +4,11 @@ import { User } from '../../models/user.model'
 import { AuthContextType, AuthProviderProps } from './auth.types'
 import { axios } from '../../api/axios'
 import { storage } from '../../utils/storage'
-import { USER_STORAGE, TOKEN_STORAGE } from '../../constants/storage'
+import {
+  USER_STORAGE,
+  TOKEN_STORAGE,
+  SIGN_UP_STEP_STORAGE,
+} from '../../constants/storage'
 import authService, { RegisterUserOrLoginRequest } from '../../api/auth'
 import { useHttp } from '../../hooks/use-http/use-http'
 import { createGenericContext } from '../../utils/create-generic-context'
@@ -16,7 +20,8 @@ const [useAuthContext, AuthContextProvider] =
   createGenericContext<AuthContextType>()
 
 const AuthProvider = ({ children }: AuthProviderProps) => {
-  const { updateUserLocationName } = useUserContext()
+  const { updateUserLocationName, validateUserProfile } = useUserContext()
+  const [isInCompleted, setIsInCompleted] = useState<string | null>(null)
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
   const [user, setUser] = useState<User | null>(null)
   const [accessToken, setAccessToken] = useState<string | null>(null)
@@ -48,6 +53,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     setUser(user)
     user.location && updateUserLocationName(user.location)
     setIsLoggedIn(true)
+    validateUserProfile()
   }
 
   const getMe = async () => {
@@ -76,19 +82,37 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     await storage.clear()
   }
 
+  const setInCompletedSession = async (path: string | null) => {
+    setIsInCompleted(path)
+    if (path) {
+      await storage.setString(SIGN_UP_STEP_STORAGE, path)
+    } else {
+      await storage.remove(SIGN_UP_STEP_STORAGE)
+    }
+  }
+
+  const getAuthStatus = async () => {
+    await storage
+      .getString(SIGN_UP_STEP_STORAGE)
+      .then(res => setInCompletedSession(res))
+  }
+
   return (
     <AuthContextProvider
       value={{
-        createOTP,
-        registerUserOrLogin,
-        getMe,
         loadingOTP,
         isLoggedIn,
         loadingLogIn,
-        logout,
         user,
-        setIsLoggedIn,
+        isInCompleted,
         accessToken,
+        createOTP,
+        registerUserOrLogin,
+        getMe,
+        logout,
+        getAuthStatus,
+        setInCompletedSession,
+        setIsLoggedIn,
       }}>
       {children}
     </AuthContextProvider>
