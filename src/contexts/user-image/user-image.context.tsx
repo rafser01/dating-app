@@ -54,10 +54,8 @@ const UserImageContext = ({ children }: ImageUploadProviderProps) => {
           file: image.uri,
         })
         await updateUserImage({ ...body, visible: true })
-        await getUserImages()
-        logger.info(`Image-${image.orderIndex}`, 'uploaded')
       } catch (err) {
-        logger.info(`Image-${image.orderIndex}`, 'failed to upload')
+        logger.info(`Image-${image.orderIndex}`, 'failed to upload: ', err)
       }
     })
 

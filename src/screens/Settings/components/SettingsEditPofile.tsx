@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { SafeAreaView } from 'react-native'
 import Text from '../../../components/Text'
 import { theme } from '../../../theme'
@@ -47,8 +47,6 @@ interface Props {
 const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
   const { user } = useAuthContext()
   const [showMessageInValid, setShowMessageInValid] = useState<boolean>(false)
-  const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
-  const [photosToRemove, setPhotosToRemove] = useState<UploadImageType[]>([])
   const {
     uploadImages,
     updateUserImage,
@@ -57,13 +55,15 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
     userImagesLoading,
     updateUserImageLoading,
   } = useUserImageContext()
-  const userImages = useUserImages(user?.id)
   const [userQuotesToUpdate, setUserQuotesToUpdate] = useState<
     UpsertUserQuoteRequest[]
   >([])
   const userQuotes = useUserQuotes(user?.id)
   const { upsertUserQuotes, loadingUpsertUserQuotes, getUserQuotes } =
     useUserQuoteContext()
+  const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
+  const [photosToRemove, setPhotosToRemove] = useState<UploadImageType[]>([])
+  const userImages = useUserImages(user!.id)
 
   useEffect(() => {
     if (user) {
@@ -80,29 +80,31 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
     validateRequired()
   }, [photosToUpload, userQuotes])
 
+  const hidePhotos = useCallback(async () => {
+    if (photosToRemove.length > 0) {
+      const photosToHide = photosToRemove.filter(photos => !photos.visible)
+      const promises = photosToHide.map(async photo =>
+        updateUserImage({
+          content_type: `image/com/${photo.uri.split('.com/')[1]}`,
+          order_index: photo.orderIndex.toString(),
+          visible: false,
+        })
+      )
+      await Promise.all(promises)
+    }
+  }, [photosToRemove])
+
   const handleDone = async () => {
     validateRequired()
     if (photosToUpload.length >= REQUIRED_PHOTOS_QUANTITY) {
-      if (photosToRemove.length > 0 && user) {
-        const photosToHide = photosToRemove.filter(photos => !photos.visible)
-        photosToHide.forEach(async photo => {
-          await updateUserImage({
-            content_type: `image/com/${photo.uri.split('.com/')[1]}`,
-            order_index: photo.orderIndex.toString(),
-            visible: false,
-          })
-        })
-        await getUserImages(user.id)
-      }
+      await hidePhotos()
       const photos = photosToUpload.filter(photo => !photo.remote)
-      await uploadImages(
-        photosToUpload.length !== userImages.length ? photosToUpload : photos
-      )
+      await uploadImages(photos)
+      await getUserImages(user!.id)
     }
     if (userQuotesToUpdate.length === REQUIRED_ANSWERS_QUANTITY) {
-      await upsertUserQuotes(userQuotesToUpdate).then(() =>
-        getUserQuotes(user?.id)
-      )
+      await upsertUserQuotes(userQuotesToUpdate)
+      getUserQuotes(user!.id)
     }
     onDone()
   }
@@ -120,6 +122,8 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
       }, 5000)
     }
   }
+
+  console.log({ userImages })
 
   return (
     <SafeAreaView>

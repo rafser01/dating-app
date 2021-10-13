@@ -23,20 +23,17 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
   const [mode, setMode] = useState<MatchOption | null | undefined>(
     (user && user.match_mode) || null
   )
-  const [showModalEditProfile, setShowModalEditProfile] =
+  const [editProfileModalOpen, setEditProfileModalOpen] =
     useState<boolean>(false)
-  const [showModalMode, setShowModalMode] = useState<boolean>(false)
-  const [showModalAccount, setShowModalAccount] = useState<boolean>(false)
-
-  const handleMode = () => setShowModalMode(preValue => !preValue)
-  const handleEdit = () => setShowModalEditProfile(preValue => !preValue)
-  const handleSetting = () => {
-    setShowModalAccount(!showModalAccount)
-  }
+  const [modeModalOpen, setModeModalOpen] = useState<boolean>(false)
+  const [accountModalOpen, setAccountModalOpen] = useState<boolean>(false)
+  const toggleEditProfileModal = () => setEditProfileModalOpen(open => !open)
+  const toggleModeModal = () => setModeModalOpen(open => !open)
+  const toggleAccountModal = () => setAccountModalOpen(open => !open)
 
   const handleDoneMode = (updateMode: MatchOption) => {
     setMode(updateMode)
-    handleMode()
+    toggleModeModal()
   }
 
   const toCapitalizeFirstLetter = (mode: string): string => {
@@ -57,7 +54,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
 
   return (
     <SettingsContainer>
-      <SettingsContainerItem onPress={handleMode}>
+      <SettingsContainerItem onPress={toggleModeModal}>
         <Text size={22}>Mode</Text>
         <View style={{ flexDirection: 'row' }}>
           <Text size={18} style={{ color: '#ababab', fontWeight: 'bold' }}>
@@ -74,11 +71,11 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           />
         </View>
       </SettingsContainerItem>
-      <SettingsContainerItem onPress={handleEdit}>
+      <SettingsContainerItem onPress={toggleEditProfileModal}>
         <Text size={22}>Edit Profile</Text>
         <SettingsContainerItemIcon source={EditIcon} />
       </SettingsContainerItem>
-      <SettingsContainerItem onPress={handleSetting}>
+      <SettingsContainerItem onPress={toggleAccountModal}>
         <Text size={22}>Account</Text>
         <SettingsContainerItemIcon source={SettingIcon} />
       </SettingsContainerItem>
@@ -105,20 +102,22 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
       <Modal
         animationType="slide"
         transparent={false}
-        visible={showModalEditProfile}>
-        <SettingsEditPofile onDone={handleEdit} onCancel={handleEdit} />
+        visible={editProfileModalOpen}>
+        <SettingsEditPofile
+          onDone={toggleEditProfileModal}
+          onCancel={toggleEditProfileModal}
+        />
       </Modal>
-      <Modal animationType="slide" transparent={false} visible={showModalMode}>
+      <Modal animationType="slide" transparent={false} visible={modeModalOpen}>
         <SettingsMode
           value={mode}
           onDone={handleDoneMode}
-          onCancel={handleMode}
+          onCancel={toggleModeModal}
         />
       </Modal>
-
       <AccountModal
-        visible={showModalAccount}
-        onRequestClose={() => setShowModalAccount(false)}
+        visible={accountModalOpen}
+        onRequestClose={() => setAccountModalOpen(false)}
       />
     </SettingsContainer>
   )
