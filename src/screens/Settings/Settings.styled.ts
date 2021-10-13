@@ -8,12 +8,49 @@ export const SettingsContainer = styled.View`
 export const SettingsContainerItem = styled.TouchableOpacity`
     flex-direction: row;
     justify-content: space-between;
-    border-bottom-width: 2px;
+    border-bottom-width: 1px;
     border-color: ${({theme}) => theme.colors.divider};
     padding: 10px 0px;
     align-items: center;
 `
+export const SettingsContainerUserItem = styled.TouchableOpacity`
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom-width: 1px;
+    margin-bottom: 20px;
+    border-color: ${({theme}) => theme.colors.divider};
+    padding: 10px 0px;
+    align-items: center;
+`
+export const SettingsUserContainer = styled.View`
+    background-color: #842BD7;
+    width: 140px;
+    height: 140px;
+    border-radius: 70px;
+    justify-content: center;
+    align-content: center;
+`
+export const SettingsUserImageContainer = styled.Image`
+    border-width: 5px;
+    border-color: white;
+    width: 130px;
+    height: 130px;
+    border-radius: 70px;
+    align-self: center;
+`
+export const SettingsUserNameContainer = styled.View`
+    width: 80px;
+    height: 80px;
+    border-radius: 40px;
+    background-color: white;
+    position: relative;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-top: -40;
+    margin-bottom: -40;
 
+`
 export const SettingsContainerItemIcon = styled.Image`
     width: 20px;
     height: 20px;

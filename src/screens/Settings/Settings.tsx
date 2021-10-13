@@ -1,10 +1,13 @@
 import React, { useState } from 'react'
 import { Modal, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 import {
   SettingsContainer,
   SettingsContainerItem,
+  SettingsContainerUserItem,
   SettingsContainerItemIcon,
+  SettingsUserContainer,
+  SettingsUserImageContainer,
+  SettingsUserNameContainer,
 } from './Settings.styled'
 import Text from '../../components/Text'
 import EditIcon from '../../assets/icons/edit.png'
@@ -20,11 +23,13 @@ import { SettingsProps } from '.'
 import { useUserContext } from '../../contexts/user'
 import WebViewFormModal from '../../components/WebViewFormModal'
 import { HELP_URL } from '../../constants/urls'
+import { typography } from '../../theme/typography'
+import PreferenceModal from '../../components/PreferenceModal'
+import dummyImage from '../../assets/images/group.png'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { user } = useAuthContext()
   const { userLocation } = useUserContext()
-  const goto = useNavigation()
   const [mode, setMode] = useState<MatchOption | null | undefined>(
     (user && user.match_mode) || null
   )
@@ -33,6 +38,13 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
   const [showModalMode, setShowModalMode] = useState<boolean>(false)
   const [showModalAccount, setShowModalAccount] = useState<boolean>(false)
   const [showHelpForm, setShowHelpForm] = useState(false)
+
+  const {
+    getUserPreference,
+    userPreference,
+    showPreferenceModal,
+    setShowModal,
+  } = useUserContext()
 
   const handleMode = () => setShowModalMode(preValue => !preValue)
   const handleEdit = () => setShowModalEditProfile(preValue => !preValue)
@@ -63,17 +75,48 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
 
   return (
     <SettingsContainer>
-      <WebViewFormModal
-        url={HELP_URL}
-        visible={showHelpForm}
-        onRequestClose={() => {
-          setShowHelpForm(false)
-        }}
-      />
+      <SettingsContainerUserItem onPress={handleEdit}>
+        <SettingsUserContainer>
+          <SettingsUserImageContainer source={dummyImage} />
+        </SettingsUserContainer>
+        <SettingsUserNameContainer>
+          <SettingsContainerItemIcon
+            source={EditIcon}
+            style={{
+              width: 12,
+              height: 12,
+            }}
+          />
+          <Text
+            align="center"
+            size={18}
+            style={{
+              fontFamily: `${typography.nats}`,
+              width: 35,
+              lineHeight: 25,
+              marginBottom: 0,
+            }}>
+            {user?.name || 'Eric'}
+          </Text>
+        </SettingsUserNameContainer>
+      </SettingsContainerUserItem>
       <SettingsContainerItem onPress={handleMode}>
-        <Text size={22}>Mode</Text>
-        <View style={{ flexDirection: 'row' }}>
-          <Text size={18} style={{ color: '#ababab', fontWeight: 'bold' }}>
+        <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
+          Mode
+        </Text>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}>
+          <Text
+            size={18}
+            style={{
+              color: '#ababab',
+              fontWeight: 'bold',
+              fontFamily: `${typography.nats}`,
+            }}>
             {mode ? toCapitalizeFirstLetter(mode) : 'Select Mode'}
           </Text>
           <SettingsContainerItemIcon
@@ -81,31 +124,44 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             style={{
               width: 16,
               height: 16,
-              marginTop: 7,
               tintColor: '#ababab',
             }}
           />
         </View>
       </SettingsContainerItem>
-      <SettingsContainerItem onPress={handleEdit}>
-        <Text size={22}>Edit Profile</Text>
+      <SettingsContainerItem onPress={() => setShowModal(true)}>
+        <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
+          Preferences
+        </Text>
         <SettingsContainerItemIcon source={EditIcon} />
       </SettingsContainerItem>
       <SettingsContainerItem onPress={handleSetting}>
-        <Text size={22}>Account</Text>
+        <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
+          Account
+        </Text>
         <SettingsContainerItemIcon source={SettingIcon} />
       </SettingsContainerItem>
       <SettingsContainerItem onPress={() => setShowHelpForm(true)}>
-        <Text size={22}>Help</Text>
+        <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
+          Help
+        </Text>
         <SettingsContainerItemIcon source={HelpIcon} />
       </SettingsContainerItem>
       <SettingsContainerItem
         onPress={() =>
           navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'settings' })
         }>
-        <Text size={22}>Location</Text>
+        <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
+          Location
+        </Text>
         <View style={{ flexDirection: 'row' }}>
-          <Text size={18} style={{ color: '#ababab', fontWeight: 'bold' }}>
+          <Text
+            size={18}
+            style={{
+              color: '#ababab',
+              fontWeight: 'bold',
+              fontFamily: `${typography.nats}`,
+            }}>
             {toCapitalizeFirstLetter(showLocationName())}
           </Text>
           <SettingsContainerItemIcon
@@ -137,6 +193,20 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
       <AccountModal
         visible={showModalAccount}
         onRequestClose={() => setShowModalAccount(false)}
+      />
+      <WebViewFormModal
+        url={HELP_URL}
+        visible={showHelpForm}
+        onRequestClose={() => {
+          setShowHelpForm(false)
+        }}
+      />
+      <PreferenceModal
+        userPreference={userPreference}
+        visible={showPreferenceModal}
+        onHandleModal={() => {
+          setShowModal(!showPreferenceModal)
+        }}
       />
     </SettingsContainer>
   )

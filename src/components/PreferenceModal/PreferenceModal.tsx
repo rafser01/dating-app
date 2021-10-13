@@ -50,7 +50,7 @@ const PreferenceModal = ({
   const [modalChange, setModalChange] = useState<boolean>(false)
   const [multiSliderValue, setMultiSliderValue] = useState<number[]>([24, 28])
   const [minAge, setMinAge] = useState<number>(18)
-  const [maxAge, setMaxAge] = useState<number>(40)
+  const [maxAge, setMaxAge] = useState<number>(100)
   const [distance, setDistance] = useState(25)
 
   const { user } = useAuthContext()
