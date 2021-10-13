@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Modal, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import {
   SettingsContainer,
   SettingsContainerItem,
@@ -11,15 +12,19 @@ import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 import SettingsEditPofile from './components/SettingsEditPofile'
 import AccountModal from '../../components/AccountModal'
 import SettingIcon from '../../assets/icons/settings.png'
+import HelpIcon from '../../assets/icons/help.png'
 import SettingsMode from './components/SettingsMode'
 import { useAuthContext } from '../../contexts/auth'
 import { MatchOption } from '../../types/api/match-option'
 import { SettingsProps } from '.'
 import { useUserContext } from '../../contexts/user'
+import WebViewFormModal from '../../components/WebViewFormModal'
+import { HELP_URL } from '../../constants/urls'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { user } = useAuthContext()
   const { userLocation } = useUserContext()
+  const goto = useNavigation()
   const [mode, setMode] = useState<MatchOption | null | undefined>(
     (user && user.match_mode) || null
   )
@@ -27,6 +32,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     useState<boolean>(false)
   const [showModalMode, setShowModalMode] = useState<boolean>(false)
   const [showModalAccount, setShowModalAccount] = useState<boolean>(false)
+  const [showHelpForm, setShowHelpForm] = useState(false)
 
   const handleMode = () => setShowModalMode(preValue => !preValue)
   const handleEdit = () => setShowModalEditProfile(preValue => !preValue)
@@ -57,6 +63,13 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
 
   return (
     <SettingsContainer>
+      <WebViewFormModal
+        url={HELP_URL}
+        visible={showHelpForm}
+        onRequestClose={() => {
+          setShowHelpForm(false)
+        }}
+      />
       <SettingsContainerItem onPress={handleMode}>
         <Text size={22}>Mode</Text>
         <View style={{ flexDirection: 'row' }}>
@@ -82,6 +95,10 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
         <Text size={22}>Account</Text>
         <SettingsContainerItemIcon source={SettingIcon} />
       </SettingsContainerItem>
+      <SettingsContainerItem onPress={() => setShowHelpForm(true)}>
+        <Text size={22}>Help</Text>
+        <SettingsContainerItemIcon source={HelpIcon} />
+      </SettingsContainerItem>
       <SettingsContainerItem
         onPress={() =>
           navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'settings' })
@@ -102,6 +119,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           />
         </View>
       </SettingsContainerItem>
+
       <Modal
         animationType="slide"
         transparent={false}
