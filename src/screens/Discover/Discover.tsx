@@ -56,37 +56,73 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   } = useRecommendationContext()
 
   const { upsertGrade } = useGradeContext()
+
   useEffect(() => {
-    if (user) {
-      const { latitude, longitude } = user
-      if (!latitude && !longitude) {
-        setIsLocationEnabled(false)
+    const refetchData = navigation.addListener('focus', async () => {
+      if (user) {
+        const { latitude, longitude } = user
+        if (!latitude && !longitude) {
+          setIsLocationEnabled(false)
+        } else {
+          setIsLocationEnabled(true)
+        }
       } else {
-        setIsLocationEnabled(true)
+        (async () => {
+          setIsLocationEnabled(
+            await PermissionHandler.requestLocationPermission()
+          )
+        })()
       }
-    } else {
       (async () => {
-        setIsLocationEnabled(
-          await PermissionHandler.requestLocationPermission()
-        )
+        if (!userPreference) {
+          await getUserPreference()
+        }
       })()
-    }
-    (async () => {
-      if (!userPreference) {
-        await getUserPreference()
-      }
-    })()
-    ;(async () => {
-      if (!userRecommendations) {
-        await getUserRecommendations()
-      }
-    })()
-    if (!conversations || conversations.length === 0) {
-      (async () => {
-        await getConversations()
+      ;(async () => {
+        if (!userRecommendations) {
+          await getUserRecommendations()
+        }
       })()
-    }
-  }, [])
+      if (!conversations || conversations.length === 0) {
+        (async () => {
+          await getConversations()
+        })()
+      }
+    })
+    return refetchData
+  }, [navigation])
+
+  // useEffect(() => {
+  //   if (user) {
+  //     const { latitude, longitude } = user
+  //     if (!latitude && !longitude) {
+  //       setIsLocationEnabled(false)
+  //     } else {
+  //       setIsLocationEnabled(true)
+  //     }
+  //   } else {
+  //     (async () => {
+  //       setIsLocationEnabled(
+  //         await PermissionHandler.requestLocationPermission()
+  //       )
+  //     })()
+  //   }
+  //   (async () => {
+  //     if (!userPreference) {
+  //       await getUserPreference()
+  //     }
+  //   })()
+  //   ;(async () => {
+  //     if (!userRecommendations) {
+  //       await getUserRecommendations()
+  //     }
+  //   })()
+  //   if (!conversations || conversations.length === 0) {
+  //     (async () => {
+  //       await getConversations()
+  //     })()
+  //   }
+  // }, [])
 
   const handlePreferencesPopup = () => {
     setShowModal(!showPreferenceModal)
