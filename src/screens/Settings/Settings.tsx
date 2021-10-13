@@ -21,7 +21,7 @@ import { useAuthContext } from '../../contexts/auth'
 import { MatchOption } from '../../types/api/match-option'
 import { SettingsProps } from '.'
 import { useUserContext } from '../../contexts/user'
-import WebViewFormModal from '../../components/WebViewFormModal'
+import WebViewModal from '../../components/WebViewModal'
 import { HELP_URL } from '../../constants/urls'
 import { typography } from '../../theme/typography'
 import PreferenceModal from '../../components/PreferenceModal'
@@ -194,8 +194,8 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
         visible={showModalAccount}
         onRequestClose={() => setShowModalAccount(false)}
       />
-      <WebViewFormModal
-        url={HELP_URL}
+      <WebViewModal
+        uri={HELP_URL}
         visible={showHelpForm}
         onRequestClose={() => {
           setShowHelpForm(false)
