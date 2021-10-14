@@ -8,6 +8,7 @@ import { typography } from "../../theme/typography";
 export const LandingContainer = styled(View)`
   flex: 1;
 `
+
 export const LandingSafeArea = styled(SafeAreaView)`
   flex: 1;
   background-color: #842BD7;
