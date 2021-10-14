@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Modal, View } from 'react-native'
 import {
   SettingsContainer,
@@ -10,12 +10,13 @@ import {
   SettingsUserNameContainer,
 } from './Settings.styled'
 import Text from '../../components/Text'
-import EditIcon from '../../assets/icons/edit.png'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 import SettingsEditPofile from './components/SettingsEditPofile'
 import AccountModal from '../../components/AccountModal'
 import SettingIcon from '../../assets/icons/settings.png'
-import HelpIcon from '../../assets/icons/help.png'
+import PenIcon from '../../assets/icons/pen.png'
+import HandIcon from '../../assets/icons/hand-wave.png'
+import PreferenceIcon from '../../assets/icons/preference.png'
 import SettingsMode from './components/SettingsMode'
 import { useAuthContext } from '../../contexts/auth'
 import { MatchOption } from '../../types/api/match-option'
@@ -23,13 +24,17 @@ import { SettingsProps } from '.'
 import { useUserContext } from '../../contexts/user'
 import WebViewModal from '../../components/WebViewModal'
 import { HELP_URL } from '../../constants/urls'
-import { typography } from '../../theme/typography'
+import { typography } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
 import dummyImage from '../../assets/images/group.png'
+import { useUserImageContext, useUserImages } from '../../contexts/user-image'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { user } = useAuthContext()
   const { userLocation } = useUserContext()
+  const { getUserImages } = useUserImageContext()
+  const userImages = useUserImages(user?.id)
+  const { userPreference, showPreferenceModal, setShowModal } = useUserContext()
   const [mode, setMode] = useState<MatchOption | null | undefined>(
     (user && user.match_mode) || null
   )
@@ -38,13 +43,15 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
   const [showModalMode, setShowModalMode] = useState<boolean>(false)
   const [showModalAccount, setShowModalAccount] = useState<boolean>(false)
   const [showHelpForm, setShowHelpForm] = useState(false)
+  const [userImage, setUserImage] = useState(userImages[0]?.url)
 
-  const {
-    getUserPreference,
-    userPreference,
-    showPreferenceModal,
-    setShowModal,
-  } = useUserContext()
+  useEffect(() => {
+    if (userImages.length === 0) {
+      getUserImages(user?.id)
+    } else if (userImages.length > 0) {
+      setUserImage(userImages[0]?.url)
+    }
+  }, [])
 
   const handleMode = () => setShowModalMode(preValue => !preValue)
   const handleEdit = () => setShowModalEditProfile(preValue => !preValue)
@@ -77,14 +84,18 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     <SettingsContainer>
       <SettingsContainerUserItem onPress={handleEdit}>
         <SettingsUserContainer>
-          <SettingsUserImageContainer source={dummyImage} />
+          {userImage ? (
+            <SettingsUserImageContainer source={{ uri: userImage }} />
+          ) : (
+            <SettingsUserImageContainer source={dummyImage} />
+          )}
         </SettingsUserContainer>
-        <SettingsUserNameContainer>
+        <SettingsUserNameContainer onPress={handleEdit}>
           <SettingsContainerItemIcon
-            source={EditIcon}
+            source={PenIcon}
             style={{
-              width: 12,
-              height: 12,
+              width: 16,
+              height: 16,
             }}
           />
           <Text
@@ -96,7 +107,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
               lineHeight: 25,
               marginBottom: 0,
             }}>
-            {user?.name || 'Eric'}
+            {user?.first_name || 'Eric'}
           </Text>
         </SettingsUserNameContainer>
       </SettingsContainerUserItem>
@@ -133,7 +144,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
         <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
           Preferences
         </Text>
-        <SettingsContainerItemIcon source={EditIcon} />
+        <SettingsContainerItemIcon source={PreferenceIcon} />
       </SettingsContainerItem>
       <SettingsContainerItem onPress={handleSetting}>
         <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
@@ -145,7 +156,13 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
         <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
           Help
         </Text>
-        <SettingsContainerItemIcon source={HelpIcon} />
+        <SettingsContainerItemIcon
+          source={HandIcon}
+          style={{
+            width: 30,
+            height: 30,
+          }}
+        />
       </SettingsContainerItem>
       <SettingsContainerItem
         onPress={() =>

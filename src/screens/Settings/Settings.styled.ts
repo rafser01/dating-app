@@ -1,14 +1,18 @@
 import styled from "styled-components/native";
+import { SCREEN_WIDTH } from "../../constants/layout";
 
 export const SettingsContainer = styled.View`
     padding: 30px 30px;
+    margin-top: 10px;
     flex-direction: column;
     flex:1;
+    border-top-width: 0.4px;
+    border-color: ${({theme}) => theme.colors.divider};
 `
 export const SettingsContainerItem = styled.TouchableOpacity`
     flex-direction: row;
     justify-content: space-between;
-    border-bottom-width: 1px;
+    border-bottom-width: 0.5px;
     border-color: ${({theme}) => theme.colors.divider};
     padding: 10px 0px;
     align-items: center;
@@ -16,7 +20,7 @@ export const SettingsContainerItem = styled.TouchableOpacity`
 export const SettingsContainerUserItem = styled.TouchableOpacity`
     flex-direction: column;
     justify-content: space-between;
-    border-bottom-width: 1px;
+    border-bottom-width: 0.5px;
     margin-bottom: 20px;
     border-color: ${({theme}) => theme.colors.divider};
     padding: 10px 0px;
@@ -24,21 +28,21 @@ export const SettingsContainerUserItem = styled.TouchableOpacity`
 `
 export const SettingsUserContainer = styled.View`
     background-color: #842BD7;
-    width: 140px;
-    height: 140px;
-    border-radius: 70px;
+    width: 150px;
+    height: 150px;
+    border-radius: 80px;
     justify-content: center;
     align-content: center;
 `
 export const SettingsUserImageContainer = styled.Image`
     border-width: 5px;
     border-color: white;
-    width: 130px;
-    height: 130px;
+    width: 140px;
+    height: 140px;
     border-radius: 70px;
     align-self: center;
 `
-export const SettingsUserNameContainer = styled.View`
+export const SettingsUserNameContainer = styled.TouchableOpacity`
     width: 80px;
     height: 80px;
     border-radius: 40px;

@@ -13,5 +13,4 @@ export type ButtonProps = TouchableOpacityProps & MarginProps & {
   textProps?: TextProps
   color?: Colors | string
   children?: ReactNode
-  isPrimary?: Boolean
 }
