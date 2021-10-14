@@ -4,9 +4,9 @@ import {
   LandingContainer,
   LandingSafeArea,
   LandingTitle,
-  LandingSubTitle,
   LandingActions,
   LandingPolicy,
+  LandingLogoContainer,
 } from './Loading.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import LandingLogo from '../../assets/images/gather-logo.png'
@@ -48,17 +48,18 @@ const LandingScreen = ({ navigation }: LandingProps) => {
         }}
       />
       <LandingSafeArea>
-        <Image
-          style={{
-            width: 81,
-            height: 89,
-            resizeMode: 'contain',
-            top: SCREEN_HEIGHT * 0.23,
-            alignSelf: 'center',
-          }}
-          source={LandingLogo}
-        />
-        <LandingTitle>Gather</LandingTitle>
+        <LandingLogoContainer>
+          <Image
+            style={{
+              width: 81,
+              height: 89,
+              resizeMode: 'contain',
+              alignSelf: 'center',
+            }}
+            source={LandingLogo}
+          />
+          <LandingTitle>Gather</LandingTitle>
+        </LandingLogoContainer>
         <LandingActions>
           <LandingPolicy style={{ color: 'white', textAlign: 'center' }}>
             By signing up for Gather, you agree to our{' '}

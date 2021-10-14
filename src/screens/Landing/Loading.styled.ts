@@ -12,15 +12,23 @@ export const LandingSafeArea = styled(SafeAreaView)`
   flex: 1;
   background-color: #842BD7;
 `
+
+export const LandingLogoContainer = styled(View)`
+  flex-direction: column;
+  bottom: ${SCREEN_HEIGHT * 0.48}px;
+  position: absolute;
+  align-self: center;
+  justify-content: center;
+`
+
 export const LandingTitle = styled(Title)`
   font-family: ${typography.nats};
-  bottom: ${SCREEN_HEIGHT * 0.5}px;
-  position: absolute;
   line-height: 100px;
   font-size: 65px;
   text-align: center;
   align-self: center;
   color: white;
+  margin-top: 10px;
 `
 
 export const LandingSubTitle = styled(Text)`
@@ -34,7 +42,6 @@ export const LandingActions = styled(View)`
   padding-horizontal: ${SCREEN_WIDTH * 0.125}px;
   margin-bottom: ${SCREEN_HEIGHT * 0.125}px;
 `
-
 
 export const LandingPolicy = styled(Text)<{ underline?: boolean }>`
   color: white;
