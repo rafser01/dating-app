@@ -3,11 +3,8 @@ import { SCREEN_WIDTH } from "../../constants/layout";
 
 export const SettingsContainer = styled.View`
     padding: 30px 30px;
-    margin-top: 10px;
     flex-direction: column;
     flex:1;
-    border-top-width: 0.4px;
-    border-color: ${({theme}) => theme.colors.divider};
 `
 export const SettingsContainerItem = styled.TouchableOpacity`
     flex-direction: row;

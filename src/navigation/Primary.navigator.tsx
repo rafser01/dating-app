@@ -11,11 +11,37 @@ import { MatchesNavigator } from './Matches.navigator'
 import { LikesNavigator } from './Likes.navigator'
 import { useState } from 'react'
 import { useRouteContext } from '../contexts/route'
+import { useUserContext } from '../contexts/user'
+import { SCREEN_HEIGHT } from '../constants/layout'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
   height: ${({ size }) => (size ? size : 25)}px;
   ${({ focused }) => focused && 'tint-color: white;'}
+`
+
+const LikesCountText = styled.Text`
+  text-align: center;
+  font-size: 8px;
+  color: white;
+  font-weight: bold;
+`
+const LikesCountContainer = styled.View`
+  width: 18px;
+  height: 18px;
+  border-radius: 10px;
+  align-self: center;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-left: -5px;
+  bottom: ${SCREEN_HEIGHT * 0.01}px;
+  background-color: #842bd7;
+`
+
+const LikesItem = styled.View`
+  flex-direction: row;
 `
 
 export type PrimaryParamList = {
@@ -30,6 +56,13 @@ const Tab = createBottomTabNavigator()
 export const PrimaryNavigator = () => {
   const { currentRoute } = useRouteContext()
   const [showTab, setShowTab] = useState<boolean>(true)
+  const { interestedUsers, getInterestedUsers } = useUserContext()
+
+  useEffect(() => {
+    if (interestedUsers.length === 0) {
+      getInterestedUsers()
+    }
+  }, [])
 
   useEffect(() => {
     if (currentRoute) {
@@ -75,7 +108,14 @@ export const PrimaryNavigator = () => {
         component={LikesNavigator}
         options={{
           tabBarIcon: ({ focused }) => (
-            <Image source={HeartIcon} focused={focused} size={22} />
+            <LikesItem>
+              <Image source={HeartIcon} focused={focused} size={22} />
+              {!focused && interestedUsers?.length > 0 && (
+                <LikesCountContainer>
+                  <LikesCountText>{interestedUsers?.length}</LikesCountText>
+                </LikesCountContainer>
+              )}
+            </LikesItem>
           ),
         }}
       />

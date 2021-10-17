@@ -47,7 +47,7 @@ export function UserNavigator() {
       <Stack.Screen
         name="SETTINGS_SCREEN"
         component={SettingsScreen}
-        options={{ header: () => <TabHeader title="Settings" /> }}
+        options={{ header: () => <TabHeader title="Settings" divider /> }}
       />
       <Stack.Screen
         name="SURVEY_SCREEN"
