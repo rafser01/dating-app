@@ -148,7 +148,7 @@ export const PrimaryNavigator = () => {
         options={{
           tabBarIcon: ({ focused }) => (
             <Item>
-              <Image source={HeartIcon} focused={focused} size={22} />
+              <Image source={MessagesIcon} focused={focused} size={22} />
               {!focused && totalUnread > 0 && (
                 <ItemCountContainer>
                   <ItemCountText>{totalUnread}</ItemCountText>
