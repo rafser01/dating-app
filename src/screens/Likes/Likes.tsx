@@ -18,10 +18,11 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const { interestedUsers, getInterestedUsers } = useUserContext()
 
   useEffect(() => {
-    if (interestedUsers.length === 0) {
+    const refetchData = navigation.addListener('focus', () =>
       getInterestedUsers()
-    }
-  }, [])
+    )
+    return refetchData
+  }, [navigation])
 
   return (
     <SafeAreaView>
