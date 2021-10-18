@@ -62,7 +62,7 @@ export const PrimaryNavigator = () => {
   const { messages, currentChannel } = useSendbirdContext()
   const { conversations, getConversations } = useConversationContext()
 
-  const [totalUnread, setTotalUnread] = useState(0)
+  const [totalUnread, setTotalUnread] = useState(10)
 
   useEffect(() => {
     if (interestedUsers.length === 0) {
@@ -79,7 +79,7 @@ export const PrimaryNavigator = () => {
       conversations
       conversations.map(
         conversation => (
-          (unreadMgsCount = conversation.unread_message_count),
+          (unreadMgsCount = conversation?.unread_message_count),
           (unreadMessages += unreadMgsCount),
           setTotalUnread(unreadMessages)
         )
