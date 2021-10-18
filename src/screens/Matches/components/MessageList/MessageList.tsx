@@ -39,7 +39,10 @@ const MessageList = ({ previousMessages = [], id }: Props) => {
       const formatMsgs = formatMessages(messagesList[currentChannel])
       setMessages(formatMsgs)
     }
-  }, [currentChannel && messagesList[currentChannel]])
+    if (previousMessages) {
+      setMessages(previousMessages)
+    }
+  }, [currentChannel && messagesList[currentChannel], previousMessages])
 
   const handleSend = useCallback(
     async (message: string, user: User) => {
@@ -55,7 +58,7 @@ const MessageList = ({ previousMessages = [], id }: Props) => {
         )
         sendMessage({ message, channelUrl: currentChannel })
         const channel = channels[currentChannel]
-        if (channel) getConversations()
+        if (channel) await getConversations()
       }
       await Amplitude.logEventAsync(AMPLITUDE_MESSAGE_SENT_EVENT)
     },
