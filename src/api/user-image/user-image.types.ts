@@ -9,10 +9,7 @@ export type GenerateUploadPresignedURLResponse = UserImage & {
   presigned_upload_url: string
 }
 
-export type UpdateUserImageRequest = Omit<
-  GenerateUploadPresignedURLRequest,
-  'content_type'
-> & {
+export type UpdateUserImageRequest = GenerateUploadPresignedURLRequest & {
   visible: boolean
 }
 

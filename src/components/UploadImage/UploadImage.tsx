@@ -92,11 +92,9 @@ const UploadImage = ({
             key={order}
             order={order}
             prompt={showPrompt && i === images.length - 1 ? 'Prompt' : null}
-            image={images.find(image => {
-              if (image.orderIndex === order && image.visible) {
-                return image
-              }
-            })}
+            image={images.find(image =>
+              image.orderIndex === order && image.visible ? image : null
+            )}
             onImagePick={handlePickImage}
             onImageRemove={handleRemove}
           />
