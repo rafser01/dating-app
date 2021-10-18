@@ -13,6 +13,8 @@ import { useState } from 'react'
 import { useRouteContext } from '../contexts/route'
 import { useUserContext } from '../contexts/user'
 import { SCREEN_HEIGHT } from '../constants/layout'
+import { useSendbirdContext } from '../contexts/senbird'
+import { useConversationContext } from '../contexts/conversation'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -20,13 +22,13 @@ const Image = styled.Image<{ focused: boolean; size?: number }>`
   ${({ focused }) => focused && 'tint-color: white;'}
 `
 
-const LikesCountText = styled.Text`
+const ItemCountText = styled.Text`
   text-align: center;
   font-size: 8px;
   color: white;
   font-weight: bold;
 `
-const LikesCountContainer = styled.View`
+const ItemCountContainer = styled.View`
   width: 18px;
   height: 18px;
   border-radius: 10px;
@@ -40,7 +42,7 @@ const LikesCountContainer = styled.View`
   background-color: #842bd7;
 `
 
-const LikesItem = styled.View`
+const Item = styled.View`
   flex-direction: row;
 `
 
@@ -57,10 +59,31 @@ export const PrimaryNavigator = () => {
   const { currentRoute } = useRouteContext()
   const [showTab, setShowTab] = useState<boolean>(true)
   const { interestedUsers, getInterestedUsers } = useUserContext()
+  const { messages, currentChannel } = useSendbirdContext()
+  const { conversations, getConversations } = useConversationContext()
+
+  const [totalUnread, setTotalUnread] = useState(0)
 
   useEffect(() => {
     if (interestedUsers.length === 0) {
       getInterestedUsers()
+    }
+    if (conversations.length === 0) {
+      (async () => {
+        await getConversations()
+      })()
+    }
+    if (conversations.length > 0) {
+      let unreadMgsCount = 0
+      let unreadMessages = 0
+      conversations
+      conversations.map(
+        conversation => (
+          (unreadMgsCount = conversation.unread_message_count),
+          (unreadMessages += unreadMgsCount),
+          setTotalUnread(unreadMessages)
+        )
+      )
     }
   }, [])
 
@@ -108,14 +131,14 @@ export const PrimaryNavigator = () => {
         component={LikesNavigator}
         options={{
           tabBarIcon: ({ focused }) => (
-            <LikesItem>
+            <Item>
               <Image source={HeartIcon} focused={focused} size={22} />
               {!focused && interestedUsers?.length > 0 && (
-                <LikesCountContainer>
-                  <LikesCountText>{interestedUsers?.length}</LikesCountText>
-                </LikesCountContainer>
+                <ItemCountContainer>
+                  <ItemCountText>{interestedUsers?.length}</ItemCountText>
+                </ItemCountContainer>
               )}
-            </LikesItem>
+            </Item>
           ),
         }}
       />
@@ -124,7 +147,14 @@ export const PrimaryNavigator = () => {
         component={MatchesNavigator}
         options={{
           tabBarIcon: ({ focused }) => (
-            <Image source={MessagesIcon} focused={focused} />
+            <Item>
+              <Image source={HeartIcon} focused={focused} size={22} />
+              {!focused && totalUnread > 0 && (
+                <ItemCountContainer>
+                  <ItemCountText>{totalUnread}</ItemCountText>
+                </ItemCountContainer>
+              )}
+            </Item>
           ),
         }}
       />

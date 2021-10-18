@@ -84,10 +84,8 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     <SettingsContainer>
       <SettingsContainerUserItem onPress={handleEdit}>
         <SettingsUserContainer>
-          {userImage ? (
+          {userImage && (
             <SettingsUserImageContainer source={{ uri: userImage }} />
-          ) : (
-            <SettingsUserImageContainer source={dummyImage} />
           )}
         </SettingsUserContainer>
         <SettingsUserNameContainer onPress={handleEdit}>
@@ -107,7 +105,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
               lineHeight: 25,
               marginBottom: 0,
             }}>
-            {user?.first_name || 'Eric'}
+            {user?.first_name}
           </Text>
         </SettingsUserNameContainer>
       </SettingsContainerUserItem>
@@ -171,7 +169,12 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
         <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
           Location
         </Text>
-        <View style={{ flexDirection: 'row' }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}>
           <Text
             size={18}
             style={{
@@ -186,7 +189,6 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             style={{
               width: 16,
               height: 16,
-              marginTop: 7,
               tintColor: '#ababab',
             }}
           />

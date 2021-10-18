@@ -48,8 +48,8 @@ export const SettingsUserNameContainer = styled.TouchableOpacity`
     flex-direction: column;
     justify-content: space-evenly;
     align-items: center;
-    margin-top: -40;
-    margin-bottom: -40;
+    margin-top: -40px;
+    margin-bottom: -40px;
 
 `
 export const SettingsContainerItemIcon = styled.Image`
