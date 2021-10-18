@@ -150,7 +150,10 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     setSendBirdCredentials(credentials)
   }
 
-  const sendMessage = ({ channelUrl, message }: SendBirdMessageParams) => {
+  const sendMessage = async ({
+    channelUrl,
+    message,
+  }: SendBirdMessageParams) => {
     if (sb) {
       const collection: any = collections[channelUrl]
       const channel = channels[channelUrl]
@@ -163,8 +166,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
             collection.handleSendMessageResponse(error, message)
           }
         )
-        collection.appendMessage(pendingMessage)
-        fetchMessages(channel)
+        await collection.appendMessage(pendingMessage)
       }
     }
   }
@@ -179,6 +181,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         messages,
         channels,
         currentChannel,
+        setMessages,
         updateSendBirdCredentials,
         sendMessage,
         setCurrentUserChannel,
