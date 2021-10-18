@@ -92,38 +92,6 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     return refetchData
   }, [navigation])
 
-  // useEffect(() => {
-  //   if (user) {
-  //     const { latitude, longitude } = user
-  //     if (!latitude && !longitude) {
-  //       setIsLocationEnabled(false)
-  //     } else {
-  //       setIsLocationEnabled(true)
-  //     }
-  //   } else {
-  //     (async () => {
-  //       setIsLocationEnabled(
-  //         await PermissionHandler.requestLocationPermission()
-  //       )
-  //     })()
-  //   }
-  //   (async () => {
-  //     if (!userPreference) {
-  //       await getUserPreference()
-  //     }
-  //   })()
-  //   ;(async () => {
-  //     if (!userRecommendations) {
-  //       await getUserRecommendations()
-  //     }
-  //   })()
-  //   if (!conversations || conversations.length === 0) {
-  //     (async () => {
-  //       await getConversations()
-  //     })()
-  //   }
-  // }, [])
-
   const handlePreferencesPopup = () => {
     setShowModal(!showPreferenceModal)
   }
