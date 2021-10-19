@@ -18,6 +18,8 @@ import {
   PRIVACY_POLICY_URL,
   TERMS_OF_SERVICE_URL,
 } from '../../constants/urls'
+import { storage } from '../../utils/storage'
+import { SIGN_UP_STEP_STORAGE } from '../../constants/storage'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
@@ -87,7 +89,13 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             textProps={{
               color: '#842BD7',
             }}
-            onPress={() => navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN')}
+            onPress={async () => {
+              await storage.setString(
+                SIGN_UP_STEP_STORAGE,
+                'SIGN_UP_PHONE_NUMBER_SCREEN'
+              )
+              navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN')
+            }}
             mt={20}>
             Create account
           </ButtonPrimary>

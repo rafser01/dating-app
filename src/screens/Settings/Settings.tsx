@@ -26,7 +26,6 @@ import WebViewModal from '../../components/WebViewModal'
 import { HELP_URL } from '../../constants/urls'
 import { typography } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
-import dummyImage from '../../assets/images/group.png'
 import { useUserImageContext, useUserImages } from '../../contexts/user-image'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
@@ -38,12 +37,17 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
   const [mode, setMode] = useState<MatchOption | null | undefined>(
     (user && user.match_mode) || null
   )
-  const [showModalEditProfile, setShowModalEditProfile] =
-    useState<boolean>(false)
-  const [showModalMode, setShowModalMode] = useState<boolean>(false)
-  const [showModalAccount, setShowModalAccount] = useState<boolean>(false)
+
   const [showHelpForm, setShowHelpForm] = useState(false)
   const [userImage, setUserImage] = useState(userImages[0]?.url)
+
+  const [editProfileModalOpen, setEditProfileModalOpen] =
+    useState<boolean>(false)
+  const [modeModalOpen, setModeModalOpen] = useState<boolean>(false)
+  const [accountModalOpen, setAccountModalOpen] = useState<boolean>(false)
+  const toggleEditProfileModal = () => setEditProfileModalOpen(open => !open)
+  const toggleModeModal = () => setModeModalOpen(open => !open)
+  const toggleAccountModal = () => setAccountModalOpen(open => !open)
 
   useEffect(() => {
     if (userImages.length === 0) {
@@ -53,15 +57,9 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     }
   }, [])
 
-  const handleMode = () => setShowModalMode(preValue => !preValue)
-  const handleEdit = () => setShowModalEditProfile(preValue => !preValue)
-  const handleSetting = () => {
-    setShowModalAccount(!showModalAccount)
-  }
-
   const handleDoneMode = (updateMode: MatchOption) => {
     setMode(updateMode)
-    handleMode()
+    toggleModeModal()
   }
 
   const toCapitalizeFirstLetter = (mode: string): string => {
@@ -82,13 +80,13 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
 
   return (
     <SettingsContainer>
-      <SettingsContainerUserItem onPress={handleEdit}>
+      <SettingsContainerUserItem onPress={toggleEditProfileModal}>
         <SettingsUserContainer>
           {userImage && (
             <SettingsUserImageContainer source={{ uri: userImage }} />
           )}
         </SettingsUserContainer>
-        <SettingsUserNameContainer onPress={handleEdit}>
+        <SettingsUserNameContainer onPress={toggleEditProfileModal}>
           <SettingsContainerItemIcon
             source={PenIcon}
             style={{
@@ -109,7 +107,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           </Text>
         </SettingsUserNameContainer>
       </SettingsContainerUserItem>
-      <SettingsContainerItem onPress={handleMode}>
+      <SettingsContainerItem onPress={toggleModeModal}>
         <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
           Mode
         </Text>
@@ -144,7 +142,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
         </Text>
         <SettingsContainerItemIcon source={PreferenceIcon} />
       </SettingsContainerItem>
-      <SettingsContainerItem onPress={handleSetting}>
+      <SettingsContainerItem onPress={toggleAccountModal}>
         <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
           Account
         </Text>
@@ -198,20 +196,23 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
       <Modal
         animationType="slide"
         transparent={false}
-        visible={showModalEditProfile}>
-        <SettingsEditPofile onDone={handleEdit} onCancel={handleEdit} />
+        visible={editProfileModalOpen}>
+        <SettingsEditPofile
+          onDone={toggleEditProfileModal}
+          onCancel={toggleEditProfileModal}
+        />
       </Modal>
-      <Modal animationType="slide" transparent={false} visible={showModalMode}>
+      <Modal animationType="slide" transparent={false} visible={modeModalOpen}>
         <SettingsMode
           value={mode}
           onDone={handleDoneMode}
-          onCancel={handleMode}
+          onCancel={toggleModeModal}
         />
       </Modal>
 
       <AccountModal
-        visible={showModalAccount}
-        onRequestClose={() => setShowModalAccount(false)}
+        visible={accountModalOpen}
+        onRequestClose={() => setAccountModalOpen(false)}
       />
       <WebViewModal
         uri={HELP_URL}
