@@ -11,7 +11,7 @@ import {
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import LandingLogo from '../../assets/images/gather-logo.png'
 import { LandingProps } from './Landing.props'
-import ButtonPrimary from '../../components/ButtonPrimary'
+import Button from '../../components/Button'
 import WebViewModal from '../../components/WebViewModal'
 import {
   COOKIE_POLICY_URL,
@@ -84,7 +84,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             </LandingPolicy>
             .
           </LandingPolicy>
-          <ButtonPrimary
+          <Button
             color="white"
             textProps={{
               color: '#842BD7',
@@ -98,18 +98,15 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             }}
             mt={20}>
             Create account
-          </ButtonPrimary>
-          <ButtonPrimary
+          </Button>
+          <Button
             variant="text"
-            textProps={{
-              color: 'white',
-            }}
             onPress={() =>
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN', { login: true })
             }
             mt={10}>
             Sign in
-          </ButtonPrimary>
+          </Button>
         </LandingActions>
       </LandingSafeArea>
     </LandingContainer>

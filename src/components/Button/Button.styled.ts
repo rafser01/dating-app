@@ -38,5 +38,5 @@ export const ButtonText = styled(Text).attrs((props) => ({
   size: 16,
   ...props
 }))`
-  color: white;
+  color: ${({ color }) => color ? color : "white"};
 `
