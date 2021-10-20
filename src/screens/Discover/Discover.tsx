@@ -37,7 +37,7 @@ import { UpsertGradeResponse } from '../../api/grade'
 import { DiscoverProps } from '.'
 
 const DiscoverScreen = ({ navigation }: DiscoverProps) => {
-  const { user } = useAuthContext()
+  const { user, setInCompletedSession } = useAuthContext()
   const { getConversations, conversations } = useConversationContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   const [likeModalVisible, setLikeModalVisible] = useState<boolean>(false)
@@ -58,6 +58,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const { upsertGrade } = useGradeContext()
 
   useEffect(() => {
+    setInCompletedSession(null)
     const refetchData = navigation.addListener('focus', async () => {
       if (user) {
         const { latitude, longitude } = user
