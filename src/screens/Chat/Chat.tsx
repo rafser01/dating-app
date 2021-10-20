@@ -1,26 +1,23 @@
 import React, { useEffect, useState } from 'react'
 import { IMessage } from 'react-native-gifted-chat'
-import { ChatProps } from '.'
 import { useAuthContext } from '../../contexts/auth'
 import { useSendbirdContext } from '../../contexts/senbird'
+import useInterval from '../../hooks/use-interval'
 import formatMessages from '../../utils/format-messages'
 import MessageList from '../Matches/components/MessageList'
 import { ChatContainer } from './Chat.styled'
 
-const ChatScreen = ({ navigation }: ChatProps) => {
+const ChatScreen = () => {
   const { user } = useAuthContext()
   const { messages, currentChannel, fetchMessages, channels } =
     useSendbirdContext()
   const [previousMessages, setPreviousMessages] = useState<IMessage[]>([])
 
-  useEffect(() => {
-    const refetchData = navigation.addListener('focus', async () => {
-      if (currentChannel) {
-        fetchMessages(channels[currentChannel])
-      }
-    })
-    return refetchData
-  }, [navigation])
+  useInterval(() => {
+    if (currentChannel) {
+      fetchMessages(channels[currentChannel])
+    }
+  }, 2000)
 
   useEffect(() => {
     if (messages && currentChannel) {
