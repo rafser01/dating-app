@@ -28,6 +28,9 @@ import {
   REQUIRED_ANSWERS_QUANTITY,
   REQUIRED_ANSWERS_QUANTITY_TEXT,
 } from '../../../constants/answer'
+import XIcon from '../../../assets/icons/x-icon.png'
+import LeftIcon from '../../../assets/icons/left-icon.png'
+import RightIcon from '../../../assets/icons/right-icon.png'
 
 const Header = styled.View`
   position: relative;
@@ -38,6 +41,11 @@ const Content = styled.View`
 `
 const HeaderButton = styled.TouchableOpacity`
   position: absolute;
+`
+const IconButton = styled.Image`
+  width: 20px;
+  height: 20px;
+  resize-mode: contain;
 `
 interface Props {
   onCancel: () => void
@@ -119,46 +127,32 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
   return (
     <SafeAreaView>
       <Header>
-        <Text size={20} align="center" weight="bold">
-          {(user && user.first_name) || ''}
+        <Text
+          size={20}
+          align="center"
+          weight="bold"
+          font="nats"
+          color="#842BD7">
+          Gather
         </Text>
         <HeaderButton
           style={{ position: 'absolute', top: 15, left: 20 }}
           onPress={onCancel}>
-          <Text size={15} color="primary">
-            Cancel
-          </Text>
+          <IconButton source={LeftIcon} />
         </HeaderButton>
         <HeaderButton
           disabled={false}
           style={{ position: 'absolute', top: 15, right: 20 }}
           onPress={handleDone}>
           {uploadImagesLoading ||
-          loadingUpsertUserQuotes ||
-          updateUserImageLoading ||
-          userImagesLoading ? (
-            <Loader />
-          ) : (
-            <Text
-              size={15}
-              color="primary"
-              style={{ color: theme.colors.primary }}>
-              Done
-            </Text>
-          )}
+            loadingUpsertUserQuotes ||
+            updateUserImageLoading ||
+            (userImagesLoading && <Loader />)}
         </HeaderButton>
       </Header>
-      <Text
-        align="center"
-        size={25}
-        style={{
-          marginTop: 15,
-          marginBottom: 5,
-        }}>
-        Edit Profile
-      </Text>
+
       <Divider />
-      <ScrollView>
+      <ScrollView style={{ backgroundColor: '#f6f6f6' }}>
         <Content style={{ marginBottom: 100 }}>
           {showMessageInValid && (
             <Text
@@ -181,6 +175,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
             style={{
               marginTop: 20,
               marginBottom: -15,
+              marginLeft: 10,
             }}>
             My Photos
           </Text>
@@ -201,8 +196,9 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
             color="paragraph"
             style={{
               marginTop: 20,
+              marginLeft: 10,
             }}>
-            My Answers
+            Profile Prompts
           </Text>
           <ProfileAnswers
             showRequired={false}

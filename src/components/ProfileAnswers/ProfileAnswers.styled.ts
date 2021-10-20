@@ -8,7 +8,8 @@ export const ProfileAnswersRow = styled.View<{ valid: boolean }>`
   position: relative;
   margin: 7px 0px 7px 0px;
   padding: 10px;
-  border-style: ${({ valid }) => valid ? 'solid' : 'dashed'};
+  background-color: white;
+  border-style: ${({ valid }) => valid ? 'solid' : 'solid'};
   border-radius: 10px;
   border-width: ${({ valid }) => valid ? '0.75px' : '2px'};
   border-color: ${({ theme }) => theme.colors.divider};
@@ -17,13 +18,24 @@ export const ProfileAnswersRow = styled.View<{ valid: boolean }>`
 
 export const ProfileAnswersRowText = styled(Text) <{ valid?: boolean, isItalic?: boolean }>`
   font-style: ${({ isItalic }) => isItalic ? 'italic' : 'normal'};
-  color: ${({ valid }) => valid ? theme.colors.font : theme.colors.disabled};
+  color: ${({ valid }) => valid ? "#6b6b6b" : theme.colors.disabled};
+`
+
+export const ProfileAnswersRowTextPrompt = styled(Text) <{ valid?: boolean, isItalic?: boolean }>`
+  font-style: ${({ isItalic }) => isItalic ? 'italic' : 'normal'};
+  color: ${({ valid }) => valid ? "#000" : theme.colors.disabled};
+  font-size: ${({ valid }) => valid ? "18px" : "14px"};
+`
+export const EditButton = styled.Image`
+  width: 15px;
+  height: 15px;
+  resize-mode: contain;
 `
 
 export const ProfileAnswersRowButtonRound = styled.TouchableOpacity<{ valid: boolean }>`
   position: absolute;
-  top: -10px;
-  right: -5px;
+  top: 10px;
+  right: 5px;
   color: ${({theme}) => theme.colors.primary}
 `
 
@@ -94,12 +106,10 @@ export const ProfileAnswersModalBodyTextArea = styled.TextInput`
 
 
 export const ProfileAnswersButtonContainer = styled(View)`
-  background: ${({theme}) => theme.colors.white};
   width: 25px;
   height: 25px;
   justify-content: center;
   align-items: center;
-  border-radius: 100px;
 `
 export const ProfileAnswersButton = styled(IconButton)`
   background: ${({theme}) => theme.colors.primary};

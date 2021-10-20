@@ -5,11 +5,16 @@ import {
   ProfileAnswersRowButtonRound,
   ProfileAnswersButton,
   ProfileAnswersButtonContainer,
+  ProfileAnswersRowTextPrompt,
+  EditButton,
 } from './ProfileAnswers.styled'
 
 import { ProfileAnswersQuote } from './ProfileAnswers.props'
 import { IconButton } from 'react-native-paper'
 import { theme } from '../../theme'
+import XIcon from '../../assets/icons/x-icon.png'
+import { Pressable } from 'react-native'
+
 type Props = {
   onRemoveAnswer: (orderIndex: number) => void
   onAddAnswer: (orderIndex: number) => void
@@ -25,37 +30,26 @@ const ProfileAnswer = ({ onRemoveAnswer, onAddAnswer, quote }: Props) => {
         isItalic={!!quote.prompt && quote.prompt.text === ''}
         valid={!!quote.prompt && quote.prompt.text !== ''}>
         {quote && quote.prompt && quote.prompt.text !== ''
-          ? quote.prompt && quote.prompt.text
+          ? quote.prompt && quote.prompt.text + '...'
           : 'Select a Prompt'}
       </ProfileAnswersRowText>
-      <ProfileAnswersRowText
+      <ProfileAnswersRowTextPrompt
         font="system"
+        valid={!!quote.prompt && quote.prompt.text !== ''}
         isItalic={
           quote && quote.prompt && quote.prompt.text !== '' ? false : true
         }>
         {quote && quote.quote !== ''
           ? quote.quote
           : 'And write your own answer'}
-      </ProfileAnswersRowText>
+      </ProfileAnswersRowTextPrompt>
       <ProfileAnswersRowButtonRound
         valid={!!quote.prompt && quote.prompt.text !== ''}>
         {quote && quote.prompt && quote.prompt.text !== '' ? (
-          <ProfileAnswersButtonContainer
-            style={{
-              shadowColor: '#000',
-              shadowOffset: {
-                width: 0,
-                height: 1,
-              },
-              shadowOpacity: 0.125,
-              shadowRadius: 2.5,
-              elevation: 2,
-            }}>
-            <IconButton
-              icon="close-thick"
-              size={16}
-              onPress={() => onRemoveAnswer(quote.order_index)}
-            />
+          <ProfileAnswersButtonContainer style={{}}>
+            <Pressable onPress={() => onRemoveAnswer(quote.order_index)}>
+              <EditButton source={XIcon} />
+            </Pressable>
           </ProfileAnswersButtonContainer>
         ) : (
           <ProfileAnswersButtonContainer>
