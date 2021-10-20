@@ -1,5 +1,10 @@
-import React, { useState, useEffect } from 'react'
-import { NativeScrollEvent, NativeSyntheticEvent } from 'react-native'
+import React, { useState, useEffect, useRef } from 'react'
+import {
+  Alert,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  View,
+} from 'react-native'
 import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
 
@@ -10,6 +15,7 @@ import {
   DiscoverPreference,
   DiscoverPreferenceIcon,
   DiscoverProfileContainer,
+  ReportIcon,
 } from './Discover.styled'
 
 import DiscoverEmptyState from './components/DiscoverEmptyState'
@@ -31,10 +37,12 @@ import { User } from '../../models'
 import { useConversationContext } from '../../contexts/conversation'
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
 import PreferenceIcon from '../../assets/icons/preference.png'
+import DotIcon from '../../assets/icons/elipses.png'
 import { AMPLITUDE_LIKE_EVENT } from '../../constants/amplitude'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { UpsertGradeResponse } from '../../api/grade'
 import { DiscoverProps } from '.'
+import ActionSheet from 'react-native-actionsheet'
 
 const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const { user } = useAuthContext()
@@ -143,6 +151,14 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     }
   }
 
+  const actionSheet = useRef()
+  const optionArray = ['Report', 'Cancel']
+
+  const showActionSheet = () => {
+    //To show the Bottom ActionSheet
+    actionSheet.current.show()
+  }
+
   return (
     <DiscoverContainer>
       <DiscoverHeader
@@ -157,9 +173,14 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
           userRecommendations[0].first_name
         }
         renderIcon={
-          <DiscoverPreference onPress={() => setShowModal(true)}>
-            <DiscoverPreferenceIcon source={PreferenceIcon} />
-          </DiscoverPreference>
+          <View style={{ flexDirection: 'row' }}>
+            <DiscoverPreference onPress={() => setShowModal(true)}>
+              <DiscoverPreferenceIcon source={PreferenceIcon} />
+            </DiscoverPreference>
+            <DiscoverPreference onPress={showActionSheet}>
+              <ReportIcon source={DotIcon} />
+            </DiscoverPreference>
+          </View>
         }
       />
       <ScrollView
@@ -213,6 +234,16 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
         visible={showPreferenceModal}
         onHandleModal={() => {
           setShowModal(!showPreferenceModal)
+        }}
+      />
+      <ActionSheet
+        ref={actionSheet}
+        title="Would you like to report this account?"
+        options={optionArray}
+        cancelButtonIndex={1}
+        destructiveButtonIndex={1}
+        onPress={index => {
+          Alert.alert('Submitted', 'Account successfully reported')
         }}
       />
     </DiscoverContainer>

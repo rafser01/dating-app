@@ -24,3 +24,9 @@ export const MessageHeaderIcon = styled(Image)`
   height: 18px;
   width: 18px;
 `
+
+export const MessageReportIcon = styled(Image)`
+  height: 18px;
+  width: 18px;
+  resize-mode: center;
+`
