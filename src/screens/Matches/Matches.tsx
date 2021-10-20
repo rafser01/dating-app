@@ -43,10 +43,6 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     navigation.push('MESSAGES_NAVIGATOR', { user })
   }
 
-  const Pressed = () => {
-    navigation.navigate('MESSAGES_NAVIGATOR', {})
-  }
-
   return (
     <MatchesContainer>
       {matchList.length === 0 ? (
@@ -56,15 +52,6 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
             image={MessageIcon}
             size={80}
           />
-          <Pressable
-            onPress={Pressed}
-            style={{
-              backgroundColor: 'purple',
-              alignSelf: 'center',
-              padding: 10,
-            }}>
-            <Text style={{ color: 'white' }}>User Chats</Text>
-          </Pressable>
         </MatchesEmptyContainer>
       ) : (
         <ChatList users={matchList} onChatPress={handleChatPress} />
