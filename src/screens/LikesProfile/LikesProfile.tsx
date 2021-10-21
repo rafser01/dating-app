@@ -42,6 +42,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
           updateInterestedUser(newList)
           if (response.matched_user) {
             navigation.navigate('ITS_A_MATCH_SCREEN', {
+              channel_id: response.channel_id,
               matchedUser: response.matched_user,
               from: 'LIKES_SCREEN',
             })
