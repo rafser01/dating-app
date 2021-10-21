@@ -20,13 +20,16 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   useEffect(() => {
     if (conversations.length > 0 && user) {
       const matches = conversations.map(conversation => {
-        const member = conversation.members.find(
-          userMatch => userMatch.user_id !== user.id
-        )
-        if (member) member.channel_url = conversation.channel_url
+        const member = conversation.members.find(userMatch => {
+          return userMatch.user_id !== user.id
+        })
+        if (member) {
+          member.channel_url = conversation.channel_url
+        }
         return member!
       })
-      setMatchList(matches)
+
+      setMatchList(matches.filter(match => match !== undefined))
     }
   }, [...conversations])
 

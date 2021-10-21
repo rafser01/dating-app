@@ -123,8 +123,6 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
     }
   }
 
-  console.log({ userImages })
-
   return (
     <SafeAreaView>
       <Header>
