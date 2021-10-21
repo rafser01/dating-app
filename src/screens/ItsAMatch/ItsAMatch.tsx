@@ -23,7 +23,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { setCurrentUserChannel } = useSendbirdContext()
   const { getConversations, conversations, setSelectedUser } =
     useConversationContext()
-  const { matchedUser, from } = route.params
+  const { matchedUser, from, channel_id } = route.params
   const userImages = useUserImages(user?.id)
   const matchedImages = useUserImages(matchedUser.id)
   const [memberMatched, setMemberMatched] = useState<ConversationMember>()
@@ -51,15 +51,23 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   }, [conversations])
 
   useEffect(() => {
+    if (userImages.length === 0) {
+      getUserImages(user?.id)
+    }
     if (matchedImages.length === 0) {
       getUserImages(matchedUser.id)
     }
   }, [matchedImages])
 
-  const handleChat = () => {
+  const handleChat = async () => {
+    await getConversations()
     if (memberMatched) {
-      if (memberMatched.channel_url)
+      if (memberMatched.channel_url) {
         setCurrentUserChannel(memberMatched.channel_url)
+      }
+      if (channel_id) {
+        setCurrentUserChannel(channel_id)
+      }
       setSelectedUser(memberMatched.user_id)
       navigation.push('MESSAGES_NAVIGATOR', { user: memberMatched })
     }

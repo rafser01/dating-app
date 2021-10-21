@@ -14,6 +14,7 @@ export type LikesParamList = {
   LIKES_SCREEN: undefined
   LIKES_PROFILE_SCREEN: { user: User }
   ITS_A_MATCH_SCREEN: {
+    channel_id: string
     matchedUser: User
     from?: 'LIKES_SCREEN'
   }
@@ -59,7 +60,7 @@ export function LikesNavigator() {
         options={{
           header: ({ navigation, scene }) => (
             <MessageHeader
-              onBack={navigation.goBack}
+              onBack={() => navigation.navigate('LIKES_SCREEN')}
               params={scene.route.params}
             />
           ),

@@ -120,6 +120,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
           if (response.matched_user) {
             await getConversations()
             navigation.navigate('ITS_A_MATCH_SCREEN', {
+              channel_id: response.channel_id,
               matchedUser: response.matched_user,
             })
           }
