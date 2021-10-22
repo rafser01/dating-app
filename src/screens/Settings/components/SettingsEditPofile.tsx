@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { SafeAreaView } from 'react-native'
 import Text from '../../../components/Text'
-import { theme } from '../../../theme'
 import UploadImage from '../../../components/UploadImage'
 import ProfileAnswers from '../../../components/ProfileAnswers'
 import { UploadImageType } from '../../../types/upload-image'
@@ -28,9 +27,8 @@ import {
   REQUIRED_ANSWERS_QUANTITY,
   REQUIRED_ANSWERS_QUANTITY_TEXT,
 } from '../../../constants/answer'
-import XIcon from '../../../assets/icons/x-icon.png'
 import LeftIcon from '../../../assets/icons/left-icon.png'
-import RightIcon from '../../../assets/icons/right-icon.png'
+import AboutMe from '../../../components/AboutMeModal/AboutMe'
 
 const Header = styled.View`
   position: relative;
@@ -205,6 +203,18 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
             initialQuotes={userQuotes}
             onUserQuotesChange={setUserQuotesToUpdate}
           />
+          <Text
+            font="system"
+            size={16}
+            weight="bold"
+            color="paragraph"
+            style={{
+              marginTop: 20,
+              marginLeft: 10,
+            }}>
+            About Me
+          </Text>
+          <AboutMe />
         </Content>
       </ScrollView>
     </SafeAreaView>
