@@ -102,6 +102,30 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
       await uploadImages(photos)
       await getUserImages(user!.id)
     }
+    if (
+      userQuotesToUpdate.length > 0 &&
+      userQuotesToUpdate.length < REQUIRED_ANSWERS_QUANTITY
+    ) {
+      const newQuotes = [...userQuotes].map((quote, index) => {
+        const newQuote: UpsertUserQuoteRequest = {
+          order_index: index,
+          prompt_id: '',
+          quote: '',
+        }
+        if (
+          userQuotesToUpdate[index] &&
+          quote.order_index === userQuotesToUpdate[index].order_index
+        ) {
+          newQuote.prompt_id = userQuotesToUpdate[index].prompt_id
+          newQuote.quote = userQuotesToUpdate[index].quote
+        } else {
+          newQuote.prompt_id = quote.prompt_id
+          newQuote.quote = quote.quote
+        }
+        return newQuote
+      })
+      await upsertUserQuotes(newQuotes)
+    }
     if (userQuotesToUpdate.length === REQUIRED_ANSWERS_QUANTITY) {
       await upsertUserQuotes(userQuotesToUpdate)
       getUserQuotes(user!.id)
@@ -122,8 +146,6 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
       }, 5000)
     }
   }
-
-  console.log({ userImages })
 
   return (
     <SafeAreaView>
