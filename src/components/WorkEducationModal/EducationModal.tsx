@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
   KeyboardAvoidingView,
   Modal,
@@ -20,7 +20,6 @@ import {
   IconRightButton,
 } from './WorkEducation.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
-import { manualKeyboardOffset } from '../../utils/keyboard-offset'
 import RightIcon from '../../assets/icons/right-icon.png'
 
 const EducationModal = () => {
@@ -28,28 +27,35 @@ const EducationModal = () => {
 
   const [isValid, setIsValid] = useState(false)
   const [showModal, setShowModal] = useState(false)
-  const [aboutMe, setAboutMe] = useState('')
+  const [institution, setInstitution] = useState('')
+  const [gradYear, setGradYear] = useState('')
 
   const onUpdateAboutMe = () => {
     setShowModal(!showModal)
   }
   const onRequestClose = () => {
-    if (aboutMe !== '') {
+    if (institution !== '' || gradYear !== '') {
       //TODO: Send the about me data to back end.
       setIsValid(true)
     }
     setShowModal(!showModal)
   }
   const updateAboutMe = () => {
-    if (aboutMe !== '') {
+    if (institution !== '' || gradYear !== '') {
       //TODO: Send the about me data to back end.
       setIsValid(true)
     }
     setShowModal(false)
   }
 
+  useEffect(() => {
+    if (institution !== '' || gradYear !== '') {
+      setIsValid(true)
+    }
+  }, [institution, gradYear])
+
   const actionSheet = useRef()
-  const optionArray = ['Update', 'Cancel']
+  const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
 
   const showActionSheet = () => {
     actionSheet?.current.show()
@@ -64,14 +70,19 @@ const EducationModal = () => {
           alignItems: 'center',
         }}>
         <WorkEducationContainerText valid={isValid}>
-          {aboutMe || 'Add education'}
+          {(institution && gradYear && `${institution} ${gradYear}`) ||
+            'Add education'}
         </WorkEducationContainerText>
         <IconRightButton source={RightIcon} />
       </View>
 
       <ActionSheet
         ref={actionSheet}
-        title="Would you like to update your education?"
+        title={
+          isValid
+            ? 'Would you like to update your education?'
+            : 'Would you like to add your education?'
+        }
         options={optionArray}
         cancelButtonIndex={1}
         tintColor="#000"
@@ -90,57 +101,85 @@ const EducationModal = () => {
         onRequestClose={onRequestClose}
         animationType="slide">
         <Margin mt={`${top}px`} />
-        <TouchableOpacity onPress={onRequestClose}>
-          <IconButton
-            icon="arrow-left"
-            color={theme.colors.primary}
-            size={24}
-            onPress={onRequestClose}
-          />
-        </TouchableOpacity>
-        <KeyboardAvoidingView
-          style={{
-            flex: 1,
-            marginHorizontal: SCREEN_WIDTH * 0.05,
-          }}
-          behavior="height"
-          keyboardVerticalOffset={manualKeyboardOffset()}>
-          <TextInput
-            value={aboutMe}
-            multiline={true}
-            onChangeText={setAboutMe}
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <TouchableOpacity onPress={onRequestClose}>
+            <IconButton
+              icon="arrow-left"
+              color={theme.colors.primary}
+              size={24}
+              onPress={onRequestClose}
+            />
+          </TouchableOpacity>
+          <Text
             style={{
-              height: SCREEN_HEIGHT * 0.3,
-              width: SCREEN_WIDTH * 0.9,
-              backgroundColor: theme.colors.primary,
-              padding: 10,
-              borderRadius: 20,
-              color: 'white',
+              color: 'black',
+              fontWeight: 'bold',
               fontSize: 16,
-            }}
-          />
+              alignSelf: 'center',
+            }}>
+            Add education
+          </Text>
           <Pressable
             onPress={updateAboutMe}
+            disabled={!isValid}
             style={{
               height: 40,
-              width: 80,
+              width: 60,
               alignItems: 'center',
               justifyContent: 'center',
-              marginVertical: 20,
-              marginLeft: 'auto',
               borderRadius: 10,
             }}>
             <Text
               style={{
-                color: theme.colors.primary,
+                color: !isValid ? theme.colors.disabled : 'black',
                 fontWeight: 'bold',
                 fontSize: 16,
-                fontFamily: theme.typography.nats,
               }}>
-              Done
+              Add
             </Text>
           </Pressable>
-        </KeyboardAvoidingView>
+        </View>
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: '#f6f6f6',
+          }}>
+          <TextInput
+            placeholder="Institution"
+            value={institution}
+            multiline={true}
+            onChangeText={setInstitution}
+            style={{
+              height: 40,
+              width: SCREEN_WIDTH * 0.9,
+              marginHorizontal: SCREEN_WIDTH * 0.05,
+              backgroundColor: 'white',
+              paddingVertical: 10,
+              paddingHorizontal: 20,
+              borderRadius: 20,
+              color: 'black',
+              fontSize: 16,
+              marginVertical: 20,
+            }}
+          />
+          <TextInput
+            placeholder="Graduation year"
+            value={gradYear}
+            multiline={true}
+            onChangeText={setGradYear}
+            style={{
+              height: 40,
+              width: SCREEN_WIDTH * 0.9,
+              marginHorizontal: SCREEN_WIDTH * 0.05,
+              backgroundColor: 'white',
+              paddingVertical: 10,
+              paddingHorizontal: 20,
+              borderRadius: 20,
+              color: 'black',
+              fontSize: 16,
+            }}
+          />
+        </View>
       </Modal>
     </WorkEducationContainer>
   )

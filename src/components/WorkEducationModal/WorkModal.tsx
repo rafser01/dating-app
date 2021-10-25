@@ -20,7 +20,6 @@ import {
   IconRightButton,
 } from './WorkEducation.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
-import { manualKeyboardOffset } from '../../utils/keyboard-offset'
 import RightIcon from '../../assets/icons/right-icon.png'
 
 const WorkModal = () => {
@@ -56,7 +55,7 @@ const WorkModal = () => {
   }, [jobTitle, company])
 
   const actionSheet = useRef()
-  const optionArray = ['Update', 'Cancel']
+  const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
 
   const showActionSheet = () => {
     actionSheet?.current.show()
@@ -78,7 +77,11 @@ const WorkModal = () => {
 
       <ActionSheet
         ref={actionSheet}
-        title="Would you like to update your job title?"
+        title={
+          isValid
+            ? 'Would you like to update your job title?'
+            : 'Would you like to add your job title?'
+        }
         options={optionArray}
         cancelButtonIndex={1}
         tintColor="#000"
@@ -106,6 +109,15 @@ const WorkModal = () => {
               onPress={onRequestClose}
             />
           </TouchableOpacity>
+          <Text
+            style={{
+              color: 'black',
+              fontWeight: 'bold',
+              fontSize: 16,
+              alignSelf: 'center',
+            }}>
+            Add job
+          </Text>
           <Pressable
             onPress={updateAboutMe}
             disabled={!isValid}
