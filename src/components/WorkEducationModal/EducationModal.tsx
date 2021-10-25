@@ -5,6 +5,7 @@ import {
   TextInput,
   Text,
   Pressable,
+  View,
 } from 'react-native'
 import ActionSheet from 'react-native-actionsheet'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -13,11 +14,16 @@ import { IconButton } from 'react-native-paper'
 
 import Margin from '../Margin'
 import { theme } from '../../theme'
-import { AboutMeContainer, AboutMeContainerText } from './AboutMe.styled'
+import {
+  WorkEducationContainer,
+  WorkEducationContainerText,
+  IconRightButton,
+} from './WorkEducation.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { manualKeyboardOffset } from '../../utils/keyboard-offset'
+import RightIcon from '../../assets/icons/right-icon.png'
 
-const AboutMe = () => {
+const EducationModal = () => {
   const { top } = useSafeAreaInsets()
 
   const [isValid, setIsValid] = useState(false)
@@ -50,14 +56,22 @@ const AboutMe = () => {
   }
 
   return (
-    <AboutMeContainer valid={isValid} onPress={showActionSheet}>
-      <AboutMeContainerText valid={isValid}>
-        {aboutMe || 'A little about you...'}
-      </AboutMeContainerText>
+    <WorkEducationContainer valid={isValid} onPress={showActionSheet}>
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}>
+        <WorkEducationContainerText valid={isValid}>
+          {aboutMe || 'Add education'}
+        </WorkEducationContainerText>
+        <IconRightButton source={RightIcon} />
+      </View>
 
       <ActionSheet
         ref={actionSheet}
-        title="Would you like to update your about me?"
+        title="Would you like to update your education?"
         options={optionArray}
         cancelButtonIndex={1}
         tintColor="#000"
@@ -128,8 +142,8 @@ const AboutMe = () => {
           </Pressable>
         </KeyboardAvoidingView>
       </Modal>
-    </AboutMeContainer>
+    </WorkEducationContainer>
   )
 }
 
-export default AboutMe
+export default EducationModal

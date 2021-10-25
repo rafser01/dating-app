@@ -28,7 +28,9 @@ import {
   REQUIRED_ANSWERS_QUANTITY_TEXT,
 } from '../../../constants/answer'
 import LeftIcon from '../../../assets/icons/left-icon.png'
-import AboutMe from '../../../components/AboutMeModal/AboutMe'
+import AboutMeModal from '../../../components/AboutMeModal/AboutMeModal'
+import EducationModal from '../../../components/WorkEducationModal/EducationModal'
+import WorkModal from '../../../components/WorkEducationModal/WorkModal'
 
 const Header = styled.View`
   position: relative;
@@ -203,18 +205,35 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
             initialQuotes={userQuotes}
             onUserQuotesChange={setUserQuotesToUpdate}
           />
-          <Text
-            font="system"
-            size={16}
-            weight="bold"
-            color="paragraph"
-            style={{
-              marginTop: 20,
-              marginLeft: 10,
-            }}>
-            About Me
-          </Text>
-          <AboutMe />
+          <>
+            <Text
+              font="system"
+              size={16}
+              weight="bold"
+              color="paragraph"
+              style={{
+                marginTop: 20,
+                marginLeft: 10,
+              }}>
+              About Me
+            </Text>
+            <AboutMeModal />
+          </>
+          <>
+            <Text
+              font="system"
+              size={16}
+              weight="bold"
+              color="paragraph"
+              style={{
+                marginTop: 20,
+                marginLeft: 10,
+              }}>
+              My work & education
+            </Text>
+            <WorkModal />
+            <EducationModal />
+          </>
         </Content>
       </ScrollView>
     </SafeAreaView>

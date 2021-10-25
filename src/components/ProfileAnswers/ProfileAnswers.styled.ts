@@ -24,7 +24,8 @@ export const ProfileAnswersRowText = styled(Text) <{ valid?: boolean, isItalic?:
 export const ProfileAnswersRowTextPrompt = styled(Text) <{ valid?: boolean, isItalic?: boolean }>`
   font-style: ${({ isItalic }) => isItalic ? 'italic' : 'normal'};
   color: ${({ valid }) => valid ? "#000" : theme.colors.disabled};
-  font-size: ${({ valid }) => valid ? "18px" : "14px"};
+  font-size: ${({ valid }) => valid ? "16px" : "14px"};
+  padding-top: ${({ valid }) => valid ? "10px" : "0px"};
 `
 export const EditButton = styled.Image`
   width: 15px;
