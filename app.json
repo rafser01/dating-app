@@ -3,7 +3,7 @@
     "name": "Gather",
     "slug": "gather",
     "scheme": "gather",
-    "version": "2.3.8",
+    "version": "2.3.9",
     "platforms": ["ios", "android"],
     "sdkVersion": "41.0.0",
     "orientation": "portrait",
@@ -40,7 +40,7 @@
     },
     "android": {
       "package": "com.bauhauslabs.koin",
-      "versionCode": 110,
+      "versionCode": 111,
       "config": {
         "branch": {
           "apiKey": "key_live_ag5DDhbM1cEGeg0OCs8vggoltDjYliqa"
