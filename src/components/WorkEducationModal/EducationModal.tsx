@@ -22,7 +22,6 @@ import {
 } from './WorkEducation.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import RightIcon from '../../assets/icons/right-icon.png'
-import DatePicker from '../DatePicker'
 
 const EducationModal = () => {
   const { top } = useSafeAreaInsets()
