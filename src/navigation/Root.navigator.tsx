@@ -34,23 +34,23 @@ const RootStack = () => {
   }, [accessToken, userProfileCompleted])
 
   const handleNavigator = (): boolean => {
-    if (userProfileCompleted === false) {
-      return true
-    }
-    if (userProfileCompleted) {
-      return false
-    }
     if (isInCompleted && !isLoggedIn) {
       return true
     }
     if (isInCompleted && isLoggedIn) {
       return true
     }
-    if (!isInCompleted && isLoggedIn) {
+    if (!userProfileCompleted && !isInCompleted && isLoggedIn) {
       return false
     }
     if (!isInCompleted && !isLoggedIn) {
       return true
+    }
+    if (userProfileCompleted === false) {
+      return true
+    }
+    if (userProfileCompleted) {
+      return false
     }
     return false
   }
