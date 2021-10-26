@@ -156,7 +156,7 @@ const WorkModal = () => {
               paddingVertical: 10,
               paddingHorizontal: 20,
               borderRadius: 20,
-              color: 'blackCEO',
+              color: 'black',
               fontSize: 16,
               marginVertical: 20,
             }}

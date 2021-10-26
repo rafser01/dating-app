@@ -27,6 +27,7 @@ import { HELP_URL } from '../../constants/urls'
 import { typography } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
 import { useUserImageContext, useUserImages } from '../../contexts/user-image'
+import { ScrollView } from 'react-native-gesture-handler'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { user } = useAuthContext()
@@ -79,156 +80,161 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
   }
 
   return (
-    <SettingsContainer>
-      <SettingsContainerUserItem onPress={toggleEditProfileModal}>
-        <SettingsUserContainer>
-          {userImage && (
-            <SettingsUserImageContainer source={{ uri: userImage }} />
-          )}
-        </SettingsUserContainer>
-        <SettingsUserNameContainer onPress={toggleEditProfileModal}>
-          <SettingsContainerItemIcon
-            source={PenIcon}
+    <ScrollView>
+      <SettingsContainer>
+        <SettingsContainerUserItem onPress={toggleEditProfileModal}>
+          <SettingsUserContainer>
+            {userImage && (
+              <SettingsUserImageContainer source={{ uri: userImage }} />
+            )}
+          </SettingsUserContainer>
+          <SettingsUserNameContainer onPress={toggleEditProfileModal}>
+            <SettingsContainerItemIcon
+              source={PenIcon}
+              style={{
+                width: 16,
+                height: 16,
+              }}
+            />
+            <Text
+              align="center"
+              size={18}
+              style={{
+                fontFamily: `${typography.nats}`,
+                width: 35,
+                lineHeight: 25,
+                marginBottom: 0,
+              }}>
+              {user?.first_name}
+            </Text>
+          </SettingsUserNameContainer>
+        </SettingsContainerUserItem>
+        <SettingsContainerItem onPress={toggleModeModal}>
+          <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
+            Mode
+          </Text>
+          <View
             style={{
-              width: 16,
-              height: 16,
+              flexDirection: 'row',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}>
+            <Text
+              size={18}
+              style={{
+                color: '#ababab',
+                fontWeight: 'bold',
+                fontFamily: `${typography.nats}`,
+              }}>
+              {mode ? toCapitalizeFirstLetter(mode) : 'Select Mode'}
+            </Text>
+            <SettingsContainerItemIcon
+              source={ArrowRightIcon}
+              style={{
+                width: 16,
+                height: 16,
+                tintColor: '#ababab',
+              }}
+            />
+          </View>
+        </SettingsContainerItem>
+        <SettingsContainerItem onPress={() => setShowModal(true)}>
+          <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
+            Preferences
+          </Text>
+          <SettingsContainerItemIcon source={PreferenceIcon} />
+        </SettingsContainerItem>
+        <SettingsContainerItem onPress={toggleAccountModal}>
+          <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
+            Account
+          </Text>
+          <SettingsContainerItemIcon source={SettingIcon} />
+        </SettingsContainerItem>
+        <SettingsContainerItem onPress={() => setShowHelpForm(true)}>
+          <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
+            Help
+          </Text>
+          <SettingsContainerItemIcon
+            source={HandIcon}
+            style={{
+              width: 30,
+              height: 30,
             }}
           />
-          <Text
-            align="center"
-            size={18}
-            style={{
-              fontFamily: `${typography.nats}`,
-              width: 35,
-              lineHeight: 25,
-              marginBottom: 0,
-            }}>
-            {user?.first_name}
+        </SettingsContainerItem>
+        <SettingsContainerItem
+          onPress={() =>
+            navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'settings' })
+          }>
+          <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
+            Location
           </Text>
-        </SettingsUserNameContainer>
-      </SettingsContainerUserItem>
-      <SettingsContainerItem onPress={toggleModeModal}>
-        <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
-          Mode
-        </Text>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}>
-          <Text
-            size={18}
+          <View
             style={{
-              color: '#ababab',
-              fontWeight: 'bold',
-              fontFamily: `${typography.nats}`,
+              flexDirection: 'row',
+              justifyContent: 'center',
+              alignItems: 'center',
             }}>
-            {mode ? toCapitalizeFirstLetter(mode) : 'Select Mode'}
-          </Text>
-          <SettingsContainerItemIcon
-            source={ArrowRightIcon}
-            style={{
-              width: 16,
-              height: 16,
-              tintColor: '#ababab',
-            }}
+            <Text
+              size={18}
+              style={{
+                color: '#ababab',
+                fontWeight: 'bold',
+                fontFamily: `${typography.nats}`,
+              }}>
+              {toCapitalizeFirstLetter(showLocationName())}
+            </Text>
+            <SettingsContainerItemIcon
+              source={ArrowRightIcon}
+              style={{
+                width: 16,
+                height: 16,
+                tintColor: '#ababab',
+              }}
+            />
+          </View>
+        </SettingsContainerItem>
+
+        <Modal
+          animationType="slide"
+          transparent={false}
+          visible={editProfileModalOpen}>
+          <SettingsEditPofile
+            onDone={toggleEditProfileModal}
+            onCancel={toggleEditProfileModal}
           />
-        </View>
-      </SettingsContainerItem>
-      <SettingsContainerItem onPress={() => setShowModal(true)}>
-        <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
-          Preferences
-        </Text>
-        <SettingsContainerItemIcon source={PreferenceIcon} />
-      </SettingsContainerItem>
-      <SettingsContainerItem onPress={toggleAccountModal}>
-        <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
-          Account
-        </Text>
-        <SettingsContainerItemIcon source={SettingIcon} />
-      </SettingsContainerItem>
-      <SettingsContainerItem onPress={() => setShowHelpForm(true)}>
-        <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
-          Help
-        </Text>
-        <SettingsContainerItemIcon
-          source={HandIcon}
-          style={{
-            width: 30,
-            height: 30,
+        </Modal>
+        <Modal
+          animationType="slide"
+          transparent={false}
+          visible={modeModalOpen}>
+          <SettingsMode
+            value={mode}
+            onDone={handleDoneMode}
+            onCancel={toggleModeModal}
+          />
+        </Modal>
+
+        <AccountModal
+          visible={accountModalOpen}
+          onRequestClose={() => setAccountModalOpen(false)}
+        />
+        <WebViewModal
+          uri={HELP_URL}
+          visible={showHelpForm}
+          onRequestClose={() => {
+            setShowHelpForm(false)
           }}
         />
-      </SettingsContainerItem>
-      <SettingsContainerItem
-        onPress={() =>
-          navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'settings' })
-        }>
-        <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
-          Location
-        </Text>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}>
-          <Text
-            size={18}
-            style={{
-              color: '#ababab',
-              fontWeight: 'bold',
-              fontFamily: `${typography.nats}`,
-            }}>
-            {toCapitalizeFirstLetter(showLocationName())}
-          </Text>
-          <SettingsContainerItemIcon
-            source={ArrowRightIcon}
-            style={{
-              width: 16,
-              height: 16,
-              tintColor: '#ababab',
-            }}
-          />
-        </View>
-      </SettingsContainerItem>
-
-      <Modal
-        animationType="slide"
-        transparent={false}
-        visible={editProfileModalOpen}>
-        <SettingsEditPofile
-          onDone={toggleEditProfileModal}
-          onCancel={toggleEditProfileModal}
+        <PreferenceModal
+          userPreference={userPreference}
+          visible={showPreferenceModal}
+          onHandleModal={() => {
+            setShowModal(!showPreferenceModal)
+          }}
         />
-      </Modal>
-      <Modal animationType="slide" transparent={false} visible={modeModalOpen}>
-        <SettingsMode
-          value={mode}
-          onDone={handleDoneMode}
-          onCancel={toggleModeModal}
-        />
-      </Modal>
-
-      <AccountModal
-        visible={accountModalOpen}
-        onRequestClose={() => setAccountModalOpen(false)}
-      />
-      <WebViewModal
-        uri={HELP_URL}
-        visible={showHelpForm}
-        onRequestClose={() => {
-          setShowHelpForm(false)
-        }}
-      />
-      <PreferenceModal
-        userPreference={userPreference}
-        visible={showPreferenceModal}
-        onHandleModal={() => {
-          setShowModal(!showPreferenceModal)
-        }}
-      />
-    </SettingsContainer>
+      </SettingsContainer>
+    </ScrollView>
   )
 }
 

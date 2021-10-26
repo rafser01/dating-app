@@ -99,7 +99,7 @@ const AboutMeModal = () => {
               height: SCREEN_HEIGHT * 0.3,
               width: SCREEN_WIDTH * 0.9,
               backgroundColor: theme.colors.primary,
-              padding: 10,
+              padding: 20,
               borderRadius: 20,
               color: 'white',
               fontSize: 16,
