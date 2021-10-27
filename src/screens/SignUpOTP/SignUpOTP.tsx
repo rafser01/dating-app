@@ -49,23 +49,25 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       })
   }
 
-  const handleConfirmOTP = () => {
-    registerUserOrLogin({
-      requestId: requestIdCode,
-      otp: code,
-    })
-      .then(async () => {
-        if (route.params.login) {
-          setInCompletedSession(null)
-          setIsLoggedIn(true)
-        } else {
-          setInCompletedSession('SIGN_UP_NAME_SCREEN')
-          navigation.navigate('SIGN_UP_NAME_SCREEN')
-        }
+  const handleConfirmOTP = async () => {
+    if (code) {
+      await registerUserOrLogin({
+        requestId: requestIdCode,
+        otp: code,
       })
-      .catch(err => {
-        messageHandler.danger(err.message, false)
-      })
+        .then(async () => {
+          if (route.params.login) {
+            setInCompletedSession(null)
+            setIsLoggedIn(true)
+          } else {
+            setInCompletedSession('SIGN_UP_NAME_SCREEN')
+            navigation.navigate('SIGN_UP_NAME_SCREEN')
+          }
+        })
+        .catch(err => {
+          messageHandler.danger(err.message, false)
+        })
+    }
   }
 
   const handleNavigateEditNumber = () => {
