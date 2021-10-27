@@ -20,9 +20,9 @@ import { manualKeyboardOffset } from '../../utils/keyboard-offset'
 const AboutMeModal = () => {
   const { top } = useSafeAreaInsets()
 
-  const [isValid, setIsValid] = useState(false)
-  const [showModal, setShowModal] = useState(false)
-  const [aboutMe, setAboutMe] = useState('')
+  const [isValid, setIsValid] = useState<boolean>(false)
+  const [showModal, setShowModal] = useState<boolean>(false)
+  const [aboutMe, setAboutMe] = useState<string | undefined>('')
 
   const onUpdateAboutMe = () => {
     setShowModal(!showModal)
@@ -42,7 +42,7 @@ const AboutMeModal = () => {
     setShowModal(false)
   }
 
-  const actionSheet = useRef()
+  const actionSheet = useRef<ActionSheet>(null)
   const optionArray = ['Update', 'Cancel']
 
   const showActionSheet = () => {

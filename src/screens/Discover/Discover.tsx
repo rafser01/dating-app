@@ -151,7 +151,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     }
   }
 
-  const actionSheet = useRef()
+  const actionSheet = useRef<ActionSheet>(null)
   const optionArray = ['Report', 'Cancel']
 
   const showActionSheet = () => {
@@ -242,7 +242,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
         options={optionArray}
         cancelButtonIndex={1}
         destructiveButtonIndex={1}
-        onPress={index => {
+        onPress={() => {
           Alert.alert('Submitted', 'Account successfully reported')
         }}
       />

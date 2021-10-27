@@ -31,6 +31,7 @@ import LeftIcon from '../../../assets/icons/left-icon.png'
 import AboutMeModal from '../../../components/AboutMeModal/AboutMeModal'
 import EducationModal from '../../../components/WorkEducationModal/EducationModal'
 import WorkModal from '../../../components/WorkEducationModal/WorkModal'
+// import { useUserContext } from '../../../contexts/user'
 
 const Header = styled.View`
   position: relative;

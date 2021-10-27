@@ -1,12 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {
-  KeyboardAvoidingView,
-  Modal,
-  TextInput,
-  Text,
-  Pressable,
-  View,
-} from 'react-native'
+import { Modal, TextInput, Text, Pressable, View } from 'react-native'
 import ActionSheet from 'react-native-actionsheet'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TouchableOpacity } from 'react-native-gesture-handler'
@@ -22,20 +15,20 @@ import {
 } from './WorkEducation.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import RightIcon from '../../assets/icons/right-icon.png'
+import { useUserContext } from '../../contexts/user'
 
 const EducationModal = () => {
   const { top } = useSafeAreaInsets()
-  const actionSheet = useRef()
-  const pickerRef = useRef()
+  // const { updateUserProfile, loadingUpdateUser } = useUserContext()
+  const actionSheet = useRef<ActionSheet>(null)
 
-  const [isValid, setIsValid] = useState(false)
-  const [showModal, setShowModal] = useState(false)
-  const [showPicker, setShowPicker] = useState(false)
-  const [institution, setInstitution] = useState('')
-  const [gradYear, setGradYear] = useState('')
+  const [isValid, setIsValid] = useState<boolean>(false)
+  const [showModal, setShowModal] = useState<boolean>(false)
+  const [institution, setInstitution] = useState<string | undefined>('')
+  const [gradYear, setGradYear] = useState<string | undefined>('')
 
   const onShowPicker = () => {
-    open()
+    //TODO: auto hide the date picker
   }
 
   const onUpdateAboutMe = () => {
@@ -68,14 +61,6 @@ const EducationModal = () => {
 
   const showActionSheet = () => {
     actionSheet?.current.show()
-  }
-
-  function open() {
-    pickerRef.current.focus()
-  }
-
-  function close() {
-    pickerRef.current.blur()
   }
 
   return (
@@ -212,14 +197,13 @@ const EducationModal = () => {
               alignItems: 'center',
             }}>
             <Picker
-              ref={pickerRef}
               mode="dialog"
               selectedValue={gradYear}
               style={{
                 width: '80%',
                 height: '80%',
               }}
-              onValueChange={(itemValue, itemIndex) => setGradYear(itemValue)}>
+              onValueChange={itemValue => setGradYear(itemValue)}>
               <Picker.Item label="1980" value="1980" />
               <Picker.Item label="1981" value="1981" />
               <Picker.Item label="1982" value="1982" />

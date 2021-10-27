@@ -1,12 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {
-  KeyboardAvoidingView,
-  Modal,
-  TextInput,
-  Text,
-  Pressable,
-  View,
-} from 'react-native'
+import { Modal, TextInput, Text, Pressable, View } from 'react-native'
 import ActionSheet from 'react-native-actionsheet'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TouchableOpacity } from 'react-native-gesture-handler'
@@ -19,34 +12,35 @@ import {
   WorkEducationContainerText,
   IconRightButton,
 } from './WorkEducation.styled'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { SCREEN_WIDTH } from '../../constants/layout'
 import RightIcon from '../../assets/icons/right-icon.png'
+import { useUserContext, useUserProfile } from '../../contexts/user'
+import messageHandler from '../../utils/message-handler'
+import { useAuthContext } from '../../contexts/auth'
 
 const WorkModal = () => {
   const { top } = useSafeAreaInsets()
+  const { user } = useAuthContext()
+  const userProfile = useUserProfile(user?.id)
+  const { updateUserProfile, getUserProfile } = useUserContext()
 
-  const [isValid, setIsValid] = useState(false)
-  const [showModal, setShowModal] = useState(false)
-  const [jobTitle, setJobTitle] = useState('')
-  const [company, setCompany] = useState('')
+  const [isValid, setIsValid] = useState<boolean>(false)
+  const [showModal, setShowModal] = useState<boolean>(false)
+  const [jobTitle, setJobTitle] = useState<string | undefined>(
+    userProfile?.occupation || ''
+  )
+  const [company, setCompany] = useState<string | undefined>(
+    userProfile?.company || ''
+  )
 
-  const onUpdateAboutMe = () => {
-    setShowModal(!showModal)
-  }
-  const onRequestClose = () => {
-    if (jobTitle !== '' || company !== '') {
-      //TODO: Send the about me data to back end.
-      setIsValid(true)
+  useEffect(() => {
+    if (company === '' || jobTitle === '') {
+      if (user) {
+        getUserProfile(user?.id)
+        console.log('fetch user')
+      }
     }
-    setShowModal(!showModal)
-  }
-  const updateAboutMe = () => {
-    if (jobTitle !== '' || company !== '') {
-      //TODO: Send the about me data to back end.
-      setIsValid(true)
-    }
-    setShowModal(false)
-  }
+  }, [company, jobTitle])
 
   useEffect(() => {
     if (jobTitle !== '' || company !== '') {
@@ -54,7 +48,36 @@ const WorkModal = () => {
     }
   }, [jobTitle, company])
 
-  const actionSheet = useRef()
+  const onUpdateAboutMe = () => {
+    setShowModal(!showModal)
+  }
+
+  const onRequestClose = () => {
+    if (jobTitle !== '' || company !== '') {
+      setIsValid(true)
+    }
+    setShowModal(!showModal)
+  }
+
+  const updateAboutMe = () => {
+    if (jobTitle !== '' || company !== '') {
+      updateUserProfile({
+        occupation: jobTitle,
+        company: company,
+      })
+        .then(() => {
+          if (jobTitle && company) {
+            setIsValid(true)
+          }
+        })
+        .catch(err => {
+          messageHandler.danger(err.message)
+        })
+    }
+    setShowModal(false)
+  }
+
+  const actionSheet = useRef<ActionSheet>(null)
   const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
 
   const showActionSheet = () => {

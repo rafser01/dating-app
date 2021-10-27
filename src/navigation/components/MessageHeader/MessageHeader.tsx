@@ -34,7 +34,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
     onBack()
   }
 
-  const actionSheet = useRef()
+  const actionSheet = useRef<ActionSheet>(null)
   const optionArray = ['Report', 'Cancel']
 
   const showActionSheet = () => {
@@ -60,7 +60,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
         options={optionArray}
         cancelButtonIndex={1}
         destructiveButtonIndex={1}
-        onPress={index => {
+        onPress={() => {
           Alert.alert('Submitted', 'Account successfully reported')
         }}
       />
