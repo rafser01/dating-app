@@ -126,7 +126,11 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
           }
         })
         .catch(err => {
-          messageHandler.danger(err.message, false)
+          if (err.status === 400) {
+            navigation.navigate('OUT_OF_LIKES_SCREEN')
+          } else {
+            messageHandler.danger(err.message, false)
+          }
         })
     }
   }
