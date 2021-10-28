@@ -15,6 +15,7 @@ const SignUpModeScreen = () => {
   const handleLogin = () => {
     updateUserProfile({
       match_mode: option,
+      pending_signup_step: undefined,
     })
       .then(async () => {
         setInCompletedSession(null)

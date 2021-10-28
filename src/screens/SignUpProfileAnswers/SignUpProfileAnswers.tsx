@@ -8,6 +8,7 @@ import { REQUIRED_ANSWERS_QUANTITY } from '../../constants/answer'
 import { UpsertUserQuoteRequest } from '../../api/user-quote'
 import { useUserQuoteContext } from '../../contexts/user-quote'
 import { useAuthContext } from '../../contexts/auth'
+import { useUserContext } from '../../contexts/user'
 
 const SignUpProfileAnswersScreen = ({
   navigation,
@@ -16,6 +17,7 @@ const SignUpProfileAnswersScreen = ({
   const [quotes, setQuotes] = useState<UpsertUserQuoteRequest[]>([])
   const { upsertUserQuotes, loadingUpsertUserQuotes } = useUserQuoteContext()
   const { setInCompletedSession } = useAuthContext()
+  const { updateUserProfile } = useUserContext()
 
   useEffect(() => {
     (async () => {
@@ -26,15 +28,21 @@ const SignUpProfileAnswersScreen = ({
     setDisabled(quotes.length === REQUIRED_ANSWERS_QUANTITY ? false : true)
   }, [quotes])
 
+  const handleNext = async () => {
+    await updateUserProfile({
+      pending_signup_step: 'SIGN_UP_MODE_SCREEN',
+    }).then(async () => {
+      setInCompletedSession('SIGN_UP_MODE_SCREEN')
+      navigation.navigate('SIGN_UP_MODE_SCREEN')
+    })
+  }
+
   return (
     <SignUpTemplate
       title="Write your profile answers"
       disabled={disabled}
       loading={loadingUpsertUserQuotes}
-      onNextPress={async () => {
-        setInCompletedSession('SIGN_UP_MODE_SCREEN')
-        navigation.navigate('SIGN_UP_MODE_SCREEN')
-      }}>
+      onNextPress={handleNext}>
       <SignUpProfileAnswersContainer>
         <ProfileAnswers onUserQuotesChange={quotes => setQuotes(quotes)} />
       </SignUpProfileAnswersContainer>

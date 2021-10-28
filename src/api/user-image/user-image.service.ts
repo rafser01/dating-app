@@ -11,7 +11,9 @@ import * as FileSystem from 'expo-file-system'
 class UserImageService {
   url = '/user_images'
 
-  generateUploadPresignedURL = async (body: GenerateUploadPresignedURLRequest): Promise<GenerateUploadPresignedURLResponse> => {
+  generateUploadPresignedURL = async (
+    body: GenerateUploadPresignedURLRequest
+  ): Promise<GenerateUploadPresignedURLResponse> => {
     const { data } = await axios.post(this.url, body)
     return data.data
   }
@@ -35,7 +37,7 @@ class UserImageService {
   }
 
   getUserImages = async (id?: string): Promise<UserImage[]> => {
-    const { data } = await axios.get(`${this.url}${id? `?user_id=${id}` : ''}`)
+    const { data } = await axios.get(`${this.url}${id ? `?user_id=${id}` : ''}`)
     return data.data
   }
 }

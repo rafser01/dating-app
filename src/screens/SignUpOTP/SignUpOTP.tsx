@@ -16,12 +16,13 @@ import {
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field'
 import messageHandler from '../../utils/message-handler'
+import { useUserContext } from '../../contexts/user'
 
 const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const { showActionSheetWithOptions } = useActionSheet()
-  const { setInCompletedSession } = useAuthContext()
+  const { userProfileCompleted } = useUserContext()
   const { phone, requestId } = route.params
   const [code, setCode] = useState('')
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
@@ -32,6 +33,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   })
   const {
     setIsLoggedIn,
+    setInCompletedSession,
+    user,
     createOTP,
     registerUserOrLogin,
     loadingOTP,
@@ -57,8 +60,15 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       })
         .then(async () => {
           if (route.params.login) {
-            setInCompletedSession(null)
-            setIsLoggedIn(true)
+            if (!userProfileCompleted && user) {
+              if (user.pending_signup_step) {
+                setInCompletedSession(user.pending_signup_step)
+                navigation.navigate(user.pending_signup_step)
+              }
+            } else {
+              setInCompletedSession(null)
+              setIsLoggedIn(true)
+            }
           } else {
             setInCompletedSession('SIGN_UP_NAME_SCREEN')
             navigation.navigate('SIGN_UP_NAME_SCREEN')

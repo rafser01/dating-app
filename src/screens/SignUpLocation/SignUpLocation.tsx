@@ -65,6 +65,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const nextStep = async () => {
     if (isLocationEnabled && userLocation && location) {
       await updateUserProfile({
+        pending_signup_step: 'SIGN_UP_GENDER_SCREEN',
         longitude: location?.coords.longitude.toString(),
         latitude: location?.coords.latitude.toString(),
         location: userLocation,
