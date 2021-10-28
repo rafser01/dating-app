@@ -33,6 +33,9 @@ const WorkModal = () => {
     userProfile?.company || ''
   )
 
+  const actionSheet = useRef<ActionSheet>(null)
+  const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
+
   useEffect(() => {
     if (company === '' || jobTitle === '') {
       if (user) {
@@ -48,7 +51,7 @@ const WorkModal = () => {
     }
   }, [jobTitle, company])
 
-  const onUpdateAboutMe = () => {
+  const onUpdateWork = () => {
     setShowModal(!showModal)
   }
 
@@ -59,7 +62,7 @@ const WorkModal = () => {
     setShowModal(!showModal)
   }
 
-  const updateAboutMe = () => {
+  const updateWork = () => {
     if (jobTitle !== '' || company !== '') {
       updateUserProfile({
         occupation: jobTitle,
@@ -76,9 +79,6 @@ const WorkModal = () => {
     }
     setShowModal(false)
   }
-
-  const actionSheet = useRef<ActionSheet>(null)
-  const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
 
   const showActionSheet = () => {
     actionSheet?.current.show()
@@ -110,7 +110,7 @@ const WorkModal = () => {
         tintColor="#000"
         onPress={index => {
           if (index === 0) {
-            onUpdateAboutMe()
+            onUpdateWork()
           } else {
             return
           }
@@ -142,7 +142,7 @@ const WorkModal = () => {
             Add job
           </Text>
           <Pressable
-            onPress={updateAboutMe}
+            onPress={updateWork}
             disabled={!isValid}
             style={{
               height: 40,

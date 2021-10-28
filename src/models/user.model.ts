@@ -8,6 +8,8 @@ export type User = {
   birth_date?: null | string | Date
   cannabis?: null | string | string
   company?: null | string | string
+  about?: null | string
+  education?: null | string
   created_at?: Date | string
   drinker?: null | string
   drugs?: null | string

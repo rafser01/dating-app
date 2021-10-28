@@ -15,23 +15,61 @@ import {
 } from './WorkEducation.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import RightIcon from '../../assets/icons/right-icon.png'
-import { useUserContext } from '../../contexts/user'
+import { useUserContext, useUserProfile } from '../../contexts/user'
+import { useAuthContext } from '../../contexts/auth'
+import messageHandler from '../../utils/message-handler'
 
 const EducationModal = () => {
   const { top } = useSafeAreaInsets()
-  // const { updateUserProfile, loadingUpdateUser } = useUserContext()
-  const actionSheet = useRef<ActionSheet>(null)
+  const { user } = useAuthContext()
+  const userProfile = useUserProfile(user?.id)
+  const { updateUserProfile, getUserProfile } = useUserContext()
 
   const [isValid, setIsValid] = useState<boolean>(false)
   const [showModal, setShowModal] = useState<boolean>(false)
-  const [institution, setInstitution] = useState<string | undefined>('')
-  const [gradYear, setGradYear] = useState<string | undefined>('')
+  const [education, setEducation] = useState<string[] | undefined>([])
+  const [institution, setInstitution] = useState<string | undefined>(
+    education?.[0] || ''
+  )
+  const [gradYear, setGradYear] = useState<string | undefined>(
+    education?.[1] || ''
+  )
+
+  const actionSheet = useRef<ActionSheet>(null)
+  const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
+
+  useEffect(() => {
+    if (institution === '' || gradYear === '') {
+      if (user) {
+        getUserProfile(user?.id)
+        console.log('fetch user')
+      }
+    }
+  }, [institution, gradYear])
+
+  useEffect(() => {
+    if (userProfile) {
+      const education = userProfile?.education
+      const educationArray = education?.split(' ')
+      const institution = educationArray?.[0]
+      const gradYear = educationArray?.[1]
+      setEducation(educationArray)
+      setInstitution(institution)
+      setGradYear(gradYear)
+    }
+  }, [userProfile])
+
+  useEffect(() => {
+    if (institution !== '' || gradYear !== '') {
+      setIsValid(true)
+    }
+  }, [institution, gradYear])
 
   const onShowPicker = () => {
     //TODO: auto hide the date picker
   }
 
-  const onUpdateAboutMe = () => {
+  const onUpdateEducation = () => {
     setShowModal(!showModal)
   }
 
@@ -43,10 +81,19 @@ const EducationModal = () => {
     setShowModal(!showModal)
   }
 
-  const updateAboutMe = () => {
+  const updateEducation = () => {
     if (institution !== '' || gradYear !== '') {
-      //TODO: Send the about me data to back end.
-      setIsValid(true)
+      updateUserProfile({
+        education: `${institution} ${gradYear}`,
+      })
+        .then(() => {
+          if (institution) {
+            setIsValid(true)
+          }
+        })
+        .catch(err => {
+          messageHandler.danger(err.message)
+        })
     }
     setShowModal(false)
   }
@@ -56,8 +103,6 @@ const EducationModal = () => {
       setIsValid(true)
     }
   }, [institution, gradYear])
-
-  const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
 
   const showActionSheet = () => {
     actionSheet?.current.show()
@@ -90,7 +135,7 @@ const EducationModal = () => {
         tintColor="#000"
         onPress={index => {
           if (index === 0) {
-            onUpdateAboutMe()
+            onUpdateEducation()
           } else {
             return
           }
@@ -122,7 +167,7 @@ const EducationModal = () => {
             Add education
           </Text>
           <Pressable
-            onPress={updateAboutMe}
+            onPress={updateEducation}
             disabled={!isValid}
             style={{
               height: 40,

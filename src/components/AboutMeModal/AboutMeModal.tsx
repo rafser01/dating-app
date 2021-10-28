@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
   KeyboardAvoidingView,
   Modal,
@@ -16,28 +16,60 @@ import { theme } from '../../theme'
 import { AboutMeContainer, AboutMeContainerText } from './AboutMeModal.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { manualKeyboardOffset } from '../../utils/keyboard-offset'
+import { useAuthContext } from '../../contexts/auth'
+import { useUserContext, useUserProfile } from '../../contexts/user'
+import messageHandler from '../../utils/message-handler'
 
 const AboutMeModal = () => {
   const { top } = useSafeAreaInsets()
+  const { user } = useAuthContext()
+  const userProfile = useUserProfile(user?.id)
+  const { updateUserProfile, getUserProfile } = useUserContext()
 
   const [isValid, setIsValid] = useState<boolean>(false)
   const [showModal, setShowModal] = useState<boolean>(false)
-  const [aboutMe, setAboutMe] = useState<string | undefined>('')
+  const [aboutMe, setAboutMe] = useState<string | undefined>(
+    userProfile?.about || ''
+  )
+
+  useEffect(() => {
+    if (aboutMe === '') {
+      if (user) {
+        getUserProfile(user?.id)
+        console.log('fetch user')
+      }
+    }
+  }, [aboutMe])
+
+  useEffect(() => {
+    if (aboutMe !== '') {
+      setIsValid(true)
+    }
+  }, [aboutMe])
 
   const onUpdateAboutMe = () => {
     setShowModal(!showModal)
   }
+
   const onRequestClose = () => {
     if (aboutMe !== '') {
-      //TODO: Send the about me data to back end.
       setIsValid(true)
     }
     setShowModal(!showModal)
   }
   const updateAboutMe = () => {
     if (aboutMe !== '') {
-      //TODO: Send the about me data to back end.
-      setIsValid(true)
+      updateUserProfile({
+        about: aboutMe,
+      })
+        .then(() => {
+          if (aboutMe) {
+            setIsValid(true)
+          }
+        })
+        .catch(err => {
+          messageHandler.danger(err.message)
+        })
     }
     setShowModal(false)
   }
