@@ -100,7 +100,7 @@ const EducationModal = () => {
   }
 
   const showActionSheet = () => {
-    actionSheet?.current.show()
+    current.show()
   }
 
   return (

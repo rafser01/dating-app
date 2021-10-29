@@ -151,7 +151,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     }
   }
 
-  const actionSheet = useRef<ActionSheet>(null)
+  const actionSheet: any = useRef()
   const optionArray = ['Report', 'Cancel']
 
   const showActionSheet = () => {

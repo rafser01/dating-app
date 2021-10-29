@@ -34,7 +34,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
     onBack()
   }
 
-  const actionSheet = useRef<ActionSheet>(null)
+  const actionSheet: any = useRef<ActionSheet>(null)
   const optionArray = ['Report', 'Cancel']
 
   const showActionSheet = () => {
