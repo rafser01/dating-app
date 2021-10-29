@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import {
   ProfileAnswersRow,
   ProfileAnswersRowText,
@@ -14,14 +14,54 @@ import { IconButton } from 'react-native-paper'
 import { theme } from '../../theme'
 import XIcon from '../../assets/icons/x-icon.png'
 import { Pressable } from 'react-native'
+import ActionSheet from 'react-native-actionsheet'
 
 type Props = {
   onRemoveAnswer: (orderIndex: number) => void
   onAddAnswer: (orderIndex: number) => void
   quote: ProfileAnswersQuote
+  setShowModal: any
+  mode: any
+  setMode: any
 }
 
-const ProfileAnswer = ({ onRemoveAnswer, onAddAnswer, quote }: Props) => {
+const ProfileAnswer = ({
+  onRemoveAnswer,
+  onAddAnswer,
+  quote,
+  setShowModal,
+  mode,
+  setMode,
+}: Props) => {
+  const actionSheet: any = useRef()
+  const isValid = quote && quote.prompt && quote.prompt.text !== ''
+  const optionArray1: any = ['Add', 'Cancel']
+  const optionArray2: any = ['Update', 'Delete', 'Cancel']
+
+  const showActionSheet = () => {
+    actionSheet?.current.show()
+  }
+
+  const onRemovePromptPressed = () => {
+    onRemoveAnswer(quote.order_index)
+  }
+
+  const onPromptPressed = () => {
+    if (!isValid) {
+      onAddPromptPressed()
+    } else {
+      onUpdatePromptPressed()
+    }
+  }
+  const onAddPromptPressed = () => {
+    onAddAnswer(quote.order_index)
+  }
+
+  const onUpdatePromptPressed = () => {
+    setMode('answer')
+    setShowModal(true)
+  }
+
   return (
     <ProfileAnswersRow
       valid={!!quote.prompt && quote.prompt.text !== '' && quote.quote !== ''}>
@@ -47,7 +87,7 @@ const ProfileAnswer = ({ onRemoveAnswer, onAddAnswer, quote }: Props) => {
         valid={!!quote.prompt && quote.prompt.text !== ''}>
         {quote && quote.prompt && quote.prompt.text !== '' ? (
           <ProfileAnswersButtonContainer style={{}}>
-            <Pressable onPress={() => onRemoveAnswer(quote.order_index)}>
+            <Pressable onPress={showActionSheet}>
               <EditButton source={XIcon} />
             </Pressable>
           </ProfileAnswersButtonContainer>
@@ -57,11 +97,33 @@ const ProfileAnswer = ({ onRemoveAnswer, onAddAnswer, quote }: Props) => {
               icon="plus-thick"
               color={theme.colors.white}
               size={16}
-              onPress={() => onAddAnswer(quote.order_index)}
+              onPress={showActionSheet}
             />
           </ProfileAnswersButtonContainer>
         )}
       </ProfileAnswersRowButtonRound>
+
+      <ActionSheet
+        ref={actionSheet}
+        title={
+          !isValid
+            ? 'Would you like to add your profile prompt'
+            : 'Would you like to update your profile prompt'
+        }
+        options={!isValid ? optionArray1 : optionArray2}
+        cancelButtonIndex={!isValid ? 1 : 2}
+        tintColor="#000"
+        onPress={index => {
+          if (index === 0) {
+            onPromptPressed()
+          }
+          if (index === 1) {
+            onRemovePromptPressed()
+          } else {
+            return
+          }
+        }}
+      />
     </ProfileAnswersRow>
   )
 }

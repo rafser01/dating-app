@@ -29,8 +29,10 @@ type Props = {
   currentAnswer?: ProfileAnswersQuote | null
   onClose: () => void
   onSeletPrompt: (prompt: Prompt) => void
-  onDone: () => void
+  onDone: (prompt: Prompt) => void
   onAnswerTextChange: (text: string) => void
+  mode: any
+  setMode: any
 }
 
 const ProfileAnswersModal = ({
@@ -40,8 +42,9 @@ const ProfileAnswersModal = ({
   onSeletPrompt,
   onDone,
   onAnswerTextChange,
+  mode,
+  setMode,
 }: Props) => {
-  const [mode, setMode] = useState<'prompt' | 'answer'>('prompt')
   const { prompts, getPrompts } = usePromptContext()
 
   useEffect(() => {
@@ -54,14 +57,14 @@ const ProfileAnswersModal = ({
     onClose()
   }
 
-  const handleDone = () => {
-    setMode('prompt')
-    onDone()
-  }
-
   const handleSelectPrompt = (prompt: Prompt) => {
     setMode('answer')
     onSeletPrompt(prompt)
+  }
+
+  const handleDone = (prompt: Prompt) => {
+    setMode('prompt')
+    onDone(prompt)
   }
 
   if (!currentAnswer) return null

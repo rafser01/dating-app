@@ -33,14 +33,16 @@ const WorkModal = () => {
     userProfile?.company || ''
   )
 
-  const actionSheet = useRef<ActionSheet>(null)
+  const actionSheet: any = useRef()
   const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
 
   useEffect(() => {
-    if (company === '' || jobTitle === '') {
-      if (user) {
-        getUserProfile(user?.id)
-        console.log('fetch user')
+    async () => {
+      if (company === '' || jobTitle === '') {
+        if (user) {
+          await getUserProfile(user?.id)
+          console.log('fetch user')
+        }
       }
     }
   }, [company, jobTitle])
@@ -56,15 +58,12 @@ const WorkModal = () => {
   }
 
   const onRequestClose = () => {
-    if (jobTitle !== '' || company !== '') {
-      setIsValid(true)
-    }
     setShowModal(!showModal)
   }
 
-  const updateWork = () => {
+  const updateWork = async () => {
     if (jobTitle !== '' || company !== '') {
-      updateUserProfile({
+      await updateUserProfile({
         occupation: jobTitle,
         company: company,
       })
@@ -143,7 +142,7 @@ const WorkModal = () => {
           </Text>
           <Pressable
             onPress={updateWork}
-            disabled={!isValid}
+            disabled={!jobTitle || !company}
             style={{
               height: 40,
               width: 60,
@@ -153,7 +152,7 @@ const WorkModal = () => {
             }}>
             <Text
               style={{
-                color: !isValid ? theme.colors.disabled : 'black',
+                color: !jobTitle || !company ? theme.colors.disabled : 'black',
                 fontWeight: 'bold',
                 fontSize: 16,
               }}>
@@ -169,7 +168,7 @@ const WorkModal = () => {
           <TextInput
             placeholder="Your title"
             value={jobTitle}
-            multiline={true}
+            textAlign="left"
             onChangeText={setJobTitle}
             style={{
               height: 40,

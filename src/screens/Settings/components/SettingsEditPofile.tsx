@@ -125,6 +125,11 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
     }
   }
 
+  const onProfileEditSaved = async () => {
+    onCancel
+    await handleDone()
+  }
+
   return (
     <SafeAreaView>
       <Header>
@@ -138,7 +143,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
         </Text>
         <HeaderButton
           style={{ position: 'absolute', top: 15, left: 20 }}
-          onPress={onCancel}>
+          onPress={onProfileEditSaved}>
           <IconButton source={LeftIcon} />
         </HeaderButton>
         <HeaderButton

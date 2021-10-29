@@ -52,14 +52,12 @@ const AboutMeModal = () => {
   }
 
   const onRequestClose = () => {
-    if (aboutMe !== '') {
-      setIsValid(true)
-    }
     setShowModal(!showModal)
   }
-  const updateAboutMe = () => {
+
+  const updateAboutMe = async () => {
     if (aboutMe !== '') {
-      updateUserProfile({
+      await updateUserProfile({
         about: aboutMe,
       })
         .then(() => {
@@ -74,7 +72,7 @@ const AboutMeModal = () => {
     setShowModal(false)
   }
 
-  const actionSheet = useRef<ActionSheet>(null)
+  const actionSheet: any = useRef()
   const optionArray = ['Update', 'Cancel']
 
   const showActionSheet = () => {
@@ -126,6 +124,9 @@ const AboutMeModal = () => {
           <TextInput
             value={aboutMe}
             multiline={true}
+            placeholder="Enter your about me..."
+            textAlignVertical="top"
+            textAlign="left"
             onChangeText={setAboutMe}
             style={{
               height: SCREEN_HEIGHT * 0.3,

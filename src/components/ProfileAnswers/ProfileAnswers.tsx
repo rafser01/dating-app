@@ -33,6 +33,8 @@ const ProfileAnswers = ({
     null
   )
   const [userQuotes, setUserQuotes] = useState<ProfileAnswersQuote[]>([])
+  const [mode, setMode] = useState<'prompt' | 'answer'>('prompt')
+
   useEffect(() => {
     const existingQuotes = initialQuotes.map(quote => ({
       prompt: quote.prompt,
@@ -110,7 +112,7 @@ const ProfileAnswers = ({
 
   const handleDone = () => {
     setShowModal(false)
-    if (onUserQuotesChange)
+    if (onUserQuotesChange) {
       onUserQuotesChange(
         userQuotes
           .filter(
@@ -123,6 +125,7 @@ const ProfileAnswers = ({
             order_index: userQuote.order_index,
           }))
       )
+    }
   }
 
   const handleCloseModal = () => {
@@ -138,6 +141,9 @@ const ProfileAnswers = ({
           onAddAnswer={handleAddAnswer}
           onRemoveAnswer={handleRemoveAnswer}
           quote={userQuote}
+          mode={mode}
+          setMode={setMode}
+          setShowModal={setShowModal}
         />
       ))}
       {showRequired && (
@@ -149,6 +155,8 @@ const ProfileAnswers = ({
       )}
       <ProfileAnswersModal
         onAnswerTextChange={handleAnswerTextChange}
+        mode={mode}
+        setMode={setMode}
         onDone={handleDone}
         onClose={handleCloseModal}
         onSeletPrompt={handleSelectPrompt}
