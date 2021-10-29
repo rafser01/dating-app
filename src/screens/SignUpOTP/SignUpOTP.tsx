@@ -22,7 +22,7 @@ const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const { showActionSheetWithOptions } = useActionSheet()
-  const { userProfileCompleted } = useUserContext()
+  const { userProfileCompleted, updateUserProfile } = useUserContext()
   const { phone, requestId } = route.params
   const [code, setCode] = useState('')
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
@@ -60,14 +60,23 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       })
         .then(async () => {
           if (route.params.login) {
-            if (!userProfileCompleted && user) {
-              if (user.pending_signup_step) {
+            if (!userProfileCompleted) {
+              if (user && user.pending_signup_step) {
                 setInCompletedSession(user.pending_signup_step)
                 navigation.navigate(user.pending_signup_step)
+                return
+              } else {
+                await updateUserProfile({
+                  pending_signup_step: 'SIGN_UP_NAME_SCREEN',
+                })
+                setInCompletedSession('SIGN_UP_NAME_SCREEN')
+                navigation.navigate('SIGN_UP_NAME_SCREEN')
+                return
               }
             } else {
               setInCompletedSession(null)
               setIsLoggedIn(true)
+              return
             }
           } else {
             setInCompletedSession('SIGN_UP_NAME_SCREEN')
