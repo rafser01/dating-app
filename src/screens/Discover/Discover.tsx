@@ -242,8 +242,12 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
         options={optionArray}
         cancelButtonIndex={1}
         destructiveButtonIndex={1}
-        onPress={() => {
-          Alert.alert('Submitted', 'Account successfully reported')
+        onPress={index => {
+          if (index === 0) {
+            Alert.alert('Submitted', 'Account successfully reported')
+          } else {
+            return
+          }
         }}
       />
     </DiscoverContainer>
