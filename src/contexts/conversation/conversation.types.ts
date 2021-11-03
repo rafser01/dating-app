@@ -7,6 +7,7 @@ export type ConversationContextType = {
   loadingConversations: boolean
   selectedUser: string
   setSelectedUser: (userId: string) => void
+  clearConversationContext: () => void
 }
 
 export type ConversationProviderProps = {

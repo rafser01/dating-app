@@ -23,7 +23,9 @@ const UserProvider = ({ children }: UserProviderProps) => {
   >(null)
   const [userLocation, setUserLocation] = useState<string | null>(null)
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
-  const [userPreference, setUserPreference] = useState<UserPreference>()
+  const [userPreference, setUserPreference] = useState<
+    UserPreference | undefined
+  >()
   const [usersProfiles, setUsersProfiles] = useState<
     Record<string, UserProfileResponse>
   >({})
@@ -116,6 +118,19 @@ const UserProvider = ({ children }: UserProviderProps) => {
   const updateUserLocationName = (locationName: string) =>
     setUserLocation(locationName)
 
+  const updateUserProfileCompleted = (isCompleted: boolean) =>
+    setUserProfileCompleted(isCompleted)
+
+  const clearUserContext = () => {
+    setLocation(null)
+    setUserProfileCompleted(null)
+    setUserLocation(null)
+    setShowPreferenceModal(false)
+    setUserPreference(undefined)
+    setUsersProfiles({})
+    setInterestedUsers([])
+  }
+
   return (
     <UserContextProvider
       value={{
@@ -124,6 +139,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
         location,
         userLocation,
         userProfileCompleted,
+        clearUserContext,
         getUserProfile,
         updateUserProfile,
         updateUserPreference,
@@ -133,6 +149,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
         setShowModal,
         getInterestedUsers,
         updateInterestedUser,
+        updateUserProfileCompleted,
         loadingInterestedUsers,
         interestedUsers,
         getUserLocation,

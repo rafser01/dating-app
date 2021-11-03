@@ -13,6 +13,10 @@ const ChatScreen = () => {
     useSendbirdContext()
   const [previousMessages, setPreviousMessages] = useState<IMessage[]>([])
 
+  console.log(`currentChannel`, currentChannel)
+  console.log(`messages`, messages)
+  console.log(`channels`, channels)
+
   useInterval(() => {
     if (currentChannel) {
       fetchMessages(channels[currentChannel])

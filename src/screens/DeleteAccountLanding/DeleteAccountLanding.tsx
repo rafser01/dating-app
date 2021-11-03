@@ -13,10 +13,18 @@ import {
 import GroupImage from '../../assets/images/group.png'
 import { useAuthContext } from '../../contexts/auth'
 import { useRouteContext } from '../../contexts/route'
+import { useConversationContext } from '../../contexts/conversation'
+import { useRecommendationContext } from '../../contexts/recommendation'
+import { useSendbirdContext } from '../../contexts/senbird'
+import { useUserContext } from '../../contexts/user'
 
 const DeleteAccountLandingScreen = () => {
-  const { logout } = useAuthContext()
   const { setCurrentUserRoute } = useRouteContext()
+  const { logout, clearAuthContext } = useAuthContext()
+  const { clearConversationContext } = useConversationContext()
+  const { clearRecommendationContext } = useRecommendationContext()
+  const { clearSendbirdContext } = useSendbirdContext()
+  const { clearUserContext } = useUserContext()
   return (
     <SafeAreaView>
       <DeleteAccountLandingContainer>
@@ -33,6 +41,11 @@ const DeleteAccountLandingScreen = () => {
           <DeleteAccountLandingButton
             onPress={() => {
               logout()
+              clearAuthContext()
+              clearConversationContext()
+              clearRecommendationContext()
+              clearSendbirdContext()
+              clearUserContext()
               setCurrentUserRoute(null)
             }}>
             <DeleteAccountLandingButtonTitle>

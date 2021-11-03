@@ -20,7 +20,11 @@ const [useAuthContext, AuthContextProvider] =
   createGenericContext<AuthContextType>()
 
 const AuthProvider = ({ children }: AuthProviderProps) => {
-  const { updateUserLocationName, validateUserProfile } = useUserContext()
+  const {
+    updateUserLocationName,
+    validateUserProfile,
+    updateUserProfileCompleted,
+  } = useUserContext()
   const [isInCompleted, setIsInCompleted] = useState<string | null>(null)
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
   const [user, setUser] = useState<User | null>(null)
@@ -36,6 +40,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     const { access_token, ...user } = data
     setUser(user)
     user.location && updateUserLocationName(user.location)
+    updateUserProfileCompleted(user.profile_completed)
     setAccessToken(access_token)
     await storage.setString(TOKEN_STORAGE, access_token)
     await storage.setObject<User>(USER_STORAGE, user)
@@ -97,6 +102,13 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
       .then(res => setInCompletedSession(res))
   }
 
+  const clearAuthContext = () => {
+    setIsInCompleted(null)
+    setIsLoggedIn(false)
+    setUser(null)
+    setAccessToken(null)
+  }
+
   return (
     <AuthContextProvider
       value={{
@@ -106,6 +118,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
         user,
         isInCompleted,
         accessToken,
+        clearAuthContext,
         createOTP,
         registerUserOrLogin,
         getMe,
