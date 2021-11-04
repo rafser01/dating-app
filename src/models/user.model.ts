@@ -16,6 +16,7 @@ export type User = {
     | 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
     | 'SIGN_UP_MODE_SCREEN'
   age?: null | number
+  profile_completed: boolean
   birth_date?: null | string | Date
   cannabis?: null | string | string
   company?: null | string | string

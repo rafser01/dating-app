@@ -19,10 +19,12 @@ export type UserContextType = {
   deleteUserAccount: (reasons: string[]) => Promise<{ message: string }>
   updateUserLocation: () => void
   getInterestedUsers: () => void
+  clearUserContext: () => void
   updateInterestedUser: (users: User[]) => void
   loadingInterestedUsers: boolean
   getUserLocation: (location: GetUserLocationRequest) => void
   updateUserLocationName: (locationName: string) => void
+  updateUserProfileCompleted: (isCompleted: boolean) => void
   validateUserProfile: () => void
   userProfileCompleted: boolean | null
   userLocation: string | null

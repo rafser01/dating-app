@@ -19,6 +19,7 @@ export type AuthContextType = {
   getMe: () => void
   isInCompleted: string | null
   getAuthStatus: () => void
+  clearAuthContext: () => void
   setInCompletedSession: (path: string | null) => void
   user: User | null
   accessToken: string | null

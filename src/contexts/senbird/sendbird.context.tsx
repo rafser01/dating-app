@@ -174,6 +174,14 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   const setCurrentUserChannel = (channelUrl: string) => {
     setCurrentChannel(channelUrl)
   }
+
+  const clearSendbirdContext = () => {
+    setCurrentChannel(null)
+    setSendBirdCredentials(null)
+    setMessages({})
+    setIsConnected(false)
+  }
+
   return (
     <SendBirdContextProvider
       value={{
@@ -186,6 +194,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         sendMessage,
         setCurrentUserChannel,
         fetchMessages,
+        clearSendbirdContext,
       }}>
       {children}
     </SendBirdContextProvider>

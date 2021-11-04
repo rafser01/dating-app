@@ -20,11 +20,19 @@ import {
 import DeleteAccountModal from '../DeleteAccountModal'
 import { useNavigation } from '@react-navigation/native'
 import { useRouteContext } from '../../contexts/route'
+import { useConversationContext } from '../../contexts/conversation'
+import { useRecommendationContext } from '../../contexts/recommendation'
+import { useSendbirdContext } from '../../contexts/senbird'
+import { useUserContext } from '../../contexts/user'
 
 const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
   const navigation = useNavigation()
   const { setCurrentUserRoute } = useRouteContext()
-  const { user, logout } = useAuthContext()
+  const { user, logout, clearAuthContext } = useAuthContext()
+  const { clearConversationContext } = useConversationContext()
+  const { clearRecommendationContext } = useRecommendationContext()
+  const { clearSendbirdContext } = useSendbirdContext()
+  const { clearUserContext } = useUserContext()
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
 
   return (
@@ -76,6 +84,11 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
               center={true}
               onPress={() => {
                 logout()
+                clearAuthContext()
+                clearConversationContext()
+                clearRecommendationContext()
+                clearSendbirdContext()
+                clearUserContext()
                 setCurrentUserRoute(null)
               }}>
               <AccountModalText>Log out</AccountModalText>

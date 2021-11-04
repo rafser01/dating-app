@@ -60,17 +60,24 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       })
         .then(async () => {
           if (route.params.login) {
-            if (!userProfileCompleted) {
-              if (user && user.pending_signup_step) {
-                setInCompletedSession(user.pending_signup_step)
-                navigation.navigate(user.pending_signup_step)
-                return
+            console.log(`user`, user)
+            if (user && user.profile_completed === false) {
+              if (!userProfileCompleted) {
+                if (user && user.pending_signup_step) {
+                  setInCompletedSession(user.pending_signup_step)
+                  navigation.navigate(user.pending_signup_step)
+                  return
+                } else {
+                  await updateUserProfile({
+                    pending_signup_step: 'SIGN_UP_NAME_SCREEN',
+                  })
+                  setInCompletedSession('SIGN_UP_NAME_SCREEN')
+                  navigation.navigate('SIGN_UP_NAME_SCREEN')
+                  return
+                }
               } else {
-                await updateUserProfile({
-                  pending_signup_step: 'SIGN_UP_NAME_SCREEN',
-                })
-                setInCompletedSession('SIGN_UP_NAME_SCREEN')
-                navigation.navigate('SIGN_UP_NAME_SCREEN')
+                setInCompletedSession(null)
+                setIsLoggedIn(true)
                 return
               }
             } else {

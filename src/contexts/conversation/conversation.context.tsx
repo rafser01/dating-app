@@ -37,6 +37,11 @@ const ConversationProvider = ({ children }: ConversationProviderProps) => {
     }
   }
 
+  const clearConversationContext = () => {
+    setSelectedUser('')
+    setConversations([])
+  }
+
   return (
     <ConversationContextProvider
       value={{
@@ -45,6 +50,7 @@ const ConversationProvider = ({ children }: ConversationProviderProps) => {
         loadingConversations,
         selectedUser,
         setSelectedUser,
+        clearConversationContext,
       }}>
       {children}
     </ConversationContextProvider>
