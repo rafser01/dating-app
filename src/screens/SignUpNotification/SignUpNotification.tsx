@@ -1,10 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { Keyboard } from 'react-native'
-
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpNotificationProps } from './SignUpNotification.props'
-import Input from '../../components/Input'
 import {
   SignUpNotificationContainer,
   SignUpNotificationButton,
@@ -18,9 +15,8 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const route = useRoute()
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
   const [isValidRegion, setIsValidRegion] = useState<boolean>(false)
-  const { getUserProfile, updateUserProfile, loadingUpdateUser } =
-    useUserContext()
-  const { location }: any = route.params
+  const { updateUserProfile, loadingUpdateUser } = useUserContext()
+  const { location } = route?.params
 
   const handleNextPress = () => {
     if (isEnabled === null) {
@@ -38,22 +34,26 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       })
   }
 
-  // useEffect(() => {
-  //   const enabledRegion = async () => {
-  //     const enabled_regions = await getEnabledReion() //fetch from backend endpoint
-  //     const is_enabled = enabled_regions.fitter(enabled_region => enabled_region.location === location)
-  //     if(is_enabled !== undefined || is_enabled !== ""){
-  //       setIsValidRegion(true)
-  //     }
-  //   }
-  //   enabledRegion()
-  // }, [location])
+  useEffect(() => {
+    const enabledRegion = async () => {
+      const enabled_regions = 'await getEnabledRegion() ' //fetch from backend endpoint
+      const is_enabled = enabled_regions.fitter(
+        enabled_region => enabled_region.location === location
+      )
+      if (is_enabled !== undefined || is_enabled !== '') {
+        setIsValidRegion(true)
+      }
+    }
+    enabledRegion()
+  }, [location])
 
   const navigateUser = () => {
     if (isValidRegion) {
       navigation.navigate('SIGN_UP_GENDER_SCREEN')
     } else {
-      navigation.navigate('WAITLIST_SCREEN')
+      navigation.navigate('SIGN_UP_WAITLIST_SCREEN', {
+        location: location,
+      })
     }
   }
 
@@ -65,16 +65,28 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       onNextPress={handleNextPress}>
       <SignUpNotificationContainer>
         <SignUpNotificationButton
-          disabled={!isEnabled}
+          style={{
+            backgroundColor:
+              isEnabled === null || !isEnabled ? '#f6f6f6' : '#842BD7',
+          }}
           onPress={() => setIsEnabled(true)}>
           <SignUpNotificationText
-            style={{ color: !isEnabled ? 'black' : 'white' }}>
+            style={{
+              color: isEnabled === null || !isEnabled ? 'black' : 'white',
+            }}>
             Enable notifications
           </SignUpNotificationText>
         </SignUpNotificationButton>
-        <SignUpNotificationButton onPress={() => setIsEnabled(false)}>
+        <SignUpNotificationButton
+          style={{
+            backgroundColor:
+              isEnabled === null || isEnabled ? '#f6f6f6' : '#842BD7',
+          }}
+          onPress={() => setIsEnabled(false)}>
           <SignUpNotificationText
-            style={{ color: !isEnabled ? 'black' : 'white' }}>
+            style={{
+              color: isEnabled === null || isEnabled ? 'black' : 'white',
+            }}>
             Disable notifications
           </SignUpNotificationText>
         </SignUpNotificationButton>

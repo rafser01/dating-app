@@ -9,6 +9,7 @@ import SignUpModeScreen from '../screens/SignUpMode'
 import SignUpNameScreen from '../screens/SignUpName'
 import SignUpEmailScreen from '../screens/SignUpEmail'
 import SignUpNotificationScreen from '../screens/SignUpNotification'
+import SignUpWaitListScreen from '../screens/SignUpWaitList'
 import SignUpOTPScreen from '../screens/SignUpOTP'
 import SignUpPhoneNumberScreen from '../screens/SignUpPhoneNumber'
 import SignUpPhotosScreen from '../screens/SignUpPhotos'
@@ -29,6 +30,7 @@ export type AuthParamList = {
   SIGN_UP_NAME_SCREEN: undefined
   SIGN_UP_EMAIL_SCREEN: undefined
   SIGN_UP_NOTIFICATION_SCREEN: undefined
+  SIGN_UP_WAITLIST_SCREEN: undefined
   SIGN_UP_BIRTHDAY_SCREEN: undefined
   SIGN_UP_LOCATION_SCREEN: {
     from: 'auth' | 'settings'
@@ -72,6 +74,10 @@ export function AuthNavigator() {
       <Stack.Screen
         name="SIGN_UP_NOTIFICATION_SCREEN"
         component={SignUpNotificationScreen}
+      />
+      <Stack.Screen
+        name="SIGN_UP_WAITLIST_SCREEN"
+        component={SignUpWaitListScreen}
       />
       <Stack.Screen
         name="SIGN_UP_GENDER_SCREEN"

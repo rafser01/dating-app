@@ -9,6 +9,7 @@ import {
   SignUpEmailContainer,
   SignUpSkipContainer,
   SignUpSkipText,
+  SignUpTemplateSubText,
 } from './SignUpEmail.styled'
 import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
@@ -62,13 +63,16 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   return (
     <SignUpTemplate
       title="What's your email?"
-      subtext="We use this to recover your account if can't log in."
       disabled={email.trim().length < 3}
       loading={loadingUpdateUser}
       onNextPress={handleNextPress}>
+      <SignUpTemplateSubText>
+        {`We use this to recover your account if can't log in.`}
+      </SignUpTemplateSubText>
       <SignUpEmailContainer>
         <Input
           mt={24}
+          textContentType="emailAddress"
           value={email}
           onChangeText={setEmail}
           style={{ flex: 1 }}
