@@ -58,7 +58,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         if (route.params.login) {
           setIsLoggedIn(true)
         } else {
-          navigation.navigate('SIGN_UP_NAME_SCREEN')
+          navigation.navigate('SIGN_UP_EMAIL_SCREEN')
         }
       })
       .catch(err => {

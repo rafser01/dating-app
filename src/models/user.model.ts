@@ -3,6 +3,7 @@ import { MatchOption } from '../types/api/match-option'
 export type User = {
   id: string
   mobile_number: string
+  email?: null | string
   verified: boolean
   age?: null | number
   birth_date?: null | string | Date

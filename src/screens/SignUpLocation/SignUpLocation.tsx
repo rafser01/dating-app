@@ -68,7 +68,9 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
         location: userLocation,
       })
       if (from === 'auth') {
-        navigation.navigate('SIGN_UP_GENDER_SCREEN')
+        navigation.navigate('SIGN_UP_NOTIFICATION_SCREEN', {
+          location: userLocation,
+        })
       }
       if (from === 'settings') {
         setIsLocationEnabled(false)
