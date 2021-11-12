@@ -13,6 +13,9 @@ import { ConversationMember } from '../../../models/conversation-member.model'
 import { useSendbirdContext } from '../../../contexts/senbird'
 import ActionSheet from 'react-native-actionsheet'
 import DotIcon from '../../../assets/icons/elipses.png'
+import { useGradeContext } from '../../../contexts/grade'
+import messageHandler from '../../../utils/message-handler'
+import { UpsertGradeResponse } from '../../../api/grade'
 export interface MessageHeaderProps {
   onBack: () => void
   params?: {
@@ -34,11 +37,37 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
     onBack()
   }
 
+  const { upsertGrade } = useGradeContext()
+
   const actionSheet: any = useRef<ActionSheet>(null)
   const optionArray = ['Report', 'Cancel']
 
-  const showActionSheet = () => {
-    //To show the Bottom ActionSheet
+  const handleReportUser = async () => {
+    if (!user) {
+      return
+    }
+    if (user) {
+      await upsertGrade({
+        reported: true,
+        recipient_user_id: user.user_id,
+        liked: false,
+      })
+        .then((user_reported: UpsertGradeResponse) => {
+          if (user_reported?.reported) {
+            Alert.alert('Submitted', 'Account successfully reported')
+            setSelectedUser('')
+          }
+        })
+        .catch(err => {
+          messageHandler.danger(err.message)
+        })
+    }
+  }
+
+  const showActionSheet = async () => {
+    if (!user) {
+      return
+    }
     actionSheet.current.show()
   }
 
@@ -61,7 +90,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
         cancelButtonIndex={1}
         destructiveButtonIndex={1}
         onPress={() => {
-          Alert.alert('Submitted', 'Account successfully reported')
+          handleReportUser()
         }}
       />
     </MessageHeaderContainer>

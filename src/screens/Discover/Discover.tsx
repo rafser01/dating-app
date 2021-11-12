@@ -64,6 +64,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   } = useRecommendationContext()
 
   const { upsertGrade } = useGradeContext()
+
   useEffect(() => {
     if (user) {
       const { latitude, longitude } = user
@@ -154,8 +155,37 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const actionSheet: any = useRef()
   const optionArray = ['Report', 'Cancel']
 
-  const showActionSheet = () => {
-    //To show the Bottom ActionSheet
+  const handleReportUser = async () => {
+    if (!userRecommendations) {
+      return
+    }
+    if (user && userRecommendations && userRecommendations.length > 0) {
+      const recommendations: User[] = [...userRecommendations]
+      const currentUser = userRecommendations[0]
+      const newUserRecommendations = recommendations.filter(
+        recommendation => recommendation.id !== currentUser.id
+      )
+      await upsertGrade({
+        reported: true,
+        recipient_user_id: user.id,
+        liked: false,
+      })
+        .then((user_reported: UpsertGradeResponse) => {
+          if (user_reported?.reported) {
+            updateUserRecommendations(newUserRecommendations)
+            Alert.alert('Submitted', 'Account successfully reported')
+          }
+        })
+        .catch(err => {
+          messageHandler.danger(err.message)
+        })
+    }
+  }
+
+  const showActionSheet = async () => {
+    if (!userRecommendations) {
+      return
+    }
     actionSheet.current.show()
   }
 
@@ -244,7 +274,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
         destructiveButtonIndex={1}
         onPress={index => {
           if (index === 0) {
-            Alert.alert('Submitted', 'Account successfully reported')
+            handleReportUser()
           } else {
             return
           }
