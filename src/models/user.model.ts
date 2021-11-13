@@ -33,4 +33,5 @@ export type User = {
   smoker?: null | string
   want_family?: null | string
   push_enabled?: null | boolean
+  premium?: null | boolean
 }
