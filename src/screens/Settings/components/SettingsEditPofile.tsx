@@ -28,6 +28,7 @@ import {
   REQUIRED_ANSWERS_QUANTITY,
   REQUIRED_ANSWERS_QUANTITY_TEXT,
 } from '../../../constants/answer'
+import { findIndex } from 'lodash'
 
 const Header = styled.View`
   position: relative;
@@ -102,6 +103,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
       await uploadImages(photos)
       await getUserImages(user!.id)
     }
+
     if (
       userQuotesToUpdate.length > 0 &&
       userQuotesToUpdate.length < REQUIRED_ANSWERS_QUANTITY
@@ -112,19 +114,22 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
           prompt_id: '',
           quote: '',
         }
-        if (
-          userQuotesToUpdate[index] &&
-          quote.order_index === userQuotesToUpdate[index].order_index
-        ) {
-          newQuote.prompt_id = userQuotesToUpdate[index].prompt_id
-          newQuote.quote = userQuotesToUpdate[index].quote
+
+        const indexToChange = findIndex(userQuotesToUpdate, {
+          order_index: quote.order_index,
+        })
+        if (userQuotesToUpdate[indexToChange]) {
+          newQuote.prompt_id = userQuotesToUpdate[indexToChange].prompt_id
+          newQuote.quote = userQuotesToUpdate[indexToChange].quote
+          return newQuote
         } else {
           newQuote.prompt_id = quote.prompt_id
           newQuote.quote = quote.quote
+          return newQuote
         }
-        return newQuote
       })
       await upsertUserQuotes(newQuotes)
+      getUserQuotes(user!.id)
     }
     if (userQuotesToUpdate.length === REQUIRED_ANSWERS_QUANTITY) {
       await upsertUserQuotes(userQuotesToUpdate)
