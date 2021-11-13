@@ -30,9 +30,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     }
   }, [])
 
-  // useEffect(() => {
-  // }, [])
-
   return (
     <SafeAreaView>
       <LikesContainer>
@@ -46,17 +43,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           </LikesEmptyContainer>
         ) : (
           <ScrollView>
-            {!isPremium && (
-              <View
-                style={{
-                  position: 'absolute',
-                  width: SCREEN_WIDTH,
-                  height: SCREEN_HEIGHT * 0.33,
-                  backgroundColor: '#842BD7',
-                }}>
-                <Text>Premium prompts</Text>
-              </View>
-            )}
             <BlurView intensity={isPremium ? 0 : 80}>
               <LikesCardsContainer>
                 {interestedUsers.map((user, index) => (

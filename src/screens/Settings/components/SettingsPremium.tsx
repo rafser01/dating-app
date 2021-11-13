@@ -1,0 +1,371 @@
+import React, { useState } from 'react'
+import {
+  SafeAreaView,
+  View,
+  Image,
+  TouchableOpacity,
+  Pressable,
+} from 'react-native'
+import Text from '../../../components/Text'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
+import XIcon from '../../../assets/icons/x-icon.png'
+import HeartIcon from '../../../assets/icons/heart.png'
+import WebViewModal from '../../../components/WebViewModal'
+import { TERMS_OF_SERVICE_URL } from '../../../constants/urls'
+
+interface SettingsPremiumProps {
+  onCancel: () => void
+  onSubscribe: () => void
+  setPlan: any
+}
+
+export const data = [
+  {
+    id: 1,
+    package: 'See who has liked you & match with them instantly',
+    icon: HeartIcon,
+  },
+  {
+    id: 2,
+    package: 'Hide ads so you can send likes uninterrupted',
+    icon: XIcon,
+  },
+  {
+    id: 3,
+    package: 'Premium features apply to friending and dating modes',
+    icon: HeartIcon,
+  },
+  {
+    id: 4,
+    package: 'Get 3x as many likes per day & increase your odds of a match',
+    icon: XIcon,
+  },
+]
+
+const SettingsPremium = ({
+  onCancel,
+  onSubscribe,
+  setPlan,
+}: SettingsPremiumProps) => {
+  const [selected, setSelected] = useState(1)
+  const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
+
+  const getRandom = () => {
+    return data[Math.floor(Math.random() * data.length)]
+  }
+
+  const item = getRandom()
+
+  const toggleTerms = () => {
+    setTermsOfServiceVisible(!termsOfServiceVisible)
+  }
+
+  const selectPlan = (plan: number) => {
+    if (plan === 1) {
+      setPlan('1 MONTH')
+      setSelected(1)
+    }
+    if (plan === 2) {
+      setPlan('3 MONTH')
+      setSelected(2)
+    }
+    if (plan === 3) {
+      setPlan('6 MONTH')
+      setSelected(3)
+    }
+    if (plan === 4) {
+      setPlan('LIFETIME')
+      setSelected(4)
+    }
+  }
+
+  return (
+    <SafeAreaView>
+      <View
+        style={{
+          width: SCREEN_WIDTH,
+          height: SCREEN_HEIGHT,
+          backgroundColor: '#842BD7',
+          flexDirection: 'column',
+          borderRadius: 20,
+        }}>
+        <WebViewModal
+          uri={TERMS_OF_SERVICE_URL}
+          visible={termsOfServiceVisible}
+          onRequestClose={() => {
+            setTermsOfServiceVisible(false)
+          }}
+        />
+        <View style={{ marginVertical: 10 }}>
+          <TouchableOpacity
+            onPress={onCancel}
+            style={{ position: 'absolute', margin: 15 }}>
+            <Image source={XIcon} style={{ width: 18, height: 18 }} />
+          </TouchableOpacity>
+          <View style={{ justifyContent: 'center', alignSelf: 'center' }}>
+            <Text color="white" font="nats" weight="600" size={22}>
+              Upgrade to Premium
+            </Text>
+          </View>
+        </View>
+
+        <View style={{ alignSelf: 'center', marginVertical: 10 }}>
+          <Image
+            source={item.icon}
+            style={{ width: 50, height: 50 }}
+            resizeMode="contain"
+          />
+        </View>
+
+        <View
+          style={{
+            alignSelf: 'center',
+            marginVertical: 15,
+            width: SCREEN_WIDTH * 0.7,
+          }}>
+          <Text color="white" weight="600" size={22} align="center">
+            {`${item.package}`}
+          </Text>
+        </View>
+
+        <View
+          style={{
+            alignSelf: 'center',
+            marginTop: 20,
+            backgroundColor: '#f6f6f6',
+            width: SCREEN_WIDTH,
+            flex: 1,
+          }}>
+          <View
+            style={{
+              alignSelf: 'center',
+              marginTop: -10,
+              flexDirection: 'row',
+              backgroundColor: 'white',
+              borderRadius: 10,
+              width: 100,
+              height: 20,
+              position: 'absolute',
+              justifyContent: 'space-around',
+              alignItems: 'center',
+              paddingHorizontal: 10,
+            }}>
+            <View
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: 5,
+                backgroundColor: item.id === 1 ? '#842BD7' : '#e5e5e5',
+              }}></View>
+            <View
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: 5,
+                backgroundColor: item.id === 2 ? '#842BD7' : '#e5e5e5',
+              }}></View>
+            <View
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: 5,
+                backgroundColor: item.id === 3 ? '#842BD7' : '#e5e5e5',
+              }}></View>
+            <View
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: 5,
+                backgroundColor: item.id === 4 ? '#842BD7' : '#e5e5e5',
+              }}></View>
+          </View>
+
+          <View
+            style={{
+              alignSelf: 'center',
+              marginVertical: 15,
+              flexDirection: 'column',
+            }}>
+            <View style={{ flexDirection: 'row' }}>
+              <TouchableOpacity
+                onPress={() => selectPlan(1)}
+                style={{
+                  width: SCREEN_WIDTH * 0.4,
+                  margin: 15,
+                  height: SCREEN_WIDTH * 0.3,
+                  borderRadius: 10,
+                  backgroundColor: 'white',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  borderColor: selected === 1 ? '#842BD7' : 'white',
+                  borderWidth: 2,
+                }}>
+                <Text color="gray" weight="600" size={14} align="center">
+                  {`1 month`}
+                </Text>
+                <Text color="gray" weight="600" size={14} align="center">
+                  {`$24.99 / month`}
+                </Text>
+                <View
+                  style={{
+                    backgroundColor: '#842BD7',
+                    top: -(SCREEN_WIDTH * 0.037),
+                    paddingHorizontal: 10,
+                    paddingVertical: 2,
+                    borderRadius: 10,
+                    marginTop: 10,
+                    position: 'absolute',
+                  }}>
+                  <Text color="white" weight="600" size={8} align="center">
+                    {`MOST POPULAR`}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => selectPlan(2)}
+                style={{
+                  width: SCREEN_WIDTH * 0.4,
+                  margin: 15,
+                  height: SCREEN_WIDTH * 0.3,
+                  borderRadius: 10,
+                  backgroundColor: 'white',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  borderColor: selected === 2 ? '#842BD7' : 'white',
+                  borderWidth: 2,
+                }}>
+                <Text color="gray" weight="600" size={14} align="center">
+                  {`3 months`}
+                </Text>
+                <Text color="gray" weight="600" size={14} align="center">
+                  {`$59.97 / 3 months`}
+                </Text>
+
+                <View
+                  style={{
+                    backgroundColor: '#842BD7',
+                    paddingHorizontal: 10,
+                    paddingVertical: 3,
+                    borderRadius: 5,
+                    marginTop: 10,
+                  }}>
+                  <Text color="white" weight="600" size={10} align="center">
+                    {`SAVE -20%`}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            </View>
+            <View style={{ flexDirection: 'row' }}>
+              <TouchableOpacity
+                onPress={() => selectPlan(3)}
+                style={{
+                  width: SCREEN_WIDTH * 0.4,
+                  margin: 15,
+                  height: SCREEN_WIDTH * 0.3,
+                  borderRadius: 10,
+                  backgroundColor: 'white',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  borderColor: selected === 3 ? '#842BD7' : 'white',
+                  borderWidth: 2,
+                }}>
+                <Text color="gray" weight="600" size={14} align="center">
+                  {`6 months`}
+                </Text>
+                <Text color="gray" weight="600" size={14} align="center">
+                  {`$77.94 / 6 months`}
+                </Text>
+
+                <View
+                  style={{
+                    backgroundColor: '#842BD7',
+                    paddingHorizontal: 10,
+                    paddingVertical: 3,
+                    borderRadius: 5,
+                    marginTop: 10,
+                  }}>
+                  <Text color="white" weight="600" size={10} align="center">
+                    {`SAVE -48%`}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => selectPlan(4)}
+                style={{
+                  width: SCREEN_WIDTH * 0.4,
+                  margin: 15,
+                  height: SCREEN_WIDTH * 0.3,
+                  borderRadius: 10,
+                  backgroundColor: 'white',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  borderColor: selected === 4 ? '#842BD7' : 'white',
+                  borderWidth: 2,
+                }}>
+                <Text color="gray" weight="600" size={14} align="center">
+                  {`Lifetime`}
+                </Text>
+                <Text color="gray" weight="600" size={14} align="center">
+                  {`$119.99`}
+                </Text>
+
+                <View
+                  style={{
+                    backgroundColor: '#842BD7',
+                    paddingHorizontal: 10,
+                    paddingVertical: 3,
+                    borderRadius: 5,
+                    marginTop: 10,
+                  }}>
+                  <Text color="white" weight="600" size={10} align="center">
+                    {`NO SUBSCRIPTION`}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <Pressable
+            onPress={toggleTerms}
+            style={{
+              alignSelf: 'center',
+              marginBottom: 15,
+              paddingHorizontal: 20,
+            }}>
+            <Text color="#555" weight="600" size={12} align="center">
+              {`Recurring billing, cancel any time. By tapping the Continue, your payment will be charged to your Google Play account, and your subscription will automatically renew for the same package length at the same price until you cancel in settings in the Google play store. By tapping continue, you agree to our`}
+              <Text
+                style={{ textDecorationLine: 'underline' }}
+                color="#222"
+                weight="600"
+                size={12}
+                align="center">
+                {' '}
+                Terms.
+              </Text>
+            </Text>
+          </Pressable>
+
+          <TouchableOpacity
+            onPress={onSubscribe}
+            style={{
+              backgroundColor: '#842BD7',
+              borderRadius: 25,
+              height: 50,
+              width: SCREEN_WIDTH * 0.9,
+              alignItems: 'center',
+              justifyContent: 'center',
+              alignSelf: 'center',
+              marginVertical: 10,
+            }}>
+            <Text color="white" font="nats" weight="600" size={22}>
+              Continue
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </SafeAreaView>
+  )
+}
+
+export default SettingsPremium

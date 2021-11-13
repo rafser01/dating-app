@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Modal, View } from 'react-native'
+import { Modal, View, TouchableOpacity } from 'react-native'
 import {
   SettingsContainer,
   SettingsContainerItem,
@@ -28,6 +28,8 @@ import { typography } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
 import { useUserImageContext, useUserImages } from '../../contexts/user-image'
 import { ScrollView } from 'react-native-gesture-handler'
+import { SCREEN_WIDTH } from '../../constants/layout'
+import SettingsPremium from './components/SettingsPremium'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { user } = useAuthContext()
@@ -46,9 +48,12 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     useState<boolean>(false)
   const [modeModalOpen, setModeModalOpen] = useState<boolean>(false)
   const [accountModalOpen, setAccountModalOpen] = useState<boolean>(false)
+  const [premiumModal, setPremiumModal] = useState<boolean>(false)
   const toggleEditProfileModal = () => setEditProfileModalOpen(open => !open)
   const toggleModeModal = () => setModeModalOpen(open => !open)
   const toggleAccountModal = () => setAccountModalOpen(open => !open)
+  const [isPremium, setIsPremium] = useState<boolean>(false)
+  const [plan, setPlan] = useState<string | null>('')
 
   useEffect(() => {
     if (userImages.length === 0) {
@@ -58,9 +63,43 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     }
   }, [])
 
+  useEffect(() => {
+    if (user && user.premium) {
+      setIsPremium(true)
+    }
+  }, [user])
+
   const handleDoneMode = (updateMode: MatchOption) => {
     setMode(updateMode)
     toggleModeModal()
+  }
+
+  const togglePremiumModal = () => {
+    setPremiumModal(!premiumModal)
+    setPlan('')
+  }
+
+  const handlePremium = () => {
+    if (plan === '1 MONTH') {
+      const price = 24.99
+      console.warn(price)
+      //Send payment to Google Pay or Apple Pay
+    }
+    if (plan === '3 MONTH') {
+      const price = 59.97
+      console.warn(price)
+      //Send payment to Google Pay or Apple Pay
+    }
+    if (plan === '6 MONTH') {
+      const price = 77.94
+      console.warn(price)
+      //Send payment to Google Pay or Apple Pay
+    }
+    if (plan === 'LIFETIME') {
+      const price = 119.99
+      console.warn(price)
+      //Send payment to Google Pay or Apple Pay
+    }
   }
 
   const toCapitalizeFirstLetter = (mode: string): string => {
@@ -80,7 +119,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
   }
 
   return (
-    <ScrollView>
+    <ScrollView showsVerticalScrollIndicator={false}>
       <SettingsContainer>
         <SettingsContainerUserItem onPress={toggleEditProfileModal}>
           <SettingsUserContainer>
@@ -109,6 +148,26 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             </Text>
           </SettingsUserNameContainer>
         </SettingsContainerUserItem>
+        {!isPremium && (
+          <TouchableOpacity
+            onPress={togglePremiumModal}
+            style={{
+              backgroundColor: '#842BD7',
+              borderRadius: 25,
+              height: 50,
+              width: SCREEN_WIDTH * 0.5,
+              alignItems: 'center',
+              justifyContent: 'center',
+              alignSelf: 'center',
+              marginVertical: 10,
+            }}>
+            <Text
+              size={22}
+              style={{ color: 'white', fontFamily: `${typography.nats}` }}>
+              Upgrade to Premium
+            </Text>
+          </TouchableOpacity>
+        )}
         <SettingsContainerItem onPress={toggleModeModal}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
             Mode
@@ -212,6 +271,13 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             value={mode}
             onDone={handleDoneMode}
             onCancel={toggleModeModal}
+          />
+        </Modal>
+        <Modal animationType="slide" transparent={true} visible={premiumModal}>
+          <SettingsPremium
+            onCancel={togglePremiumModal}
+            onSubscribe={handlePremium}
+            setPlan={setPlan}
           />
         </Modal>
 
