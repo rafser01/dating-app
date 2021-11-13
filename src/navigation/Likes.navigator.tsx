@@ -12,7 +12,7 @@ import MessageHeader from './components/MessageHeader'
 
 export type LikesParamList = {
   LIKES_SCREEN: undefined
-  LIKES_PROFILE_SCREEN: { user: User }
+  LIKES_PROFILE_SCREEN: { user: User; avatar: string | false | null }
   ITS_A_MATCH_SCREEN: {
     channel_id: string
     matchedUser: User
