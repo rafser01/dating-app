@@ -74,15 +74,39 @@ const PreferenceModal = ({
     }
   }
 
-  const modifyPreferenceConfirmation = async () => {
-    await updateUserPreference({
-      max_distance: distance,
-      min_age: multiSliderValue[0],
-      max_age: multiSliderValue[1],
-    })
-    setModalChange(false)
-    onHandleModal()
-  }
+  const modifyPreferenceConfirmation = () =>
+    Alert.alert(
+      'Confirmation',
+      'Do you want to save your settings?',
+      [
+        {
+          text: 'Cancel',
+          onPress: () => {
+            const { max_age, max_distance, min_age } = userPreference
+            setModalChange(false)
+            onHandleModal()
+            setMultiSliderValue([min_age, max_age])
+            setMaxAge(maxAge)
+            setMinAge(minAge)
+            setDistance(max_distance)
+          },
+          style: 'cancel',
+        },
+        {
+          text: 'Continue',
+          onPress: async () => {
+            await updateUserPreference({
+              max_distance: distance,
+              min_age: multiSliderValue[0],
+              max_age: multiSliderValue[1],
+            })
+            setModalChange(false)
+            onHandleModal()
+          },
+        },
+      ],
+      { cancelable: false }
+    )
 
   useEffect(() => {
     if (userPreference) {
