@@ -6,7 +6,9 @@ export type ConversationContextType = {
   getConversations: () => Promise<Conversation[]>
   loadingConversations: boolean
   selectedUser: string
+  selectedAvatar: string | false | null
   setSelectedUser: (userId: string) => void
+  setSelectedAvatar: (avatar: string | false | null) => void
   clearConversationContext: () => void
 }
 

@@ -18,6 +18,7 @@ import { useConversationContext } from '../../../../contexts/conversation'
 import formatMessages from '../../../../utils/format-messages'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { AMPLITUDE_MESSAGE_SENT_EVENT } from '../../../../constants/amplitude'
+import { Avatar } from 'react-native-paper'
 
 type Props = {
   previousMessages: IMessage[]
@@ -32,7 +33,7 @@ const MessageList = ({ previousMessages = [], id }: Props) => {
     currentChannel,
     messages: messagesList,
   } = useSendbirdContext()
-  const { getConversations } = useConversationContext()
+  const { getConversations, selectedAvatar } = useConversationContext()
 
   useEffect(() => {
     if (currentChannel && messagesList[currentChannel]) {
@@ -81,6 +82,18 @@ const MessageList = ({ previousMessages = [], id }: Props) => {
             textStyle={{ fontFamily: typography.alata, fontWeight: 'bold' }}
           />
         )}
+        renderAvatar={() => {
+          if (selectedAvatar) {
+            return (
+              <Avatar.Image
+                size={60}
+                source={{
+                  uri: selectedAvatar,
+                }}
+              />
+            )
+          }
+        }}
         renderBubble={props => <MessageBubble {...props} />}
         renderInputToolbar={(props: GiftedChatProps) => (
           <InputChat

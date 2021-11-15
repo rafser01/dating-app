@@ -16,6 +16,9 @@ const [useConversationContext, ConversationContextProvider] =
 const ConversationProvider = ({ children }: ConversationProviderProps) => {
   const { updateSendBirdCredentials } = useSendbirdContext()
   const [selectedUser, setSelectedUser] = useState<string>('')
+  const [selectedAvatar, setSelectedAvatar] = useState<string | false | null>(
+    null
+  )
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [getConversationsRequest, { loading: loadingConversations }] = useHttp<
     ConversationResponse,
@@ -49,7 +52,9 @@ const ConversationProvider = ({ children }: ConversationProviderProps) => {
         getConversations,
         loadingConversations,
         selectedUser,
+        selectedAvatar,
         setSelectedUser,
+        setSelectedAvatar,
         clearConversationContext,
       }}>
       {children}

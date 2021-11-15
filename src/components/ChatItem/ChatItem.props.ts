@@ -3,5 +3,5 @@ import { ConversationMember } from '../../models/conversation-member.model'
 
 export type ChatItemProps = TouchableOpacityProps & {
   user: ConversationMember
-  onSelected: (user: ConversationMember) => void
+  onSelected: (user: ConversationMember, avatar: string | false | null) => void
 }
