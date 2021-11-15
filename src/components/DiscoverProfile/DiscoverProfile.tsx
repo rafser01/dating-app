@@ -87,17 +87,6 @@ const DiscoverProfile = ({
       {user && (user.age || user.location) && (
         <View>
           <ProfileDetailsCard age={user.age} location={user.location} />
-          {!hideUserTitle && (
-            <DiscoverProfileLikeCard>
-              <RoundButton
-                image={HeartIcon}
-                size={20}
-                imageSize={20}
-                onPress={onPressLike}
-                shadowBackground
-              />
-            </DiscoverProfileLikeCard>
-          )}
         </View>
       )}
       {user &&
