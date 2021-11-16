@@ -10,6 +10,7 @@ import { theme } from '../../../theme'
 import { useUserContext } from '../../../contexts/user'
 import messageHandler from '../../../utils/message-handler'
 import { SCREEN_HEIGHT } from '../../../constants/layout'
+import { useAuthContext } from '../../../contexts/auth'
 
 const SettingsModeHeader = styled.View`
   position: relative;
@@ -42,6 +43,7 @@ interface SettingsModeProps {
 
 const SettingsMode = ({ value, onCancel, onDone }: SettingsModeProps) => {
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
+  const { getMe } = useAuthContext()
   const [selectedMode, setSelectMode] = useState<
     MatchOption | null | undefined
   >(value)
@@ -54,7 +56,8 @@ const SettingsMode = ({ value, onCancel, onDone }: SettingsModeProps) => {
     updateUserProfile({
       match_mode: selectedMode,
     })
-      .then(() => {
+      .then(async () => {
+        getMe()
         if (selectedMode) onDone(selectedMode)
       })
       .catch(err => {
