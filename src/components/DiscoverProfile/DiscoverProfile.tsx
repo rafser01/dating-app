@@ -11,11 +11,11 @@ import {
   DiscoverProfileLikeContainer,
   DiscoverProfileUserName,
 } from './DiscoverProfile.styled'
-import HeartIcon from '../../assets/icons/heartXs.png'
 import ClapIcon from '../../assets/icons/clap-symbol.png'
 import RoundButton from '../RoundButton'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useAuthContext } from '../../contexts/auth'
+import HeartButton from '../HeartButton'
 
 const DiscoverProfile = ({
   userId,
@@ -59,14 +59,7 @@ const DiscoverProfile = ({
           />
         )
       } else {
-        return (
-          <RoundButton
-            image={HeartIcon}
-            size={25}
-            imageSize={25}
-            onPress={onPressLike}
-          />
-        )
+        return <HeartButton onPressed={onPressLike} />
       }
     }
     return null
