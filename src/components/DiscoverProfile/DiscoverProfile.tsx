@@ -26,12 +26,25 @@ const DiscoverProfile = ({
   const user = useUserProfile(userId)
   const { getUserProfile } = useUserContext()
   const [icon, setIcon] = useState<'clap' | 'heart'>()
+  const { getUserLocation, updateUserProfile, userLocation } = useUserContext()
 
   useEffect(() => {
     if (userId !== '' && !user) {
       getUserProfile(userId)
     }
   }, [userId])
+
+  useEffect(() => {
+    if (user?.longitude && user.latitude) {
+      getUserLocation({
+        lat: user.latitude.toString(),
+        lng: user.longitude.toString(),
+      })
+    }
+    if (userLocation && user && !user?.location) {
+      updateUserProfile({ location: userLocation })
+    }
+  }, [user, userLocation])
 
   useEffect(() => {
     if (!icon && user && myUser.user) {
@@ -102,9 +115,12 @@ const DiscoverProfile = ({
         </View>
       )}
 
-      {user && (user.age || user.location) && (
+      {user && (user.age || user.location || userLocation) && (
         <View>
-          <ProfileDetailsCard age={user.age} location={user.location} />
+          <ProfileDetailsCard
+            age={user.age}
+            location={user.location || userLocation}
+          />
           {!hideUserTitle && (
             <DiscoverProfileLikeCard>{matchButton()}</DiscoverProfileLikeCard>
           )}
