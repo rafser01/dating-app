@@ -56,7 +56,7 @@ const OutOfLikesScreen = () => {
             Upgrade to Premium, or wait
           </OutOfLikesDescription>
           <OutOfLikesDescription>
-            tomorrow for more potential
+            until tomorrow for more potential
           </OutOfLikesDescription>
           <OutOfLikesDescription>connections</OutOfLikesDescription>
         </OutOfLikesDescriptionContainer>
