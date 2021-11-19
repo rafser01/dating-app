@@ -9,9 +9,16 @@ import {
 import Text from '../../../components/Text'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import XIcon from '../../../assets/icons/x-icon.png'
-import HeartIcon from '../../../assets/icons/heart.png'
 import WebViewModal from '../../../components/WebViewModal'
 import { TERMS_OF_SERVICE_URL } from '../../../constants/urls'
+import LikesIcon from '../../../assets/icons/money-3.png'
+import AdsIcon from '../../../assets/icons/money-2.png'
+import PremiumIcon from '../../../assets/icons/money-1.png'
+import Get3xIcon from '../../../assets/icons/money-4.png'
+import LifeTimeIcon from '../../../assets/icons/lifetime.png'
+import Month1Icon from '../../../assets/icons/1-months.png'
+import Month3Icon from '../../../assets/icons/3-months.png'
+import Month6Icon from '../../../assets/icons/6-months.png'
 
 interface SettingsPremiumProps {
   onCancel: () => void
@@ -23,22 +30,22 @@ export const data = [
   {
     id: 1,
     package: 'See who has liked you & match with them instantly',
-    icon: HeartIcon,
+    icon: LikesIcon,
   },
   {
     id: 2,
     package: 'Hide ads so you can send likes uninterrupted',
-    icon: XIcon,
+    icon: AdsIcon,
   },
   {
     id: 3,
     package: 'Premium features apply to friending and dating modes',
-    icon: HeartIcon,
+    icon: PremiumIcon,
   },
   {
     id: 4,
     package: 'Get 3x as many likes per day & increase your odds of a match',
-    icon: XIcon,
+    icon: Get3xIcon,
   },
 ]
 
@@ -200,6 +207,13 @@ const SettingsPremium = ({
                   borderColor: selected === 1 ? '#842BD7' : 'white',
                   borderWidth: 2,
                 }}>
+                <View style={{ alignSelf: 'center', marginVertical: 3 }}>
+                  <Image
+                    source={Month1Icon}
+                    style={{ width: 22, height: 22 }}
+                    resizeMode="contain"
+                  />
+                </View>
                 <Text color="gray" weight="600" size={14} align="center">
                   {`1 month`}
                 </Text>
@@ -234,6 +248,13 @@ const SettingsPremium = ({
                   borderColor: selected === 2 ? '#842BD7' : 'white',
                   borderWidth: 2,
                 }}>
+                <View style={{ alignSelf: 'center', marginVertical: 3 }}>
+                  <Image
+                    source={Month3Icon}
+                    style={{ width: 22, height: 22 }}
+                    resizeMode="contain"
+                  />
+                </View>
                 <Text color="gray" weight="600" size={14} align="center">
                   {`3 months`}
                 </Text>
@@ -269,6 +290,13 @@ const SettingsPremium = ({
                   borderColor: selected === 3 ? '#842BD7' : 'white',
                   borderWidth: 2,
                 }}>
+                <View style={{ alignSelf: 'center', marginVertical: 3 }}>
+                  <Image
+                    source={Month6Icon}
+                    style={{ width: 22, height: 22 }}
+                    resizeMode="contain"
+                  />
+                </View>
                 <Text color="gray" weight="600" size={14} align="center">
                   {`6 months`}
                 </Text>
@@ -302,6 +330,13 @@ const SettingsPremium = ({
                   borderColor: selected === 4 ? '#842BD7' : 'white',
                   borderWidth: 2,
                 }}>
+                <View style={{ alignSelf: 'center', marginVertical: 3 }}>
+                  <Image
+                    source={LifeTimeIcon}
+                    style={{ width: 22, height: 22 }}
+                    resizeMode="contain"
+                  />
+                </View>
                 <Text color="gray" weight="600" size={14} align="center">
                   {`Lifetime`}
                 </Text>
