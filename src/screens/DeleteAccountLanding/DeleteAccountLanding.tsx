@@ -17,6 +17,8 @@ import { useConversationContext } from '../../contexts/conversation'
 import { useRecommendationContext } from '../../contexts/recommendation'
 import { useSendbirdContext } from '../../contexts/senbird'
 import { useUserContext } from '../../contexts/user'
+import * as Amplitude from 'expo-analytics-amplitude'
+import { AMPLITUDE_DELETE_ACCOUNT_EVENT } from '../../constants/amplitude'
 
 const DeleteAccountLandingScreen = () => {
   const { setCurrentUserRoute } = useRouteContext()
@@ -39,7 +41,8 @@ const DeleteAccountLandingScreen = () => {
         <DeleteAccountLandingContentContainer>
           <DeleteAccountLandingImage source={GroupImage} />
           <DeleteAccountLandingButton
-            onPress={() => {
+            onPress={async () => {
+              await Amplitude.logEventAsync(AMPLITUDE_DELETE_ACCOUNT_EVENT)
               logout()
               clearAuthContext()
               clearConversationContext()
