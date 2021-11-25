@@ -29,13 +29,12 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   }
 
   const handleImagesUpload = async () => {
-    updateUserProfile({
+    await uploadImages(images)
+    await updateUserProfile({
       pending_signup_step: 'SIGN_UP_PROFILE_ANSWERS_SCREEN',
     })
-    await uploadImages(images).then(() => {
-      setInCompletedSession('SIGN_UP_PROFILE_ANSWERS_SCREEN')
-      navigation.navigate('SIGN_UP_PROFILE_ANSWERS_SCREEN')
-    })
+    setInCompletedSession('SIGN_UP_PROFILE_ANSWERS_SCREEN')
+    navigation.navigate('SIGN_UP_PROFILE_ANSWERS_SCREEN')
   }
 
   return (

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useEffect } from 'react'
 import { View } from 'react-native'
 import { useUserContext, useUserProfile } from '../../contexts/user'
@@ -11,23 +11,72 @@ import {
   DiscoverProfileLikeContainer,
   DiscoverProfileUserName,
 } from './DiscoverProfile.styled'
-import HeartIcon from '../../assets/icons/heartXs.png'
+import ClapIcon from '../../assets/icons/clap-symbol.png'
 import RoundButton from '../RoundButton'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useTheme } from 'styled-components'
+import { useAuthContext } from '../../contexts/auth'
+import HeartButton from '../HeartButton'
 
 const DiscoverProfile = ({
   userId,
   onPressLike,
   hideUserTitle,
 }: DiscoverProfileProps) => {
+  const myUser = useAuthContext()
   const user = useUserProfile(userId)
   const { getUserProfile } = useUserContext()
+  const [icon, setIcon] = useState<'clap' | 'heart'>()
+  const { getUserLocation, updateUserProfile, userLocation } = useUserContext()
+
   useEffect(() => {
     if (userId !== '' && !user) {
       getUserProfile(userId)
     }
   }, [userId])
+
+  useEffect(() => {
+    if (user?.longitude && user.latitude) {
+      getUserLocation({
+        lat: user.latitude.toString(),
+        lng: user.longitude.toString(),
+      })
+    }
+    if (userLocation && user && !user?.location) {
+      updateUserProfile({ location: userLocation })
+    }
+  }, [user, userLocation])
+
+  useEffect(() => {
+    if (!icon && user && myUser.user) {
+      const myUserMatchMode = myUser.user.match_mode
+      if (myUserMatchMode) {
+        if (myUserMatchMode === 'FRIENDS') {
+          setIcon('clap')
+        } else {
+          setIcon('heart')
+        }
+      }
+    }
+  }, [icon])
+
+  const matchButton = () => {
+    const myUserMatchMode = myUser && myUser.user && myUser.user.match_mode
+    if (myUserMatchMode) {
+      if (myUserMatchMode === 'FRIENDS') {
+        return (
+          <RoundButton
+            image={ClapIcon}
+            size={25}
+            imageSize={25}
+            onPress={onPressLike}
+          />
+        )
+      } else {
+        return <HeartButton onPressed={onPressLike} />
+      }
+    }
+    return null
+  }
 
   return (
     <SafeAreaView>
@@ -39,12 +88,7 @@ const DiscoverProfile = ({
           <PhotoCard src={user.images[0].url} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
-              <RoundButton
-                image={HeartIcon}
-                size={20}
-                imageSize={20}
-                onPress={onPressLike}
-              />
+              {matchButton()}
             </DiscoverProfileLikeContainer>
           )}
         </View>
@@ -56,15 +100,7 @@ const DiscoverProfile = ({
             answer={user.quotes[0].quote}
           />
           {!hideUserTitle && (
-            <DiscoverProfileLikeCard>
-              <RoundButton
-                image={HeartIcon}
-                size={20}
-                imageSize={20}
-                onPress={onPressLike}
-                shadowBackground
-              />
-            </DiscoverProfileLikeCard>
+            <DiscoverProfileLikeCard>{matchButton()}</DiscoverProfileLikeCard>
           )}
         </View>
       )}
@@ -73,30 +109,20 @@ const DiscoverProfile = ({
           <PhotoCard src={user.images[1].url} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
-              <RoundButton
-                image={HeartIcon}
-                size={20}
-                imageSize={20}
-                onPress={onPressLike}
-              />
+              {matchButton()}
             </DiscoverProfileLikeContainer>
           )}
         </View>
       )}
 
-      {user && (user.age || user.location) && (
+      {user && (user.age || user.location || userLocation) && (
         <View>
-          <ProfileDetailsCard age={user.age} location={user.location} />
+          <ProfileDetailsCard
+            age={user.age}
+            location={user.location || userLocation}
+          />
           {!hideUserTitle && (
-            <DiscoverProfileLikeCard>
-              <RoundButton
-                image={HeartIcon}
-                size={20}
-                imageSize={20}
-                onPress={onPressLike}
-                shadowBackground
-              />
-            </DiscoverProfileLikeCard>
+            <DiscoverProfileLikeCard>{matchButton()}</DiscoverProfileLikeCard>
           )}
         </View>
       )}
@@ -113,12 +139,7 @@ const DiscoverProfile = ({
                     <PhotoCard src={user.images[index + 2].url} />
                     {!hideUserTitle && (
                       <DiscoverProfileLikeContainer>
-                        <RoundButton
-                          image={HeartIcon}
-                          size={20}
-                          imageSize={20}
-                          onPress={onPressLike}
-                        />
+                        {matchButton()}
                       </DiscoverProfileLikeContainer>
                     )}
                   </View>
@@ -129,13 +150,7 @@ const DiscoverProfile = ({
                 />
                 {!hideUserTitle && (
                   <DiscoverProfileLikeCard>
-                    <RoundButton
-                      image={HeartIcon}
-                      size={20}
-                      imageSize={20}
-                      onPress={onPressLike}
-                      shadowBackground
-                    />
+                    {matchButton()}
                   </DiscoverProfileLikeCard>
                 )}
               </View>
