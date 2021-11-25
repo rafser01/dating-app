@@ -4,6 +4,8 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   View,
+  Text,
+  Pressable,
 } from 'react-native'
 import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
@@ -28,7 +30,7 @@ import HeartIcon from '../../assets/icons/heart.png'
 import { useAuthContext } from '../../contexts/auth'
 import { useRecommendationContext } from '../../contexts/recommendation'
 import { useUserContext } from '../../contexts/user'
-import { SCREEN_HEIGHT } from '../../constants/layout'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import DiscoverProfile from '../../components/DiscoverProfile'
 import TimeoutModal from '../../components/TimeoutModal'
 import { useGradeContext } from '../../contexts/grade'
@@ -49,12 +51,14 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const { getConversations, conversations } = useConversationContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   const [likeModalVisible, setLikeModalVisible] = useState<boolean>(false)
+  const [showTutorial, setShowTutorial] = useState<boolean>(false)
   const [scrolled, setScrolled] = useState<boolean>(false)
   const {
     getUserPreference,
     userPreference,
     showPreferenceModal,
     setShowModal,
+    updateUserProfile,
   } = useUserContext()
 
   const {
@@ -189,6 +193,35 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     actionSheet.current.show()
   }
 
+  const handleNewUserTutorial = () => {
+    const checkNewUser = async () => {
+      if (user?.tutorial_watched) {
+        setShowTutorial(false)
+      } else {
+        setShowTutorial(true)
+      }
+    }
+    checkNewUser()
+  }
+
+  useEffect(() => {
+    handleNewUserTutorial()
+  }, [user])
+
+  const handleTutorialClicked = async () => {
+    await updateUserProfile({
+      tutorial_watched: true,
+    })
+      .then(() => {
+        if (user?.tutorial_watched) {
+          setShowTutorial(false)
+        }
+      })
+      .catch(err => {
+        messageHandler.danger(err.message)
+      })
+  }
+
   return (
     <DiscoverContainer>
       <DiscoverHeader
@@ -227,6 +260,35 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
               visible={likeModalVisible}
               onClose={() => setLikeModalVisible(false)}
             />
+          )}
+
+          {user && !user?.tutorial_watched && (
+            <View
+              style={{
+                height: SCREEN_HEIGHT,
+                width: SCREEN_WIDTH,
+                backgroundColor: 'black',
+                opacity: 20,
+                position: 'absolute',
+                // zIndex: 50
+              }}>
+              <View
+                style={{
+                  height: SCREEN_WIDTH * 0.5,
+                  width: SCREEN_WIDTH * 0.5,
+                  backgroundColor: 'white',
+                  opacity: 20,
+                  position: 'absolute',
+                  zIndex: 50,
+                  flexDirection: 'column',
+                  borderRadius: 10,
+                }}>
+                <Text>If you like someone, pick one thing to like</Text>
+                <Pressable onPress={handleTutorialClicked}>
+                  <Text>Ok got it</Text>
+                </Pressable>
+              </View>
+            </View>
           )}
 
           {!userRecommendations || userRecommendations?.length === 0 ? (

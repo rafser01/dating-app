@@ -91,7 +91,8 @@ export const PrimaryNavigator = () => {
     if (currentRoute) {
       if (
         currentRoute === 'SURVEY_SCREEN' ||
-        currentRoute === 'DELETE_ACCOUNT_LANDING_SCREEN'
+        currentRoute === 'DELETE_ACCOUNT_LANDING_SCREEN' ||
+        currentRoute === 'CHATS_SCREEN'
       ) {
         setShowTab(false)
       } else {

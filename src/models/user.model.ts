@@ -34,4 +34,5 @@ export type User = {
   want_family?: null | string
   push_enabled?: null | boolean
   premium?: null | boolean
+  tutorial_watched?: null | boolean
 }

@@ -12,7 +12,7 @@ import {
 import { View, Modal, TouchableOpacity, Image } from 'react-native'
 import SettingsPremium from '../../../screens/Settings/components/SettingsPremium'
 import { Text } from '../../../components'
-import HeartIcon from '../assets/icons/heart.png'
+import HeartIcon from '../../../assets/icons/heart.png'
 import { useAuthContext } from '../../../contexts/auth'
 import { useUserContext } from '../../../contexts/user'
 

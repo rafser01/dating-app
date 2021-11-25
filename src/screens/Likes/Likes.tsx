@@ -13,13 +13,16 @@ import {
   LikesContainer,
   LikesEmptyContainer,
 } from './Likes.styled'
-import { Text, View } from 'react-native'
+import { Pressable, Text, View } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import messageHandler from '../../utils/message-handler'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const { user } = useAuthContext()
-  const { interestedUsers, getInterestedUsers } = useUserContext()
+  const { interestedUsers, getInterestedUsers, updateUserProfile } =
+    useUserContext()
   const [isPremium, setIsPremium] = useState<boolean>(false)
+  const [showTutorial, setShowTutorial] = useState<boolean>(false)
 
   useEffect(() => {
     if (interestedUsers.length === 0) {
@@ -29,6 +32,35 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       setIsPremium(true)
     }
   }, [])
+
+  const handleNewUserTutorial = () => {
+    const checkNewUser = async () => {
+      if (user?.tutorial_watched) {
+        setShowTutorial(false)
+      } else {
+        setShowTutorial(true)
+      }
+    }
+    checkNewUser()
+  }
+
+  useEffect(() => {
+    handleNewUserTutorial()
+  }, [user])
+
+  const handleTutorialClicked = async () => {
+    await updateUserProfile({
+      tutorial_watched: true,
+    })
+      .then(() => {
+        if (user?.tutorial_watched) {
+          setShowTutorial(false)
+        }
+      })
+      .catch(err => {
+        messageHandler.danger(err.message)
+      })
+  }
 
   return (
     <SafeAreaView>
@@ -40,6 +72,34 @@ const LikesScreen = ({ navigation }: LikesProps) => {
               image={HeartIcon}
               size={120}
             />
+            {user && !user?.tutorial_watched && (
+              <View
+                style={{
+                  height: SCREEN_HEIGHT,
+                  width: SCREEN_WIDTH,
+                  backgroundColor: 'black',
+                  opacity: 20,
+                  position: 'absolute',
+                  // zIndex: 50
+                }}>
+                <View
+                  style={{
+                    height: SCREEN_WIDTH * 0.5,
+                    width: SCREEN_WIDTH * 0.5,
+                    backgroundColor: 'white',
+                    opacity: 20,
+                    position: 'absolute',
+                    zIndex: 50,
+                    flexDirection: 'column',
+                    borderRadius: 10,
+                  }}>
+                  <Text>If you like someone, pick one thing to like</Text>
+                  <Pressable onPress={handleTutorialClicked}>
+                    <Text>Ok got it</Text>
+                  </Pressable>
+                </View>
+              </View>
+            )}
           </LikesEmptyContainer>
         ) : (
           <ScrollView>
