@@ -31,6 +31,10 @@ const UserImageContext = ({ children }: ImageUploadProviderProps) => {
     userImageService.updateUserImage
   )
 
+  const [deleteUserImage, { loading: deleteUserImageLoading }] = useHttp(
+    userImageService.deleteUserImage
+  )
+
   const [getUserImagesRequest, { loading: userImagesLoading }] = useHttp<
     UserImage[],
     string | undefined
@@ -93,6 +97,8 @@ const UserImageContext = ({ children }: ImageUploadProviderProps) => {
         getUserImages,
         userImagesLoading,
         usersImages,
+        deleteUserImageLoading,
+        deleteUserImage,
       }}>
       {children}
     </UserImageContextProvider>

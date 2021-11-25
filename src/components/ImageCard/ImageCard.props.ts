@@ -4,6 +4,6 @@ export type ImageCardProps = {
   order: number
   image?: UploadImageType | null
   onImagePick?: (image: UploadImageType) => void
-  onImageRemove?: (order: number) => void
+  onImageRemove?: (image: UploadImageType) => void
   prompt?: string | null
 }

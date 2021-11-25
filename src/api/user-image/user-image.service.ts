@@ -40,6 +40,15 @@ class UserImageService {
     const { data } = await axios.get(`${this.url}${id ? `?user_id=${id}` : ''}`)
     return data.data
   }
+
+  deleteUserImage = async (id: string): Promise<void> => {
+    try {
+      await axios.delete(`${this.url}/${id}/delete`)
+      return
+    } catch (error) {
+      console.log(`error`, error)
+    }
+  }
 }
 
 export default new UserImageService()

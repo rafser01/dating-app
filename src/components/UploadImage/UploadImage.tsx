@@ -27,6 +27,7 @@ const UploadImage = ({
   showMessage,
 }: UploadImageProps) => {
   const [images, setImages] = useState<UploadImageType[]>([])
+  const [imagesToRemove, setImagesToRemove] = useState<UploadImageType[]>([])
   const imagesRender = useMemo(() => [...Array(qty).keys()], [qty])
 
   const requestPermission = async () => {
@@ -45,8 +46,13 @@ const UploadImage = ({
 
   useEffect(() => {
     if (images.length >= required) {
-      onLoaded(images)
-      showMessage && showMessage(false)
+      const photos = images.filter(photo => photo.visible)
+      if (photos.length >= required) {
+        onLoaded(images)
+        showMessage && showMessage(false)
+      } else {
+        showMessage && showMessage(true)
+      }
     } else {
       showMessage && showMessage(true)
     }
@@ -73,14 +79,28 @@ const UploadImage = ({
     onLoaded(photos)
   }
 
-  const handleRemove = (order: number) => {
-    const photos = [...images]
-    if (images[order].uri.includes('https://') && onRemove) {
-      photos[order].visible = false
-      onRemove(photos)
-      setImages(images => images.filter(image => image.orderIndex !== order))
-    } else {
-      setImages(images => images.filter(image => image.orderIndex !== order))
+  const handleRemove = (photo: UploadImageType) => {
+    const photosRemoved = images.filter(image => image.id === photo.id)
+    if (photosRemoved.length > 0) {
+      const photos = images.map(image => {
+        if (image.id !== photo.id) {
+          return image
+        }
+      })
+
+      const photosToMaintain = photos.filter(element => element !== undefined)
+      if (photosToMaintain.length > 0) {
+        if (imagesToRemove.length === 0) {
+          onRemove && onRemove(photosRemoved as UploadImageType[])
+          setImagesToRemove(photosRemoved)
+        } else {
+          const newPhotos = [...imagesToRemove]
+          newPhotos.push(photosRemoved[0])
+          onRemove && onRemove(newPhotos)
+          setImagesToRemove(newPhotos)
+        }
+        setImages(photosToMaintain as UploadImageType[])
+      }
     }
   }
 
