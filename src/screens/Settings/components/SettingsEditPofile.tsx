@@ -29,6 +29,7 @@ import {
   REQUIRED_ANSWERS_QUANTITY_TEXT,
 } from '../../../constants/answer'
 import { findIndex } from 'lodash'
+import { UserImage } from '../../../models'
 
 const Header = styled.View`
   position: relative;
@@ -46,11 +47,13 @@ interface Props {
 }
 
 const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
+  const [disabledByPhoto, setDisabledByPhoto] = useState<boolean>(false)
+  const [disabledByQuotes, setDisabledByQuotes] = useState<boolean>(false)
   const { user } = useAuthContext()
   const [showMessageInValid, setShowMessageInValid] = useState<boolean>(false)
   const {
     uploadImages,
-    updateUserImage,
+    deleteUserImage,
     getUserImages,
     uploadImagesLoading,
     userImagesLoading,
@@ -78,18 +81,27 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
   }, [])
 
   useEffect(() => {
+    if (userImages.length > 0) {
+      const hiddenPhotos: UserImage[] = []
+      userImages.map(image => {
+        if (!image.visible) hiddenPhotos.push(image)
+      })
+      if (userImages.length - hiddenPhotos.length < REQUIRED_PHOTOS_QUANTITY) {
+        setDisabledByPhoto(true)
+      } else {
+        false
+      }
+    }
+  }, [userImages])
+
+  useEffect(() => {
     validateRequired()
   }, [photosToUpload, userQuotes])
 
   const hidePhotos = useCallback(async () => {
     if (photosToRemove.length > 0) {
-      const photosToHide = photosToRemove.filter(photos => !photos.visible)
-      const promises = photosToHide.map(async photo =>
-        updateUserImage({
-          content_type: `image/com/${photo.uri.split('.com/')[1]}`,
-          order_index: photo.orderIndex.toString(),
-          visible: false,
-        })
+      const promises = photosToRemove.map(async photo =>
+        deleteUserImage(photo.id)
       )
       await Promise.all(promises)
     }
@@ -98,8 +110,8 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
   const handleDone = async () => {
     validateRequired()
     if (photosToUpload.length >= REQUIRED_PHOTOS_QUANTITY) {
-      await hidePhotos()
       const photos = photosToUpload.filter(photo => !photo.remote)
+      await hidePhotos()
       await uploadImages(photos)
       await getUserImages(user!.id)
     }
@@ -166,7 +178,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
           </Text>
         </HeaderButton>
         <HeaderButton
-          disabled={false}
+          disabled={disabledByPhoto || disabledByQuotes}
           style={{ position: 'absolute', top: 15, right: 20 }}
           onPress={handleDone}>
           {uploadImagesLoading ||
@@ -177,8 +189,12 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
           ) : (
             <Text
               size={15}
-              color="primary"
-              style={{ color: theme.colors.primary }}>
+              style={{
+                color:
+                  disabledByPhoto || disabledByQuotes
+                    ? theme.colors.disabled
+                    : theme.colors.primary,
+              }}>
               Done
             </Text>
           )}
@@ -227,7 +243,10 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
             required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={setPhotosToUpload}
             onRemove={setPhotosToRemove}
-            showMessage={setShowMessageInValid}
+            showMessage={isDisable => {
+              setShowMessageInValid(isDisable)
+              setDisabledByPhoto(isDisable)
+            }}
             userImages={userImages}
           />
           <Text
@@ -245,6 +264,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
               showRequired={false}
               initialQuotes={userQuotes}
               onUserQuotesChange={setUserQuotesToUpdate}
+              onDisabled={setDisabledByQuotes}
             />
           )}
         </Content>

@@ -81,7 +81,7 @@ const ImageCard = ({
               icon="close-thick"
               color={theme.colors.font}
               size={16}
-              onPress={() => onImageRemove && onImageRemove(order)}
+              onPress={() => onImageRemove && onImageRemove(image)}
             />
           </ImageCardRemoveIcon>
           {prompt && !loading && (
