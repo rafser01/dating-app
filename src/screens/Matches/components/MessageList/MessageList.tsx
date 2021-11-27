@@ -61,7 +61,7 @@ const MessageList = ({ previousMessages = [], id }: Props) => {
         const channel = channels[currentChannel]
         if (channel) await getConversations()
       }
-      await Amplitude.logEventAsync(AMPLITUDE_MESSAGE_SENT_EVENT)
+      Amplitude.logEventAsync(AMPLITUDE_MESSAGE_SENT_EVENT)
     },
     [channels, currentChannel]
   )

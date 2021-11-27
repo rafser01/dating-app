@@ -41,8 +41,8 @@ const DeleteAccountLandingScreen = () => {
         <DeleteAccountLandingContentContainer>
           <DeleteAccountLandingImage source={GroupImage} />
           <DeleteAccountLandingButton
-            onPress={async () => {
-              await Amplitude.logEventAsync(AMPLITUDE_DELETE_ACCOUNT_EVENT)
+            onPress={() => {
+              Amplitude.logEventAsync(AMPLITUDE_DELETE_ACCOUNT_EVENT)
               logout()
               clearAuthContext()
               clearConversationContext()

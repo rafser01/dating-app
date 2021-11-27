@@ -32,7 +32,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
 
   useEffect(() => {
     (async () => {
-      await Amplitude.logEventAsync(AMPLITUDE_MATCH_EVENT)
+      Amplitude.logEventAsync(AMPLITUDE_MATCH_EVENT)
       await getConversations()
     })()
   }, [])

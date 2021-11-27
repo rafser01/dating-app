@@ -24,12 +24,11 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
           fetchMessages(channels[currentChannel])
         }
       }
-      await Amplitude.logEventAsync(AMPLITUDE_MESSAGE_SENT_EVENT).then(() => {
-        setTimeout(() => {
-          navigation.navigate('CHATS_SCREEN')
-          Keyboard.dismiss()
-        }, 500)
-      })
+      Amplitude.logEventAsync(AMPLITUDE_MESSAGE_SENT_EVENT)
+      setTimeout(() => {
+        navigation.navigate('CHATS_SCREEN')
+        Keyboard.dismiss()
+      }, 500)
     },
     [channels, currentChannel]
   )

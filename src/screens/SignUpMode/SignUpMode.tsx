@@ -19,10 +19,10 @@ const SignUpModeScreen = () => {
       match_mode: option,
       pending_signup_step: undefined,
     })
-      .then(async () => {
+      .then(() => {
         setInCompletedSession(null)
         setIsLoggedIn(true)
-        await Amplitude.logEventAsync(AMPLITUDE_NEW_USER_EVENT)
+        Amplitude.logEventAsync(AMPLITUDE_NEW_USER_EVENT)
       })
       .catch(err => {
         messageHandler.danger(err.message)
