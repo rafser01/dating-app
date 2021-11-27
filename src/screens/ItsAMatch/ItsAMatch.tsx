@@ -16,6 +16,8 @@ import {
   ItsAMatchButton,
   ItsAMatchButtonStart,
 } from './ItsAMatch.styled'
+import * as Amplitude from 'expo-analytics-amplitude'
+import { AMPLITUDE_MATCH_EVENT } from '../../constants/amplitude'
 
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { user } = useAuthContext()
@@ -30,6 +32,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
 
   useEffect(() => {
     (async () => {
+      Amplitude.logEventAsync(AMPLITUDE_MATCH_EVENT)
       await getConversations()
     })()
   }, [])
