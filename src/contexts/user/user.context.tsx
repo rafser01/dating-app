@@ -18,6 +18,7 @@ const [useUserContext, UserContextProvider] =
 
 const UserProvider = ({ children }: UserProviderProps) => {
   const [location, setLocation] = useState<Location.LocationObject | null>(null)
+  const [outOfLikes, setOutOfLikes] = useState<boolean>(false)
   const [userProfileCompleted, setUserProfileCompleted] = useState<
     boolean | null
   >(null)
@@ -130,6 +131,9 @@ const UserProvider = ({ children }: UserProviderProps) => {
     setUsersProfiles({})
     setInterestedUsers([])
   }
+  const updateOutOfLikes = (state: boolean) => {
+    setOutOfLikes(state)
+  }
 
   return (
     <UserContextProvider
@@ -139,6 +143,8 @@ const UserProvider = ({ children }: UserProviderProps) => {
         location,
         userLocation,
         userProfileCompleted,
+        outOfLikes,
+        updateOutOfLikes,
         clearUserContext,
         getUserProfile,
         updateUserProfile,

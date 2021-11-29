@@ -37,6 +37,7 @@ import { UpsertGradeResponse } from '../../api/grade'
 import { DiscoverProps } from '.'
 
 const DiscoverScreen = ({ navigation }: DiscoverProps) => {
+  const { outOfLikes, updateOutOfLikes } = useUserContext()
   const { user, setInCompletedSession } = useAuthContext()
   const { getConversations, conversations } = useConversationContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
@@ -134,6 +135,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
         })
         .catch(err => {
           if (err.status === 400) {
+            updateOutOfLikes(true)
             navigation.navigate('OUT_OF_LIKES_SCREEN')
           } else {
             messageHandler.danger(err.message, false)

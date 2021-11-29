@@ -25,6 +25,8 @@ export type UserContextType = {
   getUserLocation: (location: GetUserLocationRequest) => void
   updateUserLocationName: (locationName: string) => void
   updateUserProfileCompleted: (isCompleted: boolean) => void
+  outOfLikes: boolean
+  updateOutOfLikes: (state: boolean) => void
   validateUserProfile: () => void
   userProfileCompleted: boolean | null
   userLocation: string | null
