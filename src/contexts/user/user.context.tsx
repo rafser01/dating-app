@@ -35,7 +35,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
     userService.updateUserProfile
   )
   const [getUserPreferenceRequest, { loading: loadingUserPreference }] =
-    useHttp(userService.getUserPreference)
+    useHttp<UserPreference, void>(userService.getUserPreference)
 
   const [getUserProfileRequest, { loading: loadingUserProfile }] = useHttp(
     userService.getUserProfile
@@ -57,7 +57,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
     useHttp(userService.updateUserPreference)
 
   const getUserPreference = async () => {
-    const data = await getUserPreferenceRequest('')
+    const data = await getUserPreferenceRequest()
     setUserPreference(data)
     return data
   }

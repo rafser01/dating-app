@@ -75,11 +75,6 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
         })()
       }
       (async () => {
-        if (!userPreference) {
-          await getUserPreference()
-        }
-      })()
-      ;(async () => {
         if (!userRecommendations) {
           await getUserRecommendations()
         }
@@ -92,6 +87,18 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     })
     return refetchData
   }, [navigation])
+
+  useEffect(() => {
+    if (!userPreference) {
+      handleUserPreferences()
+    }
+  }, [userPreference])
+
+  const handleUserPreferences = async () => {
+    await getUserPreference().then(async () => {
+      await getConversations()
+    })
+  }
 
   const handlePreferencesPopup = () => {
     setShowModal(!showPreferenceModal)
