@@ -46,7 +46,13 @@
           "apiKey": "key_live_ag5DDhbM1cEGeg0OCs8vggoltDjYliqa"
         }
       },
-      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"],
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "WRITE_EXTERNAL_STORAGE",
+        "CAMERA_ROLL"
+      ],
       "icon": "./src/assets/icons/app-icon.png",
       "intentFilters": [
         {
