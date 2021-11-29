@@ -157,6 +157,9 @@ const DiscoverProfile = ({
             )
           }
         })}
+
+      {user && user.images[4] && <PhotoCard src={user.images[4].url} />}
+      {user && user.images[5] && <PhotoCard src={user.images[5].url} />}
     </SafeAreaView>
   )
 }
