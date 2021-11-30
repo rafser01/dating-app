@@ -173,7 +173,7 @@ const PreferenceModal = ({
             </ModalPreferenceSliderTitle>
             <Slider
               thumbTintColor={theme.colors.primary}
-              minimumValue={0}
+              minimumValue={1}
               onValueChange={(value: number) => {
                 setModalChange(true)
                 setDistance(value)
