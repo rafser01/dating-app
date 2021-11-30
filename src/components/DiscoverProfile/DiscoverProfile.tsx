@@ -121,9 +121,6 @@ const DiscoverProfile = ({
             age={user.age}
             location={user.location || userLocation}
           />
-          {!hideUserTitle && (
-            <DiscoverProfileLikeCard>{matchButton()}</DiscoverProfileLikeCard>
-          )}
         </View>
       )}
       {user &&
