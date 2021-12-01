@@ -4,7 +4,6 @@ import Text from '../../../components/Text'
 import UploadImage from '../../../components/UploadImage'
 import ProfileAnswers from '../../../components/ProfileAnswers'
 import { UploadImageType } from '../../../types/upload-image'
-import { Divider } from 'react-native-paper'
 import { useAuthContext } from '../../../contexts/auth'
 import { ScrollView } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
@@ -12,7 +11,6 @@ import {
   useUserImageContext,
   useUserImages,
 } from '../../../contexts/user-image'
-import Loader from '../../../components/Loader'
 import {
   useUserQuotes,
   useUserQuoteContext,
@@ -27,10 +25,12 @@ import {
   REQUIRED_ANSWERS_QUANTITY,
   REQUIRED_ANSWERS_QUANTITY_TEXT,
 } from '../../../constants/answer'
-import LeftIcon from '../../../assets/icons/left-icon.png'
 import AboutMeModal from '../../../components/AboutMeModal/AboutMeModal'
 import EducationModal from '../../../components/WorkEducationModal/EducationModal'
 import WorkModal from '../../../components/WorkEducationModal/WorkModal'
+// import Loader from '../../../components/Loader'
+// import LeftIcon from '../../../assets/icons/left-icon.png'
+// import { Divider } from 'react-native-paper'
 
 const Header = styled.View`
   position: relative;
@@ -47,31 +47,29 @@ const IconButton = styled.Image`
   height: 20px;
   resize-mode: contain;
 `
-interface Props {
-  onCancel: () => void
-  onDone: () => void
-}
 
-const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
+const SettingsEditPofile = (Props: any) => {
+  // const {
+  //   showMessageInValid,
+  //   setPhotosToUpload,
+  //   setPhotosToRemove,
+  //   setShowMessageInValid,
+  //   userImages,
+  //   userQuotes,
+  //   setUserQuotesToUpdate,
+  // } = Props;
+
   const { user } = useAuthContext()
   const [showMessageInValid, setShowMessageInValid] = useState<boolean>(false)
   const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
   const [photosToRemove, setPhotosToRemove] = useState<UploadImageType[]>([])
-  const {
-    uploadImages,
-    updateUserImage,
-    getUserImages,
-    uploadImagesLoading,
-    userImagesLoading,
-    updateUserImageLoading,
-  } = useUserImageContext()
+  const { uploadImages, updateUserImage, getUserImages } = useUserImageContext()
   const userImages = useUserImages(user?.id)
   const [userQuotesToUpdate, setUserQuotesToUpdate] = useState<
     UpsertUserQuoteRequest[]
   >([])
   const userQuotes = useUserQuotes(user?.id)
-  const { upsertUserQuotes, loadingUpsertUserQuotes, getUserQuotes } =
-    useUserQuoteContext()
+  const { upsertUserQuotes, getUserQuotes } = useUserQuoteContext()
 
   useEffect(() => {
     if (userQuotes.length === 0 && user) {
@@ -83,17 +81,23 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
     validateRequired()
   }, [photosToUpload, userQuotes])
 
+  useEffect(() => {
+    handleDone()
+  }, [photosToUpload, userQuotes, photosToRemove, userQuotesToUpdate])
+
   const handleDone = async () => {
     validateRequired()
     if (photosToUpload.length >= REQUIRED_PHOTOS_QUANTITY) {
       if (photosToRemove.length > 0 && user) {
         const photosToHide = photosToRemove.filter(photos => !photos.visible)
         photosToHide.forEach(async photo => {
-          await updateUserImage({
-            content_type: `image/com/${photo.uri.split('.com/')[1]}`,
-            order_index: photo.orderIndex.toString(),
-            visible: false,
-          })
+          if (photo.orderIndex > 2) {
+            await updateUserImage({
+              content_type: `image/com/${photo.uri.split('.com/')[1]}`,
+              order_index: photo.orderIndex.toString(),
+              visible: false,
+            })
+          }
         })
         await getUserImages(user.id)
       }
@@ -107,7 +111,6 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
         getUserQuotes(user?.id)
       )
     }
-    onDone()
   }
 
   const validateRequired = () => {
@@ -124,39 +127,8 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
     }
   }
 
-  const onProfileEditSaved = async () => {
-    onCancel
-    await handleDone()
-  }
-
   return (
     <SafeAreaView>
-      <Header>
-        <Text
-          size={20}
-          align="center"
-          weight="bold"
-          font="nats"
-          color="#842BD7">
-          Gather
-        </Text>
-        <HeaderButton
-          style={{ position: 'absolute', top: 15, left: 20 }}
-          onPress={onProfileEditSaved}>
-          <IconButton source={LeftIcon} />
-        </HeaderButton>
-        <HeaderButton
-          disabled={false}
-          style={{ position: 'absolute', top: 15, right: 20 }}
-          onPress={handleDone}>
-          {uploadImagesLoading ||
-            loadingUpsertUserQuotes ||
-            updateUserImageLoading ||
-            (userImagesLoading && <Loader />)}
-        </HeaderButton>
-      </Header>
-
-      <Divider />
       <ScrollView style={{ backgroundColor: '#f6f6f6' }}>
         <Content style={{ marginBottom: 100 }}>
           {showMessageInValid && (

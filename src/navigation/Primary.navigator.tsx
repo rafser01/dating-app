@@ -3,10 +3,10 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
 import styled from 'styled-components/native'
-import HomeIcon from '../assets/icons/home.png'
-import HeartIcon from '../assets/icons/heart-outline.png'
-import MessagesIcon from '../assets/icons/messages.png'
-import UserIcon from '../assets/icons/user.png'
+import HomeIcon from '../assets/icons/HomeIcon.png'
+import HeartIcon from '../assets/icons/HeartIcon.png'
+import MessagesIcon from '../assets/icons/MessagesIcon.png'
+import UserIcon from '../assets/icons/UserIcon.png'
 import { MatchesNavigator } from './Matches.navigator'
 import { LikesNavigator } from './Likes.navigator'
 import { useState } from 'react'
@@ -44,6 +44,7 @@ const ItemCountContainer = styled.View`
 
 const Item = styled.View`
   flex-direction: row;
+  padding-bottom: 10px;
 `
 
 export type PrimaryParamList = {
@@ -123,7 +124,9 @@ export const PrimaryNavigator = () => {
         component={HomeNavigator}
         options={{
           tabBarIcon: ({ focused }) => (
-            <Image source={HomeIcon} focused={focused} />
+            <Item>
+              <Image source={HomeIcon} focused={focused} />
+            </Item>
           ),
         }}
       />
@@ -165,7 +168,9 @@ export const PrimaryNavigator = () => {
         options={{
           tabBarVisible: showTab,
           tabBarIcon: ({ focused }) => (
-            <Image source={UserIcon} focused={focused} />
+            <Item>
+              <Image source={UserIcon} focused={focused} />
+            </Item>
           ),
         }}
       />

@@ -75,6 +75,9 @@ const UploadImage = ({
 
   const handleRemove = (order: number) => {
     const photos = [...images]
+    if (order <= 2) {
+      return
+    }
     if (images[order].uri.includes('https://') && onRemove) {
       photos[order].visible = false
       onRemove(photos)

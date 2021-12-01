@@ -12,10 +12,12 @@ import SignUpLocationScreen from '../screens/SignUpLocation'
 import SurveyScreen from '../screens/Survey'
 import { palette } from '../theme/palette'
 import TabHeader from './components/TabHeader'
+import { SettingsNavigator } from './Settings.navigator'
 
 export type UserParamList = {
   SETTINGS_SCREEN: undefined
   SURVEY_SCREEN: undefined
+  PROFILE_NAVIGATOR: undefined
   DELETE_ACCOUNT_LANDING_SCREEN: undefined
   SIGN_UP_LOCATION_SCREEN: {
     from: 'auth' | 'settings'
@@ -48,6 +50,13 @@ export function UserNavigator() {
         name="SETTINGS_SCREEN"
         component={SettingsScreen}
         options={{ header: () => <TabHeader title="Settings" divider /> }}
+      />
+      <Stack.Screen
+        name="PROFILE_NAVIGATOR"
+        component={SettingsNavigator}
+        options={{
+          headerShown: false,
+        }}
       />
       <Stack.Screen
         name="SURVEY_SCREEN"

@@ -13,9 +13,10 @@ import {
   LikesContainer,
   LikesEmptyContainer,
 } from './Likes.styled'
-import { Pressable, Text, View } from 'react-native'
+import { Modal, Pressable, Text, View } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import messageHandler from '../../utils/message-handler'
+import { Divider } from 'react-native-paper'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const { user } = useAuthContext()
@@ -23,6 +24,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     useUserContext()
   const [isPremium, setIsPremium] = useState<boolean>(false)
   const [showTutorial, setShowTutorial] = useState<boolean>(false)
+  const [modeModalOpen, setModeModalOpen] = useState<boolean>(false)
 
   useEffect(() => {
     if (interestedUsers.length === 0) {
@@ -72,33 +74,84 @@ const LikesScreen = ({ navigation }: LikesProps) => {
               image={HeartIcon}
               size={120}
             />
-            {user && !user?.tutorial_watched && (
-              <View
-                style={{
-                  height: SCREEN_HEIGHT,
-                  width: SCREEN_WIDTH,
-                  backgroundColor: 'black',
-                  opacity: 20,
-                  position: 'absolute',
-                  // zIndex: 50
+            {user && showTutorial && !user?.tutorial_watched && (
+              <Modal
+                animationType="fade"
+                transparent={true}
+                visible={modeModalOpen}
+                onRequestClose={() => {
+                  setModeModalOpen(!modeModalOpen)
                 }}>
-                <View
-                  style={{
-                    height: SCREEN_WIDTH * 0.5,
-                    width: SCREEN_WIDTH * 0.5,
-                    backgroundColor: 'white',
-                    opacity: 20,
-                    position: 'absolute',
-                    zIndex: 50,
-                    flexDirection: 'column',
-                    borderRadius: 10,
-                  }}>
-                  <Text>If you like someone, pick one thing to like</Text>
-                  <Pressable onPress={handleTutorialClicked}>
-                    <Text>Ok got it</Text>
-                  </Pressable>
+                <View>
+                  <View
+                    style={{
+                      height: SCREEN_HEIGHT,
+                      width: SCREEN_WIDTH,
+                    }}>
+                    <View
+                      style={{
+                        bottom: 0,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backgroundColor: 'black',
+                        height: SCREEN_HEIGHT,
+                        width: SCREEN_WIDTH,
+                        paddingLeft: 10,
+                        paddingRight: 10,
+                        opacity: 0.4,
+                      }}></View>
+                    <View
+                      style={{
+                        height: SCREEN_HEIGHT * 0.58,
+                        width: SCREEN_WIDTH,
+                        position: 'absolute',
+                      }}>
+                      <View
+                        style={{
+                          alignSelf: 'center',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          backgroundColor: 'white',
+                          height: SCREEN_HEIGHT / 3,
+                          width: SCREEN_WIDTH * 0.75,
+                          paddingHorizontal: 30,
+                          paddingTop: 25,
+                          borderRadius: 15,
+                          zIndex: 50,
+                          position: 'absolute',
+                          marginTop: SCREEN_HEIGHT * 0.2,
+                        }}>
+                        <Text
+                          style={{
+                            fontSize: 32,
+                            fontWeight: '600',
+                          }}>
+                          You choose whether to connect with the people that
+                          like you
+                        </Text>
+                        <Divider />
+                        <Pressable
+                          onPress={handleTutorialClicked}
+                          style={{
+                            height: '30%',
+                            width: '100%',
+                            paddingTop: 20,
+                            justifyContent: 'flex-start',
+                          }}>
+                          <Text
+                            style={{
+                              color: '#842BD7',
+                              fontSize: 16,
+                              fontWeight: '700',
+                            }}>
+                            Ok got it
+                          </Text>
+                        </Pressable>
+                      </View>
+                    </View>
+                  </View>
                 </View>
-              </View>
+              </Modal>
             )}
           </LikesEmptyContainer>
         ) : (

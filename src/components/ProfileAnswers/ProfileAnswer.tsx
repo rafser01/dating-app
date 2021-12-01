@@ -36,7 +36,7 @@ const ProfileAnswer = ({
   const actionSheet: any = useRef()
   const isValid = quote && quote.prompt && quote.prompt.text !== ''
   const optionArray1: any = ['Add', 'Cancel']
-  const optionArray2: any = ['Update', 'Delete', 'Cancel']
+  const optionArray2: any = ['Replace', 'Cancel']
 
   const showActionSheet = () => {
     actionSheet?.current.show()
@@ -63,68 +63,69 @@ const ProfileAnswer = ({
   }
 
   return (
-    <ProfileAnswersRow
-      valid={!!quote.prompt && quote.prompt.text !== '' && quote.quote !== ''}>
-      <ProfileAnswersRowText
-        font="system"
-        isItalic={!!quote.prompt && quote.prompt.text === ''}
-        valid={!!quote.prompt && quote.prompt.text !== ''}>
-        {quote && quote.prompt && quote.prompt.text !== ''
-          ? quote.prompt && quote.prompt.text + '...'
-          : 'Select a Prompt'}
-      </ProfileAnswersRowText>
-      <ProfileAnswersRowTextPrompt
-        font="system"
-        valid={!!quote.prompt && quote.prompt.text !== ''}
-        isItalic={
-          quote && quote.prompt && quote.prompt.text !== '' ? false : true
+    <Pressable onPress={showActionSheet}>
+      <ProfileAnswersRow
+        valid={
+          !!quote.prompt && quote.prompt.text !== '' && quote.quote !== ''
         }>
-        {quote && quote.quote !== ''
-          ? quote.quote
-          : 'And write your own answer'}
-      </ProfileAnswersRowTextPrompt>
-      <ProfileAnswersRowButtonRound
-        valid={!!quote.prompt && quote.prompt.text !== ''}>
-        {quote && quote.prompt && quote.prompt.text !== '' ? (
-          <ProfileAnswersButtonContainer style={{}}>
-            <Pressable onPress={showActionSheet}>
-              <EditButton source={XIcon} />
-            </Pressable>
-          </ProfileAnswersButtonContainer>
-        ) : (
-          <ProfileAnswersButtonContainer>
-            <ProfileAnswersButton
-              icon="plus-thick"
-              color={theme.colors.white}
-              size={16}
-              onPress={showActionSheet}
-            />
-          </ProfileAnswersButtonContainer>
-        )}
-      </ProfileAnswersRowButtonRound>
+        <ProfileAnswersRowText
+          font="system"
+          isItalic={!!quote.prompt && quote.prompt.text === ''}
+          valid={!!quote.prompt && quote.prompt.text !== ''}>
+          {quote && quote.prompt && quote.prompt.text !== ''
+            ? quote.prompt && quote.prompt.text + '...'
+            : 'Select a Prompt'}
+        </ProfileAnswersRowText>
+        <ProfileAnswersRowTextPrompt
+          font="system"
+          valid={!!quote.prompt && quote.prompt.text !== ''}
+          isItalic={
+            quote && quote.prompt && quote.prompt.text !== '' ? false : true
+          }>
+          {quote && quote.quote !== ''
+            ? quote.quote
+            : 'And write your own answer'}
+        </ProfileAnswersRowTextPrompt>
+        <ProfileAnswersRowButtonRound
+          valid={!!quote.prompt && quote.prompt.text !== ''}>
+          {quote && quote.prompt && quote.prompt.text !== '' ? (
+            <ProfileAnswersButtonContainer style={{}}>
+              <Pressable onPress={showActionSheet}>
+                <EditButton source={XIcon} />
+              </Pressable>
+            </ProfileAnswersButtonContainer>
+          ) : (
+            <ProfileAnswersButtonContainer>
+              <ProfileAnswersButton
+                icon="plus-thick"
+                color={theme.colors.white}
+                size={16}
+                onPress={showActionSheet}
+              />
+            </ProfileAnswersButtonContainer>
+          )}
+        </ProfileAnswersRowButtonRound>
 
-      <ActionSheet
-        ref={actionSheet}
-        title={
-          !isValid
-            ? 'Would you like to add your profile prompt'
-            : 'Would you like to update your profile prompt'
-        }
-        options={!isValid ? optionArray1 : optionArray2}
-        cancelButtonIndex={!isValid ? 1 : 2}
-        tintColor="#000"
-        onPress={index => {
-          if (index === 0) {
-            onPromptPressed()
+        <ActionSheet
+          ref={actionSheet}
+          title={
+            !isValid
+              ? 'Would you like to add your profile prompt'
+              : 'Would you like to update your profile prompt'
           }
-          if (index === 1) {
-            onRemovePromptPressed()
-          } else {
-            return
-          }
-        }}
-      />
-    </ProfileAnswersRow>
+          options={!isValid ? optionArray1 : optionArray2}
+          cancelButtonIndex={1}
+          tintColor="#000"
+          onPress={index => {
+            if (index === 0) {
+              onPromptPressed()
+            } else {
+              return
+            }
+          }}
+        />
+      </ProfileAnswersRow>
+    </Pressable>
   )
 }
 

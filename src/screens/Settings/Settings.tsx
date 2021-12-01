@@ -8,10 +8,14 @@ import {
   SettingsUserContainer,
   SettingsUserImageContainer,
   SettingsUserNameContainer,
+  Header,
+  HeaderButton,
+  Content,
+  IconButton,
 } from './Settings.styled'
 import Text from '../../components/Text'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
-import SettingsEditPofile from './components/SettingsEditPofile'
+// import SettingsEditPofile from './components/SettingsEditPofile'
 import AccountModal from '../../components/AccountModal'
 import SettingIcon from '../../assets/icons/settings.png'
 import PenIcon from '../../assets/icons/pen.png'
@@ -30,6 +34,15 @@ import { useUserImageContext, useUserImages } from '../../contexts/user-image'
 import { ScrollView } from 'react-native-gesture-handler'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import SettingsPremium from './components/SettingsPremium'
+import { SettingsNavigator } from '../../navigation/Settings.navigator'
+import { Divider } from 'react-native-paper'
+import { UpsertUserQuoteRequest } from '../../api/user-quote'
+import { UploadImageType } from '../../types/upload-image'
+import { useUserQuoteContext, useUserQuotes } from '../../contexts/user-quote'
+import { REQUIRED_PHOTOS_QUANTITY } from '../../constants/photo'
+import { REQUIRED_ANSWERS_QUANTITY } from '../../constants/answer'
+import LeftIcon from '../../assets/icons/left-icon.png'
+import Loader from '../../components/Loader'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { user } = useAuthContext()
@@ -53,7 +66,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
   const toggleModeModal = () => setModeModalOpen(open => !open)
   const toggleAccountModal = () => setAccountModalOpen(open => !open)
   const [isPremium, setIsPremium] = useState<boolean>(false)
-  const [plan, setPlan] = useState<string | null>('')
+  const [plan, setPlan] = useState<string | null>('1 MONTH')
 
   useEffect(() => {
     if (userImages.length === 0) {
@@ -116,6 +129,77 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
       placeName = userLocation
     }
     return placeName
+  }
+
+  //Profile EDIT
+  const [showMessageInValid, setShowMessageInValid] = useState<boolean>(false)
+  const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
+  const [photosToRemove, setPhotosToRemove] = useState<UploadImageType[]>([])
+  const {
+    uploadImages,
+    updateUserImage,
+    uploadImagesLoading,
+    userImagesLoading,
+    updateUserImageLoading,
+  } = useUserImageContext()
+  const [userQuotesToUpdate, setUserQuotesToUpdate] = useState<
+    UpsertUserQuoteRequest[]
+  >([])
+  const userQuotes = useUserQuotes(user?.id)
+  const { upsertUserQuotes, loadingUpsertUserQuotes, getUserQuotes } =
+    useUserQuoteContext()
+
+  useEffect(() => {
+    if (userQuotes.length === 0 && user) {
+      getUserQuotes(user?.id)
+    }
+  }, [])
+
+  useEffect(() => {
+    validateRequired()
+  }, [photosToUpload, userQuotes])
+
+  const handleDone = async () => {
+    validateRequired()
+    toggleEditProfileModal()
+    if (photosToUpload.length >= REQUIRED_PHOTOS_QUANTITY) {
+      if (photosToRemove.length > 0 && user) {
+        const photosToHide = photosToRemove.filter(photos => !photos.visible)
+        photosToHide.forEach(async photo => {
+          if (photo.orderIndex > 2) {
+            await updateUserImage({
+              content_type: `image/com/${photo.uri.split('.com/')[1]}`,
+              order_index: photo.orderIndex.toString(),
+              visible: false,
+            })
+          }
+        })
+        await getUserImages(user.id)
+      }
+      const photos = photosToUpload.filter(photo => !photo.remote)
+      await uploadImages(
+        photosToUpload.length !== userImages.length ? photosToUpload : photos
+      )
+    }
+    if (userQuotesToUpdate.length === REQUIRED_ANSWERS_QUANTITY) {
+      await upsertUserQuotes(userQuotesToUpdate).then(() =>
+        getUserQuotes(user?.id)
+      )
+    }
+  }
+
+  const validateRequired = () => {
+    if (
+      (userImages.length < REQUIRED_PHOTOS_QUANTITY &&
+        photosToUpload.length < REQUIRED_PHOTOS_QUANTITY) ||
+      (userQuotesToUpdate.length < REQUIRED_ANSWERS_QUANTITY &&
+        userQuotes.length < REQUIRED_ANSWERS_QUANTITY)
+    ) {
+      setShowMessageInValid(true)
+      setInterval(() => {
+        setShowMessageInValid(false)
+      }, 5000)
+    }
   }
 
   return (
@@ -254,15 +338,45 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           </View>
         </SettingsContainerItem>
 
+        {/*Edit profile toggle*/}
         <Modal
           animationType="slide"
           transparent={false}
           visible={editProfileModalOpen}>
-          <SettingsEditPofile
-            onDone={toggleEditProfileModal}
-            onCancel={toggleEditProfileModal}
-          />
+          <Header>
+            <Text
+              size={20}
+              align="center"
+              weight="bold"
+              font="nats"
+              color="#842BD7">
+              Gather
+            </Text>
+            <HeaderButton
+              style={{ position: 'absolute', top: 15, left: 20 }}
+              onPress={toggleEditProfileModal}>
+              {uploadImagesLoading ||
+                loadingUpsertUserQuotes ||
+                updateUserImageLoading ||
+                (userImagesLoading ? (
+                  <Loader />
+                ) : (
+                  <IconButton source={LeftIcon} />
+                ))}
+            </HeaderButton>
+            {/* <HeaderButton
+              disabled={false}
+              style={{ position: 'absolute', top: 15, right: 20 }}>
+              {uploadImagesLoading ||
+                loadingUpsertUserQuotes ||
+                updateUserImageLoading ||
+                (userImagesLoading && <Loader />)}
+            </HeaderButton> */}
+          </Header>
+          <Divider />
+          <SettingsNavigator />
         </Modal>
+
         <Modal
           animationType="slide"
           transparent={false}

@@ -56,3 +56,18 @@ export const SettingsContainerItemIcon = styled.Image`
     width: 20px;
     height: 20px;
 `
+export const Header = styled.View`
+  position: relative;
+  padding: 10px 5px;
+`
+export const Content = styled.View`
+  padding: 0px 20px;
+`
+export const HeaderButton = styled.TouchableOpacity`
+  position: absolute;
+`
+export const IconButton = styled.Image`
+  width: 20px;
+  height: 20px;
+  resize-mode: contain;
+`

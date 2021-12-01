@@ -6,6 +6,8 @@ import {
   View,
   Text,
   Pressable,
+  Modal,
+  Image,
 } from 'react-native'
 import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
@@ -45,6 +47,8 @@ import * as Amplitude from 'expo-analytics-amplitude'
 import { UpsertGradeResponse } from '../../api/grade'
 import { DiscoverProps } from '.'
 import ActionSheet from 'react-native-actionsheet'
+import { Divider } from 'react-native-paper'
+import LikesIcon from '../../assets/icons/heart.png'
 
 const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const { user } = useAuthContext()
@@ -52,7 +56,9 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   const [likeModalVisible, setLikeModalVisible] = useState<boolean>(false)
   const [showTutorial, setShowTutorial] = useState<boolean>(false)
+  const [modeModalOpen, setModeModalOpen] = useState<boolean>(false)
   const [scrolled, setScrolled] = useState<boolean>(false)
+
   const {
     getUserPreference,
     userPreference,
@@ -215,6 +221,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
       .then(() => {
         if (user?.tutorial_watched) {
           setShowTutorial(false)
+          setModeModalOpen(!modeModalOpen)
         }
       })
       .catch(err => {
@@ -262,33 +269,111 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
             />
           )}
 
-          {user && !user?.tutorial_watched && (
-            <View
-              style={{
-                height: SCREEN_HEIGHT,
-                width: SCREEN_WIDTH,
-                backgroundColor: 'black',
-                opacity: 20,
-                position: 'absolute',
-                // zIndex: 50
+          {user && showTutorial && !user.tutorial_watched && (
+            <Modal
+              animationType="fade"
+              transparent={true}
+              visible={modeModalOpen}
+              onRequestClose={() => {
+                setModeModalOpen(!modeModalOpen)
               }}>
-              <View
-                style={{
-                  height: SCREEN_WIDTH * 0.5,
-                  width: SCREEN_WIDTH * 0.5,
-                  backgroundColor: 'white',
-                  opacity: 20,
-                  position: 'absolute',
-                  zIndex: 50,
-                  flexDirection: 'column',
-                  borderRadius: 10,
-                }}>
-                <Text>If you like someone, pick one thing to like</Text>
-                <Pressable onPress={handleTutorialClicked}>
-                  <Text>Ok got it</Text>
-                </Pressable>
+              <View>
+                <View
+                  style={{
+                    height: SCREEN_HEIGHT,
+                    width: SCREEN_WIDTH,
+                  }}>
+                  <View
+                    style={{
+                      bottom: 0,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      backgroundColor: 'black',
+                      height: SCREEN_HEIGHT,
+                      width: SCREEN_WIDTH,
+                      paddingLeft: 10,
+                      paddingRight: 10,
+                      opacity: 0.4,
+                    }}></View>
+                  <View
+                    style={{
+                      height: SCREEN_HEIGHT * 0.58,
+                      width: SCREEN_WIDTH,
+                      // backgroundColor: 'red',
+                      position: 'absolute',
+                    }}>
+                    <View
+                      style={{
+                        alignSelf: 'center',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backgroundColor: 'white',
+                        height: SCREEN_HEIGHT / 3,
+                        width: SCREEN_WIDTH * 0.75,
+                        paddingHorizontal: 30,
+                        paddingTop: 25,
+                        borderTopRightRadius: 15,
+                        borderTopLeftRadius: 15,
+                        borderBottomLeftRadius: 15,
+                        borderBottomRightRadius: 30,
+                        zIndex: 50,
+                        position: 'absolute',
+                        marginTop: SCREEN_HEIGHT * 0.2,
+                      }}>
+                      <Text
+                        style={{
+                          fontSize: 40,
+                          fontWeight: '600',
+                        }}>
+                        If you like someone, pick one thing to like
+                      </Text>
+                      <Divider />
+                      <Pressable
+                        onPress={handleTutorialClicked}
+                        style={{
+                          height: '30%',
+                          width: '100%',
+                          paddingTop: 20,
+                          justifyContent: 'flex-start',
+                        }}>
+                        <Text
+                          style={{
+                            color: '#842BD7',
+                            fontSize: 16,
+                            fontWeight: '700',
+                          }}>
+                          Ok got it
+                        </Text>
+                      </Pressable>
+                    </View>
+                    <View
+                      style={{
+                        height: 50,
+                        width: 50,
+                        backgroundColor: 'white',
+                        borderRadius: 25,
+                        position: 'absolute',
+                        bottom: 0,
+                        right: '5%',
+                        zIndex: 50,
+                        shadowOffset: { width: 0, height: 1 },
+                        // shadowOpacity: 0.8,
+                        // shadowRadius: 5,
+                        elevation: 2,
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        // shadowColor: 'red'
+                      }}>
+                      <Image
+                        source={LikesIcon}
+                        style={{ width: 25, height: 25 }}
+                        resizeMode="contain"
+                      />
+                    </View>
+                  </View>
+                </View>
               </View>
-            </View>
+            </Modal>
           )}
 
           {!userRecommendations || userRecommendations?.length === 0 ? (

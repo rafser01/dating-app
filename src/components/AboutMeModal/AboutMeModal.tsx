@@ -139,6 +139,7 @@ const AboutMeModal = () => {
             }}
           />
           <Pressable
+            disabled={!aboutMe}
             onPress={updateAboutMe}
             style={{
               height: 40,
@@ -151,7 +152,7 @@ const AboutMeModal = () => {
             }}>
             <Text
               style={{
-                color: theme.colors.primary,
+                color: !aboutMe ? theme.colors.disabled : theme.colors.primary,
                 fontWeight: 'bold',
                 fontSize: 16,
               }}>
