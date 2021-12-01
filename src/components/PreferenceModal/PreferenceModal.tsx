@@ -21,6 +21,7 @@ import Slider from '@react-native-community/slider'
 import { useTheme } from 'styled-components'
 import { useUserContext } from '../../contexts/user/user.context'
 import { useAuthContext } from '../../contexts/auth'
+import { useRecommendationContext } from '../../contexts/recommendation'
 
 const CustomLabelModal = ({
   oneMarkerLeftPosition,
@@ -55,6 +56,7 @@ const PreferenceModal = ({
 
   const { user } = useAuthContext()
   const left = (distance * (SCREEN_WIDTH - 60)) / 100 - 15
+  const { getUserRecommendations } = useRecommendationContext()
 
   useEffect(() => {
     if (user && user.age) {
@@ -99,6 +101,8 @@ const PreferenceModal = ({
               max_distance: distance,
               min_age: multiSliderValue[0],
               max_age: multiSliderValue[1],
+            }).then(async () => {
+              await getUserRecommendations()
             })
             setModalChange(false)
             onHandleModal()
