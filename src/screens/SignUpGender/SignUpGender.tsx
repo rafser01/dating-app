@@ -22,7 +22,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
       gender: selectedGender,
     })
       .then(() => {
-        navigation.navigate('SIGN_UP_PHOTOS_SCREEN')
+        navigation.navigate('SIGN_UP_GO_TO_MASS_SCREEN')
       })
       .catch((err: { message: string }) => {
         messageHandler.danger(err.message, false)

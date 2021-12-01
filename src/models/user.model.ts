@@ -35,4 +35,5 @@ export type User = {
   push_enabled?: null | boolean
   premium?: null | boolean
   tutorial_watched?: null | boolean
+  go_to_mass?: null | string
 }

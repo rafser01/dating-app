@@ -4,6 +4,7 @@ import LandingScreen from '../screens/Landing'
 import SignInScreen from '../screens/SignIn'
 import SignUpBirthdayScreen from '../screens/SignUpBirthday'
 import SignUpGenderScreen from '../screens/SignUpGender'
+import SignUpGoToMassScreen from '../screens/SignUpGoToMass'
 import SignUpLocationScreen from '../screens/SignUpLocation'
 import SignUpModeScreen from '../screens/SignUpMode'
 import SignUpNameScreen from '../screens/SignUpName'
@@ -36,6 +37,7 @@ export type AuthParamList = {
     from: 'auth' | 'settings'
   }
   SIGN_UP_GENDER_SCREEN: undefined
+  SIGN_UP_GO_TO_MASS_SCREEN: undefined
   SIGN_UP_PHOTOS_SCREEN: undefined
   SIGN_UP_PROFILE_ANSWERS_SCREEN: undefined
   SIGN_UP_MODE_SCREEN: undefined
@@ -82,6 +84,10 @@ export function AuthNavigator() {
       <Stack.Screen
         name="SIGN_UP_GENDER_SCREEN"
         component={SignUpGenderScreen}
+      />
+      <Stack.Screen
+        name="SIGN_UP_GO_TO_MASS_SCREEN"
+        component={SignUpGoToMassScreen}
       />
       <Stack.Screen
         name="SIGN_UP_PHOTOS_SCREEN"
