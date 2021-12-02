@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import {
   LandingContainer,
   LandingSafeArea,
@@ -19,11 +19,17 @@ import {
 } from '../../constants/urls'
 import { storage } from '../../utils/storage'
 import { SIGN_UP_STEP_STORAGE } from '../../constants/storage'
+import { useAuthContext } from '../../contexts/auth'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
   const [cookiePolicyVisible, setCookiePolicyVisible] = useState(false)
   const [privacyPolicyVisible, setPrivacyPolicyVisible] = useState(false)
+  const { logout, clearAuthContext } = useAuthContext()
+  useEffect(() => {
+    logout()
+    clearAuthContext()
+  }, [])
 
   return (
     <LandingContainer source={LandingBackgroundImage}>
