@@ -61,6 +61,11 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         .then(async () => {
           if (route.params.login) {
             console.log(`user`, user)
+            if (!user) {
+              setInCompletedSession('SIGN_UP_NAME_SCREEN')
+              navigation.navigate('SIGN_UP_NAME_SCREEN')
+              return
+            }
             if (user && user.profile_completed === false) {
               if (!userProfileCompleted) {
                 if (user && user.pending_signup_step) {
