@@ -13,6 +13,7 @@ export const UserGoToMassStepText = styled(Text)`
 export const UserGoToMassStepContainerButtons = styled.View`
     margin-vertical: 20px;
     flex-direction: row;
+    flex-wrap: wrap;
 `
 export const UserGoToMassStepButton = styled.TouchableOpacity<{touched: boolean}>`
     background: ${({touched}) => touched ? '#842bd7' : '#e7e7e7'};
@@ -20,6 +21,7 @@ export const UserGoToMassStepButton = styled.TouchableOpacity<{touched: boolean}
     padding-vertical: 8px;
     padding-horizontal: 20px;
     margin-right: 10px;
+    margin-vertical: 10px;
 `
 export const UserGoToMassStepButtonText = styled(Text)<{touched: boolean}>`
     color:  ${({touched}) => touched ? '#ffffff' : '#000000'}; ;

@@ -49,7 +49,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
       email: email,
     })
       .then(() => {
-        navigation.navigate('SIGN_UP_NAME_SCREEN')
+        navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'auth' })
       })
       .catch(err => {
         messageHandler.danger(err.message)
@@ -57,7 +57,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   }
 
   const handleSkipPress = () => {
-    navigation.navigate('SIGN_UP_NAME_SCREEN')
+    navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'auth' })
   }
 
   return (

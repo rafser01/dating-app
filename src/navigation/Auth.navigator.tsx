@@ -16,6 +16,7 @@ import SignUpPhoneNumberScreen from '../screens/SignUpPhoneNumber'
 import SignUpPhotosScreen from '../screens/SignUpPhotos'
 import SignUpProfileAnswers from '../screens/SignUpProfileAnswers'
 import { palette } from '../theme/palette'
+import WelcomeScreen from '../screens/Welcome'
 
 export type AuthParamList = {
   LANDING_SCREEN: undefined
@@ -41,6 +42,7 @@ export type AuthParamList = {
   SIGN_UP_PHOTOS_SCREEN: undefined
   SIGN_UP_PROFILE_ANSWERS_SCREEN: undefined
   SIGN_UP_MODE_SCREEN: undefined
+  SIGN_UP_WELCOME_SCREEN: undefined
 }
 
 const Stack = createNativeStackNavigator<AuthParamList>()
@@ -98,6 +100,7 @@ export function AuthNavigator() {
         component={SignUpProfileAnswers}
       />
       <Stack.Screen name="SIGN_UP_MODE_SCREEN" component={SignUpModeScreen} />
+      <Stack.Screen name="SIGN_UP_WELCOME_SCREEN" component={WelcomeScreen} />
     </Stack.Navigator>
   )
 }

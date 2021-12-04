@@ -9,14 +9,13 @@ import {
 } from './SignUpNotification.styled'
 import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
-import { useRoute } from '@react-navigation/native'
+import { useAuthContext } from '../../contexts/auth'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
-  const route = useRoute()
+  const { user } = useAuthContext()
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
   const [isValidRegion, setIsValidRegion] = useState<boolean>(false)
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
-  const { location } = route?.params
 
   const handleNextPress = () => {
     if (isEnabled === null) {
@@ -36,24 +35,25 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
 
   useEffect(() => {
     const enabledRegion = async () => {
-      const enabled_regions = 'await getEnabledRegion() ' //fetch from backend endpoint
-      const is_enabled = enabled_regions.fitter(
-        enabled_region => enabled_region.location === location
+      const enabled_regions = await fetch('/enabledregions').then(res =>
+        res.json()
+      )
+      const is_enabled = enabled_regions.filter(
+        (enabled_region: { location: string | null | undefined }) =>
+          enabled_region.location === user?.location
       )
       if (is_enabled !== undefined || is_enabled !== '') {
         setIsValidRegion(true)
       }
     }
     enabledRegion()
-  }, [location])
+  }, [user])
 
   const navigateUser = () => {
     if (isValidRegion) {
-      navigation.navigate('SIGN_UP_GENDER_SCREEN')
+      navigation.navigate('SIGN_UP_NAME_SCREEN')
     } else {
-      navigation.navigate('SIGN_UP_WAITLIST_SCREEN', {
-        location: location,
-      })
+      navigation.navigate('SIGN_UP_WAITLIST_SCREEN')
     }
   }
 

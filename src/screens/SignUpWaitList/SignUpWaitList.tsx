@@ -12,17 +12,16 @@ import {
   SignUpTemplateContent,
   SignUpTemplateTitle,
 } from './SignUpWaitList.styled'
-// import { useUserContext } from '../../contexts/user/user.context'
-import { useRoute } from '@react-navigation/native'
 import countdownImage from '../../assets/images/countdown.png'
+import { useAuthContext } from '../../contexts/auth'
 
 const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
-  const route = useRoute()
+  const { user } = useAuthContext()
   // const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
   // const [isValidRegion, setIsValidRegion] = useState<boolean>(false)
   // const { getUserProfile, updateUserProfile, loadingUpdateUser } =
   //   useUserContext()
-  const { location } = route?.params
+  const location = user?.location
 
   const handleCompleteProfile = () => {
     //navigate to profile update screens

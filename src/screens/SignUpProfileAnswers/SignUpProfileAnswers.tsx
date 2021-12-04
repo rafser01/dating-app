@@ -7,6 +7,8 @@ import { SignUpProfileAnswersContainer } from './SignUpProfileAnswers.styled'
 import { REQUIRED_ANSWERS_QUANTITY } from '../../constants/answer'
 import { UpsertUserQuoteRequest } from '../../api/user-quote'
 import { useUserQuoteContext } from '../../contexts/user-quote'
+import { View } from 'react-native'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 
 const SignUpProfileAnswersScreen = ({
   navigation,
@@ -14,6 +16,13 @@ const SignUpProfileAnswersScreen = ({
   const [disabled, setDisabled] = useState<boolean>(true)
   const [quotes, setQuotes] = useState<UpsertUserQuoteRequest[]>([])
   const { upsertUserQuotes, loadingUpsertUserQuotes } = useUserQuoteContext()
+  const [progress, setProgress] = useState(6)
+
+  useEffect(() => {
+    if (quotes && progress < 7) {
+      setProgress(progress + 1)
+    }
+  }, [quotes])
 
   console.log(`quotes`, quotes)
   useEffect(() => {
@@ -26,15 +35,33 @@ const SignUpProfileAnswersScreen = ({
   }, [quotes])
 
   return (
-    <SignUpTemplate
-      title="Write your profile answers"
-      disabled={disabled}
-      loading={loadingUpsertUserQuotes}
-      onNextPress={() => navigation.navigate('SIGN_UP_MODE_SCREEN')}>
-      <SignUpProfileAnswersContainer>
-        <ProfileAnswers onUserQuotesChange={quotes => setQuotes(quotes)} />
-      </SignUpProfileAnswersContainer>
-    </SignUpTemplate>
+    <>
+      <SignUpTemplate
+        title="Write your profile answers"
+        disabled={disabled}
+        loading={loadingUpsertUserQuotes}
+        onNextPress={() => navigation.navigate('SIGN_UP_WELCOME_SCREEN')}>
+        <SignUpProfileAnswersContainer>
+          <ProfileAnswers onUserQuotesChange={quotes => setQuotes(quotes)} />
+        </SignUpProfileAnswersContainer>
+      </SignUpTemplate>
+
+      <View
+        style={{
+          width: SCREEN_WIDTH,
+          height: 5,
+          backgroundColor: '#ddd',
+          position: 'absolute',
+          top: SCREEN_HEIGHT * 0.08,
+        }}>
+        <View
+          style={{
+            width: SCREEN_WIDTH * (progress / 8),
+            height: 5,
+            backgroundColor: '#842BD7',
+          }}></View>
+      </View>
+    </>
   )
 }
 

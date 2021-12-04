@@ -1,12 +1,12 @@
 import React from 'react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { View } from 'react-native'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { useUserContext } from '../../contexts/user/user.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import messageHandler from '../../utils/message-handler'
 import { SignUpGoToMassProps } from './SignUpGoToMass.props'
-
 import {
-  // UserGoToMassStepText,
   UserGoToMassStepButton,
   UserGoToMassStepContainerButtons,
   UserGoToMassStepButtonText,
@@ -23,6 +23,13 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
     | `I'M NOT CATHOLIC`
   >()
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
+  const [progress, setProgress] = useState(3)
+
+  useEffect(() => {
+    if (selectedGoToMass && progress < 4) {
+      setProgress(progress + 1)
+    }
+  }, [selectedGoToMass])
 
   const handleGender = async () => {
     await updateUserProfile({
@@ -37,70 +44,88 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
   }
 
   return (
-    <SignUpTemplate
-      title="What’s your gender?"
-      disabled={disabled || !selectedGoToMass}
-      loading={loadingUpdateUser}
-      onNextPress={handleGender}
-      closeIcon={false}>
-      <UserGoToMassStepContainerButtons>
-        <UserGoToMassStepButton
-          onPress={() => setSelectedGoToMass('DAILY')}
-          touched={selectedGoToMass === 'DAILY'}>
-          <UserGoToMassStepButtonText touched={selectedGoToMass === 'DAILY'}>
-            Daily
-          </UserGoToMassStepButtonText>
-        </UserGoToMassStepButton>
+    <>
+      <SignUpTemplate
+        title="How often do you go to mass?"
+        disabled={disabled || !selectedGoToMass}
+        loading={loadingUpdateUser}
+        onNextPress={handleGender}
+        closeIcon={false}>
+        <UserGoToMassStepContainerButtons>
+          <UserGoToMassStepButton
+            onPress={() => setSelectedGoToMass('DAILY')}
+            touched={selectedGoToMass === 'DAILY'}>
+            <UserGoToMassStepButtonText touched={selectedGoToMass === 'DAILY'}>
+              Daily
+            </UserGoToMassStepButtonText>
+          </UserGoToMassStepButton>
 
-        <UserGoToMassStepButton
-          onPress={() => setSelectedGoToMass('WEEKLY')}
-          touched={selectedGoToMass === 'WEEKLY'}>
-          <UserGoToMassStepButtonText touched={selectedGoToMass === 'WEEKLY'}>
-            Weekly
-          </UserGoToMassStepButtonText>
-        </UserGoToMassStepButton>
+          <UserGoToMassStepButton
+            onPress={() => setSelectedGoToMass('WEEKLY')}
+            touched={selectedGoToMass === 'WEEKLY'}>
+            <UserGoToMassStepButtonText touched={selectedGoToMass === 'WEEKLY'}>
+              Weekly
+            </UserGoToMassStepButtonText>
+          </UserGoToMassStepButton>
 
-        <UserGoToMassStepButton
-          onPress={() => setSelectedGoToMass('MOST WEEKS')}
-          touched={selectedGoToMass === 'MOST WEEKS'}>
-          <UserGoToMassStepButtonText
+          <UserGoToMassStepButton
+            onPress={() => setSelectedGoToMass('MOST WEEKS')}
             touched={selectedGoToMass === 'MOST WEEKS'}>
-            Most Weeks
-          </UserGoToMassStepButtonText>
-        </UserGoToMassStepButton>
+            <UserGoToMassStepButtonText
+              touched={selectedGoToMass === 'MOST WEEKS'}>
+              Most Weeks
+            </UserGoToMassStepButtonText>
+          </UserGoToMassStepButton>
 
-        <UserGoToMassStepButton
-          onPress={() => setSelectedGoToMass('MAJOR HOLIDAYS')}
-          touched={selectedGoToMass === 'MAJOR HOLIDAYS'}>
-          <UserGoToMassStepButtonText
+          <UserGoToMassStepButton
+            onPress={() => setSelectedGoToMass('MAJOR HOLIDAYS')}
             touched={selectedGoToMass === 'MAJOR HOLIDAYS'}>
-            Major Holidays
-          </UserGoToMassStepButtonText>
-        </UserGoToMassStepButton>
+            <UserGoToMassStepButtonText
+              touched={selectedGoToMass === 'MAJOR HOLIDAYS'}>
+              Major Holidays
+            </UserGoToMassStepButtonText>
+          </UserGoToMassStepButton>
 
-        <UserGoToMassStepButton
-          onPress={() => setSelectedGoToMass(`I'M NOT PRACTICING`)}
-          touched={selectedGoToMass === `I'M NOT PRACTICING`}>
-          <UserGoToMassStepButtonText
+          <UserGoToMassStepButton
+            onPress={() => setSelectedGoToMass(`I'M NOT PRACTICING`)}
             touched={selectedGoToMass === `I'M NOT PRACTICING`}>
-            I&apos;m not practicing
-          </UserGoToMassStepButtonText>
-        </UserGoToMassStepButton>
+            <UserGoToMassStepButtonText
+              touched={selectedGoToMass === `I'M NOT PRACTICING`}>
+              I&apos;m not practicing
+            </UserGoToMassStepButtonText>
+          </UserGoToMassStepButton>
 
-        <UserGoToMassStepButton
-          onPress={() => setSelectedGoToMass(`I'M NOT CATHOLIC`)}
-          touched={selectedGoToMass === `I'M NOT CATHOLIC`}>
-          <UserGoToMassStepButtonText
+          <UserGoToMassStepButton
+            onPress={() => setSelectedGoToMass(`I'M NOT CATHOLIC`)}
             touched={selectedGoToMass === `I'M NOT CATHOLIC`}>
-            I&apos;m not catholic
-          </UserGoToMassStepButtonText>
-        </UserGoToMassStepButton>
-      </UserGoToMassStepContainerButtons>
-      {/* 
-      <UserGoToMassStepText color="paragraph" size={16}>
-        {"This can't be changed later"}
-      </UserGoToMassStepText> */}
-    </SignUpTemplate>
+            <UserGoToMassStepButtonText
+              touched={selectedGoToMass === `I'M NOT CATHOLIC`}>
+              I&apos;m not catholic
+            </UserGoToMassStepButtonText>
+          </UserGoToMassStepButton>
+        </UserGoToMassStepContainerButtons>
+        {/* 
+        <UserGoToMassStepText color="paragraph" size={16}>
+          {"This can't be changed later"}
+        </UserGoToMassStepText> */}
+      </SignUpTemplate>
+
+      <View
+        style={{
+          width: SCREEN_WIDTH,
+          height: 5,
+          backgroundColor: '#ddd',
+          position: 'absolute',
+          top: SCREEN_HEIGHT * 0.08,
+        }}>
+        <View
+          style={{
+            width: SCREEN_WIDTH * (progress / 8),
+            height: 5,
+            backgroundColor: '#842BD7',
+          }}></View>
+      </View>
+    </>
   )
 }
 
