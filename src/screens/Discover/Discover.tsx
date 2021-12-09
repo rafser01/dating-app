@@ -8,6 +8,7 @@ import {
   Pressable,
   Modal,
   Image,
+  TouchableOpacity,
   // TouchableOpacity,
 } from 'react-native'
 import PreferenceModal from '../../components/PreferenceModal'
@@ -50,10 +51,10 @@ import { DiscoverProps } from '.'
 import ActionSheet from 'react-native-actionsheet'
 import { Divider } from 'react-native-paper'
 import LikesIcon from '../../assets/icons/heart.png'
-// import { useNavigation } from '@react-navigation/core'
+import { useNavigation } from '@react-navigation/core'
 
 const DiscoverScreen = ({ navigation }: DiscoverProps) => {
-  // const goto = useNavigation()
+  const goto = useNavigation()
   const { user } = useAuthContext()
   const { getConversations, conversations } = useConversationContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
@@ -385,9 +386,14 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
                 isLocationEnabled={isLocationEnabled}
                 onPreferencePopup={handlePreferencesPopup}
               />
-              {/* <TouchableOpacity onPress={() => goto.navigate('SIGN_UP_PROFILE_ANSWERS_SCREEN')}>
+              <TouchableOpacity
+                onPress={() =>
+                  goto.navigate('SIGN_UP_LOCATION_SCREEN', {
+                    from: 'auth',
+                  })
+                }>
                 <Text>Button</Text>
-              </TouchableOpacity> */}
+              </TouchableOpacity>
             </DiscoverEmptyContainer>
           ) : (
             <DiscoverProfileContainer>

@@ -1,5 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
+import { Image, View } from 'react-native'
 import Input from '../../components/Input'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
@@ -13,12 +14,15 @@ import {
   SignUpPhoneNumberContainer,
   SignUpPhoneNumberCountryCode,
 } from './SignUpPhoneNumber.styled'
+import PhoneIcon from '../../assets/icons/PhoneIcon.png'
+import { SCREEN_HEIGHT } from '../../constants/layout'
 
 const SignUpPhoneNumberScreen = ({
   navigation,
   route,
 }: SignUpPhoneNumberProps) => {
   const [phone, setPhone] = useState('')
+  const [transit, setTransit] = useState(false)
   const { createOTP, loadingOTP } = useAuthContext()
 
   const handlePhoneChange = (text: string) => {
@@ -26,6 +30,7 @@ const SignUpPhoneNumberScreen = ({
   }
 
   const handleNextPress = () => {
+    setTransit(true)
     createOTP(phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, ''))
       .then(res => {
         logger.info('OTP', res.otp)
@@ -41,27 +46,40 @@ const SignUpPhoneNumberScreen = ({
   }
 
   return (
-    <SignUpTemplate
-      title="What’s your cell phone number?"
-      subtext="We'll send you a text with a verification code to make sure you're real. Message and data rates may apply."
-      disabled={phone.length < 12}
-      loading={loadingOTP}
-      onNextPress={handleNextPress}>
-      <SignUpPhoneNumberContainer>
-        <SignUpPhoneNumberCountryCode />
-        <Input
-          value={phone}
-          onChangeText={handlePhoneChange}
-          style={{
-            width: '62%',
-            fontSize: IS_BIG_SCREEN ? 34 : 25,
-            paddingBottom: 0,
-          }}
-          keyboardType="numeric"
-          autoFocus
-        />
-      </SignUpPhoneNumberContainer>
-    </SignUpTemplate>
+    <>
+      <SignUpTemplate
+        icon={PhoneIcon}
+        title="What’s your cell phone number?"
+        subtext="We'll send you a text with a verification code to make sure you're real. Message and data rates may apply."
+        disabled={phone.length < 12}
+        loading={loadingOTP}
+        onNextPress={handleNextPress}>
+        <SignUpPhoneNumberContainer>
+          <SignUpPhoneNumberCountryCode />
+          <Input
+            value={phone}
+            onChangeText={handlePhoneChange}
+            style={{
+              width: '80%',
+              fontSize: IS_BIG_SCREEN ? 38 : 34,
+              paddingBottom: 0,
+            }}
+            keyboardType="numeric"
+            autoFocus
+          />
+        </SignUpPhoneNumberContainer>
+      </SignUpTemplate>
+      <View
+        style={{
+          width: 10,
+          height: 10,
+          borderRadius: 10,
+          backgroundColor: transit ? '#000' : '#DFDDDF',
+          position: 'absolute',
+          marginTop: SCREEN_HEIGHT * 0.135,
+          marginLeft: 20,
+        }}></View>
+    </>
   )
 }
 

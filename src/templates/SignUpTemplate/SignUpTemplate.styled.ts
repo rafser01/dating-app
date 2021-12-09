@@ -40,7 +40,7 @@ export const SignUpTemplateContent = styled.View`
 export const SignUpTemplateTitle = styled(Text)`
   margin-top: ${SCREEN_HEIGHT * 0.1}px;
   margin-bottom: ${() => (IS_BIG_SCREEN ? 8 : 4)}%;
-  font-size: ${() => (IS_BIG_SCREEN ? 34 : 28)}px;
+  font-size: ${() => (IS_BIG_SCREEN ? 38 : 32)}px;
 `
 
 export const SignUpTemplateSubText = styled(Text)`
@@ -48,7 +48,8 @@ export const SignUpTemplateSubText = styled(Text)`
   font-size: ${() => (IS_BIG_SCREEN ? 15 : 13)}px;
   color: gray;
   font-family: ${typography.nats};
-  width: ${SCREEN_WIDTH * 0.65}px;
+  width: ${SCREEN_WIDTH * 0.80}px;
+  line-height: 22px;
 `
 
 export const SignUpTemplateIcon = styled.TouchableOpacity`

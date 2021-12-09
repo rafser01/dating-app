@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { Keyboard } from 'react-native'
+import { Keyboard, Text } from 'react-native'
 
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpEmailProps } from './SignUpEmail.props'
@@ -13,6 +13,7 @@ import {
 } from './SignUpEmail.styled'
 import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
+import { SCREEN_HEIGHT } from '../../constants/layout'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
@@ -70,12 +71,23 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
         {`We use this to recover your account if can't log in.`}
       </SignUpTemplateSubText>
       <SignUpEmailContainer>
+        {!isValid && email === '' && (
+          <Text
+            style={{
+              position: 'absolute',
+              marginTop: '7%',
+              color: '#D8D8D8',
+              fontSize: 20,
+            }}>
+            email@example.com
+          </Text>
+        )}
         <Input
           mt={24}
           textContentType="emailAddress"
           value={email}
           onChangeText={setEmail}
-          style={{ flex: 1 }}
+          style={{ flex: 1, fontSize: 28 }}
           autoFocus
         />
       </SignUpEmailContainer>

@@ -15,10 +15,10 @@ import LikesIcon from '../../../assets/icons/money-3.png'
 import AdsIcon from '../../../assets/icons/money-2.png'
 import PremiumIcon from '../../../assets/icons/money-1.png'
 import Get3xIcon from '../../../assets/icons/money-4.png'
-import LifeTimeIcon from '../../../assets/icons/lifetime.png'
-import Month1Icon from '../../../assets/icons/1-months.png'
-import Month3Icon from '../../../assets/icons/3-months.png'
-import Month6Icon from '../../../assets/icons/6-months.png'
+import LifeTimeIcon from '../../../assets/icons/forever.png'
+import Month1Icon from '../../../assets/icons/1-month.png'
+import Month3Icon from '../../../assets/icons/3-month.png'
+import Month6Icon from '../../../assets/icons/6-month.png'
 
 interface SettingsPremiumProps {
   onCancel: () => void
@@ -44,7 +44,7 @@ export const data = [
   },
   {
     id: 4,
-    package: 'Get 3x as many likes per day & increase your odds of a match',
+    package: 'Get unlimited likes per day & increase your odds of a match',
     icon: Get3xIcon,
   },
 ]
