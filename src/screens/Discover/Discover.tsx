@@ -216,6 +216,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
 
   useEffect(() => {
     handleNewUserTutorial()
+    // console.log("user geo location: ", user?.geo);
   }, [user])
 
   const handleTutorialClicked = async () => {

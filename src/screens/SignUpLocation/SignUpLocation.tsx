@@ -14,6 +14,8 @@ import { PermissionHandler } from '../../utils/permission-handler'
 import { useUserContext } from '../../contexts/user/user.context'
 import { ActivityIndicator } from 'react-native'
 import { palette } from '../../theme'
+import { Country, State, City } from 'country-state-city'
+import { forEach } from 'lodash'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const { from } = route.params
@@ -38,6 +40,31 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       setLoading(false)
     }
   }, [location])
+
+  useEffect(() => {
+    // console.log(Country.getAllCountries());
+    // console.log("cities of USA: ", City.getCitiesOfCountry('US'));
+    getCityWaitlist()
+  }, [])
+
+  const getCityWaitlist = async () => {
+    if (userLocation === 'Washington, DC') {
+      setIsLocationEnabled(true)
+    } else {
+      const US_Cities = City.getCitiesOfCountry('US')
+      const no_of_cities = US_Cities?.length
+      // if(no_of_cities){
+      //   for(let i=0; i <= no_of_cities; i++){
+      //     if(US_Cities[i]?.name === userLocation){
+      //       console.log("user's city is: ", US_Cities[i]?.name)
+      //     }else{
+      //       console.log("user's city not in USA: ", US_Cities[i]?.name)
+      //     }
+      //   }
+      //   // forEach(US_Cities)
+      // }
+    }
+  }
 
   useEffect(() => {
     if (from === 'settings') {

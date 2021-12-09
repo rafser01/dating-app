@@ -27,6 +27,7 @@
     "@types/react-native-actionsheet": "^2.4.3",
     "@types/styled-components-react-native": "^5.1.1",
     "axios": "^0.21.1",
+    "country-state-city": "^3.0.1",
     "expo": "~41.0.1",
     "expo-analytics-amplitude": "~10.1.0",
     "expo-blur": "^9.0.3",
