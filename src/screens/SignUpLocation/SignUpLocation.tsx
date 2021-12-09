@@ -19,57 +19,31 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const from = route.params ? route.params.from : 'auth'
   const [loading, setLoading] = useState<boolean>(false)
   const { setInCompletedSession } = useAuthContext()
-  const [settingsLocation, setSettingsLocation] = useState<boolean>(false)
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(false)
-  const {
-    updateUserLocation,
-    loadingUpdateUser,
-    location,
-    getUserLocation,
-    updateUserProfile,
-    userLocation,
-  } = useUserContext()
+  const { updateUserLocation, loadingUpdateUser, location, userLocation } =
+    useUserContext()
 
   useEffect(() => {
-    if (location) {
-      getUserLocation({
-        lat: location.coords.latitude.toString(),
-        lng: location.coords.longitude.toString(),
-      })
-      setLoading(false)
-    }
-  }, [location])
-
-  useEffect(() => {
-    if (from === 'settings') {
-      setSettingsLocation(true)
-      ;(async () => {
+    (async () => {
+      if (from === 'settings') {
         const permission = await PermissionHandler.requestLocationPermission()
         setIsLocationEnabled(permission)
-      })()
-    }
+      }
+    })()
   }, [from])
 
   const handleUserLocation = async () => {
     setLoading(true)
-    if (from === 'settings') {
-      setSettingsLocation(false)
-    }
     const permission = await PermissionHandler.requestLocationPermission()
     setIsLocationEnabled(permission)
     if (permission) {
-      updateUserLocation()
+      await updateUserLocation(true)
     }
+    setLoading(false)
   }
 
   const nextStep = async () => {
     if (isLocationEnabled && userLocation && location) {
-      await updateUserProfile({
-        pending_signup_step: 'SIGN_UP_GENDER_SCREEN',
-        longitude: location?.coords.longitude.toString(),
-        latitude: location?.coords.latitude.toString(),
-        location: userLocation,
-      })
       if (from === 'auth') {
         setInCompletedSession('SIGN_UP_GENDER_SCREEN')
         navigation.navigate('SIGN_UP_GENDER_SCREEN')
@@ -85,9 +59,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     <>
       <SignUpTemplate
         title={from === 'auth' ? 'Enable location' : 'Location'}
-        disabled={
-          settingsLocation || !location || !userLocation || userLocation === ''
-        }
+        disabled={!location || !userLocation || userLocation === ''}
         onNextPress={nextStep}
         loading={loadingUpdateUser}>
         <SignUpLocationContainer>
@@ -101,24 +73,13 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
               Current Location: {userLocation}
             </SignUpLocationError>
           )}
-          {from === 'settings' && (
+          {!(from === 'auth' && location) && (
             <SignUpLocationMapContainer>
               <SignUpLocationMapButton onPress={handleUserLocation}>
                 {loading ? (
                   <ActivityIndicator color={palette.background} />
                 ) : (
-                  'Update my location'
-                )}
-              </SignUpLocationMapButton>
-            </SignUpLocationMapContainer>
-          )}
-          {from === 'auth' && (!userLocation || !location) && (
-            <SignUpLocationMapContainer>
-              <SignUpLocationMapButton onPress={handleUserLocation}>
-                {loading ? (
-                  <ActivityIndicator color={palette.background} />
-                ) : (
-                  'Enable my location'
+                  `${isLocationEnabled ? 'Update' : 'Enable'} my location`
                 )}
               </SignUpLocationMapButton>
             </SignUpLocationMapContainer>

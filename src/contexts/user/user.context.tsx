@@ -11,6 +11,7 @@ import { UserPreference } from '../../models/user-preference.model'
 import * as Location from 'expo-location'
 import { Image } from 'react-native'
 import { User } from '../../models'
+import { UserUpdateRequest } from '../../api/user/user.types'
 import mapService, { GetUserLocationRequest } from '../../api/map'
 
 const [useUserContext, UserContextProvider] =
@@ -75,11 +76,34 @@ const UserProvider = ({ children }: UserProviderProps) => {
     }
   }
 
-  const updateUserLocation = async () => {
+  const updateUserLocation = async (isSignup?: boolean) => {
     const location = await Location.getCurrentPositionAsync({
       accuracy: Location.Accuracy.High,
     })
-    setLocation(location)
+    await getUserLocationRequest({
+      lat: location.coords.latitude.toString(),
+      lng: location.coords.longitude.toString(),
+    }).then(async result => {
+      let params: UserUpdateRequest = {
+        longitude: location?.coords.longitude.toString(),
+        latitude: location?.coords.latitude.toString(),
+      }
+      setLocation(location)
+      if (result.length > 0) {
+        setUserLocation(result[0].name)
+        params = {
+          ...params,
+          location: result[0].name,
+        }
+      }
+      if (isSignup) {
+        params = {
+          ...params,
+          pending_signup_step: 'SIGN_UP_GENDER_SCREEN',
+        }
+      }
+      await updateUserProfile(params)
+    })
   }
 
   const updateUserPreference = async (body: UserPreference) => {

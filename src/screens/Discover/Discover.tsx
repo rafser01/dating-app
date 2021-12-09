@@ -37,7 +37,7 @@ import { UpsertGradeResponse } from '../../api/grade'
 import { DiscoverProps } from '.'
 
 const DiscoverScreen = ({ navigation }: DiscoverProps) => {
-  const { outOfLikes, updateOutOfLikes } = useUserContext()
+  const { updateOutOfLikes } = useUserContext()
   const { user, setInCompletedSession } = useAuthContext()
   const { getConversations, conversations } = useConversationContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
@@ -48,6 +48,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     userPreference,
     showPreferenceModal,
     setShowModal,
+    updateUserLocation,
   } = useUserContext()
 
   const {
@@ -59,22 +60,19 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const { upsertGrade } = useGradeContext()
 
   useEffect(() => {
+    async function updateLocation() {
+      const permission = await PermissionHandler.requestLocationPermission()
+      setIsLocationEnabled(permission)
+      if (permission) {
+        updateUserLocation()
+      }
+    }
+    updateLocation()
+  }, [])
+
+  useEffect(() => {
     setInCompletedSession(null)
     const refetchData = navigation.addListener('focus', async () => {
-      if (user) {
-        const { latitude, longitude } = user
-        if (!latitude && !longitude) {
-          setIsLocationEnabled(false)
-        } else {
-          setIsLocationEnabled(true)
-        }
-      } else {
-        (async () => {
-          setIsLocationEnabled(
-            await PermissionHandler.requestLocationPermission()
-          )
-        })()
-      }
       (async () => {
         if (!userRecommendations) {
           await getUserRecommendations()
