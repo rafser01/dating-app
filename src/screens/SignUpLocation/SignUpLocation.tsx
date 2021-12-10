@@ -93,11 +93,11 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
               You&apos;ll need to enable your location in order to use Gather
             </SignUpLocationError>
           )}
-          {userLocation && (
+          {/* {userLocation && (
             <SignUpLocationError style={{ marginTop: 15 }}>
               Current Location: {userLocation}
             </SignUpLocationError>
-          )}
+          )} */}
           {!(from === 'auth' && location) && (
             <SignUpLocationMapContainer>
               <SignUpLocationMapButton onPress={handleUserLocation}>
@@ -110,7 +110,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
             </SignUpLocationMapContainer>
           )}
 
-          {!userLocation && (
+          {userLocation && (
             <SignUpLocationText
               style={{
                 marginTop: 15,

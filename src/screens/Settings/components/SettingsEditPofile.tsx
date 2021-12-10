@@ -108,7 +108,7 @@ const SettingsEditPofile = (Props: any) => {
 
   useEffect(() => {
     handleDone()
-  }, [photosToUpload, userQuotes, photosToRemove, userQuotesToUpdate])
+  }, [userQuotes, userQuotesToUpdate])
 
   const hidePhotos = useCallback(async () => {
     if (photosToRemove.length > 0) {
