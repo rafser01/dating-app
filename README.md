@@ -1,4 +1,6 @@
-# Gather
+![gather banner](https://user-images.githubusercontent.com/19823989/140739107-ac39ca4e-8944-488f-96f0-270480e4a3fc.png)
+
+Meet new Catholics on Gather! Whether you want to make new friends or date someone special, Gather helps you meet new Catholics and start real, authentic relationships. Match, chat, and then meet new Catholics on this Catholic friending/dating app. Meet cool people, make new friends, or date and find love. Start online, end offline.
 
 ## Docs
 
@@ -6,9 +8,9 @@ API Documentation: https://documenter.getpostman.com/view/7156055/TzecCQpD
 
 ## Styles Guide
 
-https://www.figma.com/file/bLQt0zwr5iBdc2jcqxGuVc/Pivot?node-id=0%3A498
+https://www.figma.com/file/bLQt0zwr5iBdc2jcqxGuVc/Pivot?node-id=0%3A1
 
-### Fonts:
+## Fonts:
 
 So here’s the hierarchy:
 
@@ -16,7 +18,7 @@ So here’s the hierarchy:
 - Chat: Helvetica Neue
 - Everything else: Alata
 
-### Setup:
+## Setup:
 
 - Clone repository
 
@@ -44,3 +46,73 @@ yarn start
 ```
 
 Note: Use OTP in command line for verification code
+
+## Deploy
+
+Before run a new build, you will need to change expo `version`, `buildNumber` (IOS) and `versionCode` (android)
+
+![carbon](https://user-images.githubusercontent.com/19823989/140742577-4f3b2a48-17d7-43a4-aea4-1e43834349a1.png)
+
+- Android Build
+
+```
+expo build:android
+```
+
+- IOS Build
+
+```
+expo build:ios
+```
+
+## Develop
+
+For run the sim locally and press Run on Android or Run on iOS
+
+open the url = http://localhost:19002/
+
+![image](https://user-images.githubusercontent.com/19823989/140751605-b5bcd673-ac47-4acb-bf10-12aa5b8eea9b.png)
+
+We defined the following structure to work
+
+| Folder     | Bussiness Logic                                               |
+| ---------- | ------------------------------------------------------------- |
+| api        | for service logic                                             |
+| components | for reusable components                                       |
+| constants  | for constant variables                                        |
+| contexts   | for consumable states                                         |
+| hooks      | for custom hooks                                              |
+| models     | for the global interface and types                            |
+| navigation | for the navigation stack for every module                     |
+| screens    | for all app screen                                            |
+| templates  | for all layout components which are used on different screens |
+| theme      | for styles set up                                             |
+| utils      | for reusable useful code                                      |
+
+### Components
+
+For create a screen, layout or reusable component we need to follow the next structure
+
+- ComponentName
+
+  - ComponentName.tsx (React Native Component)
+
+![carbon (1)](https://user-images.githubusercontent.com/19823989/140749194-327c5110-33ca-47b1-8d4f-606d120d366c.png)
+
+- ComponentName.props.ts (Types for all props)
+
+![carbon (2)](https://user-images.githubusercontent.com/19823989/140749512-7f654693-0844-48d7-bec6-6029c0083acf.png)
+
+- ComponentName.styled.ts (All styles using styled components)
+
+![carbon (4)](https://user-images.githubusercontent.com/19823989/140751089-67d42ecb-963e-4147-a7da-4803b9c646ba.png)
+
+- index.ts (For export)
+
+![carbon (3)](https://user-images.githubusercontent.com/19823989/140749679-1c28da42-9155-4e5e-8ced-fe3163705fde.png)
+
+## Contributing
+
+Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+
+Please make sure to update tests as appropriate.

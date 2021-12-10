@@ -11,6 +11,7 @@ import { UserPreference } from '../../models/user-preference.model'
 import * as Location from 'expo-location'
 import { Image } from 'react-native'
 import { User } from '../../models'
+import { UserUpdateRequest } from '../../api/user/user.types'
 import mapService, { GetUserLocationRequest } from '../../api/map'
 
 const [useUserContext, UserContextProvider] =
@@ -18,12 +19,15 @@ const [useUserContext, UserContextProvider] =
 
 const UserProvider = ({ children }: UserProviderProps) => {
   const [location, setLocation] = useState<Location.LocationObject | null>(null)
+  const [outOfLikes, setOutOfLikes] = useState<boolean>(false)
   const [userProfileCompleted, setUserProfileCompleted] = useState<
     boolean | null
   >(null)
   const [userLocation, setUserLocation] = useState<string | null>(null)
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
-  const [userPreference, setUserPreference] = useState<UserPreference>()
+  const [userPreference, setUserPreference] = useState<
+    UserPreference | undefined
+  >()
   const [usersProfiles, setUsersProfiles] = useState<
     Record<string, UserProfileResponse>
   >({})
@@ -33,7 +37,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
     userService.updateUserProfile
   )
   const [getUserPreferenceRequest, { loading: loadingUserPreference }] =
-    useHttp(userService.getUserPreference)
+    useHttp<UserPreference, void>(userService.getUserPreference)
 
   const [getUserProfileRequest, { loading: loadingUserProfile }] = useHttp(
     userService.getUserProfile
@@ -55,7 +59,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
     useHttp(userService.updateUserPreference)
 
   const getUserPreference = async () => {
-    const data = await getUserPreferenceRequest('')
+    const data = await getUserPreferenceRequest()
     setUserPreference(data)
     return data
   }
@@ -72,11 +76,34 @@ const UserProvider = ({ children }: UserProviderProps) => {
     }
   }
 
-  const updateUserLocation = async () => {
+  const updateUserLocation = async (isSignup?: boolean) => {
     const location = await Location.getCurrentPositionAsync({
       accuracy: Location.Accuracy.High,
     })
-    setLocation(location)
+    await getUserLocationRequest({
+      lat: location.coords.latitude.toString(),
+      lng: location.coords.longitude.toString(),
+    }).then(async result => {
+      let params: UserUpdateRequest = {
+        longitude: location?.coords.longitude.toString(),
+        latitude: location?.coords.latitude.toString(),
+      }
+      setLocation(location)
+      if (result.length > 0) {
+        setUserLocation(result[0].name)
+        params = {
+          ...params,
+          location: result[0].name,
+        }
+      }
+      if (isSignup) {
+        params = {
+          ...params,
+          pending_signup_step: 'SIGN_UP_GENDER_SCREEN',
+        }
+      }
+      await updateUserProfile(params)
+    })
   }
 
   const updateUserPreference = async (body: UserPreference) => {
@@ -116,6 +143,22 @@ const UserProvider = ({ children }: UserProviderProps) => {
   const updateUserLocationName = (locationName: string) =>
     setUserLocation(locationName)
 
+  const updateUserProfileCompleted = (isCompleted: boolean) =>
+    setUserProfileCompleted(isCompleted)
+
+  const clearUserContext = () => {
+    setLocation(null)
+    setUserProfileCompleted(null)
+    setUserLocation(null)
+    setShowPreferenceModal(false)
+    setUserPreference(undefined)
+    setUsersProfiles({})
+    setInterestedUsers([])
+  }
+  const updateOutOfLikes = (state: boolean) => {
+    setOutOfLikes(state)
+  }
+
   return (
     <UserContextProvider
       value={{
@@ -124,6 +167,9 @@ const UserProvider = ({ children }: UserProviderProps) => {
         location,
         userLocation,
         userProfileCompleted,
+        outOfLikes,
+        updateOutOfLikes,
+        clearUserContext,
         getUserProfile,
         updateUserProfile,
         updateUserPreference,
@@ -133,6 +179,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
         setShowModal,
         getInterestedUsers,
         updateInterestedUser,
+        updateUserProfileCompleted,
         loadingInterestedUsers,
         interestedUsers,
         getUserLocation,

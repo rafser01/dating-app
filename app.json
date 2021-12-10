@@ -3,11 +3,8 @@
     "name": "Gather",
     "slug": "gather",
     "scheme": "gather",
-    "version": "2.3.6",
-    "platforms": [
-      "ios",
-      "android"
-    ],
+    "version": "2.4.6",
+    "platforms": ["ios", "android"],
     "sdkVersion": "41.0.0",
     "orientation": "portrait",
     "icon": "./src/assets/icons/app-icon.png",
@@ -19,9 +16,7 @@
     "updates": {
       "fallbackToCacheTimeout": 0
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "bundleIdentifier": "com.bauhauslabs.koin",
       "buildNumber": "2.2.0",
@@ -45,13 +40,19 @@
     },
     "android": {
       "package": "com.bauhauslabs.koin",
-      "versionCode": 108,
+      "versionCode": 118,
       "config": {
         "branch": {
           "apiKey": "key_live_ag5DDhbM1cEGeg0OCs8vggoltDjYliqa"
         }
       },
-      "permissions": [],
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "WRITE_EXTERNAL_STORAGE",
+        "CAMERA_ROLL"
+      ],
       "icon": "./src/assets/icons/app-icon.png",
       "intentFilters": [
         {
@@ -62,10 +63,7 @@
               "host": "it003.app.link"
             }
           ],
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ]
+          "category": ["BROWSABLE", "DEFAULT"]
         }
       ]
     },
@@ -84,9 +82,7 @@
         }
       ]
     },
-    "plugins": [
-      "sentry-expo"
-    ],
+    "plugins": ["sentry-expo"],
     "description": ""
   }
 }

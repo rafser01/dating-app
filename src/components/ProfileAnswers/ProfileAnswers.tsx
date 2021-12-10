@@ -10,7 +10,6 @@ import { Prompt } from '../../models/prompt.model'
 import { useMemo } from 'react'
 import ProfileAnswersModal from './ProfileAnswersModal'
 import ProfileAnswer from './ProfileAnswer'
-import user from '../../api/user'
 
 const emptyUserQuote = (orderIndex: number): ProfileAnswersQuote => ({
   order_index: orderIndex,
@@ -24,6 +23,7 @@ const ProfileAnswers = ({
   initialQuotes = [],
   onUserQuotesChange,
   quotesQuantity = 3,
+  onDisabled,
 }: ProfileAnswersProps) => {
   const quotesToRender = useMemo(
     () => [...Array(quotesQuantity).keys()].map(emptyUserQuote),
@@ -57,6 +57,20 @@ const ProfileAnswers = ({
       )
     }
   }, [initialQuotes, userQuotes])
+
+  useEffect(() => {
+    if (onDisabled && userQuotes) {
+      const nonQuotes: ProfileAnswersQuote[] = []
+      userQuotes.map(quote => {
+        if (!quote.prompt) nonQuotes.push(quote)
+      })
+      if (nonQuotes.length > 0) {
+        onDisabled(true)
+      } else {
+        onDisabled(false)
+      }
+    }
+  }, [onDisabled, userQuotes])
 
   const handleAddAnswer = (orderIndex: number) => {
     setShowModal(true)

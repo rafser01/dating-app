@@ -13,7 +13,7 @@ class UserService {
   validateUserProfile = async (): Promise<UserProfileCompletedResponse> => {
     try {
       const res = await axios.post(`${this.url}/validate_profile`)
-      return res.data
+      return res.data.data
     } catch (err) {
       return { profile_completed: false }
     }

@@ -13,10 +13,20 @@ import {
 import GroupImage from '../../assets/images/group.png'
 import { useAuthContext } from '../../contexts/auth'
 import { useRouteContext } from '../../contexts/route'
+import { useConversationContext } from '../../contexts/conversation'
+import { useRecommendationContext } from '../../contexts/recommendation'
+import { useSendbirdContext } from '../../contexts/senbird'
+import { useUserContext } from '../../contexts/user'
+import * as Amplitude from 'expo-analytics-amplitude'
+import { AMPLITUDE_DELETE_ACCOUNT_EVENT } from '../../constants/amplitude'
 
 const DeleteAccountLandingScreen = () => {
-  const { logout } = useAuthContext()
   const { setCurrentUserRoute } = useRouteContext()
+  const { logout, clearAuthContext } = useAuthContext()
+  const { clearConversationContext } = useConversationContext()
+  const { clearRecommendationContext } = useRecommendationContext()
+  const { clearSendbirdContext } = useSendbirdContext()
+  const { clearUserContext } = useUserContext()
   return (
     <SafeAreaView>
       <DeleteAccountLandingContainer>
@@ -32,7 +42,13 @@ const DeleteAccountLandingScreen = () => {
           <DeleteAccountLandingImage source={GroupImage} />
           <DeleteAccountLandingButton
             onPress={() => {
+              Amplitude.logEventAsync(AMPLITUDE_DELETE_ACCOUNT_EVENT)
               logout()
+              clearAuthContext()
+              clearConversationContext()
+              clearRecommendationContext()
+              clearSendbirdContext()
+              clearUserContext()
               setCurrentUserRoute(null)
             }}>
             <DeleteAccountLandingButtonTitle>

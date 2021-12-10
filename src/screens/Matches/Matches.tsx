@@ -12,8 +12,12 @@ import MessageIcon from '../../assets/icons/message.png'
 import { Pressable, Text } from 'react-native'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
-  const { getConversations, conversations, setSelectedUser } =
-    useConversationContext()
+  const {
+    getConversations,
+    conversations,
+    setSelectedUser,
+    setSelectedAvatar,
+  } = useConversationContext()
   const { user } = useAuthContext()
   const { setCurrentUserChannel } = useSendbirdContext()
   const [matchList, setMatchList] = useState<ConversationMember[]>([])
@@ -41,10 +45,14 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     return refetchData
   }, [navigation])
 
-  const handleChatPress = (user: ConversationMember) => {
+  const handleChatPress = (
+    user: ConversationMember,
+    avatar: string | false | null
+  ) => {
     if (user.channel_url) setCurrentUserChannel(user.channel_url)
     setSelectedUser(user.user_id)
-    navigation.push('MESSAGES_NAVIGATOR', { user })
+    setSelectedAvatar(avatar)
+    navigation.push('MESSAGES_NAVIGATOR', { user, avatar })
   }
 
   return (

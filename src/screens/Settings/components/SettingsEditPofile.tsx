@@ -28,9 +28,8 @@ import {
 import AboutMeModal from '../../../components/AboutMeModal/AboutMeModal'
 import EducationModal from '../../../components/WorkEducationModal/EducationModal'
 import WorkModal from '../../../components/WorkEducationModal/WorkModal'
-// import Loader from '../../../components/Loader'
-// import LeftIcon from '../../../assets/icons/left-icon.png'
-// import { Divider } from 'react-native-paper'
+import { findIndex } from 'lodash'
+import { UserImage } from '../../../models'
 
 const Header = styled.View`
   position: relative;
@@ -49,30 +48,25 @@ const IconButton = styled.Image`
 `
 
 const SettingsEditPofile = (Props: any) => {
-  // const {
-  //   showMessageInValid,
-  //   setPhotosToUpload,
-  //   setPhotosToRemove,
-  //   setShowMessageInValid,
-  //   userImages,
-  //   userQuotes,
-  //   setUserQuotesToUpdate,
-  // } = Props;
-
   const { user } = useAuthContext()
-  const [showMessageInValid, setShowMessageInValid] = useState<boolean>(false)
+  // const [showMessageInValid, setShowMessageInValid] = useState<boolean>(false)
+  // const { user } = useAuthContext()
+  // const { uploadImages, updateUserImage, getUserImages } = useUserImageContext()
   const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
   const [photosToRemove, setPhotosToRemove] = useState<UploadImageType[]>([])
-  const { uploadImages, updateUserImage, getUserImages } = useUserImageContext()
   const userImages = useUserImages(user?.id)
-  // const {
-  //   uploadImages,
-  //   updateUserImage,
-  //   getUserImages,
-  //   uploadImagesLoading,
-  //   userImagesLoading,
-  //   updateUserImageLoading,
-  // } = useUserImageContext()
+  const [disabledByPhoto, setDisabledByPhoto] = useState<boolean>(false)
+  const [disabledByQuotes, setDisabledByQuotes] = useState<boolean>(false)
+  const [showMessageInValid, setShowMessageInValid] = useState<boolean>(false)
+  const {
+    uploadImages,
+    deleteUserImage,
+    getUserImages,
+    updateUserImage,
+    uploadImagesLoading,
+    userImagesLoading,
+    updateUserImageLoading,
+  } = useUserImageContext()
   const [userQuotesToUpdate, setUserQuotesToUpdate] = useState<
     UpsertUserQuoteRequest[]
   >([])
@@ -95,6 +89,20 @@ const SettingsEditPofile = (Props: any) => {
   }, [])
 
   useEffect(() => {
+    if (userImages.length > 0) {
+      const hiddenPhotos: UserImage[] = []
+      userImages.map(image => {
+        if (!image.visible) hiddenPhotos.push(image)
+      })
+      if (userImages.length - hiddenPhotos.length < REQUIRED_PHOTOS_QUANTITY) {
+        setDisabledByPhoto(true)
+      } else {
+        false
+      }
+    }
+  }, [userImages])
+
+  useEffect(() => {
     validateRequired()
   }, [photosToUpload, userQuotes])
 
@@ -104,13 +112,8 @@ const SettingsEditPofile = (Props: any) => {
 
   const hidePhotos = useCallback(async () => {
     if (photosToRemove.length > 0) {
-      const photosToHide = photosToRemove.filter(photos => !photos.visible)
-      const promises = photosToHide.map(async photo =>
-        updateUserImage({
-          content_type: `image/com/${photo.uri.split('.com/')[1]}`,
-          order_index: photo.orderIndex.toString(),
-          visible: false,
-        })
+      const promises = photosToRemove.map(async photo =>
+        deleteUserImage(photo.id)
       )
       await Promise.all(promises)
     }
@@ -119,24 +122,12 @@ const SettingsEditPofile = (Props: any) => {
   const handleDone = async () => {
     validateRequired()
     if (photosToUpload.length >= REQUIRED_PHOTOS_QUANTITY) {
-      if (photosToRemove.length > 0 && user) {
-        const photosToHide = photosToRemove.filter(photos => !photos.visible)
-        photosToHide.forEach(async photo => {
-          if (photo.orderIndex > 2) {
-            await updateUserImage({
-              content_type: `image/com/${photo.uri.split('.com/')[1]}`,
-              order_index: photo.orderIndex.toString(),
-              visible: false,
-            })
-          }
-        })
-        await getUserImages(user.id)
-      }
-      await hidePhotos()
       const photos = photosToUpload.filter(photo => !photo.remote)
+      await hidePhotos()
       await uploadImages(photos)
       await getUserImages(user!.id)
     }
+
     if (
       userQuotesToUpdate.length > 0 &&
       userQuotesToUpdate.length < REQUIRED_ANSWERS_QUANTITY
@@ -147,19 +138,22 @@ const SettingsEditPofile = (Props: any) => {
           prompt_id: '',
           quote: '',
         }
-        if (
-          userQuotesToUpdate[index] &&
-          quote.order_index === userQuotesToUpdate[index].order_index
-        ) {
-          newQuote.prompt_id = userQuotesToUpdate[index].prompt_id
-          newQuote.quote = userQuotesToUpdate[index].quote
+
+        const indexToChange = findIndex(userQuotesToUpdate, {
+          order_index: quote.order_index,
+        })
+        if (userQuotesToUpdate[indexToChange]) {
+          newQuote.prompt_id = userQuotesToUpdate[indexToChange].prompt_id
+          newQuote.quote = userQuotesToUpdate[indexToChange].quote
+          return newQuote
         } else {
           newQuote.prompt_id = quote.prompt_id
           newQuote.quote = quote.quote
+          return newQuote
         }
-        return newQuote
       })
       await upsertUserQuotes(newQuotes)
+      getUserQuotes(user!.id)
     }
     if (userQuotesToUpdate.length === REQUIRED_ANSWERS_QUANTITY) {
       await upsertUserQuotes(userQuotesToUpdate)
@@ -183,7 +177,52 @@ const SettingsEditPofile = (Props: any) => {
 
   return (
     <SafeAreaView>
-      <ScrollView style={{ backgroundColor: '#f6f6f6' }}>
+      {/* <ScrollView style={{ backgroundColor: '#f6f6f6' }}>
+      <Header>
+        <Text size={20} align="center" weight="bold">
+          {(user && user.first_name) || ''}
+        </Text>
+        <HeaderButton
+          style={{ position: 'absolute', top: 15, left: 20 }}
+          onPress={onCancel}>
+          <Text size={15} color="primary">
+            Cancel
+          </Text>
+        </HeaderButton>
+        <HeaderButton
+          disabled={disabledByPhoto || disabledByQuotes}
+          style={{ position: 'absolute', top: 15, right: 20 }}
+          onPress={handleDone}>
+          {uploadImagesLoading ||
+          loadingUpsertUserQuotes ||
+          updateUserImageLoading ||
+          userImagesLoading ? (
+            <Loader />
+          ) : (
+            <Text
+              size={15}
+              style={{
+                color:
+                  disabledByPhoto || disabledByQuotes
+                    ? theme.colors.disabled
+                    : theme.colors.primary,
+              }}>
+              Done
+            </Text>
+          )}
+        </HeaderButton>
+      </Header>
+      <Text
+        align="center"
+        size={25}
+        style={{
+          marginTop: 15,
+          marginBottom: 5,
+        }}>
+        Edit Profile
+      </Text>
+      <Divider /> */}
+      <ScrollView>
         <Content style={{ marginBottom: 100 }}>
           {showMessageInValid && (
             <Text
@@ -217,7 +256,10 @@ const SettingsEditPofile = (Props: any) => {
             required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={setPhotosToUpload}
             onRemove={setPhotosToRemove}
-            showMessage={setShowMessageInValid}
+            showMessage={isDisable => {
+              setShowMessageInValid(isDisable)
+              setDisabledByPhoto(isDisable)
+            }}
             userImages={userImages}
           />
           <Text
@@ -241,6 +283,7 @@ const SettingsEditPofile = (Props: any) => {
               showRequired={false}
               initialQuotes={userQuotes}
               onUserQuotesChange={setUserQuotesToUpdate}
+              onDisabled={setDisabledByQuotes}
             />
           )}
           <>

@@ -30,7 +30,7 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
   }, [userProfile])
 
   const handleSelected = () => {
-    onSelected(user)
+    onSelected(user, avatar)
   }
 
   return (

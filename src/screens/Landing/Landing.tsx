@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Image } from 'react-native'
 import {
   LandingContainer,
@@ -8,7 +8,6 @@ import {
   LandingPolicy,
   LandingLogoContainer,
 } from './Loading.styled'
-// import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import LandingLogo from '../../assets/images/gather-logo.png'
 import { LandingProps } from './Landing.props'
 import Button from '../../components/Button'
@@ -20,11 +19,17 @@ import {
 } from '../../constants/urls'
 import { storage } from '../../utils/storage'
 import { SIGN_UP_STEP_STORAGE } from '../../constants/storage'
+import { useAuthContext } from '../../contexts/auth'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
   const [cookiePolicyVisible, setCookiePolicyVisible] = useState(false)
   const [privacyPolicyVisible, setPrivacyPolicyVisible] = useState(false)
+  const { logout, clearAuthContext } = useAuthContext()
+  useEffect(() => {
+    logout()
+    clearAuthContext()
+  }, [])
 
   return (
     <LandingContainer>

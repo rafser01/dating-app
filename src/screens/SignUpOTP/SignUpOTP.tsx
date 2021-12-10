@@ -18,13 +18,15 @@ import {
 import messageHandler from '../../utils/message-handler'
 import ShieldIcon from '../../assets/icons/ShieldIcon.png'
 import { SCREEN_HEIGHT } from '../../constants/layout'
+import { useUserContext } from '../../contexts/user'
 
 const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const { showActionSheetWithOptions } = useActionSheet()
   // const { phone, requestId } = route?.params
-  const { setInCompletedSession } = useAuthContext()
+  // const { setInCompletedSession } = useAuthContext()
+  const { userProfileCompleted, updateUserProfile } = useUserContext()
   const { phone, requestId } = route.params
   const [code, setCode] = useState('')
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
@@ -35,6 +37,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   })
   const {
     setIsLoggedIn,
+    setInCompletedSession,
+    user,
     createOTP,
     registerUserOrLogin,
     loadingOTP,
@@ -52,23 +56,70 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       })
   }
 
-  const handleConfirmOTP = () => {
-    registerUserOrLogin({
-      requestId: requestIdCode,
-      otp: code,
-    })
-      .then(async () => {
-        if (route.params.login) {
-          setInCompletedSession(null)
-          setIsLoggedIn(true)
-        } else {
-          setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
-          navigation.navigate('SIGN_UP_EMAIL_SCREEN')
-        }
+  // const handleConfirmOTP = () => {
+  //   registerUserOrLogin({
+  //     requestId: requestIdCode,
+  //     otp: code,
+  //   })
+  //     .then(async () => {
+  //       if (route.params.login) {
+  //         setInCompletedSession(null)
+  //         setIsLoggedIn(true)
+  //       } else {
+  //         setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
+  //         navigation.navigate('SIGN_UP_EMAIL_SCREEN')
+  //       }
+  //     })
+  //     .catch(err => {
+  //       messageHandler.danger(err.message, false)
+
+  const handleConfirmOTP = async () => {
+    if (code) {
+      await registerUserOrLogin({
+        requestId: requestIdCode,
+        otp: code,
       })
-      .catch(err => {
-        messageHandler.danger(err.message, false)
-      })
+        .then(async () => {
+          if (route.params.login) {
+            console.log(`user`, user)
+            if (!user) {
+              setInCompletedSession('SIGN_UP_NAME_SCREEN')
+              navigation.navigate('SIGN_UP_NAME_SCREEN')
+              return
+            }
+            if (user && user.profile_completed === false) {
+              if (!userProfileCompleted) {
+                if (user && user.pending_signup_step) {
+                  setInCompletedSession(user.pending_signup_step)
+                  navigation.navigate(user.pending_signup_step)
+                  return
+                } else {
+                  await updateUserProfile({
+                    pending_signup_step: 'SIGN_UP_NAME_SCREEN',
+                  })
+                  setInCompletedSession('SIGN_UP_NAME_SCREEN')
+                  navigation.navigate('SIGN_UP_NAME_SCREEN')
+                  return
+                }
+              } else {
+                setInCompletedSession(null)
+                setIsLoggedIn(true)
+                return
+              }
+            } else {
+              setInCompletedSession(null)
+              setIsLoggedIn(true)
+              return
+            }
+          } else {
+            setInCompletedSession('SIGN_UP_NAME_SCREEN')
+            navigation.navigate('SIGN_UP_NAME_SCREEN')
+          }
+        })
+        .catch(err => {
+          messageHandler.danger(err.message, false)
+        })
+    }
   }
 
   const handleNavigateEditNumber = () => {

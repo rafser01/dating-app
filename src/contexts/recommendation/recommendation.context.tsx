@@ -27,8 +27,12 @@ const RecommendationProvider = ({ children }: RecommendationProviderProps) => {
     return data
   }
 
-  const updateUserRecommendations = async (user: User[]) => {
+  const updateUserRecommendations = async (user: User[] | undefined) => {
     setUserRecommendations(user)
+  }
+
+  const clearRecommendationContext = () => {
+    setUserRecommendations(undefined)
   }
 
   return (
@@ -37,6 +41,7 @@ const RecommendationProvider = ({ children }: RecommendationProviderProps) => {
         userRecommendations,
         getUserRecommendations,
         updateUserRecommendations,
+        clearRecommendationContext,
         loadingUserRecommendations,
       }}>
       {children}

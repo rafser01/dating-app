@@ -17,12 +17,16 @@ export type UserContextType = {
   getUserPreference: () => Promise<UserPreference>
   getUserProfile: (userId: string) => Promise<UserProfileResponse | null>
   deleteUserAccount: (reasons: string[]) => Promise<{ message: string }>
-  updateUserLocation: () => void
+  updateUserLocation: (isSignup?: boolean) => void
   getInterestedUsers: () => void
+  clearUserContext: () => void
   updateInterestedUser: (users: User[]) => void
   loadingInterestedUsers: boolean
   getUserLocation: (location: GetUserLocationRequest) => void
   updateUserLocationName: (locationName: string) => void
+  updateUserProfileCompleted: (isCompleted: boolean) => void
+  outOfLikes: boolean
+  updateOutOfLikes: (state: boolean) => void
   validateUserProfile: () => void
   userProfileCompleted: boolean | null
   userLocation: string | null

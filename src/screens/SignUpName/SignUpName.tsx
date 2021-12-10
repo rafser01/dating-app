@@ -26,6 +26,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
     const fullName = name.split(' ').filter(item => item !== '')
 
     updateUserProfile({
+      pending_signup_step: 'SIGN_UP_BIRTHDAY_SCREEN',
       first_name: fullName[0],
       last_name:
         fullName.length > 1 ? fullName.slice(1, fullName.length).join(' ') : '',

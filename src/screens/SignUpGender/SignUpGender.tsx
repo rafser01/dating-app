@@ -30,6 +30,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
 
   const handleGender = async () => {
     await updateUserProfile({
+      pending_signup_step: 'SIGN_UP_PHOTOS_SCREEN',
       gender: selectedGender,
     })
       .then(async () => {

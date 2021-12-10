@@ -1,5 +1,6 @@
 import styled from 'styled-components/native'
 import { Text } from 'react-native-paper'
+import { View } from 'react-native'
 
 export const SignUpPhotosTemplateSubtitle = styled(Text)`
   font-style: normal;
@@ -8,6 +9,6 @@ export const SignUpPhotosTemplateSubtitle = styled(Text)`
   color: #414141;
 `
 
-export const SignUpPhotosContainer = styled(Text)`
+export const SignUpPhotosContainer = styled(View)`
   margin-top: 35px;
 `

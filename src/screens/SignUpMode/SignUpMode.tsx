@@ -3,22 +3,6 @@ import { useState, useEffect } from 'react'
 import { View } from 'react-native'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-// import { IconButton } from 'react-native-paper'
-// // import { SignUpModeProps } from './SignUpMode.props'
-// import {
-//   SignUpModeContainer,
-//   SignUpModeSubtitle,
-//   SignUpModeOptionContainer,
-//   SignUpModeOption,
-//   SignUpModeOptionTitle,
-//   SignUpModeOptionText,
-//   SignUpModeOptionCheck,
-//   SignUpModeOptionTexts,
-// } from './SignUpMode.style'
-// import { theme } from '../../theme'
-// import { useState } from 'react'
-// import { useAuthContext } from '../../contexts/auth/auth.context'
-// import SignUpTemplate from '../../templates/SignUpTemplate'
 import { useUserContext } from '../../contexts/user'
 import { MatchOption } from '../../types/api/match-option'
 import messageHandler from '../../utils/message-handler'
@@ -26,6 +10,8 @@ import SelectMode from '../../components/SelectMode'
 import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
 import { AuthParamList } from '../../navigation/Auth.navigator'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import * as Amplitude from 'expo-analytics-amplitude'
+import { AMPLITUDE_NEW_USER_EVENT } from '../../constants/amplitude'
 
 export interface SignUpGoToMassProps {
   navigation: NativeStackNavigationProp<AuthParamList>
@@ -43,14 +29,15 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
     }
   }, [option])
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     updateUserProfile({
       match_mode: option,
+      pending_signup_step: undefined,
     })
-      .then(async () => {
-        // setIsLoggedIn(true)
-        setInCompletedSession('SIGN_UP_PHOTOS_SCREEN')
-        navigation.navigate('SIGN_UP_PHOTOS_SCREEN')
+      .then(() => {
+        setInCompletedSession(null)
+        setIsLoggedIn(true)
+        Amplitude.logEventAsync(AMPLITUDE_NEW_USER_EVENT)
       })
       .catch(err => {
         messageHandler.danger(err.message)

@@ -55,6 +55,7 @@ import LikesIcon from '../../assets/icons/heart.png'
 
 const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   // const goto = useNavigation()
+  const { updateOutOfLikes } = useUserContext()
   const { user, setInCompletedSession } = useAuthContext()
   const { getConversations, conversations } = useConversationContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
@@ -69,6 +70,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     showPreferenceModal,
     setShowModal,
     updateUserProfile,
+    updateUserLocation,
   } = useUserContext()
 
   const {
@@ -80,28 +82,20 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const { upsertGrade } = useGradeContext()
 
   useEffect(() => {
+    async function updateLocation() {
+      const permission = await PermissionHandler.requestLocationPermission()
+      setIsLocationEnabled(permission)
+      if (permission) {
+        updateUserLocation()
+      }
+    }
+    updateLocation()
+  }, [])
+
+  useEffect(() => {
     setInCompletedSession(null)
     const refetchData = navigation.addListener('focus', async () => {
-      if (user) {
-        const { latitude, longitude } = user
-        if (!latitude && !longitude) {
-          setIsLocationEnabled(false)
-        } else {
-          setIsLocationEnabled(true)
-        }
-      } else {
-        (async () => {
-          setIsLocationEnabled(
-            await PermissionHandler.requestLocationPermission()
-          )
-        })()
-      }
       (async () => {
-        if (!userPreference) {
-          await getUserPreference()
-        }
-      })()
-      ;(async () => {
         if (!userRecommendations) {
           await getUserRecommendations()
         }
@@ -114,6 +108,18 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     })
     return refetchData
   }, [navigation])
+
+  useEffect(() => {
+    if (!userPreference) {
+      handleUserPreferences()
+    }
+  }, [userPreference])
+
+  const handleUserPreferences = async () => {
+    await getUserPreference().then(async () => {
+      await getConversations()
+    })
+  }
 
   const handlePreferencesPopup = () => {
     setShowModal(!showPreferenceModal)
@@ -148,7 +154,12 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
           }
         })
         .catch(err => {
-          messageHandler.danger(err.message, false)
+          if (err.status === 400) {
+            updateOutOfLikes(true)
+            navigation.navigate('OUT_OF_LIKES_SCREEN')
+          } else {
+            messageHandler.danger(err.message, false)
+          }
         })
     }
   }
@@ -221,7 +232,6 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
 
   useEffect(() => {
     handleNewUserTutorial()
-    // console.log("user geo location: ", user?.geo);
   }, [user])
 
   const handleTutorialClicked = async () => {
@@ -367,12 +377,9 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
                         right: '5%',
                         zIndex: 50,
                         shadowOffset: { width: 0, height: 1 },
-                        // shadowOpacity: 0.8,
-                        // shadowRadius: 5,
                         elevation: 2,
                         justifyContent: 'center',
                         alignItems: 'center',
-                        // shadowColor: 'red'
                       }}>
                       <Image
                         source={LikesIcon}

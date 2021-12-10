@@ -21,6 +21,7 @@ import Slider from '@react-native-community/slider'
 import { useTheme } from 'styled-components'
 import { useUserContext } from '../../contexts/user/user.context'
 import { useAuthContext } from '../../contexts/auth'
+import { useRecommendationContext } from '../../contexts/recommendation'
 
 const CustomLabelModal = ({
   oneMarkerLeftPosition,
@@ -55,6 +56,7 @@ const PreferenceModal = ({
 
   const { user } = useAuthContext()
   const left = (distance * (SCREEN_WIDTH - 60)) / 100 - 15
+  const { getUserRecommendations } = useRecommendationContext()
 
   useEffect(() => {
     if (user && user.age) {
@@ -74,15 +76,41 @@ const PreferenceModal = ({
     }
   }
 
-  const modifyPreferenceConfirmation = async () => {
-    await updateUserPreference({
-      max_distance: distance,
-      min_age: multiSliderValue[0],
-      max_age: multiSliderValue[1],
-    })
-    setModalChange(false)
-    onHandleModal()
-  }
+  const modifyPreferenceConfirmation = () =>
+    Alert.alert(
+      'Confirmation',
+      'Do you want to save your settings?',
+      [
+        {
+          text: 'Cancel',
+          onPress: () => {
+            const { max_age, max_distance, min_age } = userPreference
+            setModalChange(false)
+            onHandleModal()
+            setMultiSliderValue([min_age, max_age])
+            setMaxAge(maxAge)
+            setMinAge(minAge)
+            setDistance(max_distance)
+          },
+          style: 'cancel',
+        },
+        {
+          text: 'Continue',
+          onPress: async () => {
+            await updateUserPreference({
+              max_distance: distance,
+              min_age: multiSliderValue[0],
+              max_age: multiSliderValue[1],
+            }).then(async () => {
+              await getUserRecommendations()
+            })
+            setModalChange(false)
+            onHandleModal()
+          },
+        },
+      ],
+      { cancelable: false }
+    )
 
   useEffect(() => {
     if (userPreference) {
@@ -149,7 +177,7 @@ const PreferenceModal = ({
             </ModalPreferenceSliderTitle>
             <Slider
               thumbTintColor={theme.colors.primary}
-              minimumValue={0}
+              minimumValue={1}
               onValueChange={(value: number) => {
                 setModalChange(true)
                 setDistance(value)
