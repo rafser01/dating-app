@@ -24,8 +24,6 @@ const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const { showActionSheetWithOptions } = useActionSheet()
-  // const { phone, requestId } = route?.params
-  // const { setInCompletedSession } = useAuthContext()
   const { userProfileCompleted, updateUserProfile } = useUserContext()
   const { phone, requestId } = route.params
   const [code, setCode] = useState('')
@@ -55,23 +53,6 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         messageHandler.danger(err.message, false)
       })
   }
-
-  // const handleConfirmOTP = () => {
-  //   registerUserOrLogin({
-  //     requestId: requestIdCode,
-  //     otp: code,
-  //   })
-  //     .then(async () => {
-  //       if (route.params.login) {
-  //         setInCompletedSession(null)
-  //         setIsLoggedIn(true)
-  //       } else {
-  //         setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
-  //         navigation.navigate('SIGN_UP_EMAIL_SCREEN')
-  //       }
-  //     })
-  //     .catch(err => {
-  //       messageHandler.danger(err.message, false)
 
   const handleConfirmOTP = async () => {
     if (code) {
@@ -226,7 +207,6 @@ const styles = StyleSheet.create({
     borderBottomColor: 'black',
     borderBottomWidth: 1,
     paddingBottom: 10,
-    // backgroundColor: 'blue'
   },
   inputCellHighLighted: {
     borderBottomColor: palette.primary,

@@ -104,10 +104,6 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
             </UserGoToMassStepButtonText>
           </UserGoToMassStepButton>
         </UserGoToMassStepContainerButtons>
-        {/* 
-        <UserGoToMassStepText color="paragraph" size={16}>
-          {"This can't be changed later"}
-        </UserGoToMassStepText> */}
       </SignUpTemplate>
 
       <View
@@ -116,7 +112,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
           height: 5,
           backgroundColor: '#ddd',
           position: 'absolute',
-          top: SCREEN_HEIGHT * 0.08,
+          top: SCREEN_HEIGHT * 0.1,
         }}>
         <View
           style={{

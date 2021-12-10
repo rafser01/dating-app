@@ -14,7 +14,7 @@ import { PermissionHandler } from '../../utils/permission-handler'
 import { useUserContext } from '../../contexts/user/user.context'
 import { ActivityIndicator } from 'react-native'
 import { palette } from '../../theme'
-import { Country, State, City } from 'country-state-city'
+import { City } from 'country-state-city'
 import { useAuthContext } from '../../contexts/auth'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
@@ -33,8 +33,9 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     if (userLocation === 'Washington, DC') {
       setIsLocationEnabled(true)
     } else {
-      const US_Cities = City.getCitiesOfCountry('US')
-      const no_of_cities = US_Cities?.length
+      //TODO: The code below is commented because it requires backend works.
+      // const US_Cities = City.getCitiesOfCountry('US')
+      // const no_of_cities = US_Cities?.length
       // if(no_of_cities){
       //   for(let i=0; i <= no_of_cities; i++){
       //     if(US_Cities[i]?.name === userLocation){
@@ -43,7 +44,6 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       //       console.log("user's city not in USA: ", US_Cities[i]?.name)
       //     }
       //   }
-      //   // forEach(US_Cities)
       // }
     }
   }
@@ -93,11 +93,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
               You&apos;ll need to enable your location in order to use Gather
             </SignUpLocationError>
           )}
-          {/* {userLocation && (
-            <SignUpLocationError style={{ marginTop: 15 }}>
-              Current Location: {userLocation}
-            </SignUpLocationError>
-          )} */}
+
           {!(from === 'auth' && location) && (
             <SignUpLocationMapContainer>
               <SignUpLocationMapButton onPress={handleUserLocation}>

@@ -23,7 +23,6 @@ const SignUpPhoneNumberScreen = ({
 }: SignUpPhoneNumberProps) => {
   const [phone, setPhone] = useState('')
   const [transit, setTransit] = useState(false)
-  // const { createOTP, loadingOTP } = useAuthContext()
   const { createOTP, loadingOTP, setInCompletedSession } = useAuthContext()
 
   const handlePhoneChange = (text: string) => {

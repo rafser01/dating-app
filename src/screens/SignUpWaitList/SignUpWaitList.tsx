@@ -1,5 +1,4 @@
 import React from 'react'
-// import { useState } from 'react'
 import { SignUpNotificationProps } from './SignUpWaitList.props'
 import {
   SignUpWaitListContainer,
@@ -17,10 +16,6 @@ import { useAuthContext } from '../../contexts/auth'
 
 const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
   const { user } = useAuthContext()
-  // const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
-  // const [isValidRegion, setIsValidRegion] = useState<boolean>(false)
-  // const { getUserProfile, updateUserProfile, loadingUpdateUser } =
-  //   useUserContext()
   const location = user?.location
 
   const handleCompleteProfile = () => {

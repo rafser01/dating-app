@@ -79,7 +79,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
           height: 5,
           backgroundColor: '#ddd',
           position: 'absolute',
-          top: SCREEN_HEIGHT * 0.08,
+          top: SCREEN_HEIGHT * 0.1,
         }}>
         <View
           style={{
