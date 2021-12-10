@@ -3,14 +3,12 @@ import React from 'react'
 import { User } from '../models'
 import DiscoverScreen from '../screens/Discover'
 import ItsAMatchScreen from '../screens/ItsAMatch'
-import SignUpLocationScreen from '../screens/SignUpLocation'
 import { palette } from '../theme/palette'
 import MessageHeader from './components/MessageHeader'
 import { MessagesNavigator } from './Messages.navigator'
 
 export type HomeParamList = {
   DISCOVER_SCREEN: undefined
-  SIGN_UP_LOCATION_SCREEN: undefined
   ITS_A_MATCH_SCREEN: {
     channel_id: string
     matchedUser: User
@@ -51,11 +49,6 @@ export function HomeNavigator() {
             />
           ),
         }}
-      />
-      <Stack.Screen
-        name="SIGN_UP_LOCATION_SCREEN"
-        component={SignUpLocationScreen}
-        options={{ headerShown: false }}
       />
     </Stack.Navigator>
   )
