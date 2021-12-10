@@ -27,13 +27,17 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const [modeModalOpen, setModeModalOpen] = useState<boolean>(false)
 
   useEffect(() => {
-    if (interestedUsers.length === 0) {
+    const refetchData = navigation.addListener('focus', () =>
       getInterestedUsers()
-    }
+    )
+    return refetchData
+  }, [navigation])
+
+  useEffect(() => {
     if (interestedUsers.length > 0 && user && user.premium) {
       setIsPremium(true)
     }
-  }, [])
+  }, [user])
 
   const handleNewUserTutorial = () => {
     const checkNewUser = async () => {

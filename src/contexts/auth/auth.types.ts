@@ -17,6 +17,9 @@ export type AuthContextType = {
   isLoggedIn: boolean
   logout: () => void
   getMe: () => void
+  isInCompleted: string | null
+  getAuthStatus: () => void
+  setInCompletedSession: (path: string | null) => void
   user: User | null
   accessToken: string | null
 }

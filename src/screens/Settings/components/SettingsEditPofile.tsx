@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { SafeAreaView } from 'react-native'
 import Text from '../../../components/Text'
 import UploadImage from '../../../components/UploadImage'
@@ -65,15 +65,32 @@ const SettingsEditPofile = (Props: any) => {
   const [photosToRemove, setPhotosToRemove] = useState<UploadImageType[]>([])
   const { uploadImages, updateUserImage, getUserImages } = useUserImageContext()
   const userImages = useUserImages(user?.id)
+  // const {
+  //   uploadImages,
+  //   updateUserImage,
+  //   getUserImages,
+  //   uploadImagesLoading,
+  //   userImagesLoading,
+  //   updateUserImageLoading,
+  // } = useUserImageContext()
   const [userQuotesToUpdate, setUserQuotesToUpdate] = useState<
     UpsertUserQuoteRequest[]
   >([])
   const userQuotes = useUserQuotes(user?.id)
   const { upsertUserQuotes, getUserQuotes } = useUserQuoteContext()
+  // const { upsertUserQuotes, loadingUpsertUserQuotes, getUserQuotes } = useUserQuoteContext()
+  // const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
+  // const [photosToRemove, setPhotosToRemove] = useState<UploadImageType[]>([])
+  // const userImages = useUserImages(user!.id)
 
   useEffect(() => {
-    if (userQuotes.length === 0 && user) {
-      getUserQuotes(user?.id)
+    if (user) {
+      if (userQuotes.length === 0) {
+        getUserQuotes(user.id)
+      }
+      if (userImages.length === 0) {
+        getUserImages(user.id)
+      }
     }
   }, [])
 
@@ -84,6 +101,20 @@ const SettingsEditPofile = (Props: any) => {
   useEffect(() => {
     handleDone()
   }, [photosToUpload, userQuotes, photosToRemove, userQuotesToUpdate])
+
+  const hidePhotos = useCallback(async () => {
+    if (photosToRemove.length > 0) {
+      const photosToHide = photosToRemove.filter(photos => !photos.visible)
+      const promises = photosToHide.map(async photo =>
+        updateUserImage({
+          content_type: `image/com/${photo.uri.split('.com/')[1]}`,
+          order_index: photo.orderIndex.toString(),
+          visible: false,
+        })
+      )
+      await Promise.all(promises)
+    }
+  }, [photosToRemove])
 
   const handleDone = async () => {
     validateRequired()
@@ -101,15 +132,38 @@ const SettingsEditPofile = (Props: any) => {
         })
         await getUserImages(user.id)
       }
+      await hidePhotos()
       const photos = photosToUpload.filter(photo => !photo.remote)
-      await uploadImages(
-        photosToUpload.length !== userImages.length ? photosToUpload : photos
-      )
+      await uploadImages(photos)
+      await getUserImages(user!.id)
+    }
+    if (
+      userQuotesToUpdate.length > 0 &&
+      userQuotesToUpdate.length < REQUIRED_ANSWERS_QUANTITY
+    ) {
+      const newQuotes = [...userQuotes].map((quote, index) => {
+        const newQuote: UpsertUserQuoteRequest = {
+          order_index: index,
+          prompt_id: '',
+          quote: '',
+        }
+        if (
+          userQuotesToUpdate[index] &&
+          quote.order_index === userQuotesToUpdate[index].order_index
+        ) {
+          newQuote.prompt_id = userQuotesToUpdate[index].prompt_id
+          newQuote.quote = userQuotesToUpdate[index].quote
+        } else {
+          newQuote.prompt_id = quote.prompt_id
+          newQuote.quote = quote.quote
+        }
+        return newQuote
+      })
+      await upsertUserQuotes(newQuotes)
     }
     if (userQuotesToUpdate.length === REQUIRED_ANSWERS_QUANTITY) {
-      await upsertUserQuotes(userQuotesToUpdate).then(() =>
-        getUserQuotes(user?.id)
-      )
+      await upsertUserQuotes(userQuotesToUpdate)
+      getUserQuotes(user!.id)
     }
   }
 
@@ -177,11 +231,18 @@ const SettingsEditPofile = (Props: any) => {
             }}>
             Profile Prompts
           </Text>
-          <ProfileAnswers
+          {/* <ProfileAnswers
             showRequired={false}
             initialQuotes={userQuotes}
             onUserQuotesChange={setUserQuotesToUpdate}
-          />
+          /> */}
+          {userQuotes.length > 0 && (
+            <ProfileAnswers
+              showRequired={false}
+              initialQuotes={userQuotes}
+              onUserQuotesChange={setUserQuotesToUpdate}
+            />
+          )}
           <>
             <Text
               font="system"

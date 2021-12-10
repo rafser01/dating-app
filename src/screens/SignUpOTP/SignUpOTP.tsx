@@ -23,8 +23,9 @@ const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const { showActionSheetWithOptions } = useActionSheet()
-
-  const { phone, requestId } = route?.params
+  // const { phone, requestId } = route?.params
+  const { setInCompletedSession } = useAuthContext()
+  const { phone, requestId } = route.params
   const [code, setCode] = useState('')
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
   const ref = useBlurOnFulfill({ value: code, cellCount: CELL_COUNT })
@@ -56,10 +57,12 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       requestId: requestIdCode,
       otp: code,
     })
-      .then(() => {
+      .then(async () => {
         if (route.params.login) {
+          setInCompletedSession(null)
           setIsLoggedIn(true)
         } else {
+          setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
           navigation.navigate('SIGN_UP_EMAIL_SCREEN')
         }
       })

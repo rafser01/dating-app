@@ -2,7 +2,6 @@ import { createStackNavigator } from '@react-navigation/stack'
 
 import React from 'react'
 import MatchesScreen from '../screens/Matches'
-import { palette } from '../theme/palette'
 import TabHeader from './components/TabHeader'
 import { MessagesNavigator } from './Messages.navigator'
 

@@ -9,6 +9,7 @@ import { UpsertUserQuoteRequest } from '../../api/user-quote'
 import { useUserQuoteContext } from '../../contexts/user-quote'
 import { View } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+// import { useAuthContext } from '../../contexts/auth'
 
 const SignUpProfileAnswersScreen = ({
   navigation,
@@ -17,6 +18,7 @@ const SignUpProfileAnswersScreen = ({
   const [quotes, setQuotes] = useState<UpsertUserQuoteRequest[]>([])
   const { upsertUserQuotes, loadingUpsertUserQuotes } = useUserQuoteContext()
   const [progress, setProgress] = useState(6)
+  // const { setInCompletedSession } = useAuthContext()
 
   useEffect(() => {
     if (quotes && progress < 7) {
@@ -24,7 +26,6 @@ const SignUpProfileAnswersScreen = ({
     }
   }, [quotes])
 
-  console.log(`quotes`, quotes)
   useEffect(() => {
     (async () => {
       if (quotes.length === REQUIRED_ANSWERS_QUANTITY) {

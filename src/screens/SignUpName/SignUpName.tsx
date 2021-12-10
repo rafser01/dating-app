@@ -8,11 +8,13 @@ import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
 import { View } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { useAuthContext } from '../../contexts/auth'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const [name, setName] = useState('')
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
   const [progress, setProgress] = useState(0.5)
+  const { setInCompletedSession } = useAuthContext()
 
   useEffect(() => {
     if (name && progress < 1) {
@@ -28,7 +30,8 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
       last_name:
         fullName.length > 1 ? fullName.slice(1, fullName.length).join(' ') : '',
     })
-      .then(() => {
+      .then(async () => {
+        setInCompletedSession('SIGN_UP_BIRTHDAY_SCREEN')
         navigation.navigate('SIGN_UP_BIRTHDAY_SCREEN')
       })
       .catch(err => {

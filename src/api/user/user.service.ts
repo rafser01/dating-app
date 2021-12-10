@@ -1,10 +1,23 @@
 import { User } from '../../models/user.model'
 import { axios } from '../axios'
-import { UserProfileResponse, UserUpdateRequest } from './user.types'
+import {
+  UserProfileCompletedResponse,
+  UserProfileResponse,
+  UserUpdateRequest,
+} from './user.types'
 import { UserPreference } from '../../models/user-preference.model'
 
 class UserService {
   url = '/users'
+
+  validateUserProfile = async (): Promise<UserProfileCompletedResponse> => {
+    try {
+      const res = await axios.post(`${this.url}/validate_profile`)
+      return res.data
+    } catch (err) {
+      return { profile_completed: false }
+    }
+  }
 
   updateUserProfile = async (body: UserUpdateRequest): Promise<User> => {
     const res = await axios.put(`${this.url}/update_profile`, body)

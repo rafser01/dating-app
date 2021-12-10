@@ -7,6 +7,7 @@ import {
   PHOTOS_QUANTITY,
   REQUIRED_PHOTOS_QUANTITY,
 } from '../../constants/photo'
+import { useAuthContext } from '../../contexts/auth'
 import { useUserImageContext } from '../../contexts/user-image'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { UploadImageType } from '../../types/upload-image'
@@ -18,6 +19,7 @@ import {
 
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const { uploadImages, uploadImagesLoading } = useUserImageContext()
+  const { setInCompletedSession } = useAuthContext()
   const [disabled, setDisabled] = useState(true)
   const [images, setImages] = useState<UploadImageType[]>([])
   const [progress, setProgress] = useState(5)
@@ -35,6 +37,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
 
   const handleImagesUpload = async () => {
     await uploadImages(images)
+    setInCompletedSession('SIGN_UP_PROFILE_ANSWERS_SCREEN')
     navigation.navigate('SIGN_UP_PROFILE_ANSWERS_SCREEN')
   }
 

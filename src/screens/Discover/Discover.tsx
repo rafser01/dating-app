@@ -51,11 +51,11 @@ import { DiscoverProps } from '.'
 import ActionSheet from 'react-native-actionsheet'
 import { Divider } from 'react-native-paper'
 import LikesIcon from '../../assets/icons/heart.png'
-import { useNavigation } from '@react-navigation/core'
+// import { useNavigation } from '@react-navigation/core'
 
 const DiscoverScreen = ({ navigation }: DiscoverProps) => {
-  const goto = useNavigation()
-  const { user } = useAuthContext()
+  // const goto = useNavigation()
+  const { user, setInCompletedSession } = useAuthContext()
   const { getConversations, conversations } = useConversationContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   const [likeModalVisible, setLikeModalVisible] = useState<boolean>(false)
@@ -80,36 +80,40 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const { upsertGrade } = useGradeContext()
 
   useEffect(() => {
-    if (user) {
-      const { latitude, longitude } = user
-      if (!latitude && !longitude) {
-        setIsLocationEnabled(false)
+    setInCompletedSession(null)
+    const refetchData = navigation.addListener('focus', async () => {
+      if (user) {
+        const { latitude, longitude } = user
+        if (!latitude && !longitude) {
+          setIsLocationEnabled(false)
+        } else {
+          setIsLocationEnabled(true)
+        }
       } else {
-        setIsLocationEnabled(true)
+        (async () => {
+          setIsLocationEnabled(
+            await PermissionHandler.requestLocationPermission()
+          )
+        })()
       }
-    } else {
       (async () => {
-        setIsLocationEnabled(
-          await PermissionHandler.requestLocationPermission()
-        )
+        if (!userPreference) {
+          await getUserPreference()
+        }
       })()
-    }
-    (async () => {
-      if (!userPreference) {
-        await getUserPreference()
-      }
-    })()
-    ;(async () => {
-      if (!userRecommendations) {
-        await getUserRecommendations()
-      }
-    })()
-    if (!conversations || conversations.length === 0) {
-      (async () => {
-        await getConversations()
+      ;(async () => {
+        if (!userRecommendations) {
+          await getUserRecommendations()
+        }
       })()
-    }
-  }, [])
+      if (!conversations || conversations.length === 0) {
+        (async () => {
+          await getConversations()
+        })()
+      }
+    })
+    return refetchData
+  }, [navigation])
 
   const handlePreferencesPopup = () => {
     setShowModal(!showPreferenceModal)
@@ -138,6 +142,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
           if (response.matched_user) {
             await getConversations()
             navigation.navigate('ITS_A_MATCH_SCREEN', {
+              channel_id: response.channel_id,
               matchedUser: response.matched_user,
             })
           }
@@ -387,14 +392,14 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
                 isLocationEnabled={isLocationEnabled}
                 onPreferencePopup={handlePreferencesPopup}
               />
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 onPress={() =>
                   goto.navigate('SIGN_UP_LOCATION_SCREEN', {
                     from: 'auth',
                   })
                 }>
                 <Text>Button</Text>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
             </DiscoverEmptyContainer>
           ) : (
             <DiscoverProfileContainer>

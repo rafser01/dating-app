@@ -8,7 +8,7 @@ import {
   LandingPolicy,
   LandingLogoContainer,
 } from './Loading.styled'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+// import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import LandingLogo from '../../assets/images/gather-logo.png'
 import { LandingProps } from './Landing.props'
 import Button from '../../components/Button'

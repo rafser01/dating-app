@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React, { useEffect } from 'react'
 import {
   NavigationContainer,
   NavigationContainerRef,
@@ -7,6 +7,7 @@ import { createStackNavigator } from '@react-navigation/stack'
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
+import { useUserContext } from '../contexts/user'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -17,16 +18,49 @@ export type RootParamList = {
 const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
-  const { isLoggedIn } = useAuthContext()
+  const { isLoggedIn, isInCompleted, accessToken, setInCompletedSession } =
+    useAuthContext()
+  const { userProfileCompleted, validateUserProfile } = useUserContext()
 
-  // if (loading) return null
+  useEffect(() => {
+    if (accessToken) {
+      (async () => {
+        validateUserProfile()
+      })()
+    }
+    if (userProfileCompleted) {
+      setInCompletedSession(null)
+    }
+  }, [accessToken, userProfileCompleted])
+
+  const handleNavigator = (): boolean => {
+    if (userProfileCompleted === false) {
+      return true
+    }
+    if (userProfileCompleted) {
+      return false
+    }
+    if (isInCompleted && !isLoggedIn) {
+      return true
+    }
+    if (isInCompleted && isLoggedIn) {
+      return true
+    }
+    if (!isInCompleted && isLoggedIn) {
+      return false
+    }
+    if (!isInCompleted && !isLoggedIn) {
+      return true
+    }
+    return false
+  }
   return (
     <Stack.Navigator
       initialRouteName="AUTH_NAVIGATOR"
       screenOptions={{
         gestureEnabled: true,
       }}>
-      {!isLoggedIn ? (
+      {handleNavigator() ? (
         <Stack.Screen
           name="AUTH_NAVIGATOR"
           component={AuthNavigator}

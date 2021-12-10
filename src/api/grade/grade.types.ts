@@ -13,6 +13,7 @@ export type UpsertGradeResponse = {
   recipient_user_id: string
   user_id: string
   created_at: string
+  channel_id: string
   matched_user?: User
   msg?: string
 }

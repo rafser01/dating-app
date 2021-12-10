@@ -8,9 +8,11 @@ import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
 import { View } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { useAuthContext } from '../../contexts/auth'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
+  const { setInCompletedSession } = useAuthContext()
   const [birthdate, setBirthdate] = useState(new Date())
   const [age, setAge] = useState(0)
   const [progress, setProgress] = useState(1)
@@ -35,7 +37,8 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
     updateUserProfile({
       birth_date: iso8601,
     })
-      .then(() => {
+      .then(async () => {
+        setInCompletedSession('SIGN_UP_GENDER_SCREEN')
         navigation.navigate('SIGN_UP_GENDER_SCREEN')
       })
       .catch(err => {

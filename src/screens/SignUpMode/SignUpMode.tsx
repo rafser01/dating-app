@@ -16,6 +16,9 @@ import SignUpTemplate from '../../templates/SignUpTemplate'
 //   SignUpModeOptionTexts,
 // } from './SignUpMode.style'
 // import { theme } from '../../theme'
+// import { useState } from 'react'
+// import { useAuthContext } from '../../contexts/auth/auth.context'
+// import SignUpTemplate from '../../templates/SignUpTemplate'
 import { useUserContext } from '../../contexts/user'
 import { MatchOption } from '../../types/api/match-option'
 import messageHandler from '../../utils/message-handler'
@@ -30,7 +33,7 @@ export interface SignUpGoToMassProps {
 
 const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
-  const { setIsLoggedIn } = useAuthContext()
+  const { setIsLoggedIn, setInCompletedSession } = useAuthContext()
   const [option, setOption] = useState<MatchOption>()
   const [progress, setProgress] = useState(4)
 
@@ -44,8 +47,9 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
     updateUserProfile({
       match_mode: option,
     })
-      .then(() => {
+      .then(async () => {
         // setIsLoggedIn(true)
+        setInCompletedSession('SIGN_UP_PHOTOS_SCREEN')
         navigation.navigate('SIGN_UP_PHOTOS_SCREEN')
       })
       .catch(err => {

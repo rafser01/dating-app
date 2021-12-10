@@ -11,6 +11,7 @@ class AuthService {
     const res = await axios.post('/users', { otp: body.otp, request_id: body.requestId })
     return res.data.data
   }
+  
 }
 
 export default new AuthService()
