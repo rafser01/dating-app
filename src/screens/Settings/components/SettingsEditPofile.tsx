@@ -30,6 +30,7 @@ import EducationModal from '../../../components/WorkEducationModal/EducationModa
 import WorkModal from '../../../components/WorkEducationModal/WorkModal'
 import { findIndex } from 'lodash'
 import { UserImage } from '../../../models'
+import { SettingTitleText } from '../Settings.styled'
 
 const Header = styled.View`
   position: relative;
@@ -41,17 +42,9 @@ const Content = styled.View`
 const HeaderButton = styled.TouchableOpacity`
   position: absolute;
 `
-const IconButton = styled.Image`
-  width: 20px;
-  height: 20px;
-  resize-mode: contain;
-`
 
 const SettingsEditPofile = (Props: any) => {
   const { user } = useAuthContext()
-  // const [showMessageInValid, setShowMessageInValid] = useState<boolean>(false)
-  // const { user } = useAuthContext()
-  // const { uploadImages, updateUserImage, getUserImages } = useUserImageContext()
   const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
   const [photosToRemove, setPhotosToRemove] = useState<UploadImageType[]>([])
   const userImages = useUserImages(user?.id)
@@ -72,10 +65,6 @@ const SettingsEditPofile = (Props: any) => {
   >([])
   const userQuotes = useUserQuotes(user?.id)
   const { upsertUserQuotes, getUserQuotes } = useUserQuoteContext()
-  // const { upsertUserQuotes, loadingUpsertUserQuotes, getUserQuotes } = useUserQuoteContext()
-  // const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
-  // const [photosToRemove, setPhotosToRemove] = useState<UploadImageType[]>([])
-  // const userImages = useUserImages(user!.id)
 
   useEffect(() => {
     if (user) {
@@ -108,7 +97,7 @@ const SettingsEditPofile = (Props: any) => {
 
   useEffect(() => {
     handleDone()
-  }, [userQuotes, userQuotesToUpdate])
+  }, [userQuotes, userQuotesToUpdate, photosToUpload])
 
   const hidePhotos = useCallback(async () => {
     if (photosToRemove.length > 0) {
@@ -177,51 +166,6 @@ const SettingsEditPofile = (Props: any) => {
 
   return (
     <SafeAreaView>
-      {/* <ScrollView style={{ backgroundColor: '#f6f6f6' }}>
-      <Header>
-        <Text size={20} align="center" weight="bold">
-          {(user && user.first_name) || ''}
-        </Text>
-        <HeaderButton
-          style={{ position: 'absolute', top: 15, left: 20 }}
-          onPress={onCancel}>
-          <Text size={15} color="primary">
-            Cancel
-          </Text>
-        </HeaderButton>
-        <HeaderButton
-          disabled={disabledByPhoto || disabledByQuotes}
-          style={{ position: 'absolute', top: 15, right: 20 }}
-          onPress={handleDone}>
-          {uploadImagesLoading ||
-          loadingUpsertUserQuotes ||
-          updateUserImageLoading ||
-          userImagesLoading ? (
-            <Loader />
-          ) : (
-            <Text
-              size={15}
-              style={{
-                color:
-                  disabledByPhoto || disabledByQuotes
-                    ? theme.colors.disabled
-                    : theme.colors.primary,
-              }}>
-              Done
-            </Text>
-          )}
-        </HeaderButton>
-      </Header>
-      <Text
-        align="center"
-        size={25}
-        style={{
-          marginTop: 15,
-          marginBottom: 5,
-        }}>
-        Edit Profile
-      </Text>
-      <Divider /> */}
       <ScrollView>
         <Content style={{ marginBottom: 100 }}>
           {showMessageInValid && (
@@ -262,7 +206,8 @@ const SettingsEditPofile = (Props: any) => {
             }}
             userImages={userImages}
           />
-          <Text
+          <SettingTitleText>Profile Prompts</SettingTitleText>
+          {/* <Text
             font="system"
             size={16}
             weight="bold"
@@ -272,12 +217,7 @@ const SettingsEditPofile = (Props: any) => {
               marginLeft: 10,
             }}>
             Profile Prompts
-          </Text>
-          {/* <ProfileAnswers
-            showRequired={false}
-            initialQuotes={userQuotes}
-            onUserQuotesChange={setUserQuotesToUpdate}
-          /> */}
+          </Text> */}
           {userQuotes.length > 0 && (
             <ProfileAnswers
               showRequired={false}
@@ -287,7 +227,8 @@ const SettingsEditPofile = (Props: any) => {
             />
           )}
           <>
-            <Text
+            <SettingTitleText>About Me</SettingTitleText>
+            {/* <Text
               font="system"
               size={16}
               weight="bold"
@@ -296,12 +237,12 @@ const SettingsEditPofile = (Props: any) => {
                 marginTop: 20,
                 marginLeft: 10,
               }}>
-              About Me
-            </Text>
+            </Text> */}
             <AboutMeModal />
           </>
           <>
-            <Text
+            <SettingTitleText>My work & education</SettingTitleText>
+            {/* <Text
               font="system"
               size={16}
               weight="bold"
@@ -311,7 +252,7 @@ const SettingsEditPofile = (Props: any) => {
                 marginLeft: 10,
               }}>
               My work & education
-            </Text>
+            </Text> */}
             <WorkModal />
             <EducationModal />
           </>

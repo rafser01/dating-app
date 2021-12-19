@@ -9,13 +9,18 @@ export type User = {
     | 'SIGN_IN_SCREEN'
     | 'SIGN_UP_PHONE_NUMBER_SCREEN'
     | 'SIGN_UP_OTP_SCREEN'
+    | 'SIGN_UP_EMAIL_SCREEN'
+    | 'SIGN_UP_LOCATION_SCREEN'
+    | 'SIGN_UP_NOTIFICATION_SCREEN'
+    | 'SIGN_UP_WAITLIST_SCREEN'
     | 'SIGN_UP_NAME_SCREEN'
     | 'SIGN_UP_BIRTHDAY_SCREEN'
-    | 'SIGN_UP_LOCATION_SCREEN'
     | 'SIGN_UP_GENDER_SCREEN'
+    | 'SIGN_UP_GO_TO_MASS_SCREEN'
+    | 'SIGN_UP_MODE_SCREEN'
     | 'SIGN_UP_PHOTOS_SCREEN'
     | 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
-    | 'SIGN_UP_MODE_SCREEN'
+    | 'SIGN_UP_WELCOME_SCREEN'
   age?: null | number
   profile_completed: boolean
   birth_date?: null | string | Date

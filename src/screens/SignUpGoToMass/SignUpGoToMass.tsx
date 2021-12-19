@@ -2,6 +2,7 @@ import React from 'react'
 import { useState, useEffect } from 'react'
 import { View } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { useAuthContext } from '../../contexts/auth'
 import { useUserContext } from '../../contexts/user/user.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import messageHandler from '../../utils/message-handler'
@@ -24,6 +25,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
   >()
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
   const [progress, setProgress] = useState(3)
+  const { setInCompletedSession } = useAuthContext()
 
   useEffect(() => {
     if (selectedGoToMass && progress < 4) {
@@ -33,9 +35,11 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
 
   const handleGender = async () => {
     await updateUserProfile({
+      pending_signup_step: 'SIGN_UP_MODE_SCREEN',
       go_to_mass: selectedGoToMass,
     })
       .then(() => {
+        setInCompletedSession('SIGN_UP_MODE_SCREEN')
         navigation.navigate('SIGN_UP_MODE_SCREEN')
       })
       .catch((err: { message: string }) => {

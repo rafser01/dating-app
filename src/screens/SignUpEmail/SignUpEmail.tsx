@@ -14,12 +14,14 @@ import {
 import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
 import { SCREEN_HEIGHT } from '../../constants/layout'
+import { useAuthContext } from '../../contexts/auth'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
   const [isValid, setIsValid] = useState<boolean>(false)
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
   const [inputPadding, setInputPadding] = useState(0)
+  const { setInCompletedSession } = useAuthContext()
 
   useEffect(() => {
     if (email && email !== '') {
@@ -50,6 +52,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
       email: email,
     })
       .then(() => {
+        setInCompletedSession('SIGN_UP_LOCATION_SCREEN')
         navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'auth' })
       })
       .catch(err => {
@@ -58,6 +61,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   }
 
   const handleSkipPress = () => {
+    setInCompletedSession('SIGN_UP_LOCATION_SCREEN')
     navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'auth' })
   }
 

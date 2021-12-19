@@ -64,8 +64,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           if (route.params.login) {
             console.log(`user`, user)
             if (!user) {
-              setInCompletedSession('SIGN_UP_NAME_SCREEN')
-              navigation.navigate('SIGN_UP_NAME_SCREEN')
+              setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
+              navigation.navigate('SIGN_UP_EMAIL_SCREEN')
               return
             }
             if (user && user.profile_completed === false) {
@@ -76,10 +76,10 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
                   return
                 } else {
                   await updateUserProfile({
-                    pending_signup_step: 'SIGN_UP_NAME_SCREEN',
+                    pending_signup_step: 'SIGN_UP_EMAIL_SCREEN',
                   })
-                  setInCompletedSession('SIGN_UP_NAME_SCREEN')
-                  navigation.navigate('SIGN_UP_NAME_SCREEN')
+                  setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
+                  navigation.navigate('SIGN_UP_EMAIL_SCREEN')
                   return
                 }
               } else {
@@ -93,8 +93,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
               return
             }
           } else {
-            setInCompletedSession('SIGN_UP_NAME_SCREEN')
-            navigation.navigate('SIGN_UP_NAME_SCREEN')
+            setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
+            navigation.navigate('SIGN_UP_EMAIL_SCREEN')
           }
         })
         .catch(err => {

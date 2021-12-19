@@ -40,7 +40,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
     }-${birthdate.getDate()}`
     updateUserProfile({
       birth_date: iso8601,
-      pending_signup_step: 'SIGN_UP_LOCATION_SCREEN',
+      pending_signup_step: 'SIGN_UP_GENDER_SCREEN',
     })
       .then(async () => {
         setInCompletedSession('SIGN_UP_GENDER_SCREEN')

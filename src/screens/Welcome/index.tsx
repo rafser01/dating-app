@@ -8,29 +8,31 @@ import {
   TouchableOpacity,
 } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
-// import { useUserContext } from '../../contexts/user/user.context'
-// import messageHandler from '../../utils/message-handler'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import CheckIcon from '../../assets/icons/checkmark.png'
 import LandingLogo from '../../assets/images/gather-logo-purple.png'
+import { useUserContext } from '../../contexts/user'
+import * as Amplitude from 'expo-analytics-amplitude'
+import { AMPLITUDE_NEW_USER_EVENT } from '../../constants/amplitude'
+import messageHandler from '../../utils/message-handler'
 
 const WelcomeScreen = () => {
-  // const { updateUserProfile, loadingUpdateUser } = useUserContext();
-  const { setIsLoggedIn } = useAuthContext()
+  const { updateUserProfile } = useUserContext()
+  const { setIsLoggedIn, setInCompletedSession } = useAuthContext()
 
   const handleLogin = async () => {
-    setIsLoggedIn(true)
-
-    // await updateUserProfile({
-    //     //api user agreement
-    // })
-    // .then(() => {
-    //   setIsLoggedIn(true)
-    // })
-    // .catch(err => {
-    //   messageHandler.danger(err.message)
-    // })
+    updateUserProfile({
+      pending_signup_step: undefined,
+    })
+      .then(() => {
+        setInCompletedSession(null)
+        setIsLoggedIn(true)
+        Amplitude.logEventAsync(AMPLITUDE_NEW_USER_EVENT)
+      })
+      .catch(err => {
+        messageHandler.danger(err.message)
+      })
   }
 
   return (

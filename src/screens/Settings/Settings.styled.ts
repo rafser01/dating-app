@@ -1,5 +1,6 @@
 import styled from "styled-components/native";
 import { SCREEN_WIDTH } from "../../constants/layout";
+import Text from '../../components/Text'
 
 export const SettingsContainer = styled.View`
     padding: 30px 30px;
@@ -70,4 +71,11 @@ export const IconButton = styled.Image`
   width: 20px;
   height: 20px;
   resize-mode: contain;
+`
+export const SettingTitleText = styled(Text)`
+  font-size: 16px;
+  margin-top: 20px;
+  margin-left: 10px;
+  font-weight: bold;
+  color: ${({theme}) => theme.colors.paragraph};
 `

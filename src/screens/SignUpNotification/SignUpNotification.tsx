@@ -11,11 +11,18 @@ import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
 import { useAuthContext } from '../../contexts/auth'
 
+const approvedRegions = [
+  { location: 'Washington, DC' },
+  { location: 'Texas' },
+  { location: 'New York' },
+]
+
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const { user } = useAuthContext()
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
   const [isValidRegion, setIsValidRegion] = useState<boolean>(false)
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
+  const { setInCompletedSession } = useAuthContext()
 
   const handleNextPress = () => {
     if (isEnabled === null) {
@@ -35,9 +42,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
 
   useEffect(() => {
     const enabledRegion = async () => {
-      const enabled_regions = await fetch('/enabledregions').then(res =>
-        res.json()
-      )
+      const enabled_regions = approvedRegions
       const is_enabled = enabled_regions.filter(
         (enabled_region: { location: string | null | undefined }) =>
           enabled_region.location === user?.location
@@ -51,8 +56,10 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
 
   const navigateUser = () => {
     if (isValidRegion) {
+      setInCompletedSession('SIGN_UP_NAME_SCREEN')
       navigation.navigate('SIGN_UP_NAME_SCREEN')
     } else {
+      setInCompletedSession('SIGN_UP_WAITLIST_SCREEN')
       navigation.navigate('SIGN_UP_WAITLIST_SCREEN')
     }
   }

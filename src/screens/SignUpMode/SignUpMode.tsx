@@ -10,8 +10,6 @@ import SelectMode from '../../components/SelectMode'
 import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
 import { AuthParamList } from '../../navigation/Auth.navigator'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
-import * as Amplitude from 'expo-analytics-amplitude'
-import { AMPLITUDE_NEW_USER_EVENT } from '../../constants/amplitude'
 
 export interface SignUpGoToMassProps {
   navigation: NativeStackNavigationProp<AuthParamList>
@@ -30,14 +28,13 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
   }, [option])
 
   const handleLogin = async () => {
-    updateUserProfile({
+    await updateUserProfile({
       match_mode: option,
-      pending_signup_step: undefined,
+      pending_signup_step: 'SIGN_UP_PHOTOS_SCREEN',
     })
       .then(() => {
-        setInCompletedSession(null)
-        setIsLoggedIn(true)
-        Amplitude.logEventAsync(AMPLITUDE_NEW_USER_EVENT)
+        setInCompletedSession('SIGN_UP_PHOTOS_SCREEN')
+        navigation.navigate('SIGN_UP_PHOTOS_SCREEN')
       })
       .catch(err => {
         messageHandler.danger(err.message)
