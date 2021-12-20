@@ -364,14 +364,6 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
                   <IconButton source={LeftIcon} />
                 ))}
             </HeaderButton>
-            {/* <HeaderButton
-              disabled={false}
-              style={{ position: 'absolute', top: 15, right: 20 }}>
-              {uploadImagesLoading ||
-                loadingUpsertUserQuotes ||
-                updateUserImageLoading ||
-                (userImagesLoading && <Loader />)}
-            </HeaderButton> */}
           </Header>
           <Divider />
           <SettingsNavigator />
