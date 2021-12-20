@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { View } from 'react-native'
+import ProgressBar from '../../components/ProgressBar'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { useAuthContext } from '../../contexts/auth'
 import { useUserContext } from '../../contexts/user/user.context'
@@ -30,7 +31,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
 
   const handleGender = async () => {
     await updateUserProfile({
-      pending_signup_step: 'SIGN_UP_GO_TO_MASS_SCREEN',
+      // pending_signup_step: 'SIGN_UP_GO_TO_MASS_SCREEN',
       gender: selectedGender,
     })
       .then(async () => {
@@ -73,21 +74,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
         </UserGenderStepText>
       </SignUpTemplate>
 
-      <View
-        style={{
-          width: SCREEN_WIDTH,
-          height: 5,
-          backgroundColor: '#ddd',
-          position: 'absolute',
-          top: SCREEN_HEIGHT * 0.1,
-        }}>
-        <View
-          style={{
-            width: SCREEN_WIDTH * (progress / 8),
-            height: 5,
-            backgroundColor: '#842BD7',
-          }}></View>
-      </View>
+      <ProgressBar progress={progress} />
     </>
   )
 }

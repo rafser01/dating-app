@@ -11,6 +11,7 @@ import { View } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { useAuthContext } from '../../contexts/auth'
 import { useUserContext } from '../../contexts/user'
+import ProgressBar from '../../components/ProgressBar'
 
 const SignUpProfileAnswersScreen = ({
   navigation,
@@ -39,7 +40,7 @@ const SignUpProfileAnswersScreen = ({
 
   const handleNext = async () => {
     await updateUserProfile({
-      pending_signup_step: 'SIGN_UP_WELCOME_SCREEN',
+      // pending_signup_step: 'SIGN_UP_WELCOME_SCREEN',
     }).then(async () => {
       setInCompletedSession('SIGN_UP_WELCOME_SCREEN')
       navigation.navigate('SIGN_UP_WELCOME_SCREEN')
@@ -58,21 +59,7 @@ const SignUpProfileAnswersScreen = ({
         </SignUpProfileAnswersContainer>
       </SignUpTemplate>
 
-      <View
-        style={{
-          width: SCREEN_WIDTH,
-          height: 5,
-          backgroundColor: '#ddd',
-          position: 'absolute',
-          top: SCREEN_HEIGHT * 0.1,
-        }}>
-        <View
-          style={{
-            width: SCREEN_WIDTH * (progress / 8),
-            height: 5,
-            backgroundColor: '#842BD7',
-          }}></View>
-      </View>
+      <ProgressBar progress={progress} />
     </>
   )
 }

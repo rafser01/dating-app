@@ -18,7 +18,7 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
   const { user } = useAuthContext()
   const { setInCompletedSession } = useAuthContext()
   const location = user?.location
-  const requiredNoOfUsers = 632
+  const requiredNoOfUsers = 1000
 
   const handleCompleteProfile = () => {
     //navigate to profile update screens

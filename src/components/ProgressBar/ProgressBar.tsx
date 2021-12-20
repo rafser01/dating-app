@@ -1,0 +1,29 @@
+import React from 'react'
+import { View, Platform } from 'react-native'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+
+type ProgressType = {
+  progress: number
+}
+const ProgressBar = ({ progress }: ProgressType) => {
+  return (
+    <View
+      style={{
+        width: SCREEN_WIDTH,
+        height: 5,
+        backgroundColor: '#ddd',
+        position: 'absolute',
+        top:
+          Platform.OS === 'ios' ? SCREEN_HEIGHT * 0.12 : SCREEN_HEIGHT * 0.09,
+      }}>
+      <View
+        style={{
+          width: SCREEN_WIDTH * (progress / 8),
+          height: 5,
+          backgroundColor: '#842BD7',
+        }}></View>
+    </View>
+  )
+}
+
+export default ProgressBar

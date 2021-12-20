@@ -11,6 +11,7 @@ import { useAuthContext } from '../../contexts/auth'
 import { Platform, View } from 'react-native'
 import { Text } from '../../components'
 import { SignUpBirthdayButton } from './SignUpBirthday.styled'
+import ProgressBar from '../../components/ProgressBar'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
@@ -83,21 +84,8 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
           </View>
         )}
       </SignUpTemplate>
-      <View
-        style={{
-          width: SCREEN_WIDTH,
-          height: 5,
-          backgroundColor: '#ddd',
-          position: 'absolute',
-          top: SCREEN_HEIGHT * 0.1,
-        }}>
-        <View
-          style={{
-            width: SCREEN_WIDTH * (progress / 8),
-            height: 5,
-            backgroundColor: '#842BD7',
-          }}></View>
-      </View>
+
+      <ProgressBar progress={progress} />
     </>
   )
 }

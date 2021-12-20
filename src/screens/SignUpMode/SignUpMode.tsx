@@ -9,7 +9,7 @@ import messageHandler from '../../utils/message-handler'
 import SelectMode from '../../components/SelectMode'
 import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
 import { AuthParamList } from '../../navigation/Auth.navigator'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import ProgressBar from '../../components/ProgressBar'
 
 export interface SignUpGoToMassProps {
   navigation: NativeStackNavigationProp<AuthParamList>
@@ -19,7 +19,7 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
   const { setIsLoggedIn, setInCompletedSession } = useAuthContext()
   const [option, setOption] = useState<MatchOption>()
-  const [progress, setProgress] = useState(4)
+  const [progress, setProgress] = useState<number>(4)
 
   useEffect(() => {
     if (option && progress < 5) {
@@ -51,21 +51,7 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
         <SelectMode onChange={setOption} />
       </SignUpTemplate>
 
-      <View
-        style={{
-          width: SCREEN_WIDTH,
-          height: 5,
-          backgroundColor: '#ddd',
-          position: 'absolute',
-          top: SCREEN_HEIGHT * 0.1,
-        }}>
-        <View
-          style={{
-            width: SCREEN_WIDTH * (progress / 8),
-            height: 5,
-            backgroundColor: '#842BD7',
-          }}></View>
-      </View>
+      <ProgressBar progress={progress} />
     </>
   )
 }

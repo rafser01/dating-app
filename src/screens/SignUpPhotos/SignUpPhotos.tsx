@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { View } from 'react-native'
+import ProgressBar from '../../components/ProgressBar'
 import UploadImage from '../../components/UploadImage'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import {
@@ -65,21 +66,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
         </SignUpPhotosContainer>
       </SignUpTemplate>
 
-      <View
-        style={{
-          width: SCREEN_WIDTH,
-          height: 5,
-          backgroundColor: '#ddd',
-          position: 'absolute',
-          top: SCREEN_HEIGHT * 0.1,
-        }}>
-        <View
-          style={{
-            width: SCREEN_WIDTH * (progress / 8),
-            height: 5,
-            backgroundColor: '#842BD7',
-          }}></View>
-      </View>
+      <ProgressBar progress={progress} />
     </>
   )
 }
