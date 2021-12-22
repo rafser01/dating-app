@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { SignUpNotificationProps } from './SignUpWaitList.props'
 import {
   SignUpWaitListContainer,
@@ -13,20 +13,50 @@ import {
 } from './SignUpWaitList.styled'
 import countdownImage from '../../assets/images/countdown.png'
 import { useAuthContext } from '../../contexts/auth'
+import { Share } from 'react-native'
+import messageHandler from '../../utils/message-handler'
 
 const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
   const { user } = useAuthContext()
   const { setInCompletedSession } = useAuthContext()
+  const [locationUsers, setLocationUsers] = useState(0)
   const location = user?.location
   const requiredNoOfUsers = 1000
+
+  useEffect(() => {
+    const getTotalLocalUsers = async () => {
+      //TODO: Ensure to get the endpoint to fetch all users in the DB to get .
+      // const totalUsersSignedup = await fetch(`${process.env.API_URI}/users`).then(res => res.json)
+      // const totalLocalUsers = totalUsersSignedup.filter()
+      // setLocationUsers(totalUsersSignedup?.length)
+    }
+    getTotalLocalUsers()
+  }, [user?.location])
 
   const handleCompleteProfile = () => {
     //navigate to profile update screens
     setInCompletedSession('SIGN_UP_WAITLIST_SCREEN')
   }
 
-  const handleShareApp = () => {
+  const handleShareApp = async () => {
     // share app to other users
+    try {
+      const result = await Share.share({
+        message:
+          'Gather | easily connect with Catholics like yourself and develop meaningful relationships',
+      })
+      if (result.action === Share.sharedAction) {
+        if (result.activityType) {
+          // shared with activity type of result.activityType
+        } else {
+          // shared
+        }
+      } else if (result.action === Share.dismissedAction) {
+        // dismissed
+      }
+    } catch (error) {
+      messageHandler.danger(error.message)
+    }
   }
 
   const handleNotification = () => {
@@ -43,7 +73,7 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
         <SignUpWaitListImage source={countdownImage} />
         <SignUpWaitListTitle>{`${location} needs`}</SignUpWaitListTitle>
         <SignUpWaitListNumber>
-          {`${location?.countdown || '632'}`}
+          {`${requiredNoOfUsers - locationUsers}`}
         </SignUpWaitListNumber>
         <SignUpWaitListTitle>more signups to launch</SignUpWaitListTitle>
         <SignUpWaitListButton

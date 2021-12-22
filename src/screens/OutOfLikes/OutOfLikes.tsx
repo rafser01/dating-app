@@ -12,7 +12,7 @@ import {
 
 const OutOfLikesScreen = () => {
   const [isPremium, setIsPremium] = useState<boolean>(false)
-  const [plan, setPlan] = useState<string | null>('')
+  const [plan, setPlan] = useState<string | null>('1 MONTH')
   const [premiumModal, setPremiumModal] = useState<boolean>(false)
 
   const togglePremiumModal = () => {
@@ -26,12 +26,12 @@ const OutOfLikesScreen = () => {
       console.warn(price)
       //Send payment to Google Pay or Apple Pay
     }
-    if (plan === '3 MONTH') {
+    if (plan === '3 MONTHS') {
       const price = 59.97
       console.warn(price)
       //Send payment to Google Pay or Apple Pay
     }
-    if (plan === '6 MONTH') {
+    if (plan === '6 MONTHS') {
       const price = 77.94
       console.warn(price)
       //Send payment to Google Pay or Apple Pay

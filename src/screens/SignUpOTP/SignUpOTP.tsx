@@ -4,7 +4,7 @@ import Text from '../../components/Text'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import { TouchableOpacity, StyleSheet, View } from 'react-native'
+import { TouchableOpacity, StyleSheet, View, Platform } from 'react-native'
 import { logger } from '../../utils/logger'
 import { SignUpOTPProps } from './SignUpOTP.props'
 import { palette } from '../../theme'
@@ -189,7 +189,10 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           borderRadius: 8,
           backgroundColor: '#000',
           position: 'absolute',
-          marginTop: SCREEN_HEIGHT * 0.135,
+          marginTop:
+            Platform.OS === 'ios'
+              ? SCREEN_HEIGHT * 0.16
+              : SCREEN_HEIGHT * 0.135,
           marginLeft: 20,
         }}></View>
     </>

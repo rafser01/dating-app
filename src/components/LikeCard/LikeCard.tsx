@@ -11,7 +11,7 @@ import {
   LikeCardNameContainer,
 } from './LikeCard.styled'
 
-const LikeCard = ({ user, onPressed }: LikeCardProps) => {
+const LikeCard = ({ user, onPressed, disabled }: LikeCardProps) => {
   const { getUserImages } = useUserImageContext()
   const userImages = useUserImages(user.id)
   useEffect(() => {
@@ -20,7 +20,7 @@ const LikeCard = ({ user, onPressed }: LikeCardProps) => {
     }
   }, [])
   return (
-    <LikeCardContainer onPress={onPressed}>
+    <LikeCardContainer onPress={onPressed} disabled={disabled}>
       <LikeCardNameContainer>
         <LikeCardName>{user && user.first_name}</LikeCardName>
       </LikeCardNameContainer>

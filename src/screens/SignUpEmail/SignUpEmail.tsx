@@ -13,7 +13,6 @@ import {
 } from './SignUpEmail.styled'
 import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
-import { SCREEN_HEIGHT } from '../../constants/layout'
 import { useAuthContext } from '../../contexts/auth'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
@@ -48,6 +47,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
       return
     }
 
+    console.log({ email })
     updateUserProfile({
       email: email,
     })

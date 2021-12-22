@@ -38,10 +38,10 @@ const WelcomeScreen = () => {
   return (
     <SafeAreaView
       style={{
-        width: SCREEN_WIDTH,
+        width: SCREEN_WIDTH * 0.8,
         height: SCREEN_HEIGHT,
         flexDirection: 'column',
-        paddingHorizontal: '10%',
+        marginHorizontal: SCREEN_WIDTH * 0.1,
       }}>
       <View style={{ marginTop: '30%', marginBottom: 10 }}>
         <Image

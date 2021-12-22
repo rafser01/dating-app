@@ -23,7 +23,7 @@ import Month6Icon from '../../../assets/icons/6-month.png'
 interface SettingsPremiumProps {
   onCancel: () => void
   onSubscribe: () => void
-  setPlan: any
+  setPlan: number | string | any
 }
 
 export const data = [
@@ -73,11 +73,11 @@ const SettingsPremium = ({
       setSelected(1)
     }
     if (plan === 2) {
-      setPlan('3 MONTH')
+      setPlan('3 MONTHS')
       setSelected(2)
     }
     if (plan === 3) {
-      setPlan('6 MONTH')
+      setPlan('6 MONTHS')
       setSelected(3)
     }
     if (plan === 4) {

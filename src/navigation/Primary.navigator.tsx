@@ -15,6 +15,8 @@ import { useUserContext } from '../contexts/user'
 import { SCREEN_HEIGHT } from '../constants/layout'
 import { useSendbirdContext } from '../contexts/senbird'
 import { useConversationContext } from '../contexts/conversation'
+import { useRoute } from '@react-navigation/native'
+import { getFocusedRouteNameFromRoute } from '@react-navigation/native'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -58,9 +60,9 @@ const Tab = createBottomTabNavigator()
 
 export const PrimaryNavigator = () => {
   const { currentRoute } = useRouteContext()
+  const route = useRoute()
   const [showTab, setShowTab] = useState<boolean>(true)
   const { interestedUsers, getInterestedUsers } = useUserContext()
-  const { messages, currentChannel } = useSendbirdContext()
   const { conversations, getConversations } = useConversationContext()
 
   const [totalUnread, setTotalUnread] = useState(0)
@@ -89,11 +91,35 @@ export const PrimaryNavigator = () => {
   }, [])
 
   useEffect(() => {
+    const newRoute = getFocusedRouteNameFromRoute(route)
+    if (newRoute) {
+      if (newRoute === 'MATCHES_NAVIGATOR') {
+        setShowTab(true)
+      } else {
+        return
+      }
+    }
+    const routeState = route?.state?.routes
+    const findMessageRoute = routeState?.map(item => {
+      if (item?.name === 'MATCHES_NAVIGATOR') {
+        const newRouteToFind = item?.state?.routes
+        const findNewRoute = newRouteToFind?.map(item => {
+          if (item?.name === 'MESSAGES_NAVIGATOR') {
+            // console.log('Routes: ', item?.name)
+            setShowTab(false)
+          }
+        })
+      }
+    })
+  }, [route])
+
+  useEffect(() => {
     if (currentRoute) {
       if (
         currentRoute === 'SURVEY_SCREEN' ||
         currentRoute === 'DELETE_ACCOUNT_LANDING_SCREEN' ||
-        currentRoute === 'CHATS_SCREEN'
+        currentRoute === 'CHATS_SCREEN' ||
+        currentRoute === 'PROFILE_SCREEN'
       ) {
         setShowTab(false)
       } else {
@@ -123,6 +149,7 @@ export const PrimaryNavigator = () => {
         name="HOME_NAVIGATOR"
         component={HomeNavigator}
         options={{
+          tabBarVisible: showTab,
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={HomeIcon} focused={focused} />
@@ -134,6 +161,7 @@ export const PrimaryNavigator = () => {
         name="LIKES_NAVIGATOR"
         component={LikesNavigator}
         options={{
+          tabBarVisible: showTab,
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={HeartIcon} focused={focused} size={22} />
@@ -150,6 +178,7 @@ export const PrimaryNavigator = () => {
         name="MATCHES_NAVIGATOR"
         component={MatchesNavigator}
         options={{
+          tabBarVisible: showTab,
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={MessagesIcon} focused={focused} size={22} />

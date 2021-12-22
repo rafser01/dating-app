@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
-import { Image, View } from 'react-native'
+import { View, Platform } from 'react-native'
 import Input from '../../components/Input'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
@@ -77,7 +77,10 @@ const SignUpPhoneNumberScreen = ({
           borderRadius: 10,
           backgroundColor: transit ? '#000' : '#DFDDDF',
           position: 'absolute',
-          marginTop: SCREEN_HEIGHT * 0.135,
+          marginTop:
+            Platform.OS === 'ios'
+              ? SCREEN_HEIGHT * 0.16
+              : SCREEN_HEIGHT * 0.135,
           marginLeft: 20,
         }}></View>
     </>

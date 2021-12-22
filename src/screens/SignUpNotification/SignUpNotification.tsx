@@ -11,12 +11,6 @@ import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
 import { useAuthContext } from '../../contexts/auth'
 
-const approvedRegions = [
-  { location: 'Washington, DC' },
-  { location: 'Texas' },
-  { location: 'New York' },
-]
-
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const { user } = useAuthContext()
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
@@ -41,13 +35,10 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   }
 
   useEffect(() => {
-    const enabledRegion = async () => {
-      const enabled_regions = approvedRegions
-      const is_enabled = enabled_regions.filter(
-        (enabled_region: { location: string | null | undefined }) =>
-          enabled_region.location === user?.location
-      )
-      if (is_enabled !== undefined || is_enabled !== '') {
+    const enabledRegion = () => {
+      const is_enabled =
+        user && user?.location === ('Washington, DC' || 'Washington' || 'DC')
+      if (is_enabled) {
         setIsValidRegion(true)
       }
     }

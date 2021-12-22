@@ -9,6 +9,7 @@ import { ChatContainer } from './Chat.styled'
 
 const ChatScreen = () => {
   const { user } = useAuthContext()
+
   const { messages, currentChannel, fetchMessages, channels } =
     useSendbirdContext()
   const [previousMessages, setPreviousMessages] = useState<IMessage[]>([])
