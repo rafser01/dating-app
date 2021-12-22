@@ -97,7 +97,11 @@ const SettingsEditPofile = (Props: any) => {
 
   useEffect(() => {
     handleDone()
-  }, [userQuotes, userQuotesToUpdate, photosToUpload])
+  }, [
+    userQuotes,
+    userQuotesToUpdate,
+    photosToUpload.length >= REQUIRED_PHOTOS_QUANTITY,
+  ])
 
   const hidePhotos = useCallback(async () => {
     if (photosToRemove.length > 0) {
@@ -207,17 +211,6 @@ const SettingsEditPofile = (Props: any) => {
             userImages={userImages}
           />
           <SettingTitleText>Profile Prompts</SettingTitleText>
-          {/* <Text
-            font="system"
-            size={16}
-            weight="bold"
-            color="paragraph"
-            style={{
-              marginTop: 20,
-              marginLeft: 10,
-            }}>
-            Profile Prompts
-          </Text> */}
           {userQuotes.length > 0 && (
             <ProfileAnswers
               showRequired={false}
@@ -228,31 +221,10 @@ const SettingsEditPofile = (Props: any) => {
           )}
           <>
             <SettingTitleText>About Me</SettingTitleText>
-            {/* <Text
-              font="system"
-              size={16}
-              weight="bold"
-              color="paragraph"
-              style={{
-                marginTop: 20,
-                marginLeft: 10,
-              }}>
-            </Text> */}
             <AboutMeModal />
           </>
           <>
             <SettingTitleText>My work & education</SettingTitleText>
-            {/* <Text
-              font="system"
-              size={16}
-              weight="bold"
-              color="paragraph"
-              style={{
-                marginTop: 20,
-                marginLeft: 10,
-              }}>
-              My work & education
-            </Text> */}
             <WorkModal />
             <EducationModal />
           </>

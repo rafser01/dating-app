@@ -56,12 +56,12 @@ const AboutMeModal = () => {
   }
 
   const updateAboutMe = async () => {
-    if (aboutMe !== '') {
+    if (aboutMe) {
       await updateUserProfile({
         about: aboutMe,
       })
-        .then(() => {
-          if (aboutMe) {
+        .then(user => {
+          if (user?.about) {
             setIsValid(true)
           }
         })

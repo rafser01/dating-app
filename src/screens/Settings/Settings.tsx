@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Modal, View, TouchableOpacity } from 'react-native'
+import { Modal, View, TouchableOpacity, Platform } from 'react-native'
 import {
   SettingsContainer,
   SettingsContainerItem,
@@ -42,6 +42,7 @@ import { REQUIRED_PHOTOS_QUANTITY } from '../../constants/photo'
 import { REQUIRED_ANSWERS_QUANTITY } from '../../constants/answer'
 import LeftIcon from '../../assets/icons/left-icon.png'
 import Loader from '../../components/Loader'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { user } = useAuthContext()
@@ -342,28 +343,30 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           animationType="slide"
           transparent={false}
           visible={editProfileModalOpen}>
-          <Header>
-            <Text
-              size={20}
-              align="center"
-              weight="bold"
-              font="nats"
-              color="#842BD7">
-              Gather
-            </Text>
-            <HeaderButton
-              style={{ position: 'absolute', top: 15, left: 20 }}
-              onPress={toggleEditProfileModal}>
-              {uploadImagesLoading ||
-                loadingUpsertUserQuotes ||
-                updateUserImageLoading ||
-                (userImagesLoading ? (
-                  <Loader />
-                ) : (
-                  <IconButton source={LeftIcon} />
-                ))}
-            </HeaderButton>
-          </Header>
+          <SafeAreaView>
+            <Header>
+              <Text
+                size={Platform.OS === 'ios' ? 22 : 20}
+                align="center"
+                weight="bold"
+                font="alata"
+                color="#842BD7">
+                Gather
+              </Text>
+              <HeaderButton
+                style={{ position: 'absolute', top: 15, left: 20 }}
+                onPress={toggleEditProfileModal}>
+                {uploadImagesLoading ||
+                  loadingUpsertUserQuotes ||
+                  updateUserImageLoading ||
+                  (userImagesLoading ? (
+                    <Loader />
+                  ) : (
+                    <IconButton source={LeftIcon} />
+                  ))}
+              </HeaderButton>
+            </Header>
+          </SafeAreaView>
           <Divider />
           <SettingsNavigator />
         </Modal>
