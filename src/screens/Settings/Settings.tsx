@@ -62,6 +62,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
   const [modeModalOpen, setModeModalOpen] = useState<boolean>(false)
   const [accountModalOpen, setAccountModalOpen] = useState<boolean>(false)
   const [premiumModal, setPremiumModal] = useState<boolean>(false)
+  const [stripeModal, setStripeModal] = useState<boolean>(false)
   const toggleEditProfileModal = () => setEditProfileModalOpen(open => !open)
   const toggleModeModal = () => setModeModalOpen(open => !open)
   const toggleAccountModal = () => setAccountModalOpen(open => !open)
@@ -92,28 +93,37 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     setPlan('')
   }
 
-  const handlePremium = () => {
-    if (plan === '1 MONTH') {
-      const price = 24.99
-      console.warn(price)
-      //Send payment to Google Pay or Apple Pay
-    }
-    if (plan === '3 MONTHS') {
-      const price = 59.97
-      console.warn(price)
-      //Send payment to Google Pay or Apple Pay
-    }
-    if (plan === '6 MONTHS') {
-      const price = 77.94
-      console.warn(price)
-      //Send payment to Google Pay or Apple Pay
-    }
-    if (plan === 'LIFETIME') {
-      const price = 119.99
-      console.warn(price)
-      //Send payment to Google Pay or Apple Pay
-    }
-  }
+  // const handleStripePayment = async () => {
+  //   setPremiumModal(!premiumModal)
+  //   setStripeModal(true)
+  // }
+
+  // const handlePremium = () => {
+  //   if (plan === '1 MONTH' || !plan) {
+  //     const price = 24.99
+  //     // console.warn(price)
+  //     //Send payment to Google Pay or Apple Pay
+  //     handleStripePayment()
+  //   }
+  //   if (plan === '3 MONTHS') {
+  //     const price = 59.97
+  //     // console.warn(price)
+  //     //Send payment to Google Pay or Apple Pay
+  //     handleStripePayment()
+  //   }
+  //   if (plan === '6 MONTHS') {
+  //     const price = 77.94
+  //     // console.warn(price)
+  //     //Send payment to Google Pay or Apple Pay
+  //     handleStripePayment()
+  //   }
+  //   if (plan === 'LIFETIME') {
+  //     const price = 119.99
+  //     // console.warn(price)
+  //     //Send payment to Google Pay or Apple Pay
+  //     handleStripePayment()
+  //   }
+  // }
 
   const toCapitalizeFirstLetter = (mode: string): string => {
     const _mode = `${mode}`
@@ -382,11 +392,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           />
         </Modal>
         <Modal animationType="slide" transparent={true} visible={premiumModal}>
-          <SettingsPremium
-            onCancel={togglePremiumModal}
-            onSubscribe={handlePremium}
-            setPlan={setPlan}
-          />
+          <SettingsPremium onCancel={togglePremiumModal} />
         </Modal>
 
         <AccountModal

@@ -399,7 +399,9 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
                 onPreferencePopup={handlePreferencesPopup}
               />
               {/* <TouchableOpacity
-                onPress={() => goto.navigate('SIGN_UP_MODE_SCREEN')}>
+                onPress={() => goto.navigate('SIGN_UP_LOCATION_SCREEN', {
+                  from: 'auth'
+                })}>
                 <Text>Button</Text>
               </TouchableOpacity> */}
             </DiscoverEmptyContainer>

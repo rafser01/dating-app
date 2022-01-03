@@ -14,7 +14,6 @@ import { PermissionHandler } from '../../utils/permission-handler'
 import { useUserContext } from '../../contexts/user/user.context'
 import { ActivityIndicator } from 'react-native'
 import { palette } from '../../theme'
-import { City } from 'country-state-city'
 import { useAuthContext } from '../../contexts/auth'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
@@ -24,29 +23,6 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(false)
   const { updateUserLocation, loadingUpdateUser, location, userLocation } =
     useUserContext()
-
-  useEffect(() => {
-    getCityWaitlist()
-  }, [])
-
-  const getCityWaitlist = async () => {
-    if (userLocation === 'Washington, DC') {
-      setIsLocationEnabled(true)
-    } else {
-      //TODO: The code below is commented because it requires backend works.
-      // const US_Cities = City.getCitiesOfCountry('US')
-      // const no_of_cities = US_Cities?.length
-      // if(no_of_cities){
-      //   for(let i=0; i <= no_of_cities; i++){
-      //     if(US_Cities[i]?.name === userLocation){
-      //       console.log("user's city is: ", US_Cities[i]?.name)
-      //     }else{
-      //       console.log("user's city not in USA: ", US_Cities[i]?.name)
-      //     }
-      //   }
-      // }
-    }
-  }
 
   useEffect(() => {
     (async () => {
@@ -94,7 +70,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
             </SignUpLocationError>
           )}
 
-          {!(from === 'auth' && location) && (
+          {from === 'auth' && location && (
             <SignUpLocationMapContainer>
               <SignUpLocationMapButton onPress={handleUserLocation}>
                 {loading ? (

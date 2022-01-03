@@ -5,6 +5,7 @@ import { Text } from '../../components'
 export const DiscoverProfileUserName = styled(Text)`
   margin-top: 10px;
   font-size: 32px;
+  font: alata;
 `
 
 export const DiscoverProfileLikeContainer = styled(View)`

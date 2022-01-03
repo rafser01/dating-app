@@ -72,7 +72,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   return (
     <SafeAreaView>
       <LikesContainer>
-        {interestedUsers.length !== 0 ? (
+        {interestedUsers?.length === 0 ? (
           <LikesEmptyContainer>
             <EmptySection
               message="You&#x2019;re new here! No likes yet. Keep liking people to increase the odds!"
@@ -177,7 +177,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 ))}
               </LikesCardsContainer>
 
-              {!isPremium && interestedUsers.length === 0 && (
+              {!isPremium && interestedUsers?.length > 0 && (
                 <PremiumPromptModal />
               )}
             </BlurView>

@@ -35,6 +35,7 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
 
   const handleCompleteProfile = () => {
     //navigate to profile update screens
+    // navigation.navigate('SIGN_UP_NAME_SCREEN')
     setInCompletedSession('SIGN_UP_WAITLIST_SCREEN')
   }
 
@@ -43,10 +44,11 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
     try {
       const result = await Share.share({
         message:
-          'Gather | easily connect with Catholics like yourself and develop meaningful relationships',
+          'Gather | easily connect with Catholics like yourself and develop meaningful relationships. Download gather now at: lets.comegather.app',
       })
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
+          ('Download gather now at: lets.comegather.app')
           // shared with activity type of result.activityType
         } else {
           // shared
@@ -55,7 +57,7 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
         // dismissed
       }
     } catch (error) {
-      messageHandler.danger(error.message)
+      messageHandler.danger(error?.message)
     }
   }
 

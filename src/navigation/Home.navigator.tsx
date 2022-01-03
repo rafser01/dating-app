@@ -5,7 +5,6 @@ import { User } from '../models'
 import DiscoverScreen from '../screens/Discover'
 import ItsAMatchScreen from '../screens/ItsAMatch'
 import OutOfLikesScreen from '../screens/OutOfLikes'
-import SignUpModeScreen from '../screens/SignUpMode'
 import { palette } from '../theme/palette'
 import MessageHeader from './components/MessageHeader'
 import { MessagesNavigator } from './Messages.navigator'
@@ -19,7 +18,6 @@ export type HomeParamList = {
   }
   MESSAGES_NAVIGATOR: undefined
   OUT_OF_LIKES_SCREEN: undefined
-  SIGN_UP_MODE_SCREEN: undefined
 }
 
 const Stack = createStackNavigator<HomeParamList>()
@@ -43,12 +41,6 @@ export function HomeNavigator() {
       )}
       {!outOfLikes && (
         <>
-          <Stack.Screen
-            name="SIGN_UP_MODE_SCREEN"
-            component={SignUpModeScreen}
-            options={{ headerShown: false }}
-          />
-
           <Stack.Screen
             name="DISCOVER_SCREEN"
             component={DiscoverScreen}

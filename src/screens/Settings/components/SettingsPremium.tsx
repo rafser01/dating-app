@@ -1,10 +1,12 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
   SafeAreaView,
   View,
   Image,
   TouchableOpacity,
   Pressable,
+  Alert,
+  StyleSheet,
 } from 'react-native'
 import Text from '../../../components/Text'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
@@ -20,10 +22,13 @@ import Month1Icon from '../../../assets/icons/1-month.png'
 import Month3Icon from '../../../assets/icons/3-month.png'
 import Month6Icon from '../../../assets/icons/6-month.png'
 
+// import { useStripe } from '@stripe/stripe-react-native'
+// import { useUserContext } from '../../../contexts/user'
+// import { CreatePaymentIntentResponse } from '../../../api/payments'
+// import { env } from '../../../config/env'
+
 interface SettingsPremiumProps {
   onCancel: () => void
-  onSubscribe: () => void
-  setPlan: number | string | any
 }
 
 export const data = [
@@ -49,13 +54,24 @@ export const data = [
   },
 ]
 
-const SettingsPremium = ({
-  onCancel,
-  onSubscribe,
-  setPlan,
-}: SettingsPremiumProps) => {
+// const API_URL = `${env.API_URL}/api/v2`
+
+const SettingsPremium = ({ onCancel }: SettingsPremiumProps) => {
+  // const {
+  //   getUserPaymentIntent,
+  //   getUserPremium,
+  //   updateUserPremium,
+  //   userPaymentIntent,
+  // } = useUserContext()
+  // const { initPaymentSheet, presentPaymentSheet } = useStripe()
+  const [loading, setLoading] = useState(false)
   const [selected, setSelected] = useState(1)
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
+  const [plan, setPlan] = useState<string | null>('1 MONTH')
+  const [key, setKey] = useState<string>('')
+  const [amount, setAmount] = useState<number>(24.99)
+  // const [paymentIntentObject, setPaymentIntentObject] =
+  //   useState<CreatePaymentIntentResponse>()
 
   const getRandom = () => {
     return data[Math.floor(Math.random() * data.length)]
@@ -67,24 +83,99 @@ const SettingsPremium = ({
     setTermsOfServiceVisible(!termsOfServiceVisible)
   }
 
+  useEffect(() => {
+    console.log({ amount })
+  }, [amount])
+
   const selectPlan = (plan: number) => {
+    if (!plan) {
+      setPlan('1 MONTH')
+      setSelected(1)
+      setAmount(24.99)
+    }
     if (plan === 1) {
       setPlan('1 MONTH')
       setSelected(1)
+      setAmount(24.99)
     }
     if (plan === 2) {
       setPlan('3 MONTHS')
       setSelected(2)
+      setAmount(59.97)
     }
     if (plan === 3) {
       setPlan('6 MONTHS')
       setSelected(3)
+      setAmount(77.94)
     }
     if (plan === 4) {
       setPlan('LIFETIME')
       setSelected(4)
+      setAmount(119.99)
     }
   }
+
+  // const fetchPaymentSheetParams = async () => {
+  //   const response = await fetch(`${API_URL}/create-payment-intent`, {
+  //     method: 'POST',
+  //     headers: {
+  //       'Content-Type': 'application/json',
+  //     },
+  //     body: JSON.stringify({
+  //       amount: amount,
+  //     }),
+  //   })
+
+  //   // const response = await getUserPaymentIntent({
+  //   //   currency: 'usd',
+  //   //   amount: `${amount}`,
+  //   // })
+
+  //   const { paymentIntent, ephemeralKey, customer, publishableKey } = await response.json()
+
+  //   !response && console.warn('Error fetching intent')
+
+  //   return {
+  //     paymentIntent,
+  //     ephemeralKey,
+  //     customer,
+  //     publishableKey,
+  //   }
+  // // }
+
+  // const initializePaymentSheet = async () => {
+  //   const { paymentIntent, ephemeralKey, customer, publishableKey } =
+  //     await fetchPaymentSheetParams()
+
+  //   paymentIntent && console.log('intent: ', paymentIntent)
+  //   setKey(paymentIntent)
+
+  //   const { error } = await initPaymentSheet({
+  //     customerId: customer,
+  //     customerEphemeralKeySecret: ephemeralKey,
+  //     paymentIntentClientSecret: paymentIntent,
+  //     // Set `allowsDelayedPaymentMethods` to true if your business can handle payment
+  //     //methods that complete payment after a delay, like SEPA Debit and Sofort.
+  //     allowsDelayedPaymentMethods: false,
+  //   })
+  //   if (!error) {
+  //     setLoading(true)
+  //   }
+  // }
+
+  // const openPaymentSheet = async () => {
+  //   const { error } = await presentPaymentSheet()
+
+  //   if (error) {
+  //     Alert.alert(`Error code: ${error.code}`, error.message)
+  //   } else {
+  //     Alert.alert('Success', 'Your payment is confirmed!')
+  //   }
+  // }
+
+  // useEffect(() => {
+  //   initializePaymentSheet()
+  // }, [amount])
 
   return (
     <SafeAreaView>
@@ -382,7 +473,7 @@ const SettingsPremium = ({
           </Pressable>
 
           <TouchableOpacity
-            onPress={onSubscribe}
+            // onPress={openPaymentSheet}
             style={{
               backgroundColor: '#842BD7',
               borderRadius: 25,
@@ -404,3 +495,33 @@ const SettingsPremium = ({
 }
 
 export default SettingsPremium
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    padding: 20,
+    backgroundColor: 'white',
+  },
+  input: {
+    backgroundColor: 'white',
+
+    borderRadius: 8,
+    fontSize: 20,
+    height: 50,
+    padding: 10,
+    width: '100%',
+  },
+  card: {
+    backgroundColor: '#efefefef',
+  },
+  cardContainer: {
+    height: 50,
+    marginVertical: 30,
+  },
+  closeButton: {
+    height: 50,
+    width: 50,
+    // backgroundColor: "black"
+  },
+})
