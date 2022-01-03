@@ -14,7 +14,7 @@ export const ProfileDetailsCardContainer = styled.View`
   margin-top: 15px;
   margin-bottom: 20px;
   padding-horizontal: ${PADDING_CONTAINER}px;
-  padding-vertical: ${PADDING_CONTAINER * 2}px;
+  padding-vertical: ${PADDING_CONTAINER}px;
 `
 
 export const ProfileDetailsContentContainer = styled.View`
@@ -30,6 +30,12 @@ export const ProfileDetailsContent = styled.View`
 export const ProfileDetailsVerticalDivider = styled.View`
   height: 38px;
   width: 1.2px;
+  background-color: ${({ theme }) => theme.colors.divider};
+`
+export const ProfileDetailsHorizontalDivider = styled.View`
+  height: 1.2px;
+  width: 100%;
+  margin-bottom: 20px;
   background-color: ${({ theme }) => theme.colors.divider};
 `
 

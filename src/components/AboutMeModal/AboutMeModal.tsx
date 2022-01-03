@@ -28,9 +28,16 @@ const AboutMeModal = () => {
 
   const [isValid, setIsValid] = useState<boolean>(false)
   const [showModal, setShowModal] = useState<boolean>(false)
-  const [aboutMe, setAboutMe] = useState<string | undefined>(
+  const [aboutMe, setAboutMe] = useState<string | null | undefined>(
     userProfile?.about || ''
   )
+
+  useEffect(() => {
+    if (userProfile) {
+      const aboutMe = userProfile?.about
+      setAboutMe(aboutMe)
+    }
+  }, [userProfile])
 
   useEffect(() => {
     if (aboutMe === '') {

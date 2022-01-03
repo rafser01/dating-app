@@ -26,12 +26,21 @@ const WorkModal = () => {
 
   const [isValid, setIsValid] = useState<boolean>(false)
   const [showModal, setShowModal] = useState<boolean>(false)
-  const [jobTitle, setJobTitle] = useState<string | undefined>(
+  const [jobTitle, setJobTitle] = useState<string | null | undefined>(
     userProfile?.occupation || ''
   )
-  const [company, setCompany] = useState<string | undefined>(
+  const [company, setCompany] = useState<string | null | undefined>(
     userProfile?.company || ''
   )
+
+  useEffect(() => {
+    if (userProfile) {
+      const jobTitle = userProfile?.occupation
+      const company = userProfile?.company
+      setJobTitle(jobTitle)
+      setCompany(company)
+    }
+  }, [userProfile])
 
   const actionSheet: any = useRef()
   const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
@@ -41,14 +50,13 @@ const WorkModal = () => {
       if (company === '' || jobTitle === '') {
         if (user) {
           await getUserProfile(user?.id)
-          console.log('fetch user')
         }
       }
     }
   }, [company, jobTitle])
 
   useEffect(() => {
-    if (jobTitle !== '' || company !== '') {
+    if (jobTitle || company) {
       setIsValid(true)
     }
   }, [jobTitle, company])
