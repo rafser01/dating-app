@@ -1,17 +1,27 @@
 import React from 'react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpNameProps } from './SignUpName.props'
 import Input from '../../components/Input'
 import { SignUpPhoneNameContainer } from './SignUpName.styled'
 import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
+import { View } from 'react-native'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { useAuthContext } from '../../contexts/auth'
+import ProgressBar from '../../components/ProgressBar'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const [name, setName] = useState('')
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
+  const [progress, setProgress] = useState(0.5)
   const { setInCompletedSession } = useAuthContext()
+
+  useEffect(() => {
+    if (name && progress < 1) {
+      setProgress(progress + 1)
+    }
+  }, [name])
 
   const handleNextPress = () => {
     const fullName = name.split(' ').filter(item => item !== '')
@@ -32,21 +42,25 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   }
 
   return (
-    <SignUpTemplate
-      title="What's your name?"
-      disabled={name.trim().length < 3}
-      loading={loadingUpdateUser}
-      onNextPress={handleNextPress}>
-      <SignUpPhoneNameContainer>
-        <Input
-          mt={24}
-          value={name}
-          onChangeText={setName}
-          style={{ flex: 1 }}
-          autoFocus
-        />
-      </SignUpPhoneNameContainer>
-    </SignUpTemplate>
+    <>
+      <SignUpTemplate
+        title="What's your name?"
+        disabled={name.trim().length < 3}
+        loading={loadingUpdateUser}
+        onNextPress={handleNextPress}>
+        <SignUpPhoneNameContainer>
+          <Input
+            mt={24}
+            value={name}
+            onChangeText={setName}
+            style={{ flex: 1 }}
+            autoFocus
+          />
+        </SignUpPhoneNameContainer>
+      </SignUpTemplate>
+
+      <ProgressBar progress={progress} />
+    </>
   )
 }
 

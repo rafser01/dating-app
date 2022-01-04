@@ -1,6 +1,9 @@
 import React from 'react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { View } from 'react-native'
+import ProgressBar from '../../components/ProgressBar'
 import UploadImage from '../../components/UploadImage'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import {
   PHOTOS_QUANTITY,
   REQUIRED_PHOTOS_QUANTITY,
@@ -21,7 +24,14 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const { setInCompletedSession } = useAuthContext()
   const [disabled, setDisabled] = useState(true)
   const [images, setImages] = useState<UploadImageType[]>([])
+  const [progress, setProgress] = useState(5)
   const { updateUserProfile } = useUserContext()
+
+  useEffect(() => {
+    if (images && progress < 6) {
+      setProgress(progress + 1)
+    }
+  }, [images])
 
   const handlePhotos = (photos: UploadImageType[]) => {
     setDisabled(photos.length >= REQUIRED_PHOTOS_QUANTITY ? false : true)
@@ -38,22 +48,26 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   }
 
   return (
-    <SignUpTemplate
-      title="Use your best photos & show who you are!"
-      disabled={disabled}
-      loading={uploadImagesLoading}
-      onNextPress={handleImagesUpload}>
-      <SignUpPhotosTemplateSubtitle>
-        Just be yourself & show some personality! :)
-      </SignUpPhotosTemplateSubtitle>
-      <SignUpPhotosContainer>
-        <UploadImage
-          qty={PHOTOS_QUANTITY}
-          required={REQUIRED_PHOTOS_QUANTITY}
-          onLoaded={handlePhotos}
-        />
-      </SignUpPhotosContainer>
-    </SignUpTemplate>
+    <>
+      <SignUpTemplate
+        title="Use your best photos & show who you are!"
+        disabled={disabled}
+        loading={uploadImagesLoading}
+        onNextPress={handleImagesUpload}>
+        <SignUpPhotosTemplateSubtitle>
+          Just be yourself & show some personality! :)
+        </SignUpPhotosTemplateSubtitle>
+        <SignUpPhotosContainer>
+          <UploadImage
+            qty={PHOTOS_QUANTITY}
+            required={REQUIRED_PHOTOS_QUANTITY}
+            onLoaded={handlePhotos}
+          />
+        </SignUpPhotosContainer>
+      </SignUpTemplate>
+
+      <ProgressBar progress={progress} />
+    </>
   )
 }
 

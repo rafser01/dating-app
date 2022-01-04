@@ -1,17 +1,17 @@
-import React, { useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
+import { Image } from 'react-native'
 import {
   LandingContainer,
   LandingSafeArea,
   LandingTitle,
-  LandingSubTitle,
   LandingActions,
   LandingPolicy,
+  LandingLogoContainer,
 } from './Loading.styled'
-import LandingBackgroundImage from '../../assets/images/landing.png'
+import LandingLogo from '../../assets/images/gather-logo.png'
 import { LandingProps } from './Landing.props'
 import Button from '../../components/Button'
 import WebViewModal from '../../components/WebViewModal'
-import { useState } from 'react'
 import {
   COOKIE_POLICY_URL,
   PRIVACY_POLICY_URL,
@@ -32,7 +32,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
   }, [])
 
   return (
-    <LandingContainer source={LandingBackgroundImage}>
+    <LandingContainer>
       <WebViewModal
         uri={TERMS_OF_SERVICE_URL}
         visible={termsOfServiceVisible}
@@ -55,8 +55,18 @@ const LandingScreen = ({ navigation }: LandingProps) => {
         }}
       />
       <LandingSafeArea>
-        <LandingTitle>gather</LandingTitle>
-        <LandingSubTitle>start online, end offline</LandingSubTitle>
+        <LandingLogoContainer>
+          <Image
+            style={{
+              width: 81,
+              height: 89,
+              resizeMode: 'contain',
+              alignSelf: 'center',
+            }}
+            source={LandingLogo}
+          />
+          <LandingTitle>Gather</LandingTitle>
+        </LandingLogoContainer>
         <LandingActions>
           <LandingPolicy style={{ color: 'white', textAlign: 'center' }}>
             By signing up for Gather, you agree to our{' '}
@@ -80,6 +90,10 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             .
           </LandingPolicy>
           <Button
+            color="white"
+            textProps={{
+              color: '#842BD7',
+            }}
             onPress={async () => {
               await storage.setString(
                 SIGN_UP_STEP_STORAGE,

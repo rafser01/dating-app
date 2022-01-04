@@ -32,6 +32,12 @@ export const DiscoverPreferenceIcon = styled(Image)`
   height: 25px;
 `
 
+export const ReportIcon = styled(Image)`
+  width: 25px;
+  height: 25px;
+  resize-mode: contain;
+`
+
 export const DiscoverContentTitle = styled.View`
   padding: 0px ${DISCOVER_MARGIN}px;
 `

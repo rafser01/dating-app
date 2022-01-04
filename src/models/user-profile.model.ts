@@ -4,5 +4,7 @@ export type UserProfile = {
   question?: string
   answer?: string
   location?: string
+  occupation?: string
+  education?: string
   age?: string
 }

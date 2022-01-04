@@ -1,28 +1,40 @@
 import React from 'react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { View } from 'react-native'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { useUserContext } from '../../contexts/user'
 import { MatchOption } from '../../types/api/match-option'
 import messageHandler from '../../utils/message-handler'
 import SelectMode from '../../components/SelectMode'
-import * as Amplitude from 'expo-analytics-amplitude'
-import { AMPLITUDE_NEW_USER_EVENT } from '../../constants/amplitude'
+import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
+import { AuthParamList } from '../../navigation/Auth.navigator'
+import ProgressBar from '../../components/ProgressBar'
 
-const SignUpModeScreen = () => {
+export interface SignUpGoToMassProps {
+  navigation: NativeStackNavigationProp<AuthParamList>
+}
+
+const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
   const { setIsLoggedIn, setInCompletedSession } = useAuthContext()
   const [option, setOption] = useState<MatchOption>()
+  const [progress, setProgress] = useState<number>(4)
+
+  useEffect(() => {
+    if (option && progress < 5) {
+      setProgress(progress + 1)
+    }
+  }, [option])
 
   const handleLogin = async () => {
-    updateUserProfile({
+    await updateUserProfile({
       match_mode: option,
-      pending_signup_step: undefined,
+      pending_signup_step: 'SIGN_UP_PHOTOS_SCREEN',
     })
       .then(() => {
-        setInCompletedSession(null)
-        setIsLoggedIn(true)
-        Amplitude.logEventAsync(AMPLITUDE_NEW_USER_EVENT)
+        setInCompletedSession('SIGN_UP_PHOTOS_SCREEN')
+        navigation.navigate('SIGN_UP_PHOTOS_SCREEN')
       })
       .catch(err => {
         messageHandler.danger(err.message)
@@ -30,13 +42,17 @@ const SignUpModeScreen = () => {
   }
 
   return (
-    <SignUpTemplate
-      title="Pick a mode"
-      loading={loadingUpdateUser}
-      disabled={option === undefined}
-      onNextPress={handleLogin}>
-      <SelectMode onChange={setOption} />
-    </SignUpTemplate>
+    <>
+      <SignUpTemplate
+        title="Pick a mode"
+        loading={loadingUpdateUser}
+        disabled={option === undefined}
+        onNextPress={handleLogin}>
+        <SelectMode onChange={setOption} />
+      </SignUpTemplate>
+
+      <ProgressBar progress={progress} />
+    </>
   )
 }
 

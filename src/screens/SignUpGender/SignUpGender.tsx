@@ -1,5 +1,8 @@
 import React from 'react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { View } from 'react-native'
+import ProgressBar from '../../components/ProgressBar'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { useAuthContext } from '../../contexts/auth'
 import { useUserContext } from '../../contexts/user/user.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
@@ -18,15 +21,22 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const { setInCompletedSession } = useAuthContext()
   const [selectedGender, setSelectedGender] = useState<'MALE' | 'FEMALE'>()
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
+  const [progress, setProgress] = useState(2)
+
+  useEffect(() => {
+    if (selectedGender && progress < 3) {
+      setProgress(progress + 1)
+    }
+  }, [selectedGender])
 
   const handleGender = async () => {
     await updateUserProfile({
-      pending_signup_step: 'SIGN_UP_PHOTOS_SCREEN',
+      // pending_signup_step: 'SIGN_UP_GO_TO_MASS_SCREEN',
       gender: selectedGender,
     })
       .then(async () => {
-        setInCompletedSession('SIGN_UP_PHOTOS_SCREEN')
-        navigation.navigate('SIGN_UP_PHOTOS_SCREEN')
+        setInCompletedSession('SIGN_UP_GO_TO_MASS_SCREEN')
+        navigation.navigate('SIGN_UP_GO_TO_MASS_SCREEN')
       })
       .catch((err: { message: string }) => {
         messageHandler.danger(err.message, false)
@@ -34,34 +44,38 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   }
 
   return (
-    <SignUpTemplate
-      title="What’s your gender?"
-      disabled={disabled || !selectedGender}
-      loading={loadingUpdateUser}
-      onNextPress={handleGender}
-      closeIcon={false}>
-      <UserGenderStepContainerButtons>
-        <UserGenderStepButton
-          onPress={() => setSelectedGender('MALE')}
-          touched={selectedGender === 'MALE'}>
-          <UserGenderStepButtonText touched={selectedGender === 'MALE'}>
-            Man
-          </UserGenderStepButtonText>
-        </UserGenderStepButton>
+    <>
+      <SignUpTemplate
+        title="What’s your gender?"
+        disabled={disabled || !selectedGender}
+        loading={loadingUpdateUser}
+        onNextPress={handleGender}
+        closeIcon={false}>
+        <UserGenderStepContainerButtons>
+          <UserGenderStepButton
+            onPress={() => setSelectedGender('MALE')}
+            touched={selectedGender === 'MALE'}>
+            <UserGenderStepButtonText touched={selectedGender === 'MALE'}>
+              Man
+            </UserGenderStepButtonText>
+          </UserGenderStepButton>
 
-        <UserGenderStepButton
-          onPress={() => setSelectedGender('FEMALE')}
-          touched={selectedGender === 'FEMALE'}>
-          <UserGenderStepButtonText touched={selectedGender === 'FEMALE'}>
-            Woman
-          </UserGenderStepButtonText>
-        </UserGenderStepButton>
-      </UserGenderStepContainerButtons>
+          <UserGenderStepButton
+            onPress={() => setSelectedGender('FEMALE')}
+            touched={selectedGender === 'FEMALE'}>
+            <UserGenderStepButtonText touched={selectedGender === 'FEMALE'}>
+              Woman
+            </UserGenderStepButtonText>
+          </UserGenderStepButton>
+        </UserGenderStepContainerButtons>
 
-      <UserGenderStepText color="paragraph" size={16}>
-        {"This can't be changed later"}
-      </UserGenderStepText>
-    </SignUpTemplate>
+        <UserGenderStepText color="paragraph" size={16}>
+          {"This can't be changed later"}
+        </UserGenderStepText>
+      </SignUpTemplate>
+
+      <ProgressBar progress={progress} />
+    </>
   )
 }
 

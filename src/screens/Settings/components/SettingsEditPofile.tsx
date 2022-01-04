@@ -1,11 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { SafeAreaView } from 'react-native'
 import Text from '../../../components/Text'
-import { theme } from '../../../theme'
 import UploadImage from '../../../components/UploadImage'
 import ProfileAnswers from '../../../components/ProfileAnswers'
 import { UploadImageType } from '../../../types/upload-image'
-import { Divider } from 'react-native-paper'
 import { useAuthContext } from '../../../contexts/auth'
 import { ScrollView } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
@@ -13,7 +11,6 @@ import {
   useUserImageContext,
   useUserImages,
 } from '../../../contexts/user-image'
-import Loader from '../../../components/Loader'
 import {
   useUserQuotes,
   useUserQuoteContext,
@@ -28,8 +25,12 @@ import {
   REQUIRED_ANSWERS_QUANTITY,
   REQUIRED_ANSWERS_QUANTITY_TEXT,
 } from '../../../constants/answer'
+import AboutMeModal from '../../../components/AboutMeModal/AboutMeModal'
+import EducationModal from '../../../components/WorkEducationModal/EducationModal'
+import WorkModal from '../../../components/WorkEducationModal/WorkModal'
 import { findIndex } from 'lodash'
 import { UserImage } from '../../../models'
+import { SettingTitleText } from '../Settings.styled'
 
 const Header = styled.View`
   position: relative;
@@ -41,20 +42,20 @@ const Content = styled.View`
 const HeaderButton = styled.TouchableOpacity`
   position: absolute;
 `
-interface Props {
-  onCancel: () => void
-  onDone: () => void
-}
 
-const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
+const SettingsEditPofile = (Props: any) => {
+  const { user } = useAuthContext()
+  const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
+  const [photosToRemove, setPhotosToRemove] = useState<UploadImageType[]>([])
+  const userImages = useUserImages(user?.id)
   const [disabledByPhoto, setDisabledByPhoto] = useState<boolean>(false)
   const [disabledByQuotes, setDisabledByQuotes] = useState<boolean>(false)
-  const { user } = useAuthContext()
   const [showMessageInValid, setShowMessageInValid] = useState<boolean>(false)
   const {
     uploadImages,
     deleteUserImage,
     getUserImages,
+    updateUserImage,
     uploadImagesLoading,
     userImagesLoading,
     updateUserImageLoading,
@@ -63,11 +64,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
     UpsertUserQuoteRequest[]
   >([])
   const userQuotes = useUserQuotes(user?.id)
-  const { upsertUserQuotes, loadingUpsertUserQuotes, getUserQuotes } =
-    useUserQuoteContext()
-  const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
-  const [photosToRemove, setPhotosToRemove] = useState<UploadImageType[]>([])
-  const userImages = useUserImages(user!.id)
+  const { upsertUserQuotes, getUserQuotes } = useUserQuoteContext()
 
   useEffect(() => {
     if (user) {
@@ -97,6 +94,14 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
   useEffect(() => {
     validateRequired()
   }, [photosToUpload, userQuotes])
+
+  useEffect(() => {
+    handleDone()
+  }, [
+    userQuotes,
+    userQuotesToUpdate,
+    photosToUpload.length >= REQUIRED_PHOTOS_QUANTITY,
+  ])
 
   const hidePhotos = useCallback(async () => {
     if (photosToRemove.length > 0) {
@@ -147,7 +152,6 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
       await upsertUserQuotes(userQuotesToUpdate)
       getUserQuotes(user!.id)
     }
-    onDone()
   }
 
   const validateRequired = () => {
@@ -166,50 +170,6 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
 
   return (
     <SafeAreaView>
-      <Header>
-        <Text size={20} align="center" weight="bold">
-          {(user && user.first_name) || ''}
-        </Text>
-        <HeaderButton
-          style={{ position: 'absolute', top: 15, left: 20 }}
-          onPress={onCancel}>
-          <Text size={15} color="primary">
-            Cancel
-          </Text>
-        </HeaderButton>
-        <HeaderButton
-          disabled={disabledByPhoto || disabledByQuotes}
-          style={{ position: 'absolute', top: 15, right: 20 }}
-          onPress={handleDone}>
-          {uploadImagesLoading ||
-          loadingUpsertUserQuotes ||
-          updateUserImageLoading ||
-          userImagesLoading ? (
-            <Loader />
-          ) : (
-            <Text
-              size={15}
-              style={{
-                color:
-                  disabledByPhoto || disabledByQuotes
-                    ? theme.colors.disabled
-                    : theme.colors.primary,
-              }}>
-              Done
-            </Text>
-          )}
-        </HeaderButton>
-      </Header>
-      <Text
-        align="center"
-        size={25}
-        style={{
-          marginTop: 15,
-          marginBottom: 5,
-        }}>
-        Edit Profile
-      </Text>
-      <Divider />
       <ScrollView>
         <Content style={{ marginBottom: 100 }}>
           {showMessageInValid && (
@@ -233,6 +193,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
             style={{
               marginTop: 20,
               marginBottom: -15,
+              marginLeft: 10,
             }}>
             My Photos
           </Text>
@@ -249,16 +210,7 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
             }}
             userImages={userImages}
           />
-          <Text
-            font="system"
-            size={16}
-            weight="bold"
-            color="paragraph"
-            style={{
-              marginTop: 20,
-            }}>
-            My Answers
-          </Text>
+          <SettingTitleText>Profile Prompts</SettingTitleText>
           {userQuotes.length > 0 && (
             <ProfileAnswers
               showRequired={false}
@@ -267,6 +219,15 @@ const SettingsEditPofile = ({ onCancel, onDone }: Props) => {
               onDisabled={setDisabledByQuotes}
             />
           )}
+          <>
+            <SettingTitleText>About Me</SettingTitleText>
+            <AboutMeModal />
+          </>
+          <>
+            <SettingTitleText>My work & education</SettingTitleText>
+            <WorkModal />
+            <EducationModal />
+          </>
         </Content>
       </ScrollView>
     </SafeAreaView>

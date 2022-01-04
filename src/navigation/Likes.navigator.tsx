@@ -37,7 +37,9 @@ export function LikesNavigator() {
       <Stack.Screen
         name="LIKES_SCREEN"
         component={LikesScreen}
-        options={{ header: () => <TabHeader title="Likes You" /> }}
+        options={{
+          header: () => <TabHeader title="Likes You" />,
+        }}
       />
       <Stack.Screen
         name="LIKES_PROFILE_SCREEN"

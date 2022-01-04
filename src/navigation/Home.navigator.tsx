@@ -3,7 +3,6 @@ import React from 'react'
 import { useUserContext } from '../contexts/user'
 import { User } from '../models'
 import DiscoverScreen from '../screens/Discover'
-
 import ItsAMatchScreen from '../screens/ItsAMatch'
 import OutOfLikesScreen from '../screens/OutOfLikes'
 import { palette } from '../theme/palette'

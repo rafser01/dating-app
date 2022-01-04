@@ -3,7 +3,7 @@ import { palette } from '../../theme'
 
 export const MessageListBubbleLeftTriangle = styled.View`
   position: absolute;
-  bottom: -30px;
+  bottom: -23.9px;
   width: 0;
   height: 0;
   background-color: transparent;

@@ -4,7 +4,7 @@ import Text from '../../components/Text'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import { TouchableOpacity, StyleSheet, View } from 'react-native'
+import { TouchableOpacity, StyleSheet, View, Platform } from 'react-native'
 import { logger } from '../../utils/logger'
 import { SignUpOTPProps } from './SignUpOTP.props'
 import { palette } from '../../theme'
@@ -16,6 +16,8 @@ import {
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field'
 import messageHandler from '../../utils/message-handler'
+import ShieldIcon from '../../assets/icons/ShieldIcon.png'
+import { SCREEN_HEIGHT } from '../../constants/layout'
 import { useUserContext } from '../../contexts/user'
 
 const CELL_COUNT = 6
@@ -62,8 +64,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           if (route.params.login) {
             console.log(`user`, user)
             if (!user) {
-              setInCompletedSession('SIGN_UP_NAME_SCREEN')
-              navigation.navigate('SIGN_UP_NAME_SCREEN')
+              setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
+              navigation.navigate('SIGN_UP_EMAIL_SCREEN')
               return
             }
             if (user && user.profile_completed === false) {
@@ -74,10 +76,10 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
                   return
                 } else {
                   await updateUserProfile({
-                    pending_signup_step: 'SIGN_UP_NAME_SCREEN',
+                    pending_signup_step: 'SIGN_UP_EMAIL_SCREEN',
                   })
-                  setInCompletedSession('SIGN_UP_NAME_SCREEN')
-                  navigation.navigate('SIGN_UP_NAME_SCREEN')
+                  setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
+                  navigation.navigate('SIGN_UP_EMAIL_SCREEN')
                   return
                 }
               } else {
@@ -91,8 +93,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
               return
             }
           } else {
-            setInCompletedSession('SIGN_UP_NAME_SCREEN')
-            navigation.navigate('SIGN_UP_NAME_SCREEN')
+            setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
+            navigation.navigate('SIGN_UP_EMAIL_SCREEN')
           }
         })
         .catch(err => {
@@ -134,50 +136,66 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   }
 
   return (
-    <SignUpTemplate
-      title="Enter your verification code"
-      disabled={code.length < 6}
-      loading={loadingOTP || loadingLogIn}
-      onNextPress={handleConfirmOTP}>
-      <Text color="paragraph">
-        Sent to {phone.replace(/\(|\)/g, '').replace('-', ' ')}
-        <Text color="primary" onPress={() => navigation.goBack()}>
-          {' '}
-          Edit
+    <>
+      <SignUpTemplate
+        icon={ShieldIcon}
+        title="Enter your verification code"
+        disabled={code.length < 6}
+        loading={loadingOTP || loadingLogIn}
+        onNextPress={handleConfirmOTP}>
+        <Text color="paragraph">
+          Sent to {phone.replace(/\(|\)/g, '').replace('-', ' ')}
+          <Text color="primary" onPress={() => navigation.goBack()}>
+            {' '}
+            Edit
+          </Text>
         </Text>
-      </Text>
-      <CodeField
-        ref={ref}
-        {...props}
-        value={code}
-        autoFocus={true}
-        onChangeText={setCode}
-        cellCount={CELL_COUNT}
-        rootStyle={styles.inputRoot}
-        keyboardType="number-pad"
-        textContentType="oneTimeCode"
-        onEndEditing={handleConfirmOTP}
-        renderCell={({ index, symbol, isFocused }) => (
-          <View
-            key={index}
-            style={[
-              styles.inputCell,
-              isFocused && styles.inputCellHighLighted,
-            ]}>
-            <Text
-              size={20}
-              weight="400"
-              align="center"
-              onLayout={getCellOnLayoutHandler(index)}>
-              {symbol || (isFocused ? <Cursor /> : null)}
-            </Text>
-          </View>
-        )}
-      />
-      <TouchableOpacity onPress={handleShowActionSheetWithOptions}>
-        <Text color="primary">Didn&#39;t get a code?</Text>
-      </TouchableOpacity>
-    </SignUpTemplate>
+        <CodeField
+          ref={ref}
+          {...props}
+          value={code}
+          autoFocus={true}
+          onChangeText={setCode}
+          cellCount={CELL_COUNT}
+          rootStyle={styles.inputRoot}
+          keyboardType="number-pad"
+          textContentType="oneTimeCode"
+          onEndEditing={handleConfirmOTP}
+          renderCell={({ index, symbol, isFocused }) => (
+            <View
+              key={index}
+              style={[
+                styles.inputCell,
+                isFocused && styles.inputCellHighLighted,
+              ]}>
+              <Text
+                size={26}
+                weight="400"
+                align="center"
+                onLayout={getCellOnLayoutHandler(index)}>
+                {symbol || (isFocused ? <Cursor /> : null)}
+              </Text>
+            </View>
+          )}
+        />
+        <TouchableOpacity onPress={handleShowActionSheetWithOptions}>
+          <Text color="primary">Didn&#39;t get a code?</Text>
+        </TouchableOpacity>
+      </SignUpTemplate>
+      <View
+        style={{
+          width: 8,
+          height: 8,
+          borderRadius: 8,
+          backgroundColor: '#000',
+          position: 'absolute',
+          marginTop:
+            Platform.OS === 'ios'
+              ? SCREEN_HEIGHT * 0.16
+              : SCREEN_HEIGHT * 0.135,
+          marginLeft: 20,
+        }}></View>
+    </>
   )
 }
 
@@ -187,10 +205,11 @@ const styles = StyleSheet.create({
   },
   inputCell: {
     fontSize: 40,
-    width: 40,
-    height: 35,
+    width: 45,
+    height: 45,
     borderBottomColor: 'black',
     borderBottomWidth: 1,
+    paddingBottom: 10,
   },
   inputCellHighLighted: {
     borderBottomColor: palette.primary,

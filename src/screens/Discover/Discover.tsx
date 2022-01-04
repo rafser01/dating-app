@@ -1,5 +1,15 @@
-import React, { useState, useEffect } from 'react'
-import { NativeScrollEvent, NativeSyntheticEvent } from 'react-native'
+import React, { useState, useEffect, useRef } from 'react'
+import {
+  Alert,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  View,
+  Text,
+  Pressable,
+  Modal,
+  Image,
+  TouchableOpacity,
+} from 'react-native'
 import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
 
@@ -10,6 +20,7 @@ import {
   DiscoverPreference,
   DiscoverPreferenceIcon,
   DiscoverProfileContainer,
+  ReportIcon,
 } from './Discover.styled'
 
 import DiscoverEmptyState from './components/DiscoverEmptyState'
@@ -22,7 +33,7 @@ import HeartIcon from '../../assets/icons/heart.png'
 import { useAuthContext } from '../../contexts/auth'
 import { useRecommendationContext } from '../../contexts/recommendation'
 import { useUserContext } from '../../contexts/user'
-import { SCREEN_HEIGHT } from '../../constants/layout'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import DiscoverProfile from '../../components/DiscoverProfile'
 import TimeoutModal from '../../components/TimeoutModal'
 import { useGradeContext } from '../../contexts/grade'
@@ -31,23 +42,33 @@ import { User } from '../../models'
 import { useConversationContext } from '../../contexts/conversation'
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
 import PreferenceIcon from '../../assets/icons/preference.png'
+import DotIcon from '../../assets/icons/elipses.png'
 import { AMPLITUDE_LIKE_EVENT } from '../../constants/amplitude'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { UpsertGradeResponse } from '../../api/grade'
 import { DiscoverProps } from '.'
+import ActionSheet from 'react-native-actionsheet'
+import { Divider } from 'react-native-paper'
+import LikesIcon from '../../assets/icons/heart.png'
+// import { useNavigation } from '@react-navigation/core'
 
 const DiscoverScreen = ({ navigation }: DiscoverProps) => {
+  // const goto = useNavigation()
   const { updateOutOfLikes } = useUserContext()
   const { user, setInCompletedSession } = useAuthContext()
   const { getConversations, conversations } = useConversationContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   const [likeModalVisible, setLikeModalVisible] = useState<boolean>(false)
+  const [showTutorial, setShowTutorial] = useState<boolean>(false)
+  const [modeModalOpen, setModeModalOpen] = useState<boolean>(false)
   const [scrolled, setScrolled] = useState<boolean>(false)
+
   const {
     getUserPreference,
     userPreference,
     showPreferenceModal,
     setShowModal,
+    updateUserProfile,
     updateUserLocation,
   } = useUserContext()
 
@@ -160,6 +181,73 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     }
   }
 
+  const actionSheet: any = useRef()
+  const optionArray = ['Report', 'Cancel']
+
+  const handleReportUser = async () => {
+    if (!userRecommendations) {
+      return
+    }
+    if (user && userRecommendations && userRecommendations.length > 0) {
+      const recommendations: User[] = [...userRecommendations]
+      const currentUser = userRecommendations[0]
+      const newUserRecommendations = recommendations.filter(
+        recommendation => recommendation.id !== currentUser.id
+      )
+      await upsertGrade({
+        reported: true,
+        recipient_user_id: user.id,
+        liked: false,
+      })
+        .then((user_reported: UpsertGradeResponse) => {
+          if (user_reported?.reported) {
+            updateUserRecommendations(newUserRecommendations)
+            Alert.alert('Submitted', 'Account successfully reported')
+          }
+        })
+        .catch(err => {
+          messageHandler.danger(err.message)
+        })
+    }
+  }
+
+  const showActionSheet = async () => {
+    if (!userRecommendations) {
+      return
+    }
+    actionSheet.current.show()
+  }
+
+  const handleNewUserTutorial = () => {
+    const checkNewUser = async () => {
+      if (user?.tutorial_watched) {
+        setShowTutorial(false)
+      } else {
+        setShowTutorial(true)
+      }
+    }
+    checkNewUser()
+  }
+
+  useEffect(() => {
+    handleNewUserTutorial()
+  }, [user])
+
+  const handleTutorialClicked = async () => {
+    await updateUserProfile({
+      tutorial_watched: true,
+    })
+      .then(() => {
+        if (user?.tutorial_watched) {
+          setShowTutorial(false)
+          setModeModalOpen(!modeModalOpen)
+        }
+      })
+      .catch(err => {
+        messageHandler.danger(err.message)
+      })
+  }
+
   return (
     <DiscoverContainer>
       <DiscoverHeader
@@ -174,9 +262,14 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
           userRecommendations[0].first_name
         }
         renderIcon={
-          <DiscoverPreference onPress={() => setShowModal(true)}>
-            <DiscoverPreferenceIcon source={PreferenceIcon} />
-          </DiscoverPreference>
+          <View style={{ flexDirection: 'row' }}>
+            <DiscoverPreference onPress={() => setShowModal(true)}>
+              <DiscoverPreferenceIcon source={PreferenceIcon} />
+            </DiscoverPreference>
+            <DiscoverPreference onPress={showActionSheet}>
+              <ReportIcon source={DotIcon} />
+            </DiscoverPreference>
+          </View>
         }
       />
       <ScrollView
@@ -195,12 +288,122 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
             />
           )}
 
+          {user && showTutorial && !user.tutorial_watched && (
+            <Modal
+              animationType="fade"
+              transparent={true}
+              visible={modeModalOpen}
+              onRequestClose={() => {
+                setModeModalOpen(!modeModalOpen)
+              }}>
+              <View>
+                <View
+                  style={{
+                    height: SCREEN_HEIGHT,
+                    width: SCREEN_WIDTH,
+                  }}>
+                  <View
+                    style={{
+                      bottom: 0,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      backgroundColor: 'black',
+                      height: SCREEN_HEIGHT,
+                      width: SCREEN_WIDTH,
+                      paddingLeft: 10,
+                      paddingRight: 10,
+                      opacity: 0.4,
+                    }}></View>
+                  <View
+                    style={{
+                      height: SCREEN_HEIGHT * 0.58,
+                      width: SCREEN_WIDTH,
+                      // backgroundColor: 'red',
+                      position: 'absolute',
+                    }}>
+                    <View
+                      style={{
+                        alignSelf: 'center',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backgroundColor: 'white',
+                        height: SCREEN_HEIGHT / 3,
+                        width: SCREEN_WIDTH * 0.75,
+                        paddingHorizontal: 30,
+                        paddingTop: 25,
+                        borderTopRightRadius: 15,
+                        borderTopLeftRadius: 15,
+                        borderBottomLeftRadius: 15,
+                        borderBottomRightRadius: 30,
+                        zIndex: 50,
+                        position: 'absolute',
+                        marginTop: SCREEN_HEIGHT * 0.2,
+                      }}>
+                      <Text
+                        style={{
+                          fontSize: 40,
+                          fontWeight: '600',
+                        }}>
+                        If you like someone, pick one thing to like
+                      </Text>
+                      <Divider />
+                      <Pressable
+                        onPress={handleTutorialClicked}
+                        style={{
+                          height: '30%',
+                          width: '100%',
+                          paddingTop: 20,
+                          justifyContent: 'flex-start',
+                        }}>
+                        <Text
+                          style={{
+                            color: '#842BD7',
+                            fontSize: 16,
+                            fontWeight: '700',
+                          }}>
+                          Ok got it
+                        </Text>
+                      </Pressable>
+                    </View>
+                    <View
+                      style={{
+                        height: 50,
+                        width: 50,
+                        backgroundColor: 'white',
+                        borderRadius: 25,
+                        position: 'absolute',
+                        bottom: 0,
+                        right: '5%',
+                        zIndex: 50,
+                        shadowOffset: { width: 0, height: 1 },
+                        elevation: 2,
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                      }}>
+                      <Image
+                        source={LikesIcon}
+                        style={{ width: 25, height: 25 }}
+                        resizeMode="contain"
+                      />
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </Modal>
+          )}
+
           {!userRecommendations || userRecommendations?.length === 0 ? (
             <DiscoverEmptyContainer>
               <DiscoverEmptyState
                 isLocationEnabled={isLocationEnabled}
                 onPreferencePopup={handlePreferencesPopup}
               />
+              {/* <TouchableOpacity
+                onPress={() => goto.navigate('SIGN_UP_LOCATION_SCREEN', {
+                  from: 'auth'
+                })}>
+                <Text>Button</Text>
+              </TouchableOpacity> */}
             </DiscoverEmptyContainer>
           ) : (
             <DiscoverProfileContainer>
@@ -230,6 +433,20 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
         visible={showPreferenceModal}
         onHandleModal={() => {
           setShowModal(!showPreferenceModal)
+        }}
+      />
+      <ActionSheet
+        ref={actionSheet}
+        title="Would you like to report this account?"
+        options={optionArray}
+        cancelButtonIndex={1}
+        destructiveButtonIndex={1}
+        onPress={index => {
+          if (index === 0) {
+            handleReportUser()
+          } else {
+            return
+          }
         }}
       />
     </DiscoverContainer>

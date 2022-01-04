@@ -11,8 +11,8 @@ export const ImageCardContainer = styled(TouchableOpacity)<{
   width: ${IMAGE_SIZE}px;
   height: ${IMAGE_SIZE}px;
   ${({ loaded, theme }) =>
-    !loaded && `border: dashed 1.8px ${theme.colors.disabled};`}
-  border-radius: 20px;
+    !loaded && `border: 0.6px ${theme.colors.disabled}; background-color: white;`}
+  border-radius: 10px;
   align-items: center;
   justify-content: center;
 `
@@ -31,7 +31,7 @@ export const ImageCardPrompt = styled.View`
 `
 
 export const ImageCardAvatar = styled(Image)`
-  border-radius: 20px;
+  border-radius: 10px;
   width: 100%;
   height: 100%;
 `

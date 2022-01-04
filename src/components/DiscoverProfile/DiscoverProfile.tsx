@@ -115,14 +115,33 @@ const DiscoverProfile = ({
         </View>
       )}
 
-      {user && (user.age || user.location || userLocation) && (
-        <View>
-          <ProfileDetailsCard
-            age={user.age}
-            location={user.location || userLocation}
-          />
-        </View>
-      )}
+      {user &&
+        (user.age ||
+          user.location ||
+          user.company ||
+          user.occupation ||
+          user.education) && (
+          <View>
+            <ProfileDetailsCard
+              age={user.age}
+              location={user.location}
+              company={user.company}
+              occupation={user.occupation}
+              education={user.education}
+            />
+            {/* {!hideUserTitle && (
+              <DiscoverProfileLikeCard>
+                <RoundButton
+                  image={HeartIcon}
+                  size={20}
+                  imageSize={20}
+                  onPress={onPressLike}
+                  shadowBackground
+                />
+              </DiscoverProfileLikeCard>
+            )} */}
+          </View>
+        )}
       {user &&
         user.quotes &&
         user.images.length > 1 &&

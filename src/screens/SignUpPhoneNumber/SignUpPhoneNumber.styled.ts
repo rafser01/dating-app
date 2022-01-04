@@ -13,9 +13,15 @@ export const SignUpPhoneNumberCountryCode = styled(Input).attrs({
   margin-right: 6%;
   padding-bottom: 0;
   ${() =>
-    IS_BIG_SCREEN &&
+    IS_BIG_SCREEN ?
     `
       margin-right: 8%;
-      font-size: 34px;
-    `}
+      font-size: 38px;
+    ` 
+    :
+    `
+    margin-right: 6%;
+    font-size: 34px;
+  ` 
+  }
 `

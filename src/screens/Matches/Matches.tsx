@@ -9,6 +9,7 @@ import { ConversationMember } from '../../models/conversation-member.model'
 import { MatchesProps } from './Matches.props'
 import { MatchesContainer, MatchesEmptyContainer } from './Matches.styled'
 import MessageIcon from '../../assets/icons/message.png'
+import { Pressable, Text } from 'react-native'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const {

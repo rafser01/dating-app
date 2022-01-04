@@ -13,6 +13,15 @@ import { Image } from 'react-native'
 import { User } from '../../models'
 import { UserUpdateRequest } from '../../api/user/user.types'
 import mapService, { GetUserLocationRequest } from '../../api/map'
+import {
+  UserPremium,
+  UserPremiumResponse,
+} from '../../models/user-premium.model'
+import UserPremiumService from '../../api/user-premium'
+import createPaymentService, {
+  CreatePaymentIntent,
+  CreatePaymentIntentResponse,
+} from '../../api/payments'
 
 const [useUserContext, UserContextProvider] =
   createGenericContext<UserContextType>()
@@ -28,6 +37,10 @@ const UserProvider = ({ children }: UserProviderProps) => {
   const [userPreference, setUserPreference] = useState<
     UserPreference | undefined
   >()
+  const [userPremium, setUserPremium] = useState<UserPremium | undefined>()
+  const [userPaymentIntent, setUserPaymentIntent] = useState<
+    CreatePaymentIntentResponse | undefined
+  >()
   const [usersProfiles, setUsersProfiles] = useState<
     Record<string, UserProfileResponse>
   >({})
@@ -38,6 +51,11 @@ const UserProvider = ({ children }: UserProviderProps) => {
   )
   const [getUserPreferenceRequest, { loading: loadingUserPreference }] =
     useHttp<UserPreference, void>(userService.getUserPreference)
+
+  const [getUserPremiumRequest, { loading: loadingUserPremium }] = useHttp<
+    UserPremiumResponse,
+    void
+  >(UserPremiumService.getUserPremium)
 
   const [getUserProfileRequest, { loading: loadingUserProfile }] = useHttp(
     userService.getUserProfile
@@ -58,9 +76,22 @@ const UserProvider = ({ children }: UserProviderProps) => {
   const [updateUserPreferenceRequest, { loading: loadingUpdatePreference }] =
     useHttp(userService.updateUserPreference)
 
+  const [updateUserPremiumRequest, { loading: loadingUpdatePremium }] = useHttp(
+    UserPremiumService.updateUserPremium
+  )
+
+  const [getUserPaymentIntentRequest, { loading: loadingUserPaymentIntent }] =
+    useHttp(createPaymentService.getPaymentIntent)
+
   const getUserPreference = async () => {
     const data = await getUserPreferenceRequest()
     setUserPreference(data)
+    return data
+  }
+
+  const getUserPremium = async () => {
+    const data = await getUserPremiumRequest()
+    setUserPremium(data)
     return data
   }
 
@@ -106,11 +137,24 @@ const UserProvider = ({ children }: UserProviderProps) => {
     })
   }
 
+  const updateUserPremium = async (body: UserPremium) => {
+    const data = await updateUserPremiumRequest(body)
+    setUserPremium(data)
+    return data
+  }
+
+  const getUserPaymentIntent = async (body: CreatePaymentIntent) => {
+    const data = await getUserPaymentIntentRequest(body)
+    setUserPaymentIntent(data)
+    return data
+  }
+
   const updateUserPreference = async (body: UserPreference) => {
     const data = await updateUserPreferenceRequest(body)
     setUserPreference(data)
     return data
   }
+
   const deleteUserAccount = async (reasons: string[]) => {
     const data = await deleteUserAccountRequest(reasons)
     return data
@@ -152,6 +196,8 @@ const UserProvider = ({ children }: UserProviderProps) => {
     setUserLocation(null)
     setShowPreferenceModal(false)
     setUserPreference(undefined)
+    setUserPremium(undefined)
+    setUserPaymentIntent(undefined)
     setUsersProfiles({})
     setInterestedUsers([])
   }
@@ -163,6 +209,8 @@ const UserProvider = ({ children }: UserProviderProps) => {
     <UserContextProvider
       value={{
         userPreference,
+        userPremium,
+        userPaymentIntent,
         usersProfiles,
         location,
         userLocation,
@@ -173,7 +221,10 @@ const UserProvider = ({ children }: UserProviderProps) => {
         getUserProfile,
         updateUserProfile,
         updateUserPreference,
+        updateUserPremium,
         getUserPreference,
+        getUserPremium,
+        getUserPaymentIntent,
         updateUserLocation,
         deleteUserAccount,
         setShowModal,
@@ -188,8 +239,11 @@ const UserProvider = ({ children }: UserProviderProps) => {
         showPreferenceModal,
         loadingUserProfile,
         loadingUpdatePreference,
+        loadingUpdatePremium,
         loadingUpdateUser,
         loadingUserPreference,
+        loadingUserPremium,
+        loadingUserPaymentIntent,
       }}>
       {children}
     </UserContextProvider>

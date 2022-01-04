@@ -8,6 +8,7 @@ import {
   SignUpLocationError,
   SignUpLocationMapButton,
   SignUpLocationMapContainer,
+  SignUpLocationText,
 } from './SignUpLocation.styled'
 import { PermissionHandler } from '../../utils/permission-handler'
 import { useUserContext } from '../../contexts/user/user.context'
@@ -45,8 +46,8 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const nextStep = async () => {
     if (isLocationEnabled && userLocation && location) {
       if (from === 'auth') {
-        setInCompletedSession('SIGN_UP_GENDER_SCREEN')
-        navigation.navigate('SIGN_UP_GENDER_SCREEN')
+        setInCompletedSession('SIGN_UP_NOTIFICATION_SCREEN')
+        navigation.navigate('SIGN_UP_NOTIFICATION_SCREEN')
       }
       if (from === 'settings') {
         setIsLocationEnabled(false)
@@ -68,12 +69,8 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
               You&apos;ll need to enable your location in order to use Gather
             </SignUpLocationError>
           )}
-          {userLocation && (
-            <SignUpLocationError style={{ marginTop: 15 }}>
-              Current Location: {userLocation}
-            </SignUpLocationError>
-          )}
-          {!(from === 'auth' && location) && (
+
+          {from === 'auth' && location && (
             <SignUpLocationMapContainer>
               <SignUpLocationMapButton onPress={handleUserLocation}>
                 {loading ? (
@@ -83,6 +80,17 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
                 )}
               </SignUpLocationMapButton>
             </SignUpLocationMapContainer>
+          )}
+
+          {userLocation && (
+            <SignUpLocationText
+              style={{
+                marginTop: 15,
+                alignSelf: 'center',
+                alignItems: 'center',
+              }}>
+              Current Location: {userLocation}
+            </SignUpLocationText>
           )}
         </SignUpLocationContainer>
       </SignUpTemplate>

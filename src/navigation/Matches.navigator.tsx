@@ -21,7 +21,7 @@ export function MatchesNavigator() {
         name="MATCHES_SCREEN"
         component={MatchesScreen}
         options={{
-          header: () => <TabHeader title="Messages" divider />,
+          header: () => <TabHeader title="Matches" divider />,
         }}
       />
       <Stack.Screen
