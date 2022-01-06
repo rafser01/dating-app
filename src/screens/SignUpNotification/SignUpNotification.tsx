@@ -37,7 +37,8 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   useEffect(() => {
     const enabledRegion = () => {
       const is_enabled =
-        user && user?.location === ('Washington, DC' || 'Washington' || 'DC')
+        user &&
+        ['Washington, DC', 'Washington', 'DC'].includes(user?.location || '')
       if (is_enabled) {
         setIsValidRegion(true)
       }
