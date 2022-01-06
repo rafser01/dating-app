@@ -70,7 +70,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
             </SignUpLocationError>
           )}
 
-          {from === 'auth' && location && (
+          {from === 'auth' && (
             <SignUpLocationMapContainer>
               <SignUpLocationMapButton onPress={handleUserLocation}>
                 {loading ? (
