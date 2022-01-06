@@ -1,10 +1,13 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { Modal, View } from 'react-native'
-import { FlatList, ScrollView } from 'react-native-gesture-handler'
+import { FlatList } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { IconButton } from 'react-native-paper'
+
+import useOnceCall from '../../hooks/user-one-call/use-one-call'
 import { ANSWER_MAX_LENGTH } from '../../constants/answer'
 import Divider from '../Divider'
-import RemoveIcon from '../RemoveIcon'
+// import RemoveIcon from '../RemoveIcon'
 import Text from '../Text'
 import {
   ProfileAnswersModalBodyTextInput,
@@ -21,8 +24,6 @@ import EditPenIcon from '../../assets/icons/editPen.png'
 import { usePromptContext } from '../../contexts/prompt'
 import { Prompt } from '../../models/prompt.model'
 import { ProfileAnswersQuote } from './ProfileAnswers.props'
-import { useState } from 'react'
-import { IconButton } from 'react-native-paper'
 
 type Props = {
   visible: boolean
@@ -31,7 +32,9 @@ type Props = {
   onSeletPrompt: (prompt: Prompt) => void
   onDone: (prompt: Prompt) => void
   onAnswerTextChange: (text: string) => void
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   mode: any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   setMode: any
 }
 
@@ -47,11 +50,10 @@ const ProfileAnswersModal = ({
 }: Props) => {
   const { prompts, getPrompts } = usePromptContext()
 
-  useEffect(() => {
-    if (prompts.length === 0) {
-      getPrompts()
-    }
-  }, [prompts])
+  useOnceCall(async () => {
+    getPrompts()
+  }, prompts.length === 0)
+
   const handleClose = () => {
     setMode('prompt')
     onClose()

@@ -1,9 +1,9 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { View } from 'react-native'
+// import { View } from 'react-native'
 import ProgressBar from '../../components/ProgressBar'
 import UploadImage from '../../components/UploadImage'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+// import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import {
   PHOTOS_QUANTITY,
   REQUIRED_PHOTOS_QUANTITY,

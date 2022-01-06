@@ -21,7 +21,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const [loading, setLoading] = useState<boolean>(false)
   const { setInCompletedSession } = useAuthContext()
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(false)
-  const { updateUserLocation, loadingUpdateUser, location, userLocation } =
+  const { updateUserLocation, loadingUpdateUser, userLocation } =
     useUserContext()
 
   useEffect(() => {
@@ -44,7 +44,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   }
 
   const nextStep = async () => {
-    if (isLocationEnabled && userLocation && location) {
+    if (isLocationEnabled && userLocation) {
       if (from === 'auth') {
         setInCompletedSession('SIGN_UP_NOTIFICATION_SCREEN')
         navigation.navigate('SIGN_UP_NOTIFICATION_SCREEN')
@@ -60,7 +60,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     <>
       <SignUpTemplate
         title={from === 'auth' ? 'Enable location' : 'Location'}
-        disabled={!location || !userLocation || userLocation === ''}
+        disabled={!isLocationEnabled || !userLocation || userLocation === ''}
         onNextPress={nextStep}
         loading={loadingUpdateUser}>
         <SignUpLocationContainer>

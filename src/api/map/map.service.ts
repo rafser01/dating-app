@@ -15,6 +15,7 @@ class MapService {
     )
     if (res.data?.error_message) {
       console.error("ERROR: from https://maps.googleapis.com: ", res.data?.error_message)
+      console.log(GOOGLE_MAPS_FAKE_LOCATION)
       if (GOOGLE_MAPS_FAKE_LOCATION) {
         return [{
           name: GOOGLE_MAPS_FAKE_LOCATION

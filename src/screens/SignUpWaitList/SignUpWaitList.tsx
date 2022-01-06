@@ -56,7 +56,8 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
       } else if (result.action === Share.dismissedAction) {
         // dismissed
       }
-    } catch (error) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
       messageHandler.danger(error?.message)
     }
   }
@@ -85,7 +86,7 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
             Let&apos;s get there
           </SignUpNotificationText>
         </SignUpWaitListButton>
-        <SignUpWaitListButton
+        {/* <SignUpWaitListButton
           style={{
             backgroundColor: 'white',
             borderColor: 'black',
@@ -96,7 +97,7 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
           <SignUpNotificationText style={{ color: 'black' }}>
             Complete my profile
           </SignUpNotificationText>
-        </SignUpWaitListButton>
+        </SignUpWaitListButton> */}
         <SignUpWaitListButton
           style={{ backgroundColor: 'white' }}
           onPress={handleNotification}>
