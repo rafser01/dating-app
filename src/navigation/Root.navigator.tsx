@@ -24,7 +24,8 @@ const RootStack = () => {
 
   useEffect(() => {
     if (accessToken) {
-      (async () => {
+      // eslint-disable-next-line @typescript-eslint/no-extra-semi
+      ;(async () => {
         validateUserProfile()
       })()
     }

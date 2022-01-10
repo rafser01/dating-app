@@ -6,8 +6,6 @@ import Input from '../../components/Input'
 import { SignUpPhoneNameContainer } from './SignUpName.styled'
 import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
-import { View } from 'react-native'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { useAuthContext } from '../../contexts/auth'
 import ProgressBar from '../../components/ProgressBar'
 
@@ -24,7 +22,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   }, [name])
 
   const handleNextPress = () => {
-    const fullName = name.split(' ').filter(item => item !== '')
+    const fullName = name.split(' ').filter((item) => item !== '')
 
     updateUserProfile({
       pending_signup_step: 'SIGN_UP_BIRTHDAY_SCREEN',
@@ -36,7 +34,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
         setInCompletedSession('SIGN_UP_BIRTHDAY_SCREEN')
         navigation.navigate('SIGN_UP_BIRTHDAY_SCREEN')
       })
-      .catch(err => {
+      .catch((err) => {
         messageHandler.danger(err.message)
       })
   }

@@ -37,7 +37,7 @@ const ProfileAnswers = ({
   const [mode, setMode] = useState<'prompt' | 'answer'>('prompt')
 
   useEffect(() => {
-    const existingQuotes = initialQuotes.map(quote => ({
+    const existingQuotes = initialQuotes.map((quote) => ({
       prompt: quote.prompt,
       order_index: quote.order_index,
       quote: quote.quote,
@@ -61,7 +61,7 @@ const ProfileAnswers = ({
   useEffect(() => {
     if (onDisabled && userQuotes) {
       const nonQuotes: ProfileAnswersQuote[] = []
-      userQuotes.map(quote => {
+      userQuotes.map((quote) => {
         if (!quote.prompt) nonQuotes.push(quote)
       })
       if (nonQuotes.length > 0) {
@@ -79,7 +79,7 @@ const ProfileAnswers = ({
 
   const handleRemoveAnswer = (orderIndex: number) => {
     const quotes = [...userQuotes]
-    const newQuotes = quotes.filter(quote => {
+    const newQuotes = quotes.filter((quote) => {
       if (quote.order_index !== orderIndex) {
         return quote
       }
@@ -88,10 +88,10 @@ const ProfileAnswers = ({
       onUserQuotesChange(
         newQuotes
           .filter(
-            userQuote =>
+            (userQuote) =>
               userQuote.quote !== '' && userQuote.prompt && !userQuote.remote
           )
-          .map(userQuote => ({
+          .map((userQuote) => ({
             prompt_id: userQuote.prompt ? userQuote.prompt.id : '',
             quote: userQuote.quote,
             order_index: userQuote.order_index,
@@ -99,7 +99,7 @@ const ProfileAnswers = ({
       )
     }
     setUserQuotes(
-      userQuotes.map(answer =>
+      userQuotes.map((answer) =>
         answer.order_index === orderIndex ? emptyUserQuote(orderIndex) : answer
       )
     )
@@ -109,7 +109,7 @@ const ProfileAnswers = ({
     if (currentOrderIndex !== null) {
       const answer = { ...userQuotes[currentOrderIndex], prompt }
       setUserQuotes(
-        userQuotes.map(value =>
+        userQuotes.map((value) =>
           value.order_index === currentOrderIndex ? answer : value
         )
       )
@@ -120,7 +120,7 @@ const ProfileAnswers = ({
     if (currentOrderIndex !== null) {
       const answer = { ...userQuotes[currentOrderIndex], quote: text }
       setUserQuotes(
-        userQuotes.map(value =>
+        userQuotes.map((value) =>
           value.order_index === currentOrderIndex ? answer : value
         )
       )
@@ -133,10 +133,10 @@ const ProfileAnswers = ({
       onUserQuotesChange(
         userQuotes
           .filter(
-            userQuote =>
+            (userQuote) =>
               userQuote.quote !== '' && userQuote.prompt && !userQuote.remote
           )
-          .map(userQuote => ({
+          .map((userQuote) => ({
             prompt_id: userQuote.prompt ? userQuote.prompt.id : '',
             quote: userQuote.quote,
             order_index: userQuote.order_index,

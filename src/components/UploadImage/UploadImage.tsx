@@ -46,7 +46,7 @@ const UploadImage = ({
 
   useEffect(() => {
     if (images.length >= required) {
-      const photos = images.filter(photo => photo.visible)
+      const photos = images.filter((photo) => photo.visible)
       if (photos.length >= required) {
         onLoaded(images)
         showMessage && showMessage(false)
@@ -61,7 +61,7 @@ const UploadImage = ({
   useEffect(() => {
     if (userImages.length > 0) {
       setImages(
-        userImages.map(image => ({
+        userImages.map((image) => ({
           id: image.id,
           uri: image.url,
           orderIndex: image.order_index,
@@ -80,15 +80,15 @@ const UploadImage = ({
   }
 
   const handleRemove = (photo: UploadImageType) => {
-    const photosRemoved = images.filter(image => image.id === photo.id)
+    const photosRemoved = images.filter((image) => image.id === photo.id)
     if (photosRemoved.length > 0) {
-      const photos = images.map(image => {
+      const photos = images.map((image) => {
         if (image.id !== photo.id) {
           return image
         }
       })
 
-      const photosToMaintain = photos.filter(element => element !== undefined)
+      const photosToMaintain = photos.filter((element) => element !== undefined)
       if (photosToMaintain.length > 0) {
         if (imagesToRemove.length === 0) {
           onRemove && onRemove(photosRemoved as UploadImageType[])
@@ -112,7 +112,7 @@ const UploadImage = ({
             key={order}
             order={order}
             prompt={showPrompt && i === images.length - 1 ? 'Prompt' : null}
-            image={images.find(image =>
+            image={images.find((image) =>
               image.orderIndex === order && image.visible ? image : null
             )}
             onImagePick={handlePickImage}

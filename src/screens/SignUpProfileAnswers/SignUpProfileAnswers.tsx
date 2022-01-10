@@ -30,7 +30,8 @@ const SignUpProfileAnswersScreen = ({
   }, [quotes])
 
   useEffect(() => {
-    (async () => {
+    // eslint-disable-next-line @typescript-eslint/no-extra-semi
+    ;(async () => {
       if (quotes.length === REQUIRED_ANSWERS_QUANTITY) {
         await upsertUserQuotes(quotes)
       }
@@ -55,7 +56,7 @@ const SignUpProfileAnswersScreen = ({
         loading={loadingUpsertUserQuotes}
         onNextPress={handleNext}>
         <SignUpProfileAnswersContainer>
-          <ProfileAnswers onUserQuotesChange={quotes => setQuotes(quotes)} />
+          <ProfileAnswers onUserQuotesChange={(quotes) => setQuotes(quotes)} />
         </SignUpProfileAnswersContainer>
       </SignUpTemplate>
 

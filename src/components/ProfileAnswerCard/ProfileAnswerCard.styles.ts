@@ -1,5 +1,4 @@
 import styled from 'styled-components/native'
-import { Platform } from 'react-native'
 import { typography } from '../../theme/typography'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import Text from '../Text'

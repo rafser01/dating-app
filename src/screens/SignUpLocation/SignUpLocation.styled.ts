@@ -11,14 +11,14 @@ export const SignUpLocationError = styled(Text)`
   width: 85%;
   font-size: 18px;
   letter-spacing: -0.3px;
-  color: #6F6F6F;
+  color: #6f6f6f;
 `
 export const SignUpLocationText = styled(Text)`
   font-style: normal;
   font-weight: normal;
   font-size: 18px;
   letter-spacing: -0.3px;
-  color: #6F6F6F;
+  color: #6f6f6f;
   text-align: center;
 `
 

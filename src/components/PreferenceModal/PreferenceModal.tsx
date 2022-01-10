@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 import { Divider, Portal } from 'react-native-paper'
 import { PreferenceModalProps } from './PreferenceModal.props'
 import {
-  PREFERENCE_MODAL_MARGIN,
   ModalPreference,
   ModalPreferenceCloseIcon,
   ModalPreferenceContentDivider,

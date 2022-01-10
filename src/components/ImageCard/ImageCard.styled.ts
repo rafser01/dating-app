@@ -11,7 +11,8 @@ export const ImageCardContainer = styled(TouchableOpacity)<{
   width: ${IMAGE_SIZE}px;
   height: ${IMAGE_SIZE}px;
   ${({ loaded, theme }) =>
-    !loaded && `border: 0.6px ${theme.colors.disabled}; background-color: white;`}
+    !loaded &&
+    `border: 0.6px ${theme.colors.disabled}; background-color: white;`}
   border-radius: 10px;
   align-items: center;
   justify-content: center;

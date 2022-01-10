@@ -42,11 +42,13 @@ const WorkModal = () => {
     }
   }, [userProfile])
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
 
   useEffect(() => {
-    async () => {
+    // eslint-disable-next-line @typescript-eslint/no-extra-semi
+    ;async () => {
       if (company === '' || jobTitle === '') {
         if (user) {
           await getUserProfile(user?.id)
@@ -80,7 +82,7 @@ const WorkModal = () => {
             setIsValid(true)
           }
         })
-        .catch(err => {
+        .catch((err) => {
           messageHandler.danger(err.message)
         })
     }
@@ -115,7 +117,7 @@ const WorkModal = () => {
         options={optionArray}
         cancelButtonIndex={1}
         tintColor="#000"
-        onPress={index => {
+        onPress={(index) => {
           if (index === 0) {
             onUpdateWork()
           } else {
@@ -175,7 +177,7 @@ const WorkModal = () => {
           }}>
           <TextInput
             placeholder="Your title"
-            value={jobTitle}
+            value={jobTitle || ''}
             textAlign="left"
             onChangeText={setJobTitle}
             style={{
@@ -193,7 +195,7 @@ const WorkModal = () => {
           />
           <TextInput
             placeholder="Company (or just industry)"
-            value={company}
+            value={company || ''}
             multiline={true}
             onChangeText={setCompany}
             style={{

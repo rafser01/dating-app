@@ -42,7 +42,7 @@ const UserImageContext = ({ children }: ImageUploadProviderProps) => {
 
   const uploadImages = async (images: UploadImageType[]) => {
     setUploadImagesLoading(true)
-    const promises = images.map(async image => {
+    const promises = images.map(async (image) => {
       const contentType = `image/${image.uri.substr(
         image.uri.lastIndexOf('.') + 1
       )}`
@@ -72,7 +72,7 @@ const UserImageContext = ({ children }: ImageUploadProviderProps) => {
     try {
       const images = await getUserImagesRequest(id)
       if (id)
-        setUsersImages(usersImages => ({
+        setUsersImages((usersImages) => ({
           ...usersImages,
           [id]: images,
         }))

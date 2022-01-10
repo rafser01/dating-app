@@ -108,7 +108,7 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
       </SafeAreaView>
       <DeleteAccountModal
         visible={showDeleteModal}
-        onCloseModal={redirect => {
+        onCloseModal={(redirect) => {
           setShowDeleteModal(false)
           if (redirect && onRequestClose) onRequestClose()
           navigation.navigate('SURVEY_SCREEN')

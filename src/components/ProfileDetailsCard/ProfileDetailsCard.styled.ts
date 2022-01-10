@@ -3,7 +3,6 @@ import { Image } from 'react-native'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import Text from '../Text'
 
-
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
 const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
 

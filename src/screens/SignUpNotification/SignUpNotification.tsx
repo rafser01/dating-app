@@ -29,7 +29,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       .then(() => {
         navigateUser()
       })
-      .catch(err => {
+      .catch((err) => {
         messageHandler.danger(err.message)
       })
   }

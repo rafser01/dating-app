@@ -16,7 +16,8 @@ export const SignUpModeOptionContainer = styled.View`
 `
 
 export const SignUpModeOption = styled.TouchableOpacity<CheckedProps>`
-  background: ${({ checked, theme }) => checked ? theme.colors.primary : theme.colors.divider};
+  background: ${({ checked, theme }) =>
+    checked ? theme.colors.primary : theme.colors.divider};
   margin: 10px 0px;
   border-radius: 10px;
   padding-left: 15px;
@@ -30,18 +31,22 @@ export const SignUpModeOptionTexts = styled.View`
   flex: 1;
 `
 
-export const SignUpModeOptionTitle = styled(Text) <CheckedProps>`
+export const SignUpModeOptionTitle = styled(Text)<CheckedProps>`
   font-size: 20px;
   line-height: 20px;
-  color: ${({ checked, theme }) => checked ? theme.colors.white : theme.colors.bold};
+  color: ${({ checked, theme }) =>
+    checked ? theme.colors.white : theme.colors.bold};
 `
 
-export const SignUpModeOptionText = styled(Text) <CheckedProps>`
-  color: ${({ checked, theme }) => checked ? theme.colors.white : theme.colors.bold};
+export const SignUpModeOptionText = styled(Text)<CheckedProps>`
+  color: ${({ checked, theme }) =>
+    checked ? theme.colors.white : theme.colors.bold};
 `
 export const SignUpModeOptionCheck = styled.View<CheckedProps>`
-  background-color: ${({ checked, theme }) => checked ? theme.colors.white : 'transparent'};
-  border-color: ${({ checked, theme }) => checked ? theme.colors.primary : '#D5D5D5'};
+  background-color: ${({ checked, theme }) =>
+    checked ? theme.colors.white : 'transparent'};
+  border-color: ${({ checked, theme }) =>
+    checked ? theme.colors.primary : '#D5D5D5'};
   border-width: 2px;
   border-radius: 20px;
   justify-content: center;

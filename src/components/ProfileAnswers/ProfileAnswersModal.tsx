@@ -92,7 +92,7 @@ const ProfileAnswersModal = ({
               </ProfileAnswersModalHeader>
             }
             data={prompts}
-            keyExtractor={item => item.id}
+            keyExtractor={(item) => item.id}
             renderItem={({ item }) => (
               <ProfileAnswersModalHeaderRow
                 onPress={() => handleSelectPrompt(item)}>

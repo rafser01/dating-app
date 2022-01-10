@@ -1,4 +1,4 @@
-import { UploadImageType } from "../../types/upload-image";
+import { UploadImageType } from '../../types/upload-image'
 
 export type ImageCardProps = {
   order: number

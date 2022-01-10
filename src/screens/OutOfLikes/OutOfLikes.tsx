@@ -11,7 +11,7 @@ import {
 } from './OutOfLikes.styled'
 
 const OutOfLikesScreen = () => {
-  const [isPremium, setIsPremium] = useState<boolean>(false)
+  // const [isPremium, setIsPremium] = useState<boolean>(false)
   const [plan, setPlan] = useState<string | null>('1 MONTH')
   const [premiumModal, setPremiumModal] = useState<boolean>(false)
 

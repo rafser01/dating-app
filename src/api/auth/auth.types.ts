@@ -1,4 +1,4 @@
-import { User } from "../../models/user.model"
+import { User } from '../../models/user.model'
 
 export type CreateOTPResponse = {
   request_id: string

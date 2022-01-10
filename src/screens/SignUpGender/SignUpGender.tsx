@@ -1,8 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { View } from 'react-native'
+
 import ProgressBar from '../../components/ProgressBar'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { useAuthContext } from '../../contexts/auth'
 import { useUserContext } from '../../contexts/user/user.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
@@ -17,7 +16,7 @@ import {
 } from './SignUpGender.styled'
 
 const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
-  const [disabled, setDisabled] = useState(false)
+  const [disabled] = useState(false)
   const { setInCompletedSession } = useAuthContext()
   const [selectedGender, setSelectedGender] = useState<'MALE' | 'FEMALE'>()
   const { updateUserProfile, loadingUpdateUser } = useUserContext()

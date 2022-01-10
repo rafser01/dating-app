@@ -6,7 +6,6 @@ import DateTimePicker from '@react-native-community/datetimepicker'
 import getAge from '../../utils/get-age'
 import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { useAuthContext } from '../../contexts/auth'
 import { Platform, View } from 'react-native'
 import { Text } from '../../components'
@@ -47,7 +46,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
         setInCompletedSession('SIGN_UP_GENDER_SCREEN')
         navigation.navigate('SIGN_UP_GENDER_SCREEN')
       })
-      .catch(err => {
+      .catch((err) => {
         messageHandler.danger(err.message, false)
       })
   }

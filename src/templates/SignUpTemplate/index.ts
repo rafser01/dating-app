@@ -1,1 +1,1 @@
-export {default} from './SignUpTemplate'
+export { default } from './SignUpTemplate'

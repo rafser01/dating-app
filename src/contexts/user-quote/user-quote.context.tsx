@@ -29,17 +29,17 @@ const UserQuoteContext = ({ children }: UserQuoteProviderProps) => {
   const upsertUserQuotes = async (quotes: UpsertUserQuoteRequest[]) => {
     const id = user ? user.id : undefined
     setLoadingUpsertUserQuotes(true)
-    const promises = quotes.map(quote => upsertUserQuote(quote))
+    const promises = quotes.map((quote) => upsertUserQuote(quote))
     try {
       const updatedQuotes = await Promise.all(promises)
       if (id)
-        setUsersQuotes(usersQuotes => ({
+        setUsersQuotes((usersQuotes) => ({
           ...usersQuotes,
           [id]: usersQuotes[id]
             ? usersQuotes[id].map(
-                quote =>
+                (quote) =>
                   updatedQuotes.find(
-                    updated => updated.order_index === quote.order_index
+                    (updated) => updated.order_index === quote.order_index
                   ) || quote
               )
             : updatedQuotes,
@@ -58,7 +58,7 @@ const UserQuoteContext = ({ children }: UserQuoteProviderProps) => {
     try {
       const quotes = await getUserQuotesRequest(id)
       if (id)
-        setUsersQuotes(usersQuotes => ({
+        setUsersQuotes((usersQuotes) => ({
           ...usersQuotes,
           [id]: quotes,
         }))

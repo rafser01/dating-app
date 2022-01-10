@@ -1,6 +1,6 @@
 import { configureFonts, DefaultTheme } from 'react-native-paper'
 import { palette } from './palette'
-import { typography } from './typography';
+import { typography } from './typography'
 
 const fontConfig = {
   web: {
@@ -56,8 +56,8 @@ const fontConfig = {
       fontFamily: typography.alata,
       fontWeight: '200',
     },
-  }
-};
+  },
+}
 
 const paperTheme = {
   ...DefaultTheme,

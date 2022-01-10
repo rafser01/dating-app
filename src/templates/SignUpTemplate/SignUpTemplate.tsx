@@ -15,7 +15,6 @@ import {
   SignUpTemplateSubText,
   SignUpTemplateCloseIcon,
 } from './SignUpTemplate.styled'
-import PhoneIcon from '../../assets/icons/PhoneIcon.png'
 import { SCREEN_HEIGHT } from '../../constants/layout'
 
 const SignUpTemplate = ({
@@ -32,7 +31,7 @@ const SignUpTemplate = ({
   const navigation = useNavigation()
 
   useEffect(() => {
-    const showSubscription = Keyboard.addListener('keyboardWillShow', evt => {
+    const showSubscription = Keyboard.addListener('keyboardWillShow', (evt) => {
       setInputPadding(evt.endCoordinates.height)
     })
     const hideSubscription = Keyboard.addListener('keyboardWillHide', () => {

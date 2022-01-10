@@ -1,5 +1,4 @@
 import styled from 'styled-components/native'
-import { Platform } from 'react-native'
 
 export const OverlappingImagesContainer = styled.View`
   display: flex;

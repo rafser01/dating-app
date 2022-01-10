@@ -32,7 +32,7 @@ const SignUpPhoneNumberScreen = ({
   const handleNextPress = () => {
     setTransit(true)
     createOTP(phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, ''))
-      .then(async res => {
+      .then(async (res) => {
         logger.info('OTP', res.otp)
         setInCompletedSession('SIGN_UP_OTP_SCREEN')
         navigation.navigate('SIGN_UP_OTP_SCREEN', {
@@ -41,7 +41,7 @@ const SignUpPhoneNumberScreen = ({
           login: route.params ? route.params.login : false,
         })
       })
-      .catch(err => {
+      .catch((err) => {
         messageHandler.danger(err.message, false)
       })
   }

@@ -5,7 +5,6 @@ import {
   Image,
   TouchableOpacity,
   Pressable,
-  Alert,
   StyleSheet,
 } from 'react-native'
 import Text from '../../../components/Text'
@@ -64,14 +63,16 @@ const SettingsPremium = ({ onCancel }: SettingsPremiumProps) => {
   //   userPaymentIntent,
   // } = useUserContext()
   // const { initPaymentSheet, presentPaymentSheet } = useStripe()
-  const [loading, setLoading] = useState(false)
+  // const [loading, setLoading] = useState(false)
   const [selected, setSelected] = useState(1)
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
   const [plan, setPlan] = useState<string | null>('1 MONTH')
-  const [key, setKey] = useState<string>('')
+  // const [key, setKey] = useState<string>('')
   const [amount, setAmount] = useState<number>(24.99)
   // const [paymentIntentObject, setPaymentIntentObject] =
   //   useState<CreatePaymentIntentResponse>()
+
+  console.log(plan)
 
   const getRandom = () => {
     return data[Math.floor(Math.random() * data.length)]
@@ -496,6 +497,7 @@ const SettingsPremium = ({ onCancel }: SettingsPremiumProps) => {
 
 export default SettingsPremium
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const styles = StyleSheet.create({
   container: {
     flex: 1,

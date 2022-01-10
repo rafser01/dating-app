@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState, useEffect } from 'react'
 import { Modal, View, TouchableOpacity, Platform } from 'react-native'
 import {
@@ -62,12 +63,14 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
   const [modeModalOpen, setModeModalOpen] = useState<boolean>(false)
   const [accountModalOpen, setAccountModalOpen] = useState<boolean>(false)
   const [premiumModal, setPremiumModal] = useState<boolean>(false)
-  const [stripeModal, setStripeModal] = useState<boolean>(false)
-  const toggleEditProfileModal = () => setEditProfileModalOpen(open => !open)
-  const toggleModeModal = () => setModeModalOpen(open => !open)
-  const toggleAccountModal = () => setAccountModalOpen(open => !open)
+  // const [stripeModal, setStripeModal] = useState<boolean>(false)
+  const toggleEditProfileModal = () => setEditProfileModalOpen((open) => !open)
+  const toggleModeModal = () => setModeModalOpen((open) => !open)
+  const toggleAccountModal = () => setAccountModalOpen((open) => !open)
   const [isPremium, setIsPremium] = useState<boolean>(false)
   const [plan, setPlan] = useState<string | null>('1 MONTH')
+
+  console.log(plan)
 
   useEffect(() => {
     if (userImages.length === 0) {
@@ -174,8 +177,8 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     toggleEditProfileModal()
     if (photosToUpload.length >= REQUIRED_PHOTOS_QUANTITY) {
       if (photosToRemove.length > 0 && user) {
-        const photosToHide = photosToRemove.filter(photos => !photos.visible)
-        photosToHide.forEach(async photo => {
+        const photosToHide = photosToRemove.filter((photos) => !photos.visible)
+        photosToHide.forEach(async (photo) => {
           if (photo.orderIndex > 2) {
             await updateUserImage({
               content_type: `image/com/${photo.uri.split('.com/')[1]}`,
@@ -186,7 +189,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
         })
         await getUserImages(user.id)
       }
-      const photos = photosToUpload.filter(photo => !photo.remote)
+      const photos = photosToUpload.filter((photo) => !photo.remote)
       await uploadImages(
         photosToUpload.length !== userImages.length ? photosToUpload : photos
       )

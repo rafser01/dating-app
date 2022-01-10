@@ -1,9 +1,9 @@
-import { View } from "react-native";
-import { Title, Text } from "react-native-paper";
-import { SafeAreaView } from "react-native-safe-area-context";
-import styled from "styled-components/native";
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from "../../constants/layout";
-import { typography } from "../../theme/typography";
+import { View } from 'react-native'
+import { Title, Text } from 'react-native-paper'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import styled from 'styled-components/native'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { typography } from '../../theme/typography'
 
 export const LandingContainer = styled(View)`
   flex: 1;
@@ -11,7 +11,7 @@ export const LandingContainer = styled(View)`
 
 export const LandingSafeArea = styled(SafeAreaView)`
   flex: 1;
-  background-color: #842BD7;
+  background-color: #842bd7;
 `
 
 export const LandingLogoContainer = styled(View)`
@@ -44,9 +44,10 @@ export const LandingActions = styled(View)`
   margin-bottom: ${SCREEN_HEIGHT * 0.125}px;
 `
 
+// prettier-ignore
 export const LandingPolicy = styled(Text)<{ underline?: boolean }>`
   color: white;
   font-size: 12px;
   text-align: center;
-  textDecorationLine: ${({ underline }) => underline? 'underline' : 'none'};
+  textDecorationLine: ${({ underline }) => (underline ? 'underline' : 'none')};
 `

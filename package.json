@@ -7,7 +7,8 @@
     "web": "expo start --web",
     "eject": "expo eject",
     "prepare": "husky install",
-    "pretty": "prettier --write ./src"
+    "pretty": "prettier --write ./src",
+    "lint": "eslint src"
   },
   "dependencies": {
     "@expo/react-native-action-sheet": "^3.9.0",

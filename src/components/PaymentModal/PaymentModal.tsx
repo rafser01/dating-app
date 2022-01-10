@@ -1,5 +1,5 @@
 import React from 'react'
-import { StripeProvider, useStripe } from '@stripe/stripe-react-native'
+import { useStripe } from '@stripe/stripe-react-native'
 import { useEffect, useState } from 'react'
 import { Alert, Button } from 'react-native'
 import { Screen } from 'react-native-screens'
@@ -25,7 +25,7 @@ export default function CheckoutScreen() {
   }
 
   const initializePaymentSheet = async () => {
-    const { paymentIntent, ephemeralKey, customer, publishableKey } =
+    const { paymentIntent, ephemeralKey, customer } =
       await fetchPaymentSheetParams()
 
     const { error } = await initPaymentSheet({

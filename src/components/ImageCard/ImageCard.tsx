@@ -1,7 +1,6 @@
 import React from 'react'
 import { IconButton } from 'react-native-paper'
 import { useTheme } from 'styled-components'
-import RemoveIcon from '../RemoveIcon'
 import Text from '../Text'
 import { ImageCardProps } from './ImageCard.props'
 import {

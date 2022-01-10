@@ -30,7 +30,7 @@ const WelcomeScreen = () => {
         setIsLoggedIn(true)
         Amplitude.logEventAsync(AMPLITUDE_NEW_USER_EVENT)
       })
-      .catch(err => {
+      .catch((err) => {
         messageHandler.danger(err.message)
       })
   }

@@ -29,7 +29,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   }, [email])
 
   useEffect(() => {
-    const showSubscription = Keyboard.addListener('keyboardWillShow', evt => {
+    const showSubscription = Keyboard.addListener('keyboardWillShow', (evt) => {
       setInputPadding(evt.endCoordinates.height)
     })
     const hideSubscription = Keyboard.addListener('keyboardWillHide', () => {
@@ -55,7 +55,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
         setInCompletedSession('SIGN_UP_LOCATION_SCREEN')
         navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'auth' })
       })
-      .catch(err => {
+      .catch((err) => {
         messageHandler.danger(err.message)
       })
   }

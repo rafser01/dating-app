@@ -25,7 +25,8 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     useUserContext()
 
   useEffect(() => {
-    (async () => {
+    // eslint-disable-next-line @typescript-eslint/no-extra-semi
+    ;(async () => {
       if (from === 'settings') {
         const permission = await PermissionHandler.requestLocationPermission()
         setIsLocationEnabled(permission)

@@ -1,6 +1,4 @@
-import { Platform } from "react-native";
-import { Fonts } from "./types";
-
+import { Fonts } from './types'
 
 /**
  * Just the font names.

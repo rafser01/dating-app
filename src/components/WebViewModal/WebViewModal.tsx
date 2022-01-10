@@ -34,7 +34,7 @@ const WebViewModal = ({ uri, onRequestClose, ...props }: WebViewModalPROPS) => {
             <Loader size={24} />
           </WebViewLoader>
         )}
-        onNavigationStateChange={navState => {
+        onNavigationStateChange={(navState) => {
           if (navState.canGoBack && onRequestClose) onRequestClose()
         }}
       />

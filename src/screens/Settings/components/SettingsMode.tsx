@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { SafeAreaView, View, Image, TouchableOpacity } from 'react-native'
+import { SafeAreaView, View, TouchableOpacity } from 'react-native'
 import styled from 'styled-components/native'
 import Text from '../../../components/Text'
 import ArrowLeftIcon from '../../../assets/icons/arrow-left.png'
@@ -60,7 +60,7 @@ const SettingsMode = ({ value, onCancel, onDone }: SettingsModeProps) => {
         getMe()
         if (selectedMode) onDone(selectedMode)
       })
-      .catch(err => {
+      .catch((err) => {
         messageHandler.danger(err.message)
       })
   }

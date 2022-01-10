@@ -6,7 +6,6 @@ import { Text } from '../../components'
 import { typography } from '../../theme/typography'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 
-
 const MARGIN_X_MODAL = SCREEN_WIDTH * 0.05
 const MARGIN_Y_MODAL = SCREEN_HEIGHT * (IS_BIG_SCREEN ? 0.23 : 0.15)
 const IMAGE_SIZE = SCREEN_WIDTH * 0.6

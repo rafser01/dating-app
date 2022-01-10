@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react'
+import React, { useCallback } from 'react'
 import { Keyboard } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import DiscoverProfile from '../../components/DiscoverProfile'

@@ -90,7 +90,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
           }
         }
       })
-      .catch(err => {
+      .catch((err) => {
         logger.error(err)
       })
   }
@@ -108,7 +108,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         switch (action) {
           case 'insert':
             conversations.map(
-              async conversation => await fetchMessages(conversation)
+              async (conversation) => await fetchMessages(conversation)
             )
             break
           case 'update':
@@ -130,8 +130,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       collection.limit = 1000
       const listQuery = channel.createPreviousMessageListQuery()
       listQuery.reverse = true
-      listQuery.load(listMessages => {
-        setMessages(messages => ({
+      listQuery.load((listMessages) => {
+        setMessages((messages) => ({
           ...messages,
           [channel.url]: listMessages,
         }))
@@ -139,7 +139,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       // Add here handler events
       collection.setCollectionHandler(handler)
       collections[channel.url] = collection
-      setChannels(channels => ({
+      setChannels((channels) => ({
         ...channels,
         [channel.url]: channel,
       }))
@@ -155,6 +155,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     message,
   }: SendBirdMessageParams) => {
     if (sb) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const collection: any = collections[channelUrl]
       const channel = channels[channelUrl]
       if (channel && collection) {

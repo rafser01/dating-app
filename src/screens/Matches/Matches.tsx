@@ -9,7 +9,6 @@ import { ConversationMember } from '../../models/conversation-member.model'
 import { MatchesProps } from './Matches.props'
 import { MatchesContainer, MatchesEmptyContainer } from './Matches.styled'
 import MessageIcon from '../../assets/icons/message.png'
-import { Pressable, Text } from 'react-native'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const {
@@ -24,17 +23,18 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
 
   useEffect(() => {
     if (conversations.length > 0 && user) {
-      const matches = conversations.map(conversation => {
-        const member = conversation.members.find(userMatch => {
+      const matches = conversations.map((conversation) => {
+        const member = conversation.members.find((userMatch) => {
           return userMatch.user_id !== user.id
         })
         if (member) {
           member.channel_url = conversation.channel_url
         }
+        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         return member!
       })
 
-      setMatchList(matches.filter(match => match !== undefined))
+      setMatchList(matches.filter((match) => match !== undefined))
     }
   }, [...conversations])
 

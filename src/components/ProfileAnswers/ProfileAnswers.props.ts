@@ -7,7 +7,6 @@ export type ProfileAnswersQuote = {
   prompt?: Prompt | null
   quote: string
   remote?: boolean
-  
 }
 export interface ProfileAnswersProps {
   quotesQuantity?: number

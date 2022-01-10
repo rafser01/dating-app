@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import styled from 'styled-components/native'
 import { typography } from '../../theme/typography'
 import { SCREEN_HEIGHT } from '../../constants/layout'

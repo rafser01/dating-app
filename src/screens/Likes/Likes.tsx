@@ -64,7 +64,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           setShowTutorial(false)
         }
       })
-      .catch(err => {
+      .catch((err) => {
         messageHandler.danger(err.message)
       })
   }

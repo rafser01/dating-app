@@ -1,15 +1,15 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect } from 'react'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const useOnceCall = (cb: any, condition = true) => {
-  const isCalledRef = useRef(false);
+  const isCalledRef = useRef(false)
 
   useEffect(() => {
     if (condition && !isCalledRef.current) {
-      isCalledRef.current = true;
-      cb();
+      isCalledRef.current = true
+      cb()
     }
-  }, [cb, condition]);
-};
+  }, [cb, condition])
+}
 
-export default useOnceCall;
+export default useOnceCall

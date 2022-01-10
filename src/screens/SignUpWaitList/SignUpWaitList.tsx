@@ -18,8 +18,8 @@ import messageHandler from '../../utils/message-handler'
 
 const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
   const { user } = useAuthContext()
-  const { setInCompletedSession } = useAuthContext()
-  const [locationUsers, setLocationUsers] = useState(0)
+  // const { setInCompletedSession } = useAuthContext()
+  const [locationUsers] = useState(0)
   const location = user?.location
   const requiredNoOfUsers = 1000
 
@@ -33,11 +33,11 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
     getTotalLocalUsers()
   }, [user?.location])
 
-  const handleCompleteProfile = () => {
-    //navigate to profile update screens
-    // navigation.navigate('SIGN_UP_NAME_SCREEN')
-    setInCompletedSession('SIGN_UP_WAITLIST_SCREEN')
-  }
+  // const handleCompleteProfile = () => {
+  //   //navigate to profile update screens
+  //   // navigation.navigate('SIGN_UP_NAME_SCREEN')
+  //   setInCompletedSession('SIGN_UP_WAITLIST_SCREEN')
+  // }
 
   const handleShareApp = async () => {
     // share app to other users
@@ -48,7 +48,8 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
       })
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
-          ('Download gather now at: lets.comegather.app')
+          // eslint-disable-next-line @typescript-eslint/no-extra-semi
+          ;('Download gather now at: lets.comegather.app')
           // shared with activity type of result.activityType
         } else {
           // shared

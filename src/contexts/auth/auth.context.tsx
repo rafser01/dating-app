@@ -99,7 +99,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   const getAuthStatus = async () => {
     await storage
       .getString(SIGN_UP_STEP_STORAGE)
-      .then(res => setInCompletedSession(res))
+      .then((res) => setInCompletedSession(res))
   }
 
   const clearAuthContext = () => {

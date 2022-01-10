@@ -1,4 +1,4 @@
-import { MarginProps } from "../Margin/Margin.props"
+import { MarginProps } from '../Margin/Margin.props'
 
 export type DividerProps = MarginProps & {
   size?: number

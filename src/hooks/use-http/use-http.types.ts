@@ -1,8 +1,11 @@
-export type HttpHook<T, B> = [(body: B) => Promise<T>, {
-  loading: boolean
-  data: T | null
-  error: HttpError | null
-}]
+export type HttpHook<T, B> = [
+  (body: B) => Promise<T>,
+  {
+    loading: boolean
+    data: T | null
+    error: HttpError | null
+  }
+]
 export type HttpConfig = Record<string, unknown>
 export type HttpRequest<T, B> = (body: B) => Promise<T>
 export type HttpCallback<T> = (data: T, error?: HttpError) => void

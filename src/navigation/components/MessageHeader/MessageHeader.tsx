@@ -39,6 +39,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
 
   const { upsertGrade } = useGradeContext()
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef<ActionSheet>(null)
   const optionArray = ['Report', 'Cancel']
 
@@ -58,7 +59,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
             setSelectedUser('')
           }
         })
-        .catch(err => {
+        .catch((err) => {
           messageHandler.danger(err.message)
         })
     }

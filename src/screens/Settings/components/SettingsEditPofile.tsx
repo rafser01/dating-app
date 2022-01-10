@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useCallback, useEffect, useState } from 'react'
 import { SafeAreaView } from 'react-native'
 import Text from '../../../components/Text'
@@ -43,6 +44,7 @@ const HeaderButton = styled.TouchableOpacity`
   position: absolute;
 `
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SettingsEditPofile = (Props: any) => {
   const { user } = useAuthContext()
   const [photosToUpload, setPhotosToUpload] = useState<UploadImageType[]>([])
@@ -55,10 +57,10 @@ const SettingsEditPofile = (Props: any) => {
     uploadImages,
     deleteUserImage,
     getUserImages,
-    updateUserImage,
-    uploadImagesLoading,
-    userImagesLoading,
-    updateUserImageLoading,
+    // updateUserImage,
+    // uploadImagesLoading,
+    // userImagesLoading,
+    // updateUserImageLoading,
   } = useUserImageContext()
   const [userQuotesToUpdate, setUserQuotesToUpdate] = useState<
     UpsertUserQuoteRequest[]
@@ -80,7 +82,7 @@ const SettingsEditPofile = (Props: any) => {
   useEffect(() => {
     if (userImages.length > 0) {
       const hiddenPhotos: UserImage[] = []
-      userImages.map(image => {
+      userImages.map((image) => {
         if (!image.visible) hiddenPhotos.push(image)
       })
       if (userImages.length - hiddenPhotos.length < REQUIRED_PHOTOS_QUANTITY) {
@@ -105,7 +107,7 @@ const SettingsEditPofile = (Props: any) => {
 
   const hidePhotos = useCallback(async () => {
     if (photosToRemove.length > 0) {
-      const promises = photosToRemove.map(async photo =>
+      const promises = photosToRemove.map(async (photo) =>
         deleteUserImage(photo.id)
       )
       await Promise.all(promises)
@@ -115,10 +117,10 @@ const SettingsEditPofile = (Props: any) => {
   const handleDone = async () => {
     validateRequired()
     if (photosToUpload.length >= REQUIRED_PHOTOS_QUANTITY) {
-      const photos = photosToUpload.filter(photo => !photo.remote)
+      const photos = photosToUpload.filter((photo) => !photo.remote)
       await hidePhotos()
       await uploadImages(photos)
-      await getUserImages(user!.id)
+      await getUserImages(user?.id)
     }
 
     if (
@@ -146,11 +148,11 @@ const SettingsEditPofile = (Props: any) => {
         }
       })
       await upsertUserQuotes(newQuotes)
-      getUserQuotes(user!.id)
+      getUserQuotes(user?.id)
     }
     if (userQuotesToUpdate.length === REQUIRED_ANSWERS_QUANTITY) {
       await upsertUserQuotes(userQuotesToUpdate)
-      getUserQuotes(user!.id)
+      getUserQuotes(user?.id)
     }
   }
 
@@ -204,7 +206,7 @@ const SettingsEditPofile = (Props: any) => {
             required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={setPhotosToUpload}
             onRemove={setPhotosToRemove}
-            showMessage={isDisable => {
+            showMessage={(isDisable) => {
               setShowMessageInValid(isDisable)
               setDisabledByPhoto(isDisable)
             }}

@@ -28,9 +28,9 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
   }
 
   const handleDeleteAccount = async () => {
-    const reasonsList = surveyList.filter(item => item.checked)
+    const reasonsList = surveyList.filter((item) => item.checked)
     if (reasonsList.length > 0) {
-      const reasons: string[] = reasonsList.map(item => {
+      const reasons: string[] = reasonsList.map((item) => {
         if (item.title) {
           return item.title
         }
@@ -63,12 +63,12 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
             <Checkbox
               title={item.title}
               checked={item.checked}
-              onCheckChange={checked =>
+              onCheckChange={(checked) =>
                 handleCheck({ ...item, checked: checked })
               }
             />
           )}
-          keyExtractor={item => item.id}
+          keyExtractor={(item) => item.id}
         />
         <SurveyButtonContainer>
           <SurveyButton text="Submit" onPress={handleDeleteAccount} />

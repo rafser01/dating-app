@@ -4,7 +4,6 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Text } from 'react-native-paper'
 
-
 export const SignUpWaitListContainer = styled.View`
   flex-direction: column;
   justify-content: center;
@@ -19,7 +18,7 @@ export const SignUpTemplateContent = styled.View`
 `
 export const SignUpWaitListImage = styled.Image`
   width: ${SCREEN_WIDTH * 0.7}px;
-  height: ${SCREEN_HEIGHT * 0.20}px;
+  height: ${SCREEN_HEIGHT * 0.2}px;
   resize-mode: cover;
 `
 export const SignUpWaitListTitle = styled.Text`
@@ -30,7 +29,7 @@ export const SignUpWaitListTitle = styled.Text`
 `
 export const SignUpWaitListNumber = styled.Text`
   font-size: ${() => (IS_BIG_SCREEN ? 54 : 44)}px;
-  color: #842BD7;
+  color: #842bd7;
   font-weight: 700;
 `
 export const SignUpWaitListButton = styled.TouchableOpacity`

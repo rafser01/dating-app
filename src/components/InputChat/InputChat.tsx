@@ -28,7 +28,7 @@ const InputChat = ({ manualKeyboard, onSend }: InputChatProps) => {
             placeholder="Send a message"
             value={message}
             multiline
-            onChangeText={msg => setMessage(msg)}
+            onChangeText={(msg) => setMessage(msg)}
           />
         </InputChatFieldContainer>
         <InputChatButton
@@ -47,7 +47,7 @@ const InputChat = ({ manualKeyboard, onSend }: InputChatProps) => {
           placeholder="Send a message"
           value={message}
           multiline
-          onChangeText={msg => setMessage(msg)}
+          onChangeText={(msg) => setMessage(msg)}
         />
       </InputChatFieldContainer>
       <InputChatButton

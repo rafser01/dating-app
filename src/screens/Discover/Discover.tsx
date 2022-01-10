@@ -8,7 +8,6 @@ import {
   Pressable,
   Modal,
   Image,
-  TouchableOpacity,
 } from 'react-native'
 import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
@@ -94,13 +93,15 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   useEffect(() => {
     setInCompletedSession(null)
     const refetchData = navigation.addListener('focus', async () => {
-      (async () => {
+      // eslint-disable-next-line @typescript-eslint/no-extra-semi
+      ;(async () => {
         if (!userRecommendations) {
           await getUserRecommendations()
         }
       })()
       if (!conversations || conversations.length === 0) {
-        (async () => {
+        // eslint-disable-next-line @typescript-eslint/no-extra-semi
+        ;(async () => {
           await getConversations()
         })()
       }
@@ -135,7 +136,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     if (userRecommendations && userRecommendations.length > 0) {
       const recommendations: User[] = [...userRecommendations]
       const newUserRecommendations = recommendations.filter(
-        recommendation => recommendation.id !== userId
+        (recommendation) => recommendation.id !== userId
       )
       await upsertGrade({
         recipient_user_id: userId,
@@ -152,7 +153,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
             })
           }
         })
-        .catch(err => {
+        .catch((err) => {
           if (err.status === 400) {
             updateOutOfLikes(true)
             navigation.navigate('OUT_OF_LIKES_SCREEN')
@@ -168,19 +169,20 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
       const recommendations: User[] = [...userRecommendations]
       const currentUser = userRecommendations[0]
       const newUserRecommendations = recommendations.filter(
-        recommendation => recommendation.id !== currentUser.id
+        (recommendation) => recommendation.id !== currentUser.id
       )
       await upsertGrade({
         recipient_user_id: currentUser.id,
         liked: false,
       })
         .then(() => updateUserRecommendations(newUserRecommendations))
-        .catch(err => {
+        .catch((err) => {
           messageHandler.danger(err.message, false)
         })
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   const optionArray = ['Report', 'Cancel']
 
@@ -192,7 +194,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
       const recommendations: User[] = [...userRecommendations]
       const currentUser = userRecommendations[0]
       const newUserRecommendations = recommendations.filter(
-        recommendation => recommendation.id !== currentUser.id
+        (recommendation) => recommendation.id !== currentUser.id
       )
       await upsertGrade({
         reported: true,
@@ -205,7 +207,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
             Alert.alert('Submitted', 'Account successfully reported')
           }
         })
-        .catch(err => {
+        .catch((err) => {
           messageHandler.danger(err.message)
         })
     }
@@ -243,7 +245,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
           setModeModalOpen(!modeModalOpen)
         }
       })
-      .catch(err => {
+      .catch((err) => {
         messageHandler.danger(err.message)
       })
   }
@@ -441,7 +443,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
         options={optionArray}
         cancelButtonIndex={1}
         destructiveButtonIndex={1}
-        onPress={index => {
+        onPress={(index) => {
           if (index === 0) {
             handleReportUser()
           } else {

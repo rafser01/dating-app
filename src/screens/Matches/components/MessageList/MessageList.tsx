@@ -54,7 +54,7 @@ const MessageList = ({ previousMessages = [], id }: Props) => {
           createdAt: Date.now(),
           user,
         }
-        setMessages(previousMessages =>
+        setMessages((previousMessages) =>
           GiftedChat.append(previousMessages, [newMsg])
         )
         sendMessage({ message, channelUrl: currentChannel })
@@ -76,7 +76,7 @@ const MessageList = ({ previousMessages = [], id }: Props) => {
         bottomOffset={giftedKeyboardOffset()}
         messages={messages}
         user={{ _id: id }}
-        renderDay={props => (
+        renderDay={(props) => (
           <Day
             {...props}
             textStyle={{ fontFamily: typography.alata, fontWeight: 'bold' }}
@@ -94,7 +94,7 @@ const MessageList = ({ previousMessages = [], id }: Props) => {
             )
           }
         }}
-        renderBubble={props => <MessageBubble {...props} />}
+        renderBubble={(props) => <MessageBubble {...props} />}
         renderInputToolbar={(props: GiftedChatProps) => (
           <InputChat
             onSend={(message: string) =>

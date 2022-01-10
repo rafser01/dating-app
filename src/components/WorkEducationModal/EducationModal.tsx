@@ -4,7 +4,6 @@ import ActionSheet from 'react-native-actionsheet'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
-import { Picker } from '@react-native-picker/picker'
 
 import Margin from '../Margin'
 import { theme } from '../../theme'
@@ -37,6 +36,7 @@ const EducationModal = () => {
     education?.[1] || ''
   )
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
 
@@ -93,7 +93,7 @@ const EducationModal = () => {
             setIsValid(true)
           }
         })
-        .catch(err => {
+        .catch((err) => {
           messageHandler.danger(err.message)
         })
     }
@@ -129,7 +129,7 @@ const EducationModal = () => {
         options={optionArray}
         cancelButtonIndex={1}
         tintColor="#000"
-        onPress={index => {
+        onPress={(index) => {
           if (index === 0) {
             onUpdateEducation()
           } else {

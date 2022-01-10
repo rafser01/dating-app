@@ -7,7 +7,7 @@ const ChatList = ({ users, onChatPress }: ChatListProps) => {
   return (
     <FlatList
       data={users}
-      renderItem={user => (
+      renderItem={(user) => (
         <ChatItem
           user={user.item}
           onSelected={(user, avatar) => onChatPress(user, avatar)}

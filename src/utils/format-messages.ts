@@ -10,7 +10,7 @@ function formatMessages(
 ): IMessage[] {
   if (messages && messages.length > 0) {
     const userMessages = messages as SendBird.UserMessage[]
-    const formattedMsgs: IMessage[] = userMessages.map(chat => ({
+    const formattedMsgs: IMessage[] = userMessages.map((chat) => ({
       _id: chat.messageId,
       text: chat.message,
       createdAt: chat.createdAt,

@@ -21,6 +21,7 @@ export const rootNavigation: RootNavigation = {
   goBack: () => {}, // eslint-disable-line @typescript-eslint/no-empty-function
   resetRoot: (state?: PartialState<NavigationState> | NavigationState) => {}, // eslint-disable-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-empty-function
   getRootState: (): NavigationState => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return {} as any
   },
 }
@@ -29,6 +30,7 @@ export const setRootNavigation = (
   ref: React.RefObject<NavigationContainerRef>
 ) => {
   for (const method in rootNavigation) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     rootNavigation[method as RootNavigationNames] = (...args: any) => {
       // eslint-disable-line @typescript-eslint/no-explicit-any
       if (ref.current) {

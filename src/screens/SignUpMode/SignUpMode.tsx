@@ -1,6 +1,5 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { View } from 'react-native'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { useUserContext } from '../../contexts/user'
@@ -17,7 +16,7 @@ export interface SignUpGoToMassProps {
 
 const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
   const { updateUserProfile, loadingUpdateUser } = useUserContext()
-  const { setIsLoggedIn, setInCompletedSession } = useAuthContext()
+  const { setInCompletedSession } = useAuthContext()
   const [option, setOption] = useState<MatchOption>()
   const [progress, setProgress] = useState<number>(4)
 
@@ -36,7 +35,7 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
         setInCompletedSession('SIGN_UP_PHOTOS_SCREEN')
         navigation.navigate('SIGN_UP_PHOTOS_SCREEN')
       })
-      .catch(err => {
+      .catch((err) => {
         messageHandler.danger(err.message)
       })
   }

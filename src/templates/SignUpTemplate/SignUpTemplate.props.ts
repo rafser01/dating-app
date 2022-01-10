@@ -6,6 +6,7 @@ export type SignUpTemplateProps = {
   onNextPress?: () => void
   title?: string
   subtext?: string
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   icon?: any
   loading?: boolean
   closeIcon?: boolean

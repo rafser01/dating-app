@@ -18,6 +18,8 @@ const PremiumPromptModal = () => {
   const [premiumModal, setPremiumModal] = useState<boolean>(false)
   const [showTab, setShowTab] = useState<boolean>(true)
 
+  console.log(isPremium)
+
   useEffect(() => {
     if (interestedUsers.length === 0) {
       getInterestedUsers()

@@ -2,7 +2,9 @@ import styled from 'styled-components/native'
 import { Colors, isColor } from '../../theme'
 import { IconButton } from 'react-native-paper'
 
-export const RoundButtonContainer = styled.TouchableOpacity<{ backgroundColor: Colors | string }>`
+export const RoundButtonContainer = styled.TouchableOpacity<{
+  backgroundColor: Colors | string
+}>`
   background-color: ${({ backgroundColor, theme }) =>
     isColor(backgroundColor) ? theme.colors[backgroundColor] : backgroundColor};
   display: flex;

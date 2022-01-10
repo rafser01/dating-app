@@ -31,7 +31,8 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const [memberMatched, setMemberMatched] = useState<ConversationMember>()
 
   useEffect(() => {
-    (async () => {
+    // eslint-disable-next-line @typescript-eslint/no-extra-semi
+    ;(async () => {
       Amplitude.logEventAsync(AMPLITUDE_MATCH_EVENT)
       await getConversations()
     })()

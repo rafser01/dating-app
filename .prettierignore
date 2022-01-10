@@ -1,2 +1,9 @@
 storybook-static/
 lib/
+
+# Ignore artifacts:
+build
+coverage
+
+# Ignore all HTML files:
+*.html

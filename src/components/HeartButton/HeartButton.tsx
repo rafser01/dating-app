@@ -1,11 +1,5 @@
 import React, { useState } from 'react'
-import {
-  View,
-  StyleSheet,
-  Animated,
-  TouchableOpacity,
-  TouchableOpacityProps,
-} from 'react-native'
+import { View, StyleSheet, Animated } from 'react-native'
 import {
   HeartContainer,
   HeartLeftSide,

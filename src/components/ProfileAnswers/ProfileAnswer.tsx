@@ -10,7 +10,6 @@ import {
 } from './ProfileAnswers.styled'
 
 import { ProfileAnswersQuote } from './ProfileAnswers.props'
-import { IconButton } from 'react-native-paper'
 import { theme } from '../../theme'
 import XIcon from '../../assets/icons/x-icon.png'
 import { Pressable } from 'react-native'
@@ -20,31 +19,37 @@ type Props = {
   onRemoveAnswer: (orderIndex: number) => void
   onAddAnswer: (orderIndex: number) => void
   quote: ProfileAnswersQuote
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   setShowModal: any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   mode: any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   setMode: any
 }
 
 const ProfileAnswer = ({
-  onRemoveAnswer,
+  // onRemoveAnswer,
   onAddAnswer,
   quote,
   setShowModal,
-  mode,
+  // mode,
   setMode,
 }: Props) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   const isValid = quote && quote.prompt && quote.prompt.text !== ''
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const optionArray1: any = ['Add', 'Cancel']
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const optionArray2: any = ['Replace', 'Cancel']
 
   const showActionSheet = () => {
     actionSheet?.current.show()
   }
 
-  const onRemovePromptPressed = () => {
-    onRemoveAnswer(quote.order_index)
-  }
+  // const onRemovePromptPressed = () => {
+  //   onRemoveAnswer(quote.order_index)
+  // }
 
   const onPromptPressed = () => {
     if (!isValid) {
@@ -116,7 +121,7 @@ const ProfileAnswer = ({
           options={!isValid ? optionArray1 : optionArray2}
           cancelButtonIndex={1}
           tintColor="#000"
-          onPress={index => {
+          onPress={(index) => {
             if (index === 0) {
               onPromptPressed()
             } else {

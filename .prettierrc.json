@@ -5,6 +5,5 @@
   "singleQuote": true,
   "jsxSingleQuote": false,
   "bracketSpacing": true,
-  "jsxBracketSameLine": true,
-  "arrowParens": avoid
+  "jsxBracketSameLine": true
 }

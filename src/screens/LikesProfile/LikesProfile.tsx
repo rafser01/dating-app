@@ -27,7 +27,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   const handleAction = async (isLike: boolean) => {
     const interestedList = [...interestedUsers]
     const newList = interestedList.filter(
-      interestedUser => interestedUser.id !== user.id
+      (interestedUser) => interestedUser.id !== user.id
     )
     await upsertGrade({
       recipient_user_id: user.id,
@@ -52,7 +52,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
           updateInterestedUser(newList)
         }
       })
-      .catch(err => {
+      .catch((err) => {
         if (err.status === 400) {
           navigation.navigate('OUT_OF_LIKES_SCREEN')
         } else {

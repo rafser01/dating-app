@@ -98,7 +98,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
   const getUserProfile = async (id: string) => {
     try {
       const user = await getUserProfileRequest(id)
-      setUsersProfiles(users => ({ ...users, [id]: user }))
+      setUsersProfiles((users) => ({ ...users, [id]: user }))
       const image = user.images.length > 0 ? user.images[0] : null
       if (image) await Image.prefetch(image.url)
       return user
@@ -114,7 +114,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
     await getUserLocationRequest({
       lat: location.coords.latitude.toString(),
       lng: location.coords.longitude.toString(),
-    }).then(async result => {
+    }).then(async (result) => {
       let params: UserUpdateRequest = {
         longitude: location?.coords.longitude.toString(),
         latitude: location?.coords.latitude.toString(),
@@ -161,7 +161,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
   }
 
   const getUserLocation = async (location: GetUserLocationRequest) => {
-    await getUserLocationRequest(location).then(async result => {
+    await getUserLocationRequest(location).then(async (result) => {
       if (result.length > 0) {
         setUserLocation(result[0].name)
       }

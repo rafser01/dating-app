@@ -1,8 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { View } from 'react-native'
 import ProgressBar from '../../components/ProgressBar'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { useAuthContext } from '../../contexts/auth'
 import { useUserContext } from '../../contexts/user/user.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
@@ -15,7 +13,7 @@ import {
 } from './SignUpGoToMass.styled'
 
 const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
-  const [disabled, setDisabled] = useState(false)
+  const [disabled] = useState(false)
   const [selectedGoToMass, setSelectedGoToMass] = useState<
     | 'DAILY'
     | 'WEEKLY'

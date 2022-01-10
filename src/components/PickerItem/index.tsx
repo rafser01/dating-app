@@ -15,7 +15,7 @@ const PickerItem = ({ gradYear, setGradYear }: PropsType) => {
         width: '80%',
         height: '80%',
       }}
-      onValueChange={itemValue => setGradYear(itemValue)}>
+      onValueChange={(itemValue) => setGradYear(itemValue)}>
       <Picker.Item label="1980" value="1980" />
       <Picker.Item label="1981" value="1981" />
       <Picker.Item label="1982" value="1982" />

@@ -45,11 +45,11 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
 
   const handleGetCode = () => {
     createOTP(phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, ''))
-      .then(res => {
+      .then((res) => {
         logger.info('OTP', res.otp)
         setRequestIdCode(res.request_id)
       })
-      .catch(err => {
+      .catch((err) => {
         messageHandler.danger(err.message, false)
       })
   }
@@ -97,7 +97,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             navigation.navigate('SIGN_UP_EMAIL_SCREEN')
           }
         })
-        .catch(err => {
+        .catch((err) => {
           messageHandler.danger(err.message, false)
         })
     }
@@ -120,7 +120,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         cancelButtonIndex,
         destructiveButtonIndex,
       },
-      buttonIndex => {
+      (buttonIndex) => {
         switch (buttonIndex) {
           case 0:
             handleGetCode()

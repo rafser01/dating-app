@@ -5,8 +5,14 @@ import { UserPreference } from '../../models/user-preference.model'
 
 import { User } from '../../models/user.model'
 import { GetUserLocationRequest } from '../../api/map'
-import { UserPremium, UserPremiumResponse } from '../../models/user-premium.model'
-import { CreatePaymentIntent, CreatePaymentIntentResponse } from '../../api/payments'
+import {
+  UserPremium,
+  UserPremiumResponse,
+} from '../../models/user-premium.model'
+import {
+  CreatePaymentIntent,
+  CreatePaymentIntentResponse,
+} from '../../api/payments'
 
 export type UserContextType = {
   usersProfiles: Record<string, UserProfileResponse>
@@ -16,7 +22,9 @@ export type UserContextType = {
   userPremium?: UserPremium
   userPaymentIntent?: CreatePaymentIntentResponse
   getUserPremium: () => Promise<UserPremiumResponse>
-  getUserPaymentIntent: (intent: CreatePaymentIntent) => Promise<CreatePaymentIntentResponse>
+  getUserPaymentIntent: (
+    intent: CreatePaymentIntent
+  ) => Promise<CreatePaymentIntentResponse>
   updateUserPremium: (premium: UserPremium) => void
   setShowModal: (show: boolean) => void
   updateUserProfile: (user: UserUpdateRequest) => Promise<User>

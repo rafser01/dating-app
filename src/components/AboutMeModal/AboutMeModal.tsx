@@ -67,18 +67,19 @@ const AboutMeModal = () => {
       await updateUserProfile({
         about: aboutMe,
       })
-        .then(user => {
+        .then((user) => {
           if (user?.about) {
             setIsValid(true)
           }
         })
-        .catch(err => {
+        .catch((err) => {
           messageHandler.danger(err.message)
         })
     }
     setShowModal(false)
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   const optionArray = ['Update', 'Cancel']
 
@@ -98,7 +99,7 @@ const AboutMeModal = () => {
         options={optionArray}
         cancelButtonIndex={1}
         tintColor="#000"
-        onPress={index => {
+        onPress={(index) => {
           if (index === 0) {
             onUpdateAboutMe()
           } else {
@@ -129,7 +130,7 @@ const AboutMeModal = () => {
           behavior="height"
           keyboardVerticalOffset={manualKeyboardOffset()}>
           <TextInput
-            value={aboutMe}
+            value={aboutMe || ''}
             multiline={true}
             placeholder="Enter your about me..."
             textAlignVertical="top"

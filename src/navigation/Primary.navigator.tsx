@@ -13,7 +13,6 @@ import { useState } from 'react'
 import { useRouteContext } from '../contexts/route'
 import { useUserContext } from '../contexts/user'
 import { SCREEN_HEIGHT } from '../constants/layout'
-import { useSendbirdContext } from '../contexts/senbird'
 import { useConversationContext } from '../contexts/conversation'
 import { useRoute } from '@react-navigation/native'
 import { getFocusedRouteNameFromRoute } from '@react-navigation/native'
@@ -72,7 +71,8 @@ export const PrimaryNavigator = () => {
       getInterestedUsers()
     }
     if (conversations.length === 0) {
-      (async () => {
+      // eslint-disable-next-line @typescript-eslint/no-extra-semi
+      ;(async () => {
         await getConversations()
       })()
     }
@@ -81,7 +81,7 @@ export const PrimaryNavigator = () => {
       let unreadMessages = 0
       conversations
       conversations.map(
-        conversation => (
+        (conversation) => (
           (unreadMgsCount = conversation?.unread_message_count),
           (unreadMessages += unreadMgsCount),
           setTotalUnread(unreadMessages)
@@ -99,18 +99,18 @@ export const PrimaryNavigator = () => {
         return
       }
     }
-    const routeState = route?.state?.routes
-    const findMessageRoute = routeState?.map(item => {
-      if (item?.name === 'MATCHES_NAVIGATOR') {
-        const newRouteToFind = item?.state?.routes
-        const findNewRoute = newRouteToFind?.map(item => {
-          if (item?.name === 'MESSAGES_NAVIGATOR') {
-            // console.log('Routes: ', item?.name)
-            setShowTab(false)
-          }
-        })
-      }
-    })
+    // const routeState = route?.state?.routes
+    // const findMessageRoute = routeState?.map(item => {
+    //   if (item?.name === 'MATCHES_NAVIGATOR') {
+    //     const newRouteToFind = item?.state?.routes
+    //     const findNewRoute = newRouteToFind?.map(item => {
+    //       if (item?.name === 'MESSAGES_NAVIGATOR') {
+    //         // console.log('Routes: ', item?.name)
+    //         setShowTab(false)
+    //       }
+    //     })
+    //   }
+    // })
   }, [route])
 
   useEffect(() => {

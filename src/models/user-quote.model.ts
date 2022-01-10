@@ -1,4 +1,4 @@
-import { Prompt } from "./prompt.model";
+import { Prompt } from './prompt.model'
 
 export type UserQuote = {
   id: string

@@ -1,4 +1,3 @@
-
 import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
 import { LikesParamList } from '../../navigation/Likes.navigator'
 
