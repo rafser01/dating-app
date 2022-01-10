@@ -8,7 +8,7 @@ import {
   LandingPolicy,
   LandingLogoContainer,
 } from './Loading.styled'
-import LandingLogo from '../../assets/images/gather-logo.png'
+import LandingLogo from '../../assets/images/gather.png'
 import { LandingProps } from './Landing.props'
 import Button from '../../components/Button'
 import WebViewModal from '../../components/WebViewModal'
@@ -58,8 +58,8 @@ const LandingScreen = ({ navigation }: LandingProps) => {
         <LandingLogoContainer>
           <Image
             style={{
-              width: 81,
-              height: 89,
+              width: 100,
+              height: 109,
               resizeMode: 'contain',
               alignSelf: 'center',
             }}
@@ -109,6 +109,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             onPress={() =>
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN', { login: true })
             }
+            style={{ borderWidth: 2, borderColor: 'white' }}
             mt={10}>
             Sign in
           </Button>

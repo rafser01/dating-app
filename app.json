@@ -3,7 +3,7 @@
     "name": "Gather",
     "slug": "gather",
     "scheme": "gather",
-    "version": "2.4.7",
+    "version": "2.4.8",
     "platforms": ["ios", "android"],
     "sdkVersion": "41.0.0",
     "orientation": "portrait",

@@ -13,3 +13,5 @@ export const env: Environment = {
   API_URL: API_URL ? API_URL : __DEV__ ? 'https://gatherapp-staging.herokuapp.com/' : 'https://gatherapp-prod.herokuapp.com/',
   TARGET_NAME: __DEV__ ? 'dev' : 'production',
 }
+
+// console.log(env)
