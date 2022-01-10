@@ -41,7 +41,7 @@ const SignUpProfileAnswersScreen = ({
 
   const handleNext = async () => {
     await updateUserProfile({
-      // pending_signup_step: 'SIGN_UP_WELCOME_SCREEN',
+      pending_signup_step: 'SIGN_UP_WELCOME_SCREEN',
     }).then(async () => {
       setInCompletedSession('SIGN_UP_WELCOME_SCREEN')
       navigation.navigate('SIGN_UP_WELCOME_SCREEN')

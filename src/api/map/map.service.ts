@@ -1,4 +1,4 @@
-import { GOOGLE_MAPS_KEY, GOOGLE_MAPS_FAKE_LOCATION } from '@env'
+import { GOOGLE_MAPS_KEY } from '@env'
 
 import { GetUserLocationRequest, GetUserLocationResponse } from '.'
 import { axios } from '../axios'
@@ -19,13 +19,6 @@ class MapService {
         'ERROR: from https://maps.googleapis.com: ',
         res.data?.error_message
       )
-      if (GOOGLE_MAPS_FAKE_LOCATION) {
-        return [
-          {
-            name: GOOGLE_MAPS_FAKE_LOCATION,
-          },
-        ]
-      }
     }
     return res.data.results
   }

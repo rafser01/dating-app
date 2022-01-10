@@ -1,13 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
-import Text from '../../components/Text'
-import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
-import { useAuthContext } from '../../contexts/auth/auth.context'
-import SignUpTemplate from '../../templates/SignUpTemplate'
 import { TouchableOpacity, StyleSheet, View, Platform } from 'react-native'
-import { logger } from '../../utils/logger'
-import { SignUpOTPProps } from './SignUpOTP.props'
-import { palette } from '../../theme'
 import { useActionSheet } from '@expo/react-native-action-sheet'
 import {
   CodeField,
@@ -15,16 +8,23 @@ import {
   useBlurOnFulfill,
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field'
+
+import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
+import { SCREEN_HEIGHT } from '../../constants/layout'
+import Text from '../../components/Text'
+import { useAuthContext } from '../../contexts/auth/auth.context'
+import SignUpTemplate from '../../templates/SignUpTemplate'
+import { logger } from '../../utils/logger'
+import { palette } from '../../theme'
 import messageHandler from '../../utils/message-handler'
 import ShieldIcon from '../../assets/icons/ShieldIcon.png'
-import { SCREEN_HEIGHT } from '../../constants/layout'
-import { useUserContext } from '../../contexts/user'
+
+import { SignUpOTPProps } from './SignUpOTP.props'
 
 const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const { showActionSheetWithOptions } = useActionSheet()
-  const { userProfileCompleted, updateUserProfile } = useUserContext()
   const { phone, requestId } = route.params
   const [code, setCode] = useState('')
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
@@ -36,70 +36,70 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const {
     setIsLoggedIn,
     setInCompletedSession,
-    user,
     createOTP,
     registerUserOrLogin,
     loadingOTP,
     loadingLogIn,
   } = useAuthContext()
 
-  const handleGetCode = () => {
-    createOTP(phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, ''))
-      .then((res) => {
-        logger.info('OTP', res.otp)
-        setRequestIdCode(res.request_id)
-      })
-      .catch((err) => {
-        messageHandler.danger(err.message, false)
-      })
+  const handleGetCode = async () => {
+    try {
+      const response = await createOTP(
+        phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, '')
+      )
+      logger.info('OTP', response.otp)
+      setRequestIdCode(response.request_id)
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (err: any) {
+      console.error(err)
+      messageHandler.danger(err?.message, false)
+    }
   }
 
   const handleConfirmOTP = async () => {
     if (code) {
-      await registerUserOrLogin({
-        requestId: requestIdCode,
-        otp: code,
-      })
-        .then(async () => {
-          if (route.params.login) {
-            console.log(`user`, user)
-            if (!user) {
+      try {
+        const response = await registerUserOrLogin({
+          requestId: requestIdCode,
+          otp: code,
+        })
+        if (route.params.login) {
+          // signin process
+          if (response.profile_completed) {
+            // completed signup
+            setInCompletedSession(null)
+            setIsLoggedIn(true)
+          } else {
+            // not completed signup
+            if (response.pending_signup_step) {
+              setInCompletedSession(response.pending_signup_step)
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              navigation.navigate(response.pending_signup_step as any)
+              return
+            } else {
               setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
               navigation.navigate('SIGN_UP_EMAIL_SCREEN')
               return
             }
-            if (user && user.profile_completed === false) {
-              if (!userProfileCompleted) {
-                if (user && user.pending_signup_step) {
-                  setInCompletedSession(user.pending_signup_step)
-                  navigation.navigate(user.pending_signup_step)
-                  return
-                } else {
-                  await updateUserProfile({
-                    pending_signup_step: 'SIGN_UP_EMAIL_SCREEN',
-                  })
-                  setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
-                  navigation.navigate('SIGN_UP_EMAIL_SCREEN')
-                  return
-                }
-              } else {
-                setInCompletedSession(null)
-                setIsLoggedIn(true)
-                return
-              }
-            } else {
-              setInCompletedSession(null)
-              setIsLoggedIn(true)
-              return
-            }
+          }
+        } else {
+          // signup process
+          if (response.pending_signup_step) {
+            setInCompletedSession(response.pending_signup_step)
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            navigation.navigate(response.pending_signup_step as any)
+            return
           } else {
             setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
             navigation.navigate('SIGN_UP_EMAIL_SCREEN')
+            return
           }
-        })
-        .catch((err) => {
-          messageHandler.danger(err.message, false)
-        })
+        }
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      } catch (err: any) {
+        console.error(err)
+        messageHandler.danger(err?.message, false)
+      }
     }
   }
 

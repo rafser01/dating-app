@@ -38,6 +38,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
     const enabledRegion = () => {
       const is_enabled =
         user &&
+        !user.is_fake_user &&
         ['Washington, DC', 'Washington', 'DC'].includes(user?.location || '')
       if (is_enabled) {
         setIsValidRegion(true)

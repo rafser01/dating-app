@@ -53,4 +53,5 @@ export type User = {
   premium?: null | boolean
   tutorial_watched?: null | boolean
   go_to_mass?: null | string
+  is_fake_user?: null | boolean
 }
