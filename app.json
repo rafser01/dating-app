@@ -65,8 +65,7 @@
           ],
           "category": ["BROWSABLE", "DEFAULT"]
         }
-      ],
-      "foregroundImage": "./assets/icon.png"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
