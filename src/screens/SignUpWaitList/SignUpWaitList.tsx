@@ -13,22 +13,28 @@ import {
 } from './SignUpWaitList.styled'
 import countdownImage from '../../assets/images/countdown.png'
 import { useAuthContext } from '../../contexts/auth'
-import { Share } from 'react-native'
+import { Platform, Share } from 'react-native'
 import messageHandler from '../../utils/message-handler'
 
 const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
   const { user } = useAuthContext()
-  // const { setInCompletedSession } = useAuthContext()
-  const [locationUsers] = useState(0)
+  const { setInCompletedSession } = useAuthContext()
+  const [locationUsers, setLocationUsers] = useState(0)
   const location = user?.location
   const requiredNoOfUsers = 1000
+  const downloadUrl =
+    Platform.OS === 'ios'
+      ? 'https://apps.apple.com/us/app/koin-catholic-groups-event/id1489387099'
+      : 'https://play.google.com/store/apps/details?id=com.bauhauslabs.koin&hl=en_SG'
+  const message =
+    'Easily connect with Catholics like yourself and develop meaningful relationships'
+  const subject = 'Join the Gather: Catholic relationships'
 
   useEffect(() => {
     const getTotalLocalUsers = async () => {
-      //TODO: Ensure to get the endpoint to fetch all users in the DB to get .
-      // const totalUsersSignedup = await fetch(`${process.env.API_URI}/users`).then(res => res.json)
-      // const totalLocalUsers = totalUsersSignedup.filter()
-      // setLocationUsers(totalUsersSignedup?.length)
+      //TODO: Ensure to get the endpoint to fetch all users in the DB to get the no of users in that location.
+      //Keeping this as zero since we are postponing waitlist.
+      setLocationUsers(0)
     }
     getTotalLocalUsers()
   }, [user?.location])
@@ -40,16 +46,25 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
   // }
 
   const handleShareApp = async () => {
-    // share app to other users
+    setInCompletedSession('SIGN_UP_WAITLIST_SCREEN')
     try {
-      const result = await Share.share({
-        message:
-          'Gather | easily connect with Catholics like yourself and develop meaningful relationships. Download gather now at: lets.comegather.app',
-      })
+      const messageAndUrl = subject
+        .concat('\n\n')
+        .concat(message)
+        .concat('\n\n')
+        .concat(downloadUrl)
+      const result = await Share.share(
+        {
+          message: messageAndUrl,
+          title: 'Join the Gather: Catholic relationships',
+          url: 'https://photos.angel.co/startups/i/8337561-4e6557acde8d2bee9bb554fe56e04f38-medium_jpg.jpg?buster=1638848564',
+        },
+        {
+          subject: subject,
+        }
+      )
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
-          // eslint-disable-next-line @typescript-eslint/no-extra-semi
-          ;('Download gather now at: lets.comegather.app')
           // shared with activity type of result.activityType
         } else {
           // shared

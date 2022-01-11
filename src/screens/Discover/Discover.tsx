@@ -282,8 +282,8 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
           {user && user.match_mode && (
             <TimeoutModal
               icon={user.match_mode === 'FRIENDS' ? ClapIcon : HeartIcon}
-              width={user.match_mode === 'FRIENDS' ? 60 : 77}
-              height={70}
+              width={user.match_mode === 'FRIENDS' ? 70 : 87}
+              height={80}
               ms={500}
               visible={likeModalVisible}
               onClose={() => setLikeModalVisible(false)}
