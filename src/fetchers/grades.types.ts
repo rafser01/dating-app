@@ -1,0 +1,19 @@
+import { TUser } from './users.types'
+
+export type TUpsertGradeRequest = {
+  recipient_user_id: string
+  liked: boolean
+  reported?: boolean
+}
+
+export type TUpsertGradeResponse = {
+  id: string
+  recipient_user_id: string
+  user_id: string
+  liked: boolean
+  reported?: boolean
+  created_at: string
+  channel_id: string
+  matched_user?: TUser
+  msg?: string
+}

@@ -1,7 +1,10 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { Keyboard, Text } from 'react-native'
+import { useMutation } from 'react-query'
 
+import { updateUserProfile } from '../../fetchers/users'
+import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpEmailProps } from './SignUpEmail.props'
 import Input from '../../components/Input'
@@ -11,22 +14,34 @@ import {
   SignUpSkipText,
   SignUpTemplateSubText,
 } from './SignUpEmail.styled'
-import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
-import { useAuthContext } from '../../contexts/auth'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
-  const [isValid, setIsValid] = useState<boolean>(false)
-  const { updateUserProfile, loadingUpdateUser } = useUserContext()
   const [inputPadding, setInputPadding] = useState(0)
-  const { setInCompletedSession } = useAuthContext()
 
-  useEffect(() => {
-    if (email && email !== '') {
-      setIsValid(true)
+  const {
+    mutate: mutateUpdateUserProfile,
+    isLoading: loadingUpdateUserProfile,
+  } = useMutation(
+    (body: TUserUpdateRequest) =>
+      updateUserProfile({
+        ...body,
+        pending_signup_step: 'SIGN_UP_LOCATION_SCREEN',
+      }),
+    {
+      onSuccess: (response: TUser) => {
+        navigation.navigate(
+          response.pending_signup_step || 'SIGN_UP_LOCATION_SCREEN',
+          { from: 'auth' }
+        )
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
     }
-  }, [email])
+  )
 
   useEffect(() => {
     const showSubscription = Keyboard.addListener('keyboardWillShow', (evt) => {
@@ -42,40 +57,28 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
     }
   }, [])
 
-  const handleNextPress = () => {
+  const handleNextPress = async () => {
     if (!email || email === '') {
       return
     }
-
-    console.log({ email })
-    updateUserProfile({
-      email: email,
-    })
-      .then(() => {
-        setInCompletedSession('SIGN_UP_LOCATION_SCREEN')
-        navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'auth' })
-      })
-      .catch((err) => {
-        messageHandler.danger(err.message)
-      })
+    await mutateUpdateUserProfile({ email })
   }
 
-  const handleSkipPress = () => {
-    setInCompletedSession('SIGN_UP_LOCATION_SCREEN')
-    navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'auth' })
+  const handleSkipPress = async () => {
+    await mutateUpdateUserProfile({})
   }
 
   return (
     <SignUpTemplate
       title="What's your email?"
       disabled={email.trim().length < 3}
-      loading={loadingUpdateUser}
+      loading={loadingUpdateUserProfile}
       onNextPress={handleNextPress}>
       <SignUpTemplateSubText>
         {`We use this to recover your account if can't log in.`}
       </SignUpTemplateSubText>
       <SignUpEmailContainer>
-        {!isValid && email === '' && (
+        {(!email || email === '') && (
           <Text
             style={{
               position: 'absolute',
@@ -91,6 +94,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
           textContentType="emailAddress"
           value={email}
           onChangeText={setEmail}
+          autoCapitalize="none"
           style={{ flex: 1, fontSize: 28 }}
           autoFocus
         />
@@ -100,7 +104,8 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
         style={{
           bottom: inputPadding,
         }}>
-        <SignUpSkipText style={{ color: !isValid ? 'gray' : 'black' }}>
+        <SignUpSkipText
+          style={{ color: email && email !== '' ? 'black' : 'gray' }}>
           Skip
         </SignUpSkipText>
       </SignUpSkipContainer>

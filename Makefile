@@ -1,8 +1,3 @@
-.PHONY: clean
-clean:
-	rm -rf node_modules
-	rm -rf coverage
-
 .PHONY: start
 start:
 	yarn run start
@@ -15,10 +10,6 @@ lint:
 # .PHONY: test
 # test:
 # 	yarn run test --coverage --watchAll=false
-
-.PHONY: remove_cache
-remove_cache:
-	rm -rf node_modules/.cache
 
 .PHONY: build
 build:

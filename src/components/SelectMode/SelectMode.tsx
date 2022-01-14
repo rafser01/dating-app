@@ -27,6 +27,10 @@ const SelectMode = ({
   const isDate = mode === 'DATE'
 
   useEffect(() => {
+    if (value) setMode(value)
+  }, [value])
+
+  useEffect(() => {
     if (mode && onChange) onChange(mode)
   }, [mode])
 

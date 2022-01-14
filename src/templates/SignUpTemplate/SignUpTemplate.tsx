@@ -2,20 +2,23 @@ import { useNavigation } from '@react-navigation/native'
 import React from 'react'
 import { useState } from 'react'
 import { useEffect } from 'react'
-import { Keyboard, View, Image } from 'react-native'
+import { Keyboard } from 'react-native'
 import { ActivityIndicator, IconButton } from 'react-native-paper'
+
 import { palette } from '../../theme/palette'
+
 import { SignUpTemplateProps } from './SignUpTemplate.props'
 import {
   SignUpTemplateContainer,
   SignUpTemplateKeyboard,
   SignUpTemplateContent,
+  SignUpTemplateView,
+  SignUpTemplateImage,
   SignUpTemplateIcon,
   SignUpTemplateTitle,
   SignUpTemplateSubText,
   SignUpTemplateCloseIcon,
 } from './SignUpTemplate.styled'
-import { SCREEN_HEIGHT } from '../../constants/layout'
 
 const SignUpTemplate = ({
   children,
@@ -49,18 +52,9 @@ const SignUpTemplate = ({
       <SignUpTemplateKeyboard behavior="height">
         <SignUpTemplateContent>
           {closeIcon && <SignUpTemplateCloseIcon onPress={navigation.goBack} />}
-          <View
-            style={{
-              position: 'absolute',
-              marginTop: SCREEN_HEIGHT * 0.09,
-              paddingLeft: 20,
-            }}>
-            <Image
-              source={icon}
-              resizeMode="contain"
-              style={{ width: 40, height: 40 }}
-            />
-          </View>
+          <SignUpTemplateView>
+            <SignUpTemplateImage source={icon} resizeMode="contain" />
+          </SignUpTemplateView>
           <SignUpTemplateTitle>{title}</SignUpTemplateTitle>
           {children}
           <SignUpTemplateSubText>{subtext}</SignUpTemplateSubText>

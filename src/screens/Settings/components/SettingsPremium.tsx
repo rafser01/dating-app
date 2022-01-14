@@ -85,7 +85,7 @@ const SettingsPremium = ({ onCancel }: SettingsPremiumProps) => {
   }
 
   useEffect(() => {
-    console.log({ amount })
+    // console.log({ amount })
   }, [amount])
 
   const selectPlan = (plan: number) => {

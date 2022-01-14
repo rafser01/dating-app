@@ -36,6 +36,17 @@ export const SignUpTemplateContent = styled.View`
   margin-left: ${() => (IS_BIG_SCREEN ? 5 : 0)}%;
 `
 
+export const SignUpTemplateView = styled.View`
+  position: absolute;
+  margin-top: ${SCREEN_HEIGHT * 0.09}px;
+  padding-left: 20px;
+`
+
+export const SignUpTemplateImage = styled.Image`
+  width: 40px;
+  height: 40px;
+`
+
 export const SignUpTemplateTitle = styled(Text)`
   margin-top: ${SCREEN_HEIGHT * 0.1}px;
   margin-bottom: ${() => (IS_BIG_SCREEN ? 8 : 4)}%;

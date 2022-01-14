@@ -1,8 +1,18 @@
 import React from 'react'
 import { useState } from 'react'
+import { useMutation, useQuery } from 'react-query'
+import * as Location from 'expo-location'
+
+import useOnceCall from '../../hooks/use-one-call/use-one-call'
+import { updateUserProfile, getMe } from '../../fetchers/users'
+import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
+import { getLocationName } from '../../fetchers/locations'
+import {
+  TGetUserLocationRequest,
+  TGetUserLocationResponse,
+} from '../../fetchers/locations.types'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpLocationProps } from './SignUpLocation.props'
-import { useEffect } from 'react'
 import {
   SignUpLocationContainer,
   SignUpLocationError,
@@ -11,86 +21,137 @@ import {
   SignUpLocationText,
 } from './SignUpLocation.styled'
 import { PermissionHandler } from '../../utils/permission-handler'
-import { useUserContext } from '../../contexts/user/user.context'
 import { ActivityIndicator } from 'react-native'
 import { palette } from '../../theme'
-import { useAuthContext } from '../../contexts/auth'
+import messageHandler from '../../utils/message-handler'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
-  const from = route.params ? route.params.from : 'auth'
-  const [loading, setLoading] = useState<boolean>(false)
-  const { setInCompletedSession } = useAuthContext()
-  const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(false)
-  const { updateUserLocation, loadingUpdateUser, userLocation } =
-    useUserContext()
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [location, setLocation] = useState<any | null>(null)
+  const [enabledLocation, setEnabledLocation] = useState<boolean>(false)
 
-  useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-extra-semi
-    ;(async () => {
-      if (from === 'settings') {
-        const permission = await PermissionHandler.requestLocationPermission()
-        setIsLocationEnabled(permission)
+  const from = route.params ? route.params.from : 'auth'
+
+  const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
+    ['Me'],
+    () => getMe()
+  )
+
+  const {
+    mutate: mutateUpdateUserProfile,
+    isLoading: loadingUpdateUserProfile,
+  } = useMutation(
+    (body: TUserUpdateRequest) =>
+      updateUserProfile({
+        ...body,
+        pending_signup_step: 'SIGN_UP_NOTIFICATION_SCREEN',
+      }),
+    {
+      onSuccess: (response: TUser) => {
+        if (from === 'auth') {
+          navigation.navigate(
+            response.pending_signup_step || 'SIGN_UP_NOTIFICATION_SCREEN'
+          )
+        }
+        if (from === 'settings') {
+          navigation.goBack()
+        }
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
+
+  const { mutate: mutateGetLocationName, isLoading: loadingGetLocationName } =
+    useMutation(
+      (location: TGetUserLocationRequest) => getLocationName(location),
+      {
+        onSuccess: (
+          response: TGetUserLocationResponse | undefined,
+          variables: TGetUserLocationRequest
+        ) => {
+          if (response) {
+            setLocation({
+              location: response.name,
+              latitude: variables.lat,
+              longitude: variables.lng,
+            })
+            setEnabledLocation(true)
+          }
+        },
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        onError: (err: any) => {
+          messageHandler.danger(JSON.stringify(err.response.data), false)
+        },
       }
-    })()
-  }, [from])
+    )
+
+  useOnceCall(async () => {
+    if (user?.location) {
+      setLocation({
+        location: user?.location,
+        latitude: user?.latitude,
+        longitude: user?.longitude,
+      })
+      setEnabledLocation(true)
+    }
+  }, !!user)
 
   const handleUserLocation = async () => {
-    setLoading(true)
-    const permission = await PermissionHandler.requestLocationPermission()
-    setIsLocationEnabled(permission)
-    if (permission) {
-      await updateUserLocation(true)
+    if (
+      enabledLocation ||
+      (await PermissionHandler.requestLocationPermission())
+    ) {
+      const location = await Location.getCurrentPositionAsync({
+        accuracy: Location.Accuracy.High,
+      })
+      await mutateGetLocationName({
+        lat: location.coords.latitude.toString(),
+        lng: location.coords.longitude.toString(),
+      })
     }
-    setLoading(false)
   }
 
   const nextStep = async () => {
-    if (isLocationEnabled && userLocation) {
-      if (from === 'auth') {
-        setInCompletedSession('SIGN_UP_NOTIFICATION_SCREEN')
-        navigation.navigate('SIGN_UP_NOTIFICATION_SCREEN')
-      }
-      if (from === 'settings') {
-        setIsLocationEnabled(false)
-        navigation.goBack()
-      }
-    }
+    await mutateUpdateUserProfile({ ...location })
   }
 
   return (
     <>
       <SignUpTemplate
         title={from === 'auth' ? 'Enable location' : 'Location'}
-        disabled={!isLocationEnabled || !userLocation || userLocation === ''}
+        disabled={!enabledLocation || !location}
         onNextPress={nextStep}
-        loading={loadingUpdateUser}>
+        loading={loadingUser || loadingUpdateUserProfile}>
         <SignUpLocationContainer>
-          {!isLocationEnabled && (
+          {!enabledLocation && (
             <SignUpLocationError>
               You&apos;ll need to enable your location in order to use Gather
             </SignUpLocationError>
           )}
 
-          {from === 'auth' && (
-            <SignUpLocationMapContainer>
-              <SignUpLocationMapButton onPress={handleUserLocation}>
-                {loading ? (
-                  <ActivityIndicator color={palette.background} />
-                ) : (
-                  `${isLocationEnabled ? 'Update' : 'Enable'} my location`
-                )}
-              </SignUpLocationMapButton>
-            </SignUpLocationMapContainer>
-          )}
+          <SignUpLocationMapContainer>
+            <SignUpLocationMapButton onPress={handleUserLocation}>
+              {loadingGetLocationName ? (
+                <ActivityIndicator color={palette.background} />
+              ) : (
+                `${
+                  enabledLocation && location ? 'Update' : 'Enable'
+                } my location`
+              )}
+            </SignUpLocationMapButton>
+          </SignUpLocationMapContainer>
 
-          {userLocation && (
+          {enabledLocation && location && (
             <SignUpLocationText
               style={{
                 marginTop: 15,
                 alignSelf: 'center',
                 alignItems: 'center',
               }}>
-              Current Location: {userLocation}
+              Current Location: {location.location}
             </SignUpLocationText>
           )}
         </SignUpLocationContainer>

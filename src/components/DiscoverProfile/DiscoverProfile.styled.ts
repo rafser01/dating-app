@@ -1,6 +1,9 @@
 import { View } from 'react-native'
 import styled from 'styled-components/native'
 import { Text } from '../../components'
+import { SCREEN_WIDTH } from '../../constants/layout'
+
+const ABOUT_FONT_SIZE = SCREEN_WIDTH * 0.0675
 
 export const DiscoverProfileUserName = styled(Text)`
   margin-top: 10px;
@@ -17,4 +20,10 @@ export const DiscoverProfileLikeCard = styled(View)`
   position: absolute;
   right: 5px;
   bottom: 25px;
+`
+
+export const DiscoverProfileAbout = styled(Text).attrs(() => ({
+  size: ABOUT_FONT_SIZE,
+}))`
+  line-height: ${ABOUT_FONT_SIZE}px;
 `

@@ -1,8 +1,10 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
+import { useMutation } from 'react-query'
+
+import { updateUserProfile } from '../../fetchers/users'
+import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import ProgressBar from '../../components/ProgressBar'
-import { useAuthContext } from '../../contexts/auth'
-import { useUserContext } from '../../contexts/user/user.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import messageHandler from '../../utils/message-handler'
 import { SignUpGoToMassProps } from './SignUpGoToMass.props'
@@ -22,9 +24,29 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
     | `I'M NOT PRACTICING`
     | `I'M NOT CATHOLIC`
   >()
-  const { updateUserProfile, loadingUpdateUser } = useUserContext()
   const [progress, setProgress] = useState(3)
-  const { setInCompletedSession } = useAuthContext()
+
+  const {
+    mutate: mutateUpdateUserProfile,
+    isLoading: loadingUpdateUserProfile,
+  } = useMutation(
+    (body: TUserUpdateRequest) =>
+      updateUserProfile({
+        ...body,
+        pending_signup_step: 'SIGN_UP_MODE_SCREEN',
+      }),
+    {
+      onSuccess: (response: TUser) => {
+        navigation.navigate(
+          response.pending_signup_step || 'SIGN_UP_MODE_SCREEN'
+        )
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
 
   useEffect(() => {
     if (selectedGoToMass && progress < 4) {
@@ -32,18 +54,10 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
     }
   }, [selectedGoToMass])
 
-  const handleGender = async () => {
-    await updateUserProfile({
-      pending_signup_step: 'SIGN_UP_MODE_SCREEN',
+  const handleNext = async () => {
+    await mutateUpdateUserProfile({
       go_to_mass: selectedGoToMass,
     })
-      .then(() => {
-        setInCompletedSession('SIGN_UP_MODE_SCREEN')
-        navigation.navigate('SIGN_UP_MODE_SCREEN')
-      })
-      .catch((err: { message: string }) => {
-        messageHandler.danger(err.message, false)
-      })
   }
 
   return (
@@ -51,8 +65,8 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
       <SignUpTemplate
         title="How often do you go to mass?"
         disabled={disabled || !selectedGoToMass}
-        loading={loadingUpdateUser}
-        onNextPress={handleGender}
+        loading={loadingUpdateUserProfile}
+        onNextPress={handleNext}
         closeIcon={false}>
         <UserGoToMassStepContainerButtons>
           <UserGoToMassStepButton

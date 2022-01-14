@@ -17,7 +17,7 @@ class UserQuoteService {
       const { data } = await axios.post(this.url, quote)
       return data.data
     } catch (err) {
-      console.log('errr2: ', err)
+      console.error(err)
       throw err
     }
   }

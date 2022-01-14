@@ -1,62 +1,94 @@
 import React, { useEffect } from 'react'
 import { useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
+
+import { updateUserProfile, getMe } from '../../fetchers/users'
+import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
+import { upsertUserQuote, getUserQuotes } from '../../fetchers/user_quotes'
+import {
+  TUpsertUserQuoteRequest,
+  TUserQuote,
+} from '../../fetchers/user_quotes.types'
 import ProfileAnswers from '../../components/ProfileAnswers'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpProfileAnswersProps } from './SignUpProfileAnswers.props'
 import { SignUpProfileAnswersContainer } from './SignUpProfileAnswers.styled'
 import { REQUIRED_ANSWERS_QUANTITY } from '../../constants/answer'
-import { UpsertUserQuoteRequest } from '../../api/user-quote'
-import { useUserQuoteContext } from '../../contexts/user-quote'
-// import { View } from 'react-native'
-// import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
-import { useAuthContext } from '../../contexts/auth'
-import { useUserContext } from '../../contexts/user'
+import messageHandler from '../../utils/message-handler'
+
 import ProgressBar from '../../components/ProgressBar'
 
 const SignUpProfileAnswersScreen = ({
   navigation,
 }: SignUpProfileAnswersProps) => {
-  const [disabled, setDisabled] = useState<boolean>(true)
-  const [quotes, setQuotes] = useState<UpsertUserQuoteRequest[]>([])
-  const { upsertUserQuotes, loadingUpsertUserQuotes } = useUserQuoteContext()
+  const queryClient = useQueryClient()
   const [progress, setProgress] = useState(6)
-  const { setInCompletedSession } = useAuthContext()
-  const { updateUserProfile } = useUserContext()
+
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+
+  const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
+    ['UserQuotes'],
+    () => getUserQuotes(user?.id)
+  )
+  const userQuotes = userQuotesData || []
+
+  const {
+    mutate: mutateUpdateUserProfile,
+    isLoading: loadingUpdateUserProfile,
+  } = useMutation(
+    (body: TUserUpdateRequest) =>
+      updateUserProfile({
+        ...body,
+        pending_signup_step: 'SIGN_UP_WELCOME_SCREEN',
+      }),
+    {
+      onSuccess: (response: TUser) => {
+        navigation.navigate(
+          response.pending_signup_step || 'SIGN_UP_WELCOME_SCREEN'
+        )
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
+
+  const { mutate: mutateUpsertUserQuote, isLoading: loadingUpsertUserQuote } =
+    useMutation((body: TUpsertUserQuoteRequest) => upsertUserQuote(body), {
+      onSuccess: async () => {
+        queryClient.invalidateQueries(['UserQuotes'])
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    })
 
   useEffect(() => {
-    if (quotes && progress < 7) {
+    if (userQuotes && progress < 7) {
       setProgress(progress + 1)
     }
-  }, [quotes])
-
-  useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-extra-semi
-    ;(async () => {
-      if (quotes.length === REQUIRED_ANSWERS_QUANTITY) {
-        await upsertUserQuotes(quotes)
-      }
-    })()
-    setDisabled(quotes.length === REQUIRED_ANSWERS_QUANTITY ? false : true)
-  }, [quotes])
+  }, [userQuotes])
 
   const handleNext = async () => {
-    await updateUserProfile({
-      pending_signup_step: 'SIGN_UP_WELCOME_SCREEN',
-    }).then(async () => {
-      setInCompletedSession('SIGN_UP_WELCOME_SCREEN')
-      navigation.navigate('SIGN_UP_WELCOME_SCREEN')
-    })
+    await mutateUpdateUserProfile({})
   }
 
   return (
     <>
       <SignUpTemplate
         title="Write your profile answers"
-        disabled={disabled}
-        loading={loadingUpsertUserQuotes}
+        disabled={userQuotes.length < REQUIRED_ANSWERS_QUANTITY}
+        loading={loadingUpsertUserQuote || loadingUpdateUserProfile}
         onNextPress={handleNext}>
         <SignUpProfileAnswersContainer>
-          <ProfileAnswers onUserQuotesChange={(quotes) => setQuotes(quotes)} />
+          <ProfileAnswers
+            answers={userQuotes}
+            onUserQuotesChange={async (quote: TUpsertUserQuoteRequest) => {
+              await mutateUpsertUserQuote(quote)
+            }}
+          />
         </SignUpProfileAnswersContainer>
       </SignUpTemplate>
 

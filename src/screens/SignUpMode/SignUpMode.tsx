@@ -1,12 +1,17 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { useAuthContext } from '../../contexts/auth/auth.context'
+import { useMutation } from 'react-query'
+import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
+
+import { updateUserProfile } from '../../fetchers/users'
+import {
+  TUserUpdateRequest,
+  TUser,
+  TMatchOption,
+} from '../../fetchers/users.types'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import { useUserContext } from '../../contexts/user'
-import { MatchOption } from '../../types/api/match-option'
 import messageHandler from '../../utils/message-handler'
 import SelectMode from '../../components/SelectMode'
-import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
 import { AuthParamList } from '../../navigation/Auth.navigator'
 import ProgressBar from '../../components/ProgressBar'
 
@@ -15,10 +20,30 @@ export interface SignUpGoToMassProps {
 }
 
 const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
-  const { updateUserProfile, loadingUpdateUser } = useUserContext()
-  const { setInCompletedSession } = useAuthContext()
-  const [option, setOption] = useState<MatchOption>()
+  const [option, setOption] = useState<TMatchOption>()
   const [progress, setProgress] = useState<number>(4)
+
+  const {
+    mutate: mutateUpdateUserProfile,
+    isLoading: loadingUpdateUserProfile,
+  } = useMutation(
+    (body: TUserUpdateRequest) =>
+      updateUserProfile({
+        ...body,
+        pending_signup_step: 'SIGN_UP_PHOTOS_SCREEN',
+      }),
+    {
+      onSuccess: (response: TUser) => {
+        navigation.navigate(
+          response.pending_signup_step || 'SIGN_UP_PHOTOS_SCREEN'
+        )
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
 
   useEffect(() => {
     if (option && progress < 5) {
@@ -26,27 +51,19 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
     }
   }, [option])
 
-  const handleLogin = async () => {
-    await updateUserProfile({
+  const handleNext = async () => {
+    await mutateUpdateUserProfile({
       match_mode: option,
-      pending_signup_step: 'SIGN_UP_PHOTOS_SCREEN',
     })
-      .then(() => {
-        setInCompletedSession('SIGN_UP_PHOTOS_SCREEN')
-        navigation.navigate('SIGN_UP_PHOTOS_SCREEN')
-      })
-      .catch((err) => {
-        messageHandler.danger(err.message)
-      })
   }
 
   return (
     <>
       <SignUpTemplate
         title="Pick a mode"
-        loading={loadingUpdateUser}
+        loading={loadingUpdateUserProfile}
         disabled={option === undefined}
-        onNextPress={handleLogin}>
+        onNextPress={handleNext}>
         <SelectMode onChange={setOption} />
       </SignUpTemplate>
 

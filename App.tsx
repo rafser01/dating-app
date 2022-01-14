@@ -1,6 +1,7 @@
 import './src/i18n'
 import 'react-native-gesture-handler'
 import React, { useRef, useState, RefObject } from 'react'
+import { QueryClient, QueryClientProvider } from 'react-query'
 import {
   SafeAreaProvider,
   initialWindowMetrics,
@@ -39,6 +40,8 @@ enableScreens()
 
 const canExit = (routeName: string) => exitRoutes.includes(routeName)
 
+const queryClient = new QueryClient()
+
 const App = () => {
   const navigationRef = useRef<NavigationContainerRef>(null)
   const [initialNavigationState] = useState()
@@ -51,36 +54,38 @@ const App = () => {
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <ActionSheetProvider>
-        <UserProvider>
-          <AuthProvider>
-            <PromptProvider>
-              <RouteProvider>
-                <RecommendationProvider>
-                  <SendbirdProvider>
-                    <ConversationProvider>
-                      <GradeProvider>
-                        <UserImageContext>
-                          <UserQuoteContext>
-                            <AppWrapper>
-                              <ThemeProvider>
-                                <PaperProvider theme={paperTheme}>
-                                  <RootNavigator
-                                    ref={navigationRef}
-                                    initialState={initialNavigationState}
-                                  />
-                                </PaperProvider>
-                              </ThemeProvider>
-                            </AppWrapper>
-                          </UserQuoteContext>
-                        </UserImageContext>
-                      </GradeProvider>
-                    </ConversationProvider>
-                  </SendbirdProvider>
-                </RecommendationProvider>
-              </RouteProvider>
-            </PromptProvider>
-          </AuthProvider>
-        </UserProvider>
+        <QueryClientProvider client={queryClient}>
+          <UserProvider>
+            <AuthProvider>
+              <PromptProvider>
+                <RouteProvider>
+                  <RecommendationProvider>
+                    <SendbirdProvider>
+                      <ConversationProvider>
+                        <GradeProvider>
+                          <UserImageContext>
+                            <UserQuoteContext>
+                              <AppWrapper>
+                                <ThemeProvider>
+                                  <PaperProvider theme={paperTheme}>
+                                    <RootNavigator
+                                      ref={navigationRef}
+                                      initialState={initialNavigationState}
+                                    />
+                                  </PaperProvider>
+                                </ThemeProvider>
+                              </AppWrapper>
+                            </UserQuoteContext>
+                          </UserImageContext>
+                        </GradeProvider>
+                      </ConversationProvider>
+                    </SendbirdProvider>
+                  </RecommendationProvider>
+                </RouteProvider>
+              </PromptProvider>
+            </AuthProvider>
+          </UserProvider>
+        </QueryClientProvider>
       </ActionSheetProvider>
     </SafeAreaProvider>
   )

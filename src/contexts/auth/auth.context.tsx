@@ -72,7 +72,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
         mobile_number: data.mobile_number,
       })
     } catch (err) {
-      console.log(err)
+      console.error(err)
     }
   }
 

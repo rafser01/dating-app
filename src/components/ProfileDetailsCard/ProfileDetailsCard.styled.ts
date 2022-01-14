@@ -10,8 +10,8 @@ export const ProfileDetailsCardContainer = styled.View`
   border-radius: 8px;
   background-color: ${({ theme }) => theme.colors.background};
   width: ${CONTAINER_WIDTH}px;
-  margin-top: 15px;
-  margin-bottom: 20px;
+  margin-top: 8px;
+  margin-bottom: 8px;
   padding-horizontal: ${PADDING_CONTAINER}px;
   padding-vertical: ${PADDING_CONTAINER}px;
 `

@@ -1,4 +1,7 @@
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
+import { Pressable } from 'react-native'
+import ActionSheet from 'react-native-actionsheet'
+
 import {
   ProfileAnswersRow,
   ProfileAnswersRowText,
@@ -8,36 +11,29 @@ import {
   ProfileAnswersRowTextPrompt,
   EditButton,
 } from './ProfileAnswers.styled'
-
-import { ProfileAnswersQuote } from './ProfileAnswers.props'
+import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
 import { theme } from '../../theme'
 import XIcon from '../../assets/icons/x-icon.png'
-import { Pressable } from 'react-native'
-import ActionSheet from 'react-native-actionsheet'
+
+import ProfileAnswersModal from './ProfileAnswersModal'
 
 type Props = {
-  onRemoveAnswer: (orderIndex: number) => void
-  onAddAnswer: (orderIndex: number) => void
-  quote: ProfileAnswersQuote
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  setShowModal: any
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  mode: any
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  setMode: any
+  onRemoveAnswer: (answer: TProfileAnswersQuote) => void
+  onAddOrUpdateAnswer: (answer: TProfileAnswersQuote) => void
+  answer: TProfileAnswersQuote
 }
 
 const ProfileAnswer = ({
+  // TODO
   // onRemoveAnswer,
-  onAddAnswer,
-  quote,
-  setShowModal,
-  // mode,
-  setMode,
+  onAddOrUpdateAnswer,
+  answer,
 }: Props) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
-  const isValid = quote && quote.prompt && quote.prompt.text !== ''
+  const [showModal, setShowModal] = useState<boolean>(false)
+
+  const isValid = answer && answer.prompt && answer.prompt.text !== ''
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const optionArray1: any = ['Add', 'Cancel']
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -47,90 +43,94 @@ const ProfileAnswer = ({
     actionSheet?.current.show()
   }
 
-  // const onRemovePromptPressed = () => {
-  //   onRemoveAnswer(quote.order_index)
-  // }
-
-  const onPromptPressed = () => {
-    if (!isValid) {
-      onAddPromptPressed()
-    } else {
-      onUpdatePromptPressed()
-    }
-  }
-  const onAddPromptPressed = () => {
-    onAddAnswer(quote.order_index)
+  const onQuoteAddOrUpdate = (quote: TProfileAnswersQuote) => {
+    onAddOrUpdateAnswer(quote)
+    setShowModal(false)
   }
 
-  const onUpdatePromptPressed = () => {
-    setMode('answer')
+  const onQuoteUpdate = () => {
     setShowModal(true)
   }
 
-  return (
-    <Pressable onPress={showActionSheet}>
-      <ProfileAnswersRow
-        valid={
-          !!quote.prompt && quote.prompt.text !== '' && quote.quote !== ''
-        }>
-        <ProfileAnswersRowText
-          font="system"
-          isItalic={!!quote.prompt && quote.prompt.text === ''}
-          valid={!!quote.prompt && quote.prompt.text !== ''}>
-          {quote && quote.prompt && quote.prompt.text !== ''
-            ? quote.prompt && quote.prompt.text + '...'
-            : 'Select a Prompt'}
-        </ProfileAnswersRowText>
-        <ProfileAnswersRowTextPrompt
-          font="system"
-          valid={!!quote.prompt && quote.prompt.text !== ''}
-          isItalic={
-            quote && quote.prompt && quote.prompt.text !== '' ? false : true
-          }>
-          {quote && quote.quote !== ''
-            ? quote.quote
-            : 'And write your own answer'}
-        </ProfileAnswersRowTextPrompt>
-        <ProfileAnswersRowButtonRound
-          valid={!!quote.prompt && quote.prompt.text !== ''}>
-          {quote && quote.prompt && quote.prompt.text !== '' ? (
-            <ProfileAnswersButtonContainer style={{}}>
-              <Pressable onPress={showActionSheet}>
-                <EditButton source={XIcon} />
-              </Pressable>
-            </ProfileAnswersButtonContainer>
-          ) : (
-            <ProfileAnswersButtonContainer>
-              <ProfileAnswersButton
-                icon="plus-thick"
-                color={theme.colors.white}
-                size={16}
-                onPress={showActionSheet}
-              />
-            </ProfileAnswersButtonContainer>
-          )}
-        </ProfileAnswersRowButtonRound>
+  const onQuoteClose = () => {
+    setShowModal(false)
+  }
 
-        <ActionSheet
-          ref={actionSheet}
-          title={
-            !isValid
-              ? 'Would you like to add your profile prompt'
-              : 'Would you like to update your profile prompt'
-          }
-          options={!isValid ? optionArray1 : optionArray2}
-          cancelButtonIndex={1}
-          tintColor="#000"
-          onPress={(index) => {
-            if (index === 0) {
-              onPromptPressed()
-            } else {
-              return
+  return (
+    <>
+      <Pressable onPress={showActionSheet}>
+        <ProfileAnswersRow
+          valid={
+            !!answer.prompt && answer.prompt.text !== '' && answer.quote !== ''
+          }>
+          <ProfileAnswersRowText
+            font="system"
+            isItalic={!!answer.prompt && answer.prompt.text === ''}
+            valid={!!answer.prompt && answer.prompt.text !== ''}>
+            {answer && answer.prompt && answer.prompt.text !== ''
+              ? answer.prompt && answer.prompt.text + '...'
+              : 'Select a Prompt'}
+          </ProfileAnswersRowText>
+          <ProfileAnswersRowTextPrompt
+            font="system"
+            valid={!!answer.prompt && answer.prompt.text !== ''}
+            isItalic={
+              answer && answer.prompt && answer.prompt.text !== ''
+                ? false
+                : true
+            }>
+            {answer && answer.quote !== ''
+              ? answer.quote
+              : 'And write your own answer'}
+          </ProfileAnswersRowTextPrompt>
+          <ProfileAnswersRowButtonRound
+            valid={!!answer.prompt && answer.prompt.text !== ''}>
+            {answer && answer.prompt && answer.prompt.text !== '' ? (
+              <ProfileAnswersButtonContainer style={{}}>
+                <Pressable onPress={showActionSheet}>
+                  <EditButton source={XIcon} />
+                </Pressable>
+              </ProfileAnswersButtonContainer>
+            ) : (
+              <ProfileAnswersButtonContainer>
+                <ProfileAnswersButton
+                  icon="plus-thick"
+                  color={theme.colors.white}
+                  size={16}
+                  onPress={showActionSheet}
+                />
+              </ProfileAnswersButtonContainer>
+            )}
+          </ProfileAnswersRowButtonRound>
+
+          <ActionSheet
+            ref={actionSheet}
+            title={
+              !isValid
+                ? 'Would you like to add your profile prompt'
+                : 'Would you like to update your profile prompt'
             }
-          }}
-        />
-      </ProfileAnswersRow>
-    </Pressable>
+            options={!isValid ? optionArray1 : optionArray2}
+            cancelButtonIndex={1}
+            tintColor="#000"
+            onPress={(index) => {
+              if (index === 0) {
+                onQuoteUpdate()
+              } else {
+                onQuoteClose()
+              }
+            }}
+          />
+        </ProfileAnswersRow>
+      </Pressable>
+
+      <ProfileAnswersModal
+        visible={showModal}
+        onClose={() => setShowModal(false)}
+        onSuccess={onQuoteAddOrUpdate}
+        answer={answer}
+      />
+    </>
   )
 }
 

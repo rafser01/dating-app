@@ -1,9 +1,11 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
+import { useMutation } from 'react-query'
+
+import { updateUserProfile } from '../../fetchers/users'
+import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 
 import ProgressBar from '../../components/ProgressBar'
-import { useAuthContext } from '../../contexts/auth'
-import { useUserContext } from '../../contexts/user/user.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import messageHandler from '../../utils/message-handler'
 import { SignUpGenderProps } from './SignUpGender.props'
@@ -17,10 +19,30 @@ import {
 
 const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const [disabled] = useState(false)
-  const { setInCompletedSession } = useAuthContext()
   const [selectedGender, setSelectedGender] = useState<'MALE' | 'FEMALE'>()
-  const { updateUserProfile, loadingUpdateUser } = useUserContext()
   const [progress, setProgress] = useState(2)
+
+  const {
+    mutate: mutateUpdateUserProfile,
+    isLoading: loadingUpdateUserProfile,
+  } = useMutation(
+    (body: TUserUpdateRequest) =>
+      updateUserProfile({
+        ...body,
+        pending_signup_step: 'SIGN_UP_GO_TO_MASS_SCREEN',
+      }),
+    {
+      onSuccess: (response: TUser) => {
+        navigation.navigate(
+          response.pending_signup_step || 'SIGN_UP_GO_TO_MASS_SCREEN'
+        )
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
 
   useEffect(() => {
     if (selectedGender && progress < 3) {
@@ -28,18 +50,10 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
     }
   }, [selectedGender])
 
-  const handleGender = async () => {
-    await updateUserProfile({
-      // pending_signup_step: 'SIGN_UP_GO_TO_MASS_SCREEN',
+  const handleNext = async () => {
+    await mutateUpdateUserProfile({
       gender: selectedGender,
     })
-      .then(async () => {
-        setInCompletedSession('SIGN_UP_GO_TO_MASS_SCREEN')
-        navigation.navigate('SIGN_UP_GO_TO_MASS_SCREEN')
-      })
-      .catch((err: { message: string }) => {
-        messageHandler.danger(err.message, false)
-      })
   }
 
   return (
@@ -47,8 +61,8 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
       <SignUpTemplate
         title="What’s your gender?"
         disabled={disabled || !selectedGender}
-        loading={loadingUpdateUser}
-        onNextPress={handleGender}
+        loading={loadingUpdateUserProfile}
+        onNextPress={handleNext}
         closeIcon={false}>
         <UserGenderStepContainerButtons>
           <UserGenderStepButton

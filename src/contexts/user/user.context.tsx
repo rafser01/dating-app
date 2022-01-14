@@ -46,7 +46,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
   >({})
   const [interestedUsers, setInterestedUsers] = useState<User[]>([])
 
-  const [updateUserProfile, { loading: loadingUpdateUser }] = useHttp(
+  const [updateUserProfileRequest, { loading: loadingUpdateUser }] = useHttp(
     userService.updateUserProfile
   )
   const [getUserPreferenceRequest, { loading: loadingUserPreference }] =
@@ -83,6 +83,11 @@ const UserProvider = ({ children }: UserProviderProps) => {
   const [getUserPaymentIntentRequest, { loading: loadingUserPaymentIntent }] =
     useHttp(createPaymentService.getPaymentIntent)
 
+  const updateUserProfile = async (body: UserUpdateRequest) => {
+    const data = await updateUserProfileRequest(body)
+    return data
+  }
+
   const getUserPreference = async () => {
     const data = await getUserPreferenceRequest()
     setUserPreference(data)
@@ -100,41 +105,40 @@ const UserProvider = ({ children }: UserProviderProps) => {
       const user = await getUserProfileRequest(id)
       setUsersProfiles((users) => ({ ...users, [id]: user }))
       const image = user.images.length > 0 ? user.images[0] : null
-      if (image) await Image.prefetch(image.url)
+      if (image && image.url) await Image.prefetch(image.url)
       return user
     } catch (err) {
+      console.error(err)
       return null
     }
   }
 
   const updateUserLocation = async (isSignup?: boolean) => {
-    const location = await Location.getCurrentPositionAsync({
-      accuracy: Location.Accuracy.High,
-    })
-    await getUserLocationRequest({
-      lat: location.coords.latitude.toString(),
-      lng: location.coords.longitude.toString(),
-    }).then(async (result) => {
-      let params: UserUpdateRequest = {
+    try {
+      const location = await Location.getCurrentPositionAsync({
+        accuracy: Location.Accuracy.High,
+      })
+      setLocation(location)
+      const response = await getUserLocationRequest({
+        lat: location.coords.latitude.toString(),
+        lng: location.coords.longitude.toString(),
+      })
+      const params: UserUpdateRequest = {
         longitude: location?.coords.longitude.toString(),
         latitude: location?.coords.latitude.toString(),
       }
-      setLocation(location)
-      if (result.length > 0) {
-        setUserLocation(result[0].name)
-        params = {
-          ...params,
-          location: result[0].name,
-        }
+
+      if (response.length > 0) {
+        setUserLocation(response[0].name)
+        params.location = response[0].name
       }
       if (isSignup) {
-        params = {
-          ...params,
-          pending_signup_step: 'SIGN_UP_GENDER_SCREEN',
-        }
+        params.pending_signup_step = 'SIGN_UP_GENDER_SCREEN'
       }
       await updateUserProfile(params)
-    })
+    } catch (err) {
+      console.error(err)
+    }
   }
 
   const updateUserPremium = async (body: UserPremium) => {

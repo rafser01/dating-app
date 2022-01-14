@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { UploadImageProps } from './UploadImage.props'
 import {
   UploadImageContainer,
@@ -24,10 +24,7 @@ const UploadImage = ({
   showRequired = true,
   showPrompt = false,
   userImages = [],
-  showMessage,
 }: UploadImageProps) => {
-  const [images, setImages] = useState<UploadImageType[]>([])
-  const [imagesToRemove, setImagesToRemove] = useState<UploadImageType[]>([])
   const imagesRender = useMemo(() => [...Array(qty).keys()], [qty])
 
   const requestPermission = async () => {
@@ -44,77 +41,35 @@ const UploadImage = ({
     requestPermission()
   }, [])
 
-  useEffect(() => {
-    if (images.length >= required) {
-      const photos = images.filter((photo) => photo.visible)
-      if (photos.length >= required) {
-        onLoaded(images)
-        showMessage && showMessage(false)
-      } else {
-        showMessage && showMessage(true)
-      }
-    } else {
-      showMessage && showMessage(true)
-    }
-  }, [images])
-
-  useEffect(() => {
-    if (userImages.length > 0) {
-      setImages(
-        userImages.map((image) => ({
-          id: image.id,
-          uri: image.url,
-          orderIndex: image.order_index,
-          visible: image.visible,
-          remote: true,
-        }))
-      )
-    }
-  }, [userImages])
-
-  const handlePickImage = async (image: UploadImageType) => {
-    const photos = images ? [...images] : []
-    photos.push(image)
-    setImages(photos)
-    onLoaded(photos)
+  const handlePickImage = (image: UploadImageType) => {
+    onLoaded([image])
   }
 
   const handleRemove = (photo: UploadImageType) => {
-    const photosRemoved = images.filter((image) => image.id === photo.id)
-    if (photosRemoved.length > 0) {
-      const photos = images.map((image) => {
-        if (image.id !== photo.id) {
-          return image
-        }
-      })
-
-      const photosToMaintain = photos.filter((element) => element !== undefined)
-      if (photosToMaintain.length > 0) {
-        if (imagesToRemove.length === 0) {
-          onRemove && onRemove(photosRemoved as UploadImageType[])
-          setImagesToRemove(photosRemoved)
-        } else {
-          const newPhotos = [...imagesToRemove]
-          newPhotos.push(photosRemoved[0])
-          onRemove && onRemove(newPhotos)
-          setImagesToRemove(newPhotos)
-        }
-        setImages(photosToMaintain as UploadImageType[])
-      }
-    }
+    if (onRemove) onRemove([photo])
   }
 
   return (
     <View>
       <UploadImageContainer>
-        {imagesRender.map((order, i) => (
+        {imagesRender.map((i) => (
           <ImageCard
-            key={order}
-            order={order}
-            prompt={showPrompt && i === images.length - 1 ? 'Prompt' : null}
-            image={images.find((image) =>
-              image.orderIndex === order && image.visible ? image : null
-            )}
+            key={i}
+            order={i}
+            prompt={showPrompt && i === userImages.length - 1 ? 'Prompt' : null}
+            image={userImages
+              .map((image) => {
+                return {
+                  id: image.id,
+                  uri: image.url,
+                  orderIndex: image.order_index,
+                  visible: image.visible,
+                  remote: true,
+                }
+              })
+              .find((image) =>
+                image.orderIndex === i && image.visible ? image : null
+              )}
             onImagePick={handlePickImage}
             onImageRemove={handleRemove}
           />

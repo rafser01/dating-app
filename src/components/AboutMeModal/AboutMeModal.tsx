@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import {
   KeyboardAvoidingView,
   Modal,
@@ -10,73 +10,62 @@ import ActionSheet from 'react-native-actionsheet'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
+
+import useOnceCall from '../../hooks/use-one-call/use-one-call'
+import { updateUserProfile, getMe } from '../../fetchers/users'
+import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 
 import Margin from '../Margin'
 import { theme } from '../../theme'
 import { AboutMeContainer, AboutMeContainerText } from './AboutMeModal.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { manualKeyboardOffset } from '../../utils/keyboard-offset'
-import { useAuthContext } from '../../contexts/auth'
-import { useUserContext, useUserProfile } from '../../contexts/user'
 import messageHandler from '../../utils/message-handler'
 
 const AboutMeModal = () => {
   const { top } = useSafeAreaInsets()
-  const { user } = useAuthContext()
-  const userProfile = useUserProfile(user?.id)
-  const { updateUserProfile, getUserProfile } = useUserContext()
+  const queryClient = useQueryClient()
 
-  const [isValid, setIsValid] = useState<boolean>(false)
   const [showModal, setShowModal] = useState<boolean>(false)
-  const [aboutMe, setAboutMe] = useState<string | null | undefined>(
-    userProfile?.about || ''
+  const [aboutMe, setAboutMe] = useState<string | null>(null)
+
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: () => {
+        setShowModal(false)
+        queryClient.invalidateQueries(['UserProfile', user?.id])
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
   )
 
-  useEffect(() => {
-    if (userProfile) {
-      const aboutMe = userProfile?.about
-      setAboutMe(aboutMe)
+  useOnceCall(async () => {
+    if (user?.about) {
+      setAboutMe(user?.about)
     }
-  }, [userProfile])
-
-  useEffect(() => {
-    if (aboutMe === '') {
-      if (user) {
-        getUserProfile(user?.id)
-        console.log('fetch user')
-      }
-    }
-  }, [aboutMe])
-
-  useEffect(() => {
-    if (aboutMe !== '') {
-      setIsValid(true)
-    }
-  }, [aboutMe])
+  }, !!user?.about)
 
   const onUpdateAboutMe = () => {
-    setShowModal(!showModal)
+    setShowModal(true)
   }
 
   const onRequestClose = () => {
-    setShowModal(!showModal)
+    setShowModal(false)
   }
 
   const updateAboutMe = async () => {
     if (aboutMe) {
-      await updateUserProfile({
+      await mutateUpdateUserProfile({
         about: aboutMe,
       })
-        .then((user) => {
-          if (user?.about) {
-            setIsValid(true)
-          }
-        })
-        .catch((err) => {
-          messageHandler.danger(err.message)
-        })
     }
-    setShowModal(false)
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -88,8 +77,10 @@ const AboutMeModal = () => {
   }
 
   return (
-    <AboutMeContainer valid={isValid} onPress={showActionSheet}>
-      <AboutMeContainerText valid={isValid}>
+    <AboutMeContainer
+      valid={!!aboutMe && aboutMe !== ''}
+      onPress={showActionSheet}>
+      <AboutMeContainerText valid={!!aboutMe && aboutMe !== ''}>
         {aboutMe || 'A little about you...'}
       </AboutMeContainerText>
 
@@ -136,6 +127,7 @@ const AboutMeModal = () => {
             textAlignVertical="top"
             textAlign="left"
             onChangeText={setAboutMe}
+            placeholderTextColor="white"
             style={{
               height: SCREEN_HEIGHT * 0.3,
               width: SCREEN_WIDTH * 0.9,

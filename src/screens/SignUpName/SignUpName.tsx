@@ -1,19 +1,41 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
+import { useMutation } from 'react-query'
+
+import { updateUserProfile } from '../../fetchers/users'
+import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpNameProps } from './SignUpName.props'
 import Input from '../../components/Input'
 import { SignUpPhoneNameContainer } from './SignUpName.styled'
-import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
-import { useAuthContext } from '../../contexts/auth'
 import ProgressBar from '../../components/ProgressBar'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const [name, setName] = useState('')
-  const { updateUserProfile, loadingUpdateUser } = useUserContext()
   const [progress, setProgress] = useState(0.5)
-  const { setInCompletedSession } = useAuthContext()
+
+  const {
+    mutate: mutateUpdateUserProfile,
+    isLoading: loadingUpdateUserProfile,
+  } = useMutation(
+    (body: TUserUpdateRequest) =>
+      updateUserProfile({
+        ...body,
+        pending_signup_step: 'SIGN_UP_BIRTHDAY_SCREEN',
+      }),
+    {
+      onSuccess: (response: TUser) => {
+        navigation.navigate(
+          response.pending_signup_step || 'SIGN_UP_BIRTHDAY_SCREEN'
+        )
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
 
   useEffect(() => {
     if (name && progress < 1) {
@@ -21,22 +43,13 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
     }
   }, [name])
 
-  const handleNextPress = () => {
+  const handleNextPress = async () => {
     const fullName = name.split(' ').filter((item) => item !== '')
-
-    updateUserProfile({
-      pending_signup_step: 'SIGN_UP_BIRTHDAY_SCREEN',
+    await mutateUpdateUserProfile({
       first_name: fullName[0],
       last_name:
         fullName.length > 1 ? fullName.slice(1, fullName.length).join(' ') : '',
     })
-      .then(async () => {
-        setInCompletedSession('SIGN_UP_BIRTHDAY_SCREEN')
-        navigation.navigate('SIGN_UP_BIRTHDAY_SCREEN')
-      })
-      .catch((err) => {
-        messageHandler.danger(err.message)
-      })
   }
 
   return (
@@ -44,7 +57,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
       <SignUpTemplate
         title="What's your name?"
         disabled={name.trim().length < 3}
-        loading={loadingUpdateUser}
+        loading={loadingUpdateUserProfile}
         onNextPress={handleNextPress}>
         <SignUpPhoneNameContainer>
           <Input

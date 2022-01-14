@@ -45,7 +45,6 @@ const ImageCard = ({
       }
     }
   }
-
   return (
     <ImageCardContainer
       key={order}

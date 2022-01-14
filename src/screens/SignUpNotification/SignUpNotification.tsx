@@ -1,5 +1,9 @@
 import React from 'react'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
+import { useMutation, useQuery } from 'react-query'
+
+import { getMe, updateUserProfile } from '../../fetchers/users'
+import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpNotificationProps } from './SignUpNotification.props'
 import {
@@ -7,61 +11,51 @@ import {
   SignUpNotificationButton,
   SignUpNotificationText,
 } from './SignUpNotification.styled'
-import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
-import { useAuthContext } from '../../contexts/auth'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
-  const { user } = useAuthContext()
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
-  const [isValidRegion, setIsValidRegion] = useState<boolean>(false)
-  const { updateUserProfile, loadingUpdateUser } = useUserContext()
-  const { setInCompletedSession } = useAuthContext()
 
-  const handleNextPress = () => {
-    if (isEnabled === null) {
+  const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
+    ['Me'],
+    () => getMe()
+  )
+
+  const {
+    mutate: mutateUpdateUserProfile,
+    isLoading: loadingUpdateUserProfile,
+  } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
+    onSuccess: (response: TUser) => {
+      navigation.navigate(
+        response.pending_signup_step || 'SIGN_UP_WAITLIST_SCREEN'
+      )
+    },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    onError: (err: any) => {
+      messageHandler.danger(JSON.stringify(err.response.data), false)
+    },
+  })
+
+  const handleNextPress = async () => {
+    if (isEnabled === null || !user) {
       return
     }
 
-    updateUserProfile({
+    const nextStep = user.is_enabled_region
+      ? 'SIGN_UP_NAME_SCREEN'
+      : 'SIGN_UP_WAITLIST_SCREEN'
+
+    await mutateUpdateUserProfile({
       push_enabled: isEnabled,
+      pending_signup_step: nextStep,
     })
-      .then(() => {
-        navigateUser()
-      })
-      .catch((err) => {
-        messageHandler.danger(err.message)
-      })
-  }
-
-  useEffect(() => {
-    const enabledRegion = () => {
-      const is_enabled =
-        user &&
-        !user.is_fake_user &&
-        ['Washington, DC', 'Washington', 'DC'].includes(user?.location || '')
-      if (is_enabled) {
-        setIsValidRegion(true)
-      }
-    }
-    enabledRegion()
-  }, [user])
-
-  const navigateUser = () => {
-    if (isValidRegion) {
-      setInCompletedSession('SIGN_UP_NAME_SCREEN')
-      navigation.navigate('SIGN_UP_NAME_SCREEN')
-    } else {
-      setInCompletedSession('SIGN_UP_WAITLIST_SCREEN')
-      navigation.navigate('SIGN_UP_WAITLIST_SCREEN')
-    }
   }
 
   return (
     <SignUpTemplate
       title="Never miss a message from someone great"
       disabled={isEnabled === null}
-      loading={loadingUpdateUser}
+      loading={loadingUser || loadingUpdateUserProfile}
       onNextPress={handleNextPress}>
       <SignUpNotificationContainer>
         <SignUpNotificationButton

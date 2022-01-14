@@ -1,16 +1,23 @@
 import React, { useState } from 'react'
 import { SafeAreaView, View, TouchableOpacity } from 'react-native'
 import styled from 'styled-components/native'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
+
+import useOnceCall from '../../../hooks/use-one-call/use-one-call'
+import { getMe, updateUserProfile } from '../../../fetchers/users'
+import {
+  TUserUpdateRequest,
+  TUser,
+  TMatchOption,
+} from '../../../fetchers/users.types'
 import Text from '../../../components/Text'
 import ArrowLeftIcon from '../../../assets/icons/arrow-left.png'
 import { Divider } from 'react-native-paper'
 import SelectMode from '../../../components/SelectMode'
 import { MatchOption } from '../../../types/api/match-option'
 import { theme } from '../../../theme'
-import { useUserContext } from '../../../contexts/user'
 import messageHandler from '../../../utils/message-handler'
 import { SCREEN_HEIGHT } from '../../../constants/layout'
-import { useAuthContext } from '../../../contexts/auth'
 
 const SettingsModeHeader = styled.View`
   position: relative;
@@ -36,33 +43,45 @@ const SettingsModeButton = styled.TouchableOpacity`
   width: 250px;
 `
 interface SettingsModeProps {
-  value?: MatchOption | null | undefined
   onCancel: () => void
-  onDone: (mode: MatchOption) => void
+  onSuccess: () => void
 }
 
-const SettingsMode = ({ value, onCancel, onDone }: SettingsModeProps) => {
-  const { updateUserProfile, loadingUpdateUser } = useUserContext()
-  const { getMe } = useAuthContext()
-  const [selectedMode, setSelectMode] = useState<
-    MatchOption | null | undefined
-  >(value)
+const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
+  const queryClient = useQueryClient()
+  const [selectedMode, setSelectMode] = useState<TMatchOption | null>(null)
+
+  const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
+    ['Me'],
+    () => getMe()
+  )
+
+  const {
+    mutate: mutateUpdateUserProfile,
+    isLoading: loadingUpdateUserProfile,
+  } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
+    onSuccess: () => {
+      queryClient.invalidateQueries(['Me'])
+      onSuccess()
+    },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    onError: (err: any) => {
+      messageHandler.danger(JSON.stringify(err.response.data), false)
+    },
+  })
+
+  useOnceCall(async () => {
+    if (user?.match_mode) {
+      setSelectMode(user?.match_mode)
+    }
+  }, !!user?.match_mode)
 
   const handleChangeMode = (mode: MatchOption) => {
     setSelectMode(mode)
   }
 
-  const handleDone = () => {
-    updateUserProfile({
-      match_mode: selectedMode,
-    })
-      .then(async () => {
-        getMe()
-        if (selectedMode) onDone(selectedMode)
-      })
-      .catch((err) => {
-        messageHandler.danger(err.message)
-      })
+  const handleDone = async () => {
+    await mutateUpdateUserProfile({ match_mode: selectedMode })
   }
 
   const toCapitalizeFirstLetter = (mode: MatchOption): string => {
@@ -116,7 +135,9 @@ const SettingsMode = ({ value, onCancel, onDone }: SettingsModeProps) => {
           alignItems: 'center',
           top: SCREEN_HEIGHT - 100,
         }}>
-        <SettingsModeButton onPress={handleDone} disabled={loadingUpdateUser}>
+        <SettingsModeButton
+          onPress={handleDone}
+          disabled={loadingUser || loadingUpdateUserProfile}>
           <Text
             size={20}
             align="center"

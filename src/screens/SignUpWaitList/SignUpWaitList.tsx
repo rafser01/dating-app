@@ -1,4 +1,8 @@
 import React, { useEffect, useState } from 'react'
+import { useQuery } from 'react-query'
+import { getMe } from '../../fetchers/users'
+import { TUser } from '../../fetchers/users.types'
+import { Platform, Share } from 'react-native'
 import { SignUpNotificationProps } from './SignUpWaitList.props'
 import {
   SignUpWaitListContainer,
@@ -12,15 +16,10 @@ import {
   SignUpTemplateTitle,
 } from './SignUpWaitList.styled'
 import countdownImage from '../../assets/images/countdown.png'
-import { useAuthContext } from '../../contexts/auth'
-import { Platform, Share } from 'react-native'
 import messageHandler from '../../utils/message-handler'
 
 const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
-  const { user } = useAuthContext()
-  const { setInCompletedSession } = useAuthContext()
   const [locationUsers, setLocationUsers] = useState(0)
-  const location = user?.location
   const requiredNoOfUsers = 1000
   const downloadUrl =
     Platform.OS === 'ios'
@@ -29,6 +28,9 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
   const message =
     'Easily connect with Catholics like yourself and develop meaningful relationships'
   const subject = 'Join the Gather: Catholic relationships'
+
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const location = user?.location
 
   useEffect(() => {
     const getTotalLocalUsers = async () => {
@@ -46,7 +48,6 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
   // }
 
   const handleShareApp = async () => {
-    setInCompletedSession('SIGN_UP_WAITLIST_SCREEN')
     try {
       const messageAndUrl = subject
         .concat('\n\n')

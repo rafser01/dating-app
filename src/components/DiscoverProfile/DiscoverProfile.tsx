@@ -1,54 +1,59 @@
 import React, { useState } from 'react'
 import { useEffect } from 'react'
 import { View } from 'react-native'
-import { useUserContext, useUserProfile } from '../../contexts/user'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { useQuery } from 'react-query'
+
+import { getMe, getUserProfile } from '../../fetchers/users'
+import { TUser } from '../../fetchers/users.types'
+import { getUserImages } from '../../fetchers/user_images'
+import { TUserImage } from '../../fetchers/user_images.types'
+import { getUserQuotes } from '../../fetchers/user_quotes'
+import { TUserQuote } from '../../fetchers/user_quotes.types'
+
 import PhotoCard from '../PhotoCard'
 import ProfileAnswerCard from '../ProfileAnswerCard'
 import ProfileDetailsCard from '../ProfileDetailsCard'
+import ProfileAboutCard from '../ProfileAboutCard'
+import RoundButton from '../RoundButton'
+import HeartButton from '../HeartButton'
+import ClapIcon from '../../assets/icons/clap-symbol.png'
+
 import { DiscoverProfileProps } from './DiscoverProfile.props'
 import {
   DiscoverProfileLikeCard,
   DiscoverProfileLikeContainer,
   DiscoverProfileUserName,
 } from './DiscoverProfile.styled'
-import ClapIcon from '../../assets/icons/clap-symbol.png'
-import RoundButton from '../RoundButton'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import { useAuthContext } from '../../contexts/auth'
-import HeartButton from '../HeartButton'
 
 const DiscoverProfile = ({
   userId,
   onPressLike,
   hideUserTitle,
 }: DiscoverProfileProps) => {
-  const myUser = useAuthContext()
-  const user = useUserProfile(userId)
-  const { getUserProfile } = useUserContext()
+  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
+
+  const { data: user } = useQuery<TUser, Error>(['UserProfile', userId], () =>
+    getUserProfile(userId)
+  )
+
+  const { data: userImagesData } = useQuery<TUserImage[], Error>(
+    ['UserImages', userId],
+    () => getUserImages(userId)
+  )
+  const userImages = userImagesData || []
+
+  const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
+    ['UserQuotes', userId],
+    () => getUserQuotes(userId)
+  )
+  const userQuotes = userQuotesData || []
+
   const [icon, setIcon] = useState<'clap' | 'heart'>()
-  const { getUserLocation, updateUserProfile, userLocation } = useUserContext()
 
   useEffect(() => {
-    if (userId !== '' && !user) {
-      getUserProfile(userId)
-    }
-  }, [userId])
-
-  useEffect(() => {
-    if (user?.longitude && user.latitude) {
-      getUserLocation({
-        lat: user.latitude.toString(),
-        lng: user.longitude.toString(),
-      })
-    }
-    if (userLocation && user && !user?.location) {
-      updateUserProfile({ location: userLocation })
-    }
-  }, [user, userLocation])
-
-  useEffect(() => {
-    if (!icon && user && myUser.user) {
-      const myUserMatchMode = myUser.user.match_mode
+    if (!icon && user && authUser) {
+      const myUserMatchMode = authUser.match_mode
       if (myUserMatchMode) {
         if (myUserMatchMode === 'FRIENDS') {
           setIcon('clap')
@@ -60,7 +65,7 @@ const DiscoverProfile = ({
   }, [icon])
 
   const matchButton = () => {
-    const myUserMatchMode = myUser && myUser.user && myUser.user.match_mode
+    const myUserMatchMode = authUser && authUser.match_mode
     if (myUserMatchMode) {
       if (myUserMatchMode === 'FRIENDS') {
         return (
@@ -83,30 +88,10 @@ const DiscoverProfile = ({
       {!hideUserTitle && user && (
         <DiscoverProfileUserName>{user.first_name}</DiscoverProfileUserName>
       )}
-      {user && user.images && user.images.length > 0 && (
+      {/* pic 1 */}
+      {user && userImages && userImages[0] && userImages[0].url && (
         <View>
-          <PhotoCard src={user.images[0].url} />
-          {!hideUserTitle && (
-            <DiscoverProfileLikeContainer>
-              {matchButton()}
-            </DiscoverProfileLikeContainer>
-          )}
-        </View>
-      )}
-      {user && user.quotes && user.quotes.length > 0 && (
-        <View>
-          <ProfileAnswerCard
-            question={user.quotes[0].prompt.text}
-            answer={user.quotes[0].quote}
-          />
-          {!hideUserTitle && (
-            <DiscoverProfileLikeCard>{matchButton()}</DiscoverProfileLikeCard>
-          )}
-        </View>
-      )}
-      {user && user.images && user.images.length > 1 && (
-        <View style={{ marginTop: 15 }}>
-          <PhotoCard src={user.images[1].url} />
+          <PhotoCard src={userImages[0].url} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}
@@ -115,6 +100,26 @@ const DiscoverProfile = ({
         </View>
       )}
 
+      {/* about me */}
+      {user && user.about && (
+        <View>
+          <ProfileAboutCard about={user.about} />
+        </View>
+      )}
+
+      {/* pic 2 */}
+      {user && userImages && userImages[1] && userImages[1].url && (
+        <View>
+          <PhotoCard src={userImages[1].url} />
+          {!hideUserTitle && (
+            <DiscoverProfileLikeContainer>
+              {matchButton()}
+            </DiscoverProfileLikeContainer>
+          )}
+        </View>
+      )}
+
+      {/* general info */}
       {user &&
         (user.age ||
           user.location ||
@@ -142,40 +147,93 @@ const DiscoverProfile = ({
             )} */}
           </View>
         )}
-      {user &&
-        user.quotes &&
-        user.images.length > 1 &&
-        user.quotes.length > 1 &&
-        user.quotes.map((quote, index) => {
-          if (index + 1 - user.quotes.length) {
-            return (
-              <View key={quote.id}>
-                {user.images[index + 2] && (
-                  <View style={{ marginTop: 15 }}>
-                    <PhotoCard src={user.images[index + 2].url} />
-                    {!hideUserTitle && (
-                      <DiscoverProfileLikeContainer>
-                        {matchButton()}
-                      </DiscoverProfileLikeContainer>
-                    )}
-                  </View>
-                )}
-                <ProfileAnswerCard
-                  question={user.quotes[index + 1].prompt.text}
-                  answer={user.quotes[index + 1].quote}
-                />
-                {!hideUserTitle && (
-                  <DiscoverProfileLikeCard>
-                    {matchButton()}
-                  </DiscoverProfileLikeCard>
-                )}
-              </View>
-            )
-          }
-        })}
 
-      {user && user.images[4] && <PhotoCard src={user.images[4].url} />}
-      {user && user.images[5] && <PhotoCard src={user.images[5].url} />}
+      {/* prompt 1 */}
+      {user && userQuotes && userQuotes[0] && (
+        <View>
+          <ProfileAnswerCard
+            question={userQuotes[0].prompt.text}
+            answer={userQuotes[0].quote}
+          />
+          {!hideUserTitle && (
+            <DiscoverProfileLikeCard>{matchButton()}</DiscoverProfileLikeCard>
+          )}
+        </View>
+      )}
+
+      {/* pic 3 */}
+      {user && userImages && userImages[2] && userImages[2].url && (
+        <View>
+          <PhotoCard src={userImages[2].url} />
+          {!hideUserTitle && (
+            <DiscoverProfileLikeContainer>
+              {matchButton()}
+            </DiscoverProfileLikeContainer>
+          )}
+        </View>
+      )}
+
+      {/* pic 4 */}
+      {user && userImages && userImages[3] && userImages[3].url && (
+        <View>
+          <PhotoCard src={userImages[3].url} />
+          {!hideUserTitle && (
+            <DiscoverProfileLikeContainer>
+              {matchButton()}
+            </DiscoverProfileLikeContainer>
+          )}
+        </View>
+      )}
+
+      {/* prompt 2 */}
+      {user && userQuotes && userQuotes[1] && (
+        <View>
+          <ProfileAnswerCard
+            question={userQuotes[1].prompt.text}
+            answer={userQuotes[1].quote}
+          />
+          {!hideUserTitle && (
+            <DiscoverProfileLikeCard>{matchButton()}</DiscoverProfileLikeCard>
+          )}
+        </View>
+      )}
+
+      {/* pic 5 */}
+      {user && userImages && userImages[4] && userImages[4].url && (
+        <View>
+          <PhotoCard src={userImages[4].url} />
+          {!hideUserTitle && (
+            <DiscoverProfileLikeContainer>
+              {matchButton()}
+            </DiscoverProfileLikeContainer>
+          )}
+        </View>
+      )}
+
+      {/* prompt 3 */}
+      {user && userQuotes && userQuotes[2] && (
+        <View>
+          <ProfileAnswerCard
+            question={userQuotes[2].prompt.text}
+            answer={userQuotes[2].quote}
+          />
+          {!hideUserTitle && (
+            <DiscoverProfileLikeCard>{matchButton()}</DiscoverProfileLikeCard>
+          )}
+        </View>
+      )}
+
+      {/* pic 6 */}
+      {user && userImages && userImages[5] && userImages[5].url && (
+        <View>
+          <PhotoCard src={userImages[5].url} />
+          {!hideUserTitle && (
+            <DiscoverProfileLikeContainer>
+              {matchButton()}
+            </DiscoverProfileLikeContainer>
+          )}
+        </View>
+      )}
     </SafeAreaView>
   )
 }

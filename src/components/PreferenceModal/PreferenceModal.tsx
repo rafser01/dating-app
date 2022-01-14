@@ -1,5 +1,18 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { Divider, Portal } from 'react-native-paper'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
+import { Alert, View } from 'react-native'
+import Slider from '@react-native-community/slider'
+import { useTheme } from 'styled-components'
+import MultiSlider, { LabelProps } from '@ptomasroos/react-native-multi-slider'
+
+import useOnceCall from '../../hooks/use-one-call/use-one-call'
+import {
+  getMe,
+  updateUserPreference,
+  getUserPreference,
+} from '../../fetchers/users'
+import { TUserPreference, TUser } from '../../fetchers/users.types'
 import { PreferenceModalProps } from './PreferenceModal.props'
 import {
   ModalPreference,
@@ -13,14 +26,10 @@ import {
   ModalPreferenceSubtitle,
   ModalPreferenceTitle,
 } from './PreferenceModal.styled'
-import { Alert, View } from 'react-native'
+
 import { SCREEN_WIDTH } from '../../constants/layout'
-import MultiSlider, { LabelProps } from '@ptomasroos/react-native-multi-slider'
-import Slider from '@react-native-community/slider'
-import { useTheme } from 'styled-components'
-import { useUserContext } from '../../contexts/user/user.context'
-import { useAuthContext } from '../../contexts/auth'
-import { useRecommendationContext } from '../../contexts/recommendation'
+
+import messageHandler from '../../utils/message-handler'
 
 const CustomLabelModal = ({
   oneMarkerLeftPosition,
@@ -40,28 +49,54 @@ const CustomLabelModal = ({
   )
 }
 
-const PreferenceModal = ({
-  visible,
-  userPreference,
-  onHandleModal,
-}: PreferenceModalProps) => {
+const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
+  const queryClient = useQueryClient()
   const theme = useTheme()
-  const { updateUserPreference } = useUserContext()
   const [modalChange, setModalChange] = useState<boolean>(false)
   const [multiSliderValue, setMultiSliderValue] = useState<number[]>([24, 28])
-  const [minAge, setMinAge] = useState<number>(18)
-  const [maxAge, setMaxAge] = useState<number>(100)
+  const minAge = 18
+  const maxAge = 100
   const [distance, setDistance] = useState(25)
 
-  const { user } = useAuthContext()
   const left = (distance * (SCREEN_WIDTH - 60)) / 100 - 15
-  const { getUserRecommendations } = useRecommendationContext()
 
-  useEffect(() => {
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+
+  const { data: userPreference } = useQuery<TUserPreference, Error>(
+    ['UserPreference'],
+    () => getUserPreference()
+  )
+
+  const { mutate: mutateUpdateUserPreference } = useMutation(
+    (body: TUserPreference) => updateUserPreference(body),
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries(['UserPreference'])
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
+
+  useOnceCall(async () => {
     if (user && user.age) {
       setMultiSliderValue([user.age - 4, user.age + 4])
     }
-  }, [user])
+  }, !!user && !userPreference)
+
+  useOnceCall(() => {
+    if (userPreference) {
+      const { max_age, max_distance, min_age } = userPreference
+      if (min_age && max_age) {
+        setMultiSliderValue([min_age, max_age])
+      }
+      if (max_distance) {
+        setDistance(max_distance)
+      }
+    }
+  }, !!userPreference)
 
   const handleMultiSliderValuesChange = (values: number[]) =>
     setMultiSliderValue(values)
@@ -71,7 +106,7 @@ const PreferenceModal = ({
       modifyPreferenceConfirmation()
     } else {
       setModalChange(false)
-      onHandleModal()
+      onRequestClose()
     }
   }
 
@@ -83,50 +118,42 @@ const PreferenceModal = ({
         {
           text: 'Cancel',
           onPress: () => {
-            const { max_age, max_distance, min_age } = userPreference
             setModalChange(false)
-            onHandleModal()
-            setMultiSliderValue([min_age, max_age])
-            setMaxAge(maxAge)
-            setMinAge(minAge)
-            setDistance(max_distance)
+            onRequestClose()
+            if (userPreference) {
+              const { max_age, max_distance, min_age } = userPreference
+              if (min_age && max_age) {
+                setMultiSliderValue([min_age, max_age])
+              }
+              if (max_distance) {
+                setDistance(max_distance)
+              }
+            }
           },
           style: 'cancel',
         },
         {
           text: 'Continue',
           onPress: async () => {
-            await updateUserPreference({
+            await mutateUpdateUserPreference({
               max_distance: distance,
               min_age: multiSliderValue[0],
               max_age: multiSliderValue[1],
-            }).then(async () => {
-              await getUserRecommendations()
             })
             setModalChange(false)
-            onHandleModal()
+            onRequestClose()
           },
         },
       ],
       { cancelable: false }
     )
 
-  useEffect(() => {
-    if (userPreference) {
-      const { max_age, max_distance, min_age } = userPreference
-      setMultiSliderValue([min_age, max_age])
-      setMaxAge(maxAge)
-      setMinAge(minAge)
-      setDistance(max_distance)
-    }
-  }, [userPreference])
-
   return (
     <Portal>
       <ModalPreference
         style={{ height: '100%' }}
         visible={visible}
-        onDismiss={onHandleModal}
+        onDismiss={onRequestClose}
         contentContainerStyle={{
           shadowColor: 'transparent',
         }}>

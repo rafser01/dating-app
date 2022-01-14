@@ -46,7 +46,7 @@ class UserImageService {
       await axios.delete(`${this.url}/${id}/delete`)
       return
     } catch (error) {
-      console.log(`error`, error)
+      console.error(error)
     }
   }
 }

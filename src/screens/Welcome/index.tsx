@@ -7,32 +7,37 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native'
+import { useMutation } from 'react-query'
+
+import { validateUserProfile } from '../../fetchers/users'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import CheckIcon from '../../assets/icons/checkmark.png'
 import LandingLogo from '../../assets/images/gather-logo-purple.png'
-import { useUserContext } from '../../contexts/user'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { AMPLITUDE_NEW_USER_EVENT } from '../../constants/amplitude'
 import messageHandler from '../../utils/message-handler'
 
 const WelcomeScreen = () => {
-  const { updateUserProfile } = useUserContext()
-  const { setIsLoggedIn, setInCompletedSession } = useAuthContext()
+  const { setIsLoggedIn } = useAuthContext()
 
-  const handleLogin = async () => {
-    updateUserProfile({
-      pending_signup_step: undefined,
-    })
-      .then(() => {
-        setInCompletedSession(null)
+  const { mutate: mutateValidateUserProfile } = useMutation(
+    () => validateUserProfile(),
+    {
+      onSuccess: () => {
         setIsLoggedIn(true)
         Amplitude.logEventAsync(AMPLITUDE_NEW_USER_EVENT)
-      })
-      .catch((err) => {
-        messageHandler.danger(err.message)
-      })
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
+
+  const handleLogin = async () => {
+    await mutateValidateUserProfile()
   }
 
   return (

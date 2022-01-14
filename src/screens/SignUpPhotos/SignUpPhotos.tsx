@@ -1,18 +1,20 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-// import { View } from 'react-native'
+import { useMutation } from 'react-query'
+
+import { updateUserProfile } from '../../fetchers/users'
+import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
+import { uploadImages } from '../../fetchers/user_images'
+import { TUploadImageType } from '../../fetchers/user_images.types'
+
 import ProgressBar from '../../components/ProgressBar'
 import UploadImage from '../../components/UploadImage'
-// import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import {
   PHOTOS_QUANTITY,
   REQUIRED_PHOTOS_QUANTITY,
 } from '../../constants/photo'
-import { useAuthContext } from '../../contexts/auth'
-import { useUserContext } from '../../contexts/user'
-import { useUserImageContext } from '../../contexts/user-image'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import { UploadImageType } from '../../types/upload-image'
+import messageHandler from '../../utils/message-handler'
 import { SignUpPhotosProps } from './SignUpPhotos.props'
 import {
   SignUpPhotosContainer,
@@ -20,12 +22,41 @@ import {
 } from './SignUpPhotos.styled'
 
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
-  const { uploadImages, uploadImagesLoading } = useUserImageContext()
-  const { setInCompletedSession } = useAuthContext()
-  const [disabled, setDisabled] = useState(true)
-  const [images, setImages] = useState<UploadImageType[]>([])
+  const [images, setImages] = useState<TUploadImageType[]>([])
   const [progress, setProgress] = useState(5)
-  const { updateUserProfile } = useUserContext()
+
+  const {
+    mutate: mutateUpdateUserProfile,
+    isLoading: loadingUpdateUserProfile,
+  } = useMutation(
+    (body: TUserUpdateRequest) =>
+      updateUserProfile({
+        ...body,
+        pending_signup_step: 'SIGN_UP_PROFILE_ANSWERS_SCREEN',
+      }),
+    {
+      onSuccess: (response: TUser) => {
+        navigation.navigate(
+          response.pending_signup_step || 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
+        )
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
+
+  const { mutate: mutateUploadImages, isLoading: loadingUploadImages } =
+    useMutation((images: TUploadImageType[]) => uploadImages(images), {
+      onSuccess: async () => {
+        await mutateUpdateUserProfile({})
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    })
 
   useEffect(() => {
     if (images && progress < 6) {
@@ -33,26 +64,20 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
     }
   }, [images])
 
-  const handlePhotos = (photos: UploadImageType[]) => {
-    setDisabled(photos.length >= REQUIRED_PHOTOS_QUANTITY ? false : true)
+  const handlePhotos = (photos: TUploadImageType[]) => {
     setImages(photos)
   }
 
   const handleImagesUpload = async () => {
-    await uploadImages(images)
-    await updateUserProfile({
-      pending_signup_step: 'SIGN_UP_PROFILE_ANSWERS_SCREEN',
-    })
-    setInCompletedSession('SIGN_UP_PROFILE_ANSWERS_SCREEN')
-    navigation.navigate('SIGN_UP_PROFILE_ANSWERS_SCREEN')
+    await mutateUploadImages(images)
   }
 
   return (
     <>
       <SignUpTemplate
         title="Use your best photos & show who you are!"
-        disabled={disabled}
-        loading={uploadImagesLoading}
+        disabled={images.length < REQUIRED_PHOTOS_QUANTITY}
+        loading={loadingUpdateUserProfile || loadingUploadImages}
         onNextPress={handleImagesUpload}>
         <SignUpPhotosTemplateSubtitle>
           Just be yourself & show some personality! :)

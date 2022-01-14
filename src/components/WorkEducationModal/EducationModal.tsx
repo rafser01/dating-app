@@ -1,9 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Modal, TextInput, Text, Pressable, View } from 'react-native'
 import ActionSheet from 'react-native-actionsheet'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
+
+import useOnceCall from '../../hooks/use-one-call/use-one-call'
+import { updateUserProfile, getMe } from '../../fetchers/users'
+import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 
 import Margin from '../Margin'
 import { theme } from '../../theme'
@@ -14,61 +19,47 @@ import {
 } from './WorkEducation.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import RightIcon from '../../assets/icons/right-icon.png'
-import { useUserContext, useUserProfile } from '../../contexts/user'
-import { useAuthContext } from '../../contexts/auth'
 import messageHandler from '../../utils/message-handler'
 import PickerItem from '../PickerItem'
 
 const EducationModal = () => {
+  const queryClient = useQueryClient()
   const { top } = useSafeAreaInsets()
-  const { user } = useAuthContext()
-  const userProfile = useUserProfile(user?.id)
-  const { updateUserProfile, getUserProfile } = useUserContext()
 
-  const [isValid, setIsValid] = useState<boolean>(false)
   const [showModal, setShowModal] = useState<boolean>(false)
   const [showPicker, setShowPicker] = useState<boolean>(false)
-  const [education, setEducation] = useState<string[] | undefined>([])
-  const [institution, setInstitution] = useState<string | undefined>(
-    education?.[0] || ''
-  )
-  const [gradYear, setGradYear] = useState<string | undefined>(
-    education?.[1] || ''
-  )
+  const [institution, setInstitution] = useState<string | undefined>()
+  const [gradYear, setGradYear] = useState<string | undefined>()
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const actionSheet: any = useRef()
-  const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
-  useEffect(() => {
-    if (institution === '' || gradYear === '') {
-      if (user) {
-        getUserProfile(user?.id)
-        console.log('fetch user')
-      }
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries(['UserProfile', user?.id])
+        setShowModal(false)
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
     }
-  }, [institution, gradYear])
+  )
 
-  useEffect(() => {
-    if (userProfile) {
-      const education = userProfile?.education
+  useOnceCall(async () => {
+    if (user?.education) {
+      const education = user?.education
       const educationArray = education?.split(' ')
       const institution = educationArray?.[0]
       const gradYear = educationArray?.[1]
-      setEducation(educationArray)
       setInstitution(institution)
       setGradYear(gradYear)
     }
-  }, [userProfile])
+  }, !!user)
 
-  useEffect(() => {
-    if (
-      (institution !== '' && institution !== undefined) ||
-      (gradYear !== '' && gradYear !== undefined)
-    ) {
-      setIsValid(true)
-    }
-  }, [institution, gradYear])
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const actionSheet: any = useRef()
 
   const onShowPicker = () => {
     //TODO: auto hide the date picker
@@ -76,33 +67,29 @@ const EducationModal = () => {
   }
 
   const onUpdateEducation = () => {
-    setShowModal(!showModal)
+    setShowModal(true)
   }
 
   const onRequestClose = () => {
-    setShowModal(!showModal)
+    setShowModal(false)
   }
 
-  const updateEducation = () => {
+  const updateEducation = async () => {
     if (institution !== '' || gradYear !== '') {
-      updateUserProfile({
+      await mutateUpdateUserProfile({
         education: `${institution} ${gradYear}`,
       })
-        .then(() => {
-          if (institution) {
-            setIsValid(true)
-          }
-        })
-        .catch((err) => {
-          messageHandler.danger(err.message)
-        })
     }
-    setShowModal(false)
   }
 
   const showActionSheet = () => {
     actionSheet?.current.show()
   }
+
+  const isValid =
+    (institution !== '' && institution !== undefined) ||
+    (gradYear !== '' && gradYear !== undefined)
+  const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
 
   return (
     <WorkEducationContainer valid={isValid} onPress={showActionSheet}>

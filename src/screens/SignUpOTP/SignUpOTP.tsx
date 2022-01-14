@@ -8,13 +8,19 @@ import {
   useBlurOnFulfill,
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field'
+import { useMutation } from 'react-query'
 
+import { createOTP, registerUserOrLogin } from '../../fetchers/auth'
+import {
+  TCreateOTPResponse,
+  TRegisterUserOrLoginRequest,
+  TRegisterUserOrLoginResponse,
+} from '../../fetchers/auth.types'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import { SCREEN_HEIGHT } from '../../constants/layout'
 import Text from '../../components/Text'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import { logger } from '../../utils/logger'
 import { palette } from '../../theme'
 import messageHandler from '../../utils/message-handler'
 import ShieldIcon from '../../assets/icons/ShieldIcon.png'
@@ -33,74 +39,59 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     value: code,
     setValue: setCode,
   })
-  const {
-    setIsLoggedIn,
-    setInCompletedSession,
-    createOTP,
-    registerUserOrLogin,
-    loadingOTP,
-    loadingLogIn,
-  } = useAuthContext()
+  const { setIsLoggedIn } = useAuthContext()
+
+  const { mutate: mutateCreateOTP, isLoading: loadingCreateOTP } = useMutation(
+    (phone: string) => createOTP(phone),
+    {
+      onSuccess: (response: TCreateOTPResponse) => {
+        console.log('OTP', response.otp)
+        navigation.navigate('SIGN_UP_OTP_SCREEN', {
+          phone,
+          requestId: response.request_id,
+          login: route.params ? route.params.login : false,
+        })
+      },
+      onError: (err: Error) => {
+        messageHandler.danger(err.message, false)
+      },
+    }
+  )
+
+  const { mutate: mutateConfirmOTP, isLoading: loadingConfirmOTP } =
+    useMutation(
+      (body: TRegisterUserOrLoginRequest) => registerUserOrLogin(body),
+      {
+        onSuccess: (response: TRegisterUserOrLoginResponse) => {
+          if (response.profile_completed) {
+            setIsLoggedIn(true)
+          } else {
+            navigation.navigate(
+              response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'
+            )
+          }
+        },
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        onError: (err: any) => {
+          messageHandler.danger(JSON.stringify(err.response.data), false)
+        },
+      }
+    )
 
   const handleGetCode = async () => {
-    try {
-      const response = await createOTP(
-        phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, '')
-      )
-      logger.info('OTP', response.otp)
-      setRequestIdCode(response.request_id)
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (err: any) {
-      console.error(err)
-      messageHandler.danger(err?.message, false)
-    }
+    await mutateCreateOTP(
+      phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, '')
+    )
   }
 
   const handleConfirmOTP = async () => {
-    if (code) {
-      try {
-        const response = await registerUserOrLogin({
-          requestId: requestIdCode,
-          otp: code,
-        })
-        if (route.params.login) {
-          // signin process
-          if (response.profile_completed) {
-            // completed signup
-            setInCompletedSession(null)
-            setIsLoggedIn(true)
-          } else {
-            // not completed signup
-            if (response.pending_signup_step) {
-              setInCompletedSession(response.pending_signup_step)
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              navigation.navigate(response.pending_signup_step as any)
-              return
-            } else {
-              setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
-              navigation.navigate('SIGN_UP_EMAIL_SCREEN')
-              return
-            }
-          }
-        } else {
-          // signup process
-          if (response.pending_signup_step) {
-            setInCompletedSession(response.pending_signup_step)
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            navigation.navigate(response.pending_signup_step as any)
-            return
-          } else {
-            setInCompletedSession('SIGN_UP_EMAIL_SCREEN')
-            navigation.navigate('SIGN_UP_EMAIL_SCREEN')
-            return
-          }
-        }
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      } catch (err: any) {
-        console.error(err)
-        messageHandler.danger(err?.message, false)
-      }
+    if (!code) {
+      return
     }
+    await mutateConfirmOTP({
+      requestId: requestIdCode,
+      otp: code,
+    })
   }
 
   const handleNavigateEditNumber = () => {
@@ -141,7 +132,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         icon={ShieldIcon}
         title="Enter your verification code"
         disabled={code.length < 6}
-        loading={loadingOTP || loadingLogIn}
+        loading={loadingConfirmOTP || loadingCreateOTP}
         onNextPress={handleConfirmOTP}>
         <Text color="paragraph">
           Sent to {phone.replace(/\(|\)/g, '').replace('-', ' ')}

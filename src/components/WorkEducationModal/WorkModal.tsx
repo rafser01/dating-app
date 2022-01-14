@@ -1,9 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Modal, TextInput, Text, Pressable, View } from 'react-native'
 import ActionSheet from 'react-native-actionsheet'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
+
+import useOnceCall from '../../hooks/use-one-call/use-one-call'
+import { updateUserProfile, getMe } from '../../fetchers/users'
+import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 
 import Margin from '../Margin'
 import { theme } from '../../theme'
@@ -14,84 +19,66 @@ import {
 } from './WorkEducation.styled'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import RightIcon from '../../assets/icons/right-icon.png'
-import { useUserContext, useUserProfile } from '../../contexts/user'
 import messageHandler from '../../utils/message-handler'
-import { useAuthContext } from '../../contexts/auth'
 
 const WorkModal = () => {
+  const queryClient = useQueryClient()
   const { top } = useSafeAreaInsets()
-  const { user } = useAuthContext()
-  const userProfile = useUserProfile(user?.id)
-  const { updateUserProfile, getUserProfile } = useUserContext()
-
-  const [isValid, setIsValid] = useState<boolean>(false)
   const [showModal, setShowModal] = useState<boolean>(false)
-  const [jobTitle, setJobTitle] = useState<string | null | undefined>(
-    userProfile?.occupation || ''
-  )
-  const [company, setCompany] = useState<string | null | undefined>(
-    userProfile?.company || ''
+  const [jobTitle, setJobTitle] = useState<string | null>(null)
+  const [company, setCompany] = useState<string | null>(null)
+
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: () => {
+        setShowModal(false)
+        queryClient.invalidateQueries(['UserProfile', user?.id])
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
   )
 
-  useEffect(() => {
-    if (userProfile) {
-      const jobTitle = userProfile?.occupation
-      const company = userProfile?.company
-      setJobTitle(jobTitle)
-      setCompany(company)
+  useOnceCall(async () => {
+    if (user?.occupation) {
+      setJobTitle(user?.occupation)
     }
-  }, [userProfile])
+    if (user?.company) {
+      setJobTitle(user?.company)
+    }
+  }, !!user)
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
-  const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
-
-  useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-extra-semi
-    ;async () => {
-      if (company === '' || jobTitle === '') {
-        if (user) {
-          await getUserProfile(user?.id)
-        }
-      }
-    }
-  }, [company, jobTitle])
-
-  useEffect(() => {
-    if (jobTitle || company) {
-      setIsValid(true)
-    }
-  }, [jobTitle, company])
 
   const onUpdateWork = () => {
-    setShowModal(!showModal)
+    setShowModal(true)
   }
 
   const onRequestClose = () => {
-    setShowModal(!showModal)
+    setShowModal(false)
   }
 
   const updateWork = async () => {
     if (jobTitle !== '' || company !== '') {
-      await updateUserProfile({
+      await mutateUpdateUserProfile({
         occupation: jobTitle,
         company: company,
       })
-        .then(() => {
-          if (jobTitle && company) {
-            setIsValid(true)
-          }
-        })
-        .catch((err) => {
-          messageHandler.danger(err.message)
-        })
     }
-    setShowModal(false)
   }
 
   const showActionSheet = () => {
     actionSheet?.current.show()
   }
+
+  const isValid = !!jobTitle || !!company
+  const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
 
   return (
     <WorkEducationContainer valid={isValid} onPress={showActionSheet}>

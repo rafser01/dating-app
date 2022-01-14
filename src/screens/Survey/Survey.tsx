@@ -1,11 +1,14 @@
 import React, { useState } from 'react'
 import { FlatList, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { useMutation } from 'react-query'
+
+import { deleteUserAccount } from '../../fetchers/users'
 import Checkbox from '../../components/Checkbox'
 import { SURVEY_LIST } from '../../constants/survey'
-import { useUserContext } from '../../contexts/user'
 import { SurveyCheckbox } from '../../types/survey-checkbox'
 import { SurveyProps } from './Survey.props'
+import messageHandler from '../../utils/message-handler'
 import {
   SurveyButton,
   SurveyButtonContainer,
@@ -17,8 +20,20 @@ import {
 } from './Survey.styled'
 
 const SurveyScreen = ({ navigation }: SurveyProps) => {
-  const { deleteUserAccount } = useUserContext()
   const [surveyList, setSurveyList] = useState<SurveyCheckbox[]>(SURVEY_LIST)
+
+  const { mutate: mutateDeleteAccount } = useMutation(
+    (reasons: string[]) => deleteUserAccount(reasons),
+    {
+      onSuccess: () => {
+        navigation.navigate('DELETE_ACCOUNT_LANDING_SCREEN')
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
 
   const handleCheck = (checkbox: SurveyCheckbox) => {
     const list = [...surveyList]
@@ -37,9 +52,7 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
         return ''
       })
       if (reasons.length > 0) {
-        await deleteUserAccount(reasons).then(() =>
-          navigation.navigate('DELETE_ACCOUNT_LANDING_SCREEN')
-        )
+        await mutateDeleteAccount(reasons)
       }
     }
   }

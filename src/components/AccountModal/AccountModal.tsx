@@ -64,16 +64,14 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
             <AccountModalAction
               disabled={true}
               onPress={() => console.log('Push Notifications')}>
-              <AccountModalText color="disabled">
-                Push Notifications
-              </AccountModalText>
+              <AccountModalText>Push Notifications</AccountModalText>
               <IconButton icon="chevron-right" color="#B4B4B4" size={20} />
             </AccountModalAction>
             <Divider />
             <AccountModalAction
               disabled={true}
               onPress={() => console.log('Email')}>
-              <AccountModalText color="disabled">Email</AccountModalText>
+              <AccountModalText>Email</AccountModalText>
               <IconButton icon="chevron-right" color="#B4B4B4" size={20} />
             </AccountModalAction>
             <Divider />

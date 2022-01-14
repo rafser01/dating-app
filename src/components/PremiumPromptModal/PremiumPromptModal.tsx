@@ -13,12 +13,11 @@ const PremiumPromptModal = () => {
   const navigation = useNavigation()
   const { user } = useAuthContext()
   const { interestedUsers, getInterestedUsers } = useUserContext()
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [isPremium, setIsPremium] = useState<boolean>(false)
   const [plan, setPlan] = useState<string | null>('1 MONTH')
   const [premiumModal, setPremiumModal] = useState<boolean>(false)
   const [showTab, setShowTab] = useState<boolean>(true)
-
-  console.log(isPremium)
 
   useEffect(() => {
     if (interestedUsers.length === 0) {

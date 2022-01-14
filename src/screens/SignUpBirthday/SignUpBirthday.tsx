@@ -1,24 +1,48 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
+import { Platform, View } from 'react-native'
+import { useMutation } from 'react-query'
+
+import { updateUserProfile } from '../../fetchers/users'
+import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
+
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpBirthdayProps } from './SignUpBirthday.props'
 import DateTimePicker from '@react-native-community/datetimepicker'
 import getAge from '../../utils/get-age'
-import { useUserContext } from '../../contexts/user/user.context'
 import messageHandler from '../../utils/message-handler'
-import { useAuthContext } from '../../contexts/auth'
-import { Platform, View } from 'react-native'
+
 import { Text } from '../../components'
 import { SignUpBirthdayButton } from './SignUpBirthday.styled'
 import ProgressBar from '../../components/ProgressBar'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
-  const { updateUserProfile, loadingUpdateUser } = useUserContext()
-  const { setInCompletedSession } = useAuthContext()
   const [showDatePicker, setShowDatePicker] = useState<boolean>(true)
   const [birthdate, setBirthdate] = useState(new Date())
   const [age, setAge] = useState(0)
   const [progress, setProgress] = useState(1)
+
+  const {
+    mutate: mutateUpdateUserProfile,
+    isLoading: loadingUpdateUserProfile,
+  } = useMutation(
+    (body: TUserUpdateRequest) =>
+      updateUserProfile({
+        ...body,
+        pending_signup_step: 'SIGN_UP_GENDER_SCREEN',
+      }),
+    {
+      onSuccess: (response: TUser) => {
+        navigation.navigate(
+          response.pending_signup_step || 'SIGN_UP_GENDER_SCREEN'
+        )
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
 
   useEffect(() => {
     if (age && progress < 2) {
@@ -34,21 +58,13 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
     }
   }
 
-  const handleNext = () => {
+  const handleNext = async () => {
     const iso8601 = `${birthdate.getFullYear()}-${
       birthdate.getMonth() + 1
     }-${birthdate.getDate()}`
-    updateUserProfile({
+    await mutateUpdateUserProfile({
       birth_date: iso8601,
-      pending_signup_step: 'SIGN_UP_GENDER_SCREEN',
     })
-      .then(async () => {
-        setInCompletedSession('SIGN_UP_GENDER_SCREEN')
-        navigation.navigate('SIGN_UP_GENDER_SCREEN')
-      })
-      .catch((err) => {
-        messageHandler.danger(err.message, false)
-      })
   }
 
   return (
@@ -56,7 +72,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
       <SignUpTemplate
         title="What's your date of birth?"
         disabled={age < 18}
-        loading={loadingUpdateUser}
+        loading={loadingUpdateUserProfile}
         onNextPress={handleNext}>
         {Platform.OS === 'ios' && (
           <DateTimePicker

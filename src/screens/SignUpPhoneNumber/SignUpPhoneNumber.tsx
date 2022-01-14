@@ -1,12 +1,15 @@
 import React from 'react'
 import { useState } from 'react'
 import { View, Platform } from 'react-native'
+
+import { useMutation } from 'react-query'
+
+import { createOTP } from '../../fetchers/auth'
+import { TCreateOTPResponse } from '../../fetchers/auth.types'
 import Input from '../../components/Input'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
-import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import { logger } from '../../utils/logger'
 import messageHandler from '../../utils/message-handler'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { SignUpPhoneNumberProps } from './SignUpPhoneNumber.props'
@@ -23,27 +26,34 @@ const SignUpPhoneNumberScreen = ({
 }: SignUpPhoneNumberProps) => {
   const [phone, setPhone] = useState('')
   const [transit, setTransit] = useState(false)
-  const { createOTP, loadingOTP, setInCompletedSession } = useAuthContext()
+
+  const { mutate: mutateCreateOTP, isLoading: loadingCreateOTP } = useMutation(
+    (phone: string) => createOTP(phone),
+    {
+      onSuccess: (response: TCreateOTPResponse) => {
+        console.log('OTP', response.otp)
+        navigation.navigate('SIGN_UP_OTP_SCREEN', {
+          phone,
+          requestId: response.request_id,
+          login: route.params ? route.params.login : false,
+        })
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
 
   const handlePhoneChange = (text: string) => {
     setPhone(normalizePhone(text))
   }
 
-  const handleNextPress = () => {
+  const handleNextPress = async () => {
     setTransit(true)
-    createOTP(phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, ''))
-      .then(async (res) => {
-        logger.info('OTP', res.otp)
-        setInCompletedSession('SIGN_UP_OTP_SCREEN')
-        navigation.navigate('SIGN_UP_OTP_SCREEN', {
-          phone,
-          requestId: res.request_id,
-          login: route.params ? route.params.login : false,
-        })
-      })
-      .catch((err) => {
-        messageHandler.danger(err.message, false)
-      })
+    await mutateCreateOTP(
+      phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, '')
+    )
   }
 
   return (
@@ -53,7 +63,7 @@ const SignUpPhoneNumberScreen = ({
         title="What’s your cell phone number?"
         subtext="We'll send you a text with a verification code to make sure you're real. Message and data rates may apply."
         disabled={phone.length < 12}
-        loading={loadingOTP}
+        loading={loadingCreateOTP}
         onNextPress={handleNextPress}>
         <SignUpPhoneNumberContainer>
           <SignUpPhoneNumberCountryCode />
@@ -82,7 +92,8 @@ const SignUpPhoneNumberScreen = ({
               ? SCREEN_HEIGHT * 0.16
               : SCREEN_HEIGHT * 0.135,
           marginLeft: 20,
-        }}></View>
+        }}
+      />
     </>
   )
 }

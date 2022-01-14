@@ -79,7 +79,7 @@ function ProfileDetailsCard({
             <ProfileDetailsIcon
               source={EducationIcon}
               resizeMode="contain"
-              style={{ marginRight: 10, width: 35, height: 35 }}
+              style={{ marginLeft: -7, width: 37, height: 37, marginRight: 5 }}
             />
             <ProfileDetailsText>{education}</ProfileDetailsText>
           </ProfileDetailsContent>

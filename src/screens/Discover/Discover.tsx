@@ -431,9 +431,8 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
         </DiscoverDislikeContainer>
       )}
       <PreferenceModal
-        userPreference={userPreference}
         visible={showPreferenceModal}
-        onHandleModal={() => {
+        onRequestClose={() => {
           setShowModal(!showPreferenceModal)
         }}
       />

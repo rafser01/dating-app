@@ -1,17 +1,12 @@
-import { UpsertUserQuoteRequest } from '../../api/user-quote'
-import { Prompt } from '../../models/prompt.model'
-import { UserQuote } from '../../models/user-quote.model'
+import {
+  TUserQuote,
+  TUpsertUserQuoteRequest,
+} from '../../fetchers/user_quotes.types'
 
-export type ProfileAnswersQuote = {
-  order_index: number
-  prompt?: Prompt | null
-  quote: string
-  remote?: boolean
-}
 export interface ProfileAnswersProps {
   quotesQuantity?: number
   showRequired?: boolean
-  initialQuotes?: UserQuote[]
-  onUserQuotesChange?: (answers: UpsertUserQuoteRequest[]) => void
+  answers?: TUserQuote[]
+  onUserQuotesChange?: (answer: TUpsertUserQuoteRequest) => void
   onDisabled?: (isDisabled: boolean) => void
 }

@@ -1,17 +1,13 @@
 import React, { useEffect } from 'react'
 import { useState } from 'react'
-import {
-  ProfileAnswersProps,
-  ProfileAnswersQuote,
-} from './ProfileAnswers.props'
-import Text from '../../components/Text'
 import { SafeAreaView } from 'react-native'
-import { Prompt } from '../../models/prompt.model'
-import { useMemo } from 'react'
-import ProfileAnswersModal from './ProfileAnswersModal'
+
+import { ProfileAnswersProps } from './ProfileAnswers.props'
+import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
+import Text from '../../components/Text'
 import ProfileAnswer from './ProfileAnswer'
 
-const emptyUserQuote = (orderIndex: number): ProfileAnswersQuote => ({
+const emptyUserQuote = (orderIndex: number): TProfileAnswersQuote => ({
   order_index: orderIndex,
   quote: '',
   prompt: null,
@@ -20,48 +16,23 @@ const emptyUserQuote = (orderIndex: number): ProfileAnswersQuote => ({
 
 const ProfileAnswers = ({
   showRequired = true,
-  initialQuotes = [],
+  answers = [],
   onUserQuotesChange,
-  quotesQuantity = 3,
   onDisabled,
+  quotesQuantity = 3,
 }: ProfileAnswersProps) => {
-  const quotesToRender = useMemo(
-    () => [...Array(quotesQuantity).keys()].map(emptyUserQuote),
-    [quotesQuantity]
-  )
-  const [showModal, setShowModal] = useState<boolean>(false)
-  const [currentOrderIndex, setCurrentOrderIndex] = useState<number | null>(
-    null
-  )
-  const [userQuotes, setUserQuotes] = useState<ProfileAnswersQuote[]>([])
-  const [mode, setMode] = useState<'prompt' | 'answer'>('prompt')
+  const [userAnswers, setUserAnswers] = useState<TProfileAnswersQuote[]>([])
 
   useEffect(() => {
-    const existingQuotes = initialQuotes.map((quote) => ({
-      prompt: quote.prompt,
-      order_index: quote.order_index,
-      quote: quote.quote,
-      remote: true,
-    }))
-    if (userQuotes.length === 0) {
-      setUserQuotes(
-        existingQuotes.length < quotesToRender.length
-          ? [
-              ...existingQuotes,
-              ...quotesToRender.slice(
-                existingQuotes.length,
-                quotesToRender.length
-              ),
-            ]
-          : existingQuotes
-      )
+    if (answers) {
+      setUserAnswers(answers)
     }
-  }, [initialQuotes, userQuotes])
+  }, answers)
 
   useEffect(() => {
-    if (onDisabled && userQuotes) {
-      const nonQuotes: ProfileAnswersQuote[] = []
-      userQuotes.map((quote) => {
+    if (onDisabled && userAnswers) {
+      const nonQuotes: TProfileAnswersQuote[] = []
+      userAnswers.map((quote) => {
         if (!quote.prompt) nonQuotes.push(quote)
       })
       if (nonQuotes.length > 0) {
@@ -70,97 +41,39 @@ const ProfileAnswers = ({
         onDisabled(false)
       }
     }
-  }, [onDisabled, userQuotes])
+  }, [onDisabled, userAnswers])
 
-  const handleAddAnswer = (orderIndex: number) => {
-    setShowModal(true)
-    setCurrentOrderIndex(orderIndex)
-  }
-
-  const handleRemoveAnswer = (orderIndex: number) => {
-    const quotes = [...userQuotes]
-    const newQuotes = quotes.filter((quote) => {
-      if (quote.order_index !== orderIndex) {
-        return quote
-      }
-    })
-    if (onUserQuotesChange && newQuotes) {
-      onUserQuotesChange(
-        newQuotes
-          .filter(
-            (userQuote) =>
-              userQuote.quote !== '' && userQuote.prompt && !userQuote.remote
-          )
-          .map((userQuote) => ({
-            prompt_id: userQuote.prompt ? userQuote.prompt.id : '',
-            quote: userQuote.quote,
-            order_index: userQuote.order_index,
-          }))
-      )
-    }
-    setUserQuotes(
-      userQuotes.map((answer) =>
-        answer.order_index === orderIndex ? emptyUserQuote(orderIndex) : answer
-      )
-    )
-  }
-
-  const handleSelectPrompt = (prompt: Prompt) => {
-    if (currentOrderIndex !== null) {
-      const answer = { ...userQuotes[currentOrderIndex], prompt }
-      setUserQuotes(
-        userQuotes.map((value) =>
-          value.order_index === currentOrderIndex ? answer : value
-        )
-      )
-    }
-  }
-
-  const handleAnswerTextChange = (text: string) => {
-    if (currentOrderIndex !== null) {
-      const answer = { ...userQuotes[currentOrderIndex], quote: text }
-      setUserQuotes(
-        userQuotes.map((value) =>
-          value.order_index === currentOrderIndex ? answer : value
-        )
-      )
-    }
-  }
-
-  const handleDone = () => {
-    setShowModal(false)
+  const handleAddOrUpdateAnswer = (answer: TProfileAnswersQuote) => {
     if (onUserQuotesChange) {
-      onUserQuotesChange(
-        userQuotes
-          .filter(
-            (userQuote) =>
-              userQuote.quote !== '' && userQuote.prompt && !userQuote.remote
-          )
-          .map((userQuote) => ({
-            prompt_id: userQuote.prompt ? userQuote.prompt.id : '',
-            quote: userQuote.quote,
-            order_index: userQuote.order_index,
-          }))
-      )
+      onUserQuotesChange({
+        prompt_id: answer.prompt ? answer.prompt.id : '',
+        quote: answer.quote,
+        order_index: answer.order_index,
+      })
     }
   }
 
-  const handleCloseModal = () => {
-    if (currentOrderIndex !== null) handleRemoveAnswer(currentOrderIndex)
-    setShowModal(false)
+  const handleRemoveAnswer = (answer: TProfileAnswersQuote) => {
+    console.log(answer)
+    // TODO develop me
   }
 
   return (
     <SafeAreaView>
-      {userQuotes.map((userQuote, i) => (
+      {answers.map((answer, i) => (
         <ProfileAnswer
           key={i}
-          onAddAnswer={handleAddAnswer}
+          onAddOrUpdateAnswer={handleAddOrUpdateAnswer}
           onRemoveAnswer={handleRemoveAnswer}
-          quote={userQuote}
-          mode={mode}
-          setMode={setMode}
-          setShowModal={setShowModal}
+          answer={answer}
+        />
+      ))}
+      {[...Array(quotesQuantity - answers.length).keys()].map((index) => (
+        <ProfileAnswer
+          key={answers.length + index}
+          onAddOrUpdateAnswer={handleAddOrUpdateAnswer}
+          onRemoveAnswer={handleRemoveAnswer}
+          answer={emptyUserQuote(answers.length + index)}
         />
       ))}
       {showRequired && (
@@ -170,18 +83,6 @@ const ProfileAnswers = ({
             marginLeft: 5,
           }}>{`${quotesQuantity} required`}</Text>
       )}
-      <ProfileAnswersModal
-        onAnswerTextChange={handleAnswerTextChange}
-        mode={mode}
-        setMode={setMode}
-        onDone={handleDone}
-        onClose={handleCloseModal}
-        onSeletPrompt={handleSelectPrompt}
-        visible={showModal}
-        currentAnswer={
-          currentOrderIndex !== null ? userQuotes[currentOrderIndex] : null
-        }
-      />
     </SafeAreaView>
   )
 }

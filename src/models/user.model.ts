@@ -54,4 +54,5 @@ export type User = {
   tutorial_watched?: null | boolean
   go_to_mass?: null | string
   is_fake_user?: null | boolean
+  is_enabled_region?: null | boolean
 }
