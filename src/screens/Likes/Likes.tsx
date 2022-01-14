@@ -44,14 +44,17 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     const checkNewUser = async () => {
       if (user?.tutorial_watched) {
         setShowTutorial(false)
+        setModeModalOpen(false)
       } else {
         setShowTutorial(true)
+        setModeModalOpen(true)
       }
     }
     checkNewUser()
   }
 
   useEffect(() => {
+    console.log('adkahldahdk: ', user?.tutorial_watched)
     handleNewUserTutorial()
   }, [user])
 
@@ -161,26 +164,24 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           </LikesEmptyContainer>
         ) : (
           <ScrollView>
-            <BlurView intensity={isPremium ? 0 : 80}>
-              <LikesCardsContainer>
-                {interestedUsers.map((user, index) => (
-                  <LikeCard
-                    user={user}
-                    key={index}
-                    disabled={!isPremium}
-                    onPressed={() =>
-                      navigation.navigate('LIKES_PROFILE_SCREEN', {
-                        user,
-                      })
-                    }
-                  />
-                ))}
-              </LikesCardsContainer>
-
-              {!isPremium && interestedUsers?.length > 0 && (
+            <LikesCardsContainer>
+              {interestedUsers.map((user, index) => (
+                <LikeCard
+                  user={user}
+                  key={index}
+                  disabled={false} //Changed to false since moenetisation is postponed.
+                  onPressed={() =>
+                    navigation.navigate('LIKES_PROFILE_SCREEN', {
+                      user,
+                    })
+                  }
+                />
+              ))}
+            </LikesCardsContainer>
+            {/* premium prompt for future monetization purppose */}
+            {/* {!isPremium && interestedUsers?.length > 0 && (
                 <PremiumPromptModal />
-              )}
-            </BlurView>
+              )} */}
           </ScrollView>
         )}
       </LikesContainer>

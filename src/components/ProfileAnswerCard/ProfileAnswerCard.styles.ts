@@ -27,6 +27,6 @@ export const ProfileAnswerCardQuestion = styled(Text).attrs(() => ({
 export const ProfileAnswerCardAnswer = styled(Text).attrs(() => ({
   size: ANSWER_FONT_SIZE,
 }))`
-  font-family: ${typography.aclonica};
+  font-family: ${typography.alata};
   line-height: ${ANSWER_FONT_SIZE}px;
 `

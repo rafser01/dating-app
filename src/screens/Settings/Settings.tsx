@@ -109,24 +109,25 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             <SettingsContainerItemIcon
               source={PenIcon}
               style={{
-                width: 16,
-                height: 16,
+                width: 30,
+                height: 30,
               }}
             />
             <Text
               align="center"
-              size={18}
+              size={20}
               style={{
                 fontFamily: `${typography.nats}`,
-                width: 35,
-                lineHeight: 25,
+                width: '100%',
+                lineHeight: 32,
                 marginBottom: 0,
               }}>
               {user?.first_name}
             </Text>
           </SettingsUserNameContainer>
         </SettingsContainerUserItem>
-        {!user?.premium && (
+        {/* Premium modal for future monetization */}
+        {/* {!user?.premium && (
           <TouchableOpacity
             onPress={() => setShowPremiumModal(true)}
             style={{
@@ -145,7 +146,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
               Upgrade to Premium
             </Text>
           </TouchableOpacity>
-        )}
+        )} */}
         <SettingsContainerItem onPress={() => setShowModeModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
             Mode
@@ -273,7 +274,8 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             onCancel={() => setShowModeModal(false)}
           />
         </Modal>
-        <Modal
+        {/* Premium modal for future monetization */}
+        {/* <Modal
           animationType="slide"
           transparent={true}
           visible={showPremiumModal}>
@@ -282,7 +284,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
               setShowPremiumModal(false)
             }}
           />
-        </Modal>
+        </Modal> */}
         <AccountModal
           visible={showAccountModal}
           onRequestClose={() => {

@@ -7,7 +7,7 @@ import { ProfileAboutCardProps } from './ProfileAboutCard.props'
 //STYLES
 import {
   ProfileAboutCardContainer,
-  ProfileAboutCardTitle,
+  // ProfileAboutCardTitle,
   ProfileAboutCardAbout,
 } from './ProfileAboutCard.styles'
 
@@ -24,7 +24,6 @@ function ProfileAboutCard({ about }: ProfileAboutCardProps) {
             }
           : { elevation: 8 }
       }>
-      <ProfileAboutCardTitle>About Me</ProfileAboutCardTitle>
       <ProfileAboutCardAbout>{about}</ProfileAboutCardAbout>
     </ProfileAboutCardContainer>
   )

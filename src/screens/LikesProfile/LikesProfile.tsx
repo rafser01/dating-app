@@ -35,6 +35,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     })
       .then(async (response: UpsertGradeResponse) => {
         if (response.msg === 'Out of likes') {
+          //User daily no of likes updated from 8 to 1000 from backend.
           navigation.navigate('OUT_OF_LIKES_SCREEN')
         }
         if (isLike) {

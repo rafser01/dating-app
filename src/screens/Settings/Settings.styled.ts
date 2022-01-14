@@ -25,24 +25,24 @@ export const SettingsContainerUserItem = styled.TouchableOpacity`
 `
 export const SettingsUserContainer = styled.View`
   background-color: #842bd7;
-  width: 150px;
-  height: 150px;
-  border-radius: 80px;
+  width: 180px;
+  height: 180px;
+  border-radius: 90px;
   justify-content: center;
   align-content: center;
 `
 export const SettingsUserImageContainer = styled.Image`
   border-width: 5px;
   border-color: white;
-  width: 140px;
-  height: 140px;
-  border-radius: 70px;
+  width: 170px;
+  height: 170px;
+  border-radius: 85px;
   align-self: center;
 `
 export const SettingsUserNameContainer = styled.TouchableOpacity`
-  width: 80px;
-  height: 80px;
-  border-radius: 40px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50px;
   background-color: white;
   position: relative;
   flex-direction: column;
