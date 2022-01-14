@@ -25,6 +25,7 @@ const ImageCard = ({
   const [loading, setLoading] = useState(false)
   const theme = useTheme()
   const exists = !!image
+
   const handlePickImage = async () => {
     const granted =
       await PermissionHandler.requestMediaLibraryPermissionsAsync()

@@ -9,7 +9,7 @@ export const SelectModeContainer = styled.View``
 
 export const SelectModeSubtitle = styled(Text)`
   color: #414141;
-  margin-top: -70px;
+  margin-top: -50px;
 `
 
 export const SelectModeOptionContainer = styled.View`

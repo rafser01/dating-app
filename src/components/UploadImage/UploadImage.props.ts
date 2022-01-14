@@ -10,4 +10,5 @@ export interface UploadImageProps {
   onLoaded: (images: UploadImageType[]) => void
   onRemove?: (images: UploadImageType[]) => void
   showMessage?: (show: boolean) => void
+  loading?: boolean
 }

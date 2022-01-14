@@ -1,12 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React, { useCallback, useEffect, useState } from 'react'
+import React from 'react'
 import { SafeAreaView } from 'react-native'
-import { findIndex } from 'lodash'
 import { ScrollView } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 
-import useOnceCall from '../../../hooks/use-one-call/use-one-call'
 import { getMe } from '../../../fetchers/users'
 import { TUser, TMatchOption } from '../../../fetchers/users.types'
 import {
@@ -79,6 +77,7 @@ const SettingsEditProfile = (Props: any) => {
     {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserImages', user?.id])
+        queryClient.invalidateQueries(['UserImages'])
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: (err: any) => {
@@ -92,6 +91,7 @@ const SettingsEditProfile = (Props: any) => {
     {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserImages', user?.id])
+        queryClient.invalidateQueries(['UserImages'])
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: (err: any) => {

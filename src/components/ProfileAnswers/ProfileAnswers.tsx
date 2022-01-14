@@ -68,14 +68,15 @@ const ProfileAnswers = ({
           answer={answer}
         />
       ))}
-      {[...Array(quotesQuantity - answers.length).keys()].map((index) => (
-        <ProfileAnswer
-          key={answers.length + index}
-          onAddOrUpdateAnswer={handleAddOrUpdateAnswer}
-          onRemoveAnswer={handleRemoveAnswer}
-          answer={emptyUserQuote(answers.length + index)}
-        />
-      ))}
+      {quotesQuantity > answers.length &&
+        [...Array(quotesQuantity - answers.length).keys()].map((index) => (
+          <ProfileAnswer
+            key={answers.length + index}
+            onAddOrUpdateAnswer={handleAddOrUpdateAnswer}
+            onRemoveAnswer={handleRemoveAnswer}
+            answer={emptyUserQuote(answers.length + index)}
+          />
+        ))}
       {showRequired && (
         <Text
           color="paragraph"
