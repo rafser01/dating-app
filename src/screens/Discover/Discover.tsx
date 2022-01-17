@@ -4,11 +4,24 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   View,
-  Text,
-  Pressable,
-  Modal,
-  Image,
 } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
+import ActionSheet from 'react-native-actionsheet'
+import { useMutation, useQuery } from 'react-query'
+
+import {
+  getUserRecommendations,
+  getMe,
+  updateUserProfile,
+} from '../../fetchers/users'
+import { upsertGrade } from '../../fetchers/grades'
+import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
+import useOnceCall from '../../hooks/use-one-call/use-one-call'
+import {
+  TUpsertGradeRequest,
+  TUpsertGradeResponse,
+} from '../../fetchers/grades.types'
+
 import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
 
@@ -24,105 +37,103 @@ import {
 
 import DiscoverEmptyState from './components/DiscoverEmptyState'
 import { DiscoverContent } from './Discover.styled'
-import { ScrollView } from 'react-native-gesture-handler'
+
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
-import ClapIcon from '../../assets/icons/clap-symbol.png'
-import HeartIcon from '../../assets/icons/heart.png'
-import { useAuthContext } from '../../contexts/auth'
-import { useRecommendationContext } from '../../contexts/recommendation'
-import { useUserContext } from '../../contexts/user'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import DiscoverProfile from '../../components/DiscoverProfile'
-import TimeoutModal from '../../components/TimeoutModal'
-import { useGradeContext } from '../../contexts/grade'
+
 import messageHandler from '../../utils/message-handler'
-import { User } from '../../models'
-import { useConversationContext } from '../../contexts/conversation'
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
 import PreferenceIcon from '../../assets/icons/preference.png'
 import DotIcon from '../../assets/icons/elipses.png'
-import { AMPLITUDE_LIKE_EVENT } from '../../constants/amplitude'
-import * as Amplitude from 'expo-analytics-amplitude'
-import { UpsertGradeResponse } from '../../api/grade'
 import { DiscoverProps } from '.'
-import ActionSheet from 'react-native-actionsheet'
-import { Divider } from 'react-native-paper'
-import LikesIcon from '../../assets/icons/heart.png'
+import TutorialModal from '../../components/TutorialModal'
+import { SCREEN_HEIGHT } from '../../constants/layout'
+
 // import { useNavigation } from '@react-navigation/core'
 
 const DiscoverScreen = ({ navigation }: DiscoverProps) => {
-  // const goto = useNavigation()
-  const { updateOutOfLikes } = useUserContext()
-  const { user, setInCompletedSession } = useAuthContext()
-  const { getConversations, conversations } = useConversationContext()
-  const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
-  const [likeModalVisible, setLikeModalVisible] = useState<boolean>(false)
-  const [showTutorial, setShowTutorial] = useState<boolean>(false)
-  const [modeModalOpen, setModeModalOpen] = useState<boolean>(false)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const actionSheet: any = useRef()
+
   const [scrolled, setScrolled] = useState<boolean>(false)
+  const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
+  const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
+  const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
+
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
   const {
-    getUserPreference,
-    userPreference,
-    showPreferenceModal,
-    setShowModal,
-    updateUserProfile,
-    updateUserLocation,
-  } = useUserContext()
+    data: userRecommendationsData,
+    refetch: refetchUserRecommendations,
+    isLoading: loadingUserRecomendations,
+  } = useQuery<TUser[], Error>(['UserRecommendations'], () =>
+    getUserRecommendations()
+  )
+  const userRecommendations = userRecommendationsData || []
+  const userRecommendation =
+    userRecommendations && userRecommendations.length > 0
+      ? userRecommendations[0]
+      : null
 
-  const {
-    userRecommendations,
-    getUserRecommendations,
-    updateUserRecommendations,
-  } = useRecommendationContext()
-
-  const { upsertGrade } = useGradeContext()
-
-  useEffect(() => {
-    async function updateLocation() {
-      const permission = await PermissionHandler.requestLocationPermission()
-      setIsLocationEnabled(permission)
-      if (permission) {
-        updateUserLocation()
-      }
-    }
-    updateLocation()
-  }, [])
-
-  useEffect(() => {
-    setInCompletedSession(null)
-    const refetchData = navigation.addListener('focus', async () => {
-      // eslint-disable-next-line @typescript-eslint/no-extra-semi
-      ;(async () => {
-        if (!userRecommendations) {
-          await getUserRecommendations()
+  const { mutate: mutateUpsertGrade } = useMutation(
+    (body: TUpsertGradeRequest) => upsertGrade(body),
+    {
+      onSuccess: async (response: TUpsertGradeResponse) => {
+        await refetchUserRecommendations()
+        if (response.reported) {
+          Alert.alert('Submitted', 'Account successfully reported')
         }
-      })()
-      if (!conversations || conversations.length === 0) {
-        // eslint-disable-next-line @typescript-eslint/no-extra-semi
-        ;(async () => {
-          await getConversations()
-        })()
-      }
-    })
-    return refetchData
-  }, [navigation])
-
-  useEffect(() => {
-    if (!userPreference) {
-      handleUserPreferences()
+        if (response.matched_user) {
+          navigation.navigate('ITS_A_MATCH_SCREEN', {
+            channel_id: response.channel_id,
+            matchedUser: response.matched_user,
+          })
+        }
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        if (err.status === 400) {
+          navigation.navigate('OUT_OF_LIKES_SCREEN')
+        }
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
     }
-  }, [userPreference])
+  )
 
-  const handleUserPreferences = async () => {
-    await getUserPreference().then(async () => {
-      await getConversations()
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: (response: TUser) => {
+        if (response.tutorial_watched) {
+          setShowTutorialModal(false)
+        }
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
+
+  const handleLike = async () => {
+    if (!userRecommendation) {
+      return
+    }
+    await mutateUpsertGrade({
+      recipient_user_id: userRecommendation.id,
+      liked: true,
     })
   }
 
-  const handlePreferencesPopup = () => {
-    setShowModal(!showPreferenceModal)
+  const handleDislike = async () => {
+    if (!userRecommendation) {
+      return
+    }
+    await mutateUpsertGrade({
+      recipient_user_id: userRecommendation.id,
+      liked: false,
+    })
   }
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -132,84 +143,32 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     setScrolled(scrolledPercent > 4 ? true : false)
   }
 
-  const handleLike = async (userId: string) => {
-    if (userRecommendations && userRecommendations.length > 0) {
-      const recommendations: User[] = [...userRecommendations]
-      const newUserRecommendations = recommendations.filter(
-        (recommendation) => recommendation.id !== userId
-      )
-      await upsertGrade({
-        recipient_user_id: userId,
-        liked: true,
-      })
-        .then(async (response: UpsertGradeResponse) => {
-          Amplitude.logEventAsync(AMPLITUDE_LIKE_EVENT)
-          updateUserRecommendations(newUserRecommendations)
-          if (response.matched_user) {
-            await getConversations()
-            navigation.navigate('ITS_A_MATCH_SCREEN', {
-              channel_id: response.channel_id,
-              matchedUser: response.matched_user,
-            })
-          }
-        })
-        .catch((err) => {
-          if (err.status === 400) {
-            updateOutOfLikes(true)
-            navigation.navigate('OUT_OF_LIKES_SCREEN')
-          } else {
-            messageHandler.danger(err.message, false)
-          }
-        })
+  useEffect(() => {
+    async function updateLocation() {
+      const permission = await PermissionHandler.requestLocationPermission()
+      setIsLocationEnabled(permission)
     }
-  }
+    updateLocation()
+  }, [])
 
-  const handleDislike = async () => {
-    if (userRecommendations && userRecommendations.length > 0) {
-      const recommendations: User[] = [...userRecommendations]
-      const currentUser = userRecommendations[0]
-      const newUserRecommendations = recommendations.filter(
-        (recommendation) => recommendation.id !== currentUser.id
-      )
-      await upsertGrade({
-        recipient_user_id: currentUser.id,
-        liked: false,
-      })
-        .then(() => updateUserRecommendations(newUserRecommendations))
-        .catch((err) => {
-          messageHandler.danger(err.message, false)
-        })
+  useOnceCall(() => {
+    if (!user?.tutorial_watched) {
+      setShowTutorialModal(true)
     }
-  }
+  }, !!user)
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const actionSheet: any = useRef()
   const optionArray = ['Report', 'Cancel']
 
   const handleReportUser = async () => {
-    if (!userRecommendations) {
+    if (!userRecommendation) {
       return
     }
-    if (user && userRecommendations && userRecommendations.length > 0) {
-      const recommendations: User[] = [...userRecommendations]
-      const currentUser = userRecommendations[0]
-      const newUserRecommendations = recommendations.filter(
-        (recommendation) => recommendation.id !== currentUser.id
-      )
-      await upsertGrade({
+    if (user && userRecommendation) {
+      await mutateUpsertGrade({
         reported: true,
         recipient_user_id: user.id,
         liked: false,
       })
-        .then((user_reported: UpsertGradeResponse) => {
-          if (user_reported?.reported) {
-            updateUserRecommendations(newUserRecommendations)
-            Alert.alert('Submitted', 'Account successfully reported')
-          }
-        })
-        .catch((err) => {
-          messageHandler.danger(err.message)
-        })
     }
   }
 
@@ -220,52 +179,16 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     actionSheet.current.show()
   }
 
-  const handleNewUserTutorial = () => {
-    const checkNewUser = async () => {
-      if (user?.tutorial_watched) {
-        setShowTutorial(false)
-      } else {
-        setShowTutorial(true)
-      }
-    }
-    checkNewUser()
-  }
-
-  useEffect(() => {
-    handleNewUserTutorial()
-  }, [user])
-
-  const handleTutorialClicked = async () => {
-    await updateUserProfile({
-      tutorial_watched: true,
-    })
-      .then(() => {
-        if (user?.tutorial_watched) {
-          setShowTutorial(false)
-          setModeModalOpen(!modeModalOpen)
-        }
-      })
-      .catch((err) => {
-        messageHandler.danger(err.message)
-      })
-  }
-
   return (
     <DiscoverContainer>
       <DiscoverHeader
         title="Discover"
-        remove={
-          userRecommendations && userRecommendations.length > 0 ? true : false
-        }
+        remove={!!userRecommendation}
         scrolled={scrolled}
-        name={
-          userRecommendations &&
-          userRecommendations[0] &&
-          userRecommendations[0].first_name
-        }
+        name={userRecommendation && userRecommendation.first_name}
         renderIcon={
           <View style={{ flexDirection: 'row' }}>
-            <DiscoverPreference onPress={() => setShowModal(true)}>
+            <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
               <DiscoverPreferenceIcon source={PreferenceIcon} />
             </DiscoverPreference>
             <DiscoverPreference onPress={showActionSheet}>
@@ -279,147 +202,40 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
         scrollEventThrottle={20}
         onScroll={onScroll}>
         <DiscoverContent>
-          {user && user.match_mode && (
-            <TimeoutModal
-              icon={user.match_mode === 'FRIENDS' ? ClapIcon : HeartIcon}
-              width={user.match_mode === 'FRIENDS' ? 70 : 87}
-              height={80}
-              ms={500}
-              visible={likeModalVisible}
-              onClose={() => setLikeModalVisible(false)}
-            />
-          )}
+          <TutorialModal
+            visible={showTutorialModal}
+            onClose={() => setShowTutorialModal(false)}
+            onOk={async () => {
+              setShowTutorialModal(false)
+              await mutateUpdateUserProfile({
+                tutorial_watched: true,
+              })
+            }}
+            ms={5000}
+            tutorial="If you like someone, pick one thing to like"
+          />
 
-          {user && showTutorial && !user.tutorial_watched && (
-            <Modal
-              animationType="fade"
-              transparent={true}
-              visible={modeModalOpen}
-              onRequestClose={() => {
-                setModeModalOpen(!modeModalOpen)
-              }}>
-              <View>
-                <View
-                  style={{
-                    height: SCREEN_HEIGHT,
-                    width: SCREEN_WIDTH,
-                  }}>
-                  <View
-                    style={{
-                      bottom: 0,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      backgroundColor: 'black',
-                      height: SCREEN_HEIGHT,
-                      width: SCREEN_WIDTH,
-                      paddingLeft: 10,
-                      paddingRight: 10,
-                      opacity: 0.4,
-                    }}></View>
-                  <View
-                    style={{
-                      height: SCREEN_HEIGHT * 0.58,
-                      width: SCREEN_WIDTH,
-                      // backgroundColor: 'red',
-                      position: 'absolute',
-                    }}>
-                    <View
-                      style={{
-                        alignSelf: 'center',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        backgroundColor: 'white',
-                        height: SCREEN_HEIGHT / 3,
-                        width: SCREEN_WIDTH * 0.75,
-                        paddingHorizontal: 30,
-                        paddingTop: 25,
-                        borderTopRightRadius: 15,
-                        borderTopLeftRadius: 15,
-                        borderBottomLeftRadius: 15,
-                        borderBottomRightRadius: 30,
-                        zIndex: 50,
-                        position: 'absolute',
-                        marginTop: SCREEN_HEIGHT * 0.2,
-                      }}>
-                      <Text
-                        style={{
-                          fontSize: 40,
-                          fontWeight: '600',
-                        }}>
-                        If you like someone, pick one thing to like
-                      </Text>
-                      <Divider />
-                      <Pressable
-                        onPress={handleTutorialClicked}
-                        style={{
-                          height: '30%',
-                          width: '100%',
-                          paddingTop: 20,
-                          justifyContent: 'flex-start',
-                        }}>
-                        <Text
-                          style={{
-                            color: '#842BD7',
-                            fontSize: 16,
-                            fontWeight: '700',
-                          }}>
-                          Ok got it
-                        </Text>
-                      </Pressable>
-                    </View>
-                    <View
-                      style={{
-                        height: 50,
-                        width: 50,
-                        backgroundColor: 'white',
-                        borderRadius: 25,
-                        position: 'absolute',
-                        bottom: 0,
-                        right: '5%',
-                        zIndex: 50,
-                        shadowOffset: { width: 0, height: 1 },
-                        elevation: 2,
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                      }}>
-                      <Image
-                        source={LikesIcon}
-                        style={{ width: 25, height: 25 }}
-                        resizeMode="contain"
-                      />
-                    </View>
-                  </View>
-                </View>
-              </View>
-            </Modal>
-          )}
-
-          {!userRecommendations || userRecommendations?.length === 0 ? (
+          {!loadingUserRecomendations && !userRecommendation && (
             <DiscoverEmptyContainer>
               <DiscoverEmptyState
                 isLocationEnabled={isLocationEnabled}
-                onPreferencePopup={handlePreferencesPopup}
+                onPreferencePopup={() => setShowPreferenceModal(true)}
               />
-              {/* <TouchableOpacity
-                onPress={() => goto.navigate('SIGN_UP_LOCATION_SCREEN', {
-                  from: 'auth'
-                })}>
-                <Text>Button</Text>
-              </TouchableOpacity> */}
             </DiscoverEmptyContainer>
-          ) : (
+          )}
+          {!loadingUserRecomendations && userRecommendation && (
             <DiscoverProfileContainer>
               <DiscoverProfile
-                userId={userRecommendations[0].id}
+                userId={userRecommendation.id}
                 onPressLike={() => {
-                  handleLike(userRecommendations[0].id)
+                  handleLike()
                 }}
               />
             </DiscoverProfileContainer>
           )}
         </DiscoverContent>
       </ScrollView>
-      {userRecommendations && userRecommendations.length > 0 && (
+      {userRecommendation && (
         <DiscoverDislikeContainer>
           <RoundButton
             image={DislikeIcon}
@@ -432,9 +248,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
       )}
       <PreferenceModal
         visible={showPreferenceModal}
-        onRequestClose={() => {
-          setShowModal(!showPreferenceModal)
-        }}
+        onRequestClose={() => setShowPreferenceModal(false)}
       />
       <ActionSheet
         ref={actionSheet}
@@ -445,8 +259,6 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
         onPress={(index) => {
           if (index === 0) {
             handleReportUser()
-          } else {
-            return
           }
         }}
       />

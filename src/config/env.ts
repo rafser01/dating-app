@@ -16,7 +16,7 @@ export const env: Environment = {
 
 // export const env: Environment = {
 //   IS_PRODUCTION: !__DEV__,
-//   API_URL: 'https://gatherapp-prod.herokuapp.com/',
+//   API_URL: 'http://localhost:5009',
 //   TARGET_NAME: __DEV__ ? 'dev' : 'production',
 // }
 
