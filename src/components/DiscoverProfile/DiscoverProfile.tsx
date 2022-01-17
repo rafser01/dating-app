@@ -25,6 +25,7 @@ import {
   DiscoverProfileLikeContainer,
   DiscoverProfileUserName,
 } from './DiscoverProfile.styled'
+import { storage } from '../../utils/storage'
 
 const DiscoverProfile = ({
   userId,
@@ -41,7 +42,26 @@ const DiscoverProfile = ({
     ['UserImages', userId],
     () => getUserImages(userId)
   )
-  const userImages = userImagesData || []
+
+  const [userImages, setUserImages] = useState<TUserImage[] | null>()
+
+  useEffect(() => {
+    const getImagesFromStore = async () => {
+      const storeImages: TUserImage[] | null = await storage?.getObject(
+        'user-images'
+      )
+      if (storeImages) {
+        setUserImages(storeImages)
+        console.log('images from store length: ', storeImages?.length)
+      } else {
+        userImagesData && setUserImages(userImagesData)
+        console.log('images from remote length: ', userImagesData?.length)
+      }
+    }
+    getImagesFromStore()
+  }, [user])
+
+  // const userImages = userImagesData || []
 
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
     ['UserQuotes', userId],

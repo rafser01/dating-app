@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { SafeAreaView } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
@@ -41,6 +41,8 @@ import WorkModal from '../../../components/WorkEducationModal/WorkModal'
 import { SettingTitleText } from '../Settings.styled'
 import { UploadImageType } from '../../../types/upload-image'
 
+import { storage } from '../../../utils/storage'
+
 const Content = styled.View`
   padding: 0px 20px;
 `
@@ -48,6 +50,9 @@ const Content = styled.View`
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SettingsEditProfile = (Props: any) => {
   const queryClient = useQueryClient()
+  const [imageToDisplay, setImageToDisplay] = useState<
+    TUserImage[] | undefined
+  >([])
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
@@ -102,6 +107,30 @@ const SettingsEditProfile = (Props: any) => {
     }
   )
 
+  useEffect(() => {
+    getImagesFromStore()
+  }, [user])
+
+  useEffect(() => {
+    saveImagesToStore()
+  }, [userImagesData])
+
+  const saveImagesToStore = async () => {
+    if (user && userImagesData) {
+      setImageToDisplay(userImagesData)
+      await storage.setObject('user-images', userImagesData)
+    }
+  }
+
+  const getImagesFromStore = async () => {
+    if (user) {
+      const storeImages: TUserImage[] | null = await storage?.getObject(
+        'user-images'
+      )
+      storeImages && setImageToDisplay(storeImages)
+    }
+  }
+
   return (
     <SafeAreaView>
       <ScrollView>
@@ -150,7 +179,7 @@ const SettingsEditProfile = (Props: any) => {
               showMessage={(isDisable) => {
                 // pass
               }}
-              userImages={userImagesData}
+              userImages={imageToDisplay}
             />
           )}
           <SettingTitleText>Profile Answers</SettingTitleText>

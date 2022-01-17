@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Modal, View, Platform } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { Divider } from 'react-native-paper'
@@ -51,7 +51,17 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     TUserImage[],
     Error
   >(['UserImages'], () => getUserImages(user?.id))
-  const userImage = userImages ? userImages[0]?.url : null
+
+  const [userImage, setUserImage] = useState<string>()
+
+  useEffect(() => {
+    if (userImages) {
+      const userFirstImage = userImages[0]?.url
+      setUserImage(userFirstImage)
+    }
+  }, [userImages])
+
+  // const userImage = userImages ? userImages[0]?.url : null
 
   // const handleStripePayment = async () => {
   //   setPremiumModal(!premiumModal)
