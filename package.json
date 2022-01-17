@@ -8,7 +8,9 @@
     "eject": "expo eject",
     "prepare": "husky install",
     "pretty": "prettier --write ./src",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "build:ios": "expo build:ios",
+    "build:android": "expo build:android"
   },
   "dependencies": {
     "@expo/react-native-action-sheet": "^3.9.0",
