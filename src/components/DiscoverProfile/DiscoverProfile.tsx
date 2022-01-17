@@ -59,7 +59,7 @@ const DiscoverProfile = ({
       }
     }
     getImagesFromStore()
-  }, [user])
+  }, [user, userImagesData])
 
   // const userImages = userImagesData || []
 

@@ -16,6 +16,7 @@ import { SCREEN_HEIGHT } from '../constants/layout'
 import { useConversationContext } from '../contexts/conversation'
 import { useRoute } from '@react-navigation/native'
 import { getFocusedRouteNameFromRoute } from '@react-navigation/native'
+// import { storage } from '../utils/storage'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -65,6 +66,7 @@ export const PrimaryNavigator = () => {
   const { conversations, getConversations } = useConversationContext()
 
   const [totalUnread, setTotalUnread] = useState(0)
+  const [childRouteName, setChildRouteName] = useState('')
 
   useEffect(() => {
     if (interestedUsers.length === 0) {
@@ -95,22 +97,12 @@ export const PrimaryNavigator = () => {
     if (newRoute) {
       if (newRoute === 'MATCHES_NAVIGATOR') {
         setShowTab(true)
-      } else {
-        return
+      }
+      if (childRouteName === 'MESSAGES_NAVIGATOR') {
+        console.log('dknakfldnbmnsjdsjdka: ', childRouteName)
+        setShowTab(false)
       }
     }
-    // const routeState = route?.state?.routes
-    // const findMessageRoute = routeState?.map(item => {
-    //   if (item?.name === 'MATCHES_NAVIGATOR') {
-    //     const newRouteToFind = item?.state?.routes
-    //     const findNewRoute = newRouteToFind?.map(item => {
-    //       if (item?.name === 'MESSAGES_NAVIGATOR') {
-    //         // console.log('Routes: ', item?.name)
-    //         setShowTab(false)
-    //       }
-    //     })
-    //   }
-    // })
   }, [route])
 
   useEffect(() => {
@@ -176,7 +168,10 @@ export const PrimaryNavigator = () => {
       />
       <Tab.Screen
         name="MATCHES_NAVIGATOR"
-        component={MatchesNavigator}
+        // component={MatchesNavigator}
+        children={() => (
+          <MatchesNavigator setChildRouteName={setChildRouteName} />
+        )}
         options={{
           tabBarVisible: showTab,
           tabBarIcon: ({ focused }) => (

@@ -89,10 +89,7 @@ const WorkModal = () => {
           alignItems: 'center',
         }}>
         <WorkEducationContainerText valid={isValid}>
-          {jobTitle && company && `${jobTitle} at ${company}`}
-          {jobTitle && !!company && `${jobTitle}`}
-          {!!jobTitle && company && `${company}`}
-          {!!jobTitle && !!company && 'Add job'}
+          {(jobTitle && company && `${jobTitle} at ${company}`) || 'Add job'}
         </WorkEducationContainerText>
         <IconRightButton source={RightIcon} />
       </View>

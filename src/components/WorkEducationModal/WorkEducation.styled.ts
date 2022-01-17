@@ -13,7 +13,7 @@ export const WorkEducationContainer = styled.TouchableOpacity<{
   border-radius: 10px;
   border-width: ${({ valid }) => (valid ? '0.75px' : '2px')};
   border-color: ${({ theme }) => theme.colors.divider};
-  height: 50px;
+  min-height: 50px;
 `
 
 export const WorkEducationContainerText = styled(Text)<{ valid?: boolean }>`

@@ -1,6 +1,6 @@
 import { createStackNavigator } from '@react-navigation/stack'
 
-import React from 'react'
+import React, { Dispatch, SetStateAction } from 'react'
 import MatchesScreen from '../screens/Matches'
 import TabHeader from './components/TabHeader'
 import { MessagesNavigator } from './Messages.navigator'
@@ -14,7 +14,11 @@ export type MatchesParamList = {
 
 const Stack = createStackNavigator<MatchesParamList>()
 
-export function MatchesNavigator() {
+interface Props {
+  setChildRouteName: Dispatch<SetStateAction<string>>
+}
+
+export function MatchesNavigator({ setChildRouteName }: Props) {
   return (
     <Stack.Navigator initialRouteName="MATCHES_SCREEN" headerMode="screen">
       <Stack.Screen
@@ -26,7 +30,10 @@ export function MatchesNavigator() {
       />
       <Stack.Screen
         name="MESSAGES_NAVIGATOR"
-        component={MessagesNavigator}
+        // component={MessagesNavigator}
+        children={() => (
+          <MessagesNavigator setChildRouteName={setChildRouteName} />
+        )}
         options={{
           header: ({ navigation, scene }) => (
             <MessageHeader
