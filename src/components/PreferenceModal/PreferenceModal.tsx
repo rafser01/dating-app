@@ -72,6 +72,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
     {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserPreference'])
+        queryClient.invalidateQueries(['UserRecommendations'])
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: (err: any) => {
