@@ -72,7 +72,7 @@ const SettingsPremium = ({ onCancel }: SettingsPremiumProps) => {
   // const [paymentIntentObject, setPaymentIntentObject] =
   //   useState<CreatePaymentIntentResponse>()
 
-  console.log(plan)
+  // console.log(plan)
 
   const getRandom = () => {
     return data[Math.floor(Math.random() * data.length)]

@@ -49,7 +49,7 @@ const UploadImage = ({
     if (onRemove) onRemove([photo])
   }
 
-  console.log(userImages)
+  // console.log(userImages)
 
   return (
     <View>

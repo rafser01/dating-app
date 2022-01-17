@@ -52,10 +52,10 @@ const DiscoverProfile = ({
       )
       if (storeImages) {
         setUserImages(storeImages)
-        console.log('images from store length: ', storeImages?.length)
+        // console.log('images from store length: ', storeImages?.length)
       } else {
         userImagesData && setUserImages(userImagesData)
-        console.log('images from remote length: ', userImagesData?.length)
+        // console.log('images from remote length: ', userImagesData?.length)
       }
     }
     getImagesFromStore()
