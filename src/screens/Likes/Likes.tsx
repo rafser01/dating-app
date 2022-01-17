@@ -1,35 +1,63 @@
 import React, { useEffect, useState } from 'react'
+import { Modal, Pressable, Text, View } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { Divider } from 'react-native-paper'
+// import { BlurView } from 'expo-blur'
+import { useMutation, useQuery } from 'react-query'
+
+import {
+  updateUserProfile,
+  getMe,
+  getUserInterested,
+} from '../../fetchers/users'
+import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import HeartIcon from '../../assets/icons/heart.png'
 import EmptySection from '../../components/EmptySection'
 import LikeCard from '../../components/LikeCard'
-import { useAuthContext } from '../../contexts/auth'
-import { useUserContext } from '../../contexts/user'
 import { LikesProps } from './Likes.props'
-import { BlurView } from 'expo-blur'
+
 import {
   LikesCardsContainer,
   LikesContainer,
   LikesEmptyContainer,
 } from './Likes.styled'
-import { Modal, Pressable, Text, View } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import messageHandler from '../../utils/message-handler'
-import { Divider } from 'react-native-paper'
-import PremiumPromptModal from '../../components/PremiumPromptModal'
+
+// import PremiumPromptModal from '../../components/PremiumPromptModal'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
-  const { user } = useAuthContext()
-  const { interestedUsers, getInterestedUsers, updateUserProfile } =
-    useUserContext()
   const [isPremium, setIsPremium] = useState<boolean>(false)
   const [showTutorial, setShowTutorial] = useState<boolean>(false)
   const [modeModalOpen, setModeModalOpen] = useState<boolean>(false)
 
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { data: interestedUsersData, refetch: refetchInterestedUsers } =
+    useQuery<TUser[], Error>(['UserInterested', user?.id], () =>
+      getUserInterested()
+    )
+  const interestedUsers = interestedUsersData || []
+
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: (response: TUser) => {
+        if (response?.tutorial_watched) {
+          setShowTutorial(false)
+        }
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
+
   useEffect(() => {
-    const refetchData = navigation.addListener('focus', () =>
-      getInterestedUsers()
+    const refetchData = navigation.addListener(
+      'focus',
+      async () => await refetchInterestedUsers()
     )
     return refetchData
   }, [navigation])
@@ -38,7 +66,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     if (interestedUsers.length > 0 && user && user.premium) {
       setIsPremium(true)
     }
-  }, [user])
+  }, [interestedUsers, user])
 
   const handleNewUserTutorial = () => {
     const checkNewUser = async () => {
@@ -54,22 +82,13 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   }
 
   useEffect(() => {
-    console.log('adkahldahdk: ', user?.tutorial_watched)
     handleNewUserTutorial()
   }, [user])
 
   const handleTutorialClicked = async () => {
-    await updateUserProfile({
+    await mutateUpdateUserProfile({
       tutorial_watched: true,
     })
-      .then(() => {
-        if (user?.tutorial_watched) {
-          setShowTutorial(false)
-        }
-      })
-      .catch((err) => {
-        messageHandler.danger(err.message)
-      })
   }
 
   return (

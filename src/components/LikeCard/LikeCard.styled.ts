@@ -41,3 +41,7 @@ export const LikeCardImage = styled(Image)`
   border-bottom-left-radius: 10px;
   border-bottom-right-radius: 10px;
 `
+
+export const LikeCardLoader = styled(View)`
+  position: absolute;
+`

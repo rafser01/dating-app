@@ -2,13 +2,14 @@ import { View } from 'react-native'
 import styled from 'styled-components/native'
 import { Text } from '../../components'
 import { SCREEN_WIDTH } from '../../constants/layout'
+import { typography } from '../../theme/typography'
 
 const ABOUT_FONT_SIZE = SCREEN_WIDTH * 0.0675
 
 export const DiscoverProfileUserName = styled(Text)`
   margin-top: 10px;
   font-size: 32px;
-  font: alata;
+  font-family: ${typography.alata};
 `
 
 export const DiscoverProfileLikeContainer = styled(View)`

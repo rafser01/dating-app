@@ -45,11 +45,11 @@ const WorkModal = () => {
   )
 
   useOnceCall(async () => {
-    if (user?.occupation) {
+    if (user?.occupation && user?.occupation !== '') {
       setJobTitle(user?.occupation)
     }
-    if (user?.company) {
-      setJobTitle(user?.company)
+    if (user?.company && user?.company !== '') {
+      setCompany(user?.company)
     }
   }, !!user)
 
@@ -89,7 +89,10 @@ const WorkModal = () => {
           alignItems: 'center',
         }}>
         <WorkEducationContainerText valid={isValid}>
-          {(jobTitle && company && `${jobTitle} at ${company}`) || 'Add job'}
+          {jobTitle && company && `${jobTitle} at ${company}`}
+          {jobTitle && !!company && `${jobTitle}`}
+          {!!jobTitle && company && `${company}`}
+          {!!jobTitle && !!company && 'Add job'}
         </WorkEducationContainerText>
         <IconRightButton source={RightIcon} />
       </View>

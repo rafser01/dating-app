@@ -1,6 +1,8 @@
 import React from 'react'
 import { Platform } from 'react-native'
 
+import Loader from '../Loader'
+
 //PROPS TYPES
 import { ProfileAnswerCardProps } from './ProfileAnswerCard.props'
 
@@ -9,9 +11,14 @@ import {
   ProfileAnswerCardContainer,
   ProfileAnswerCardQuestion,
   ProfileAnswerCardAnswer,
+  ProfileAnswerCardLoader,
 } from './ProfileAnswerCard.styles'
 
-function ProfileAnswerCard({ question, answer }: ProfileAnswerCardProps) {
+function ProfileAnswerCard({
+  question,
+  answer,
+  loading,
+}: ProfileAnswerCardProps) {
   return (
     <ProfileAnswerCardContainer
       style={
@@ -28,6 +35,11 @@ function ProfileAnswerCard({ question, answer }: ProfileAnswerCardProps) {
         {question}
       </ProfileAnswerCardQuestion>
       <ProfileAnswerCardAnswer>{answer}</ProfileAnswerCardAnswer>
+      {loading && (
+        <ProfileAnswerCardLoader>
+          <Loader />
+        </ProfileAnswerCardLoader>
+      )}
     </ProfileAnswerCardContainer>
   )
 }

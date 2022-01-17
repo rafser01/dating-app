@@ -49,6 +49,8 @@ const UploadImage = ({
     if (onRemove) onRemove([photo])
   }
 
+  console.log(userImages)
+
   return (
     <View>
       <UploadImageContainer>

@@ -15,3 +15,7 @@ export const PhotoCardImage = styled.Image`
   height: ${IMAGE_SIZE}px;
   border-radius: 8px;
 `
+
+export const PhotoCardLoader = styled.View`
+  position: absolute;
+`

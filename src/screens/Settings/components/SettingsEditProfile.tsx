@@ -61,8 +61,9 @@ const SettingsEditProfile = (Props: any) => {
     () => getUserQuotes(user?.id)
   )
 
-  const { mutate: mutateUpsertUserQuote, isLoading: loadingUpsertUserQuote } =
-    useMutation((body: TUpsertUserQuoteRequest) => upsertUserQuote(body), {
+  const { mutate: mutateUpsertUserQuote } = useMutation(
+    (body: TUpsertUserQuoteRequest) => upsertUserQuote(body),
+    {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserQuotes', user?.id])
       },
@@ -70,7 +71,8 @@ const SettingsEditProfile = (Props: any) => {
       onError: (err: any) => {
         messageHandler.danger(JSON.stringify(err.response.data), false)
       },
-    })
+    }
+  )
 
   const { mutate: mutateUploadImages } = useMutation(
     (body: TUploadImageType[]) => uploadImages(body),

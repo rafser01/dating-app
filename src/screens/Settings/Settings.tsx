@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Modal, View, TouchableOpacity, Platform } from 'react-native'
+import { Modal, View, Platform } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { Divider } from 'react-native-paper'
 import { useQuery } from 'react-query'
@@ -19,6 +19,7 @@ import {
   Header,
   HeaderButton,
   IconButton,
+  AvatarLoader,
 } from './Settings.styled'
 import Text from '../../components/Text'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
@@ -34,14 +35,16 @@ import { HELP_URL } from '../../constants/urls'
 import { typography } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
 
-import { SCREEN_WIDTH } from '../../constants/layout'
-import SettingsPremium from './components/SettingsPremium'
+// import { SCREEN_WIDTH } from '../../constants/layout'
+// import SettingsPremium from './components/SettingsPremium'
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
 import LeftIcon from '../../assets/icons/left-icon.png'
 import Loader from '../../components/Loader'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
+  const [imageLoading, setImageLoading] = useState(false)
+
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
   const { data: userImages, isLoading: loadingUserImages } = useQuery<
@@ -84,7 +87,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
 
   // const [showStripeModal, setShowStripeModal] = useState<boolean>(false)
   const [showProfileModal, setShowProfileModal] = useState<boolean>(false)
-  const [showPremiumModal, setShowPremiumModal] = useState<boolean>(false)
+  // const [showPremiumModal, setShowPremiumModal] = useState<boolean>(false)
   const [showModeModal, setShowModeModal] = useState<boolean>(false)
   const [showPreferencesModal, setShowPreferencesModal] =
     useState<boolean>(false)
@@ -101,8 +104,17 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
       <SettingsContainer>
         <SettingsContainerUserItem onPress={() => setShowProfileModal(true)}>
           <SettingsUserContainer>
-            {userImage && (
-              <SettingsUserImageContainer source={{ uri: userImage }} />
+            {!loadingUserImages && userImage && (
+              <SettingsUserImageContainer
+                source={{ uri: userImage }}
+                onLoadStart={() => setImageLoading(true)}
+                onLoadEnd={() => setImageLoading(false)}
+              />
+            )}
+            {(loadingUserImages || imageLoading) && (
+              <AvatarLoader>
+                <Loader color="white" />
+              </AvatarLoader>
             )}
           </SettingsUserContainer>
           <SettingsUserNameContainer onPress={() => setShowProfileModal(true)}>
@@ -253,11 +265,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
               <HeaderButton
                 style={{ position: 'absolute', top: 15, left: 20 }}
                 onPress={() => setShowProfileModal(false)}>
-                {loadingUserImages ? (
-                  <Loader />
-                ) : (
-                  <IconButton source={LeftIcon} />
-                )}
+                <IconButton source={LeftIcon} />
               </HeaderButton>
             </Header>
           </SafeAreaView>

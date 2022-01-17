@@ -77,3 +77,7 @@ export const SettingTitleText = styled(Text)`
   font-weight: bold;
   color: ${({ theme }) => theme.colors.paragraph};
 `
+export const AvatarLoader = styled.View`
+  position: absolute;
+  margin-left: 80px;
+`

@@ -30,3 +30,7 @@ export const ProfileAnswerCardAnswer = styled(Text).attrs(() => ({
   font-family: ${typography.alata};
   line-height: ${ANSWER_FONT_SIZE}px;
 `
+
+export const ProfileAnswerCardLoader = styled.View`
+  position: absolute;
+`
