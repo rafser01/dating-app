@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
 import {
   MessageHeaderContainer,
@@ -16,6 +16,7 @@ import DotIcon from '../../../assets/icons/elipses.png'
 import { useGradeContext } from '../../../contexts/grade'
 import messageHandler from '../../../utils/message-handler'
 import { UpsertGradeResponse } from '../../../api/grade'
+
 export interface MessageHeaderProps {
   onBack: () => void
   params?: {
@@ -24,6 +25,7 @@ export interface MessageHeaderProps {
 }
 
 const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
+  const [confirmMode, setConfirmMode] = useState<number | undefined>()
   const { setSelectedUser } = useConversationContext()
   const { setCurrentUserChannel } = useSendbirdContext()
 
@@ -41,7 +43,11 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef<ActionSheet>(null)
-  const optionArray = ['Report', 'Cancel']
+  const optionArray = ['Unmatch Only', 'Unmatch & Report', 'Report', 'Cancel']
+  const confirmArray = [
+    confirmMode === 1 ? 'Unmatch & Report' : 'Unmatch Only',
+    'Cancel',
+  ]
 
   const handleReportUser = async () => {
     if (!user) {
@@ -65,13 +71,6 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
     }
   }
 
-  const showActionSheet = async () => {
-    if (!user) {
-      return
-    }
-    actionSheet.current.show()
-  }
-
   return (
     <MessageHeaderContainer>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -79,19 +78,54 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
           <MessageHeaderIcon source={BackIcon} />
           <MessageHeaderTitle>{title}</MessageHeaderTitle>
         </MessageHeaderContent>
-        <MessageHeaderContent onPress={showActionSheet}>
+        <MessageHeaderContent
+          onPress={() => {
+            actionSheet.current.show()
+          }}>
           <MessageReportIcon source={DotIcon} />
         </MessageHeaderContent>
       </View>
 
       <ActionSheet
         ref={actionSheet}
-        title="Would you like to report this account?"
-        options={optionArray}
-        cancelButtonIndex={1}
-        destructiveButtonIndex={1}
-        onPress={() => {
-          handleReportUser()
+        title={confirmMode !== undefined ? 'Are you sure?' : 'Actions'}
+        options={confirmMode !== undefined ? confirmArray : optionArray}
+        cancelButtonIndex={confirmMode !== undefined ? 1 : 3}
+        destructiveButtonIndex={confirmMode !== undefined ? 1 : 3}
+        onPress={(index: number) => {
+          if (confirmMode !== undefined) {
+            switch (index) {
+              case 0:
+                // TODO
+                setConfirmMode(undefined)
+                actionSheet.current.hide()
+                break
+              case 1:
+                setConfirmMode(undefined)
+                break
+              default:
+                break
+            }
+          } else {
+            switch (index) {
+              case 0:
+              case 1:
+                // Unmatch and Unmatch & Report
+                setConfirmMode(index)
+                actionSheet.current.show()
+                break
+              case 2:
+                // Report
+                handleReportUser()
+                break
+              case 3:
+                // Cancel
+                actionSheet.current.hide()
+                break
+              default:
+                break
+            }
+          }
         }}
       />
     </MessageHeaderContainer>
