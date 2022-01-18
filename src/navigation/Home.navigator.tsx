@@ -23,6 +23,8 @@ export type HomeParamList = {
 const Stack = createStackNavigator<HomeParamList>()
 export function HomeNavigator() {
   const { outOfLikes } = useUserContext()
+  // console.log("jdjfbksj: ", outOfLikes)
+
   return (
     <Stack.Navigator
       initialRouteName="DISCOVER_SCREEN"

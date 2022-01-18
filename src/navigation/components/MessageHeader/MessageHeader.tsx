@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { Dispatch, SetStateAction, useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
 import {
   MessageHeaderContainer,
@@ -16,6 +16,7 @@ import DotIcon from '../../../assets/icons/elipses.png'
 import { useGradeContext } from '../../../contexts/grade'
 import messageHandler from '../../../utils/message-handler'
 import { UpsertGradeResponse } from '../../../api/grade'
+// import { useRoute } from '@react-navigation/native'
 
 export interface MessageHeaderProps {
   onBack: () => void
@@ -28,12 +29,15 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const [confirmMode, setConfirmMode] = useState<number | undefined>()
   const { setSelectedUser } = useConversationContext()
   const { setCurrentUserChannel } = useSendbirdContext()
+  // setShowTab(false)
+  // console.log('i am here now oooo')
 
   const user = params && params.user
   const fullName = user && user?.nickname
   const title = fullName ? `${fullName}` : ''
 
   const handleBack = () => {
+    // setShowTab(true)
     setCurrentUserChannel('')
     setSelectedUser('')
     onBack()

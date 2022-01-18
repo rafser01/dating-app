@@ -22,6 +22,9 @@ const RootStack = () => {
     useAuthContext()
   const { userProfileCompleted, validateUserProfile } = useUserContext()
 
+  // console.log('jshajdhsk 1: ', isInCompleted)
+  // console.log('jshajdhsk 2: ', isLoggedIn)
+
   useEffect(() => {
     if (accessToken) {
       // eslint-disable-next-line @typescript-eslint/no-extra-semi

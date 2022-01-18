@@ -92,18 +92,16 @@ export const PrimaryNavigator = () => {
     }
   }, [])
 
-  useEffect(() => {
-    const newRoute = getFocusedRouteNameFromRoute(route)
-    if (newRoute) {
-      if (newRoute === 'MATCHES_NAVIGATOR') {
-        setShowTab(true)
-      }
-      if (childRouteName === 'MESSAGES_NAVIGATOR') {
-        console.log('dknakfldnbmnsjdsjdka: ', childRouteName)
-        setShowTab(false)
-      }
-    }
-  }, [route])
+  // useEffect(() => {
+  //   const newRoute = getFocusedRouteNameFromRoute(route)
+  //   if (newRoute) {
+  //     if (newRoute === 'MATCHES_NAVIGATOR') {
+  //       setShowTab(true)
+  //     }else{
+  //       return
+  //     }
+  //   }
+  // }, [route])
 
   useEffect(() => {
     if (currentRoute) {
@@ -169,9 +167,7 @@ export const PrimaryNavigator = () => {
       <Tab.Screen
         name="MATCHES_NAVIGATOR"
         // component={MatchesNavigator}
-        children={() => (
-          <MatchesNavigator setChildRouteName={setChildRouteName} />
-        )}
+        children={() => <MatchesNavigator setShowTab={setShowTab} />}
         options={{
           tabBarVisible: showTab,
           tabBarIcon: ({ focused }) => (

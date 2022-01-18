@@ -2,13 +2,10 @@ import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation } from 'react-query'
 
-import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
-import { uploadImages } from '../../fetchers/user_images'
 import { TUploadImageType } from '../../fetchers/user_images.types'
 
 import ProgressBar from '../../components/ProgressBar'
-import UploadImage from '../../components/UploadImage'
 import {
   PHOTOS_QUANTITY,
   REQUIRED_PHOTOS_QUANTITY,
@@ -20,10 +17,22 @@ import {
   SignUpPhotosContainer,
   SignUpPhotosTemplateSubtitle,
 } from './SignUpPhotos.styled'
+import { UploadImageType } from '../../types/upload-image'
+
+import UploadImageSignUp from '../../components/UploadImage/UploadImageSignUp'
+import { uploadImages } from '../../fetchers/user_images'
+import { updateUserProfile } from '../../fetchers/users'
 
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
-  const [images, setImages] = useState<TUploadImageType[]>([])
+  const [disabled, setDisabled] = useState(true)
+  const [images, setImages] = useState<UploadImageType[]>([])
   const [progress, setProgress] = useState(5)
+
+  useEffect(() => {
+    if (images && progress < 6) {
+      setProgress(progress + 1)
+    }
+  }, [images])
 
   const {
     mutate: mutateUpdateUserProfile,
@@ -58,13 +67,8 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
       },
     })
 
-  useEffect(() => {
-    if (images && progress < 6) {
-      setProgress(progress + 1)
-    }
-  }, [images])
-
-  const handlePhotos = (photos: TUploadImageType[]) => {
+  const handlePhotos = (photos: UploadImageType[]) => {
+    setDisabled(photos.length >= REQUIRED_PHOTOS_QUANTITY ? false : true)
     setImages(photos)
   }
 
@@ -76,14 +80,14 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
     <>
       <SignUpTemplate
         title="Use your best photos & show who you are!"
-        disabled={images.length < REQUIRED_PHOTOS_QUANTITY}
+        disabled={disabled}
         loading={loadingUpdateUserProfile || loadingUploadImages}
         onNextPress={handleImagesUpload}>
         <SignUpPhotosTemplateSubtitle>
           Just be yourself & show some personality! :)
         </SignUpPhotosTemplateSubtitle>
         <SignUpPhotosContainer>
-          <UploadImage
+          <UploadImageSignUp
             qty={PHOTOS_QUANTITY}
             required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={handlePhotos}

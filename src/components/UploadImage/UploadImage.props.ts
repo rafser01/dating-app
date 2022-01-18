@@ -1,8 +1,9 @@
+import { TUserImage } from '../../fetchers/user_images.types'
 import { UserImage } from '../../models'
 import { UploadImageType } from '../../types/upload-image'
 
 export interface UploadImageProps {
-  userImages?: UserImage[]
+  userImages?: TUserImage[]
   showRequired?: boolean
   showPrompt?: boolean
   qty: number

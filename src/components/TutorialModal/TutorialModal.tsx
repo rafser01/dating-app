@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
-import { View, Text, Pressable, Modal, Image } from 'react-native'
-import { Divider } from 'react-native-paper'
+import { View, Text, TouchableOpacity, Modal, Image } from 'react-native'
 
 import { TutorialModalProps } from './TutorialModal.props'
 import LikesIcon from '../../assets/icons/heart.png'
@@ -33,6 +32,8 @@ const TutorialModal = ({
           style={{
             height: SCREEN_HEIGHT,
             width: SCREEN_WIDTH,
+            alignItems: 'center',
+            justifyContent: 'center',
           }}>
           <View
             style={{
@@ -49,15 +50,17 @@ const TutorialModal = ({
           />
           <View
             style={{
-              height: SCREEN_HEIGHT * 0.58,
+              height: SCREEN_HEIGHT / 2.6,
               width: SCREEN_WIDTH,
               position: 'absolute',
+              alignItems: 'center',
+              justifyContent: 'center',
             }}>
             <View
               style={{
                 alignSelf: 'center',
                 alignItems: 'center',
-                justifyContent: 'center',
+                justifyContent: 'space-around',
                 backgroundColor: 'white',
                 height: SCREEN_HEIGHT / 3,
                 width: SCREEN_WIDTH * 0.9,
@@ -73,29 +76,36 @@ const TutorialModal = ({
               }}>
               <Text
                 style={{
-                  fontSize: 35,
+                  fontSize: 33,
                   fontWeight: '600',
+                  textAlign: 'left',
                 }}>
                 {tutorial}
               </Text>
-              <Divider />
-              <Pressable
+              <View
+                style={{
+                  width: '100%',
+                  height: SCREEN_HEIGHT * 0.001,
+                  backgroundColor: '#e5e5e5',
+                }}></View>
+              <TouchableOpacity
                 onPress={onOk}
                 style={{
                   height: '30%',
                   width: '100%',
                   paddingTop: 20,
-                  justifyContent: 'flex-start',
+                  paddingHorizontal: 10,
                 }}>
                 <Text
                   style={{
                     color: '#842BD7',
-                    fontSize: 16,
+                    fontSize: 18,
                     fontWeight: '700',
+                    textAlign: 'left',
                   }}>
                   {okText}
                 </Text>
-              </Pressable>
+              </TouchableOpacity>
             </View>
             <View
               style={{

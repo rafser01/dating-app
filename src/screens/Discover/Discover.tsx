@@ -157,6 +157,8 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     }
   }, !!user)
 
+  // console.log(user?.tutorial_watched)
+
   const optionArray = ['Report', 'Cancel']
 
   const handleReportUser = async () => {

@@ -1,6 +1,6 @@
 export type TUserImage = {
-  content_type: string
-  created_at: string
+  content_type?: string
+  created_at?: string
   id: string
   order_index: number
   url: string

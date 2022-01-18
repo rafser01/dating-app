@@ -1,37 +1,19 @@
-import React, { Dispatch, SetStateAction, useEffect } from 'react'
+import React from 'react'
 import ChatScreen from '../screens/Chat'
 import ProfileScreen from '../screens/Profile'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useTheme } from 'styled-components'
 import { SCREEN_WIDTH } from '../constants/layout'
-import { useRoute } from '@react-navigation/native'
-import { storage } from '../utils/storage'
 
 export type MessagesParamList = {
   CHATS_SCREEN: undefined
   PROFILE_SCREEN: undefined
 }
-
-interface Props {
-  setChildRouteName: Dispatch<SetStateAction<string>>
-}
-
 const INDICATOR_MARGIN = SCREEN_WIDTH * 0.17
 const Tab = createMaterialTopTabNavigator()
 
-export function MessagesNavigator({ setChildRouteName }: Props) {
+export function MessagesNavigator() {
   const theme = useTheme()
-  const route = useRoute()
-
-  useEffect(() => {
-    const saveRouteToStore = async () => {
-      if (route) {
-        await storage.setString('current-route', route.name)
-        setChildRouteName(route.name)
-      }
-    }
-    saveRouteToStore()
-  }, [route])
 
   return (
     <Tab.Navigator

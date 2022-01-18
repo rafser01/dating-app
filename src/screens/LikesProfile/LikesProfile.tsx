@@ -35,6 +35,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     })
       .then(async (response: UpsertGradeResponse) => {
         if (response.msg === 'Out of likes') {
+          // console.log('error liking user: ', response.msg)
           //User daily no of likes updated from 8 to 1000 from backend.
           navigation.navigate('OUT_OF_LIKES_SCREEN')
         }
@@ -55,7 +56,9 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       })
       .catch((err) => {
         if (err.status === 400) {
-          navigation.navigate('OUT_OF_LIKES_SCREEN')
+          // console.log('error liking user: ', err)
+          messageHandler.danger(err.message, false)
+          // navigation.navigate('OUT_OF_LIKES_SCREEN')
         } else {
           messageHandler.danger(err.message, false)
         }

@@ -20,12 +20,14 @@ import { AMPLITUDE_NEW_USER_EVENT } from '../../constants/amplitude'
 import messageHandler from '../../utils/message-handler'
 
 const WelcomeScreen = () => {
-  const { setIsLoggedIn } = useAuthContext()
+  const { setIsLoggedIn, setInCompletedSession } = useAuthContext()
 
   const { mutate: mutateValidateUserProfile } = useMutation(
     () => validateUserProfile(),
     {
       onSuccess: () => {
+        console.log('loggggiiiiinnnnn innnnn user')
+        setInCompletedSession(null)
         setIsLoggedIn(true)
         Amplitude.logEventAsync(AMPLITUDE_NEW_USER_EVENT)
       },

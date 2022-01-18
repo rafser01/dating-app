@@ -26,7 +26,7 @@ import messageHandler from '../../utils/message-handler'
 // import PremiumPromptModal from '../../components/PremiumPromptModal'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
-  const [isPremium, setIsPremium] = useState<boolean>(false)
+  // const [isPremium, setIsPremium] = useState<boolean>(false)
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
@@ -34,13 +34,24 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     useQuery<TUser[], Error>(['UserInterested', user?.id], () =>
       getUserInterested()
     )
-  const interestedUsers = interestedUsersData || []
+
+  const [interestedUsers, setInterestedUsers] = useState<TUser[] | undefined>(
+    []
+  )
+
+  useEffect(() => {
+    if (interestedUsersData) {
+      setInterestedUsers(interestedUsersData)
+    }
+  }, [user, interestedUsersData])
+  // const interestedUsers = interestedUsersData || []
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: (response: TUser) => {
         if (response?.tutorial_watched) {
+          // console.log(response?.tutorial_watched) //debug updating this value on server side
           setShowTutorialModal(false)
         }
       },
@@ -59,17 +70,19 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     return refetchData
   }, [navigation])
 
-  useEffect(() => {
-    if (interestedUsers.length > 0 && user && user.premium) {
-      setIsPremium(true)
-    }
-  }, [interestedUsers, user])
+  // useEffect(() => {
+  //   if (interestedUsers.length > 0 && user && user.premium) {
+  //     setIsPremium(true)
+  //   }
+  // }, [interestedUsers, user])
 
   useOnceCall(() => {
     if (!user?.tutorial_watched) {
       setShowTutorialModal(true)
     }
   }, !!user)
+
+  // console.log(user?.tutorial_watched)
 
   return (
     <SafeAreaView>
@@ -97,7 +110,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
         ) : (
           <ScrollView>
             <LikesCardsContainer>
-              {interestedUsers.map((user, index) => (
+              {interestedUsers?.map((user, index) => (
                 <LikeCard
                   user={user}
                   key={index}
