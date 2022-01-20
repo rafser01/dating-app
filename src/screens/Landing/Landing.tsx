@@ -8,7 +8,7 @@ import {
   LandingPolicy,
   LandingLogoContainer,
 } from './Loading.styled'
-import LandingLogo from '../../assets/images/gather.png'
+import LandingLogo from '../../assets/icons/new-logo.png'
 import { LandingProps } from './Landing.props'
 import Button from '../../components/Button'
 import WebViewModal from '../../components/WebViewModal'
@@ -58,8 +58,8 @@ const LandingScreen = ({ navigation }: LandingProps) => {
         <LandingLogoContainer>
           <Image
             style={{
-              width: 100,
-              height: 109,
+              width: 90,
+              height: 90,
               resizeMode: 'contain',
               alignSelf: 'center',
             }}

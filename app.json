@@ -7,9 +7,9 @@
     "platforms": ["ios", "android"],
     "sdkVersion": "41.0.0",
     "orientation": "portrait",
-    "icon": "./src/assets/icons/app-icon.png",
+    "icon": "./src/assets/icons/gather-app-icon.png",
     "splash": {
-      "image": "./assets/splash.png",
+      "image": "./src/assets/icons/gather-splash-screen.png",
       "resizeMode": "contain",
       "backgroundColor": "#842BD7"
     },
@@ -29,6 +29,7 @@
       "supportsTablet": true,
       "usesAppleSignIn": true,
       "infoPlist": {
+        "UIRequiresFullScreen": true,
         "NSCameraUsageDescription": "Come Gather requires access to your camera to let you add pictures to your groups, events, and profile",
         "NSPhotoLibraryUsageDescription": "Come Gather needs to access your camera roll so that you can upload images to your groups, events, and profile. Your images will not be shared without your permission",
         "NSPhotoLibraryAddUsageDescription": "Come Gather needs to access your camera roll so that you can upload images to your groups, events, and profile. Your images will not be shared without your permission"
@@ -53,7 +54,7 @@
         "WRITE_EXTERNAL_STORAGE",
         "CAMERA_ROLL"
       ],
-      "icon": "./src/assets/icons/app-icon.png",
+      "icon": "./src/assets/icons/gather-app-icon.png",
       "intentFilters": [
         {
           "action": "VIEW",
@@ -68,7 +69,7 @@
       ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./src/assets/icons/logo.png"
     },
     "hooks": {
       "postPublish": [
