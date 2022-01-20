@@ -94,7 +94,8 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: (err: any) => {
         if (err.status === 400) {
-          navigation.navigate('OUT_OF_LIKES_SCREEN')
+          // navigation.navigate('OUT_OF_LIKES_SCREEN')
+          messageHandler.danger(JSON.stringify(err.response.data), false)
         }
         messageHandler.danger(JSON.stringify(err.response.data), false)
       },
@@ -206,6 +207,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
         <DiscoverContent>
           <TutorialModal
             visible={showTutorialModal}
+            islikedPage={false}
             onClose={() => setShowTutorialModal(false)}
             onOk={async () => {
               setShowTutorialModal(false)

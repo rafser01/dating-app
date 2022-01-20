@@ -96,6 +96,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
             />
             <TutorialModal
               visible={showTutorialModal}
+              islikedPage={true}
               onClose={() => setShowTutorialModal(false)}
               onOk={async () => {
                 setShowTutorialModal(false)
