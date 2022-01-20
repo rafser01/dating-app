@@ -22,6 +22,6 @@ export const ChatItemMessage = styled(Text)<{ read: boolean }>`
   margin-top: 5px;
   color: ${({ read, theme }) =>
     read ? theme.colors.paragraph : theme.colors.font};
-  font-size: 14px;
-  font-weight: ${({ read }) => (read ? 'normal' : '800')};
+  font-size: ${({ read }) => read ? 14 : 18}px;
+  font-weight: ${({ read }) => (read ? 'normal' : '900')};
 `

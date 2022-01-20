@@ -4,4 +4,5 @@ export interface ProfileDetailsCardProps {
   company?: string | null
   occupation?: string | null
   education?: string | null
+  isMe?: boolean | null
 }

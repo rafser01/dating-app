@@ -34,6 +34,7 @@ export function MatchesNavigator({ setShowTab }: Props) {
       } else if (newRoute === 'MESSAGES_NAVIGATOR') {
         setShowTab(false)
       } else {
+        setShowTab(true)
         return
       }
     }

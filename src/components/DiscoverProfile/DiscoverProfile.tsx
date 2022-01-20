@@ -158,18 +158,8 @@ const DiscoverProfile = ({
               company={user.company}
               occupation={user.occupation}
               education={user.education}
+              isMe={false}
             />
-            {/* {!hideUserTitle && (
-              <DiscoverProfileLikeCard>
-                <RoundButton
-                  image={HeartIcon}
-                  size={20}
-                  imageSize={20}
-                  onPress={onPressLike}
-                  shadowBackground
-                />
-              </DiscoverProfileLikeCard>
-            )} */}
           </View>
         )}
 

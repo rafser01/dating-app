@@ -29,18 +29,19 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const [confirmMode, setConfirmMode] = useState<number | undefined>()
   const { setSelectedUser } = useConversationContext()
   const { setCurrentUserChannel } = useSendbirdContext()
-  // setShowTab(false)
-  // console.log('i am here now oooo')
 
   const user = params && params.user
   const fullName = user && user?.nickname
   const title = fullName ? `${fullName}` : ''
 
   const handleBack = () => {
-    // setShowTab(true)
+    resetValue()
+    onBack()
+  }
+
+  const resetValue = () => {
     setCurrentUserChannel('')
     setSelectedUser('')
-    onBack()
   }
 
   const { upsertGrade } = useGradeContext()
@@ -66,7 +67,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
         .then((user_reported: UpsertGradeResponse) => {
           if (user_reported?.reported) {
             Alert.alert('Submitted', 'Account successfully reported')
-            setSelectedUser('')
+            resetValue()
           }
         })
         .catch((err) => {

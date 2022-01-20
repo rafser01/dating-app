@@ -26,6 +26,11 @@ export const ProfileDetailsContent = styled.View`
   justify-content: center;
   align-items: center;
 `
+export const ProfileDetailsWorkContent = styled.View`
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+`
 export const ProfileDetailsVerticalDivider = styled.View`
   height: 38px;
   width: 1.2px;
@@ -45,4 +50,8 @@ export const ProfileDetailsIcon = styled(Image)`
 
 export const ProfileDetailsText = styled(Text)`
   font-size: 20px;
+`
+
+export const ProfileDetailsWorkText = styled(Text)`
+  font-size: 15px;
 `

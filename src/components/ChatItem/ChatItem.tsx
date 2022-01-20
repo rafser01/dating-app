@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { View } from 'react-native'
+import { Text, View } from 'react-native'
 import { Avatar } from 'react-native-paper'
 import {
   ChatItemContainer,

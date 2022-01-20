@@ -9,6 +9,8 @@ import {
   ProfileDetailsText,
   ProfileDetailsVerticalDivider,
   ProfileDetailsHorizontalDivider,
+  ProfileDetailsWorkContent,
+  ProfileDetailsWorkText,
 } from './ProfileDetailsCard.styled'
 import LocationIcon from '../../assets/icons/location.png'
 import AgeIcon from '../../assets/icons/birthday.png'
@@ -21,6 +23,7 @@ function ProfileDetailsCard({
   company,
   occupation,
   education,
+  isMe,
 }: ProfileDetailsCardProps) {
   return (
     <ProfileDetailsCardContainer
@@ -60,14 +63,18 @@ function ProfileDetailsCard({
 
       <ProfileDetailsContentContainer>
         {company && occupation && (
-          <ProfileDetailsContent>
+          <ProfileDetailsWorkContent>
             <ProfileDetailsIcon
               source={WorkIcon}
               resizeMode="contain"
               style={{ marginRight: 10 }}
             />
-            <ProfileDetailsText>{`${occupation} at ${company}`}</ProfileDetailsText>
-          </ProfileDetailsContent>
+            {isMe ? (
+              <ProfileDetailsText>{`${occupation} at ${company}`}</ProfileDetailsText>
+            ) : (
+              <ProfileDetailsWorkText>{`${occupation} at ${company}`}</ProfileDetailsWorkText>
+            )}
+          </ProfileDetailsWorkContent>
         )}
       </ProfileDetailsContentContainer>
 
@@ -81,7 +88,11 @@ function ProfileDetailsCard({
               resizeMode="contain"
               style={{ marginLeft: -7, width: 37, height: 37, marginRight: 5 }}
             />
-            <ProfileDetailsText>{education}</ProfileDetailsText>
+            {isMe ? (
+              <ProfileDetailsText>{education}</ProfileDetailsText>
+            ) : (
+              <ProfileDetailsWorkText>{education}</ProfileDetailsWorkText>
+            )}
           </ProfileDetailsContent>
         )}
       </ProfileDetailsContentContainer>
