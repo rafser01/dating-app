@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
-import { useMutation, useQuery } from 'react-query'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Location from 'expo-location'
 
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
@@ -26,8 +26,10 @@ import { palette } from '../../theme'
 import messageHandler from '../../utils/message-handler'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
+  const queryClient = useQueryClient()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [location, setLocation] = useState<any | null>(null)
+  const [loading, setLoading] = useState<boolean>(false)
   const [enabledLocation, setEnabledLocation] = useState<boolean>(false)
 
   const from = route.params ? route.params.from : 'auth'
@@ -40,21 +42,36 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const {
     mutate: mutateUpdateUserProfile,
     isLoading: loadingUpdateUserProfile,
-  } = useMutation(
-    (body: TUserUpdateRequest) =>
-      updateUserProfile({
-        ...body,
-        pending_signup_step: 'SIGN_UP_NOTIFICATION_SCREEN',
-      }),
+  } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
+    onSuccess: () => {
+      queryClient.invalidateQueries(['Me'])
+      queryClient.invalidateQueries(['UserRecommendations'])
+    },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    onError: (err: any) => {
+      messageHandler.danger(JSON.stringify(err.response.data), false)
+    },
+  })
+
+  const { mutate: mutateGetLocationName } = useMutation(
+    (location: TGetUserLocationRequest) => getLocationName(location),
     {
-      onSuccess: (response: TUser) => {
-        if (from === 'auth') {
-          navigation.navigate(
-            response.pending_signup_step || 'SIGN_UP_NOTIFICATION_SCREEN'
-          )
-        }
-        if (from === 'settings') {
-          navigation.goBack()
+      onSuccess: async (
+        response: TGetUserLocationResponse | undefined,
+        variables: TGetUserLocationRequest
+      ) => {
+        if (response) {
+          setLocation({
+            location: response.name,
+            latitude: variables.lat,
+            longitude: variables.lng,
+          })
+          await mutateUpdateUserProfile({
+            location: response.name,
+            latitude: variables.lat,
+            longitude: variables.lng,
+          })
+          setEnabledLocation(true)
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -63,30 +80,6 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       },
     }
   )
-
-  const { mutate: mutateGetLocationName, isLoading: loadingGetLocationName } =
-    useMutation(
-      (location: TGetUserLocationRequest) => getLocationName(location),
-      {
-        onSuccess: (
-          response: TGetUserLocationResponse | undefined,
-          variables: TGetUserLocationRequest
-        ) => {
-          if (response) {
-            setLocation({
-              location: response.name,
-              latitude: variables.lat,
-              longitude: variables.lng,
-            })
-            setEnabledLocation(true)
-          }
-        },
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        onError: (err: any) => {
-          messageHandler.danger(JSON.stringify(err.response.data), false)
-        },
-      }
-    )
 
   useOnceCall(async () => {
     if (user?.location) {
@@ -100,6 +93,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   }, !!user)
 
   const handleUserLocation = async () => {
+    setLoading(true)
     if (
       enabledLocation ||
       (await PermissionHandler.requestLocationPermission())
@@ -112,10 +106,19 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
         lng: location.coords.longitude.toString(),
       })
     }
+    setLoading(false)
   }
 
   const nextStep = async () => {
-    await mutateUpdateUserProfile({ ...location })
+    await mutateUpdateUserProfile({
+      pending_signup_step: 'SIGN_UP_NOTIFICATION_SCREEN',
+    })
+    if (from === 'auth') {
+      navigation.navigate('SIGN_UP_NOTIFICATION_SCREEN')
+    }
+    if (from === 'settings') {
+      navigation.goBack()
+    }
   }
 
   return (
@@ -133,8 +136,10 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
           )}
 
           <SignUpLocationMapContainer>
-            <SignUpLocationMapButton onPress={handleUserLocation}>
-              {loadingGetLocationName ? (
+            <SignUpLocationMapButton
+              onPress={handleUserLocation}
+              disabled={loading}>
+              {loading ? (
                 <ActivityIndicator color={palette.background} />
               ) : (
                 `${

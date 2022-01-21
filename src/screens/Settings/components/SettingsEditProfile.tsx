@@ -50,7 +50,7 @@ const Content = styled.View`
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SettingsEditProfile = (Props: any) => {
   const queryClient = useQueryClient()
-  const [imageToDisplay, setImageToDisplay] = useState<
+  const [imagesToDisplay, setImagesToDisplay] = useState<
     TUserImage[] | undefined
   >([])
 
@@ -85,6 +85,7 @@ const SettingsEditProfile = (Props: any) => {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserImages', user?.id])
         queryClient.invalidateQueries(['UserImages'])
+        queryClient.invalidateQueries(['Me'])
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: (err: any) => {
@@ -99,6 +100,7 @@ const SettingsEditProfile = (Props: any) => {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserImages', user?.id])
         queryClient.invalidateQueries(['UserImages'])
+        queryClient.invalidateQueries(['Me'])
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: (err: any) => {
@@ -117,7 +119,7 @@ const SettingsEditProfile = (Props: any) => {
 
   const saveImagesToStore = async () => {
     if (user && userImagesData) {
-      setImageToDisplay(userImagesData)
+      setImagesToDisplay(userImagesData)
       await storage.setObject('user-images', userImagesData)
     }
   }
@@ -127,7 +129,7 @@ const SettingsEditProfile = (Props: any) => {
       const storeImages: TUserImage[] | null = await storage?.getObject(
         'user-images'
       )
-      storeImages && setImageToDisplay(storeImages)
+      storeImages && setImagesToDisplay(storeImages)
     }
   }
 
@@ -179,7 +181,7 @@ const SettingsEditProfile = (Props: any) => {
               showMessage={(isDisable) => {
                 // pass
               }}
-              userImages={imageToDisplay}
+              userImages={imagesToDisplay}
             />
           )}
           <SettingTitleText>Profile Answers</SettingTitleText>

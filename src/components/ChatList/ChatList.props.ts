@@ -1,6 +1,7 @@
-import { ConversationMember } from '../../models/conversation-member.model'
+import { TConversationMember } from '../../fetchers/conversations.types'
+import { TUserImage } from '../../fetchers/user_images.types'
 
 export type ChatListProps = {
-  users: ConversationMember[]
-  onChatPress: (user: ConversationMember, avatar: string | false | null) => void
+  users: TConversationMember[]
+  onChatPress: (user: TConversationMember, avatar: TUserImage | null) => void
 }

@@ -44,7 +44,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       setInterestedUsers(interestedUsersData)
     }
   }, [user, interestedUsersData])
-  // const interestedUsers = interestedUsersData || []
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),

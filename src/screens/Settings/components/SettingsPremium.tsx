@@ -28,6 +28,8 @@ import Month6Icon from '../../../assets/icons/6-month.png'
 
 interface SettingsPremiumProps {
   onCancel: () => void
+  onSubscribe: () => void
+  setPlan: (plan: string) => void
 }
 
 export const data = [
@@ -72,7 +74,7 @@ const SettingsPremium = ({ onCancel }: SettingsPremiumProps) => {
   // const [paymentIntentObject, setPaymentIntentObject] =
   //   useState<CreatePaymentIntentResponse>()
 
-  // console.log(plan)
+  console.log(plan)
 
   const getRandom = () => {
     return data[Math.floor(Math.random() * data.length)]

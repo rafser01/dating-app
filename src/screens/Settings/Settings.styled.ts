@@ -31,14 +31,6 @@ export const SettingsUserContainer = styled.View`
   justify-content: center;
   align-content: center;
 `
-export const SettingsUserImageContainer = styled.Image`
-  border-width: 5px;
-  border-color: white;
-  width: 170px;
-  height: 170px;
-  border-radius: 85px;
-  align-self: center;
-`
 export const SettingsUserNameContainer = styled.TouchableOpacity`
   width: 100px;
   height: 100px;
@@ -76,8 +68,4 @@ export const SettingTitleText = styled(Text)`
   margin-left: 10px;
   font-weight: bold;
   color: ${({ theme }) => theme.colors.paragraph};
-`
-export const AvatarLoader = styled.View`
-  position: absolute;
-  margin-left: 80px;
 `

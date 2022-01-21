@@ -1,7 +1,7 @@
 import React from 'react'
 import { useState } from 'react'
 import { KeyboardAvoidingView } from 'react-native'
-import { manualKeyboardOffset } from '../../utils/keyboard-offset'
+// import { manualKeyboardOffset } from '../../utils/keyboard-offset'
 import { InputChatProps } from './InputChat.props'
 import {
   InputChatButton,
@@ -21,7 +21,8 @@ const InputChat = ({ manualKeyboard, onSend }: InputChatProps) => {
     <KeyboardAvoidingView
       style={{ flex: 1 }}
       behavior="position"
-      keyboardVerticalOffset={manualKeyboardOffset()}>
+      // keyboardVerticalOffset={manualKeyboardOffset()}
+    >
       <InputChatContainer>
         <InputChatFieldContainer>
           <InputChatField

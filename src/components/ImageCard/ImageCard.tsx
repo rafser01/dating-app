@@ -1,19 +1,20 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { IconButton } from 'react-native-paper'
 import { useTheme } from 'styled-components'
+import * as ImagePicker from 'expo-image-picker'
+
 import Text from '../Text'
 import { ImageCardProps } from './ImageCard.props'
 import {
   ImageCardContainer,
-  ImageCardAvatar,
   ImageCardRemoveIcon,
   ImageCardPrompt,
-  ImageCardLoader,
+  ImageLoader,
 } from './ImageCard.styled'
-import * as ImagePicker from 'expo-image-picker'
-import { PermissionHandler } from '../../utils/permission-handler'
-import { useState } from 'react'
 import Loader from '../Loader'
+
+import { PermissionHandler } from '../../utils/permission-handler'
+import Image from '../Image'
 
 const ImageCard = ({
   order,
@@ -22,9 +23,9 @@ const ImageCard = ({
   onImageRemove,
   prompt,
 }: ImageCardProps) => {
-  const [loading, setLoading] = useState(false)
   const theme = useTheme()
   const exists = !!image
+  const [loadingPickImage, setLoadingPickImage] = useState<boolean>(false)
 
   const handlePickImage = async () => {
     const granted =
@@ -33,10 +34,11 @@ const ImageCard = ({
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ImagePicker.MediaTypeOptions.All,
         allowsEditing: true,
-        aspect: [1, 1],
-        quality: 1,
+        aspect: [0.5, 0.5],
+        quality: 0.5,
       })
       if (!result.cancelled && onImagePick) {
+        setLoadingPickImage(true)
         onImagePick({
           id: String(order),
           uri: result.uri,
@@ -46,25 +48,30 @@ const ImageCard = ({
       }
     }
   }
+
+  useEffect(() => {
+    if (exists) {
+      setLoadingPickImage(false)
+    }
+  }, [exists])
+
   return (
     <ImageCardContainer
       key={order}
-      onPress={handlePickImage}
+      onPress={!loadingPickImage ? handlePickImage : undefined}
       loaded={exists}
       disabled={exists}>
       {image ? (
         <>
-          <ImageCardAvatar
-            source={{ uri: image.uri }}
-            style={{ resizeMode: 'cover' }}
-            onLoadStart={() => setLoading(true)}
-            onLoadEnd={() => setLoading(false)}
+          <Image
+            url={image.uri}
+            style={{
+              resizeMode: 'cover',
+              borderRadius: 10,
+              width: '100%',
+              height: '100%',
+            }}
           />
-          {loading && (
-            <ImageCardLoader>
-              <Loader />
-            </ImageCardLoader>
-          )}
           <ImageCardRemoveIcon
             style={{
               shadowColor: '#000',
@@ -83,7 +90,7 @@ const ImageCard = ({
               onPress={() => onImageRemove && onImageRemove(image)}
             />
           </ImageCardRemoveIcon>
-          {prompt && !loading && (
+          {prompt && (
             <ImageCardPrompt>
               <IconButton
                 icon="check"
@@ -98,7 +105,15 @@ const ImageCard = ({
           )}
         </>
       ) : (
-        <IconButton icon="plus" size={48} color={theme.colors.primary} />
+        <>
+          {loadingPickImage ? (
+            <ImageLoader>
+              <Loader />
+            </ImageLoader>
+          ) : (
+            <IconButton icon="plus" size={48} color={theme.colors.primary} />
+          )}
+        </>
       )}
     </ImageCardContainer>
   )

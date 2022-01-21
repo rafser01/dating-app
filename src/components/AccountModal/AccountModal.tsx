@@ -1,6 +1,10 @@
 import React, { useState } from 'react'
-import { normalizePhone } from '../../utils/normalize-phone'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { useQuery, useQueryClient } from 'react-query'
+
+import { getMe } from '../../fetchers/users'
+import { TUser } from '../../fetchers/users.types'
+import { normalizePhone } from '../../utils/normalize-phone'
 import { useAuthContext } from '../../contexts/auth'
 import { Divider, IconButton } from 'react-native-paper'
 import { AccountModalProps } from './AccountModal.props'
@@ -20,20 +24,17 @@ import {
 import DeleteAccountModal from '../DeleteAccountModal'
 import { useNavigation } from '@react-navigation/native'
 import { useRouteContext } from '../../contexts/route'
-import { useConversationContext } from '../../contexts/conversation'
-import { useRecommendationContext } from '../../contexts/recommendation'
 import { useSendbirdContext } from '../../contexts/senbird'
-import { useUserContext } from '../../contexts/user'
 
 const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
+  const queryClient = useQueryClient()
   const navigation = useNavigation()
   const { setCurrentUserRoute } = useRouteContext()
-  const { user, logout, clearAuthContext } = useAuthContext()
-  const { clearConversationContext } = useConversationContext()
-  const { clearRecommendationContext } = useRecommendationContext()
+  const { logout, clearAuthContext } = useAuthContext()
   const { clearSendbirdContext } = useSendbirdContext()
-  const { clearUserContext } = useUserContext()
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
+
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
   return (
     <AccountModalContent
@@ -83,11 +84,9 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
               onPress={() => {
                 logout()
                 clearAuthContext()
-                clearConversationContext()
-                clearRecommendationContext()
                 clearSendbirdContext()
-                clearUserContext()
                 setCurrentUserRoute(null)
+                queryClient.clear()
               }}>
               <AccountModalText>Log out</AccountModalText>
             </AccountModalAction>

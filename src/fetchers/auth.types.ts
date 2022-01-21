@@ -13,3 +13,7 @@ export type TRegisterUserOrLoginRequest = {
 export type TRegisterUserOrLoginResponse = TUser & {
   access_token: string
 }
+
+export type TRefreshTokenResponse = TUser & {
+  access_token: string
+}

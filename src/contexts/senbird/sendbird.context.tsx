@@ -1,16 +1,18 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import SendBird from 'sendbird'
+import AsyncStorage from '@react-native-async-storage/async-storage'
+import SendBirdSyncManager from 'sendbird-syncmanager'
+import { useQuery } from 'react-query'
+
+import { getMe } from '../../fetchers/users'
+import { TUser } from '../../fetchers/users.types'
+import { createGenericContext } from '../../utils/create-generic-context'
 import {
   SendBirdCredentials,
   SendBirdMessageParams,
-} from '../../models/sendbird.model'
-import { createGenericContext } from '../../utils/create-generic-context'
-import { SendBirdContextType, SendBirdProviderProps } from './sendbird.types'
-import SendBird from 'sendbird'
-import { logger } from '../../utils/logger'
-import AsyncStorage from '@react-native-async-storage/async-storage'
-import { useEffect } from 'react'
-import { useAuthContext } from '../auth'
-import SendBirdSyncManager from 'sendbird-syncmanager'
+  SendBirdContextType,
+  SendBirdProviderProps,
+} from './sendbird.types'
 
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
@@ -18,7 +20,8 @@ const [useSendbirdContext, SendBirdContextProvider] =
 const collections: Record<string, unknown> = {}
 
 const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
-  const { user } = useAuthContext()
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+
   const [currentChannel, setCurrentChannel] = useState<string | null>(null)
   const [sendBirdCredentials, setSendBirdCredentials] =
     useState<SendBirdCredentials | null>(null)
@@ -59,7 +62,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     options.maxFailedMessageCountPerChannel = 5
     SendBirdSyncManager.setup(userId, options)
       .then(() => {
-        logger.info('SyncManager set up done')
+        console.info('SyncManager set up done')
         if (sb) {
           // Log level and connection handler
           SendBird.setLogLevel(SendBird.LogLevel.NONE)
@@ -82,7 +85,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                   await fetchConversations(sb)
                 }
                 if (error) {
-                  logger.warn(error.message)
+                  console.warn(error.message)
                   return
                 }
               }
@@ -91,7 +94,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         }
       })
       .catch((err) => {
-        logger.error(err)
+        console.error(err)
       })
   }
 

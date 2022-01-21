@@ -17,8 +17,6 @@ import {
   PRIVACY_POLICY_URL,
   TERMS_OF_SERVICE_URL,
 } from '../../constants/urls'
-import { storage } from '../../utils/storage'
-import { SIGN_UP_STEP_STORAGE } from '../../constants/storage'
 import { useAuthContext } from '../../contexts/auth'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
@@ -95,10 +93,6 @@ const LandingScreen = ({ navigation }: LandingProps) => {
               color: '#842BD7',
             }}
             onPress={async () => {
-              await storage.setString(
-                SIGN_UP_STEP_STORAGE,
-                'SIGN_UP_PHONE_NUMBER_SCREEN'
-              )
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN')
             }}
             mt={20}>

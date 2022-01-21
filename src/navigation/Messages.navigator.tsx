@@ -12,7 +12,8 @@ export type MessagesParamList = {
 const INDICATOR_MARGIN = SCREEN_WIDTH * 0.17
 const Tab = createMaterialTopTabNavigator()
 
-export function MessagesNavigator() {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function MessagesNavigator({ route }: any) {
   const theme = useTheme()
 
   return (
@@ -40,6 +41,7 @@ export function MessagesNavigator() {
         options={{
           tabBarLabel: 'Chat',
         }}
+        initialParams={route.params}
       />
       <Tab.Screen
         name="PROFILE_SCREEN"
@@ -47,6 +49,7 @@ export function MessagesNavigator() {
         options={{
           tabBarLabel: 'Profile',
         }}
+        initialParams={route.params}
       />
     </Tab.Navigator>
   )

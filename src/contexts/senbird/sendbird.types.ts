@@ -1,8 +1,14 @@
 import { ReactNode } from 'react'
-import {
-  SendBirdCredentials,
-  SendBirdMessageParams,
-} from '../../models/sendbird.model'
+
+export interface SendBirdCredentials {
+  sb_app_id: string
+  sb_user_access_token: string
+}
+
+export interface SendBirdMessageParams {
+  channelUrl: string
+  message: string
+}
 
 export type SendBirdContextType = {
   sendBirdCredentials: SendBirdCredentials | null

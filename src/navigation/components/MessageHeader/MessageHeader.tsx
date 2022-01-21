@@ -1,5 +1,13 @@
-import React, { Dispatch, SetStateAction, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
+import ActionSheet from 'react-native-actionsheet'
+import { useMutation } from 'react-query'
+
+import { upsertGrade } from '../../../fetchers/grades'
+import {
+  TUpsertGradeRequest,
+  TUpsertGradeResponse,
+} from '../../../fetchers/grades.types'
 import {
   MessageHeaderContainer,
   MessageHeaderIcon,
@@ -8,26 +16,20 @@ import {
   MessageReportIcon,
 } from './MessageHeader.styled'
 import BackIcon from '../../../assets/icons/back.png'
-import { useConversationContext } from '../../../contexts/conversation'
-import { ConversationMember } from '../../../models/conversation-member.model'
+import { TConversationMember } from '../../../fetchers/conversations.types'
 import { useSendbirdContext } from '../../../contexts/senbird'
-import ActionSheet from 'react-native-actionsheet'
 import DotIcon from '../../../assets/icons/elipses.png'
-import { useGradeContext } from '../../../contexts/grade'
 import messageHandler from '../../../utils/message-handler'
-import { UpsertGradeResponse } from '../../../api/grade'
-// import { useRoute } from '@react-navigation/native'
 
 export interface MessageHeaderProps {
   onBack: () => void
   params?: {
-    user?: ConversationMember
+    user?: TConversationMember
   }
 }
 
 const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const [confirmMode, setConfirmMode] = useState<number | undefined>()
-  const { setSelectedUser } = useConversationContext()
   const { setCurrentUserChannel } = useSendbirdContext()
 
   const user = params && params.user
@@ -35,16 +37,24 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const title = fullName ? `${fullName}` : ''
 
   const handleBack = () => {
-    resetValue()
+    setCurrentUserChannel('')
     onBack()
   }
 
-  const resetValue = () => {
-    setCurrentUserChannel('')
-    setSelectedUser('')
-  }
-
-  const { upsertGrade } = useGradeContext()
+  const { mutate: mutateUpsertGrade } = useMutation(
+    (body: TUpsertGradeRequest) => upsertGrade(body),
+    {
+      onSuccess: async (response: TUpsertGradeResponse) => {
+        if (response?.reported) {
+          Alert.alert('Submitted', 'Account successfully reported')
+        }
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef<ActionSheet>(null)
@@ -59,20 +69,11 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
       return
     }
     if (user) {
-      await upsertGrade({
+      await mutateUpsertGrade({
         reported: true,
         recipient_user_id: user.user_id,
         liked: false,
       })
-        .then((user_reported: UpsertGradeResponse) => {
-          if (user_reported?.reported) {
-            Alert.alert('Submitted', 'Account successfully reported')
-            resetValue()
-          }
-        })
-        .catch((err) => {
-          messageHandler.danger(err.message)
-        })
     }
   }
 
@@ -103,7 +104,6 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
               case 0:
                 // TODO
                 setConfirmMode(undefined)
-                actionSheet.current.hide()
                 break
               case 1:
                 setConfirmMode(undefined)
@@ -117,7 +117,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
               case 1:
                 // Unmatch and Unmatch & Report
                 setConfirmMode(index)
-                actionSheet.current.show()
+                actionSheet?.current.show()
                 break
               case 2:
                 // Report
@@ -125,7 +125,6 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
                 break
               case 3:
                 // Cancel
-                actionSheet.current.hide()
                 break
               default:
                 break

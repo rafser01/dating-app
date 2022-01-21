@@ -1,47 +1,42 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useQuery } from 'react-query'
 
 import { getUserImages } from '../../fetchers/user_images'
 import { TUserImage } from '../../fetchers/user_images.types'
-import Text from '../Text'
-import Loader from '../Loader'
+import Image from '../Image'
 import { LikeCardProps } from './LikeCard.props'
 import {
   LikeCardContainer,
-  LikeCardImage,
   LikeCardImageContainer,
   LikeCardName,
   LikeCardNameContainer,
-  LikeCardLoader,
 } from './LikeCard.styled'
 
 const LikeCard = ({ user, onPressed, disabled }: LikeCardProps) => {
-  const [imageLoading, setImageLoading] = useState(false)
-  const { data: userImagesData, isLoading: loadingUserImages } = useQuery<
-    TUserImage[],
-    Error
-  >(['UserImages'], () => getUserImages(user?.id))
-  const userImages = userImagesData || []
+  const { data: userImagesData } = useQuery<TUserImage[], Error>(
+    ['UserImages'],
+    () => getUserImages(user.id)
+  )
+
+  const userImage = userImagesData ? userImagesData[0] : undefined
+
   return (
     <LikeCardContainer onPress={onPressed} disabled={disabled}>
       <LikeCardNameContainer>
         <LikeCardName>{user && user.first_name}</LikeCardName>
       </LikeCardNameContainer>
-      <LikeCardImageContainer haveImage={userImages.length > 0 ? true : false}>
-        {!loadingUserImages && userImages.length > 0 && (
-          <LikeCardImage
-            source={{ uri: userImages[0].url }}
-            onLoadStart={() => setImageLoading(true)}
-            onLoadEnd={() => setImageLoading(false)}
+      <LikeCardImageContainer haveImage={!!userImage}>
+        {userImage && (
+          <Image
+            url={userImage.url}
+            style={{
+              resizeMode: 'cover',
+              height: '100%',
+              width: '100%',
+              borderBottomLeftRadius: 10,
+              borderBottomRightRadius: 10,
+            }}
           />
-        )}
-        {!loadingUserImages && userImages.length === 0 && (
-          <Text>No image available</Text>
-        )}
-        {(loadingUserImages || imageLoading) && (
-          <LikeCardLoader>
-            <Loader />
-          </LikeCardLoader>
         )}
       </LikeCardImageContainer>
     </LikeCardContainer>

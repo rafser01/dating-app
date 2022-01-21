@@ -1,5 +1,6 @@
-import React, { useState, useCallback } from 'react'
-import { MessageListContainer } from './MessageList.styled'
+import React, { useState, useCallback, useEffect } from 'react'
+// import { Avatar } from 'react-native-paper'
+import * as Amplitude from 'expo-analytics-amplitude'
 import {
   GiftedChat,
   IMessage,
@@ -7,33 +8,39 @@ import {
   User,
   GiftedChatProps,
 } from 'react-native-gifted-chat'
-import { typography } from '../../../../theme'
-import MessageBubble from '../../../../components/MessageBubble'
-import InputChat from '../../../../components/InputChat'
-import { ChatSendButton, ChatSendButtonText } from '../../../Chat/Chat.styled'
-import { giftedKeyboardOffset } from '../../../../utils/keyboard-offset'
-import { useEffect } from 'react'
-import { useSendbirdContext } from '../../../../contexts/senbird'
-import { useConversationContext } from '../../../../contexts/conversation'
-import formatMessages from '../../../../utils/format-messages'
-import * as Amplitude from 'expo-analytics-amplitude'
-import { AMPLITUDE_MESSAGE_SENT_EVENT } from '../../../../constants/amplitude'
-import { Avatar } from 'react-native-paper'
+import { useQueryClient } from 'react-query'
+
+import { typography } from '../../theme'
+import MessageBubble from '../../components/MessageBubble'
+import InputChat from '../../components/InputChat'
+import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
+import { useSendbirdContext } from '../../contexts/senbird'
+import formatMessages from '../../utils/format-messages'
+import Image from '../../components/Image'
+
+import {
+  MessageListContainer,
+  ChatSendButton,
+  ChatSendButtonText,
+} from './MessageList.styled'
+import { AMPLITUDE_MESSAGE_SENT_EVENT } from '../../constants/amplitude'
 
 type Props = {
   previousMessages: IMessage[]
   id: string
+  avatarUrl: string | null
 }
 
-const MessageList = ({ previousMessages = [], id }: Props) => {
+const MessageList = ({ previousMessages = [], id, avatarUrl }: Props) => {
+  const queryClient = useQueryClient()
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
   const {
     sendMessage,
+    // fetchMessages,
     channels,
     currentChannel,
     messages: messagesList,
   } = useSendbirdContext()
-  const { getConversations, selectedAvatar } = useConversationContext()
 
   useEffect(() => {
     if (currentChannel && messagesList[currentChannel]) {
@@ -59,7 +66,9 @@ const MessageList = ({ previousMessages = [], id }: Props) => {
         )
         sendMessage({ message, channelUrl: currentChannel })
         const channel = channels[currentChannel]
-        if (channel) await getConversations()
+        if (channel) {
+          queryClient.invalidateQueries(['Conversations'])
+        }
       }
       Amplitude.logEventAsync(AMPLITUDE_MESSAGE_SENT_EVENT)
     },
@@ -83,12 +92,18 @@ const MessageList = ({ previousMessages = [], id }: Props) => {
           />
         )}
         renderAvatar={() => {
-          if (selectedAvatar) {
+          if (avatarUrl) {
             return (
-              <Avatar.Image
-                size={60}
-                source={{
-                  uri: selectedAvatar,
+              <Image
+                url={avatarUrl}
+                style={{
+                  width: 60,
+                  height: 60,
+                  borderRadius: 85,
+                }}
+                loaderStyle={{
+                  marginLeft: 15,
+                  marginTop: 15,
                 }}
               />
             )

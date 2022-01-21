@@ -1,27 +1,23 @@
-import React, { useState } from 'react'
+import React from 'react'
 
-import Loader from '../Loader'
+import Image from '../Image'
 import { PhotoCardProps } from './PhotoCard.props'
-import {
-  PhotoCardContainer,
-  PhotoCardImage,
-  PhotoCardLoader,
-} from './PhotoCard.styled'
+import { PhotoCardContainer } from './PhotoCard.styled'
+import { SCREEN_WIDTH } from '../../constants/layout'
 
-const PhotoCard = ({ src }: PhotoCardProps) => {
-  const [imageLoading, setImageLoading] = useState(false)
+const IMAGE_SIZE = SCREEN_WIDTH * 0.9
+
+const PhotoCard = ({ image }: PhotoCardProps) => {
   return (
     <PhotoCardContainer>
-      <PhotoCardImage
-        source={{ uri: src }}
-        onLoadStart={() => setImageLoading(true)}
-        onLoadEnd={() => setImageLoading(false)}
+      <Image
+        url={image.url}
+        style={{
+          width: IMAGE_SIZE,
+          height: IMAGE_SIZE,
+          borderRadius: 8,
+        }}
       />
-      {imageLoading && (
-        <PhotoCardLoader>
-          <Loader />
-        </PhotoCardLoader>
-      )}
     </PhotoCardContainer>
   )
 }

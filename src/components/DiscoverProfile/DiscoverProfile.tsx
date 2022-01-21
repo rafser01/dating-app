@@ -47,21 +47,21 @@ const DiscoverProfile = ({
 
   useEffect(() => {
     const getImagesFromStore = async () => {
-      const storeImages: TUserImage[] | null = await storage?.getObject(
-        'user-images'
-      )
-      if (storeImages) {
-        setUserImages(storeImages)
-        // console.log('images from store length: ', storeImages?.length)
+      if (user?.id === authUser?.id) {
+        const storeImages: TUserImage[] | null = await storage?.getObject(
+          'user-images'
+        )
+        if (storeImages) {
+          setUserImages(storeImages)
+        } else {
+          userImagesData && setUserImages(userImagesData)
+        }
       } else {
         userImagesData && setUserImages(userImagesData)
-        // console.log('images from remote length: ', userImagesData?.length)
       }
     }
     getImagesFromStore()
   }, [user, userImagesData])
-
-  // const userImages = userImagesData || []
 
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
     ['UserQuotes', userId],
@@ -109,9 +109,9 @@ const DiscoverProfile = ({
         <DiscoverProfileUserName>{user.first_name}</DiscoverProfileUserName>
       )}
       {/* pic 1 */}
-      {user && userImages && userImages[0] && userImages[0].url && (
+      {user && userImages && userImages[0] && (
         <View>
-          <PhotoCard src={userImages[0].url} />
+          <PhotoCard image={userImages[0]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}
@@ -133,9 +133,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 2 */}
-      {user && userImages && userImages[1] && userImages[1].url && (
+      {user && userImages && userImages[1] && (
         <View>
-          <PhotoCard src={userImages[1].url} />
+          <PhotoCard image={userImages[1]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}
@@ -177,9 +177,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 3 */}
-      {user && userImages && userImages[2] && userImages[2].url && (
+      {user && userImages && userImages[2] && (
         <View>
-          <PhotoCard src={userImages[2].url} />
+          <PhotoCard image={userImages[2]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}
@@ -189,9 +189,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 4 */}
-      {user && userImages && userImages[3] && userImages[3].url && (
+      {user && userImages && userImages[3] && (
         <View>
-          <PhotoCard src={userImages[3].url} />
+          <PhotoCard image={userImages[3]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}
@@ -214,9 +214,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 5 */}
-      {user && userImages && userImages[4] && userImages[4].url && (
+      {user && userImages && userImages[4] && (
         <View>
-          <PhotoCard src={userImages[4].url} />
+          <PhotoCard image={userImages[4]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}
@@ -239,9 +239,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 6 */}
-      {user && userImages && userImages[5] && userImages[5].url && (
+      {user && userImages && userImages[5] && (
         <View>
-          <PhotoCard src={userImages[5].url} />
+          <PhotoCard image={userImages[5]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}
@@ -249,6 +249,11 @@ const DiscoverProfile = ({
           )}
         </View>
       )}
+      <View
+        style={{
+          marginBottom: 100,
+        }}
+      />
     </SafeAreaView>
   )
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { Modal, View, Platform } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { Divider } from 'react-native-paper'
@@ -6,20 +6,16 @@ import { useQuery } from 'react-query'
 
 import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
-import { getUserImages } from '../../fetchers/user_images'
-import { TUserImage } from '../../fetchers/user_images.types'
 import {
   SettingsContainer,
   SettingsContainerItem,
   SettingsContainerUserItem,
   SettingsContainerItemIcon,
   SettingsUserContainer,
-  SettingsUserImageContainer,
   SettingsUserNameContainer,
   Header,
   HeaderButton,
   IconButton,
-  AvatarLoader,
 } from './Settings.styled'
 import Text from '../../components/Text'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
@@ -39,29 +35,11 @@ import PreferenceModal from '../../components/PreferenceModal'
 // import SettingsPremium from './components/SettingsPremium'
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
 import LeftIcon from '../../assets/icons/left-icon.png'
-import Loader from '../../components/Loader'
+import Image from '../../components/Image'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
-  const [imageLoading, setImageLoading] = useState(false)
-
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
-
-  const { data: userImages, isLoading: loadingUserImages } = useQuery<
-    TUserImage[],
-    Error
-  >(['UserImages'], () => getUserImages(user?.id))
-
-  const [userImage, setUserImage] = useState<string>()
-
-  useEffect(() => {
-    if (userImages) {
-      const userFirstImage = userImages[0]?.url
-      setUserImage(userFirstImage)
-    }
-  }, [userImages])
-
-  // const userImage = userImages ? userImages[0]?.url : null
 
   // const handleStripePayment = async () => {
   //   setPremiumModal(!premiumModal)
@@ -114,17 +92,22 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
       <SettingsContainer>
         <SettingsContainerUserItem onPress={() => setShowProfileModal(true)}>
           <SettingsUserContainer>
-            {!loadingUserImages && userImage && (
-              <SettingsUserImageContainer
-                source={{ uri: userImage }}
-                onLoadStart={() => setImageLoading(true)}
-                onLoadEnd={() => setImageLoading(false)}
+            {user?.avatar_url && (
+              <Image
+                url={user?.avatar_url}
+                style={{
+                  borderWidth: 5,
+                  borderColor: 'white',
+                  width: 170,
+                  height: 170,
+                  borderRadius: 85,
+                  alignSelf: 'center',
+                }}
+                loaderStyle={{
+                  marginLeft: 80,
+                  color: 'white',
+                }}
               />
-            )}
-            {(loadingUserImages || imageLoading) && (
-              <AvatarLoader>
-                <Loader color="white" />
-              </AvatarLoader>
             )}
           </SettingsUserContainer>
           <SettingsUserNameContainer onPress={() => setShowProfileModal(true)}>
@@ -244,7 +227,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
                 fontWeight: 'bold',
                 fontFamily: `${typography.nats}`,
               }}>
-              {toCapitalizeFirstLetter(user?.location || '')}
+              {user?.location || ''}
             </Text>
             <SettingsContainerItemIcon
               source={ArrowRightIcon}

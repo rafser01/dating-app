@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { View, Text, TouchableOpacity, Modal } from 'react-native'
 
 import { TutorialModalProps } from './TutorialModal.props'
@@ -30,16 +30,16 @@ const TutorialModal = ({
   visible,
   onClose,
   onOk,
-  ms,
+  // ms,
   tutorial,
   islikedPage,
   okText = 'Ok, got it',
 }: TutorialModalProps) => {
-  useEffect(() => {
-    setTimeout(() => {
-      // onClose() //The tutorial modal should not auto-close but clicked by user.
-    }, ms)
-  }, [visible])
+  // useEffect(() => {
+  //   setTimeout(() => {
+  //     onClose()
+  //   }, ms)
+  // }, [visible])
 
   return (
     <Modal

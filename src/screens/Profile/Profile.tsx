@@ -3,15 +3,14 @@ import { Keyboard } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import DiscoverProfile from '../../components/DiscoverProfile'
 import InputChat from '../../components/InputChat'
-import { useConversationContext } from '../../contexts/conversation'
 import { useSendbirdContext } from '../../contexts/senbird'
 import { ProfileProps } from './Profile.props'
 import { ProfileContainer, ProfileInputContainer } from './Profile.styled'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { AMPLITUDE_MESSAGE_SENT_EVENT } from '../../constants/amplitude'
 
-const ProfileScreen = ({ navigation }: ProfileProps) => {
-  const { selectedUser } = useConversationContext()
+const ProfileScreen = ({ navigation, route }: ProfileProps) => {
+  const selectedUser = route.params.user
   const { currentChannel, fetchMessages, sendMessage, channels } =
     useSendbirdContext()
 
@@ -36,7 +35,7 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
   return (
     <ProfileContainer>
       <ScrollView>
-        <DiscoverProfile userId={selectedUser} hideUserTitle />
+        <DiscoverProfile userId={selectedUser.user_id} hideUserTitle />
       </ScrollView>
       <ProfileInputContainer>
         <InputChat onSend={handleSend} manualKeyboard />

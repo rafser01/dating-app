@@ -62,6 +62,7 @@ function url(route: string) {
 
 export const URL_AUTH = url('/users')
 export const URL_AUTH_OTPS = url('/otps')
+export const URL_AUTH_REFRESH_TOKEN = url('/refresh_token')
 
 export const URL_USERS_VALIDATE_PROFILE = url('/users/validate_profile')
 export const URL_USERS_UPDATE_PROFILE = url('/users/update_profile')

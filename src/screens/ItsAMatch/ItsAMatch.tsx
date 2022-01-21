@@ -1,13 +1,21 @@
 import { findIndex } from 'lodash'
 import React, { useState } from 'react'
 import { useEffect } from 'react'
+import { useQuery } from 'react-query'
+
+import { getMe } from '../../fetchers/users'
+import { TUser } from '../../fetchers/users.types'
+import { getUserImages } from '../../fetchers/user_images'
+import { TUserImage } from '../../fetchers/user_images.types'
+import { getConversations } from '../../fetchers/conversations'
+import {
+  TConversationResponse,
+  TConversationMember,
+} from '../../fetchers/conversations.types'
 import OverlappingImages from '../../components/OverlappingImages'
-import { useAuthContext } from '../../contexts/auth'
-import { useConversationContext } from '../../contexts/conversation'
 import { useSendbirdContext } from '../../contexts/senbird'
-import { useUserImageContext, useUserImages } from '../../contexts/user-image'
-import { ConversationMember } from '../../models/conversation-member.model'
 import { ItsAMatchProps } from './ItsAMatch.props'
+import { storage } from '../../utils/storage'
 import {
   ItsAMatchContainer,
   ItsAMatchTitle,
@@ -16,27 +24,46 @@ import {
   ItsAMatchButton,
   ItsAMatchButtonStart,
 } from './ItsAMatch.styled'
-import * as Amplitude from 'expo-analytics-amplitude'
-import { AMPLITUDE_MATCH_EVENT } from '../../constants/amplitude'
 
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
-  const { user } = useAuthContext()
-  const { getUserImages } = useUserImageContext()
-  const { setCurrentUserChannel } = useSendbirdContext()
-  const { getConversations, conversations, setSelectedUser } =
-    useConversationContext()
   const { matchedUser, from, channel_id } = route.params
-  const userImages = useUserImages(user?.id)
-  const matchedImages = useUserImages(matchedUser.id)
-  const [memberMatched, setMemberMatched] = useState<ConversationMember>()
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+
+  const { data: userImagesData } = useQuery<TUserImage[], Error>(
+    ['UserImages', user?.id],
+    () => getUserImages(user?.id)
+  )
+
+  const [userImages, setUserImages] = useState<TUserImage[] | null>()
+
+  const { data: matchedUserImages } = useQuery<TUserImage[], Error>(
+    ['UserImages', matchedUser.id],
+    () => getUserImages(matchedUser.id)
+  )
 
   useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-extra-semi
-    ;(async () => {
-      Amplitude.logEventAsync(AMPLITUDE_MATCH_EVENT)
-      await getConversations()
-    })()
-  }, [])
+    const getImagesFromStore = async () => {
+      const storeImages: TUserImage[] | null = await storage?.getObject(
+        'user-images'
+      )
+      if (storeImages) {
+        setUserImages(storeImages)
+      } else {
+        userImagesData && setUserImages(userImagesData)
+      }
+    }
+    getImagesFromStore()
+  }, [user, userImagesData])
+
+  const { setCurrentUserChannel } = useSendbirdContext()
+
+  const { data: conversationsData } = useQuery<TConversationResponse, Error>(
+    ['Conversations'],
+    () => getConversations()
+  )
+  const conversations = conversationsData?.data || []
+
+  const [memberMatched, setMemberMatched] = useState<TConversationMember>()
 
   useEffect(() => {
     if (conversations.length > 0) {
@@ -54,17 +81,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
     }
   }, [conversations])
 
-  useEffect(() => {
-    if (userImages.length === 0) {
-      getUserImages(user?.id)
-    }
-    if (matchedImages.length === 0) {
-      getUserImages(matchedUser.id)
-    }
-  }, [matchedImages])
-
   const handleChat = async () => {
-    await getConversations()
     if (memberMatched) {
       if (memberMatched.channel_url) {
         setCurrentUserChannel(memberMatched.channel_url)
@@ -72,7 +89,6 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
       if (channel_id) {
         setCurrentUserChannel(channel_id)
       }
-      setSelectedUser(memberMatched.user_id)
       navigation.push('MESSAGES_NAVIGATOR', { user: memberMatched })
     }
   }
@@ -82,12 +98,16 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
       <ItsAMatchTitle>{`It's a match!`}</ItsAMatchTitle>
       <ItsAMatchText>You and {matchedUser.first_name} matched!</ItsAMatchText>
       <ItsAMatchOverlappingImageContent>
-        {userImages.length > 0 && matchedImages.length > 0 && (
-          <OverlappingImages
-            sources={[userImages[0].url, matchedImages[0].url]}
-            size={120}
-          />
-        )}
+        {(userImages || []).length > 0 &&
+          (matchedUserImages || []).length > 0 && (
+            <OverlappingImages
+              sources={[
+                (userImages || [])[0].url,
+                (matchedUserImages || [])[0].url,
+              ]}
+              size={120}
+            />
+          )}
       </ItsAMatchOverlappingImageContent>
       <ItsAMatchButton
         onPress={() => {

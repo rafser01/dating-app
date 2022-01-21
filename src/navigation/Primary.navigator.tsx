@@ -1,22 +1,26 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
+import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+import { useQuery } from 'react-query'
+
+import { getMe, getUserInterested } from '../fetchers/users'
+import { getConversations } from '../fetchers/conversations'
+import { TUser } from '../fetchers/users.types'
+import {
+  TConversation,
+  TConversationResponse,
+} from '../fetchers/conversations.types'
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
-import styled from 'styled-components/native'
+
 import HomeIcon from '../assets/icons/HomeIcon.png'
 import HeartIcon from '../assets/icons/HeartIcon.png'
 import MessagesIcon from '../assets/icons/MessagesIcon.png'
 import UserIcon from '../assets/icons/UserIcon.png'
 import { MatchesNavigator } from './Matches.navigator'
 import { LikesNavigator } from './Likes.navigator'
-import { useState } from 'react'
 import { useRouteContext } from '../contexts/route'
-import { useUserContext } from '../contexts/user'
 import { SCREEN_HEIGHT } from '../constants/layout'
-import { useConversationContext } from '../contexts/conversation'
-import { useRoute } from '@react-navigation/native'
-import { getFocusedRouteNameFromRoute } from '@react-navigation/native'
-// import { storage } from '../utils/storage'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -60,48 +64,32 @@ const Tab = createBottomTabNavigator()
 
 export const PrimaryNavigator = () => {
   const { currentRoute } = useRouteContext()
-  const route = useRoute()
   const [showTab, setShowTab] = useState<boolean>(true)
-  const { interestedUsers, getInterestedUsers } = useUserContext()
-  const { conversations, getConversations } = useConversationContext()
+
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { data: interestedUsersData } = useQuery<TUser[], Error>(
+    ['UserInterested', user?.id],
+    () => getUserInterested()
+  )
+  const interestedUsers = interestedUsersData || []
+
+  const { data: conversationsData } = useQuery<TConversationResponse, Error>(
+    ['Conversations'],
+    () => getConversations()
+  )
+  const conversations = conversationsData?.data || []
 
   const [totalUnread, setTotalUnread] = useState(0)
-  const [childRouteName, setChildRouteName] = useState('')
 
   useEffect(() => {
-    if (interestedUsers.length === 0) {
-      getInterestedUsers()
-    }
-    if (conversations.length === 0) {
-      // eslint-disable-next-line @typescript-eslint/no-extra-semi
-      ;(async () => {
-        await getConversations()
-      })()
-    }
     if (conversations.length > 0) {
-      let unreadMgsCount = 0
       let unreadMessages = 0
-      conversations
-      conversations.map(
-        (conversation) => (
-          (unreadMgsCount = conversation?.unread_message_count),
-          (unreadMessages += unreadMgsCount),
-          setTotalUnread(unreadMessages)
-        )
-      )
+      conversations.forEach((item: TConversation) => {
+        unreadMessages += item?.unread_message_count || 0
+      })
+      setTotalUnread(unreadMessages)
     }
   }, [])
-
-  // useEffect(() => {
-  //   const newRoute = getFocusedRouteNameFromRoute(route)
-  //   if (newRoute) {
-  //     if (newRoute === 'MATCHES_NAVIGATOR') {
-  //       setShowTab(true)
-  //     }else{
-  //       return
-  //     }
-  //   }
-  // }, [route])
 
   useEffect(() => {
     if (currentRoute) {
@@ -155,7 +143,7 @@ export const PrimaryNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={HeartIcon} focused={focused} size={22} />
-              {!focused && interestedUsers?.length > 0 && (
+              {interestedUsers?.length > 0 && (
                 <ItemCountContainer>
                   <ItemCountText>{interestedUsers?.length}</ItemCountText>
                 </ItemCountContainer>
@@ -173,7 +161,7 @@ export const PrimaryNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={MessagesIcon} focused={focused} size={22} />
-              {!focused && totalUnread > 0 && (
+              {totalUnread > 0 && (
                 <ItemCountContainer>
                   <ItemCountText>{totalUnread}</ItemCountText>
                 </ItemCountContainer>

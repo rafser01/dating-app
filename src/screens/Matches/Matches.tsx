@@ -1,29 +1,41 @@
 import React, { useEffect } from 'react'
 import { useState } from 'react'
+import { useQuery } from 'react-query'
+
+import { getMe } from '../../fetchers/users'
+import { TUser } from '../../fetchers/users.types'
+import { TUserImage } from '../../fetchers/user_images.types'
+import { getConversations } from '../../fetchers/conversations'
+import {
+  TConversationResponse,
+  TConversationMember,
+} from '../../fetchers/conversations.types'
+
 import ChatList from '../../components/ChatList'
 import EmptySection from '../../components/EmptySection'
-import { useAuthContext } from '../../contexts/auth'
-import { useConversationContext } from '../../contexts/conversation'
+
 import { useSendbirdContext } from '../../contexts/senbird'
-import { ConversationMember } from '../../models/conversation-member.model'
 import { MatchesProps } from './Matches.props'
 import { MatchesContainer, MatchesEmptyContainer } from './Matches.styled'
 import MessageIcon from '../../assets/icons/message.png'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
-  const {
-    getConversations,
-    conversations,
-    setSelectedUser,
-    setSelectedAvatar,
-  } = useConversationContext()
-  const { user } = useAuthContext()
-  const { setCurrentUserChannel } = useSendbirdContext()
-  const [matchList, setMatchList] = useState<ConversationMember[]>([])
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { data: conversationsData } = useQuery<TConversationResponse, Error>(
+    ['Conversations'],
+    () => getConversations()
+  )
+
+  const { setCurrentUserChannel, updateSendBirdCredentials } =
+    useSendbirdContext()
+  const [matchList, setMatchList] = useState<TConversationMember[]>([])
 
   useEffect(() => {
-    if (conversations.length > 0 && user) {
-      const matches = conversations.map((conversation) => {
+    const channels = conversationsData?.data
+    const sbAppId = conversationsData?.sb_app_id
+    const sbUserAccessToken = conversationsData?.sb_user_access_token
+    if (channels && channels.length > 0 && user) {
+      const matches = channels.map((conversation) => {
         const member = conversation.members.find((userMatch) => {
           return userMatch.user_id !== user.id
         })
@@ -33,26 +45,22 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         return member!
       })
-
       setMatchList(matches.filter((match) => match !== undefined))
     }
-  }, [...conversations])
-
-  useEffect(() => {
-    const refetchData = navigation.addListener('focus', async () => {
-      await getConversations()
-    })
-    return refetchData
-  }, [navigation])
+    if (sbAppId && sbUserAccessToken) {
+      updateSendBirdCredentials({
+        sb_app_id: sbAppId,
+        sb_user_access_token: sbUserAccessToken,
+      })
+    }
+  }, [conversationsData, user])
 
   const handleChatPress = (
-    user: ConversationMember,
-    avatar: string | false | null
+    user: TConversationMember,
+    avatar: TUserImage | null
   ) => {
     if (user.channel_url) setCurrentUserChannel(user.channel_url)
-    setSelectedUser(user.user_id)
-    setSelectedAvatar(avatar)
-    navigation.push('MESSAGES_NAVIGATOR', { user, avatar })
+    navigation.push('MESSAGES_NAVIGATOR', { user, avatar: avatar?.url })
   }
 
   return (

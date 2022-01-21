@@ -1,13 +1,17 @@
 import { axios } from './axios'
-import { URL_AUTH, URL_AUTH_OTPS } from './urls'
+import { URL_AUTH, URL_AUTH_OTPS, URL_AUTH_REFRESH_TOKEN } from './urls'
 import { storage } from '../utils/storage'
-import { USER_STORAGE, TOKEN_STORAGE } from '../constants/storage'
+import {
+  TOKEN_STORAGE,
+  REFRESH_TOKEN_STORAGE,
+  USER_ISINCOMPLETED,
+} from '../constants/storage'
 import {
   TCreateOTPResponse,
   TRegisterUserOrLoginRequest,
   TRegisterUserOrLoginResponse,
+  TRefreshTokenResponse,
 } from './auth.types'
-import { TUser } from './users.types'
 
 export const createOTP = async (phone: string): Promise<TCreateOTPResponse> => {
   const res = await axios.post(URL_AUTH_OTPS.path(), { mobile_number: phone })
@@ -23,10 +27,31 @@ export const registerUserOrLogin = async (
   })
   const data = res?.data?.data
   if (data) {
-    const { access_token, ...user } = data
+    const { access_token, refresh_token, profile_completed } = data
     await storage.setString(TOKEN_STORAGE, access_token)
-    // TODO: remove it we don't need to store user
-    await storage.setObject<TUser>(USER_STORAGE, user)
+    await storage.setString(REFRESH_TOKEN_STORAGE, refresh_token)
+    await storage.setString(
+      USER_ISINCOMPLETED,
+      profile_completed ? 'false' : 'true'
+    )
+    axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`
+  }
+  return data
+}
+
+export const refreshToken = async (): Promise<TRefreshTokenResponse> => {
+  const refresh_token = await storage.getString(REFRESH_TOKEN_STORAGE)
+  const res = await axios.post(URL_AUTH_REFRESH_TOKEN.path(), {
+    refresh_token,
+  })
+  const data = res?.data?.data
+  if (data) {
+    const { access_token, profile_completed } = data
+    await storage.setString(TOKEN_STORAGE, access_token)
+    await storage.setString(
+      USER_ISINCOMPLETED,
+      profile_completed ? 'false' : 'true'
+    )
     axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`
   }
   return data

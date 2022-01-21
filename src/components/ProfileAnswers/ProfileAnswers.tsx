@@ -27,7 +27,7 @@ const ProfileAnswers = ({
     if (answers) {
       setUserAnswers(answers)
     }
-  }, answers)
+  }, [answers])
 
   useEffect(() => {
     if (onDisabled && userAnswers) {

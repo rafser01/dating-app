@@ -30,12 +30,14 @@ export const DiscoverPreference = styled.TouchableOpacity`
 export const DiscoverPreferenceIcon = styled(Image)`
   width: 25px;
   height: 25px;
+  top: -10px;
 `
 
 export const ReportIcon = styled(Image)`
   width: 25px;
   height: 25px;
   resize-mode: contain;
+  top: -10px;
 `
 
 export const DiscoverContentTitle = styled.View`

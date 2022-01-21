@@ -93,11 +93,11 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: (err: any) => {
-        if (err.status === 400) {
-          // navigation.navigate('OUT_OF_LIKES_SCREEN')
+        if (err.response.data?.msg === 'Out of likes') {
+          navigation.navigate('OUT_OF_LIKES_SCREEN')
+        } else {
           messageHandler.danger(JSON.stringify(err.response.data), false)
         }
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

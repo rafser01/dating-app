@@ -23,3 +23,15 @@ export const OverlappingImagesItem = styled.Image<{
     margin-left: -${size * 0.29}px;
   `}
 `
+
+export const OverlappingImagesItemLoader = styled.View<{
+  isOverlapp: boolean
+  size: number
+}>`
+  position: absolute;
+  ${({ isOverlapp, size }) =>
+    isOverlapp &&
+    `
+    margin-left: -${size * 0.29}px;
+  `}
+`

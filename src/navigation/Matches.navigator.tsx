@@ -28,8 +28,7 @@ export function MatchesNavigator({ setShowTab }: Props) {
 
   useEffect(() => {
     if (newRoute) {
-      // console.log('dknakfldnbmnsjdsjdka: ', newRoute)
-      if (newRoute === 'MATCHES_NAVIGATOR') {
+      if (newRoute === 'MATCHES_SCREEN') {
         setShowTab(true)
       } else if (newRoute === 'MESSAGES_NAVIGATOR') {
         setShowTab(false)

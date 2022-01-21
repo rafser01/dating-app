@@ -1,6 +1,13 @@
-import React, { useEffect } from 'react'
-import { Text, View } from 'react-native'
-import { Avatar } from 'react-native-paper'
+import React, { useEffect, useState } from 'react'
+import { View } from 'react-native'
+import { useQuery } from 'react-query'
+import { find } from 'lodash'
+
+import { getUserImages } from '../../fetchers/user_images'
+import { TUserImage } from '../../fetchers/user_images.types'
+import { getConversations } from '../../fetchers/conversations'
+import { TConversationResponse } from '../../fetchers/conversations.types'
+
 import {
   ChatItemContainer,
   ChatItemTextContainer,
@@ -9,38 +16,53 @@ import {
 } from '../ChatItem/ChatItem.styled'
 import { ChatItemProps } from './ChatItem.props'
 import Divider from '../Divider'
-import { useConversationContext } from '../../contexts/conversation'
-import { find } from 'lodash'
-import { useUserProfile, useUserContext } from '../../contexts/user'
+import Image from '../Image'
 
 const ChatItem = ({ user, onSelected }: ChatItemProps) => {
-  const { conversations } = useConversationContext()
-  const userProfile = useUserProfile(user.user_id)
-  const { getUserProfile } = useUserContext()
+  const { data: userImagesData } = useQuery<TUserImage[], Error>(
+    ['UserImages'],
+    () => getUserImages(user?.user_id)
+  )
+
+  const [userImage, setUserImage] = useState<TUserImage | undefined>()
+
+  useEffect(() => {
+    if (userImagesData) {
+      const userFirstImage = userImagesData[0]
+      setUserImage(userFirstImage)
+    }
+  }, [userImagesData])
+
+  const { data: conversationsData } = useQuery<TConversationResponse, Error>(
+    ['Conversations'],
+    () => getConversations()
+  )
+  const conversations = conversationsData?.data || []
+
   const currentConversation =
     conversations && find(conversations, { channel_url: user.channel_url })
   const lastMessage = currentConversation && currentConversation.last_message
   const unreadMessage =
     currentConversation && !!currentConversation.unread_message_count
-  const avatar =
-    userProfile && userProfile.images.length > 0 && userProfile.images[0].url
-
-  useEffect(() => {
-    if (!userProfile) getUserProfile(user.user_id)
-  }, [userProfile])
 
   const handleSelected = () => {
-    onSelected(user, avatar)
+    onSelected(user, userImage || null)
   }
 
   return (
     <View>
       <ChatItemContainer onPress={handleSelected}>
-        {avatar && (
-          <Avatar.Image
-            size={60}
-            source={{
-              uri: avatar,
+        {userImage && (
+          <Image
+            url={userImage.url}
+            style={{
+              width: 60,
+              height: 60,
+              borderRadius: 85,
+            }}
+            loaderStyle={{
+              marginLeft: 23,
+              marginTop: 15,
             }}
           />
         )}

@@ -1,3 +1,5 @@
+import { TUserImage } from '../../fetchers/user_images.types'
+
 export interface PhotoCardProps {
-  src: string
+  image: TUserImage
 }

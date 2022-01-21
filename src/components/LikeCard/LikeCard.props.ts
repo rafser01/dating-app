@@ -1,7 +1,7 @@
-import { User } from '../../models'
+import { TUser } from '../../fetchers/users.types'
 
 export interface LikeCardProps {
-  user: User
+  user: TUser
   disabled: boolean
   onPressed: () => void
 }

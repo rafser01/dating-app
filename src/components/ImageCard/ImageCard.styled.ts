@@ -1,4 +1,4 @@
-import { Image, TouchableOpacity } from 'react-native'
+import { TouchableOpacity } from 'react-native'
 import styled from 'styled-components/native'
 import { SCREEN_WIDTH } from '../../constants/layout'
 
@@ -31,12 +31,6 @@ export const ImageCardPrompt = styled.View`
   padding-left: 2.5px;
 `
 
-export const ImageCardAvatar = styled(Image)`
-  border-radius: 10px;
-  width: 100%;
-  height: 100%;
-`
-
 export const ImageCardRemoveIcon = styled(TouchableOpacity)`
   position: absolute;
   width: 30px;
@@ -49,6 +43,6 @@ export const ImageCardRemoveIcon = styled(TouchableOpacity)`
   justify-content: center;
 `
 
-export const ImageCardLoader = styled.View`
+export const ImageLoader = styled.View`
   position: absolute;
 `

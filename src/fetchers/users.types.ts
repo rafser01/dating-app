@@ -58,6 +58,7 @@ export type TUser = {
   go_to_mass?: null | string
   is_fake_user?: null | boolean
   is_enabled_region?: null | boolean
+  avatar_url?: null | string
 }
 
 export type TUserUpdateRequest = Omit<

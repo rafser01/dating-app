@@ -14,13 +14,13 @@ export const DiscoverProfileUserName = styled(Text)`
 
 export const DiscoverProfileLikeContainer = styled(View)`
   position: absolute;
-  right: 5px;
-  bottom: 5px;
+  right: 7px;
+  bottom: 15px;
 `
 export const DiscoverProfileLikeCard = styled(View)`
   position: absolute;
-  right: 5px;
-  bottom: 25px;
+  right: 7px;
+  bottom: 15px;
 `
 
 export const DiscoverProfileAbout = styled(Text).attrs(() => ({

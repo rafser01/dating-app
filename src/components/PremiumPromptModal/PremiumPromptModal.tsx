@@ -1,18 +1,25 @@
 import React, { useState, useEffect } from 'react'
 import { View, Modal, TouchableOpacity, Image } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { useQuery } from 'react-query'
+
+import { getMe, getUserInterested } from '../../fetchers/users'
+import { TUser } from '../../fetchers/users.types'
 import SettingsPremium from '../../screens/Settings/components/SettingsPremium'
 import { Text } from '../../components'
 import HeartIcon from '../../assets/icons/heart.png'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
-import { useAuthContext } from '../../contexts/auth'
-import { useUserContext } from '../../contexts/user'
 import XIcon from '../../assets/icons/x-icon.png'
-import { useNavigation } from '@react-navigation/native'
 
 const PremiumPromptModal = () => {
   const navigation = useNavigation()
-  const { user } = useAuthContext()
-  const { interestedUsers, getInterestedUsers } = useUserContext()
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { data: interestedUsersData } = useQuery<TUser[], Error>(
+    ['UserInterested', user?.id],
+    () => getUserInterested()
+  )
+  const interestedUsers = interestedUsersData || []
+
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [isPremium, setIsPremium] = useState<boolean>(false)
   const [plan, setPlan] = useState<string | null>('1 MONTH')
@@ -20,9 +27,6 @@ const PremiumPromptModal = () => {
   const [showTab, setShowTab] = useState<boolean>(true)
 
   useEffect(() => {
-    if (interestedUsers.length === 0) {
-      getInterestedUsers()
-    }
     if (interestedUsers.length > 0 && user && user.premium) {
       setIsPremium(true)
       setShowTab(false)

@@ -1,9 +1,6 @@
-import { useNavigation } from '@react-navigation/core'
-import React, { useEffect } from 'react'
+import React from 'react'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
-import { useAuthContext } from '../contexts/auth'
 import LandingScreen from '../screens/Landing'
-import SignInScreen from '../screens/SignIn'
 import SignUpBirthdayScreen from '../screens/SignUpBirthday'
 import SignUpGenderScreen from '../screens/SignUpGender'
 import SignUpGoToMassScreen from '../screens/SignUpGoToMass'
@@ -50,15 +47,6 @@ export type AuthParamList = {
 const Stack = createNativeStackNavigator<AuthParamList>()
 
 export function AuthNavigator() {
-  const navigator = useNavigation()
-  const { isInCompleted } = useAuthContext()
-
-  useEffect(() => {
-    if (isInCompleted) {
-      navigator.navigate(isInCompleted)
-    }
-  }, [isInCompleted])
-
   return (
     <Stack.Navigator
       initialRouteName={'LANDING_SCREEN'}
@@ -70,7 +58,6 @@ export function AuthNavigator() {
         },
       }}>
       <Stack.Screen name="LANDING_SCREEN" component={LandingScreen} />
-      <Stack.Screen name="SIGN_IN_SCREEN" component={SignInScreen} />
       <Stack.Screen
         name="SIGN_UP_PHONE_NUMBER_SCREEN"
         component={SignUpPhoneNumberScreen}
