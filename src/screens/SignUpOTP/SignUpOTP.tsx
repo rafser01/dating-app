@@ -11,11 +11,13 @@ import {
 import { useMutation } from 'react-query'
 
 import { createOTP, registerUserOrLogin } from '../../fetchers/auth'
+import { upsertUserPushToken } from '../../fetchers/users'
 import {
   TCreateOTPResponse,
   TRegisterUserOrLoginRequest,
   TRegisterUserOrLoginResponse,
 } from '../../fetchers/auth.types'
+import { TUserUpsertPushTokenRequest } from '../../fetchers/users.types'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import { SCREEN_HEIGHT } from '../../constants/layout'
 import Text from '../../components/Text'
@@ -39,7 +41,17 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     value: code,
     setValue: setCode,
   })
-  const { setIsLoggedIn } = useAuthContext()
+  const { setIsLoggedIn, pushToken } = useAuthContext()
+
+  const { mutate: mutateUpsertUserPushToken } = useMutation(
+    (body: TUserUpsertPushTokenRequest) => upsertUserPushToken(body),
+    {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
 
   const { mutate: mutateCreateOTP, isLoading: loadingCreateOTP } = useMutation(
     (phone: string) => createOTP(phone),
@@ -62,8 +74,13 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     useMutation(
       (body: TRegisterUserOrLoginRequest) => registerUserOrLogin(body),
       {
-        onSuccess: (response: TRegisterUserOrLoginResponse) => {
+        onSuccess: async (response: TRegisterUserOrLoginResponse) => {
           if (response.profile_completed) {
+            console.log('!!!!!', pushToken)
+            if (pushToken) {
+              await mutateUpsertUserPushToken({ expo_push_token: pushToken })
+            }
+
             setIsLoggedIn(true)
           } else {
             navigation.navigate(

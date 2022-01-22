@@ -8,8 +8,10 @@ import {
   User,
   GiftedChatProps,
 } from 'react-native-gifted-chat'
-import { useQueryClient } from 'react-query'
+import { useQueryClient, useMutation } from 'react-query'
 
+import { pushNotificationNewMessage } from '../../fetchers/users'
+import { TPushNotificationNewMessageRequest } from '../../fetchers/users.types'
 import { typography } from '../../theme'
 import MessageBubble from '../../components/MessageBubble'
 import InputChat from '../../components/InputChat'
@@ -41,6 +43,11 @@ const MessageList = ({ previousMessages = [], id, avatarUrl }: Props) => {
     currentChannel,
     messages: messagesList,
   } = useSendbirdContext()
+
+  const { mutate: mutatePushNotificationNewMessage } = useMutation(
+    (body: TPushNotificationNewMessageRequest) =>
+      pushNotificationNewMessage(body)
+  )
 
   useEffect(() => {
     if (currentChannel && messagesList[currentChannel]) {
@@ -112,9 +119,15 @@ const MessageList = ({ previousMessages = [], id, avatarUrl }: Props) => {
         renderBubble={(props) => <MessageBubble {...props} />}
         renderInputToolbar={(props: GiftedChatProps) => (
           <InputChat
-            onSend={(message: string) =>
-              props.user && handleSend(message, props.user)
-            }
+            onSend={async (message: string) => {
+              if (!props.user) {
+                return
+              }
+              await handleSend(message, props.user)
+              await mutatePushNotificationNewMessage({
+                user_id: props.user._id as string,
+              })
+            }}
           />
         )}
         renderSend={({ text }) => (

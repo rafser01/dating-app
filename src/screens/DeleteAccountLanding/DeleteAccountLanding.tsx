@@ -22,7 +22,7 @@ import { AMPLITUDE_DELETE_ACCOUNT_EVENT } from '../../constants/amplitude'
 const DeleteAccountLandingScreen = () => {
   const queryClient = useQueryClient()
   const { setCurrentUserRoute } = useRouteContext()
-  const { logout, clearAuthContext } = useAuthContext()
+  const { logout } = useAuthContext()
   const { clearSendbirdContext } = useSendbirdContext()
   return (
     <SafeAreaView>
@@ -41,10 +41,9 @@ const DeleteAccountLandingScreen = () => {
             onPress={() => {
               Amplitude.logEventAsync(AMPLITUDE_DELETE_ACCOUNT_EVENT)
               logout()
-              clearAuthContext()
               clearSendbirdContext()
-              queryClient.clear()
               setCurrentUserRoute(null)
+              queryClient.clear()
             }}>
             <DeleteAccountLandingButtonTitle>
               ta ta for now!

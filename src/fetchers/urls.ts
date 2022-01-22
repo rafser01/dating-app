@@ -73,6 +73,10 @@ export const URL_USERS_PROFILE = url('/users/:id/profile')
 export const URL_USERS_DELETE = url('/users/delete')
 export const URL_USERS_INTERESTED = url('/users/interested')
 export const URL_USERS_RECOMMENDATIONS = url('/users/recommendations')
+export const URL_USER_UPDATE_PUSH_TOKEN = url('/users/push_tokens')
+export const URL_USER_PUSH_NOTIFICATION_NEW_MESSAGE = url(
+  '/users/push_notification_new_message'
+)
 
 export const URL_USER_IMAGES = url('/user_images')
 export const URL_USER_IMAGES_UPDATE = url('/user_images/update')

@@ -7,6 +7,37 @@ export type TUser = {
   id: string
   mobile_number: string
   email?: null | string
+  first_name?: null | string
+  last_name?: null | string
+  avatar_url?: null | string
+  // personal
+  age?: null | number
+  birth_date?: null | string | Date
+  hometown?: null | string
+  about?: null | string
+  gender?: null | string
+  // location
+  latitude?: null | string
+  location?: null | string
+  longitude?: null | string
+  // profile
+  match_mode?: null | TMatchOption
+  cannabis?: null | string | string
+  company?: null | string | string
+  education?: null | string
+  drinker?: null | string
+  drugs?: null | string
+  education_level?: null | string
+  ethnicity?: null | string
+  existing_kids?: null | string
+  frequent_workout?: null | string
+  height?: null | string
+  occupation?: null | string
+  politics?: null | string
+  religion?: null | string
+  smoker?: null | string
+  want_family?: null | string
+  // sign up
   verified: boolean
   pending_signup_step?:
     | 'SIGN_IN_SCREEN'
@@ -24,41 +55,21 @@ export type TUser = {
     | 'SIGN_UP_PHOTOS_SCREEN'
     | 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
     | 'SIGN_UP_WELCOME_SCREEN'
-  age?: null | number
+
   profile_completed: boolean
-  birth_date?: null | string | Date
-  cannabis?: null | string | string
-  company?: null | string | string
-  about?: null | string
-  education?: null | string
-  created_at?: Date | string
-  drinker?: null | string
-  drugs?: null | string
-  education_level?: null | string
-  ethnicity?: null | string
-  existing_kids?: null | string
-  first_name?: null | string
-  frequent_workout?: null | string
-  gender?: null | string
-  height?: null | string
-  hometown?: null | string
-  last_name?: null | string
-  latitude?: null | string
-  location?: null | string
-  longitude?: null | string
-  match_mode?: null | TMatchOption
-  occupation?: null | string
-  politics?: null | string
-  religion?: null | string
-  smoker?: null | string
-  want_family?: null | string
+  // notifications
   push_enabled?: null | boolean
+  email_enabled?: null | boolean
+  // price plan
   premium?: null | boolean
+  // tutorials
   tutorial_watched?: null | boolean
+  // whitelist
   go_to_mass?: null | string
-  is_fake_user?: null | boolean
   is_enabled_region?: null | boolean
-  avatar_url?: null | string
+  //meta
+  is_fake_user?: null | boolean
+  created_at?: Date | string
 }
 
 export type TUserUpdateRequest = Omit<
@@ -85,4 +96,12 @@ export type TUserPreference = {
   existing_kids?: null | string
   interested_in_gender?: string
   want_family?: null | string
+}
+
+export type TUserUpsertPushTokenRequest = {
+  expo_push_token: string
+}
+
+export type TPushNotificationNewMessageRequest = {
+  user_id: string
 }

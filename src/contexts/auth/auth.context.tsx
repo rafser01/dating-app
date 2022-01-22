@@ -12,14 +12,12 @@ const [useAuthContext, AuthContextProvider] =
 const AuthProvider = ({ children }: AuthProviderProps) => {
   const [isInCompleted, setIsInCompleted] = useState<boolean | null>(null)
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
-  const [accessToken, setAccessToken] = useState<string | null>(null)
+  const [pushToken, setPushToken] = useState<string | null>(null)
 
   const verifySession = async () => {
-    if (accessToken) return
     const token = await storage.getString(TOKEN_STORAGE)
-    const isIncompletedData = await storage.getString(USER_ISINCOMPLETED)
     if (!token) return
-    setAccessToken(token)
+    const isIncompletedData = await storage.getString(USER_ISINCOMPLETED)
     setIsLoggedIn(true)
     setIsInCompleted(isIncompletedData === 'true')
   }
@@ -29,25 +27,19 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   }, [])
 
   const logout = async () => {
-    setIsLoggedIn(false)
-    setAccessToken(null)
-    await storage.clear()
-  }
-
-  const clearAuthContext = () => {
     setIsInCompleted(null)
     setIsLoggedIn(false)
-    setAccessToken(null)
+    await storage.clear()
   }
 
   return (
     <AuthContextProvider
       value={{
         isLoggedIn,
-        isInCompleted,
-        accessToken,
-        clearAuthContext,
         logout,
+        pushToken,
+        setPushToken,
+        isInCompleted,
         setIsLoggedIn: async (loggedIn: boolean) => {
           setIsLoggedIn(loggedIn)
           await storage.setString(USER_ISINCOMPLETED, 'false')

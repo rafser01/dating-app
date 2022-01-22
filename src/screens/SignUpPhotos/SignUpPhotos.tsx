@@ -10,6 +10,7 @@ import {
   deleteUserImage,
 } from '../../fetchers/user_images'
 import { TUserImage, TUploadImageType } from '../../fetchers/user_images.types'
+import { USER_IMAGES } from '../../constants/storage'
 import ProgressBar from '../../components/ProgressBar'
 import {
   PHOTOS_QUANTITY,
@@ -106,14 +107,14 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const saveImagesToStore = async () => {
     if (user && userImagesData) {
       setImagesToDisplay(userImagesData)
-      await storage.setObject('user-images', userImagesData)
+      await storage.setObject(USER_IMAGES, userImagesData)
     }
   }
 
   const getImagesFromStore = async () => {
     if (user) {
       const storeImages: TUserImage[] | null = await storage?.getObject(
-        'user-images'
+        USER_IMAGES
       )
       storeImages && setImagesToDisplay(storeImages)
     }

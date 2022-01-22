@@ -4,6 +4,9 @@ type Environment = {
   API_URL: string
   IS_PRODUCTION: boolean
   TARGET_NAME: TargetsName
+  SENTRY_DSN?: string
+  AMPLITUDE_API_KEY?: string
+  GOOGLE_MAPS_KEY?: string
 }
 
 export const env: Environment = {
@@ -12,6 +15,10 @@ export const env: Environment = {
     ? 'https://gatherapp-staging.herokuapp.com/'
     : 'https://gatherapp-prod.herokuapp.com/',
   TARGET_NAME: __DEV__ ? 'dev' : 'production',
+  SENTRY_DSN:
+    'https://f4abb7838f864a309c4663321245b7d3@o456751.ingest.sentry.io/5896316',
+  AMPLITUDE_API_KEY: 'bcf8d80f418eff3b8ce7ea54498a62b7',
+  GOOGLE_MAPS_KEY: 'AIzaSyDQOU5VVg9y7oyzSpxZvwcB3eFqk63GKjc',
 }
 
 // export const env: Environment = {

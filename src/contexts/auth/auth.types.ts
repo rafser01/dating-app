@@ -1,12 +1,12 @@
 import { ReactNode } from 'react'
 
 export type AuthContextType = {
-  setIsLoggedIn: (logged: boolean) => void
   isLoggedIn: boolean
+  setIsLoggedIn: (logged: boolean) => void
   logout: () => void
   isInCompleted: boolean | null
-  clearAuthContext: () => void
-  accessToken: string | null
+  pushToken: string | null
+  setPushToken: (token: string) => void
 }
 
 export type AuthProviderProps = {

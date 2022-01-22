@@ -1,12 +1,16 @@
 import React, { useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useQuery, useQueryClient } from 'react-query'
+import { useQuery, useQueryClient, useMutation } from 'react-query'
+import { Switch } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { useTheme } from 'styled-components'
 
-import { getMe } from '../../fetchers/users'
-import { TUser } from '../../fetchers/users.types'
+import useOnceCall from '../../hooks/use-one-call/use-one-call'
+import { getMe, updateUserProfile } from '../../fetchers/users'
+import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { useAuthContext } from '../../contexts/auth'
-import { Divider, IconButton } from 'react-native-paper'
+import { Divider } from 'react-native-paper'
 import { AccountModalProps } from './AccountModal.props'
 import {
   AccountModalContainer,
@@ -22,19 +26,37 @@ import {
   AccountModalRemoveContainer,
 } from './AccountModal.styled'
 import DeleteAccountModal from '../DeleteAccountModal'
-import { useNavigation } from '@react-navigation/native'
 import { useRouteContext } from '../../contexts/route'
 import { useSendbirdContext } from '../../contexts/senbird'
+import messageHandler from '../../utils/message-handler'
 
 const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
   const queryClient = useQueryClient()
+  const theme = useTheme()
   const navigation = useNavigation()
   const { setCurrentUserRoute } = useRouteContext()
-  const { logout, clearAuthContext } = useAuthContext()
+  const { logout } = useAuthContext()
   const { clearSendbirdContext } = useSendbirdContext()
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
+  const [enablePush, setEnablePush] = useState<boolean>(false)
+  const [enableEmail, setEnableEmail] = useState<boolean>(false)
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
+
+  useOnceCall(async () => {
+    setEnablePush(user?.push_enabled || false)
+    setEnableEmail(user?.email_enabled || false)
+  }, !!user)
 
   return (
     <AccountModalContent
@@ -49,7 +71,7 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
             <AccountModalCloseIcon onPress={onRequestClose} />
           </AccountModalHeader>
           <AccountModalBody>
-            <AccountModalSubHeader>Phone {/* & Email */}</AccountModalSubHeader>
+            <AccountModalSubHeader>Phone</AccountModalSubHeader>
             <Divider />
             <AccountModalText color="disabled">
               {user &&
@@ -58,22 +80,43 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
                 )}
             </AccountModalText>
             <Divider />
+            <AccountModalSubHeader>Email</AccountModalSubHeader>
+            <Divider />
+            <AccountModalText color="disabled">
+              {user && user.email}
+            </AccountModalText>
             <AccountModalSubHeader tall={true}>
               Notifications
             </AccountModalSubHeader>
             <Divider />
-            <AccountModalAction
-              disabled={true}
-              onPress={() => console.log('Push Notifications')}>
+            <AccountModalAction disabled={true}>
               <AccountModalText>Push Notifications</AccountModalText>
-              <IconButton icon="chevron-right" color="#B4B4B4" size={20} />
+              {/* <IconButton icon="chevron-right" color="#B4B4B4" size={20} /> */}
+              <Switch
+                thumbColor={enablePush ? theme.colors.primary : '#B4B4B4'}
+                trackColor={{ true: theme.colors.primary, false: '#B4B4B4' }}
+                style={{ marginRight: 20 }}
+                onValueChange={async (value: boolean) => {
+                  await mutateUpdateUserProfile({ push_enabled: value })
+                  setEnablePush(value)
+                }}
+                value={enablePush}
+              />
             </AccountModalAction>
             <Divider />
-            <AccountModalAction
-              disabled={true}
-              onPress={() => console.log('Email')}>
+            <AccountModalAction disabled={true}>
               <AccountModalText>Email</AccountModalText>
-              <IconButton icon="chevron-right" color="#B4B4B4" size={20} />
+              {/* <IconButton icon="chevron-right" color="#B4B4B4" size={20} /> */}
+              <Switch
+                thumbColor={enableEmail ? theme.colors.primary : '#B4B4B4'}
+                trackColor={{ true: theme.colors.primary, false: '#B4B4B4' }}
+                style={{ marginRight: 20 }}
+                onValueChange={async (value: boolean) => {
+                  await mutateUpdateUserProfile({ email_enabled: value })
+                  setEnableEmail(value)
+                }}
+                value={enableEmail}
+              />
             </AccountModalAction>
             <Divider />
           </AccountModalBody>
@@ -83,7 +126,6 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
               center={true}
               onPress={() => {
                 logout()
-                clearAuthContext()
                 clearSendbirdContext()
                 setCurrentUserRoute(null)
                 queryClient.clear()

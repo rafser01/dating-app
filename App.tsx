@@ -1,7 +1,13 @@
 import './src/i18n'
 import 'react-native-gesture-handler'
 import React, { useRef, useState, RefObject } from 'react'
-import { QueryClient, QueryCache, QueryClientProvider } from 'react-query'
+import {
+  QueryClient,
+  QueryCache,
+  QueryClientProvider,
+  Query,
+} from 'react-query'
+
 import {
   SafeAreaProvider,
   initialWindowMetrics,
@@ -9,6 +15,7 @@ import {
 import { NavigationContainerRef } from '@react-navigation/native'
 import { enableScreens } from 'react-native-screens'
 import * as Sentry from 'sentry-expo'
+import * as Notifications from 'expo-notifications'
 
 import { refreshToken } from './src/fetchers/auth'
 import { RootNavigator, setRootNavigation } from './src/navigation'
@@ -23,13 +30,15 @@ import AppWrapper from './AppWrapper'
 import { SendbirdProvider } from './src/contexts/senbird'
 import { RouteProvider } from './src/contexts/route'
 
-import { SENTRY_DSN } from './src/constants/sentry'
+import { env } from './src/config/env'
 
-Sentry.init({
-  dsn: SENTRY_DSN,
-  enableInExpoDevelopment: true,
-  debug: true, // Sentry will try to print out useful debugging information if something goes wrong with sending an event. Set this to `false` in production.
-})
+if (env.SENTRY_DSN) {
+  Sentry.init({
+    dsn: env.SENTRY_DSN,
+    enableInExpoDevelopment: true,
+    debug: true, // Sentry will try to print out useful debugging information if something goes wrong with sending an event. Set this to `false` in production.
+  })
+}
 
 enableScreens()
 
@@ -38,7 +47,7 @@ const canExit = (routeName: string) => exitRoutes.includes(routeName)
 const queryClient = new QueryClient({
   queryCache: new QueryCache({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    onError: async (error: any, query: any) => {
+    onError: async (error: any, query: Query) => {
       if (
         error.response.status === 400 &&
         error.response.data?.error === 'Signature has expired'
@@ -55,10 +64,20 @@ const queryClient = new QueryClient({
   }),
 })
 
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+  }),
+})
+
 const App = () => {
-  const navigationRef = useRef<NavigationContainerRef>(null)
   const [initialNavigationState] = useState()
+  const navigationRef = useRef<NavigationContainerRef>(null)
+
   setRootNavigation(navigationRef as RefObject<NavigationContainerRef>)
+
   useBackButtonHandler(
     navigationRef as RefObject<NavigationContainerRef>,
     canExit

@@ -9,6 +9,8 @@ import {
   URL_USERS_DELETE,
   URL_USERS_INTERESTED,
   URL_USERS_RECOMMENDATIONS,
+  URL_USER_UPDATE_PUSH_TOKEN,
+  URL_USER_PUSH_NOTIFICATION_NEW_MESSAGE,
 } from './urls'
 import {
   TUserProfileCompletedResponse,
@@ -16,6 +18,8 @@ import {
   TUserUpdateRequest,
   TUserPreference,
   TUserProfileResponse,
+  TUserUpsertPushTokenRequest,
+  TPushNotificationNewMessageRequest,
 } from './users.types'
 
 export const validateUserProfile =
@@ -94,4 +98,26 @@ export const getUserRecommendations = async (): Promise<TUser[]> => {
     await axiosParams()
   )
   return res.data.data
+}
+
+export const upsertUserPushToken = async (
+  body: TUserUpsertPushTokenRequest
+): Promise<{ msg: string }> => {
+  const res = await axios.post(
+    URL_USER_UPDATE_PUSH_TOKEN.path(),
+    body,
+    await axiosParams()
+  )
+  return res?.data?.data
+}
+
+export const pushNotificationNewMessage = async (
+  body: TPushNotificationNewMessageRequest
+): Promise<{ msg: string }> => {
+  const res = await axios.post(
+    URL_USER_PUSH_NOTIFICATION_NEW_MESSAGE.path(),
+    body,
+    await axiosParams()
+  )
+  return res?.data?.data
 }

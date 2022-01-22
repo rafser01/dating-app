@@ -21,6 +21,7 @@ import {
   TUserQuote,
   TUpsertUserQuoteRequest,
 } from '../../../fetchers/user_quotes.types'
+import { USER_IMAGES } from '../../../constants/storage'
 import Text from '../../../components/Text'
 import UploadImage from '../../../components/UploadImage'
 import ProfileAnswers from '../../../components/ProfileAnswers'
@@ -120,14 +121,14 @@ const SettingsEditProfile = (Props: any) => {
   const saveImagesToStore = async () => {
     if (user && userImagesData) {
       setImagesToDisplay(userImagesData)
-      await storage.setObject('user-images', userImagesData)
+      await storage.setObject(USER_IMAGES, userImagesData)
     }
   }
 
   const getImagesFromStore = async () => {
     if (user) {
       const storeImages: TUserImage[] | null = await storage?.getObject(
-        'user-images'
+        USER_IMAGES
       )
       storeImages && setImagesToDisplay(storeImages)
     }

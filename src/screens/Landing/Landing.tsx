@@ -23,10 +23,9 @@ const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
   const [cookiePolicyVisible, setCookiePolicyVisible] = useState(false)
   const [privacyPolicyVisible, setPrivacyPolicyVisible] = useState(false)
-  const { logout, clearAuthContext } = useAuthContext()
+  const { logout } = useAuthContext()
   useEffect(() => {
     logout()
-    clearAuthContext()
   }, [])
 
   return (

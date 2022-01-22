@@ -12,6 +12,7 @@ import {
   TConversationResponse,
   TConversationMember,
 } from '../../fetchers/conversations.types'
+import { USER_IMAGES } from '../../constants/storage'
 import OverlappingImages from '../../components/OverlappingImages'
 import { useSendbirdContext } from '../../contexts/senbird'
 import { ItsAMatchProps } from './ItsAMatch.props'
@@ -44,7 +45,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   useEffect(() => {
     const getImagesFromStore = async () => {
       const storeImages: TUserImage[] | null = await storage?.getObject(
-        'user-images'
+        USER_IMAGES
       )
       if (storeImages) {
         setUserImages(storeImages)

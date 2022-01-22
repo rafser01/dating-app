@@ -4,14 +4,16 @@ import {
   TGetUserLocationResponse,
 } from './locations.types'
 
-// TODO: move to env vars
-const GOOGLE_MAPS_KEY = 'AIzaSyDQOU5VVg9y7oyzSpxZvwcB3eFqk63GKjc'
+import { env } from '../config/env'
 
 export const getLocationName = async (
   location: TGetUserLocationRequest
 ): Promise<TGetUserLocationResponse | undefined> => {
+  if (!env.GOOGLE_MAPS_KEY) {
+    return
+  }
   const res = await axios.get(
-    `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${location.lat},${location.lng}&radius=500&key=${GOOGLE_MAPS_KEY}`
+    `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${location.lat},${location.lng}&radius=500&key=${env.GOOGLE_MAPS_KEY}`
   )
   if (res.data?.error_message) {
     console.error(
