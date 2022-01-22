@@ -58,6 +58,8 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
     setEnableEmail(user?.email_enabled || false)
   }, !!user)
 
+  // const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+
   return (
     <AccountModalContent
       animationType="slide"

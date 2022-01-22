@@ -7,7 +7,6 @@ import { getUserImages } from '../../fetchers/user_images'
 import { TUserImage } from '../../fetchers/user_images.types'
 import { getConversations } from '../../fetchers/conversations'
 import { TConversationResponse } from '../../fetchers/conversations.types'
-
 import {
   ChatItemContainer,
   ChatItemTextContainer,
