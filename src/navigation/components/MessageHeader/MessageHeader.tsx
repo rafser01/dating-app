@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
 import ActionSheet from 'react-native-actionsheet'
 import { useMutation } from 'react-query'
@@ -20,6 +20,7 @@ import { TConversationMember } from '../../../fetchers/conversations.types'
 import { useSendbirdContext } from '../../../contexts/senbird'
 import DotIcon from '../../../assets/icons/elipses.png'
 import messageHandler from '../../../utils/message-handler'
+import { storage } from '../../../utils/storage'
 
 export interface MessageHeaderProps {
   onBack: () => void
@@ -33,8 +34,27 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const { setCurrentUserChannel } = useSendbirdContext()
 
   const user = params && params.user
-  const fullName = user && user?.nickname
-  const title = fullName ? `${fullName}` : ''
+
+  const [userNickName, setUserNickName] = useState<string | null>()
+
+  useEffect(() => {
+    getUserNickName()
+  }, [user])
+
+  const getUserNickName = async () => {
+    if (user) {
+      if (user?.nickname === 'None') {
+        const channel_url = user?.channel_url
+        if (channel_url) {
+          const storeNickName =
+            channel_url && (await storage.getString(channel_url))
+          setUserNickName(storeNickName)
+        }
+      } else {
+        setUserNickName(user?.nickname)
+      }
+    }
+  }
 
   const handleBack = () => {
     setCurrentUserChannel('')
@@ -82,7 +102,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
         <MessageHeaderContent onPress={handleBack}>
           <MessageHeaderIcon source={BackIcon} />
-          <MessageHeaderTitle>{title}</MessageHeaderTitle>
+          <MessageHeaderTitle>{userNickName}</MessageHeaderTitle>
         </MessageHeaderContent>
         <MessageHeaderContent
           onPress={() => {

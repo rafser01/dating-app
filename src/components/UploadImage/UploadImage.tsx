@@ -24,6 +24,8 @@ const UploadImage = ({
   showRequired = true,
   showPrompt = false,
   userImages = [],
+  canAddNewImage,
+  setCanAddNewImage,
 }: UploadImageProps) => {
   const imagesRender = useMemo(() => [...Array(qty).keys()], [qty])
 
@@ -49,6 +51,12 @@ const UploadImage = ({
     if (onRemove) onRemove([photo])
   }
 
+  useEffect(() => {
+    if (canAddNewImage) {
+      handlePickImage
+    }
+  }, [canAddNewImage])
+
   return (
     <View>
       <UploadImageContainer>
@@ -72,6 +80,8 @@ const UploadImage = ({
               )}
             onImagePick={handlePickImage}
             onImageRemove={handleRemove}
+            addNewImage={canAddNewImage}
+            setCanAddNewImage={setCanAddNewImage}
           />
         ))}
       </UploadImageContainer>

@@ -15,6 +15,8 @@ import Loader from '../Loader'
 
 import { PermissionHandler } from '../../utils/permission-handler'
 import Image from '../Image'
+import { storage } from '../../utils/storage'
+import { TUploadImageType } from '../../fetchers/user_images.types'
 
 const ImageCard = ({
   order,
@@ -22,6 +24,8 @@ const ImageCard = ({
   onImagePick,
   onImageRemove,
   prompt,
+  addNewImage,
+  setCanAddNewImage,
 }: ImageCardProps) => {
   const theme = useTheme()
   const exists = !!image
@@ -39,15 +43,37 @@ const ImageCard = ({
       })
       if (!result.cancelled && onImagePick) {
         setLoadingPickImage(true)
-        onImagePick({
-          id: String(order),
-          uri: result.uri,
-          orderIndex: order,
-          visible: true,
-        })
+        if (!addNewImage) {
+          onImagePick({
+            id: String(order),
+            uri: result.uri,
+            orderIndex: order,
+            visible: true,
+          })
+        } else {
+          const imageToUpdate: TUploadImageType | null =
+            await storage.getObject('removed-image')
+          if (imageToUpdate) {
+            onImagePick({
+              id: String(order),
+              uri: result.uri,
+              orderIndex: imageToUpdate.orderIndex,
+              visible: true,
+            })
+          }
+          await storage.remove('removed-image')
+        }
+        setCanAddNewImage(false)
       }
     }
   }
+
+  useEffect(() => {
+    if (addNewImage) {
+      setLoadingPickImage(true)
+      handlePickImage()
+    }
+  }, [addNewImage])
 
   useEffect(() => {
     if (exists) {

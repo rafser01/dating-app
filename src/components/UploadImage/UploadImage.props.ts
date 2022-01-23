@@ -4,11 +4,13 @@ import { UploadImageType } from '../../types/upload-image'
 export interface UploadImageProps {
   userImages?: TUserImage[]
   showRequired?: boolean
+  canAddNewImage?: boolean
   showPrompt?: boolean
   qty: number
   required?: number
   onLoaded: (images: UploadImageType[]) => void
   onRemove?: (images: UploadImageType[]) => void
   showMessage?: (show: boolean) => void
+  setCanAddNewImage?: any
   loading?: boolean
 }

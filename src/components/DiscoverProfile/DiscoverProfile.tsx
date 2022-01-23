@@ -159,7 +159,7 @@ const DiscoverProfile = ({
               company={user.company}
               occupation={user.occupation}
               education={user.education}
-              isMe={false}
+              isMe={hideUserTitle}
             />
           </View>
         )}

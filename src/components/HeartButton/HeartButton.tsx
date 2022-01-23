@@ -4,6 +4,7 @@ import {
   HeartContainer,
   HeartLeftSide,
   HeartRightSide,
+  HeartTopSide,
 } from './HeartButton.styled'
 import RoundButton from '../RoundButton'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
@@ -46,6 +47,7 @@ const HeartButton = ({ onPressed, ...props }: HeartButtonProps) => {
       ]}>
       <HeartLeftSide emptyBackground />
       <HeartRightSide emptyBackground />
+      <HeartTopSide emptyBackground />
     </View>
   )
 

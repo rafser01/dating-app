@@ -27,5 +27,6 @@ export const ProfileAboutCardAbout = styled(Text).attrs(() => ({
 }))`
   font-family: ${typography.alata};
   font-size: 25px;
-  margin-vertical: 10px;
+  margin-vertical: 20px;
+  margin-bottom: 50px;
 `

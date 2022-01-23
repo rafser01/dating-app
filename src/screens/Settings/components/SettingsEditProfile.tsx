@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { SafeAreaView } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
@@ -43,6 +43,7 @@ import { SettingTitleText } from '../Settings.styled'
 import { UploadImageType } from '../../../types/upload-image'
 
 import { storage } from '../../../utils/storage'
+import ActionSheet from 'react-native-actionsheet'
 
 const Content = styled.View`
   padding: 0px 20px;
@@ -134,6 +135,39 @@ const SettingsEditProfile = (Props: any) => {
     }
   }
 
+  const [alertImagesRequirement, setAlertImagesRequirement] =
+    useState<boolean>(false)
+  const [canAddNewImage, setCanAddNewImage] = useState<boolean>(false)
+  const [imageToUpdate, setImageToUpdate] = useState<
+    UploadImageType | undefined
+  >()
+
+  const alertUserError = () => {
+    setAlertImagesRequirement(true)
+    setTimeout(() => {
+      setAlertImagesRequirement(false)
+      showActionSheet()
+    }, 2000)
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const actionSheet: any = useRef()
+  const optionArray = ['Update', 'Cancel']
+
+  const showActionSheet = () => {
+    actionSheet?.current.show()
+  }
+
+  const handleUpdateImage = async (
+    imageToUpdate: TUploadImageType | undefined
+  ) => {
+    if (imageToUpdate) {
+      setCanAddNewImage(true)
+      await mutateDeleteUserImage(imageToUpdate.id)
+      await storage.setObject('removed-image', imageToUpdate)
+    }
+  }
+
   return (
     <SafeAreaView>
       <ScrollView>
@@ -152,6 +186,18 @@ const SettingsEditProfile = (Props: any) => {
               Gather requires {REQUIRED_PHOTOS_QUANTITY_TEXT} user images and{' '}
               {REQUIRED_ANSWERS_QUANTITY_TEXT} responses to ensure you get the
               best matches possible
+            </Text>
+          )}
+          {alertImagesRequirement && (
+            <Text
+              size={12}
+              align="center"
+              color="font"
+              style={{
+                marginTop: 15,
+              }}>
+              Gather requires {REQUIRED_PHOTOS_QUANTITY_TEXT} user images to
+              ensure you get the best matches possible.
             </Text>
           )}
           <SettingTitleText>My Photos</SettingTitleText>
@@ -176,13 +222,21 @@ const SettingsEditProfile = (Props: any) => {
               }}
               onRemove={async (images: UploadImageType[]) => {
                 for await (const image of images) {
-                  await mutateDeleteUserImage(image.id)
+                  if (image?.orderIndex < 3) {
+                    await alertUserError()
+                    setImageToUpdate(image)
+                    return
+                  } else {
+                    await mutateDeleteUserImage(image.id)
+                  }
                 }
               }}
               showMessage={(isDisable) => {
                 // pass
               }}
               userImages={imagesToDisplay}
+              canAddNewImage={canAddNewImage}
+              setCanAddNewImage={setCanAddNewImage}
             />
           )}
           <SettingTitleText>Profile Answers</SettingTitleText>
@@ -203,6 +257,20 @@ const SettingsEditProfile = (Props: any) => {
           <SettingTitleText>My work & education</SettingTitleText>
           <WorkModal />
           <EducationModal />
+          <ActionSheet
+            ref={actionSheet}
+            title="Would you like to update your picture?"
+            options={optionArray}
+            cancelButtonIndex={1}
+            tintColor="#000"
+            onPress={(index) => {
+              if (index === 0) {
+                handleUpdateImage(imageToUpdate)
+              } else {
+                return
+              }
+            }}
+          />
         </Content>
       </ScrollView>
     </SafeAreaView>

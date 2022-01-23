@@ -21,6 +21,7 @@ import { MatchesNavigator } from './Matches.navigator'
 import { LikesNavigator } from './Likes.navigator'
 import { useRouteContext } from '../contexts/route'
 import { SCREEN_HEIGHT } from '../constants/layout'
+import { storage } from '../utils/storage'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -84,8 +85,12 @@ export const PrimaryNavigator = () => {
   useEffect(() => {
     if (conversations.length > 0) {
       let unreadMessages = 0
-      conversations.forEach((item: TConversation) => {
-        unreadMessages += item?.unread_message_count || 0
+      conversations.forEach(async (item: TConversation) => {
+        const msgID = (item?.last_message?.message_id).toString()
+        const msgReadState = await storage.getString(msgID)
+        if (msgReadState !== 'read') {
+          unreadMessages += item?.unread_message_count || 0
+        }
       })
       setTotalUnread(unreadMessages)
     }
@@ -143,7 +148,7 @@ export const PrimaryNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={HeartIcon} focused={focused} size={22} />
-              {interestedUsers?.length > 0 && (
+              {!focused && interestedUsers?.length > 0 && (
                 <ItemCountContainer>
                   <ItemCountText>{interestedUsers?.length}</ItemCountText>
                 </ItemCountContainer>
@@ -161,7 +166,7 @@ export const PrimaryNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={MessagesIcon} focused={focused} size={22} />
-              {totalUnread > 0 && (
+              {!focused && totalUnread > 0 && (
                 <ItemCountContainer>
                   <ItemCountText>{totalUnread}</ItemCountText>
                 </ItemCountContainer>
