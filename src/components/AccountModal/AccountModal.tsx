@@ -96,7 +96,7 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
               {/* <IconButton icon="chevron-right" color="#B4B4B4" size={20} /> */}
               <Switch
                 thumbColor={enablePush ? theme.colors.primary : '#B4B4B4'}
-                trackColor={{ true: theme.colors.primary, false: '#B4B4B4' }}
+                trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
                 style={{ marginRight: 20 }}
                 onValueChange={async (value: boolean) => {
                   await mutateUpdateUserProfile({ push_enabled: value })
@@ -111,7 +111,7 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
               {/* <IconButton icon="chevron-right" color="#B4B4B4" size={20} /> */}
               <Switch
                 thumbColor={enableEmail ? theme.colors.primary : '#B4B4B4'}
-                trackColor={{ true: theme.colors.primary, false: '#B4B4B4' }}
+                trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
                 style={{ marginRight: 20 }}
                 onValueChange={async (value: boolean) => {
                   await mutateUpdateUserProfile({ email_enabled: value })

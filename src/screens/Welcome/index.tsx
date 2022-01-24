@@ -18,15 +18,17 @@ import LandingLogo from '../../assets/images/gather-logo-purple.png'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { AMPLITUDE_NEW_USER_EVENT } from '../../constants/amplitude'
 import messageHandler from '../../utils/message-handler'
+import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
 
 const WelcomeScreen = () => {
-  const { setIsLoggedIn } = useAuthContext()
+  const { setIsLoggedIn, setIsProfileCompleted } = useAuthContext()
 
   const { mutate: mutateValidateUserProfile } = useMutation(
     () => validateUserProfile(),
     {
-      onSuccess: () => {
+      onSuccess: (response: TUserProfileCompletedResponse) => {
         setIsLoggedIn(true)
+        setIsProfileCompleted(response.profile_completed)
         Amplitude.logEventAsync(AMPLITUDE_NEW_USER_EVENT)
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any

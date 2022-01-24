@@ -4,7 +4,7 @@ import { storage } from '../utils/storage'
 import {
   TOKEN_STORAGE,
   REFRESH_TOKEN_STORAGE,
-  USER_ISINCOMPLETED,
+  IS_PROFILE_COMPLETED,
 } from '../constants/storage'
 import {
   TCreateOTPResponse,
@@ -30,10 +30,9 @@ export const registerUserOrLogin = async (
     const { access_token, refresh_token, profile_completed } = data
     await storage.setString(TOKEN_STORAGE, access_token)
     await storage.setString(REFRESH_TOKEN_STORAGE, refresh_token)
-    await storage.setString(
-      USER_ISINCOMPLETED,
-      profile_completed ? 'false' : 'true'
-    )
+    if (profile_completed) {
+      await storage.setString(IS_PROFILE_COMPLETED, 'true')
+    }
     axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`
   }
   return data
@@ -46,12 +45,8 @@ export const refreshToken = async (): Promise<TRefreshTokenResponse> => {
   })
   const data = res?.data?.data
   if (data) {
-    const { access_token, profile_completed } = data
+    const { access_token } = data
     await storage.setString(TOKEN_STORAGE, access_token)
-    await storage.setString(
-      USER_ISINCOMPLETED,
-      profile_completed ? 'false' : 'true'
-    )
     axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`
   }
   return data

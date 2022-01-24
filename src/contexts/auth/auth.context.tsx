@@ -3,32 +3,32 @@ import { useState } from 'react'
 
 import { AuthContextType, AuthProviderProps } from './auth.types'
 import { storage } from '../../utils/storage'
-import { TOKEN_STORAGE, USER_ISINCOMPLETED } from '../../constants/storage'
+import { TOKEN_STORAGE, IS_PROFILE_COMPLETED } from '../../constants/storage'
 import { createGenericContext } from '../../utils/create-generic-context'
 
 const [useAuthContext, AuthContextProvider] =
   createGenericContext<AuthContextType>()
 
 const AuthProvider = ({ children }: AuthProviderProps) => {
-  const [isInCompleted, setIsInCompleted] = useState<boolean | null>(null)
+  const [isProfileCompleted, setIsProfileCompleted] = useState<boolean>(false)
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
   const [pushToken, setPushToken] = useState<string | null>(null)
 
-  const verifySession = async () => {
-    const token = await storage.getString(TOKEN_STORAGE)
-    if (!token) return
-    const isIncompletedData = await storage.getString(USER_ISINCOMPLETED)
-    setIsLoggedIn(true)
-    setIsInCompleted(isIncompletedData === 'true')
-  }
-
   useEffect(() => {
+    const verifySession = async () => {
+      if (await storage.getString(TOKEN_STORAGE)) {
+        setIsLoggedIn(true)
+      }
+      if (await storage.getString(IS_PROFILE_COMPLETED)) {
+        setIsProfileCompleted(true)
+      }
+    }
     verifySession()
   }, [])
 
   const logout = async () => {
-    setIsInCompleted(null)
     setIsLoggedIn(false)
+    setIsProfileCompleted(false)
     await storage.clear()
   }
 
@@ -36,14 +36,12 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     <AuthContextProvider
       value={{
         isLoggedIn,
-        logout,
+        setIsLoggedIn,
+        isProfileCompleted,
+        setIsProfileCompleted,
         pushToken,
         setPushToken,
-        isInCompleted,
-        setIsLoggedIn: async (loggedIn: boolean) => {
-          setIsLoggedIn(loggedIn)
-          await storage.setString(USER_ISINCOMPLETED, 'false')
-        },
+        logout,
       }}>
       {children}
     </AuthContextProvider>

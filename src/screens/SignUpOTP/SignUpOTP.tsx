@@ -41,7 +41,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     value: code,
     setValue: setCode,
   })
-  const { setIsLoggedIn, pushToken } = useAuthContext()
+  const { setIsLoggedIn, setIsProfileCompleted, pushToken } = useAuthContext()
 
   const { mutate: mutateUpsertUserPushToken } = useMutation(
     (body: TUserUpsertPushTokenRequest) => upsertUserPushToken(body),
@@ -75,13 +75,12 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       (body: TRegisterUserOrLoginRequest) => registerUserOrLogin(body),
       {
         onSuccess: async (response: TRegisterUserOrLoginResponse) => {
+          if (pushToken) {
+            await mutateUpsertUserPushToken({ expo_push_token: pushToken })
+          }
           if (response.profile_completed) {
-            console.log('!!!!!', pushToken)
-            if (pushToken) {
-              await mutateUpsertUserPushToken({ expo_push_token: pushToken })
-            }
-
             setIsLoggedIn(true)
+            setIsProfileCompleted(response.profile_completed)
           } else {
             navigation.navigate(
               response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'

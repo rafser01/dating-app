@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { Image } from 'react-native'
 import {
   LandingContainer,
@@ -17,16 +17,11 @@ import {
   PRIVACY_POLICY_URL,
   TERMS_OF_SERVICE_URL,
 } from '../../constants/urls'
-import { useAuthContext } from '../../contexts/auth'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
   const [cookiePolicyVisible, setCookiePolicyVisible] = useState(false)
   const [privacyPolicyVisible, setPrivacyPolicyVisible] = useState(false)
-  const { logout } = useAuthContext()
-  useEffect(() => {
-    logout()
-  }, [])
 
   return (
     <LandingContainer>
