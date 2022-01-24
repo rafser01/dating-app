@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { TUserImage } from '../../fetchers/user_images.types'
 import { UploadImageType } from '../../types/upload-image'
 

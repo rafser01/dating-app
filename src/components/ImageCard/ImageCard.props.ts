@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { UploadImageType } from '../../types/upload-image'
 
 export type ImageCardProps = {
