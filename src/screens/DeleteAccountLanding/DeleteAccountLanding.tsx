@@ -1,7 +1,6 @@
 import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useQueryClient } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
+import { useNavigation } from '@react-navigation/native'
 
 import {
   DeleteAccountLandingButton,
@@ -14,16 +13,9 @@ import {
   DeleteAccountLandingTitleContainer,
 } from './DeleteAccountLanding.styled'
 import GroupImage from '../../assets/images/group.png'
-import { useAuthContext } from '../../contexts/auth'
-import { useRouteContext } from '../../contexts/route'
-import { useSendbirdContext } from '../../contexts/senbird'
-import { AMPLITUDE_DELETE_ACCOUNT_EVENT } from '../../constants/amplitude'
 
 const DeleteAccountLandingScreen = () => {
-  const queryClient = useQueryClient()
-  const { setCurrentUserRoute } = useRouteContext()
-  const { logout } = useAuthContext()
-  const { clearSendbirdContext } = useSendbirdContext()
+  const navigation = useNavigation()
   return (
     <SafeAreaView>
       <DeleteAccountLandingContainer>
@@ -39,11 +31,7 @@ const DeleteAccountLandingScreen = () => {
           <DeleteAccountLandingImage source={GroupImage} />
           <DeleteAccountLandingButton
             onPress={() => {
-              Amplitude.logEventAsync(AMPLITUDE_DELETE_ACCOUNT_EVENT)
-              logout()
-              clearSendbirdContext()
-              setCurrentUserRoute(null)
-              queryClient.clear()
+              navigation.navigate('LANDING_SCREEN')
             }}>
             <DeleteAccountLandingButtonTitle>
               ta ta for now!

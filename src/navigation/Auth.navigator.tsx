@@ -16,6 +16,7 @@ import SignUpPhotosScreen from '../screens/SignUpPhotos'
 import SignUpProfileAnswers from '../screens/SignUpProfileAnswers'
 import { palette } from '../theme/palette'
 import WelcomeScreen from '../screens/Welcome'
+import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 
 export type AuthParamList = {
   LANDING_SCREEN: undefined
@@ -42,6 +43,7 @@ export type AuthParamList = {
   SIGN_UP_PROFILE_ANSWERS_SCREEN: undefined
   SIGN_UP_MODE_SCREEN: undefined
   SIGN_UP_WELCOME_SCREEN: undefined
+  DELETE_ACCOUNT_LANDING_SCREEN: undefined
 }
 
 const Stack = createNativeStackNavigator<AuthParamList>()
@@ -99,6 +101,13 @@ export function AuthNavigator() {
       />
       <Stack.Screen name="SIGN_UP_MODE_SCREEN" component={SignUpModeScreen} />
       <Stack.Screen name="SIGN_UP_WELCOME_SCREEN" component={WelcomeScreen} />
+      <Stack.Screen
+        name="DELETE_ACCOUNT_LANDING_SCREEN"
+        component={DeleteAccountLandingScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
     </Stack.Navigator>
   )
 }
