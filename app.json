@@ -3,11 +3,11 @@
     "name": "Gather",
     "slug": "gather",
     "scheme": "gather",
-    "version": "2.5.0",
+    "version": "2.5.1",
     "platforms": ["ios", "android"],
     "sdkVersion": "41.0.0",
     "orientation": "portrait",
-    "icon": "./src/assets/icons/gather-app-icon.png",
+    "icon": "./src/assets/icons/logo.png",
     "splash": {
       "image": "./src/assets/icons/gather-splash-screen.png",
       "resizeMode": "contain",
@@ -19,7 +19,7 @@
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "bundleIdentifier": "com.bauhauslabs.koin",
-      "buildNumber": "2.2.7",
+      "buildNumber": "2.2.8",
       "config": {
         "branch": {
           "apiKey": "key_live_ag5DDhbM1cEGeg0OCs8vggoltDjYliqa"
@@ -41,7 +41,7 @@
     },
     "android": {
       "package": "com.bauhauslabs.koin",
-      "versionCode": 123,
+      "versionCode": 124,
       "config": {
         "branch": {
           "apiKey": "key_live_ag5DDhbM1cEGeg0OCs8vggoltDjYliqa"
@@ -54,7 +54,7 @@
         "WRITE_EXTERNAL_STORAGE",
         "CAMERA_ROLL"
       ],
-      "icon": "./src/assets/icons/gather-app-icon.png",
+      "icon": "./src/assets/icons/logo.png",
       "intentFilters": [
         {
           "action": "VIEW",

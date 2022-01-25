@@ -27,4 +27,4 @@ export const env: Environment = {
 //   TARGET_NAME: __DEV__ ? 'dev' : 'production',
 // }
 
-console.log(env)
+// console.log(env)
