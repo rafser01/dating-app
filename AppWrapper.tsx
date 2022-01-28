@@ -9,7 +9,7 @@ import * as Notifications from 'expo-notifications'
 import FlashMessage from 'react-native-flash-message'
 import Constants from 'expo-constants'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { showMessage } from 'react-native-flash-message'
+// import { showMessage } from 'react-native-flash-message'
 
 import { useAuthContext } from './src/contexts/auth/auth.context'
 import { registerForPushNotificationsAsync } from './src/utils/push-notifications'
@@ -64,16 +64,16 @@ const AppWrapper = ({ children }: Props) => {
       const token = await registerForPushNotificationsAsync()
       if (token) setPushToken(token)
       // This listener is fired whenever a notification is received while the app is foregrounded
-      notificationListener.current =
-        Notifications.addNotificationReceivedListener(
-          (event: Notifications.Notification) => {
-            showMessage({
-              message: event.request.content.title || '',
-              description: event.request.content.body || '',
-              type: 'success',
-            })
-          }
-        )
+      // notificationListener.current =
+      //   Notifications.addNotificationReceivedListener(
+      //     (event: Notifications.Notification) => {
+      //       showMessage({
+      //         message: event.request.content.title || '',
+      //         description: event.request.content.body || '',
+      //         type: 'success',
+      //       })
+      //     }
+      //   )
 
       // This listener is fired whenever a user taps on or interacts with a notification (works when app is foregrounded, backgrounded, or killed)
       responseListener.current =

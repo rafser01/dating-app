@@ -46,7 +46,6 @@
     "expo-splash-screen": "~0.10.2",
     "expo-status-bar": "~1.0.4",
     "i18n-js": "^3.8.0",
-    "lodash": "^4.17.21",
     "path-to-regexp-es6": "^1.7.0",
     "react": "16.13.1",
     "react-dom": "16.13.1",
@@ -76,6 +75,7 @@
   "devDependencies": {
     "@babel/core": "^7.9.0",
     "@types/i18n-js": "^3.8.1",
+    "@types/lodash.debounce": "^4.0.6",
     "@types/react": "^17.0.14",
     "@types/react-native": "^0.64.11",
     "@types/react-native-keyboard-spacer": "^0.4.2",

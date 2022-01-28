@@ -6,7 +6,7 @@ import styled from 'styled-components/native'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 
 import { getMe } from '../../../fetchers/users'
-import { TUser, TMatchOption } from '../../../fetchers/users.types'
+import { TUser } from '../../../fetchers/users.types'
 import {
   getUserImages,
   uploadImages,
@@ -21,7 +21,6 @@ import {
   TUserQuote,
   TUpsertUserQuoteRequest,
 } from '../../../fetchers/user_quotes.types'
-import { USER_IMAGES } from '../../../constants/storage'
 import Text from '../../../components/Text'
 import UploadImage from '../../../components/UploadImage'
 import ProfileAnswers from '../../../components/ProfileAnswers'
@@ -35,7 +34,7 @@ import {
   REQUIRED_ANSWERS_QUANTITY,
   REQUIRED_ANSWERS_QUANTITY_TEXT,
 } from '../../../constants/answer'
-import AboutMeModal from '../../../components/AboutMeModal/AboutMeModal'
+import AboutMe from '../../../components/AboutMe/AboutMe'
 import EducationModal from '../../../components/WorkEducationModal/EducationModal'
 import WorkModal from '../../../components/WorkEducationModal/WorkModal'
 
@@ -52,9 +51,6 @@ const Content = styled.View`
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SettingsEditProfile = (Props: any) => {
   const queryClient = useQueryClient()
-  const [imagesToDisplay, setImagesToDisplay] = useState<
-    TUserImage[] | undefined
-  >([])
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
@@ -110,30 +106,6 @@ const SettingsEditProfile = (Props: any) => {
       },
     }
   )
-
-  useEffect(() => {
-    getImagesFromStore()
-  }, [user])
-
-  useEffect(() => {
-    saveImagesToStore()
-  }, [userImagesData])
-
-  const saveImagesToStore = async () => {
-    if (user && userImagesData) {
-      setImagesToDisplay(userImagesData)
-      await storage.setObject(USER_IMAGES, userImagesData)
-    }
-  }
-
-  const getImagesFromStore = async () => {
-    if (user) {
-      const storeImages: TUserImage[] | null = await storage?.getObject(
-        USER_IMAGES
-      )
-      storeImages && setImagesToDisplay(storeImages)
-    }
-  }
 
   const [alertImagesRequirement, setAlertImagesRequirement] =
     useState<boolean>(false)
@@ -234,7 +206,7 @@ const SettingsEditProfile = (Props: any) => {
               showMessage={(isDisable) => {
                 // pass
               }}
-              userImages={imagesToDisplay}
+              userImages={userImagesData}
               canAddNewImage={canAddNewImage}
               setCanAddNewImage={setCanAddNewImage}
             />
@@ -253,7 +225,7 @@ const SettingsEditProfile = (Props: any) => {
             />
           )}
           <SettingTitleText>About Me</SettingTitleText>
-          <AboutMeModal />
+          <AboutMe />
           <SettingTitleText>My work & education</SettingTitleText>
           <WorkModal />
           <EducationModal />

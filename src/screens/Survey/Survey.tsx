@@ -36,7 +36,6 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
     (reasons: string[]) => deleteUserAccount(reasons),
     {
       onSuccess: () => {
-        Amplitude.logEventAsync(AMPLITUDE_DELETE_ACCOUNT_EVENT)
         logout()
         clearSendbirdContext()
         setCurrentUserRoute(null)
@@ -68,6 +67,9 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
       })
       if (reasons.length > 0) {
         await mutateDeleteAccount(reasons)
+        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DELETE_ACCOUNT_EVENT, {
+          reasons,
+        })
       }
     }
   }

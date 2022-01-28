@@ -72,12 +72,15 @@ const MessageList = ({ previousMessages = [], id, avatarUrl }: Props) => {
           GiftedChat.append(previousMessages, [newMsg])
         )
         sendMessage({ message, channelUrl: currentChannel })
+        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MESSAGE_SENT_EVENT, {
+          recipient: user,
+          message,
+        })
         const channel = channels[currentChannel]
         if (channel) {
           queryClient.invalidateQueries(['Conversations'])
         }
       }
-      Amplitude.logEventAsync(AMPLITUDE_MESSAGE_SENT_EVENT)
     },
     [channels, currentChannel]
   )
