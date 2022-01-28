@@ -75,7 +75,6 @@
   "devDependencies": {
     "@babel/core": "^7.9.0",
     "@types/i18n-js": "^3.8.1",
-    "@types/lodash.debounce": "^4.0.6",
     "@types/react": "^17.0.14",
     "@types/react-native": "^0.64.11",
     "@types/react-native-keyboard-spacer": "^0.4.2",
