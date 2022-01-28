@@ -1,17 +1,20 @@
 import React from 'react'
 import { Platform } from 'react-native'
-
 //PROPS TYPES
 import { ProfileAboutCardProps } from './ProfileAboutCard.props'
 
 //STYLES
 import {
   ProfileAboutCardContainer,
-  // ProfileAboutCardTitle,
+  ProfileAboutCardTitle,
   ProfileAboutCardAbout,
+  ProfileAboutContainer,
+  ProfileAboutIcon,
 } from './ProfileAboutCard.styles'
 
-function ProfileAboutCard({ about }: ProfileAboutCardProps) {
+import AboutIcon from '../../assets/icons/about-icon.png'
+
+function ProfileAboutCard({ about, title }: ProfileAboutCardProps) {
   return (
     <ProfileAboutCardContainer
       style={
@@ -24,6 +27,10 @@ function ProfileAboutCard({ about }: ProfileAboutCardProps) {
             }
           : { elevation: 8 }
       }>
+      <ProfileAboutContainer>
+        <ProfileAboutIcon source={AboutIcon} resizeMode="contain" />
+        <ProfileAboutCardTitle>About {title}</ProfileAboutCardTitle>
+      </ProfileAboutContainer>
       <ProfileAboutCardAbout>{about}</ProfileAboutCardAbout>
     </ProfileAboutCardContainer>
   )

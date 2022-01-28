@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { SafeAreaView, View, TouchableOpacity } from 'react-native'
+import { SafeAreaView, View, TouchableOpacity, ScrollView } from 'react-native'
 import styled from 'styled-components/native'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 
@@ -17,7 +17,7 @@ import SelectMode from '../../../components/SelectMode'
 import { MatchOption } from '../../../types/api/match-option'
 import { theme } from '../../../theme'
 import messageHandler from '../../../utils/message-handler'
-import { SCREEN_HEIGHT } from '../../../constants/layout'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 
 const SettingsModeHeader = styled.View`
   position: relative;
@@ -91,62 +91,71 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
 
   return (
     <SafeAreaView>
-      <SettingsModeHeader>
-        <TouchableOpacity onPress={onCancel}>
-          <SettingsModeIcon
-            source={ArrowLeftIcon}
-            style={{
-              tintColor: '#ababab',
-            }}
-          />
-          <Text align="center" color="bold" font="system" size={22}>
-            Choose mode
-          </Text>
-        </TouchableOpacity>
-      </SettingsModeHeader>
-      <Divider />
-
-      <SettingsModeContent>
-        <Text
-          size={30}
-          align="center"
-          color="primary"
-          weight="bold"
-          style={{ marginTop: 20 }}>
-          What kind of connection are you looking for ?
-        </Text>
-
-        <Text size={16} align="center" color="bold" style={{ marginTop: 25 }}>
-          {
-            "Choose a mode depending on what you're looking for. You can switch this at any time."
-          }
-        </Text>
-        <SelectMode
-          value={selectedMode}
-          showSubTitle={false}
-          onChange={handleChangeMode}
-        />
-      </SettingsModeContent>
-
-      <View
+      <ScrollView
+        showsVerticalScrollIndicator={false}
         style={{
-          position: 'absolute',
-          alignSelf: 'center',
-          alignItems: 'center',
-          top: SCREEN_HEIGHT - 100,
+          width: SCREEN_WIDTH,
+          height: SCREEN_HEIGHT,
+          flexDirection: 'column',
+          padding: 10,
         }}>
-        <SettingsModeButton
-          onPress={handleDone}
-          disabled={loadingUser || loadingUpdateUserProfile}>
+        <SettingsModeHeader>
+          <TouchableOpacity onPress={onCancel}>
+            <SettingsModeIcon
+              source={ArrowLeftIcon}
+              style={{
+                tintColor: '#ababab',
+              }}
+            />
+            <Text align="center" color="bold" font="system" size={22}>
+              Choose mode
+            </Text>
+          </TouchableOpacity>
+        </SettingsModeHeader>
+        <Divider />
+
+        <SettingsModeContent>
           <Text
-            size={20}
+            size={30}
             align="center"
-            color="white"
-            weight="bold">{`Continue with ${
-            (selectedMode && toCapitalizeFirstLetter(selectedMode)) || ''
-          }`}</Text>
-        </SettingsModeButton>
-      </View>
+            color="primary"
+            weight="bold"
+            style={{ marginTop: 20 }}>
+            What kind of connection are you looking for ?
+          </Text>
+
+          <Text size={16} align="center" color="bold" style={{ marginTop: 25 }}>
+            {
+              "Choose a mode depending on what you're looking for. You can switch this at any time."
+            }
+          </Text>
+          <SelectMode
+            value={selectedMode}
+            showSubTitle={false}
+            onChange={handleChangeMode}
+          />
+
+          <View
+            style={{
+              position: 'relative',
+              alignSelf: 'center',
+              alignItems: 'center',
+              marginTop: SCREEN_HEIGHT * 0.27,
+            }}>
+            <SettingsModeButton
+              onPress={handleDone}
+              disabled={loadingUser || loadingUpdateUserProfile}>
+              <Text
+                size={20}
+                align="center"
+                color="white"
+                weight="bold">{`Continue with ${
+                (selectedMode && toCapitalizeFirstLetter(selectedMode)) || ''
+              }`}</Text>
+            </SettingsModeButton>
+          </View>
+        </SettingsModeContent>
+      </ScrollView>
     </SafeAreaView>
   )
 }

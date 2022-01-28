@@ -100,9 +100,9 @@ const DiscoverProfile = ({
       )}
 
       {/* about me */}
-      {user && user.about && (
+      {user && user.about && user.first_name && (
         <View>
-          <ProfileAboutCard about={user.about} />
+          <ProfileAboutCard about={user.about} title={user.first_name} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}

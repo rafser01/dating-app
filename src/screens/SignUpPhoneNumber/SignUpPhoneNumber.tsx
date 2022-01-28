@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
-import { View, Platform } from 'react-native'
+import { View, Platform, Alert } from 'react-native'
 
 import { useMutation } from 'react-query'
 
@@ -10,7 +10,7 @@ import Input from '../../components/Input'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import messageHandler from '../../utils/message-handler'
+// import messageHandler from '../../utils/message-handler'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { SignUpPhoneNumberProps } from './SignUpPhoneNumber.props'
 import {
@@ -19,6 +19,7 @@ import {
 } from './SignUpPhoneNumber.styled'
 import PhoneIcon from '../../assets/icons/PhoneIcon.png'
 import { SCREEN_HEIGHT } from '../../constants/layout'
+import ErrorModal from '../../components/ErroModal'
 
 const SignUpPhoneNumberScreen = ({
   navigation,
@@ -26,6 +27,7 @@ const SignUpPhoneNumberScreen = ({
 }: SignUpPhoneNumberProps) => {
   const [phone, setPhone] = useState('')
   const [transit, setTransit] = useState(false)
+  const [showError, setShowError] = useState(false)
 
   const { mutate: mutateCreateOTP, isLoading: loadingCreateOTP } = useMutation(
     (phone: string) => createOTP(phone),
@@ -40,10 +42,26 @@ const SignUpPhoneNumberScreen = ({
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
+        setShowError(true)
+        console.log(err.response.data)
+        // messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )
+
+  const reportError = () => {
+    Alert.alert('Error Reported', 'Thanks for reporting this error.', [
+      {
+        text: 'Ok',
+        onPress: () => navigation.goBack(),
+        style: 'cancel',
+      },
+    ])
+  }
+
+  const closeModal = () => {
+    setShowError(false)
+  }
 
   const handlePhoneChange = (text: string) => {
     setPhone(normalizePhone(text))
@@ -94,6 +112,15 @@ const SignUpPhoneNumberScreen = ({
           marginLeft: 20,
         }}
       />
+      {showError && (
+        <ErrorModal
+          visible={showError}
+          onClose={closeModal}
+          onOk={reportError}
+          tutorial="Hmm..."
+          islikedPage={false}
+        />
+      )}
     </>
   )
 }
