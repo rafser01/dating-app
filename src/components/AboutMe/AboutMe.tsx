@@ -6,6 +6,7 @@ import { updateUserProfile, getMe } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 
 import { AboutMeContainer } from './AboutMe.styled'
+import { theme } from '../../theme'
 import messageHandler from '../../utils/message-handler'
 
 const AboutMe = () => {
@@ -49,6 +50,7 @@ const AboutMe = () => {
         style={{
           fontSize: 16,
         }}
+        selectionColor={theme.colors.primary}
       />
     </AboutMeContainer>
   )

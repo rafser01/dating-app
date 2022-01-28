@@ -10,7 +10,6 @@ import {
   deleteUserImage,
 } from '../../fetchers/user_images'
 import { TUserImage, TUploadImageType } from '../../fetchers/user_images.types'
-import { USER_IMAGES } from '../../constants/storage'
 import ProgressBar from '../../components/ProgressBar'
 import {
   PHOTOS_QUANTITY,
@@ -26,13 +25,9 @@ import {
 import { UploadImageType } from '../../types/upload-image'
 
 import UploadImage from '../../components/UploadImage/UploadImage'
-import { storage } from '../../utils/storage'
 
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const queryClient = useQueryClient()
-  const [imagesToDisplay, setImagesToDisplay] = useState<
-    TUserImage[] | undefined
-  >([])
   const [progress, setProgress] = useState(5)
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
@@ -74,7 +69,6 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
     useMutation((body: TUploadImageType[]) => uploadImages(body), {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserImages', user?.id])
-        queryClient.invalidateQueries(['UserImages'])
         queryClient.invalidateQueries(['Me'])
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -87,7 +81,6 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
     useMutation((id: string) => deleteUserImage(id), {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserImages', user?.id])
-        queryClient.invalidateQueries(['UserImages'])
         queryClient.invalidateQueries(['Me'])
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -95,30 +88,6 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
         messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     })
-
-  useEffect(() => {
-    getImagesFromStore()
-  }, [user])
-
-  useEffect(() => {
-    saveImagesToStore()
-  }, [userImagesData])
-
-  const saveImagesToStore = async () => {
-    if (user && userImagesData) {
-      setImagesToDisplay(userImagesData)
-      await storage.setObject(USER_IMAGES, userImagesData)
-    }
-  }
-
-  const getImagesFromStore = async () => {
-    if (user) {
-      const storeImages: TUserImage[] | null = await storage?.getObject(
-        USER_IMAGES
-      )
-      storeImages && setImagesToDisplay(storeImages)
-    }
-  }
 
   const handleImagesUpload = async () => {
     await mutateUpdateUserProfile({})
@@ -129,7 +98,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
       <SignUpTemplate
         title="Use your best photos & show who you are!"
         disabled={
-          (imagesToDisplay || []).length < REQUIRED_PHOTOS_QUANTITY ||
+          (userImagesData || []).length < REQUIRED_PHOTOS_QUANTITY ||
           loadingUploadImages ||
           loadingDeleteImage
         }
@@ -162,7 +131,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
                 await mutateDeleteUserImage(image.id)
               }
             }}
-            userImages={imagesToDisplay}
+            userImages={userImagesData}
           />
         </SignUpPhotosContainer>
       </SignUpTemplate>

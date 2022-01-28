@@ -14,7 +14,7 @@ import {
 
 const LikeCard = ({ user, onPressed, disabled }: LikeCardProps) => {
   const { data: userImagesData } = useQuery<TUserImage[], Error>(
-    ['UserImages'],
+    ['UserImages', user.id],
     () => getUserImages(user.id)
   )
 

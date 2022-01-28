@@ -82,7 +82,6 @@ const SettingsEditProfile = (Props: any) => {
     {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserImages', user?.id])
-        queryClient.invalidateQueries(['UserImages'])
         queryClient.invalidateQueries(['Me'])
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -97,7 +96,6 @@ const SettingsEditProfile = (Props: any) => {
     {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserImages', user?.id])
-        queryClient.invalidateQueries(['UserImages'])
         queryClient.invalidateQueries(['Me'])
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
