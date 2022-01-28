@@ -12,11 +12,9 @@ import {
   TConversationResponse,
   TConversationMember,
 } from '../../fetchers/conversations.types'
-import { USER_IMAGES } from '../../constants/storage'
 import OverlappingImages from '../../components/OverlappingImages'
 import { useSendbirdContext } from '../../contexts/senbird'
 import { ItsAMatchProps } from './ItsAMatch.props'
-import { storage } from '../../utils/storage'
 import {
   ItsAMatchContainer,
   ItsAMatchTitle,
@@ -30,31 +28,15 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { matchedUser, from, channel_id } = route.params
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
-  const { data: userImagesData } = useQuery<TUserImage[], Error>(
+  const { data: userImages } = useQuery<TUserImage[], Error>(
     ['UserImages', user?.id],
     () => getUserImages(user?.id)
   )
-
-  const [userImages, setUserImages] = useState<TUserImage[] | null>()
 
   const { data: matchedUserImages } = useQuery<TUserImage[], Error>(
     ['UserImages', matchedUser.id],
     () => getUserImages(matchedUser.id)
   )
-
-  useEffect(() => {
-    const getImagesFromStore = async () => {
-      const storeImages: TUserImage[] | null = await storage?.getObject(
-        USER_IMAGES
-      )
-      if (storeImages) {
-        setUserImages(storeImages)
-      } else {
-        userImagesData && setUserImages(userImagesData)
-      }
-    }
-    getImagesFromStore()
-  }, [user, userImagesData])
 
   const { setCurrentUserChannel } = useSendbirdContext()
 

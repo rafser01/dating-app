@@ -30,7 +30,9 @@ const WelcomeScreen = () => {
       onSuccess: (response: TUserProfileCompletedResponse) => {
         setIsLoggedIn(true)
         setIsProfileCompleted(response.profile_completed)
-        Amplitude.logEventAsync(AMPLITUDE_NEW_USER_EVENT)
+        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_NEW_USER_EVENT, {
+          user: response,
+        })
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: (err: any) => {

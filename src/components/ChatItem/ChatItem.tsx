@@ -25,13 +25,13 @@ import { getUserProfile } from '../../fetchers/users'
 
 const ChatItem = ({ user, onSelected }: ChatItemProps) => {
   const { data: userImagesData } = useQuery<TUserImage[], Error>(
-    ['UserImages'],
-    () => getUserImages(user?.user_id)
+    ['UserImages', user.user_id],
+    () => getUserImages(user.user_id)
   )
 
   const { data: otherUser } = useQuery<TUser, Error>(
-    ['UserProfile', user?.user_id],
-    () => getUserProfile(user?.user_id)
+    ['UserProfile', user.user_id],
+    () => getUserProfile(user.user_id)
   )
 
   const [userImage, setUserImage] = useState<TUserImage | undefined>()

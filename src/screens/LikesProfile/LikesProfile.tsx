@@ -21,7 +21,10 @@ import {
   LikesProfileDiscoverContainer,
 } from './LikesProfile.styled'
 import messageHandler from '../../utils/message-handler'
-import { AMPLITUDE_LIKE_EVENT } from '../../constants/amplitude'
+import {
+  AMPLITUDE_LIKE_EVENT,
+  AMPLITUDE_MATCH_EVENT,
+} from '../../constants/amplitude'
 import * as Amplitude from 'expo-analytics-amplitude'
 
 const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
@@ -34,8 +37,14 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       onSuccess: async (response: TUpsertGradeResponse) => {
         queryClient.invalidateQueries(['UserInterested', user?.id])
         if (response.liked) {
-          Amplitude.logEventAsync(AMPLITUDE_LIKE_EVENT)
+          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE_EVENT, {
+            whoLiked: user,
+          })
           if (response.matched_user) {
+            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MATCH_EVENT, {
+              whoLiked: user,
+              matchedUser: response.matched_user,
+            })
             navigation.navigate('ITS_A_MATCH_SCREEN', {
               channel_id: response.channel_id,
               matchedUser: response.matched_user,

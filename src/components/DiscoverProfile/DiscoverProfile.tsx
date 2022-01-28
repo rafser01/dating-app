@@ -10,7 +10,6 @@ import { getUserImages } from '../../fetchers/user_images'
 import { TUserImage } from '../../fetchers/user_images.types'
 import { getUserQuotes } from '../../fetchers/user_quotes'
 import { TUserQuote } from '../../fetchers/user_quotes.types'
-import { USER_IMAGES } from '../../constants/storage'
 
 import PhotoCard from '../PhotoCard'
 import ProfileAnswerCard from '../ProfileAnswerCard'
@@ -26,7 +25,6 @@ import {
   DiscoverProfileLikeContainer,
   DiscoverProfileUserName,
 } from './DiscoverProfile.styled'
-import { storage } from '../../utils/storage'
 
 const DiscoverProfile = ({
   userId,
@@ -39,30 +37,10 @@ const DiscoverProfile = ({
     getUserProfile(userId)
   )
 
-  const { data: userImagesData } = useQuery<TUserImage[], Error>(
+  const { data: userImages } = useQuery<TUserImage[], Error>(
     ['UserImages', userId],
     () => getUserImages(userId)
   )
-
-  const [userImages, setUserImages] = useState<TUserImage[] | null>()
-
-  useEffect(() => {
-    const getImagesFromStore = async () => {
-      if (user?.id === authUser?.id) {
-        const storeImages: TUserImage[] | null = await storage?.getObject(
-          USER_IMAGES
-        )
-        if (storeImages) {
-          setUserImages(storeImages)
-        } else {
-          userImagesData && setUserImages(userImagesData)
-        }
-      } else {
-        userImagesData && setUserImages(userImagesData)
-      }
-    }
-    getImagesFromStore()
-  }, [user, userImagesData])
 
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
     ['UserQuotes', userId],
