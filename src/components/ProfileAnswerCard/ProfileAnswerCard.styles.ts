@@ -28,7 +28,7 @@ export const ProfileAnswerCardAnswer = styled(Text).attrs(() => ({
   size: ANSWER_FONT_SIZE,
 }))`
   font-family: ${typography.alata};
-  line-height: ${ANSWER_FONT_SIZE}px;
+  line-height: ${ANSWER_FONT_SIZE * 1.3}px;
 `
 
 export const ProfileAnswerCardLoader = styled.View`

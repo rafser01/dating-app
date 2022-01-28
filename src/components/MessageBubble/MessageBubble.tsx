@@ -1,10 +1,11 @@
 import React from 'react'
 import { View } from 'react-native'
 import { Bubble, IMessage, BubbleProps } from 'react-native-gifted-chat'
+import { SCREEN_WIDTH } from '../../constants/layout'
 import { typography, palette } from '../../theme'
 import {
-  MessageListBubbleLeftTriangle,
-  MessageListBubbleRightTriangle,
+  // MessageListBubbleLeftTriangle,
+  // MessageListBubbleRightTriangle,
   MessageListBubbleContainer,
 } from './MessageBubble.styled'
 
@@ -25,10 +26,11 @@ const MessageBubble = (props: BubbleProps<IMessage>) => {
         }}
         wrapperStyle={{
           left: {
-            backgroundColor: '#eeeeee',
+            backgroundColor: '#f6f6f6',
             paddingHorizontal: 3,
             paddingVertical: 8,
             borderRadius: 12,
+            maxWidth: SCREEN_WIDTH * 0.7,
           },
           right: {
             backgroundColor: palette.accent,
@@ -36,15 +38,16 @@ const MessageBubble = (props: BubbleProps<IMessage>) => {
             paddingHorizontal: 3,
             paddingVertical: 8,
             borderRadius: 12,
+            maxWidth: SCREEN_WIDTH * 0.7,
           },
         }}
         renderTime={() => <View />}
       />
-      {props.position === 'left' ? (
+      {/* {props.position === 'left' ? (
         <MessageListBubbleLeftTriangle />
       ) : (
         <MessageListBubbleRightTriangle />
-      )}
+      )} */}
     </MessageListBubbleContainer>
   )
 }

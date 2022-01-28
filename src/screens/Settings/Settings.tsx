@@ -41,6 +41,8 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
+  // console.log('asnaksnlknas: ', user?.avatar_url)
+
   // const handleStripePayment = async () => {
   //   setPremiumModal(!premiumModal)
   //   setStripeModal(true)

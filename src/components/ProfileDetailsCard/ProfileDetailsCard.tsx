@@ -40,8 +40,12 @@ function ProfileDetailsCard({
       <ProfileDetailsContentContainer>
         {age && (
           <ProfileDetailsContent>
-            <ProfileDetailsIcon source={AgeIcon} />
-            <ProfileDetailsText style={{ marginLeft: 10, marginRight: 10 }}>
+            <ProfileDetailsIcon
+              source={AgeIcon}
+              resizeMode="cover"
+              style={{ width: 22, height: 22 }}
+            />
+            <ProfileDetailsText style={{ marginLeft: 5, marginRight: 10 }}>
               {age}
             </ProfileDetailsText>
           </ProfileDetailsContent>
@@ -52,9 +56,12 @@ function ProfileDetailsCard({
           <ProfileDetailsContent>
             <ProfileDetailsIcon
               source={LocationIcon}
+              resizeMode="contain"
               style={{ marginLeft: 10, marginRight: 5, width: 20, height: 20 }}
             />
-            <ProfileDetailsText>{location}</ProfileDetailsText>
+            <ProfileDetailsText numberOfLines={1}>
+              {location}
+            </ProfileDetailsText>
           </ProfileDetailsContent>
         )}
       </ProfileDetailsContentContainer>
@@ -67,12 +74,18 @@ function ProfileDetailsCard({
             <ProfileDetailsIcon
               source={WorkIcon}
               resizeMode="contain"
-              style={{ marginRight: 10 }}
+              style={{ marginRight: 10, width: 20, height: 20 }}
             />
             {isMe ? (
-              <ProfileDetailsText>{`${occupation} at ${company}`}</ProfileDetailsText>
+              <ProfileDetailsText
+                numberOfLines={
+                  1
+                }>{`${occupation} at ${company}`}</ProfileDetailsText>
             ) : (
-              <ProfileDetailsWorkText>{`${occupation} at ${company}`}</ProfileDetailsWorkText>
+              <ProfileDetailsWorkText
+                numberOfLines={
+                  1
+                }>{`${occupation} at ${company}`}</ProfileDetailsWorkText>
             )}
           </ProfileDetailsWorkContent>
         )}
@@ -82,18 +95,18 @@ function ProfileDetailsCard({
 
       <ProfileDetailsContentContainer>
         {education && (
-          <ProfileDetailsContent>
+          <ProfileDetailsWorkContent>
             <ProfileDetailsIcon
               source={EducationIcon}
               resizeMode="contain"
-              style={{ marginLeft: -7, width: 37, height: 37, marginRight: 5 }}
+              style={{ marginLeft: -7, width: 30, height: 30, marginRight: 5 }}
             />
             {isMe ? (
               <ProfileDetailsText>{education}</ProfileDetailsText>
             ) : (
               <ProfileDetailsWorkText>{education}</ProfileDetailsWorkText>
             )}
-          </ProfileDetailsContent>
+          </ProfileDetailsWorkContent>
         )}
       </ProfileDetailsContentContainer>
     </ProfileDetailsCardContainer>

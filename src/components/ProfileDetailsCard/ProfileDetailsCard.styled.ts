@@ -5,6 +5,8 @@ import Text from '../Text'
 
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
 const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
+const ITEM_WIDTH = SCREEN_WIDTH * 0.8
+const INFO_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.78
 
 export const ProfileDetailsCardContainer = styled.View`
   border-radius: 8px;
@@ -13,13 +15,12 @@ export const ProfileDetailsCardContainer = styled.View`
   margin-top: 8px;
   margin-bottom: 8px;
   padding-horizontal: ${PADDING_CONTAINER}px;
-  padding-vertical: ${PADDING_CONTAINER}px;
+  padding-vertical: ${PADDING_CONTAINER * 0.7}px;
 `
 
 export const ProfileDetailsContentContainer = styled.View`
   flex-direction: row;
-  width: ${SCREEN_WIDTH}px;
-  margin-bottom: 15px;
+  width: ${ITEM_WIDTH}px;
 `
 export const ProfileDetailsContent = styled.View`
   flex-direction: row;
@@ -28,30 +29,33 @@ export const ProfileDetailsContent = styled.View`
 `
 export const ProfileDetailsWorkContent = styled.View`
   flex-direction: row;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
+  padding-right: 10px;
+  width: ${ITEM_WIDTH}px;
 `
 export const ProfileDetailsVerticalDivider = styled.View`
   height: 38px;
   width: 1.2px;
+  margin-horizontal: 10px;
   background-color: ${({ theme }) => theme.colors.divider};
 `
 export const ProfileDetailsHorizontalDivider = styled.View`
   height: 1.2px;
   width: 100%;
-  margin-bottom: 20px;
+  margin-vertical: 10px;
   background-color: ${({ theme }) => theme.colors.divider};
 `
 
 export const ProfileDetailsIcon = styled(Image)`
-  width: 25px;
-  height: 25px;
+  width: 20px;
+  height: 20px;
 `
 
-export const ProfileDetailsText = styled(Text)`
-  font-size: 20px;
-`
+export const ProfileDetailsText = styled(Text).attrs(() => ({
+  size: INFO_FONT_SIZE,
+}))``
 
-export const ProfileDetailsWorkText = styled(Text)`
-  font-size: 15px;
-`
+export const ProfileDetailsWorkText = styled(Text).attrs(() => ({
+  size: INFO_FONT_SIZE,
+}))``

@@ -129,7 +129,7 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
         <ChatItemTextContainer>
           <ChatItemTitle read={isMessageRead}>{userNickName}</ChatItemTitle>
           {lastMessage && (
-            <ChatItemMessage read={isMessageRead}>
+            <ChatItemMessage read={isMessageRead} numberOfLines={1}>
               {lastMessage?.message}
             </ChatItemMessage>
           )}

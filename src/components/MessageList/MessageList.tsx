@@ -107,9 +107,9 @@ const MessageList = ({ previousMessages = [], id, avatarUrl }: Props) => {
               <Image
                 url={avatarUrl}
                 style={{
-                  width: 60,
-                  height: 60,
-                  borderRadius: 85,
+                  width: 50,
+                  height: 50,
+                  borderRadius: 50,
                 }}
                 loaderStyle={{
                   marginLeft: 15,
