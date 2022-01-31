@@ -31,7 +31,7 @@ export const ProfileDetailsWorkContent = styled.View`
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
-  padding-right: 10px;
+  padding-right: 20px;
   width: ${ITEM_WIDTH}px;
 `
 export const ProfileDetailsVerticalDivider = styled.View`

@@ -78,6 +78,17 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
     }
   }, [currentConversation])
 
+  useEffect(() => {
+    isMyMessage()
+  }, [lastMessage])
+
+  const isMyMessage = async () => {
+    if (lastMessage) {
+      const isMe = lastMessage.user.user_id !== user.user_id
+      isMe && setIsMessageRead(true)
+    }
+  }
+
   const updateSetReadToStore = async (lastMessage: TMessage) => {
     const MsgKey = lastMessage.message_id.toString()
     await storage.setString(MsgKey, 'read')

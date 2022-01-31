@@ -13,7 +13,7 @@ export const ChatItemContainer = styled(TouchableOpacity)`
 export const ChatItemTextContainer = styled(View)`
   flex-direction: column;
   margin-left: 15px;
-  width: ${SCREEN_WIDTH - 100}px;
+  width: ${SCREEN_WIDTH - 120}px;
 `
 
 export const ChatItemTitle = styled(Text)<{ read: boolean }>`

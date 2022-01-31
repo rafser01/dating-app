@@ -49,8 +49,8 @@ const queryClient = new QueryClient({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onError: async (error: any, query: Query) => {
       if (
-        error.response.status === 400 &&
-        error.response.data?.error === 'Signature has expired'
+        error?.response?.status === 400 &&
+        error?.response?.data?.error === 'Signature has expired'
       ) {
         try {
           await refreshToken()
