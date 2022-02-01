@@ -9,7 +9,8 @@ export const InputChatContainer = styled(View)`
   border-top-color: ${({ theme }) => theme.colors.divider};
   background: white;
   flex-direction: row;
-  height: 45px;
+  min-height: 45px;
+  max-height: 100px;
   justify-content: center;
   align-items: center;
   padding-horizontal: 20px;

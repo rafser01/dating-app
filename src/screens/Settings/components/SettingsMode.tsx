@@ -112,35 +112,46 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
             </Text>
           </TouchableOpacity>
         </SettingsModeHeader>
+
         <Divider />
 
-        <SettingsModeContent>
-          <Text
-            size={30}
-            align="center"
-            color="primary"
-            weight="bold"
-            style={{ marginTop: 20 }}>
-            What kind of connection are you looking for ?
-          </Text>
+        <SettingsModeContent
+          style={{
+            height: SCREEN_HEIGHT * 0.72,
+            justifyContent: 'space-between',
+          }}>
+          <View>
+            <Text
+              size={30}
+              align="center"
+              color="primary"
+              weight="bold"
+              style={{ marginTop: 20 }}>
+              What kind of connection are you looking for ?
+            </Text>
 
-          <Text size={16} align="center" color="bold" style={{ marginTop: 25 }}>
-            {
-              "Choose a mode depending on what you're looking for. You can switch this at any time."
-            }
-          </Text>
-          <SelectMode
-            value={selectedMode}
-            showSubTitle={false}
-            onChange={handleChangeMode}
-          />
+            <Text
+              size={16}
+              align="center"
+              color="bold"
+              style={{ marginTop: 25 }}>
+              {
+                "Choose a mode depending on what you're looking for. You can switch this at any time."
+              }
+            </Text>
+            <SelectMode
+              value={selectedMode}
+              showSubTitle={false}
+              onChange={handleChangeMode}
+            />
+          </View>
 
           <View
             style={{
               position: 'relative',
               alignSelf: 'center',
               alignItems: 'center',
-              marginTop: SCREEN_HEIGHT * 0.27,
+              // marginTop: SCREEN_HEIGHT * 0.27,
             }}>
             <SettingsModeButton
               onPress={handleDone}
