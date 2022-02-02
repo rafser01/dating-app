@@ -1,8 +1,9 @@
 import styled from 'styled-components/native'
 import { Modal, View } from 'react-native'
-import Text from '../../components/Text'
 import { IconButton } from 'react-native-paper'
-import { SCREEN_HEIGHT } from '../../constants/layout'
+
+import Text from '../../components/Text'
+
 
 export const AccountModalContent = styled(Modal)`
   justify-content: flex-start;
@@ -10,7 +11,6 @@ export const AccountModalContent = styled(Modal)`
 `
 export const AccountModalContainer = styled.View`
   position: relative;
-  height: ${SCREEN_HEIGHT}px;
 `
 export const AccountModalHeader = styled(View)`
   align-items: center;
@@ -59,10 +59,7 @@ export const AccountModalAction = styled.TouchableOpacity<{ center?: boolean }>`
   justify-content: ${({ center }) => (center ? 'center' : 'space-between')};
 `
 export const AccountModalLogOut = styled.View`
-  position: absolute;
-  bottom: ${SCREEN_HEIGHT * 0.15}px;
-  left: 0;
-  right: 0;
+
 `
 
 export const AccountModalRemoveContainer = styled.View`

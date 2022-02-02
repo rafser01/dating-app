@@ -58,8 +58,13 @@ export type TUser = {
 
   profile_completed: boolean
   // notifications
-  push_enabled?: null | boolean
-  email_enabled?: null | boolean
+  email_enabled_new_messages?: null | boolean
+  email_enabled_new_matches?: null | boolean
+  email_enabled_new_likes?: null | boolean
+  push_enabled_new_messages?: null | boolean
+  push_enabled_new_matches?: null | boolean
+  push_enabled_new_likes?: null | boolean
+
   // price plan
   premium?: null | boolean
   // tutorials

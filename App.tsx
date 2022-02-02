@@ -1,6 +1,7 @@
 import './src/i18n'
 import 'react-native-gesture-handler'
 import React, { useRef, useState, RefObject } from 'react'
+import { LogBox } from 'react-native'
 import {
   QueryClient,
   QueryCache,
@@ -71,6 +72,8 @@ Notifications.setNotificationHandler({
     shouldSetBadge: false,
   }),
 })
+
+LogBox.ignoreLogs(['Setting a timer'])
 
 const App = () => {
   const [initialNavigationState] = useState()
