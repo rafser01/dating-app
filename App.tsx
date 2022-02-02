@@ -73,7 +73,7 @@ Notifications.setNotificationHandler({
   }),
 })
 
-LogBox.ignoreLogs(['Setting a timer'])
+LogBox.ignoreLogs(['Setting a timer', 'Animated'])
 
 const App = () => {
   const [initialNavigationState] = useState()

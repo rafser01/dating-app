@@ -17,3 +17,14 @@ export type TUpsertGradeResponse = {
   matched_user?: TUser
   msg?: string
 }
+
+export type TReportOrUnmatchUserRequest = {
+  user_id: string
+  unmatched?: boolean
+  reported?: boolean
+}
+
+export type TReportOrUnmatchUserResponse = {
+  unmatched?: boolean
+  reported?: boolean
+}

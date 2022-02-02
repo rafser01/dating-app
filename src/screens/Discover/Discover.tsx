@@ -14,12 +14,14 @@ import {
   getMe,
   updateUserProfile,
 } from '../../fetchers/users'
-import { upsertGrade } from '../../fetchers/grades'
+import { upsertGrade, reportOrUnmatchUser } from '../../fetchers/grades'
 import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import {
   TUpsertGradeRequest,
   TUpsertGradeResponse,
+  TReportOrUnmatchUserRequest,
+  TReportOrUnmatchUserResponse,
 } from '../../fetchers/grades.types'
 
 import PreferenceModal from '../../components/PreferenceModal'
@@ -81,9 +83,6 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
         await refetchUserRecommendations()
-        if (response.reported) {
-          Alert.alert('Submitted', 'Account successfully reported')
-        }
         if (response.matched_user) {
           navigation.navigate('ITS_A_MATCH_SCREEN', {
             channel_id: response.channel_id,
@@ -98,6 +97,22 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
         } else {
           messageHandler.danger(JSON.stringify(err.response.data), false)
         }
+      },
+    }
+  )
+
+  const { mutate: mutateReportOrUnmatchGrade } = useMutation(
+    (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
+    {
+      onSuccess: async (response: TReportOrUnmatchUserResponse) => {
+        if (!response?.unmatched && response?.reported) {
+          Alert.alert('Submitted', 'Account successfully reported')
+          navigation.navigate('CHATS_SCREEN')
+        }
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )
@@ -167,10 +182,9 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
       return
     }
     if (user && userRecommendation) {
-      await mutateUpsertGrade({
+      await mutateReportOrUnmatchGrade({
         reported: true,
-        recipient_user_id: user.id,
-        liked: false,
+        user_id: userRecommendation.id,
       })
     }
   }
