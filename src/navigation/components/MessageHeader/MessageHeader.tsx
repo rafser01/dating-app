@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
 import ActionSheet from 'react-native-actionsheet'
-import { useMutation } from 'react-query'
+import { useQueryClient, useMutation } from 'react-query'
 import { useNavigation } from '@react-navigation/native'
 
 import { reportOrUnmatchUser } from '../../../fetchers/grades'
@@ -32,6 +32,7 @@ export interface MessageHeaderProps {
 
 const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const navigation = useNavigation()
+  const queryClient = useQueryClient()
   const { setCurrentUserChannel } = useSendbirdContext()
 
   const user = params && params.user
@@ -68,10 +69,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
       onSuccess: async (response: TReportOrUnmatchUserResponse) => {
         if (response?.unmatched && !response?.reported) {
           Alert.alert('Submitted', 'Account successfully unmatched')
-          navigation.navigate('MATCHES_SCREEN')
-        }
-        if (!response?.unmatched && response?.reported) {
-          Alert.alert('Submitted', 'Account successfully reported')
+          queryClient.invalidateQueries(['Conversations'])
           navigation.navigate('MATCHES_SCREEN')
         }
         if (response?.unmatched && response?.reported) {
@@ -79,6 +77,11 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
             'Submitted',
             'Account successfully reported and unmatched'
           )
+          queryClient.invalidateQueries(['Conversations'])
+          navigation.navigate('MATCHES_SCREEN')
+        }
+        if (!response?.unmatched && response?.reported) {
+          Alert.alert('Submitted', 'Account successfully reported')
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
