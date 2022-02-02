@@ -23,7 +23,11 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
   const { data: conversationsData } = useQuery<TConversationResponse, Error>(
     ['Conversations'],
-    () => getConversations()
+    () => getConversations(),
+    {
+      refetchInterval: 2000,
+      refetchIntervalInBackground: true,
+    }
   )
 
   const { setCurrentUserChannel, updateSendBirdCredentials } =
