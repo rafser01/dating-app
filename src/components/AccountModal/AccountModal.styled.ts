@@ -4,7 +4,6 @@ import { IconButton } from 'react-native-paper'
 
 import Text from '../../components/Text'
 
-
 export const AccountModalContent = styled(Modal)`
   justify-content: flex-start;
   background-color: white;
@@ -58,9 +57,7 @@ export const AccountModalAction = styled.TouchableOpacity<{ center?: boolean }>`
   align-items: center;
   justify-content: ${({ center }) => (center ? 'center' : 'space-between')};
 `
-export const AccountModalLogOut = styled.View`
-
-`
+export const AccountModalLogOut = styled.View``
 
 export const AccountModalRemoveContainer = styled.View`
   margin-top: 15px;
