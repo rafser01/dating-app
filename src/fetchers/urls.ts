@@ -91,5 +91,6 @@ export const URL_PROMPTS = url('/prompts')
 export const URL_CREATE_PAYMENT = url('/create-payment-intent')
 
 export const URL_GRADES = url('/grades')
+export const URL_REPORT_OR_UNMATCH_USER = url('/grades/report-or-unmatch')
 
 export const URL_CONVERSATIONS = url('/conversations')

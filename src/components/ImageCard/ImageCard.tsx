@@ -38,8 +38,6 @@ const ImageCard = ({
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ImagePicker.MediaTypeOptions.All,
         allowsEditing: true,
-        aspect: [0.5, 0.5],
-        quality: 0.5,
       })
       if (!result.cancelled && onImagePick) {
         setLoadingPickImage(true)

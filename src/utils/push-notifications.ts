@@ -2,6 +2,7 @@ import Constants from 'expo-constants'
 import { Platform } from 'react-native'
 import * as Notifications from 'expo-notifications'
 import { EXPO_PUSH } from '../constants/urls'
+
 export async function registerForPushNotificationsAsync() {
   let token
   if (Constants.isDevice) {
@@ -12,7 +13,7 @@ export async function registerForPushNotificationsAsync() {
       finalStatus = status
     }
     if (finalStatus !== 'granted') {
-      alert('Failed to get push token for push notification!')
+      console.warn('Failed to get push token for push notification!')
       return
     }
     token = (await Notifications.getExpoPushTokenAsync()).data

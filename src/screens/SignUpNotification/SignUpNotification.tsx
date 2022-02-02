@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState } from 'react'
 import { useMutation, useQuery } from 'react-query'
+import { Alert } from 'react-native'
 
 import { getMe, updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -46,7 +47,12 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       : 'SIGN_UP_WAITLIST_SCREEN'
 
     await mutateUpdateUserProfile({
-      push_enabled: isEnabled,
+      push_enabled_new_likes: isEnabled,
+      push_enabled_new_matches: isEnabled,
+      push_enabled_new_messages: isEnabled,
+      email_enabled_new_likes: isEnabled,
+      email_enabled_new_matches: isEnabled,
+      email_enabled_new_messages: isEnabled,
       pending_signup_step: nextStep,
     })
   }
@@ -63,7 +69,19 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
             backgroundColor:
               isEnabled === null || !isEnabled ? '#f6f6f6' : '#842BD7',
           }}
-          onPress={() => setIsEnabled(true)}>
+          onPress={() => {
+            Alert.alert(
+              'Are you sure?',
+              'Are you sure you want to enable notifications?',
+              [
+                {
+                  text: 'Cancel',
+                  style: 'cancel',
+                },
+                { text: 'OK', onPress: () => setIsEnabled(true) },
+              ]
+            )
+          }}>
           <SignUpNotificationText
             style={{
               color: isEnabled === null || !isEnabled ? 'black' : 'white',

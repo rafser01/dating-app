@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
 import ActionSheet from 'react-native-actionsheet'
-import { useMutation } from 'react-query'
+import { useQueryClient, useMutation } from 'react-query'
+import { useNavigation } from '@react-navigation/native'
 
-import { upsertGrade } from '../../../fetchers/grades'
+import { reportOrUnmatchUser } from '../../../fetchers/grades'
 import {
-  TUpsertGradeRequest,
-  TUpsertGradeResponse,
+  TReportOrUnmatchUserResponse,
+  TReportOrUnmatchUserRequest,
 } from '../../../fetchers/grades.types'
 import {
   MessageHeaderContainer,
@@ -30,7 +31,8 @@ export interface MessageHeaderProps {
 }
 
 const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
-  const [confirmMode, setConfirmMode] = useState<number | undefined>()
+  const navigation = useNavigation()
+  const queryClient = useQueryClient()
   const { setCurrentUserChannel } = useSendbirdContext()
 
   const user = params && params.user
@@ -61,11 +63,24 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
     onBack()
   }
 
-  const { mutate: mutateUpsertGrade } = useMutation(
-    (body: TUpsertGradeRequest) => upsertGrade(body),
+  const { mutate: mutateReportOrUnmatchGrade } = useMutation(
+    (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
     {
-      onSuccess: async (response: TUpsertGradeResponse) => {
-        if (response?.reported) {
+      onSuccess: async (response: TReportOrUnmatchUserResponse) => {
+        if (response?.unmatched && !response?.reported) {
+          Alert.alert('Submitted', 'Account successfully unmatched')
+          queryClient.invalidateQueries(['Conversations'])
+          navigation.navigate('MATCHES_SCREEN')
+        }
+        if (response?.unmatched && response?.reported) {
+          Alert.alert(
+            'Submitted',
+            'Account successfully reported and unmatched'
+          )
+          queryClient.invalidateQueries(['Conversations'])
+          navigation.navigate('MATCHES_SCREEN')
+        }
+        if (!response?.unmatched && response?.reported) {
           Alert.alert('Submitted', 'Account successfully reported')
         }
       },
@@ -79,20 +94,19 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef<ActionSheet>(null)
   const optionArray = ['Unmatch Only', 'Unmatch & Report', 'Report', 'Cancel']
-  const confirmArray = [
-    confirmMode === 1 ? 'Unmatch & Report' : 'Unmatch Only',
-    'Cancel',
-  ]
 
-  const handleReportUser = async () => {
+  const handleReportOrUnmatchUser = async (
+    reported: boolean | undefined,
+    unmatched: boolean | undefined
+  ) => {
     if (!user) {
       return
     }
     if (user) {
-      await mutateUpsertGrade({
-        reported: true,
-        recipient_user_id: user.user_id,
-        liked: false,
+      await mutateReportOrUnmatchGrade({
+        reported: reported,
+        unmatched: unmatched,
+        user_id: user.user_id,
       })
     }
   }
@@ -114,41 +128,59 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
 
       <ActionSheet
         ref={actionSheet}
-        title={confirmMode !== undefined ? 'Are you sure?' : 'Actions'}
-        options={confirmMode !== undefined ? confirmArray : optionArray}
-        cancelButtonIndex={confirmMode !== undefined ? 1 : 3}
-        destructiveButtonIndex={confirmMode !== undefined ? 1 : 3}
+        title={'Actions'}
+        options={optionArray}
+        cancelButtonIndex={3}
+        destructiveButtonIndex={3}
         onPress={(index: number) => {
-          if (confirmMode !== undefined) {
-            switch (index) {
-              case 0:
-                // TODO
-                setConfirmMode(undefined)
-                break
-              case 1:
-                setConfirmMode(undefined)
-                break
-              default:
-                break
-            }
-          } else {
-            switch (index) {
-              case 0:
-              case 1:
-                // Unmatch and Unmatch & Report
-                setConfirmMode(index)
-                actionSheet?.current.show()
-                break
-              case 2:
-                // Report
-                handleReportUser()
-                break
-              case 3:
-                // Cancel
-                break
-              default:
-                break
-            }
+          switch (index) {
+            case 0:
+              // Unmatch
+              Alert.alert(
+                'Are you sure?',
+                'Are you sure you want to unmatch user?',
+                [
+                  {
+                    text: 'Cancel',
+                    style: 'cancel',
+                  },
+                  {
+                    text: 'OK',
+                    onPress: () => {
+                      handleReportOrUnmatchUser(undefined, true)
+                    },
+                  },
+                ]
+              )
+              break
+            case 1:
+              // Unmatch & Report
+              Alert.alert(
+                'Are you sure?',
+                'Are you sure you want to report and unmatch user?',
+                [
+                  {
+                    text: 'Cancel',
+                    style: 'cancel',
+                  },
+                  {
+                    text: 'OK',
+                    onPress: () => {
+                      handleReportOrUnmatchUser(true, true)
+                    },
+                  },
+                ]
+              )
+              break
+            case 2:
+              // Report
+              handleReportOrUnmatchUser(true, undefined)
+              break
+            case 3:
+              // Cancel
+              break
+            default:
+              break
           }
         }}
       />
