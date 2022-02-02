@@ -76,11 +76,11 @@ export const PrimaryNavigator = () => {
 
   const { data: conversationsData } = useQuery<TConversationResponse, Error>(
     ['Conversations'],
-    () => getConversations(),
-    {
-      refetchInterval: 2000,
-      refetchIntervalInBackground: true,
-    }
+    () => getConversations()
+    // {
+    //   refetchInterval: 2000,
+    //   refetchIntervalInBackground: true,
+    // }
   )
   const conversations = conversationsData?.data || []
 
