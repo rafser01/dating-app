@@ -107,7 +107,6 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
       onSuccess: async (response: TReportOrUnmatchUserResponse) => {
         if (!response?.unmatched && response?.reported) {
           Alert.alert('Submitted', 'Account successfully reported')
-          navigation.navigate('CHATS_SCREEN')
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
