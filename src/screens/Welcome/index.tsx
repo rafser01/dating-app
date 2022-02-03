@@ -8,9 +8,9 @@ import {
   TouchableOpacity,
   ScrollView,
 } from 'react-native'
-import { useMutation } from 'react-query'
+import { useMutation, useQuery } from 'react-query'
 
-import { validateUserProfile } from '../../fetchers/users'
+import { validateUserProfile, getMe } from '../../fetchers/users'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
@@ -19,9 +19,14 @@ import LandingLogo from '../../assets/icons/new-logo-purple.png'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { AMPLITUDE_NEW_USER_EVENT } from '../../constants/amplitude'
 import messageHandler from '../../utils/message-handler'
-import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
+import {
+  TUserProfileCompletedResponse,
+  TUser,
+} from '../../fetchers/users.types'
 
 const WelcomeScreen = () => {
+  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
+
   const { setIsLoggedIn, setIsProfileCompleted } = useAuthContext()
 
   const { mutate: mutateValidateUserProfile } = useMutation(
@@ -31,7 +36,7 @@ const WelcomeScreen = () => {
         setIsLoggedIn(true)
         setIsProfileCompleted(response.profile_completed)
         Amplitude.logEventWithPropertiesAsync(AMPLITUDE_NEW_USER_EVENT, {
-          user: response,
+          user: authUser,
         })
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any

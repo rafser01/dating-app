@@ -24,6 +24,7 @@ import messageHandler from '../../utils/message-handler'
 import {
   AMPLITUDE_LIKE_EVENT,
   AMPLITUDE_MATCH_EVENT,
+  AMPLITUDE_CONVERSATION_EVENT,
 } from '../../constants/amplitude'
 import * as Amplitude from 'expo-analytics-amplitude'
 
@@ -45,6 +46,13 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
               whoLiked: user,
               matchedUser: response.matched_user,
             })
+            Amplitude.logEventWithPropertiesAsync(
+              AMPLITUDE_CONVERSATION_EVENT,
+              {
+                creator: user,
+                recipient: response.matched_user,
+              }
+            )
             navigation.navigate('ITS_A_MATCH_SCREEN', {
               channel_id: response.channel_id,
               matchedUser: response.matched_user,

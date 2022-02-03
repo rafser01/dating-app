@@ -8,10 +8,13 @@ import {
   User,
   GiftedChatProps,
 } from 'react-native-gifted-chat'
-import { useQueryClient, useMutation } from 'react-query'
+import { useQueryClient, useMutation, useQuery } from 'react-query'
 
-import { pushNotificationNewMessage } from '../../fetchers/users'
-import { TPushNotificationNewMessageRequest } from '../../fetchers/users.types'
+import { pushNotificationNewMessage, getMe } from '../../fetchers/users'
+import {
+  TPushNotificationNewMessageRequest,
+  TUser,
+} from '../../fetchers/users.types'
 import { typography } from '../../theme'
 import MessageBubble from '../../components/MessageBubble'
 import InputChat from '../../components/InputChat'
@@ -35,6 +38,9 @@ type Props = {
 
 const MessageList = ({ previousMessages = [], id, avatarUrl }: Props) => {
   const queryClient = useQueryClient()
+
+  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
+
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
   const {
     sendMessage,
@@ -73,8 +79,8 @@ const MessageList = ({ previousMessages = [], id, avatarUrl }: Props) => {
         )
         sendMessage({ message, channelUrl: currentChannel })
         Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MESSAGE_SENT_EVENT, {
+          sender: authUser,
           recipient: user,
-          message,
         })
         const channel = channels[currentChannel]
         if (channel) {
