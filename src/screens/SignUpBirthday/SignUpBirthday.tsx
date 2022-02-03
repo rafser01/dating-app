@@ -15,6 +15,7 @@ import messageHandler from '../../utils/message-handler'
 import { Text } from '../../components'
 import { SignUpBirthdayButton } from './SignUpBirthday.styled'
 import ProgressBar from '../../components/ProgressBar'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(true)
@@ -75,20 +76,78 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}>
         {Platform.OS === 'ios' && (
-          <DateTimePicker
-            testID="dateTimePicker"
-            value={birthdate}
-            display="spinner"
-            onChange={handleBirthdayChange}
-          />
+          <>
+            <DateTimePicker
+              testID="dateTimePicker"
+              value={birthdate}
+              display="spinner"
+              onChange={handleBirthdayChange}
+            />
+            <View style={{}}>
+              <View
+                style={{
+                  width: SCREEN_WIDTH * 0.8,
+                  height: 2,
+                  backgroundColor: '#dfdfdf',
+                  marginVertical: SCREEN_HEIGHT * 0.04,
+                }}></View>
+              <Text
+                style={{
+                  fontWeight: 'bold',
+                  fontSize: 32,
+                  alignSelf: 'center',
+                }}>
+                Age {age}
+              </Text>
+              <Text
+                style={{
+                  fontWeight: 'normal',
+                  fontSize: 18,
+                  alignSelf: 'center',
+                  color: '#999',
+                  marginTop: 10,
+                }}>
+                This can&apos;t be changed later
+              </Text>
+            </View>
+          </>
         )}
         {Platform.OS === 'android' && showDatePicker && (
-          <DateTimePicker
-            testID="dateTimePicker"
-            value={birthdate}
-            display="spinner"
-            onChange={handleBirthdayChange}
-          />
+          <>
+            <DateTimePicker
+              testID="dateTimePicker"
+              value={birthdate}
+              display="spinner"
+              onChange={handleBirthdayChange}
+            />
+            <View style={{}}>
+              <View
+                style={{
+                  width: SCREEN_WIDTH * 0.8,
+                  height: 2,
+                  backgroundColor: '#dfdfdf',
+                  marginVertical: SCREEN_HEIGHT * 0.04,
+                }}></View>
+              <Text
+                style={{
+                  fontWeight: 'bold',
+                  fontSize: 32,
+                  alignSelf: 'center',
+                }}>
+                Age {age}
+              </Text>
+              <Text
+                style={{
+                  fontWeight: 'normal',
+                  fontSize: 18,
+                  alignSelf: 'center',
+                  color: '#999',
+                  marginTop: 10,
+                }}>
+                This can&apos;t be changed later
+              </Text>
+            </View>
+          </>
         )}
         {Platform.OS === 'android' && !showDatePicker && (
           <View>
