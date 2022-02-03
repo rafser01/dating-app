@@ -31,6 +31,7 @@ const MessageBubble = (props: BubbleProps<IMessage>) => {
             paddingVertical: 8,
             borderRadius: 12,
             maxWidth: SCREEN_WIDTH * 0.7,
+            minHeight: 45,
           },
           right: {
             backgroundColor: palette.accent,
@@ -39,6 +40,7 @@ const MessageBubble = (props: BubbleProps<IMessage>) => {
             paddingVertical: 8,
             borderRadius: 12,
             maxWidth: SCREEN_WIDTH * 0.7,
+            minHeight: 45,
           },
         }}
         renderTime={() => <View />}
