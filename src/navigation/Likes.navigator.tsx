@@ -5,17 +5,17 @@ import LikesProfileScreen from '../screens/LikesProfile/LikesProfile'
 import { palette } from '../theme/palette'
 import TabHeader from './components/TabHeader'
 import ItsAMatchScreen from '../screens/ItsAMatch'
-import { User } from '../models'
+import { TUser } from '../fetchers/users.types'
 import OutOfLikesScreen from '../screens/OutOfLikes'
 import { MessagesNavigator } from './Messages.navigator'
 import MessageHeader from './components/MessageHeader'
 
 export type LikesParamList = {
   LIKES_SCREEN: undefined
-  LIKES_PROFILE_SCREEN: { user: User; avatar: string | false | null }
+  LIKES_PROFILE_SCREEN: { user: TUser; avatar: string | false | null }
   ITS_A_MATCH_SCREEN: {
     channel_id: string
-    matchedUser: User
+    matchedUser: TUser
     from?: 'LIKES_SCREEN'
   }
   OUT_OF_LIKES_SCREEN: undefined

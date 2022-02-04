@@ -1,6 +1,7 @@
 import React from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useTheme } from 'styled-components'
+
 import { SCREEN_WIDTH } from '../constants/layout'
 import SettingsEditProfile from '../screens/Settings/components/SettingsEditProfile'
 import SettingsProfile from '../screens/Settings/components/SettingsProfile'

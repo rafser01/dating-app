@@ -7,6 +7,7 @@ import * as Amplitude from 'expo-analytics-amplitude'
 
 import { deleteUserAccount } from '../../fetchers/users'
 import Checkbox from '../../components/Checkbox'
+import { storage } from '../../utils/storage'
 import { SURVEY_LIST } from '../../constants/survey'
 import { SurveyCheckbox } from '../../types/survey-checkbox'
 import { SurveyProps } from './Survey.props'
@@ -35,11 +36,12 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
   const { mutate: mutateDeleteAccount } = useMutation(
     (reasons: string[]) => deleteUserAccount(reasons),
     {
-      onSuccess: () => {
+      onSuccess: async () => {
         logout()
         clearSendbirdContext()
         setCurrentUserRoute(null)
         queryClient.clear()
+        await storage.clear()
         navigation.navigate('DELETE_ACCOUNT_LANDING_SCREEN')
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any

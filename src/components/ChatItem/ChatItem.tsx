@@ -3,8 +3,6 @@ import { View } from 'react-native'
 import { useQuery } from 'react-query'
 import { find } from 'lodash'
 
-import { getUserImages } from '../../fetchers/user_images'
-import { TUserImage } from '../../fetchers/user_images.types'
 import { getConversations } from '../../fetchers/conversations'
 import {
   TConversationResponse,
@@ -24,24 +22,10 @@ import { TUser } from '../../fetchers/users.types'
 import { getUserProfile } from '../../fetchers/users'
 
 const ChatItem = ({ user, onSelected }: ChatItemProps) => {
-  const { data: userImagesData } = useQuery<TUserImage[], Error>(
-    ['UserImages', user.user_id],
-    () => getUserImages(user.user_id)
-  )
-
-  const { data: otherUser } = useQuery<TUser, Error>(
+  const { data: conversationUser } = useQuery<TUser, Error>(
     ['UserProfile', user.user_id],
     () => getUserProfile(user.user_id)
   )
-
-  const [userImage, setUserImage] = useState<TUserImage | undefined>()
-
-  useEffect(() => {
-    if (userImagesData) {
-      const userFirstImage = userImagesData[0]
-      setUserImage(userFirstImage)
-    }
-  }, [userImagesData])
 
   const { data: conversationsData } = useQuery<TConversationResponse, Error>(
     ['Conversations'],
@@ -60,7 +44,9 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
   //   currentConversation && !!currentConversation.unread_message_count
 
   const handleSelected = () => {
-    onSelected(user, userImage || null)
+    if (conversationUser) {
+      onSelected(conversationUser, user.channel_url)
+    }
     if (lastMessage) {
       updateSetReadToStore(lastMessage)
     }
@@ -112,7 +98,7 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
   const getUserNickName = async () => {
     if (user) {
       if (user?.nickname === 'None') {
-        const name = otherUser?.first_name
+        const name = conversationUser?.first_name
         const channel_url = currentConversation?.channel_url
         if (name && channel_url) {
           setUserNickName(name)
@@ -127,17 +113,17 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
   return (
     <View>
       <ChatItemContainer onPress={handleSelected}>
-        {userImage && (
+        {conversationUser?.avatar_url && (
           <Image
-            url={userImage.url}
+            url={conversationUser?.avatar_url}
             style={{
               width: 60,
               height: 60,
               borderRadius: 85,
             }}
             loaderStyle={{
-              marginLeft: 23,
-              marginTop: 15,
+              marginLeft: 38,
+              marginTop: 19,
             }}
           />
         )}

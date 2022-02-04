@@ -76,7 +76,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
       if (channel_id) {
         setCurrentUserChannel(channel_id)
       }
-      navigation.push('MESSAGES_NAVIGATOR', { user: memberMatched })
+      navigation.push('MESSAGES_NAVIGATOR', { conversationUser: matchedUser })
     }
   }
 

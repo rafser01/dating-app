@@ -29,7 +29,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   const logout = async () => {
     setIsLoggedIn(false)
     setIsProfileCompleted(false)
-    await storage.clear()
+    await storage.remove(TOKEN_STORAGE)
   }
 
   return (

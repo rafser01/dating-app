@@ -1,5 +1,6 @@
 import React from 'react'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
+
 import LandingScreen from '../screens/Landing'
 import SignUpBirthdayScreen from '../screens/SignUpBirthday'
 import SignUpGenderScreen from '../screens/SignUpGender'

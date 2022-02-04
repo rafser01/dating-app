@@ -4,7 +4,6 @@ import { useQuery } from 'react-query'
 
 import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
-import { TUserImage } from '../../fetchers/user_images.types'
 import { getConversations } from '../../fetchers/conversations'
 import {
   TConversationResponse,
@@ -60,11 +59,13 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   }, [conversationsData, user])
 
   const handleChatPress = (
-    user: TConversationMember,
-    avatar: TUserImage | null
+    conversationUser: TUser,
+    channelUrl: string | undefined
   ) => {
-    if (user.channel_url) setCurrentUserChannel(user.channel_url)
-    navigation.push('MESSAGES_NAVIGATOR', { user, avatar: avatar?.url })
+    if (channelUrl) setCurrentUserChannel(channelUrl)
+    navigation.push('MESSAGES_NAVIGATOR', {
+      conversationUser: conversationUser,
+    })
   }
 
   return (

@@ -13,7 +13,7 @@ import { TUser } from '../../fetchers/users.types'
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const ChatScreen = ({ route }: any) => {
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
-  const avatarUrl = route.params?.avatar
+  const conversationUser = route.params?.conversationUser
 
   const { messages, currentChannel, fetchMessages, channels } =
     useSendbirdContext()
@@ -35,8 +35,8 @@ const ChatScreen = ({ route }: any) => {
     <ChatContainer>
       {user && (
         <MessageList
-          id={user.id}
-          avatarUrl={avatarUrl}
+          authUser={user}
+          conversationUser={conversationUser}
           previousMessages={previousMessages}
         />
       )}

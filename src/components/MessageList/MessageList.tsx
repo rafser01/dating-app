@@ -8,9 +8,9 @@ import {
   User,
   GiftedChatProps,
 } from 'react-native-gifted-chat'
-import { useQueryClient, useMutation, useQuery } from 'react-query'
+import { useQueryClient, useMutation } from 'react-query'
 
-import { pushNotificationNewMessage, getMe } from '../../fetchers/users'
+import { pushNotificationNewMessage } from '../../fetchers/users'
 import {
   TPushNotificationNewMessageRequest,
   TUser,
@@ -32,14 +32,16 @@ import { AMPLITUDE_MESSAGE_SENT_EVENT } from '../../constants/amplitude'
 
 type Props = {
   previousMessages: IMessage[]
-  id: string
-  avatarUrl: string | null
+  authUser: TUser
+  conversationUser: TUser
 }
 
-const MessageList = ({ previousMessages = [], id, avatarUrl }: Props) => {
+const MessageList = ({
+  previousMessages = [],
+  authUser,
+  conversationUser,
+}: Props) => {
   const queryClient = useQueryClient()
-
-  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
 
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
   const {
@@ -80,7 +82,7 @@ const MessageList = ({ previousMessages = [], id, avatarUrl }: Props) => {
         sendMessage({ message, channelUrl: currentChannel })
         Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MESSAGE_SENT_EVENT, {
           sender: authUser,
-          recipient: user,
+          recipient: conversationUser,
         })
         const channel = channels[currentChannel]
         if (channel) {
@@ -100,7 +102,7 @@ const MessageList = ({ previousMessages = [], id, avatarUrl }: Props) => {
         alwaysShowSend
         bottomOffset={giftedKeyboardOffset()}
         messages={messages}
-        user={{ _id: id }}
+        user={{ _id: authUser.id }}
         renderDay={(props) => (
           <Day
             {...props}
@@ -108,10 +110,10 @@ const MessageList = ({ previousMessages = [], id, avatarUrl }: Props) => {
           />
         )}
         renderAvatar={() => {
-          if (avatarUrl) {
+          if (conversationUser.avatar_url) {
             return (
               <Image
-                url={avatarUrl}
+                url={conversationUser.avatar_url}
                 style={{
                   width: 45,
                   height: 45,
@@ -134,7 +136,7 @@ const MessageList = ({ previousMessages = [], id, avatarUrl }: Props) => {
               }
               await handleSend(message, props.user)
               await mutatePushNotificationNewMessage({
-                user_id: props.user._id as string,
+                user_id: conversationUser.id,
               })
             }}
           />

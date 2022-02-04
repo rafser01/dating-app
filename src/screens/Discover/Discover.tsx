@@ -63,6 +63,9 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
 
+  const [recommendations, setRecommendations] = useState<TUser[]>([])
+  const [currentCandidate, setCurrentCandidate] = useState<number>(0)
+
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
   const {
@@ -72,17 +75,22 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   } = useQuery<TUser[], Error>(['UserRecommendations'], () =>
     getUserRecommendations()
   )
-  const userRecommendations = userRecommendationsData || []
   const userRecommendation =
-    userRecommendations && userRecommendations.length > 0
-      ? userRecommendations[0]
+    recommendations && recommendations.length > 0
+      ? recommendations[currentCandidate]
       : null
 
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
-        await refetchUserRecommendations()
+        if (currentCandidate + 1 < recommendations.length) {
+          setCurrentCandidate(currentCandidate + 1)
+        } else {
+          setCurrentCandidate(0)
+          setRecommendations([])
+          refetchUserRecommendations()
+        }
         if (response.matched_user) {
           navigation.navigate('ITS_A_MATCH_SCREEN', {
             channel_id: response.channel_id,
@@ -166,6 +174,12 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     updateLocation()
   }, [])
 
+  useEffect(() => {
+    if (userRecommendationsData) {
+      setRecommendations(userRecommendationsData)
+    }
+  }, [userRecommendationsData])
+
   useOnceCall(() => {
     if (!user?.tutorial_watched) {
       setShowTutorialModal(true)
@@ -189,7 +203,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   }
 
   const showActionSheet = async () => {
-    if (!userRecommendations) {
+    if (!userRecommendation) {
       return
     }
     actionSheet.current.show()

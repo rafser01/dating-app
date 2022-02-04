@@ -1,15 +1,14 @@
-import { createStackNavigator } from '@react-navigation/stack'
-
 import React, { Dispatch, SetStateAction, useEffect } from 'react'
-import MatchesScreen from '../screens/Matches'
-import TabHeader from './components/TabHeader'
-import { MessagesNavigator } from './Messages.navigator'
-
-import MessageHeader from './components/MessageHeader'
+import { createStackNavigator } from '@react-navigation/stack'
 import {
   getFocusedRouteNameFromRoute,
   useRoute,
 } from '@react-navigation/native'
+
+import MatchesScreen from '../screens/Matches'
+import TabHeader from './components/TabHeader'
+import { MessagesNavigator } from './Messages.navigator'
+import MessageHeader from './components/MessageHeader'
 
 export type MatchesParamList = {
   MATCHES_SCREEN: undefined

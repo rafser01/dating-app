@@ -1,10 +1,10 @@
+import React, { useEffect } from 'react'
 import {
   getFocusedRouteNameFromRoute,
   useRoute,
 } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
-import React from 'react'
-import { useEffect } from 'react'
+
 import { useRouteContext } from '../contexts/route'
 import SettingsScreen from '../screens/Settings'
 import SignUpLocationScreen from '../screens/SignUpLocation'

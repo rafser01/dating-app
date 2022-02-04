@@ -18,7 +18,7 @@ import { ProfileContainer, ProfileInputContainer } from './Profile.styled'
 import { AMPLITUDE_MESSAGE_SENT_EVENT } from '../../constants/amplitude'
 
 const ProfileScreen = ({ navigation, route }: ProfileProps) => {
-  const selectedUser = route.params.user
+  const conversationUser = route.params.conversationUser
 
   const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
 
@@ -36,7 +36,7 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
         sendMessage({ message, channelUrl: currentChannel })
         Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MESSAGE_SENT_EVENT, {
           sender: authUser,
-          recipient: selectedUser,
+          recipient: conversationUser,
         })
         const channel = channels[currentChannel]
         if (channel) {
@@ -54,17 +54,17 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
   return (
     <ProfileContainer>
       <ScrollView>
-        <DiscoverProfile userId={selectedUser.user_id} hideUserTitle />
+        <DiscoverProfile userId={conversationUser.id} hideUserTitle />
       </ScrollView>
       <ProfileInputContainer>
         <InputChat
           onSend={async (message: string) => {
-            if (!selectedUser) {
+            if (!conversationUser) {
               return
             }
             await handleSend(message)
             await mutatePushNotificationNewMessage({
-              user_id: selectedUser.user_id,
+              user_id: conversationUser.id,
             })
           }}
           manualKeyboard
