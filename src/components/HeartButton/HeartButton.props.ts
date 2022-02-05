@@ -1,6 +1,6 @@
 import { TouchableOpacityProps } from 'react-native'
 
 export type HeartButtonProps = TouchableOpacityProps & {
-  userId: string,
+  userId: string
   onPressed?: () => void
 }

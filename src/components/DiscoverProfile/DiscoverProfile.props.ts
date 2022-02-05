@@ -1,4 +1,4 @@
-import { TUser } from "../../fetchers/users.types";
+import { TUser } from '../../fetchers/users.types'
 
 export interface DiscoverProfileProps {
   user: TUser

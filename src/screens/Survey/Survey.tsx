@@ -26,7 +26,7 @@ import {
   SurveyTitle,
 } from './Survey.styled'
 import { theme } from '../../theme'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { SCREEN_WIDTH } from '../../constants/layout'
 
 const SurveyScreen = ({ navigation }: SurveyProps) => {
   const queryClient = useQueryClient()
