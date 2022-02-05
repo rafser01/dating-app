@@ -35,7 +35,7 @@ export const AccountModalCloseIcon = styled(IconButton).attrs({
   align-self: flex-end;
 `
 export const AccountModalBody = styled.View`
-  padding: 0 0 0 20px;
+  padding: 0 20px 0 20px;
 `
 export const AccountModalSubHeader = styled(Text).attrs(() => ({
   size: 16,

@@ -11,15 +11,17 @@ import {
 } from './DeleteAccountModal.styled'
 import RemoveAccount from '../../assets/images/delete-account-image.png'
 import Button from '../Button'
+import { TouchableOpacity, Text } from 'react-native'
 
 const DeleteAccountModal = ({
   visible,
   onCloseModal,
+  onDelete,
 }: DeleteAccountModalProps) => {
   return (
     <DeleteAccountModalContent
       visible={visible}
-      onDismiss={() => onCloseModal(false)}
+      onDismiss={() => onCloseModal()}
       contentContainerStyle={{
         shadowColor: 'transparent',
       }}>
@@ -32,9 +34,14 @@ const DeleteAccountModal = ({
           Deleting your account will permanently erase convos with your matches.
         </DeleteAccountParagraph>
         <DeleteAccountModalButtonContainer>
-          <Button onPress={() => onCloseModal(true)}>Confirm delete</Button>
+          <Button onPress={() => onDelete()}>Confirm delete</Button>
         </DeleteAccountModalButtonContainer>
       </DeleteAccountModalContentContainer>
+      <TouchableOpacity
+        onPress={() => onCloseModal()}
+        style={{ alignSelf: 'center', marginTop: 70 }}>
+        <Text style={{ fontWeight: 'bold', marginTop: 10 }}>Cancel</Text>
+      </TouchableOpacity>
     </DeleteAccountModalContent>
   )
 }

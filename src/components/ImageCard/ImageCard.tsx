@@ -61,7 +61,7 @@ const ImageCard = ({
           }
           await storage.remove('removed-image')
         }
-        setCanAddNewImage(false)
+        setCanAddNewImage && setCanAddNewImage(false)
       }
     }
   }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { FlatList, View } from 'react-native'
+import { FlatList, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useMutation } from 'react-query'
 import { useQueryClient } from 'react-query'
@@ -25,6 +25,8 @@ import {
   SurveySubtitle,
   SurveyTitle,
 } from './Survey.styled'
+import { theme } from '../../theme'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 
 const SurveyScreen = ({ navigation }: SurveyProps) => {
   const queryClient = useQueryClient()
@@ -32,6 +34,7 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
   const { logout } = useAuthContext()
   const { clearSendbirdContext } = useSendbirdContext()
   const [surveyList, setSurveyList] = useState<SurveyCheckbox[]>(SURVEY_LIST)
+  const [other, setOther] = useState<string>('')
 
   const { mutate: mutateDeleteAccount } = useMutation(
     (reasons: string[]) => deleteUserAccount(reasons),
@@ -68,6 +71,7 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
         return ''
       })
       if (reasons.length > 0) {
+        reasons.push(other)
         await mutateDeleteAccount(reasons)
         Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DELETE_ACCOUNT_EVENT, {
           reasons,
@@ -82,7 +86,7 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
           ListHeaderComponent={
             <View>
               <SurveyTitle align="center">
-                Your account has been deleted
+                One quick question before you go
               </SurveyTitle>
               <SurveyCenterContainer>
                 <SurveyDivider />
@@ -92,13 +96,54 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
           }
           data={surveyList}
           renderItem={({ item }) => (
-            <Checkbox
-              title={item.title}
-              checked={item.checked}
-              onCheckChange={(checked) =>
-                handleCheck({ ...item, checked: checked })
-              }
-            />
+            <>
+              {item.checked && item?.title !== 'Other' && (
+                <Checkbox
+                  title={item.title}
+                  checked={item.checked}
+                  onCheckChange={(checked) =>
+                    handleCheck({ ...item, checked: checked })
+                  }
+                />
+              )}
+              {!item.checked && (
+                <Checkbox
+                  title={item.title}
+                  checked={item.checked}
+                  onCheckChange={(checked) =>
+                    handleCheck({ ...item, checked: checked })
+                  }
+                />
+              )}
+              {item.title === 'Other' && item.checked && (
+                <Checkbox
+                  title={item.title}
+                  checked={item.checked}
+                  onCheckChange={(checked) =>
+                    handleCheck({ ...item, checked: checked })
+                  }
+                />
+              )}
+              {item.title === 'Other' && item.checked && (
+                <TextInput
+                  value={other}
+                  multiline={true}
+                  textAlignVertical="auto"
+                  textAlign="left"
+                  onChangeText={setOther}
+                  style={{
+                    paddingTop: 20,
+                    paddingHorizontal: 10,
+                    borderColor: '#717171',
+                    borderWidth: 1,
+                    borderRadius: 10,
+                    height: 60,
+                    width: SCREEN_WIDTH * 0.75,
+                  }}
+                  selectionColor={theme.colors.primary}
+                />
+              )}
+            </>
           )}
           keyExtractor={(item) => item.id}
         />

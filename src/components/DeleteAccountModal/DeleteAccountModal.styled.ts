@@ -14,11 +14,13 @@ export const DeleteAccountModalContent = styled(Modal)`
   justify-content: flex-start;
   background: white;
   border-radius: 15px;
+  min-height: 480px;
+  max-height: 500px;
   margin: ${MARGIN_Y_MODAL}px ${MARGIN_X_MODAL}px;
 `
 
 export const DeleteAccountImageContainer = styled(View)`
-  margin-top: 20px;
+  margin-top: 25px;
   align-items: center;
 `
 
@@ -43,4 +45,5 @@ export const DeleteAccountParagraph = styled(Text)`
   font-size: 16px;
   color: ${({ theme }) => theme.colors.bold};
   font-family: ${typography.system};
+  padding-right: 20px;
 `

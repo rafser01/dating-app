@@ -30,6 +30,8 @@ import { useRouteContext } from '../../contexts/route'
 import { useSendbirdContext } from '../../contexts/senbird'
 import messageHandler from '../../utils/message-handler'
 import { ScrollView } from 'react-native-gesture-handler'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { SCREEN_HEIGHT } from '../../constants/layout'
 
 const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
   const queryClient = useQueryClient()
@@ -71,196 +73,201 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
   }, !!user)
 
   return (
-    <AccountModalContent
-      animationType="slide"
-      visible={visible}
-      onDismiss={onRequestClose}
-      transparent={false}>
-      <ScrollView>
-        <AccountModalContainer>
-          <AccountModalHeader>
-            <AccountModalTitle>Account</AccountModalTitle>
-            <AccountModalCloseIcon onPress={onRequestClose} />
-          </AccountModalHeader>
-          <AccountModalBody>
-            <AccountModalSubHeader>Phone</AccountModalSubHeader>
-            <Divider />
-            <AccountModalText color="disabled">
-              {user &&
-                normalizePhone(
-                  user.mobile_number.slice(user.mobile_number.length - 10)
-                )}
-            </AccountModalText>
-            <Divider />
-            <AccountModalSubHeader>Email</AccountModalSubHeader>
-            <Divider />
-            <AccountModalText color="disabled">
-              {user && user.email}
-            </AccountModalText>
-            <AccountModalSubHeader tall={true}>
-              Notifications
-            </AccountModalSubHeader>
-            <Divider />
-            <List.Section>
-              <List.Accordion
-                title="Push Notifications"
-                style={{ paddingLeft: 0, backgroundColor: 'white' }}>
-                <List.Item
-                  title="New messages"
-                  right={() => (
-                    <Switch
-                      thumbColor={
-                        enablePushNewMessage ? theme.colors.primary : '#B4B4B4'
-                      }
-                      trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                      style={{ marginRight: 20 }}
-                      onValueChange={async (value: boolean) => {
-                        await mutateUpdateUserProfile({
-                          push_enabled_new_messages: value,
-                        })
-                        setEnablePushNewMessage(value)
-                      }}
-                      value={enablePushNewMessage}
-                    />
+    <SafeAreaView>
+      <AccountModalContent
+        animationType="slide"
+        visible={visible}
+        onDismiss={onRequestClose}
+        transparent={false}>
+        <ScrollView>
+          <AccountModalContainer style={{ marginTop: SCREEN_HEIGHT * 0.05 }}>
+            <AccountModalHeader>
+              <AccountModalTitle>Account</AccountModalTitle>
+              <AccountModalCloseIcon onPress={onRequestClose} />
+            </AccountModalHeader>
+            <AccountModalBody style={{ justifyContent: 'center' }}>
+              <AccountModalSubHeader>Phone & Email</AccountModalSubHeader>
+              <Divider />
+              <AccountModalText>
+                {user &&
+                  normalizePhone(
+                    user.mobile_number.slice(user.mobile_number.length - 10)
                   )}
-                />
-                <List.Item
-                  title="New matches"
-                  right={() => (
-                    <Switch
-                      thumbColor={
-                        enablePushNewMatch ? theme.colors.primary : '#B4B4B4'
-                      }
-                      trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                      style={{ marginRight: 20 }}
-                      onValueChange={async (value: boolean) => {
-                        await mutateUpdateUserProfile({
-                          push_enabled_new_matches: value,
-                        })
-                        setEnablePushNewMatch(value)
-                      }}
-                      value={enablePushNewMatch}
-                    />
-                  )}
-                />
-                <List.Item
-                  title="New likes"
-                  right={() => (
-                    <Switch
-                      thumbColor={
-                        enablePushNewLike ? theme.colors.primary : '#B4B4B4'
-                      }
-                      trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                      style={{ marginRight: 20 }}
-                      onValueChange={async (value: boolean) => {
-                        await mutateUpdateUserProfile({
-                          push_enabled_new_likes: value,
-                        })
-                        setEnablePushNewLike(value)
-                      }}
-                      value={enablePushNewLike}
-                    />
-                  )}
-                />
-              </List.Accordion>
+              </AccountModalText>
+              <Divider />
+              <AccountModalText>{user && user.email}</AccountModalText>
+              <Divider />
+              <AccountModalSubHeader tall={true}>
+                Notifications
+              </AccountModalSubHeader>
+              <Divider />
+              <List.Section style={{ marginLeft: -5 }}>
+                <List.Accordion
+                  title="Push Notifications"
+                  style={{ paddingHorizontal: 0, backgroundColor: 'white' }}>
+                  <List.Item
+                    title="New messages"
+                    right={() => (
+                      <Switch
+                        thumbColor={
+                          enablePushNewMessage
+                            ? theme.colors.primary
+                            : '#B4B4B4'
+                        }
+                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                        style={{ marginRight: 20 }}
+                        onValueChange={async (value: boolean) => {
+                          await mutateUpdateUserProfile({
+                            push_enabled_new_messages: value,
+                          })
+                          setEnablePushNewMessage(value)
+                        }}
+                        value={enablePushNewMessage}
+                      />
+                    )}
+                  />
+                  <List.Item
+                    title="New matches"
+                    right={() => (
+                      <Switch
+                        thumbColor={
+                          enablePushNewMatch ? theme.colors.primary : '#B4B4B4'
+                        }
+                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                        style={{ marginRight: 20 }}
+                        onValueChange={async (value: boolean) => {
+                          await mutateUpdateUserProfile({
+                            push_enabled_new_matches: value,
+                          })
+                          setEnablePushNewMatch(value)
+                        }}
+                        value={enablePushNewMatch}
+                      />
+                    )}
+                  />
+                  <List.Item
+                    title="New likes"
+                    right={() => (
+                      <Switch
+                        thumbColor={
+                          enablePushNewLike ? theme.colors.primary : '#B4B4B4'
+                        }
+                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                        style={{ marginRight: 20 }}
+                        onValueChange={async (value: boolean) => {
+                          await mutateUpdateUserProfile({
+                            push_enabled_new_likes: value,
+                          })
+                          setEnablePushNewLike(value)
+                        }}
+                        value={enablePushNewLike}
+                      />
+                    )}
+                  />
+                </List.Accordion>
 
-              <List.Accordion
-                title="Email"
-                style={{ paddingLeft: 0, backgroundColor: 'white' }}>
-                <List.Item
-                  title="New messages"
-                  right={() => (
-                    <Switch
-                      thumbColor={
-                        enableEmailNewMessage ? theme.colors.primary : '#B4B4B4'
-                      }
-                      trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                      style={{ marginRight: 20 }}
-                      onValueChange={async (value: boolean) => {
-                        await mutateUpdateUserProfile({
-                          email_enabled_new_messages: value,
-                        })
-                        setEnableEmailNewMessage(value)
-                      }}
-                      value={enableEmailNewMessage}
-                    />
-                  )}
-                />
-                <List.Item
-                  title="New matches"
-                  right={() => (
-                    <Switch
-                      thumbColor={
-                        enableEmailNewMatch ? theme.colors.primary : '#B4B4B4'
-                      }
-                      trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                      style={{ marginRight: 20 }}
-                      onValueChange={async (value: boolean) => {
-                        await mutateUpdateUserProfile({
-                          email_enabled_new_matches: value,
-                        })
-                        setEnableEmailNewMatch(value)
-                      }}
-                      value={enableEmailNewMatch}
-                    />
-                  )}
-                />
-                <List.Item
-                  title="New likes"
-                  right={() => (
-                    <Switch
-                      thumbColor={
-                        enableEmailNewLike ? theme.colors.primary : '#B4B4B4'
-                      }
-                      trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                      style={{ marginRight: 20 }}
-                      onValueChange={async (value: boolean) => {
-                        await mutateUpdateUserProfile({
-                          email_enabled_new_likes: value,
-                        })
-                        setEnableEmailNewLike(value)
-                      }}
-                      value={enableEmailNewLike}
-                    />
-                  )}
-                />
-              </List.Accordion>
-            </List.Section>
-          </AccountModalBody>
-          <AccountModalLogOut>
-            <Divider />
-            <AccountModalAction
-              center={true}
-              onPress={() => {
-                logout()
-                clearSendbirdContext()
-                setCurrentUserRoute(null)
-                queryClient.clear()
-              }}>
-              <AccountModalText>Log out</AccountModalText>
-            </AccountModalAction>
-            <Divider />
-            <AccountModalRemoveContainer>
+                <List.Accordion
+                  title="Email"
+                  style={{ paddingHorizontal: 0, backgroundColor: 'white' }}>
+                  <List.Item
+                    title="New messages"
+                    right={() => (
+                      <Switch
+                        thumbColor={
+                          enableEmailNewMessage
+                            ? theme.colors.primary
+                            : '#B4B4B4'
+                        }
+                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                        style={{ marginRight: 20 }}
+                        onValueChange={async (value: boolean) => {
+                          await mutateUpdateUserProfile({
+                            email_enabled_new_messages: value,
+                          })
+                          setEnableEmailNewMessage(value)
+                        }}
+                        value={enableEmailNewMessage}
+                      />
+                    )}
+                  />
+                  <List.Item
+                    title="New matches"
+                    right={() => (
+                      <Switch
+                        thumbColor={
+                          enableEmailNewMatch ? theme.colors.primary : '#B4B4B4'
+                        }
+                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                        style={{ marginRight: 20 }}
+                        onValueChange={async (value: boolean) => {
+                          await mutateUpdateUserProfile({
+                            email_enabled_new_matches: value,
+                          })
+                          setEnableEmailNewMatch(value)
+                        }}
+                        value={enableEmailNewMatch}
+                      />
+                    )}
+                  />
+                  <List.Item
+                    title="New likes"
+                    right={() => (
+                      <Switch
+                        thumbColor={
+                          enableEmailNewLike ? theme.colors.primary : '#B4B4B4'
+                        }
+                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                        style={{ marginRight: 20 }}
+                        onValueChange={async (value: boolean) => {
+                          await mutateUpdateUserProfile({
+                            email_enabled_new_likes: value,
+                          })
+                          setEnableEmailNewLike(value)
+                        }}
+                        value={enableEmailNewLike}
+                      />
+                    )}
+                  />
+                </List.Accordion>
+              </List.Section>
+            </AccountModalBody>
+
+            <AccountModalLogOut style={{ marginTop: SCREEN_HEIGHT * 0.1 }}>
               <Divider />
               <AccountModalAction
                 center={true}
-                onPress={() => setShowDeleteModal(true)}>
-                <AccountModalText>Delete account</AccountModalText>
+                onPress={() => {
+                  logout()
+                  clearSendbirdContext()
+                  setCurrentUserRoute(null)
+                  queryClient.clear()
+                }}>
+                <AccountModalText>Log out</AccountModalText>
               </AccountModalAction>
               <Divider />
-            </AccountModalRemoveContainer>
-          </AccountModalLogOut>
-        </AccountModalContainer>
-      </ScrollView>
-      <DeleteAccountModal
-        visible={showDeleteModal}
-        onCloseModal={(redirect) => {
-          setShowDeleteModal(false)
-          if (redirect && onRequestClose) onRequestClose()
-          navigation.navigate('SURVEY_SCREEN')
-        }}
-      />
-    </AccountModalContent>
+              <AccountModalRemoveContainer>
+                <Divider />
+                <AccountModalAction
+                  center={true}
+                  onPress={() => setShowDeleteModal(true)}>
+                  <AccountModalText>Delete account</AccountModalText>
+                </AccountModalAction>
+                <Divider />
+              </AccountModalRemoveContainer>
+            </AccountModalLogOut>
+          </AccountModalContainer>
+        </ScrollView>
+        <DeleteAccountModal
+          visible={showDeleteModal}
+          onCloseModal={() => setShowDeleteModal(false)}
+          onDelete={() => {
+            setShowDeleteModal(false)
+            if (onRequestClose) onRequestClose()
+            navigation.navigate('SURVEY_SCREEN')
+          }}
+        />
+      </AccountModalContent>
+    </SafeAreaView>
   )
 }
 
