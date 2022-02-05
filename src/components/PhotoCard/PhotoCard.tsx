@@ -7,11 +7,11 @@ import { SCREEN_WIDTH } from '../../constants/layout'
 
 const IMAGE_SIZE = SCREEN_WIDTH * 0.9
 
-const PhotoCard = ({ image }: PhotoCardProps) => {
+const PhotoCard = ({ imageUrl }: PhotoCardProps) => {
   return (
     <PhotoCardContainer>
       <Image
-        url={image.url}
+        url={imageUrl}
         style={{
           width: IMAGE_SIZE,
           height: IMAGE_SIZE,

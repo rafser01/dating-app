@@ -10,6 +10,7 @@ export type TUser = {
   first_name?: null | string
   last_name?: null | string
   avatar_url?: null | string
+  images_urls?: null | string[]
   // personal
   age?: null | number
   birth_date?: null | string | Date

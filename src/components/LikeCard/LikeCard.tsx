@@ -1,8 +1,5 @@
 import React from 'react'
-import { useQuery } from 'react-query'
 
-import { getUserImages } from '../../fetchers/user_images'
-import { TUserImage } from '../../fetchers/user_images.types'
 import Image from '../Image'
 import { LikeCardProps } from './LikeCard.props'
 import {
@@ -13,22 +10,15 @@ import {
 } from './LikeCard.styled'
 
 const LikeCard = ({ user, onPressed, disabled }: LikeCardProps) => {
-  const { data: userImagesData } = useQuery<TUserImage[], Error>(
-    ['UserImages', user.id],
-    () => getUserImages(user.id)
-  )
-
-  const userImage = userImagesData ? userImagesData[0] : undefined
-
   return (
     <LikeCardContainer onPress={onPressed} disabled={disabled}>
       <LikeCardNameContainer>
         <LikeCardName>{user && user.first_name}</LikeCardName>
       </LikeCardNameContainer>
-      <LikeCardImageContainer haveImage={!!userImage}>
-        {userImage && (
+      <LikeCardImageContainer haveImage={!!user.avatar_url}>
+        {user.avatar_url && (
           <Image
-            url={userImage.url}
+            url={user.avatar_url}
             style={{
               resizeMode: 'cover',
               height: '100%',

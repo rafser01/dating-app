@@ -54,7 +54,7 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
   return (
     <ProfileContainer>
       <ScrollView>
-        <DiscoverProfile userId={conversationUser.id} hideUserTitle />
+        <DiscoverProfile user={conversationUser} hideUserTitle />
       </ScrollView>
       <ProfileInputContainer>
         <InputChat

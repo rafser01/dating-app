@@ -257,7 +257,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
           {!loadingUserRecomendations && userRecommendation && (
             <DiscoverProfileContainer>
               <DiscoverProfile
-                userId={userRecommendation.id}
+                user={userRecommendation}
                 onPressLike={() => {
                   handleLike()
                 }}

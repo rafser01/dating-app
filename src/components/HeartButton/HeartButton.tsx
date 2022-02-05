@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { View, StyleSheet, Animated } from 'react-native'
 import {
   HeartContainer,
@@ -10,7 +10,7 @@ import RoundButton from '../RoundButton'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import { HeartButtonProps } from './HeartButton.props'
 
-const HeartButton = ({ onPressed, ...props }: HeartButtonProps) => {
+const HeartButton = ({ onPressed, userId, ...props }: HeartButtonProps) => {
   const [liked, setLiked] = useState(false)
   const [scale] = useState(new Animated.Value(0))
 
@@ -25,6 +25,10 @@ const HeartButton = ({ onPressed, ...props }: HeartButtonProps) => {
     })
     onPressed && onPressed()
   }
+
+  useEffect(() => {
+    setLiked(false)
+  }, [userId])
 
   const heartBounceButtonStyle = {
     transform: [

@@ -1,5 +1,7 @@
+import { TUser } from "../../fetchers/users.types";
+
 export interface DiscoverProfileProps {
-  userId: string
+  user: TUser
   onPressLike?: () => void
   hideUserTitle?: boolean
 }

@@ -95,7 +95,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
           {user && (
             <LikesProfileDiscoverContainer>
               <DiscoverProfile
-                userId={user.id}
+                user={user}
                 onPressLike={() => handleAction(true)}
               />
             </LikesProfileDiscoverContainer>

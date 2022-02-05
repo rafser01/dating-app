@@ -4,10 +4,8 @@ import { View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useQuery } from 'react-query'
 
-import { getMe, getUserProfile } from '../../fetchers/users'
+import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
-import { getUserImages } from '../../fetchers/user_images'
-import { TUserImage } from '../../fetchers/user_images.types'
 import { getUserQuotes } from '../../fetchers/user_quotes'
 import { TUserQuote } from '../../fetchers/user_quotes.types'
 
@@ -27,24 +25,15 @@ import {
 } from './DiscoverProfile.styled'
 
 const DiscoverProfile = ({
-  userId,
+  user,
   onPressLike,
   hideUserTitle,
 }: DiscoverProfileProps) => {
   const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
 
-  const { data: user } = useQuery<TUser, Error>(['UserProfile', userId], () =>
-    getUserProfile(userId)
-  )
-
-  const { data: userImages } = useQuery<TUserImage[], Error>(
-    ['UserImages', userId],
-    () => getUserImages(userId)
-  )
-
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
-    ['UserQuotes', userId],
-    () => getUserQuotes(userId)
+    ['UserQuotes', user.id],
+    () => getUserQuotes(user.id)
   )
   const userQuotes = userQuotesData || []
 
@@ -76,7 +65,7 @@ const DiscoverProfile = ({
           />
         )
       } else {
-        return <HeartButton onPressed={onPressLike} />
+        return <HeartButton userId={user.id} onPressed={onPressLike} />
       }
     }
     return null
@@ -88,9 +77,9 @@ const DiscoverProfile = ({
         <DiscoverProfileUserName>{user.first_name}</DiscoverProfileUserName>
       )}
       {/* pic 1 */}
-      {user && userImages && userImages[0] && (
+      {user && user.images_urls && user.images_urls[0] && (
         <View>
-          <PhotoCard image={userImages[0]} />
+          <PhotoCard imageUrl={user.images_urls[0]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}
@@ -112,9 +101,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 2 */}
-      {user && userImages && userImages[1] && (
+      {user && user.images_urls && user.images_urls[1] && (
         <View>
-          <PhotoCard image={userImages[1]} />
+          <PhotoCard imageUrl={user.images_urls[1]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}
@@ -156,9 +145,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 3 */}
-      {user && userImages && userImages[2] && (
+      {user && user.images_urls && user.images_urls[2] && (
         <View>
-          <PhotoCard image={userImages[2]} />
+          <PhotoCard imageUrl={user.images_urls[2]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}
@@ -168,9 +157,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 4 */}
-      {user && userImages && userImages[3] && (
+      {user && user.images_urls && user.images_urls[3] && (
         <View>
-          <PhotoCard image={userImages[3]} />
+          <PhotoCard imageUrl={user.images_urls[3]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}
@@ -193,9 +182,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 5 */}
-      {user && userImages && userImages[4] && (
+      {user && user.images_urls && user.images_urls[4] && (
         <View>
-          <PhotoCard image={userImages[4]} />
+          <PhotoCard imageUrl={user.images_urls[4]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}
@@ -218,9 +207,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 6 */}
-      {user && userImages && userImages[5] && (
+      {user && user.images_urls && user.images_urls[5] && (
         <View>
-          <PhotoCard image={userImages[5]} />
+          <PhotoCard imageUrl={user.images_urls[5]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               {matchButton()}

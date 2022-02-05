@@ -13,7 +13,7 @@ const SettingsProfile = () => {
   return (
     <ProfileContainer>
       <ScrollView>
-        {user && <DiscoverProfile userId={user.id} hideUserTitle />}
+        {user && <DiscoverProfile user={user} hideUserTitle />}
       </ScrollView>
     </ProfileContainer>
   )

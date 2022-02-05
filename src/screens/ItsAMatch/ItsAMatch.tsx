@@ -5,8 +5,6 @@ import { useQuery } from 'react-query'
 
 import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
-import { getUserImages } from '../../fetchers/user_images'
-import { TUserImage } from '../../fetchers/user_images.types'
 import { getConversations } from '../../fetchers/conversations'
 import {
   TConversationResponse,
@@ -27,16 +25,6 @@ import {
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { matchedUser, from, channel_id } = route.params
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
-
-  const { data: userImages } = useQuery<TUserImage[], Error>(
-    ['UserImages', user?.id],
-    () => getUserImages(user?.id)
-  )
-
-  const { data: matchedUserImages } = useQuery<TUserImage[], Error>(
-    ['UserImages', matchedUser.id],
-    () => getUserImages(matchedUser.id)
-  )
 
   const { setCurrentUserChannel } = useSendbirdContext()
 
@@ -85,16 +73,12 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
       <ItsAMatchTitle>{`It's a match!`}</ItsAMatchTitle>
       <ItsAMatchText>You and {matchedUser.first_name} matched!</ItsAMatchText>
       <ItsAMatchOverlappingImageContent>
-        {(userImages || []).length > 0 &&
-          (matchedUserImages || []).length > 0 && (
-            <OverlappingImages
-              sources={[
-                (userImages || [])[0].url,
-                (matchedUserImages || [])[0].url,
-              ]}
-              size={120}
-            />
-          )}
+        {user?.avatar_url && matchedUser.avatar_url && (
+          <OverlappingImages
+            sources={[user?.avatar_url, matchedUser.avatar_url]}
+            size={120}
+          />
+        )}
       </ItsAMatchOverlappingImageContent>
       <ItsAMatchButton
         onPress={() => {
