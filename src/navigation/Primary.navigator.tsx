@@ -66,6 +66,10 @@ const Tab = createBottomTabNavigator()
 export const PrimaryNavigator = () => {
   const { currentRoute } = useRouteContext()
   const [showTab, setShowTab] = useState<boolean>(true)
+  const [totalUnread, setTotalUnread] = useState(0)
+  const [conversations, setConversations] = useState<
+    TConversation[] | undefined
+  >([])
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
   const { data: interestedUsersData } = useQuery<TUser[], Error>(
@@ -82,23 +86,24 @@ export const PrimaryNavigator = () => {
     //   refetchIntervalInBackground: true,
     // }
   )
-  const conversations = conversationsData?.data || []
-
-  const [totalUnread, setTotalUnread] = useState(0)
+  useEffect(() => {
+    conversationsData && setConversations(conversationsData?.data)
+  }, [conversationsData])
+  // const conversations = conversationsData?.data || []
 
   useEffect(() => {
-    if (conversations.length > 0) {
-      let unreadMessages = 0
+    if (conversations && conversations?.length > 0) {
       conversations.forEach(async (item: TConversation) => {
         const msgID = (item?.last_message?.message_id).toString()
         const msgReadState = await storage.getString(msgID)
-        if (msgReadState !== 'read') {
+        let unreadMessages = 0
+        if (!msgReadState) {
           unreadMessages += item?.unread_message_count || 0
+          setTotalUnread(unreadMessages)
         }
       })
-      setTotalUnread(unreadMessages)
     }
-  }, [])
+  }, [conversations])
 
   useEffect(() => {
     if (currentRoute) {

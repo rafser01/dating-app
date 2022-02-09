@@ -20,6 +20,7 @@ import Image from '../Image'
 import { storage } from '../../utils/storage'
 import { TUser } from '../../fetchers/users.types'
 import { getUserProfile } from '../../fetchers/users'
+import useInterval from '../../hooks/use-interval'
 
 const ChatItem = ({ user, onSelected }: ChatItemProps) => {
   const { data: conversationUser } = useQuery<TUser, Error>(
@@ -27,7 +28,10 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
     () => getUserProfile(user.user_id)
   )
 
-  const { data: conversationsData } = useQuery<TConversationResponse, Error>(
+  const { data: conversationsData, refetch } = useQuery<
+    TConversationResponse,
+    Error
+  >(
     ['Conversations'],
     () => getConversations()
     // {
@@ -35,13 +39,18 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
     //   refetchIntervalInBackground: true,
     // }
   )
+
   const conversations = conversationsData?.data || []
 
   const currentConversation =
     conversations && find(conversations, { channel_url: user.channel_url })
   const lastMessage = currentConversation && currentConversation.last_message
-  // const unreadMessage =
-  //   currentConversation && !!currentConversation.unread_message_count
+
+  useInterval(() => {
+    if (conversationsData?.data) {
+      refetch()
+    }
+  }, 3000)
 
   const handleSelected = () => {
     if (conversationUser) {
@@ -80,9 +89,11 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
   }
 
   const updateSetReadToStore = async (lastMessage: TMessage) => {
-    const MsgKey = lastMessage.message_id.toString()
-    await storage.setString(MsgKey, 'read')
-    setIsMessageRead(true)
+    if (!isMessageRead) {
+      const MsgKey = lastMessage.message_id.toString()
+      await storage.setString(MsgKey, 'read')
+      setIsMessageRead(true)
+    }
   }
 
   const getReadFromStore = async (lastMessage: TMessage) => {

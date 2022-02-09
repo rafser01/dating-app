@@ -17,16 +17,16 @@ import {
   MessageReportIcon,
 } from './MessageHeader.styled'
 import BackIcon from '../../../assets/icons/back.png'
-import { TConversationMember } from '../../../fetchers/conversations.types'
 import { useSendbirdContext } from '../../../contexts/senbird'
 import DotIcon from '../../../assets/icons/elipses.png'
 import messageHandler from '../../../utils/message-handler'
 import { storage } from '../../../utils/storage'
+import { TUser } from '../../../fetchers/users.types'
 
 export interface MessageHeaderProps {
   onBack: () => void
   params?: {
-    user?: TConversationMember
+    conversationUser?: TUser
   }
 }
 
@@ -35,7 +35,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const queryClient = useQueryClient()
   const { setCurrentUserChannel } = useSendbirdContext()
 
-  const user = params && params.user
+  const user = params && params.conversationUser
 
   const [userNickName, setUserNickName] = useState<string | null>()
 
@@ -45,16 +45,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
 
   const getUserNickName = async () => {
     if (user) {
-      if (user?.nickname === 'None') {
-        const channel_url = user?.channel_url
-        if (channel_url) {
-          const storeNickName =
-            channel_url && (await storage.getString(channel_url))
-          setUserNickName(storeNickName)
-        }
-      } else {
-        setUserNickName(user?.nickname)
-      }
+      setUserNickName(user?.first_name)
     }
   }
 

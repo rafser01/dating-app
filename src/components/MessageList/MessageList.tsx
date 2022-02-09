@@ -115,9 +115,9 @@ const MessageList = ({
               <Image
                 url={conversationUser.avatar_url}
                 style={{
-                  width: 45,
-                  height: 45,
-                  borderRadius: 45,
+                  width: 35,
+                  height: 35,
+                  borderRadius: 20,
                 }}
                 loaderStyle={{
                   marginLeft: 15,
