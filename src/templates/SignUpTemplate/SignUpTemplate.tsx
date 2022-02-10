@@ -18,6 +18,7 @@ import {
   SignUpTemplateTitle,
   SignUpTemplateSubText,
   SignUpTemplateCloseIcon,
+  SignUpTemplateDuIcon,
 } from './SignUpTemplate.styled'
 
 const SignUpTemplate = ({
@@ -51,7 +52,11 @@ const SignUpTemplate = ({
     <SignUpTemplateContainer>
       <SignUpTemplateKeyboard behavior="height">
         <SignUpTemplateContent>
-          {closeIcon && <SignUpTemplateCloseIcon onPress={navigation.goBack} />}
+          {closeIcon ? (
+            <SignUpTemplateCloseIcon onPress={navigation.goBack} />
+          ) : (
+            <SignUpTemplateDuIcon />
+          )}
           <SignUpTemplateView>
             <SignUpTemplateImage source={icon} resizeMode="contain" />
           </SignUpTemplateView>

@@ -7,9 +7,13 @@ import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpNameProps } from './SignUpName.props'
 import Input from '../../components/Input'
-import { SignUpPhoneNameContainer } from './SignUpName.styled'
+import {
+  SignUpPhoneNameContainer,
+  SignUpTemplateSubText,
+} from './SignUpName.styled'
 import messageHandler from '../../utils/message-handler'
 import ProgressBar from '../../components/ProgressBar'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const [name, setName] = useState('')
@@ -59,12 +63,15 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
         disabled={name.trim().length < 3}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNextPress}>
+        <SignUpTemplateSubText>
+          {`No background checks are conducted`}
+        </SignUpTemplateSubText>
         <SignUpPhoneNameContainer>
           <Input
             mt={24}
             value={name}
             onChangeText={setName}
-            style={{ flex: 1 }}
+            style={{ flex: 1, fontSize: IS_BIG_SCREEN ? 38 : 34 }}
             autoFocus
           />
         </SignUpPhoneNameContainer>

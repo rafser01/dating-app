@@ -14,8 +14,16 @@ export const SignUpTemplateContainer = styled(SafeAreaView)`
   ${() =>
     Platform.OS !== 'ios' &&
     `
-      padding-bottom: 18px;
+      padding-bottom: 10px;
     `}
+`
+
+export const SignUpTemplateDuIcon = styled(IconButton).attrs({
+  icon: '',
+  color: 'black',
+  size: 20,
+})`
+  align-self: flex-end;
 `
 
 export const SignUpTemplateCloseIcon = styled(IconButton).attrs({

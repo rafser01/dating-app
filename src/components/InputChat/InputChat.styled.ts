@@ -1,5 +1,6 @@
 import { TouchableOpacity, View } from 'react-native'
 import styled from 'styled-components'
+import { SCREEN_HEIGHT } from '../../constants/layout'
 import { typography } from '../../theme'
 import Input from '../Input/Input'
 import Text from '../Text'
@@ -10,7 +11,7 @@ export const InputChatContainer = styled(View)`
   background: white;
   flex-direction: row;
   min-height: 45px;
-  max-height: 100px;
+  max-height: ${SCREEN_HEIGHT * 0.4}px;
   justify-content: center;
   align-items: center;
   padding-horizontal: 20px;
@@ -19,6 +20,7 @@ export const InputChatContainer = styled(View)`
 export const InputChatFieldContainer = styled(View)`
   width: 85%;
 `
+
 export const InputChatField = styled(Input)`
   font-size: 15px;
   font-family: ${typography.helvetica};

@@ -51,9 +51,14 @@ const EducationModal = () => {
     if (user?.education) {
       const education = user?.education
       const educationArray = education?.split(' ')
-      const institution = educationArray?.[0]
-      const gradYear = educationArray?.[1]
-      setInstitution(institution)
+      const institution1 = educationArray?.[0]
+      const institution2 = educationArray?.[1]
+      const gradYear = educationArray?.[educationArray.length - 1]
+      if (institution2 === gradYear) {
+        setInstitution(institution1)
+      } else {
+        setInstitution(institution1 + ' ' + institution2)
+      }
       setGradYear(gradYear)
     }
   }, !!user)

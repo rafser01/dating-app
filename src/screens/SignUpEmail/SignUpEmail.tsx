@@ -15,6 +15,7 @@ import {
   SignUpTemplateSubText,
 } from './SignUpEmail.styled'
 import messageHandler from '../../utils/message-handler'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
@@ -82,9 +83,12 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
           <Text
             style={{
               position: 'absolute',
-              marginTop: '7%',
+              marginTop: '9%',
               color: '#D8D8D8',
-              fontSize: 20,
+              fontSize: 28,
+              alignContent: 'center',
+              paddingLeft: 10,
+              paddingBottom: 0,
             }}>
             email@example.com
           </Text>
@@ -95,7 +99,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
           value={email}
           onChangeText={setEmail}
           autoCapitalize="none"
-          style={{ flex: 1, fontSize: 28 }}
+          style={{ flex: 1, fontSize: IS_BIG_SCREEN ? 38 : 34 }}
           autoFocus
         />
       </SignUpEmailContainer>
