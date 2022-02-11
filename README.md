@@ -53,16 +53,46 @@ Before run a new build, you will need to change expo `version`, `buildNumber` (I
 
 ![carbon](https://user-images.githubusercontent.com/19823989/140742577-4f3b2a48-17d7-43a4-aea4-1e43834349a1.png)
 
+- Setup credentials
+
+```
+expo login
+```
+
+Use the expo credentials sent to you via slack to login and authorize your terminal for building, deploying and publishing
+
 - Android Build
 
 ```
 expo build:android
 ```
 
+Select build type: app-bundle
+
 - IOS Build
 
 ```
 expo build:ios
+```
+
+Select build type: archive
+
+This will require you to signin to the apple developer's account.
+
+For Two-factor Authentication, contact Eric to authorize your sign in with the 6-digit-code sent to him.
+
+The following credentials will be requested (appleId, ascAppId, appleTeamId) will be requested on your terminal.
+
+Check the eas.json file for the credentials (submit.production.ios{ appleId, ascAppId, appleTeamId })
+
+Once authorized, you will prompted to select with team to deploy with, select Koin Technologies LLC for both prompts.
+
+Continue till the build finishes. Once completed, download the build and upload to testflight.
+
+- OTA Deploy
+
+```
+expo publish
 ```
 
 ## Develop
