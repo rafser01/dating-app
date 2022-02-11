@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { IconButton } from 'react-native-paper'
 import { useTheme } from 'styled-components'
 import * as ImagePicker from 'expo-image-picker'
@@ -15,8 +15,7 @@ import Loader from '../Loader'
 
 import { PermissionHandler } from '../../utils/permission-handler'
 import Image from '../Image'
-import { storage } from '../../utils/storage'
-import { TUploadImageType } from '../../fetchers/user_images.types'
+import ActionSheet from 'react-native-actionsheet'
 
 const ImageCard = ({
   order,
@@ -24,8 +23,9 @@ const ImageCard = ({
   onImagePick,
   onImageRemove,
   prompt,
-  addNewImage,
-  setCanAddNewImage,
+  setAlertImagesRequirement,
+  userImages = [],
+  loadingCompleted,
 }: ImageCardProps) => {
   const theme = useTheme()
   const exists = !!image
@@ -40,44 +40,87 @@ const ImageCard = ({
         allowsEditing: true,
       })
       if (!result.cancelled && onImagePick) {
-        setLoadingPickImage(true)
-        if (!addNewImage) {
-          onImagePick({
-            id: String(order),
-            uri: result.uri,
-            orderIndex: order,
-            visible: true,
-          })
-        } else {
-          const imageToUpdate: TUploadImageType | null =
-            await storage.getObject('removed-image')
-          if (imageToUpdate) {
-            onImagePick({
-              id: String(order),
-              uri: result.uri,
-              orderIndex: imageToUpdate.orderIndex,
-              visible: true,
-            })
+        const visibleImages = userImages.filter((img) => img.visible === true)
+        const lastVisibleImage = visibleImages.pop()
+        if (lastVisibleImage) {
+          if (order - lastVisibleImage.order_index > 1) {
+            setLoadingPickImage(true)
+            if (!image) {
+              await onImagePick({
+                id: String(order),
+                uri: result.uri,
+                orderIndex: lastVisibleImage.order_index + 1,
+                visible: true,
+              })
+            } else {
+              await onImagePick({
+                id: String(order),
+                uri: result.uri,
+                orderIndex: image.orderIndex - 1,
+                visible: true,
+              })
+            }
+          } else {
+            setLoadingPickImage(true)
+            if (!image) {
+              const prevImage = userImages[order - 1]
+              if (!prevImage.visible) {
+                await onImagePick({
+                  id: String(order),
+                  uri: result.uri,
+                  orderIndex: order - 1,
+                  visible: true,
+                })
+              } else {
+                await onImagePick({
+                  id: String(order),
+                  uri: result.uri,
+                  orderIndex: order,
+                  visible: true,
+                })
+              }
+            } else {
+              await onImagePick({
+                id: String(order),
+                uri: result.uri,
+                orderIndex: image.orderIndex,
+                visible: true,
+              })
+            }
           }
-          await storage.remove('removed-image')
         }
-        setCanAddNewImage && setCanAddNewImage(false)
       }
     }
   }
-
-  useEffect(() => {
-    if (addNewImage) {
-      setLoadingPickImage(true)
-      handlePickImage()
-    }
-  }, [addNewImage])
 
   useEffect(() => {
     if (exists) {
       setLoadingPickImage(false)
     }
   }, [exists])
+
+  useEffect(() => {
+    if (loadingCompleted) {
+      setLoadingPickImage(false)
+    }
+  }, [loadingCompleted])
+
+  const handleRemoveImage = async () => {
+    if (image && image.orderIndex < 3) {
+      setAlertImagesRequirement && setAlertImagesRequirement(true)
+      showActionSheet()
+    } else {
+      onImageRemove && image && onImageRemove(image)
+    }
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const actionSheet: any = useRef()
+  const optionArray = ['Update', 'Cancel']
+
+  const showActionSheet = () => {
+    actionSheet?.current.show()
+  }
 
   return (
     <ImageCardContainer
@@ -111,7 +154,7 @@ const ImageCard = ({
               icon="close-thick"
               color={theme.colors.font}
               size={16}
-              onPress={() => onImageRemove && onImageRemove(image)}
+              onPress={handleRemoveImage}
             />
           </ImageCardRemoveIcon>
           {prompt && (
@@ -127,6 +170,24 @@ const ImageCard = ({
               </Text>
             </ImageCardPrompt>
           )}
+          <ActionSheet
+            ref={actionSheet}
+            title="Would you like to update your picture?"
+            options={optionArray}
+            cancelButtonIndex={1}
+            tintColor="#000"
+            onPress={(index) => {
+              if (index === 0) {
+                setAlertImagesRequirement && setAlertImagesRequirement(false)
+                onImageRemove && image && onImageRemove(image)
+                handlePickImage()
+                setLoadingPickImage(false)
+              } else {
+                setAlertImagesRequirement && setAlertImagesRequirement(false)
+                return
+              }
+            }}
+          />
         </>
       ) : (
         <>

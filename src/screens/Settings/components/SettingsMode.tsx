@@ -18,6 +18,7 @@ import { MatchOption } from '../../../types/api/match-option'
 import { theme } from '../../../theme'
 import messageHandler from '../../../utils/message-handler'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
+import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
 
 const SettingsModeHeader = styled.View`
   position: relative;
@@ -151,7 +152,9 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
               position: 'relative',
               alignSelf: 'center',
               alignItems: 'center',
-              // marginTop: SCREEN_HEIGHT * 0.27,
+              marginTop: IS_BIG_SCREEN
+                ? SCREEN_HEIGHT * 0.07
+                : SCREEN_HEIGHT * 0.035,
             }}>
             <SettingsModeButton
               onPress={handleDone}
