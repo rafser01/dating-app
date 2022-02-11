@@ -2,6 +2,7 @@ import React from 'react'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Location from 'expo-location'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { updateUserProfile, getMe } from '../../fetchers/users'
@@ -24,6 +25,7 @@ import { PermissionHandler } from '../../utils/permission-handler'
 import { ActivityIndicator } from 'react-native'
 import { palette } from '../../theme'
 import messageHandler from '../../utils/message-handler'
+import { AMPLITUDE_ENABLE_LOCATION } from '../../constants/amplitude'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -72,6 +74,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
             longitude: variables.lng,
           })
           setEnabledLocation(true)
+          Amplitude.setUserPropertiesAsync({ location: response.name })
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -107,6 +110,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       })
     }
     setLoading(false)
+    Amplitude.logEventAsync(AMPLITUDE_ENABLE_LOCATION)
   }
 
   const nextStep = async () => {

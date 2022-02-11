@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import { getMe, updateUserProfile } from '../../fetchers/users'
 import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
@@ -25,6 +26,7 @@ import {
 import { UploadImageType } from '../../types/upload-image'
 
 import UploadImage from '../../components/UploadImage/UploadImage'
+import { AMPLITUDE_UPLOAD_PHOTOS } from '../../constants/amplitude'
 
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const queryClient = useQueryClient()
@@ -54,6 +56,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
+        Amplitude.logEventAsync(AMPLITUDE_UPLOAD_PHOTOS)
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
         )

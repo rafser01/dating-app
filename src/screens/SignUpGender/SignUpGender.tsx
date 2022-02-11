@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation } from 'react-query'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -16,6 +17,7 @@ import {
   UserGenderStepContainerButtons,
   UserGenderStepButtonText,
 } from './SignUpGender.styled'
+import { AMPLITUDE_PICK_GENDER } from '../../constants/amplitude'
 
 const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const [disabled] = useState(false)
@@ -33,6 +35,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
+        Amplitude.setUserPropertiesAsync({ gender: selectedGender })
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_GO_TO_MASS_SCREEN'
         )
@@ -66,7 +69,12 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
         closeIcon={false}>
         <UserGenderStepContainerButtons>
           <UserGenderStepButton
-            onPress={() => setSelectedGender('MALE')}
+            onPress={() => {
+              setSelectedGender('MALE')
+              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_PICK_GENDER, {
+                gender: 'MALE',
+              })
+            }}
             touched={selectedGender === 'MALE'}>
             <UserGenderStepButtonText touched={selectedGender === 'MALE'}>
               Man
@@ -74,7 +82,12 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
           </UserGenderStepButton>
 
           <UserGenderStepButton
-            onPress={() => setSelectedGender('FEMALE')}
+            onPress={() => {
+              setSelectedGender('FEMALE')
+              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_PICK_GENDER, {
+                gender: 'FEMALE',
+              })
+            }}
             touched={selectedGender === 'FEMALE'}>
             <UserGenderStepButtonText touched={selectedGender === 'FEMALE'}>
               Woman

@@ -76,6 +76,7 @@ export type TUser = {
   //meta
   is_fake_user?: null | boolean
   created_at?: Date | string
+  preferences?: TUserPreference
 }
 
 export type TUserUpdateRequest = Omit<

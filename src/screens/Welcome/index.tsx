@@ -8,25 +8,20 @@ import {
   TouchableOpacity,
   ScrollView,
 } from 'react-native'
-import { useMutation, useQuery } from 'react-query'
+import { useMutation } from 'react-query'
 
-import { validateUserProfile, getMe } from '../../fetchers/users'
+import { validateUserProfile } from '../../fetchers/users'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import CheckIcon from '../../assets/icons/checkmark.png'
 import LandingLogo from '../../assets/icons/new-logo-purple.png'
 import * as Amplitude from 'expo-analytics-amplitude'
-import { AMPLITUDE_NEW_USER_EVENT } from '../../constants/amplitude'
+import { AMPLITUDE_AGREE_GUIDELINES } from '../../constants/amplitude'
 import messageHandler from '../../utils/message-handler'
-import {
-  TUserProfileCompletedResponse,
-  TUser,
-} from '../../fetchers/users.types'
+import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
 
 const WelcomeScreen = () => {
-  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
-
   const { setIsLoggedIn, setIsProfileCompleted } = useAuthContext()
 
   const { mutate: mutateValidateUserProfile } = useMutation(
@@ -35,8 +30,8 @@ const WelcomeScreen = () => {
       onSuccess: (response: TUserProfileCompletedResponse) => {
         setIsLoggedIn(true)
         setIsProfileCompleted(response.profile_completed)
-        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_NEW_USER_EVENT, {
-          user: authUser,
+        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_AGREE_GUIDELINES, {
+          is_porfile_completed: response.profile_completed,
         })
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any

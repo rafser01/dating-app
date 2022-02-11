@@ -28,7 +28,7 @@ import {
   ChatSendButton,
   ChatSendButtonText,
 } from './MessageList.styled'
-import { AMPLITUDE_MESSAGE_SENT_EVENT } from '../../constants/amplitude'
+import { AMPLITUDE_SEND_MESSAGE } from '../../constants/amplitude'
 
 type Props = {
   previousMessages: IMessage[]
@@ -80,9 +80,9 @@ const MessageList = ({
           GiftedChat.append(previousMessages, [newMsg])
         )
         sendMessage({ message, channelUrl: currentChannel })
-        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MESSAGE_SENT_EVENT, {
-          sender: authUser,
-          recipient: conversationUser,
+        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SEND_MESSAGE, {
+          mode: conversationUser.match_mode,
+          location: conversationUser.location,
         })
         const channel = channels[currentChannel]
         if (channel) {

@@ -17,7 +17,9 @@ export const env: Environment = {
   TARGET_NAME: __DEV__ ? 'dev' : 'production',
   SENTRY_DSN:
     'https://f6e61dcfc19c47639b87b5adbe477b00@o1132001.ingest.sentry.io/6177178',
-  AMPLITUDE_API_KEY: 'bcf8d80f418eff3b8ce7ea54498a62b7',
+  AMPLITUDE_API_KEY: __DEV__
+    ? '4299a75178a3d7b9e3607defdd3db807'
+    : 'd7f9391727fb61aa24fe2aab907bef74',
   GOOGLE_MAPS_KEY: 'AIzaSyDQOU5VVg9y7oyzSpxZvwcB3eFqk63GKjc',
 }
 

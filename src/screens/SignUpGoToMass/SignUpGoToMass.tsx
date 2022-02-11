@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation } from 'react-query'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -13,6 +14,7 @@ import {
   UserGoToMassStepContainerButtons,
   UserGoToMassStepButtonText,
 } from './SignUpGoToMass.styled'
+import { AMPLITUDE_MASS_ATTENDANCE } from '../../constants/amplitude'
 
 const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
   const [disabled] = useState(false)
@@ -37,6 +39,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
+        Amplitude.setUserPropertiesAsync({ mass_attendance: selectedGoToMass })
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_MODE_SCREEN'
         )
@@ -70,7 +73,12 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
         closeIcon={false}>
         <UserGoToMassStepContainerButtons>
           <UserGoToMassStepButton
-            onPress={() => setSelectedGoToMass('DAILY')}
+            onPress={() => {
+              setSelectedGoToMass('DAILY')
+              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
+                mass_attendance: 'DAILY',
+              })
+            }}
             touched={selectedGoToMass === 'DAILY'}>
             <UserGoToMassStepButtonText touched={selectedGoToMass === 'DAILY'}>
               Daily
@@ -78,7 +86,12 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
           </UserGoToMassStepButton>
 
           <UserGoToMassStepButton
-            onPress={() => setSelectedGoToMass('WEEKLY')}
+            onPress={() => {
+              setSelectedGoToMass('WEEKLY')
+              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
+                mass_attendance: 'WEEKLY',
+              })
+            }}
             touched={selectedGoToMass === 'WEEKLY'}>
             <UserGoToMassStepButtonText touched={selectedGoToMass === 'WEEKLY'}>
               Weekly
@@ -86,7 +99,12 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
           </UserGoToMassStepButton>
 
           <UserGoToMassStepButton
-            onPress={() => setSelectedGoToMass('MOST WEEKS')}
+            onPress={() => {
+              setSelectedGoToMass('MOST WEEKS')
+              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
+                mass_attendance: 'MOST WEEKS',
+              })
+            }}
             touched={selectedGoToMass === 'MOST WEEKS'}>
             <UserGoToMassStepButtonText
               touched={selectedGoToMass === 'MOST WEEKS'}>
@@ -95,7 +113,12 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
           </UserGoToMassStepButton>
 
           <UserGoToMassStepButton
-            onPress={() => setSelectedGoToMass('MAJOR HOLIDAYS')}
+            onPress={() => {
+              setSelectedGoToMass('MAJOR HOLIDAYS')
+              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
+                mass_attendance: 'MAJOR HOLIDAYS',
+              })
+            }}
             touched={selectedGoToMass === 'MAJOR HOLIDAYS'}>
             <UserGoToMassStepButtonText
               touched={selectedGoToMass === 'MAJOR HOLIDAYS'}>
@@ -104,7 +127,12 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
           </UserGoToMassStepButton>
 
           <UserGoToMassStepButton
-            onPress={() => setSelectedGoToMass(`I'M NOT PRACTICING`)}
+            onPress={() => {
+              setSelectedGoToMass(`I'M NOT PRACTICING`)
+              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
+                mass_attendance: `I'M NOT PRACTICING`,
+              })
+            }}
             touched={selectedGoToMass === `I'M NOT PRACTICING`}>
             <UserGoToMassStepButtonText
               touched={selectedGoToMass === `I'M NOT PRACTICING`}>
@@ -113,7 +141,12 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
           </UserGoToMassStepButton>
 
           <UserGoToMassStepButton
-            onPress={() => setSelectedGoToMass(`I'M NOT CATHOLIC`)}
+            onPress={() => {
+              setSelectedGoToMass(`I'M NOT CATHOLIC`)
+              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
+                mass_attendance: `I'M NOT CATHOLIC`,
+              })
+            }}
             touched={selectedGoToMass === `I'M NOT CATHOLIC`}>
             <UserGoToMassStepButtonText
               touched={selectedGoToMass === `I'M NOT CATHOLIC`}>

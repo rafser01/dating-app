@@ -2,6 +2,7 @@ import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation } from 'react-query'
 import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import { updateUserProfile } from '../../fetchers/users'
 import {
@@ -14,6 +15,7 @@ import messageHandler from '../../utils/message-handler'
 import SelectMode from '../../components/SelectMode'
 import { AuthParamList } from '../../navigation/Auth.navigator'
 import ProgressBar from '../../components/ProgressBar'
+import { AMPLITUDE_PICK_MODE } from '../../constants/amplitude'
 
 export interface SignUpGoToMassProps {
   navigation: NativeStackNavigationProp<AuthParamList>
@@ -34,6 +36,7 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
+        Amplitude.setUserPropertiesAsync({ mode: option })
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_PHOTOS_SCREEN'
         )
@@ -64,7 +67,12 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
         loading={loadingUpdateUserProfile}
         disabled={option === undefined}
         onNextPress={handleNext}>
-        <SelectMode onChange={setOption} />
+        <SelectMode
+          onChange={(option) => {
+            setOption(option)
+            Amplitude.logEventAsync(AMPLITUDE_PICK_MODE)
+          }}
+        />
       </SignUpTemplate>
 
       <ProgressBar progress={progress} />

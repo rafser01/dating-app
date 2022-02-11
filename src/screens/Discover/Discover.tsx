@@ -8,7 +8,9 @@ import {
 import { ScrollView } from 'react-native-gesture-handler'
 import ActionSheet from 'react-native-actionsheet'
 import { useMutation, useQuery } from 'react-query'
+import * as Amplitude from 'expo-analytics-amplitude'
 
+import { calculateMilesAway } from '../../utils/miles-away'
 import {
   getUserRecommendations,
   getMe,
@@ -51,6 +53,7 @@ import DotIcon from '../../assets/icons/elipses.png'
 import { DiscoverProps } from '.'
 import TutorialModal from '../../components/TutorialModal'
 import { SCREEN_HEIGHT } from '../../constants/layout'
+import { AMPLITUDE_PROFILE_SHOWN } from '../../constants/amplitude'
 
 // import { useNavigation } from '@react-navigation/core'
 
@@ -179,6 +182,23 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
       setRecommendations(userRecommendationsData)
     }
   }, [userRecommendationsData])
+
+  useEffect(() => {
+    if (userRecommendation) {
+      const milesAway = user
+        ? calculateMilesAway(user, userRecommendation)
+        : undefined
+      Amplitude.logEventWithPropertiesAsync(AMPLITUDE_PROFILE_SHOWN, {
+        location: userRecommendation.location,
+        mode: userRecommendation.match_mode,
+        profile_age: userRecommendation.age,
+        preference_age_range_low: userRecommendation.preferences?.min_age,
+        preference_age_range_high: userRecommendation.preferences?.max_age,
+        preference_distance: userRecommendation.preferences?.max_distance,
+        profile_miles_away: milesAway,
+      })
+    }
+  }, [userRecommendation])
 
   useOnceCall(() => {
     if (!user?.tutorial_watched) {

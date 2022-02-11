@@ -2,25 +2,20 @@ import React, { useCallback } from 'react'
 import { Keyboard } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import * as Amplitude from 'expo-analytics-amplitude'
-import { useMutation, useQuery } from 'react-query'
+import { useMutation } from 'react-query'
 
-import { pushNotificationNewMessage, getMe } from '../../fetchers/users'
-import {
-  TPushNotificationNewMessageRequest,
-  TUser,
-} from '../../fetchers/users.types'
+import { pushNotificationNewMessage } from '../../fetchers/users'
+import { TPushNotificationNewMessageRequest } from '../../fetchers/users.types'
 import DiscoverProfile from '../../components/DiscoverProfile'
 import InputChat from '../../components/InputChat'
 import { useSendbirdContext } from '../../contexts/senbird'
 import { ProfileProps } from './Profile.props'
 import { ProfileContainer, ProfileInputContainer } from './Profile.styled'
 
-import { AMPLITUDE_MESSAGE_SENT_EVENT } from '../../constants/amplitude'
+import { AMPLITUDE_SEND_MESSAGE } from '../../constants/amplitude'
 
 const ProfileScreen = ({ navigation, route }: ProfileProps) => {
   const conversationUser = route.params.conversationUser
-
-  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
 
   const { currentChannel, fetchMessages, sendMessage, channels } =
     useSendbirdContext()
@@ -34,9 +29,9 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
     async (message: string) => {
       if (currentChannel) {
         sendMessage({ message, channelUrl: currentChannel })
-        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MESSAGE_SENT_EVENT, {
-          sender: authUser,
-          recipient: conversationUser,
+        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SEND_MESSAGE, {
+          mode: conversationUser.match_mode,
+          location: conversationUser.location,
         })
         const channel = channels[currentChannel]
         if (channel) {

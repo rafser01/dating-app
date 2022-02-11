@@ -5,6 +5,7 @@ import { Alert, View } from 'react-native'
 import Slider from '@react-native-community/slider'
 import { useTheme } from 'styled-components'
 import MultiSlider, { LabelProps } from '@ptomasroos/react-native-multi-slider'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import {
@@ -30,6 +31,7 @@ import {
 import { SCREEN_WIDTH } from '../../constants/layout'
 
 import messageHandler from '../../utils/message-handler'
+import { AMPLITUDE_WIDEN_PREFERENCES } from '../../constants/amplitude'
 
 const CustomLabelModal = ({
   oneMarkerLeftPosition,
@@ -73,6 +75,9 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserPreference'])
         queryClient.invalidateQueries(['UserRecommendations'])
+        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_WIDEN_PREFERENCES, {
+          location: user?.location,
+        })
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: (err: any) => {
