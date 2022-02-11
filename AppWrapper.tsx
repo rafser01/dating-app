@@ -13,7 +13,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { useAuthContext } from './src/contexts/auth/auth.context'
 import { registerForPushNotificationsAsync } from './src/utils/push-notifications'
-import { AMPLITUDE_REFERRAL_LINK_EVENT } from './src/constants/amplitude'
 import { env } from './src/config/env'
 
 type Props = {
@@ -47,8 +46,6 @@ const AppWrapper = ({ children }: Props) => {
         Branch.subscribe(({ error }: Record<string, unknown>) => {
           if (error) {
             console.error('Error from Branch: ')
-          } else {
-            Amplitude.logEventAsync(AMPLITUDE_REFERRAL_LINK_EVENT)
           }
         })
       }

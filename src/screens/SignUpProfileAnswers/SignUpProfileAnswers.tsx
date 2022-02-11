@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import { updateUserProfile, getMe } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -17,6 +18,7 @@ import { REQUIRED_ANSWERS_QUANTITY } from '../../constants/answer'
 import messageHandler from '../../utils/message-handler'
 
 import ProgressBar from '../../components/ProgressBar'
+import { AMPLITUDE_FILL_ALL_PROMPTS } from '../../constants/amplitude'
 
 const SignUpProfileAnswersScreen = ({
   navigation,
@@ -43,6 +45,7 @@ const SignUpProfileAnswersScreen = ({
       }),
     {
       onSuccess: (response: TUser) => {
+        Amplitude.logEventAsync(AMPLITUDE_FILL_ALL_PROMPTS)
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_WELCOME_SCREEN'
         )

@@ -9,6 +9,7 @@ import {
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field'
 import { useMutation } from 'react-query'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import { createOTP, registerUserOrLogin } from '../../fetchers/auth'
 import { upsertUserPushToken } from '../../fetchers/users'
@@ -28,6 +29,11 @@ import messageHandler from '../../utils/message-handler'
 import ShieldIcon from '../../assets/icons/ShieldIcon.png'
 
 import { SignUpOTPProps } from './SignUpOTP.props'
+import {
+  AMPLITUDE_ACCOUNT_CREATED,
+  AMPLITUDE_LOGIN,
+  AMPLITUDE_VERIFY_PHONE_NUMBER,
+} from '../../constants/amplitude'
 
 const CELL_COUNT = 6
 
@@ -75,13 +81,22 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       (body: TRegisterUserOrLoginRequest) => registerUserOrLogin(body),
       {
         onSuccess: async (response: TRegisterUserOrLoginResponse) => {
+          Amplitude.logEventAsync(AMPLITUDE_VERIFY_PHONE_NUMBER)
           if (pushToken) {
             await mutateUpsertUserPushToken({ expo_push_token: pushToken })
           }
           if (response.profile_completed) {
             setIsLoggedIn(true)
             setIsProfileCompleted(response.profile_completed)
+            Amplitude.setUserIdAsync(phone)
+            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LOGIN, {
+              phone: phone,
+            })
           } else {
+            Amplitude.setUserIdAsync(phone)
+            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_ACCOUNT_CREATED, {
+              phone: phone,
+            })
             navigation.navigate(
               response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'
             )

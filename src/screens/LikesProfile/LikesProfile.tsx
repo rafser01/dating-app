@@ -2,7 +2,12 @@ import React from 'react'
 import { ScrollView } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useMutation, useQueryClient } from 'react-query'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
+import * as Amplitude from 'expo-analytics-amplitude'
+
+import { calculateMilesAway } from '../../utils/miles-away'
+import { getMe } from '../../fetchers/users'
+import { TUser } from '../../fetchers/users.types'
 
 import { upsertGrade } from '../../fetchers/grades'
 import {
@@ -22,15 +27,15 @@ import {
 } from './LikesProfile.styled'
 import messageHandler from '../../utils/message-handler'
 import {
-  AMPLITUDE_LIKE_EVENT,
-  AMPLITUDE_MATCH_EVENT,
-  AMPLITUDE_CONVERSATION_EVENT,
+  AMPLITUDE_DISLIKE,
+  AMPLITUDE_LIKE,
+  AMPLITUDE_MATCH,
 } from '../../constants/amplitude'
-import * as Amplitude from 'expo-analytics-amplitude'
 
 const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   const { user } = route.params
   const queryClient = useQueryClient()
+  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
 
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
@@ -38,21 +43,26 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       onSuccess: async (response: TUpsertGradeResponse) => {
         queryClient.invalidateQueries(['UserInterested', user?.id])
         if (response.liked) {
-          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE_EVENT, {
-            whoLiked: user,
+          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, {
+            location: user.location,
+            mode: user.match_mode,
+            preference_age_range_low: user.preferences?.min_age,
+            preference_age_range_high: user.preferences?.max_age,
+            preference_distance: user.preferences?.max_distance,
           })
           if (response.matched_user) {
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MATCH_EVENT, {
-              whoLiked: user,
-              matchedUser: response.matched_user,
+            const milesAway = authUser
+              ? calculateMilesAway(authUser, user)
+              : undefined
+            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MATCH, {
+              location: user.location,
+              profile_age: user.age,
+              mode: user.match_mode,
+              profile_miles_away: milesAway,
+              preference_age_range_low: user.preferences?.min_age,
+              preference_age_range_high: user.preferences?.max_age,
+              preference_distance: user.preferences?.max_distance,
             })
-            Amplitude.logEventWithPropertiesAsync(
-              AMPLITUDE_CONVERSATION_EVENT,
-              {
-                creator: user,
-                recipient: response.matched_user,
-              }
-            )
             navigation.navigate('ITS_A_MATCH_SCREEN', {
               channel_id: response.channel_id,
               matchedUser: response.matched_user,
@@ -60,6 +70,13 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
             })
           }
         } else {
+          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DISLIKE, {
+            location: user.location,
+            preference_age_range_low: null,
+            preference_age_range_high: null,
+            preference_distance: null,
+            mode: user.match_mode,
+          })
           navigation.goBack()
         }
       },

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { View, Platform, Alert } from 'react-native'
 
 import { useMutation } from 'react-query'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import { createOTP } from '../../fetchers/auth'
 import { TCreateOTPResponse } from '../../fetchers/auth.types'
@@ -20,6 +21,7 @@ import {
 import PhoneIcon from '../../assets/icons/PhoneIcon.png'
 import { SCREEN_HEIGHT } from '../../constants/layout'
 import ErrorModal from '../../components/ErroModal'
+import { AMPLITUDE_FILL_PHONE_NUMBER } from '../../constants/amplitude'
 
 const SignUpPhoneNumberScreen = ({
   navigation,
@@ -34,6 +36,7 @@ const SignUpPhoneNumberScreen = ({
     {
       onSuccess: (response: TCreateOTPResponse) => {
         console.log('OTP', response.otp)
+        Amplitude.setUserIdAsync(phone)
         navigation.navigate('SIGN_UP_OTP_SCREEN', {
           phone,
           requestId: response.request_id,
@@ -65,6 +68,7 @@ const SignUpPhoneNumberScreen = ({
 
   const handlePhoneChange = (text: string) => {
     setPhone(normalizePhone(text))
+    Amplitude.logEventAsync(AMPLITUDE_FILL_PHONE_NUMBER)
   }
 
   const handleNextPress = async () => {

@@ -2,6 +2,7 @@ import React from 'react'
 import { useState } from 'react'
 import { useMutation, useQuery } from 'react-query'
 import { Alert } from 'react-native'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import { getMe, updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -13,6 +14,7 @@ import {
   SignUpNotificationText,
 } from './SignUpNotification.styled'
 import messageHandler from '../../utils/message-handler'
+import { AMPLITUDE_PICK_NOTIFICATION_PREFERENCE } from '../../constants/amplitude'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
@@ -27,6 +29,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
     isLoading: loadingUpdateUserProfile,
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
     onSuccess: (response: TUser) => {
+      Amplitude.setUserPropertiesAsync({ notifications: isEnabled })
       navigation.navigate(
         response.pending_signup_step || 'SIGN_UP_WAITLIST_SCREEN'
       )
@@ -78,7 +81,18 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
                   text: 'Cancel',
                   style: 'cancel',
                 },
-                { text: 'OK', onPress: () => setIsEnabled(true) },
+                {
+                  text: 'OK',
+                  onPress: () => {
+                    Amplitude.logEventWithPropertiesAsync(
+                      AMPLITUDE_PICK_NOTIFICATION_PREFERENCE,
+                      {
+                        notifications: true,
+                      }
+                    )
+                    setIsEnabled(true)
+                  },
+                },
               ]
             )
           }}>
@@ -94,7 +108,15 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
             backgroundColor:
               isEnabled === null || isEnabled ? '#f6f6f6' : '#842BD7',
           }}
-          onPress={() => setIsEnabled(false)}>
+          onPress={() => {
+            Amplitude.logEventWithPropertiesAsync(
+              AMPLITUDE_PICK_NOTIFICATION_PREFERENCE,
+              {
+                notifications: false,
+              }
+            )
+            setIsEnabled(false)
+          }}>
           <SignUpNotificationText
             style={{
               color: isEnabled === null || isEnabled ? 'black' : 'white',

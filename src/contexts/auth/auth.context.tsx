@@ -1,10 +1,12 @@
 import React, { useEffect } from 'react'
 import { useState } from 'react'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import { AuthContextType, AuthProviderProps } from './auth.types'
 import { storage } from '../../utils/storage'
 import { TOKEN_STORAGE, IS_PROFILE_COMPLETED } from '../../constants/storage'
 import { createGenericContext } from '../../utils/create-generic-context'
+import { AMPLITUDE_LOGOUT } from '../../constants/amplitude'
 
 const [useAuthContext, AuthContextProvider] =
   createGenericContext<AuthContextType>()
@@ -30,6 +32,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     setIsLoggedIn(false)
     setIsProfileCompleted(false)
     await storage.remove(TOKEN_STORAGE)
+    Amplitude.logEventAsync(AMPLITUDE_LOGOUT)
   }
 
   return (

@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { SafeAreaView, View, TouchableOpacity, ScrollView } from 'react-native'
 import styled from 'styled-components/native'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import useOnceCall from '../../../hooks/use-one-call/use-one-call'
 import { getMe, updateUserProfile } from '../../../fetchers/users'
@@ -19,6 +20,7 @@ import { theme } from '../../../theme'
 import messageHandler from '../../../utils/message-handler'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
+import { AMPLITUDE_CHANGE_MODE } from '../../../constants/amplitude'
 
 const SettingsModeHeader = styled.View`
   position: relative;
@@ -63,6 +65,10 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
     onSuccess: () => {
       queryClient.invalidateQueries(['Me'])
+      Amplitude.logEventWithPropertiesAsync(AMPLITUDE_CHANGE_MODE, {
+        location: user?.location,
+        mode: user?.match_mode,
+      })
       onSuccess()
     },
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -2,6 +2,7 @@ import React from 'react'
 import { useState, useEffect } from 'react'
 import { Platform, View } from 'react-native'
 import { useMutation } from 'react-query'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -16,6 +17,7 @@ import { Text } from '../../components'
 import { SignUpBirthdayButton } from './SignUpBirthday.styled'
 import ProgressBar from '../../components/ProgressBar'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { AMPLITUDE_FILL_DATE_OF_BIRTH } from '../../constants/amplitude'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(true)
@@ -34,6 +36,10 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
+        Amplitude.setUserPropertiesAsync({ dob: birthdate })
+        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_FILL_DATE_OF_BIRTH, {
+          dob: birthdate,
+        })
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_GENDER_SCREEN'
         )
