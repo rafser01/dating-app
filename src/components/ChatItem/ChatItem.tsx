@@ -89,7 +89,12 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
   }
 
   const updateSetReadToStore = async (lastMessage: TMessage) => {
-    if (!isMessageRead) {
+    const isMe = lastMessage.user.user_id !== user.user_id
+    if (!isMe) {
+      const MsgKey = lastMessage.message_id.toString()
+      await storage.setString(MsgKey, 'read')
+      setIsMessageRead(true)
+    } else {
       const MsgKey = lastMessage.message_id.toString()
       await storage.setString(MsgKey, 'read')
       setIsMessageRead(true)

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { useQuery } from 'react-query'
+import { find } from 'lodash'
 
 import { getMe, getUserInterested } from '../fetchers/users'
 import { getConversations } from '../fetchers/conversations'
@@ -94,12 +95,22 @@ export const PrimaryNavigator = () => {
   useEffect(() => {
     if (conversations && conversations?.length > 0) {
       conversations.forEach(async (item: TConversation) => {
-        const msgID = (item?.last_message?.message_id).toString()
-        const msgReadState = await storage.getString(msgID)
-        let unreadMessages = 0
-        if (!msgReadState) {
-          unreadMessages += item?.unread_message_count || 0
-          setTotalUnread(unreadMessages)
+        const currentConversation =
+          conversations &&
+          find(conversations, { channel_url: item.channel_url })
+        if (
+          currentConversation &&
+          currentConversation.unread_mention_count > 0
+        ) {
+          console.log('i got here')
+          console.log('item: ', currentConversation.last_message.message)
+          const msgID = (item?.last_message?.message_id).toString()
+          const msgReadState = await storage.getString(msgID)
+          let unreadMessages = 0
+          if (!msgReadState) {
+            unreadMessages += item?.unread_message_count || 0
+            setTotalUnread(unreadMessages)
+          }
         }
       })
     }
