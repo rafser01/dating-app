@@ -26,11 +26,7 @@ import {
   LikesProfileDiscoverContainer,
 } from './LikesProfile.styled'
 import messageHandler from '../../utils/message-handler'
-import {
-  AMPLITUDE_DISLIKE,
-  AMPLITUDE_LIKE,
-  AMPLITUDE_MATCH,
-} from '../../constants/amplitude'
+import { AMPLITUDE_MATCH } from '../../constants/amplitude'
 
 const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   const { user } = route.params
@@ -43,13 +39,6 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       onSuccess: async (response: TUpsertGradeResponse) => {
         queryClient.invalidateQueries(['UserInterested', user?.id])
         if (response.liked) {
-          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, {
-            location: user.location,
-            mode: user.match_mode,
-            preference_age_range_low: user.preferences?.min_age,
-            preference_age_range_high: user.preferences?.max_age,
-            preference_distance: user.preferences?.max_distance,
-          })
           if (response.matched_user) {
             const milesAway = authUser
               ? calculateMilesAway(authUser, user)
@@ -70,13 +59,6 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
             })
           }
         } else {
-          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DISLIKE, {
-            location: user.location,
-            preference_age_range_low: null,
-            preference_age_range_high: null,
-            preference_distance: null,
-            mode: user.match_mode,
-          })
           navigation.goBack()
         }
       },

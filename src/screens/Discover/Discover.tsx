@@ -53,7 +53,11 @@ import DotIcon from '../../assets/icons/elipses.png'
 import { DiscoverProps } from '.'
 import TutorialModal from '../../components/TutorialModal'
 import { SCREEN_HEIGHT } from '../../constants/layout'
-import { AMPLITUDE_PROFILE_SHOWN } from '../../constants/amplitude'
+import {
+  AMPLITUDE_PROFILE_SHOWN,
+  AMPLITUDE_LIKE,
+  AMPLITUDE_DISLIKE,
+} from '../../constants/amplitude'
 
 // import { useNavigation } from '@react-navigation/core'
 
@@ -93,6 +97,26 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
           setCurrentCandidate(0)
           setRecommendations([])
           refetchUserRecommendations()
+        }
+        if (userRecommendation) {
+          if (response.liked) {
+            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, {
+              location: userRecommendation.location,
+              mode: userRecommendation.match_mode,
+              preference_age_range_low: userRecommendation.preferences?.min_age,
+              preference_age_range_high:
+                userRecommendation.preferences?.max_age,
+              preference_distance: userRecommendation.preferences?.max_distance,
+            })
+          } else {
+            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DISLIKE, {
+              location: userRecommendation.location,
+              preference_age_range_low: null,
+              preference_age_range_high: null,
+              preference_distance: null,
+              mode: userRecommendation.match_mode,
+            })
+          }
         }
         if (response.matched_user) {
           navigation.navigate('ITS_A_MATCH_SCREEN', {
