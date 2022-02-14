@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
 // import { BlurView } from 'expo-blur'
@@ -30,20 +30,10 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
-  const { data: interestedUsersData, refetch: refetchInterestedUsers } =
-    useQuery<TUser[], Error>(['UserInterested', user?.id], () =>
-      getUserInterested()
-    )
-
-  const [interestedUsers, setInterestedUsers] = useState<TUser[] | undefined>(
-    []
+  const { data: interestedUsersData } = useQuery<TUser[], Error>(
+    ['UserInterested', user?.id],
+    () => getUserInterested()
   )
-
-  useEffect(() => {
-    if (interestedUsersData) {
-      setInterestedUsers(interestedUsersData)
-    }
-  }, [user, interestedUsersData])
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
@@ -61,13 +51,13 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     }
   )
 
-  useEffect(() => {
-    const refetchData = navigation.addListener(
-      'focus',
-      async () => await refetchInterestedUsers()
-    )
-    return refetchData
-  }, [navigation])
+  // useEffect(() => {
+  //   const refetchData = navigation.addListener(
+  //     'focus',
+  //     async () => await refetchInterestedUsers()
+  //   )
+  //   return refetchData
+  // }, [navigation])
 
   // useEffect(() => {
   //   if (interestedUsers.length > 0 && user && user.premium) {
@@ -110,7 +100,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
         ) : (
           <ScrollView>
             <LikesCardsContainer>
-              {interestedUsers?.map((user, index) => (
+              {interestedUsersData?.map((user, index) => (
                 <LikeCard
                   user={user}
                   key={index}

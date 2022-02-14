@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useMemo } from 'react'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { useQuery } from 'react-query'
@@ -21,7 +21,6 @@ import { MatchesNavigator } from './Matches.navigator'
 import { LikesNavigator } from './Likes.navigator'
 import { useRouteContext } from '../contexts/route'
 import { SCREEN_HEIGHT } from '../constants/layout'
-import { storage } from '../utils/storage'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -66,42 +65,30 @@ const Tab = createBottomTabNavigator()
 export const PrimaryNavigator = () => {
   const { currentRoute } = useRouteContext()
   const [showTab, setShowTab] = useState<boolean>(true)
-  const [totalUnread, setTotalUnread] = useState(0)
-  const [conversations, setConversations] = useState<
-    TConversation[] | undefined
-  >([])
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
   const { data: interestedUsersData } = useQuery<TUser[], Error>(
     ['UserInterested', user?.id],
     () => getUserInterested()
   )
-  const interestedUsers = interestedUsersData || []
+  const interestedUsersCount = interestedUsersData
+    ? interestedUsersData.length
+    : 0
 
   const { data: conversationsData } = useQuery<TConversationResponse, Error>(
     ['Conversations'],
     () => getConversations()
-    // {
-    //   refetchInterval: 2000,
-    //   refetchIntervalInBackground: true,
-    // }
   )
-  useEffect(() => {
-    conversationsData && setConversations(conversationsData?.data)
-  }, [conversationsData])
-  // const conversations = conversationsData?.data || []
-
-  useEffect(() => {
+  const conversations = conversationsData ? conversationsData?.data : []
+  const unreadMessages = useMemo(() => {
     if (conversations && conversations?.length > 0) {
+      let unread = 0
       conversations.forEach(async (item: TConversation) => {
-        const msgID = (item?.last_message?.message_id).toString()
-        const msgReadState = await storage.getString(msgID)
-        let unreadMessages = 0
-        if (!msgReadState) {
-          unreadMessages += item?.unread_message_count || 0
-          setTotalUnread(unreadMessages)
-        }
+        unread += item?.unread_message_count || 0
       })
+      return unread
+    } else {
+      return 0
     }
   }, [conversations])
 
@@ -157,9 +144,9 @@ export const PrimaryNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={HeartIcon} focused={focused} size={22} />
-              {!focused && interestedUsers?.length > 0 && (
+              {!focused && interestedUsersCount > 0 && (
                 <ItemCountContainer>
-                  <ItemCountText>{interestedUsers?.length}</ItemCountText>
+                  <ItemCountText>{interestedUsersCount}</ItemCountText>
                 </ItemCountContainer>
               )}
             </Item>
@@ -175,9 +162,9 @@ export const PrimaryNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={MessagesIcon} focused={focused} size={22} />
-              {!focused && totalUnread > 0 && (
+              {!focused && unreadMessages > 0 && (
                 <ItemCountContainer>
-                  <ItemCountText>{totalUnread}</ItemCountText>
+                  <ItemCountText>{unreadMessages}</ItemCountText>
                 </ItemCountContainer>
               )}
             </Item>
