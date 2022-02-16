@@ -31,6 +31,9 @@ import { AMPLITUDE_UPLOAD_PHOTOS } from '../../constants/amplitude'
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const queryClient = useQueryClient()
   const [progress, setProgress] = useState(5)
+  const [loadingCompleted, setLoadingCompleted] = useState<boolean>(true)
+  const [alertImagesRequirement, setAlertImagesRequirement] =
+    useState<boolean>(false)
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
@@ -117,6 +120,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
             qty={PHOTOS_QUANTITY}
             required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={async (images: UploadImageType[]) => {
+              setLoadingCompleted(false)
               await mutateUploadImages(
                 images.map((image: UploadImageType) => {
                   return {
@@ -135,6 +139,8 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
               }
             }}
             userImages={userImagesData}
+            loadingCompleted={loadingCompleted}
+            setAlertImagesRequirement={setAlertImagesRequirement}
           />
         </SignUpPhotosContainer>
       </SignUpTemplate>

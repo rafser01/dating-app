@@ -40,31 +40,31 @@ const ImageCard = ({
         allowsEditing: true,
       })
       if (!result.cancelled && onImagePick) {
-        const visibleImages = userImages.filter((img) => img.visible === true)
-        const lastVisibleImage = visibleImages.pop()
+        const visibleImages = userImages?.filter((img) => img?.visible === true)
+        const lastVisibleImage = visibleImages && visibleImages.pop()
         if (lastVisibleImage) {
-          if (order - lastVisibleImage.order_index > 1) {
+          if (order - lastVisibleImage?.order_index > 1) {
             setLoadingPickImage(true)
             if (!image) {
               await onImagePick({
                 id: String(order),
                 uri: result.uri,
-                orderIndex: lastVisibleImage.order_index + 1,
+                orderIndex: lastVisibleImage?.order_index + 1,
                 visible: true,
               })
             } else {
               await onImagePick({
                 id: String(order),
                 uri: result.uri,
-                orderIndex: image.orderIndex - 1,
+                orderIndex: image?.orderIndex - 1,
                 visible: true,
               })
             }
           } else {
             setLoadingPickImage(true)
             if (!image) {
-              const prevImage = userImages[order - 1]
-              if (!prevImage.visible) {
+              const prevImage = userImages && userImages[order - 1]
+              if (!prevImage?.visible) {
                 await onImagePick({
                   id: String(order),
                   uri: result.uri,
@@ -83,11 +83,19 @@ const ImageCard = ({
               await onImagePick({
                 id: String(order),
                 uri: result.uri,
-                orderIndex: image.orderIndex,
+                orderIndex: image?.orderIndex,
                 visible: true,
               })
             }
           }
+        } else {
+          setLoadingPickImage(true)
+          await onImagePick({
+            id: String(order),
+            uri: result.uri,
+            orderIndex: order,
+            visible: true,
+          })
         }
       }
     }
@@ -106,7 +114,7 @@ const ImageCard = ({
   }, [loadingCompleted])
 
   const handleRemoveImage = async () => {
-    if (image && image.orderIndex < 3) {
+    if (image && image?.orderIndex < 3) {
       setAlertImagesRequirement && setAlertImagesRequirement(true)
       showActionSheet()
     } else {
