@@ -29,6 +29,7 @@ import {
   ChatSendButtonText,
 } from './MessageList.styled'
 import { AMPLITUDE_SEND_MESSAGE } from '../../constants/amplitude'
+import InputItem from '../InputItem'
 
 type Props = {
   previousMessages: IMessage[]
@@ -129,7 +130,7 @@ const MessageList = ({
         }}
         renderBubble={(props) => <MessageBubble {...props} />}
         renderInputToolbar={(props: GiftedChatProps) => (
-          <InputChat
+          <InputItem
             onSend={async (message: string) => {
               if (!props.user) {
                 return

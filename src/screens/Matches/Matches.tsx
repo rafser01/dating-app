@@ -20,14 +20,18 @@ import MessageIcon from '../../assets/icons/message.png'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
-  const { data: conversationsData } = useQuery<TConversationResponse, Error>(
-    ['Conversations'],
-    () => getConversations()
-    // {
-    //   refetchInterval: 2000,
-    //   refetchIntervalInBackground: true,
-    // }
-  )
+  const { data: conversationsData, refetch: refetchConversations } = useQuery<
+    TConversationResponse,
+    Error
+  >(['Conversations'], () => getConversations())
+
+  useEffect(() => {
+    const refetchData = navigation.addListener(
+      'focus',
+      async () => await refetchConversations()
+    )
+    return refetchData
+  }, [navigation])
 
   const { setCurrentUserChannel, updateSendBirdCredentials } =
     useSendbirdContext()

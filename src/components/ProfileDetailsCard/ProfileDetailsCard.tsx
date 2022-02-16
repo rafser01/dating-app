@@ -43,7 +43,7 @@ function ProfileDetailsCard({
             <ProfileDetailsIcon
               source={AgeIcon}
               resizeMode="cover"
-              style={{ width: 22, height: 22 }}
+              style={{ width: 20, height: 20 }}
             />
             <ProfileDetailsText style={{ marginLeft: 5, marginRight: 10 }}>
               {age}
@@ -57,7 +57,7 @@ function ProfileDetailsCard({
             <ProfileDetailsIcon
               source={LocationIcon}
               resizeMode="contain"
-              style={{ marginLeft: 10, marginRight: 5, width: 20, height: 20 }}
+              style={{ marginLeft: 10, marginRight: 5, width: 18, height: 18 }}
             />
             <ProfileDetailsText numberOfLines={1}>
               {location}
@@ -74,7 +74,7 @@ function ProfileDetailsCard({
             <ProfileDetailsIcon
               source={WorkIcon}
               resizeMode="contain"
-              style={{ marginRight: 10, width: 20, height: 20 }}
+              style={{ marginRight: 10, width: 18, height: 18 }}
             />
             {isMe ? (
               <ProfileDetailsText
@@ -99,7 +99,7 @@ function ProfileDetailsCard({
             <ProfileDetailsIcon
               source={EducationIcon}
               resizeMode="contain"
-              style={{ marginLeft: -7, width: 30, height: 30, marginRight: 5 }}
+              style={{ marginLeft: -7, width: 28, height: 28, marginRight: 5 }}
             />
             {isMe ? (
               <ProfileDetailsText>{education}</ProfileDetailsText>

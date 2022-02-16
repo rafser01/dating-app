@@ -23,6 +23,7 @@ import { LikesNavigator } from './Likes.navigator'
 import { useRouteContext } from '../contexts/route'
 import { SCREEN_HEIGHT } from '../constants/layout'
 import { storage } from '../utils/storage'
+import { useNavigation } from '@react-navigation/native'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -72,21 +73,28 @@ export const PrimaryNavigator = () => {
     TConversation[] | undefined
   >([])
 
+  const navigation = useNavigation()
+
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
-  const { data: interestedUsersData } = useQuery<TUser[], Error>(
-    ['UserInterested', user?.id],
-    () => getUserInterested()
-  )
+  const { data: interestedUsersData, refetch: refetchConversations } = useQuery<
+    TUser[],
+    Error
+  >(['UserInterested', user?.id], () => getUserInterested())
   const interestedUsers = interestedUsersData || []
 
   const { data: conversationsData } = useQuery<TConversationResponse, Error>(
     ['Conversations'],
     () => getConversations()
-    // {
-    //   refetchInterval: 2000,
-    //   refetchIntervalInBackground: true,
-    // }
   )
+
+  useEffect(() => {
+    const refetchData = navigation.addListener(
+      'focus',
+      async () => await refetchConversations()
+    )
+    return refetchData
+  }, [navigation])
+
   useEffect(() => {
     conversationsData && setConversations(conversationsData?.data)
   }, [conversationsData])
@@ -102,8 +110,6 @@ export const PrimaryNavigator = () => {
           currentConversation &&
           currentConversation.unread_mention_count > 0
         ) {
-          console.log('i got here')
-          console.log('item: ', currentConversation.last_message.message)
           const msgID = (item?.last_message?.message_id).toString()
           const msgReadState = await storage.getString(msgID)
           let unreadMessages = 0

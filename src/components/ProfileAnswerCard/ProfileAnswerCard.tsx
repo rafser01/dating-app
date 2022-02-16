@@ -34,7 +34,7 @@ function ProfileAnswerCard({
       <ProfileAnswerCardQuestion weight={answer ? 'bold' : 'normal'}>
         {question}
       </ProfileAnswerCardQuestion>
-      <ProfileAnswerCardAnswer>{answer}</ProfileAnswerCardAnswer>
+      <ProfileAnswerCardAnswer weight="bold">{answer}</ProfileAnswerCardAnswer>
       {loading && (
         <ProfileAnswerCardLoader>
           <Loader />

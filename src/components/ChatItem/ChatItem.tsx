@@ -31,14 +31,7 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
   const { data: conversationsData, refetch } = useQuery<
     TConversationResponse,
     Error
-  >(
-    ['Conversations'],
-    () => getConversations()
-    // {
-    //   refetchInterval: 2000,
-    //   refetchIntervalInBackground: true,
-    // }
-  )
+  >(['Conversations'], () => getConversations())
 
   const conversations = conversationsData?.data || []
 

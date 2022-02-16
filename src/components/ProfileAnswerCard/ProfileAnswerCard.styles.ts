@@ -5,7 +5,7 @@ import Text from '../Text'
 
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
 const QUESTION_FONT_SIZE = SCREEN_WIDTH * 0.0375
-const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0675
+const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 1.25
 const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
 
 export const ProfileAnswerCardContainer = styled.View`

@@ -6,7 +6,7 @@ import Text from '../Text'
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
 const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
 const ITEM_WIDTH = SCREEN_WIDTH * 0.8
-const INFO_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.78
+const INFO_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.60
 
 export const ProfileDetailsCardContainer = styled.View`
   border-radius: 8px;
