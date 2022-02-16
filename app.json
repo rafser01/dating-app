@@ -3,7 +3,7 @@
     "name": "Gather",
     "slug": "gather",
     "scheme": "gather",
-    "version": "2.5.1",
+    "version": "2.5.2",
     "platforms": ["ios", "android"],
     "sdkVersion": "41.0.0",
     "orientation": "portrait",
@@ -19,7 +19,7 @@
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "bundleIdentifier": "com.bauhauslabs.koin",
-      "buildNumber": "2.2.8",
+      "buildNumber": "2.3.0",
       "config": {
         "branch": {
           "apiKey": "key_live_ag5DDhbM1cEGeg0OCs8vggoltDjYliqa"
@@ -41,7 +41,7 @@
     },
     "android": {
       "package": "com.bauhauslabs.koin",
-      "versionCode": 124,
+      "versionCode": 126,
       "config": {
         "branch": {
           "apiKey": "key_live_ag5DDhbM1cEGeg0OCs8vggoltDjYliqa"

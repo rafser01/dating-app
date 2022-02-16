@@ -1,5 +1,4 @@
-import { StyleSheet } from 'react-native';
-import { SCREEN_HEIGHT } from '../../constants/layout';
+import { Platform, StyleSheet } from 'react-native';
 import { typography } from '../../theme';
 
 
@@ -31,7 +30,7 @@ const styles = StyleSheet.create({
     root: {
         justifyContent: 'center',
         alignItems: 'baseline',
-        bottom: -50
+        bottom: Platform.OS === 'ios' ? -50 : 0
     },
 });
 

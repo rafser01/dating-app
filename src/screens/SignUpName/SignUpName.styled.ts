@@ -1,3 +1,4 @@
+import { Platform } from 'react-native'
 import styled from 'styled-components/native'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
@@ -7,7 +8,7 @@ export const SignUpPhoneNameContainer = styled.View`
   flex-direction: row;
 `
 export const SignUpTemplateSubText = styled.Text`
-  margin-top: ${SCREEN_HEIGHT * 0.34}px;
+  margin-top: ${(Platform.OS === 'ios') ? SCREEN_HEIGHT * 0.34 : SCREEN_HEIGHT * 0.40}px;
   font-size: ${() => (IS_BIG_SCREEN ? 18 : 15)}px;
   padding-horizontal: 20px;
   color: gray;
