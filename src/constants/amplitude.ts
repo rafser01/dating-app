@@ -66,14 +66,15 @@ profile_miles_away
 mode
 */
 
-export const AMPLITUDE_WIDEN_PREFERENCES = 'Widen Preferences'
+export const AMPLITUDE_CONVERSATION = 'Conversation'
 /*
 location
+profile_miles_away
+mode
 */
 
-export const AMPLITUDE_MESSAGE_FLAGGED = 'Message Flagged'
+export const AMPLITUDE_WIDEN_PREFERENCES = 'Widen Preferences'
 /*
-mode
 location
 */
 

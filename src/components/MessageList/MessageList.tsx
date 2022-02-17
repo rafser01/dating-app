@@ -27,7 +27,10 @@ import {
   ChatSendButton,
   ChatSendButtonText,
 } from './MessageList.styled'
-import { AMPLITUDE_SEND_MESSAGE } from '../../constants/amplitude'
+import {
+  AMPLITUDE_SEND_MESSAGE,
+  AMPLITUDE_CONVERSATION,
+} from '../../constants/amplitude'
 import InputItem from '../InputItem'
 
 type Props = {
@@ -84,6 +87,12 @@ const MessageList = ({
           mode: conversationUser.match_mode,
           location: conversationUser.location,
         })
+        if (messages.length == 4) {
+          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_CONVERSATION, {
+            mode: conversationUser.match_mode,
+            location: conversationUser.location,
+          })
+        }
         const channel = channels[currentChannel]
         if (channel) {
           queryClient.invalidateQueries(['Conversations'])
