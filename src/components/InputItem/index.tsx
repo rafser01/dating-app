@@ -1,23 +1,14 @@
 import React from 'react'
 import { useState } from 'react'
-import {
-  KeyboardAvoidingView,
-  Platform,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { KeyboardAvoidingView, Platform, TextInput, View } from 'react-native'
 import { InputChatProps } from '../InputChat/InputChat.props'
 import {
   InputChatButton,
   InputChatButtonTitle,
-  InputChatContainer,
-  InputChatField,
-  InputChatFieldContainer,
 } from '../InputChat/InputChat.styled'
 import styles from './styles'
 
-const InputItem = ({ manualKeyboard, onSend }: InputChatProps) => {
+const InputItem = ({ onSend }: InputChatProps) => {
   const [message, setMessage] = useState<string>('')
   const handleSend = () => {
     onSend(message)

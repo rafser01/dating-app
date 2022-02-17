@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react'
+import React, { useEffect, useState } from 'react'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { useQuery } from 'react-query'
@@ -80,7 +80,7 @@ export const PrimaryNavigator = () => {
     TUser[],
     Error
   >(['UserInterested', user?.id], () => getUserInterested())
-  const interestedUsers = interestedUsersData || []
+  // const interestedUsers = interestedUsersData || []
   const interestedUsersCount = interestedUsersData
     ? interestedUsersData.length
     : 0

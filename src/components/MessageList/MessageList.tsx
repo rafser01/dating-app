@@ -17,7 +17,6 @@ import {
 } from '../../fetchers/users.types'
 import { typography } from '../../theme'
 import MessageBubble from '../../components/MessageBubble'
-import InputChat from '../../components/InputChat'
 import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
 import { useSendbirdContext } from '../../contexts/senbird'
 import formatMessages from '../../utils/format-messages'
