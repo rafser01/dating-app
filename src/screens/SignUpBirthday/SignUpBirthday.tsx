@@ -36,9 +36,9 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
-        Amplitude.setUserPropertiesAsync({ dob: birthdate })
+        Amplitude.setUserPropertiesAsync({ dob: response.birth_date })
         Amplitude.logEventWithPropertiesAsync(AMPLITUDE_FILL_DATE_OF_BIRTH, {
-          dob: birthdate,
+          dob: response.birth_date,
         })
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_GENDER_SCREEN'

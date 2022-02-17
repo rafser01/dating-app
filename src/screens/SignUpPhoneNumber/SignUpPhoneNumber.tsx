@@ -68,7 +68,9 @@ const SignUpPhoneNumberScreen = ({
 
   const handlePhoneChange = (text: string) => {
     setPhone(normalizePhone(text))
-    Amplitude.logEventAsync(AMPLITUDE_FILL_PHONE_NUMBER)
+    Amplitude.logEventWithPropertiesAsync(AMPLITUDE_FILL_PHONE_NUMBER, {
+      phone: text,
+    })
   }
 
   const handleNextPress = async () => {

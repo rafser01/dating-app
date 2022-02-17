@@ -81,7 +81,9 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       (body: TRegisterUserOrLoginRequest) => registerUserOrLogin(body),
       {
         onSuccess: async (response: TRegisterUserOrLoginResponse) => {
-          Amplitude.logEventAsync(AMPLITUDE_VERIFY_PHONE_NUMBER)
+          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_VERIFY_PHONE_NUMBER, {
+            phone,
+          })
           if (pushToken) {
             await mutateUpsertUserPushToken({ expo_push_token: pushToken })
           }
@@ -89,6 +91,23 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             setIsLoggedIn(true)
             setIsProfileCompleted(response.profile_completed)
             Amplitude.setUserIdAsync(phone)
+            Amplitude.setUserPropertiesAsync({
+              is_profile_completed: response.profile_completed,
+              dob: response.birth_date,
+              email: response.email,
+              gender: response.gender,
+              mass_attendance: response.go_to_mass,
+              location: response.location,
+              mode: response.match_mode,
+              name: response.first_name,
+              notifications:
+                response.email_enabled_new_likes ||
+                response.email_enabled_new_matches ||
+                response.email_enabled_new_messages ||
+                response.push_enabled_new_likes ||
+                response.push_enabled_new_matches ||
+                response.push_enabled_new_messages,
+            })
             Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LOGIN, {
               phone: phone,
             })
