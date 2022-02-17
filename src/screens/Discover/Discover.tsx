@@ -76,11 +76,19 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
   const {
-    data: userRecommendationsData,
     refetch: refetchUserRecommendations,
     isLoading: loadingUserRecomendations,
-  } = useQuery<TUser[], Error>(['UserRecommendations'], () =>
-    getUserRecommendations()
+  } = useQuery<TUser[], Error>(
+    ['UserRecommendations'],
+    () => getUserRecommendations(),
+    {
+      onSuccess: (userRecommendationsData: TUser[]) => {
+        setCurrentCandidate(0)
+        if (userRecommendationsData) {
+          setRecommendations(userRecommendationsData)
+        }
+      },
+    }
   )
   const userRecommendation =
     recommendations && recommendations.length > 0
@@ -91,13 +99,6 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
-        if (currentCandidate + 1 < recommendations.length) {
-          setCurrentCandidate(currentCandidate + 1)
-        } else {
-          setCurrentCandidate(0)
-          setRecommendations([])
-          refetchUserRecommendations()
-        }
         if (userRecommendation) {
           if (response.liked) {
             Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, {
@@ -174,6 +175,11 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
       recipient_user_id: userRecommendation.id,
       liked: true,
     })
+    if (currentCandidate + 1 < recommendations.length) {
+      setCurrentCandidate(currentCandidate + 1)
+    } else {
+      refetchUserRecommendations()
+    }
   }
 
   const handleDislike = async () => {
@@ -184,6 +190,11 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
       recipient_user_id: userRecommendation.id,
       liked: false,
     })
+    if (currentCandidate + 1 < recommendations.length) {
+      setCurrentCandidate(currentCandidate + 1)
+    } else {
+      refetchUserRecommendations()
+    }
   }
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -200,12 +211,6 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     }
     updateLocation()
   }, [])
-
-  useEffect(() => {
-    if (userRecommendationsData) {
-      setRecommendations(userRecommendationsData)
-    }
-  }, [userRecommendationsData])
 
   useEffect(() => {
     if (userRecommendation) {

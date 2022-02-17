@@ -1,7 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
 import { useMutation, useQuery } from 'react-query'
-import { Alert } from 'react-native'
 import * as Amplitude from 'expo-analytics-amplitude'
 
 import { getMe, updateUserProfile } from '../../fetchers/users'
@@ -15,9 +14,11 @@ import {
 } from './SignUpNotification.styled'
 import messageHandler from '../../utils/message-handler'
 import { AMPLITUDE_PICK_NOTIFICATION_PREFERENCE } from '../../constants/amplitude'
+import DisableNotificationsModal from '../../components/DisableNotificationsModal'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
+  const [showConfirmModal, setShowConfirmModal] = useState<boolean>(false)
 
   const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
     ['Me'],
@@ -30,6 +31,12 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
     onSuccess: (response: TUser) => {
       Amplitude.setUserPropertiesAsync({ notifications: isEnabled })
+      Amplitude.logEventWithPropertiesAsync(
+        AMPLITUDE_PICK_NOTIFICATION_PREFERENCE,
+        {
+          notifications: isEnabled,
+        }
+      )
       navigation.navigate(
         response.pending_signup_step || 'SIGN_UP_WAITLIST_SCREEN'
       )
@@ -40,8 +47,9 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
     },
   })
 
-  const handleNextPress = async () => {
-    if (isEnabled === null || !user) {
+  const handleNextPress = async (isEnabledValue?: boolean) => {
+    const enabled = isEnabledValue !== undefined ? isEnabledValue : isEnabled
+    if (enabled === null || !user) {
       return
     }
 
@@ -50,12 +58,12 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       : 'SIGN_UP_WAITLIST_SCREEN'
 
     await mutateUpdateUserProfile({
-      push_enabled_new_likes: isEnabled,
-      push_enabled_new_matches: isEnabled,
-      push_enabled_new_messages: isEnabled,
-      email_enabled_new_likes: isEnabled,
-      email_enabled_new_matches: isEnabled,
-      email_enabled_new_messages: isEnabled,
+      push_enabled_new_likes: enabled,
+      push_enabled_new_matches: enabled,
+      push_enabled_new_messages: enabled,
+      email_enabled_new_likes: enabled,
+      email_enabled_new_matches: enabled,
+      email_enabled_new_messages: enabled,
       pending_signup_step: nextStep,
     })
   }
@@ -66,65 +74,53 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       disabled={isEnabled === null}
       loading={loadingUser || loadingUpdateUserProfile}
       onNextPress={handleNextPress}>
-      <SignUpNotificationContainer>
-        <SignUpNotificationButton
-          style={{
-            backgroundColor:
-              isEnabled === null || !isEnabled ? '#f6f6f6' : '#842BD7',
-          }}
-          onPress={() => {
-            Alert.alert(
-              'Are you sure?',
-              'Are you sure you want to enable notifications?',
-              [
-                {
-                  text: 'Cancel',
-                  style: 'cancel',
-                },
-                {
-                  text: 'OK',
-                  onPress: () => {
-                    Amplitude.logEventWithPropertiesAsync(
-                      AMPLITUDE_PICK_NOTIFICATION_PREFERENCE,
-                      {
-                        notifications: true,
-                      }
-                    )
-                    setIsEnabled(true)
-                  },
-                },
-              ]
-            )
-          }}>
-          <SignUpNotificationText
+      <DisableNotificationsModal
+        visible={showConfirmModal}
+        onOk={() => {
+          setIsEnabled(true)
+          setShowConfirmModal(false)
+        }}
+        onClose={async (isReload) => {
+          setShowConfirmModal(false)
+          if (isReload) {
+            await handleNextPress(false)
+          }
+        }}
+      />
+      {!showConfirmModal && (
+        <SignUpNotificationContainer>
+          <SignUpNotificationButton
             style={{
-              color: isEnabled === null || !isEnabled ? 'black' : 'white',
+              backgroundColor:
+                isEnabled === null || !isEnabled ? '#f6f6f6' : '#842BD7',
+            }}
+            onPress={() => {
+              setIsEnabled(true)
             }}>
-            Enable notifications
-          </SignUpNotificationText>
-        </SignUpNotificationButton>
-        <SignUpNotificationButton
-          style={{
-            backgroundColor:
-              isEnabled === null || isEnabled ? '#f6f6f6' : '#842BD7',
-          }}
-          onPress={() => {
-            Amplitude.logEventWithPropertiesAsync(
-              AMPLITUDE_PICK_NOTIFICATION_PREFERENCE,
-              {
-                notifications: false,
-              }
-            )
-            setIsEnabled(false)
-          }}>
-          <SignUpNotificationText
+            <SignUpNotificationText
+              style={{
+                color: isEnabled === null || !isEnabled ? 'black' : 'white',
+              }}>
+              Enable notifications
+            </SignUpNotificationText>
+          </SignUpNotificationButton>
+          <SignUpNotificationButton
             style={{
-              color: isEnabled === null || isEnabled ? 'black' : 'white',
+              backgroundColor:
+                isEnabled === null || isEnabled ? '#f6f6f6' : '#842BD7',
+            }}
+            onPress={() => {
+              setShowConfirmModal(true)
             }}>
-            Disable notifications
-          </SignUpNotificationText>
-        </SignUpNotificationButton>
-      </SignUpNotificationContainer>
+            <SignUpNotificationText
+              style={{
+                color: isEnabled === null || isEnabled ? 'black' : 'white',
+              }}>
+              Disable notifications
+            </SignUpNotificationText>
+          </SignUpNotificationButton>
+        </SignUpNotificationContainer>
+      )}
     </SignUpTemplate>
   )
 }

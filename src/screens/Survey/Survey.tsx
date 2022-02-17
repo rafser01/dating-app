@@ -3,7 +3,6 @@ import { FlatList, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useMutation } from 'react-query'
 import { useQueryClient } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
 
 import { deleteUserAccount } from '../../fetchers/users'
 import Checkbox from '../../components/Checkbox'
@@ -15,7 +14,6 @@ import messageHandler from '../../utils/message-handler'
 import { useAuthContext } from '../../contexts/auth'
 import { useRouteContext } from '../../contexts/route'
 import { useSendbirdContext } from '../../contexts/senbird'
-import { AMPLITUDE_DELETE_ACCOUNT_EVENT } from '../../constants/amplitude'
 import {
   SurveyButton,
   SurveyButtonContainer,
@@ -73,9 +71,6 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
       if (reasons.length > 0) {
         reasons.push(other)
         await mutateDeleteAccount(reasons)
-        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DELETE_ACCOUNT_EVENT, {
-          reasons,
-        })
       }
     }
   }
