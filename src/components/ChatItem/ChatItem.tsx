@@ -6,7 +6,7 @@ import { find } from 'lodash'
 import { getConversations } from '../../fetchers/conversations'
 import {
   TConversationResponse,
-  TMessage,
+  // TMessage,
 } from '../../fetchers/conversations.types'
 import {
   ChatItemContainer,
@@ -29,7 +29,7 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
     () => getUserProfile(user.user_id)
   )
 
-  const { channels, currentChannel } = useSendbirdContext()
+  const { channels } = useSendbirdContext()
 
   const { data: conversationsData, refetch } = useQuery<
     TConversationResponse,
