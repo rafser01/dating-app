@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useMemo } from 'react'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { useQuery } from 'react-query'
@@ -81,6 +81,9 @@ export const PrimaryNavigator = () => {
     Error
   >(['UserInterested', user?.id], () => getUserInterested())
   const interestedUsers = interestedUsersData || []
+  const interestedUsersCount = interestedUsersData
+    ? interestedUsersData.length
+    : 0
 
   const { data: conversationsData } = useQuery<TConversationResponse, Error>(
     ['Conversations'],
@@ -101,6 +104,7 @@ export const PrimaryNavigator = () => {
   // const conversations = conversationsData?.data || []
 
   useEffect(() => {
+    const conversations = conversationsData ? conversationsData?.data : []
     if (conversations && conversations?.length > 0) {
       conversations.forEach(async (item: TConversation) => {
         const currentConversation =
@@ -108,7 +112,7 @@ export const PrimaryNavigator = () => {
           find(conversations, { channel_url: item.channel_url })
         if (
           currentConversation &&
-          currentConversation.unread_mention_count > 0
+          currentConversation.unread_message_count > 0
         ) {
           const msgID = (item?.last_message?.message_id).toString()
           const msgReadState = await storage.getString(msgID)
@@ -174,9 +178,9 @@ export const PrimaryNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={HeartIcon} focused={focused} size={22} />
-              {!focused && interestedUsers?.length > 0 && (
+              {!focused && interestedUsersCount > 0 && (
                 <ItemCountContainer>
-                  <ItemCountText>{interestedUsers?.length}</ItemCountText>
+                  <ItemCountText>{interestedUsersCount}</ItemCountText>
                 </ItemCountContainer>
               )}
             </Item>

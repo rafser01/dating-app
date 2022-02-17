@@ -107,21 +107,23 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       const collection = new SendBirdSyncManager.ChannelCollection(listQuery)
       const handler =
         new SendBirdSyncManager.ChannelCollection.CollectionHandler()
-      handler.onChannelEvent = (action, conversations) => {
-        switch (action) {
-          case 'insert':
-            conversations.map(
-              async (conversation) => await fetchMessages(conversation)
-            )
-            break
-          case 'update':
-            break
-          case 'move':
-            break
+      if (handler) {
+        handler.onChannelEvent = (action, conversations) => {
+          switch (action) {
+            case 'insert':
+              conversations.map(
+                async (conversation) => await fetchMessages(conversation)
+              )
+              break
+            case 'update':
+              break
+            case 'move':
+              break
+          }
         }
+        collection.setCollectionHandler(handler)
+        collection.fetch()
       }
-      collection.setCollectionHandler(handler)
-      collection.fetch()
     }
   }
 
