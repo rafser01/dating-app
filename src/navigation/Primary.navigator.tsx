@@ -24,6 +24,7 @@ import { useRouteContext } from '../contexts/route'
 import { SCREEN_HEIGHT } from '../constants/layout'
 import { storage } from '../utils/storage'
 import { useNavigation } from '@react-navigation/native'
+import useInterval from '../hooks/use-interval'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -69,6 +70,7 @@ export const PrimaryNavigator = () => {
   const { currentRoute } = useRouteContext()
   const [showTab, setShowTab] = useState<boolean>(true)
   const [totalUnread, setTotalUnread] = useState(0)
+  const [lastMessageID, setLastMessageID] = useState('')
   const [conversations, setConversations] = useState<
     TConversation[] | undefined
   >([])
@@ -76,19 +78,27 @@ export const PrimaryNavigator = () => {
   const navigation = useNavigation()
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
-  const { data: interestedUsersData, refetch: refetchConversations } = useQuery<
-    TUser[],
-    Error
-  >(['UserInterested', user?.id], () => getUserInterested())
+  const { data: interestedUsersData, refetch: refetchInterestedUsers } =
+    useQuery<TUser[], Error>(['UserInterested', user?.id], () =>
+      getUserInterested()
+    )
   // const interestedUsers = interestedUsersData || []
   const interestedUsersCount = interestedUsersData
     ? interestedUsersData.length
     : 0
 
-  const { data: conversationsData } = useQuery<TConversationResponse, Error>(
-    ['Conversations'],
-    () => getConversations()
-  )
+  const { data: conversationsData, refetch: refetchConversations } = useQuery<
+    TConversationResponse,
+    Error
+  >(['Conversations'], () => getConversations())
+
+  useEffect(() => {
+    const refetchData = navigation.addListener(
+      'focus',
+      async () => await refetchInterestedUsers()
+    )
+    return refetchData
+  }, [navigation])
 
   useEffect(() => {
     const refetchData = navigation.addListener(
@@ -98,33 +108,43 @@ export const PrimaryNavigator = () => {
     return refetchData
   }, [navigation])
 
+  useInterval(() => {
+    async () => await storage.getString(lastMessageID)
+  }, 3000)
+
   useEffect(() => {
     conversationsData && setConversations(conversationsData?.data)
   }, [conversationsData])
   // const conversations = conversationsData?.data || []
 
   useEffect(() => {
-    const conversations = conversationsData ? conversationsData?.data : []
+    // const conversations = conversationsData ? conversationsData?.data : []
     if (conversations && conversations?.length > 0) {
       conversations.forEach(async (item: TConversation) => {
         const currentConversation =
           conversations &&
           find(conversations, { channel_url: item.channel_url })
+        setLastMessageID((item?.last_message?.message_id).toString())
         if (
           currentConversation &&
           currentConversation.unread_message_count > 0
         ) {
-          const msgID = (item?.last_message?.message_id).toString()
-          const msgReadState = await storage.getString(msgID)
+          // const msgID = (item?.last_message?.message_id).toString()
+          // const msgReadState = await storage.getString(msgID)
           let unreadMessages = 0
-          if (!msgReadState) {
-            unreadMessages += item?.unread_message_count || 0
-            setTotalUnread(unreadMessages)
-          }
+          unreadMessages += item?.unread_message_count || 0
+          setTotalUnread(unreadMessages)
+          // if (!msgReadState) {
+          //   // console.log('i got here')
+          // }
+        } else {
+          setTotalUnread(0)
         }
       })
+    } else {
+      setTotalUnread(0)
     }
-  }, [conversations])
+  }, [conversations, conversationsData])
 
   useEffect(() => {
     if (currentRoute) {

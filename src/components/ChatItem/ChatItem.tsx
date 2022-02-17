@@ -21,12 +21,15 @@ import { storage } from '../../utils/storage'
 import { TUser } from '../../fetchers/users.types'
 import { getUserProfile } from '../../fetchers/users'
 import useInterval from '../../hooks/use-interval'
+import { useSendbirdContext } from '../../contexts/senbird'
 
 const ChatItem = ({ user, onSelected }: ChatItemProps) => {
   const { data: conversationUser } = useQuery<TUser, Error>(
     ['UserProfile', user.user_id],
     () => getUserProfile(user.user_id)
   )
+
+  const { channels, currentChannel } = useSendbirdContext()
 
   const { data: conversationsData, refetch } = useQuery<
     TConversationResponse,
@@ -48,10 +51,15 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
   const handleSelected = () => {
     if (conversationUser) {
       onSelected(conversationUser, user.channel_url)
+      const channel_url = user?.channel_url
+      const channel = channel_url && channels[channel_url]
+      if (channel) {
+        channel.markAsRead()
+      }
     }
-    if (lastMessage) {
-      updateSetReadToStore(lastMessage)
-    }
+    // if (lastMessage) {
+    //   updateSetReadToStore(lastMessage)
+    // }
   }
 
   const [isMessageRead, setIsMessageRead] = useState<boolean>(false)
@@ -61,11 +69,9 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
       if (currentConversation.unread_message_count === 0) {
         setIsMessageRead(true)
       }
-      if (currentConversation.unread_message_count > 0) {
-        //TODO: We need to update the sendbird message read fetched from server to read.
-        // console.log('unread msg count from sendbird not updated is:  ', currentConversation.unread_message_count )
-        lastMessage && getReadFromStore(lastMessage)
-      }
+      // if (currentConversation.unread_message_count > 0) {
+      //   lastMessage && getReadFromStore(lastMessage)
+      // }
       getUserNickName()
     }
   }, [currentConversation])
@@ -81,26 +87,26 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
     }
   }
 
-  const updateSetReadToStore = async (lastMessage: TMessage) => {
-    const isMe = lastMessage.user.user_id !== user.user_id
-    if (!isMe) {
-      const MsgKey = lastMessage.message_id.toString()
-      await storage.setString(MsgKey, 'read')
-      setIsMessageRead(true)
-    } else {
-      const MsgKey = lastMessage.message_id.toString()
-      await storage.setString(MsgKey, 'read')
-      setIsMessageRead(true)
-    }
-  }
+  // const updateSetReadToStore = async (lastMessage: TMessage) => {
+  //   const isMe = lastMessage.user.user_id !== user.user_id
+  //   if (!isMe) {
+  //     const MsgKey = lastMessage.message_id.toString()
+  //     await storage.setString(MsgKey, 'read')
+  //     setIsMessageRead(true)
+  //   } else {
+  //     const MsgKey = lastMessage.message_id.toString()
+  //     await storage.setString(MsgKey, 'read')
+  //     setIsMessageRead(true)
+  //   }
+  // }
 
-  const getReadFromStore = async (lastMessage: TMessage) => {
-    const MsgKey = lastMessage.message_id.toString()
-    const readState = await storage.getString(MsgKey)
-    if (readState === 'read') {
-      setIsMessageRead(true)
-    }
-  }
+  // const getReadFromStore = async (lastMessage: TMessage) => {
+  //   const MsgKey = lastMessage.message_id.toString()
+  //   const readState = await storage.getString(MsgKey)
+  //   if (readState === 'read') {
+  //     setIsMessageRead(true)
+  //   }
+  // }
 
   const [userNickName, setUserNickName] = useState<string | null>()
 
