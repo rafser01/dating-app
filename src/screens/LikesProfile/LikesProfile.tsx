@@ -37,9 +37,14 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
-        queryClient.invalidateQueries(['UserInterested', user?.id])
+        queryClient.invalidateQueries(['UserInterested', authUser?.id])
         if (response.liked) {
           if (response.matched_user) {
+            navigation.navigate('ITS_A_MATCH_SCREEN', {
+              channel_id: response.channel_id,
+              matchedUser: response.matched_user,
+              from: 'LIKES_SCREEN',
+            })
             const milesAway = authUser
               ? calculateMilesAway(authUser, user)
               : undefined
@@ -51,11 +56,6 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
               preference_age_range_low: user.preferences?.min_age,
               preference_age_range_high: user.preferences?.max_age,
               preference_distance: user.preferences?.max_distance,
-            })
-            navigation.navigate('ITS_A_MATCH_SCREEN', {
-              channel_id: response.channel_id,
-              matchedUser: response.matched_user,
-              from: 'LIKES_SCREEN',
             })
           }
         } else {

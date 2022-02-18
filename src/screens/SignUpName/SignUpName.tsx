@@ -33,6 +33,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
     {
       onSuccess: (response: TUser) => {
         Amplitude.setUserPropertiesAsync({ name })
+        Amplitude.logEventAsync(AMPLITUDE_FILL_NAME)
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_BIRTHDAY_SCREEN'
         )
@@ -75,7 +76,6 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
             value={name}
             onChangeText={(name: string) => {
               setName(name)
-              Amplitude.logEventAsync(AMPLITUDE_FILL_NAME)
             }}
             style={{ flex: 1, fontSize: IS_BIG_SCREEN ? 38 : 34 }}
             autoFocus

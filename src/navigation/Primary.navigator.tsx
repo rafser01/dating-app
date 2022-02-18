@@ -216,11 +216,11 @@ export const PrimaryNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={MessagesIcon} focused={focused} size={22} />
-              {!focused && totalUnread > 0 && (
+              {!focused && totalUnread && totalUnread > 0 ? (
                 <ItemCountContainer>
                   <ItemCountText>{totalUnread}</ItemCountText>
                 </ItemCountContainer>
-              )}
+              ) : null}
             </Item>
           ),
         }}

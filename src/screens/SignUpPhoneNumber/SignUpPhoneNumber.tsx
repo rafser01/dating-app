@@ -37,6 +37,9 @@ const SignUpPhoneNumberScreen = ({
       onSuccess: (response: TCreateOTPResponse) => {
         console.log('OTP', response.otp)
         Amplitude.setUserIdAsync(phone)
+        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_FILL_PHONE_NUMBER, {
+          phone,
+        })
         navigation.navigate('SIGN_UP_OTP_SCREEN', {
           phone,
           requestId: response.request_id,
@@ -68,7 +71,6 @@ const SignUpPhoneNumberScreen = ({
 
   const handlePhoneChange = (text: string) => {
     setPhone(normalizePhone(text))
-    Amplitude.logEventAsync(AMPLITUDE_FILL_PHONE_NUMBER)
   }
 
   const handleNextPress = async () => {
