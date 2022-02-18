@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState } from 'react'
 import { KeyboardAvoidingView, Platform, TextInput, View } from 'react-native'
+import { palette } from '../../theme'
 import { InputChatProps } from '../InputChat/InputChat.props'
 import {
   InputChatButton,
@@ -27,6 +28,7 @@ const InputItem = ({ onSend }: InputChatProps) => {
             multiline
             value={message}
             onChangeText={setMessage}
+            selectionColor={palette.accent}
           />
           <InputChatButton
             disabled={message === '' ? true : false}
