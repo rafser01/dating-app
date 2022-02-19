@@ -45,7 +45,9 @@ export const DisableNotificationsParagraph = styled(Text)`
 export const DisableNotificationsModalContentContainer = styled(View)`
   margin-left: 30px;
 `
-export const DisableNotificationsModalButtonContainer = styled(TouchableOpacity)`
+export const DisableNotificationsModalButtonContainer = styled(
+  TouchableOpacity
+)`
   margin-top: 35px;
   width: 70%;
 `
