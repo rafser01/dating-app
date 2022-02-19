@@ -22,9 +22,10 @@ import {
   SurveyDivider,
   SurveySubtitle,
   SurveyTitle,
+  SurveyText,
 } from './Survey.styled'
 import { theme } from '../../theme'
-import { SCREEN_WIDTH } from '../../constants/layout'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 
 const SurveyScreen = ({ navigation }: SurveyProps) => {
   const queryClient = useQueryClient()
@@ -33,6 +34,7 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
   const { clearSendbirdContext } = useSendbirdContext()
   const [surveyList, setSurveyList] = useState<SurveyCheckbox[]>(SURVEY_LIST)
   const [other, setOther] = useState<string>('')
+  const [changeState, setChangeState] = useState<boolean>(false)
 
   const { mutate: mutateDeleteAccount } = useMutation(
     (reasons: string[]) => deleteUserAccount(reasons),
@@ -87,12 +89,15 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
                 <SurveyDivider />
               </SurveyCenterContainer>
               <SurveySubtitle>Why did you delete Gather?</SurveySubtitle>
+              <SurveyText>You can select multiple</SurveyText>
             </View>
           }
           data={surveyList}
           renderItem={({ item }) => (
             <>
-              {item.checked && item?.title !== 'Other' && (
+              {item.checked && item.title === 'Other' && setChangeState(true)}
+              {!item.checked && item.title === 'Other' && setChangeState(false)}
+              {!changeState && item?.checked && item?.title !== 'Other' && (
                 <Checkbox
                   title={item.title}
                   checked={item.checked}
@@ -101,7 +106,7 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
                   }
                 />
               )}
-              {!item.checked && (
+              {!changeState && !item?.checked && (
                 <Checkbox
                   title={item.title}
                   checked={item.checked}
@@ -110,7 +115,7 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
                   }
                 />
               )}
-              {item.title === 'Other' && item.checked && (
+              {item?.title === 'Other' && item.checked && (
                 <Checkbox
                   title={item.title}
                   checked={item.checked}
@@ -132,7 +137,8 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
                     borderColor: '#717171',
                     borderWidth: 1,
                     borderRadius: 10,
-                    height: 60,
+                    minHeight: 100,
+                    maxHeight: SCREEN_HEIGHT * 0.25,
                     width: SCREEN_WIDTH * 0.75,
                   }}
                   selectionColor={theme.colors.primary}

@@ -31,6 +31,11 @@ export const SurveySubtitle = styled(Text)`
   font-size: 22px;
   margin-bottom: 22px;
 `
+export const SurveyText = styled(Text)`
+  font-size: 15px;
+  margin-bottom: 22px;
+  color: gray;
+`
 export const SurveyButtonContainer = styled(View)`
   margin-top: 20px;
   margin-bottom: 20px;
