@@ -6,6 +6,7 @@ import {
 export interface ProfileAnswersProps {
   quotesQuantity?: number
   showRequired?: boolean
+  isSignUp?: boolean
   answers?: TUserQuote[]
   onUserQuotesChange?: (answer: TUpsertUserQuoteRequest) => void
   onDisabled?: (isDisabled: boolean) => void

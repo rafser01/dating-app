@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Modal, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
@@ -26,6 +26,7 @@ type Props = {
   onClose: () => void
   onSuccess: (quote: TProfileAnswersQuote) => void
   answer: TProfileAnswersQuote
+  isSignUp?: boolean
 }
 
 const ProfileAnswersModal = ({
@@ -33,10 +34,15 @@ const ProfileAnswersModal = ({
   onClose,
   onSuccess,
   answer,
+  isSignUp,
 }: Props) => {
   const [showModal, setShowModal] = useState<boolean>(false)
   const [updatedAnswer, setUpdatedAnswer] =
     useState<TProfileAnswersQuote>(answer)
+
+  useEffect(() => {
+    isSignUp && setShowModal(!showModal)
+  }, [isSignUp])
   return (
     <Modal animationType="slide" transparent={false} visible={visible}>
       <SafeAreaView>

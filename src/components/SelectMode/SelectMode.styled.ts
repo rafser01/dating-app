@@ -1,4 +1,5 @@
 import styled from 'styled-components/native'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import Text from '../Text'
 
 type CheckedProps = {
@@ -9,7 +10,7 @@ export const SelectModeContainer = styled.View``
 
 export const SelectModeSubtitle = styled(Text)`
   color: #414141;
-  margin-top: -50px;
+  margin-top: ${() => (IS_BIG_SCREEN ? -50 : -10)}px;
 `
 
 export const SelectModeOptionContainer = styled.View`

@@ -20,6 +20,7 @@ const ProfileAnswers = ({
   onUserQuotesChange,
   onDisabled,
   quotesQuantity = 3,
+  isSignUp,
 }: ProfileAnswersProps) => {
   const [userAnswers, setUserAnswers] = useState<TProfileAnswersQuote[]>([])
 
@@ -71,6 +72,7 @@ const ProfileAnswers = ({
       {quotesQuantity > answers.length &&
         [...Array(quotesQuantity - answers.length).keys()].map((index) => (
           <ProfileAnswer
+            isSignUp={isSignUp}
             key={answers.length + index}
             onAddOrUpdateAnswer={handleAddOrUpdateAnswer}
             onRemoveAnswer={handleRemoveAnswer}

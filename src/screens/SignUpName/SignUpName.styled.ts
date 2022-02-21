@@ -11,6 +11,7 @@ export const SignUpTemplateSubText = styled.Text`
   margin-top: ${Platform.OS === 'ios'
     ? SCREEN_HEIGHT * 0.34
     : SCREEN_HEIGHT * 0.4}px;
+  padding-top: ${() => (IS_BIG_SCREEN ? 0 : 30)}px;
   font-size: ${() => (IS_BIG_SCREEN ? 18 : 15)}px;
   padding-horizontal: 20px;
   color: gray;

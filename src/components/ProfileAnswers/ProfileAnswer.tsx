@@ -21,6 +21,7 @@ type Props = {
   onRemoveAnswer: (answer: TProfileAnswersQuote) => void
   onAddOrUpdateAnswer: (answer: TProfileAnswersQuote) => void
   answer: TProfileAnswersQuote
+  isSignUp?: boolean
 }
 
 const ProfileAnswer = ({
@@ -28,6 +29,7 @@ const ProfileAnswer = ({
   // onRemoveAnswer,
   onAddOrUpdateAnswer,
   answer,
+  isSignUp,
 }: Props) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
@@ -125,6 +127,7 @@ const ProfileAnswer = ({
       </Pressable>
 
       <ProfileAnswersModal
+        isSignUp={isSignUp}
         visible={showModal}
         onClose={() => setShowModal(false)}
         onSuccess={onQuoteAddOrUpdate}
