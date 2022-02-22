@@ -33,6 +33,15 @@ export const DeleteAccountLandingButton = styled(TouchableOpacity)`
   background: ${({ theme }) => theme.colors.primary};
   width: ${SCREEN_WIDTH}px;
   height: 60px;
+  padding-top: 10px;
+  justify-content: center;
+  align-items: center;
+`
+
+export const DeleteAccountLandingButtonPadding = styled(View)`
+  background: ${({ theme }) => theme.colors.primary};
+  width: ${SCREEN_WIDTH}px;
+  height: 20px;
   justify-content: center;
   align-items: center;
 `

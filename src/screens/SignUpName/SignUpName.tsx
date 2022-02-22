@@ -14,7 +14,7 @@ import {
 } from './SignUpName.styled'
 import messageHandler from '../../utils/message-handler'
 import ProgressBar from '../../components/ProgressBar'
-import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import { IS_TINY_SCREEN } from '../../constants/breakpoint'
 import { AMPLITUDE_FILL_NAME } from '../../constants/amplitude'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
@@ -77,7 +77,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
             onChangeText={(name: string) => {
               setName(name)
             }}
-            style={{ flex: 1, fontSize: IS_BIG_SCREEN ? 38 : 34 }}
+            style={{ flex: 1, fontSize: !IS_TINY_SCREEN ? 38 : 34 }}
             autoFocus
           />
         </SignUpPhoneNameContainer>

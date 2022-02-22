@@ -11,8 +11,9 @@ import {
   DeleteAccountLandingSubtitle,
   DeleteAccountLandingTitle,
   DeleteAccountLandingTitleContainer,
+  DeleteAccountLandingButtonPadding,
 } from './DeleteAccountLanding.styled'
-import GroupImage from '../../assets/images/group.png'
+import GroupImage from '../../assets/images/groupImg.png'
 
 const DeleteAccountLandingScreen = () => {
   const navigation = useNavigation()
@@ -28,7 +29,7 @@ const DeleteAccountLandingScreen = () => {
           </DeleteAccountLandingSubtitle>
         </DeleteAccountLandingTitleContainer>
         <DeleteAccountLandingContentContainer>
-          <DeleteAccountLandingImage source={GroupImage} />
+          <DeleteAccountLandingImage source={GroupImage} resizeMode="contain" />
           <DeleteAccountLandingButton
             onPress={() => {
               navigation.navigate('LANDING_SCREEN')
@@ -37,6 +38,7 @@ const DeleteAccountLandingScreen = () => {
               ta ta for now!
             </DeleteAccountLandingButtonTitle>
           </DeleteAccountLandingButton>
+          <DeleteAccountLandingButtonPadding></DeleteAccountLandingButtonPadding>
         </DeleteAccountLandingContentContainer>
       </DeleteAccountLandingContainer>
     </SafeAreaView>
