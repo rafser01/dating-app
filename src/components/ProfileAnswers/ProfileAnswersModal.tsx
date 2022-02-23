@@ -100,7 +100,7 @@ const ProfileAnswersModal = ({
               defaultValue={updatedAnswer.quote}
             />
             <Text style={{ position: 'absolute', bottom: 30, right: 25 }}>
-              {ANSWER_MAX_LENGTH - answer.quote.length}
+              {ANSWER_MAX_LENGTH - updatedAnswer.quote.length}
             </Text>
           </ProfileAnswersModalBody>
         </View>
