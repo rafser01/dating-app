@@ -23,7 +23,11 @@ import { getUserProfile } from '../../fetchers/users'
 import useInterval from '../../hooks/use-interval'
 import { useSendbirdContext } from '../../contexts/senbird'
 
-const ChatItem = ({ user, onSelected }: ChatItemProps) => {
+const ChatItem = ({
+  user,
+  onSelected,
+  setLastUnreadMessages,
+}: ChatItemProps) => {
   const { data: conversationUser } = useQuery<TUser, Error>(
     ['UserProfile', user.user_id],
     () => getUserProfile(user.user_id)
@@ -42,27 +46,15 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
     conversations && find(conversations, { channel_url: user.channel_url })
   const lastMessage = currentConversation && currentConversation.last_message
 
+  const [isMessageRead, setIsMessageRead] = useState<boolean>(false)
+  const [lastMgs, setLastMgs] = useState<string[]>([])
+  // let lastMessages = []
+
   useInterval(() => {
     if (conversationsData?.data) {
       refetch()
     }
   }, 3000)
-
-  const handleSelected = () => {
-    if (conversationUser) {
-      onSelected(conversationUser, user.channel_url)
-      const channel_url = user?.channel_url
-      const channel = channel_url && channels[channel_url]
-      if (channel) {
-        channel.markAsRead()
-      }
-    }
-    // if (lastMessage) {
-    //   updateSetReadToStore(lastMessage)
-    // }
-  }
-
-  const [isMessageRead, setIsMessageRead] = useState<boolean>(false)
 
   useEffect(() => {
     if (currentConversation) {
@@ -76,26 +68,70 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
     }
   }, [currentConversation])
 
+  const handleSelected = () => {
+    if (conversationUser) {
+      onSelected(conversationUser, user.channel_url)
+      const channel_url = user?.channel_url
+      const channel = channel_url && channels[channel_url]
+      if (channel) {
+        channel.markAsRead()
+      }
+    }
+    // if (lastMessage) {
+    //   updateSetReadToStore(lastMessage)
+    // }
+    unreadCount()
+  }
+
   useEffect(() => {
     isMyMessage()
-  }, [lastMessage])
+    readState()
+  }, [lastMessage, conversationsData])
+
+  const unreadCount = async () => {
+    if (lastMessage) {
+      setIsMessageRead(true)
+      const lastMessageID = lastMessage.message_id.toString()
+      await storage.setString(lastMessageID, lastMessageID)
+      if (lastMgs) {
+        const filteredMgs = lastMgs.filter(
+          (filterID) => filterID !== lastMessageID
+        )
+        setLastMgs(filteredMgs)
+        setLastUnreadMessages(filteredMgs)
+      }
+    }
+  }
+
+  const readState = async () => {
+    if (lastMessage) {
+      const lastMessageID = lastMessage.message_id.toString()
+      const isMessageInStore = await storage.getString(lastMessageID)
+      if (!isMessageInStore) {
+        const isMyMessage = lastMessage.user.user_id !== user.user_id
+        isMyMessage && setLastMgs([...lastMgs, lastMessageID])
+      }
+    }
+  }
 
   const isMyMessage = async () => {
     if (lastMessage) {
-      const isMe = lastMessage.user.user_id !== user.user_id
-      isMe && setIsMessageRead(true)
+      if (lastMessage.user.user_id !== user.user_id) {
+        setIsMessageRead(true)
+      } else {
+        setIsMessageRead(false)
+      }
     }
   }
 
   // const updateSetReadToStore = async (lastMessage: TMessage) => {
-  //   const isMe = lastMessage.user.user_id !== user.user_id
-  //   if (!isMe) {
+  //   if (lastMessage.user.user_id !== user.user_id) {
   //     const MsgKey = lastMessage.message_id.toString()
-  //     await storage.setString(MsgKey, 'read')
+  //     await storage.setString(MsgKey, 'read-isMe')
   //     setIsMessageRead(true)
   //   } else {
   //     const MsgKey = lastMessage.message_id.toString()
-  //     await storage.setString(MsgKey, 'read')
+  //     await storage.setString(MsgKey, 'read-notMe')
   //     setIsMessageRead(true)
   //   }
   // }

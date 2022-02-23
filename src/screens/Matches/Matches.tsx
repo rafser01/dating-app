@@ -18,7 +18,7 @@ import { MatchesProps } from './Matches.props'
 import { MatchesContainer, MatchesEmptyContainer } from './Matches.styled'
 import MessageIcon from '../../assets/icons/message.png'
 
-const MatchesScreen = ({ navigation }: MatchesProps) => {
+const MatchesScreen = ({ navigation, setLastUnreadMessages }: MatchesProps) => {
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
   const { data: conversationsData, refetch: refetchConversations } = useQuery<
     TConversationResponse,
@@ -83,7 +83,11 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
           />
         </MatchesEmptyContainer>
       ) : (
-        <ChatList users={matchList} onChatPress={handleChatPress} />
+        <ChatList
+          users={matchList}
+          onChatPress={handleChatPress}
+          setLastUnreadMessages={setLastUnreadMessages}
+        />
       )}
     </MatchesContainer>
   )

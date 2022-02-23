@@ -19,9 +19,10 @@ const Stack = createStackNavigator<MatchesParamList>()
 
 interface Props {
   setShowTab: Dispatch<SetStateAction<boolean>>
+  setLastUnreadMessages: Dispatch<SetStateAction<string[]>>
 }
 
-export function MatchesNavigator({ setShowTab }: Props) {
+export function MatchesNavigator({ setShowTab, setLastUnreadMessages }: Props) {
   const route = useRoute()
   const newRoute = getFocusedRouteNameFromRoute(route)
 
@@ -42,7 +43,13 @@ export function MatchesNavigator({ setShowTab }: Props) {
     <Stack.Navigator initialRouteName="MATCHES_SCREEN" headerMode="screen">
       <Stack.Screen
         name="MATCHES_SCREEN"
-        component={MatchesScreen}
+        // component={MatchesScreen}
+        children={(props) => (
+          <MatchesScreen
+            setLastUnreadMessages={setLastUnreadMessages}
+            {...props}
+          />
+        )}
         options={{
           header: () => <TabHeader title="Matches" divider />,
         }}

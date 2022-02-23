@@ -133,7 +133,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
         onNextPress={nextStep}
         loading={loadingUser || loadingUpdateUserProfile}>
         <SignUpLocationContainer>
-          {!enabledLocation && (
+          {(!enabledLocation || from === 'auth') && (
             <SignUpLocationError>
               You&apos;ll need to enable your location in order to use Gather
             </SignUpLocationError>

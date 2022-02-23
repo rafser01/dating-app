@@ -70,6 +70,7 @@ export const PrimaryNavigator = () => {
   const { currentRoute } = useRouteContext()
   const [showTab, setShowTab] = useState<boolean>(true)
   const [totalUnread, setTotalUnread] = useState(0)
+  const [lastUnreadMessages, setLastUnreadMessages] = useState<string[]>([])
   const [lastMessageID, setLastMessageID] = useState('')
   const [conversations, setConversations] = useState<
     TConversation[] | undefined
@@ -115,36 +116,40 @@ export const PrimaryNavigator = () => {
   useEffect(() => {
     conversationsData && setConversations(conversationsData?.data)
   }, [conversationsData])
-  // const conversations = conversationsData?.data || []
 
   useEffect(() => {
-    // const conversations = conversationsData ? conversationsData?.data : []
-    if (conversations && conversations?.length > 0) {
-      conversations.forEach(async (item: TConversation) => {
-        const currentConversation =
-          conversations &&
-          find(conversations, { channel_url: item.channel_url })
-        setLastMessageID((item?.last_message?.message_id).toString())
-        if (
-          currentConversation &&
-          currentConversation.unread_message_count > 0
-        ) {
-          // const msgID = (item?.last_message?.message_id).toString()
-          // const msgReadState = await storage.getString(msgID)
-          let unreadMessages = 0
-          unreadMessages += item?.unread_message_count || 0
-          setTotalUnread(unreadMessages)
-          // if (!msgReadState) {
-          //   // console.log('i got here')
-          // }
-        } else {
-          setTotalUnread(0)
-        }
-      })
-    } else {
-      setTotalUnread(0)
-    }
-  }, [conversations, conversationsData])
+    lastUnreadMessages &&
+      console.log('last msg no: ', lastUnreadMessages.length)
+    setTotalUnread(lastUnreadMessages.length)
+  }, [lastUnreadMessages])
+
+  // useEffect(() => {
+  //   if (conversations && conversations?.length > 0) {
+  //     conversations.forEach(async (item: TConversation) => {
+  //       const currentConversation =
+  //         conversations &&
+  //         find(conversations, { channel_url: item.channel_url })
+  //       setLastMessageID((item?.last_message?.message_id).toString())
+  //       if (
+  //         currentConversation &&
+  //         currentConversation.unread_message_count > 0
+  //       ) {
+  //         // const msgID = (item?.last_message?.message_id).toString()
+  //         // const msgReadState = await storage.getString(msgID)
+  //         let unreadMessages = 0
+  //         unreadMessages += item?.unread_message_count || 0
+  //         setTotalUnread(unreadMessages)
+  //         // if (!msgReadState) {
+  //         //   // console.log('i got here')
+  //         // }
+  //       } else {
+  //         setTotalUnread(0)
+  //       }
+  //     })
+  //   } else {
+  //     setTotalUnread(0)
+  //   }
+  // }, [conversations, conversationsData])
 
   useEffect(() => {
     if (currentRoute) {
@@ -210,13 +215,18 @@ export const PrimaryNavigator = () => {
       <Tab.Screen
         name="MATCHES_NAVIGATOR"
         // component={MatchesNavigator}
-        children={() => <MatchesNavigator setShowTab={setShowTab} />}
+        children={() => (
+          <MatchesNavigator
+            setShowTab={setShowTab}
+            setLastUnreadMessages={setLastUnreadMessages}
+          />
+        )}
         options={{
           tabBarVisible: showTab,
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={MessagesIcon} focused={focused} size={22} />
-              {!focused && totalUnread && totalUnread > 0 ? (
+              {focused && totalUnread && totalUnread > 0 ? (
                 <ItemCountContainer>
                   <ItemCountText>{totalUnread}</ItemCountText>
                 </ItemCountContainer>
