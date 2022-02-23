@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { useQuery } from 'react-query'
-import { find } from 'lodash'
+// import { find } from 'lodash'
 
 import { getMe, getUserInterested } from '../fetchers/users'
 import { getConversations } from '../fetchers/conversations'
