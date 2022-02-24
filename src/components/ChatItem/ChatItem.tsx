@@ -23,6 +23,11 @@ import { getUserProfile } from '../../fetchers/users'
 import useInterval from '../../hooks/use-interval'
 import { useSendbirdContext } from '../../contexts/senbird'
 
+interface isNewMsg {
+  lastMessageID: string
+  channel_url: string
+}
+
 const ChatItem = ({
   user,
   onSelected,
@@ -47,7 +52,7 @@ const ChatItem = ({
   const lastMessage = currentConversation && currentConversation.last_message
 
   const [isMessageRead, setIsMessageRead] = useState<boolean>(false)
-  const [lastMgs, setLastMgs] = useState<string[]>([])
+  const [lastMgs, setLastMgs] = useState<isNewMsg[]>([])
   // let lastMessages = []
 
   useInterval(() => {
@@ -88,14 +93,19 @@ const ChatItem = ({
     readState()
   }, [lastMessage, conversationsData])
 
+  useEffect(() => {
+    setLastUnreadMessages(lastMgs)
+  }, [lastMgs])
+
   const unreadCount = async () => {
     if (lastMessage) {
       setIsMessageRead(true)
       const lastMessageID = lastMessage.message_id.toString()
+      const msgChannel = currentConversation.channel_url
       await storage.setString(lastMessageID, lastMessageID)
       if (lastMgs) {
         const filteredMgs = lastMgs.filter(
-          (filterID) => filterID !== lastMessageID
+          (item) => item?.channel_url !== msgChannel
         )
         setLastMgs(filteredMgs)
         setLastUnreadMessages(filteredMgs)
@@ -109,7 +119,14 @@ const ChatItem = ({
       const isMessageInStore = await storage.getString(lastMessageID)
       if (!isMessageInStore) {
         const isMyMessage = lastMessage.user.user_id !== user.user_id
-        isMyMessage && setLastMgs([...lastMgs, lastMessageID])
+        const msgChannel = currentConversation.channel_url
+        const found =
+          lastMgs && lastMgs.find((item) => item?.channel_url === msgChannel)
+        const isNewMsg = {
+          lastMessageID: lastMessageID,
+          channel_url: msgChannel,
+        }
+        !isMyMessage && !found && setLastMgs([...lastMgs, isNewMsg])
       }
     }
   }
@@ -119,7 +136,13 @@ const ChatItem = ({
       if (lastMessage.user.user_id !== user.user_id) {
         setIsMessageRead(true)
       } else {
-        setIsMessageRead(false)
+        const lastMessageID = lastMessage.message_id.toString()
+        const isMessageInStore = await storage.getString(lastMessageID)
+        if (isMessageInStore) {
+          setIsMessageRead(true)
+        } else {
+          setIsMessageRead(false)
+        }
       }
     }
   }

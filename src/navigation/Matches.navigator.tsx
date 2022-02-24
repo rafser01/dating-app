@@ -17,9 +17,13 @@ export type MatchesParamList = {
 
 const Stack = createStackNavigator<MatchesParamList>()
 
+interface isNewMsg {
+  lastMessageID: string
+  channel_url: string
+}
 interface Props {
   setShowTab: Dispatch<SetStateAction<boolean>>
-  setLastUnreadMessages: Dispatch<SetStateAction<string[]>>
+  setLastUnreadMessages: Dispatch<SetStateAction<isNewMsg[]>>
 }
 
 export function MatchesNavigator({ setShowTab, setLastUnreadMessages }: Props) {

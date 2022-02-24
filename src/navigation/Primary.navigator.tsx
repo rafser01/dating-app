@@ -66,11 +66,16 @@ export type PrimaryParamList = {
 
 const Tab = createBottomTabNavigator()
 
+interface isNewMsg {
+  lastMessageID: string
+  channel_url: string
+}
+
 export const PrimaryNavigator = () => {
   const { currentRoute } = useRouteContext()
   const [showTab, setShowTab] = useState<boolean>(true)
   const [totalUnread, setTotalUnread] = useState(0)
-  const [lastUnreadMessages, setLastUnreadMessages] = useState<string[]>([])
+  const [lastUnreadMessages, setLastUnreadMessages] = useState<isNewMsg[]>([])
   const [lastMessageID, setLastMessageID] = useState('')
   const [conversations, setConversations] = useState<
     TConversation[] | undefined
@@ -118,9 +123,7 @@ export const PrimaryNavigator = () => {
   }, [conversationsData])
 
   useEffect(() => {
-    lastUnreadMessages &&
-      console.log('last msg no: ', lastUnreadMessages.length)
-    setTotalUnread(lastUnreadMessages.length)
+    lastUnreadMessages && setTotalUnread(lastUnreadMessages.length)
   }, [lastUnreadMessages])
 
   // useEffect(() => {
