@@ -126,6 +126,42 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
               display="spinner"
               onChange={handleBirthdayChange}
             />
+            {/* <View style={{}}>
+              <View
+                style={{
+                  width: SCREEN_WIDTH * 0.8,
+                  height: 2,
+                  backgroundColor: '#dfdfdf',
+                  marginVertical: SCREEN_HEIGHT * 0.04,
+                }}></View>
+              <Text
+                style={{
+                  fontWeight: 'bold',
+                  fontSize: 32,
+                  alignSelf: 'center',
+                }}>
+                Age {age}
+              </Text>
+              <Text
+                style={{
+                  fontWeight: 'normal',
+                  fontSize: 18,
+                  alignSelf: 'center',
+                  color: '#999',
+                  marginTop: 10,
+                }}>
+                This can&apos;t be changed later
+              </Text>
+            </View> */}
+          </>
+        )}
+        {Platform.OS === 'android' && !showDatePicker && (
+          <View>
+            {/* <Text>Birth: {birthdate.toDateString()}</Text> */}
+            <SignUpBirthdayButton onPress={() => setShowDatePicker(true)}>
+              Update birthday date
+            </SignUpBirthdayButton>
+
             <View style={{}}>
               <View
                 style={{
@@ -153,14 +189,6 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
                 This can&apos;t be changed later
               </Text>
             </View>
-          </>
-        )}
-        {Platform.OS === 'android' && !showDatePicker && (
-          <View>
-            <Text>Birth: {birthdate.toDateString()}</Text>
-            <SignUpBirthdayButton onPress={() => setShowDatePicker(true)}>
-              Update birthday date
-            </SignUpBirthdayButton>
           </View>
         )}
       </SignUpTemplate>
