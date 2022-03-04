@@ -147,10 +147,14 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
             </>
           )}
           keyExtractor={(item) => item.id}
+          ListFooterComponent={
+            <>
+              <SurveyButtonContainer>
+                <SurveyButton text="Submit" onPress={handleDeleteAccount} />
+              </SurveyButtonContainer>
+            </>
+          }
         />
-        <SurveyButtonContainer>
-          <SurveyButton text="Submit" onPress={handleDeleteAccount} />
-        </SurveyButtonContainer>
       </SurveyContainer>
     </SafeAreaView>
   )

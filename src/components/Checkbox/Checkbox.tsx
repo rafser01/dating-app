@@ -7,6 +7,7 @@ import {
   CheckboxContentContainer,
   CheckboxTitle,
 } from './Checkbox.styled'
+import { IS_TINY_SCREEN } from '../../constants/breakpoint'
 
 const Checkbox = ({ onCheckChange, checked, title }: CheckboxProps) => {
   const handleChecked = () => onCheckChange(!checked)
@@ -15,7 +16,11 @@ const Checkbox = ({ onCheckChange, checked, title }: CheckboxProps) => {
     <CheckboxContainer>
       <CheckboxContentContainer checked={checked} onPress={handleChecked}>
         {checked && (
-          <IconButton icon="check-bold" color={theme.colors.white} size={18} />
+          <IconButton
+            icon="check-bold"
+            color={theme.colors.white}
+            size={IS_TINY_SCREEN ? 12 : 18}
+          />
         )}
       </CheckboxContentContainer>
       {title && <CheckboxTitle>{title}</CheckboxTitle>}
