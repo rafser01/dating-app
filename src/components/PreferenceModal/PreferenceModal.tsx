@@ -58,7 +58,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
   const [multiSliderValue, setMultiSliderValue] = useState<number[]>([24, 28])
   const minAge = 18
   const maxAge = 100
-  const [distance, setDistance] = useState(25)
+  const [distance, setDistance] = useState(100)
 
   const left = (distance * (SCREEN_WIDTH - 60)) / 100 - 15
 
@@ -214,7 +214,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 setModalChange(true)
                 setDistance(value)
               }}
-              step={1}
+              step={10}
               value={distance}
               maximumValue={100}
               minimumTrackTintColor={theme.colors.primary}

@@ -18,17 +18,19 @@ const MessageBubble = (props: BubbleProps<IMessage>) => {
           left: {
             fontFamily: typography.alata,
             color: 'black',
+            lineHeight: 30,
           },
           right: {
             fontFamily: typography.alata,
             color: 'white',
+            lineHeight: 30,
           },
         }}
         wrapperStyle={{
           left: {
             backgroundColor: '#f6f6f6',
             paddingHorizontal: 3,
-            paddingVertical: 8,
+            paddingVertical: 3,
             borderRadius: 12,
             maxWidth: SCREEN_WIDTH * 0.7,
           },
@@ -36,7 +38,7 @@ const MessageBubble = (props: BubbleProps<IMessage>) => {
             backgroundColor: palette.accent,
             marginRight: 6,
             paddingHorizontal: 3,
-            paddingVertical: 8,
+            paddingVertical: 3,
             borderRadius: 12,
             maxWidth: SCREEN_WIDTH * 0.7,
             marginTop: -7,
