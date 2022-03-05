@@ -183,34 +183,39 @@ const ChatItem = ({
       }
     }
   }
+  // console.log({user})
 
   return (
     <View>
-      <ChatItemContainer onPress={handleSelected}>
-        {conversationUser?.avatar_url && (
-          <Image
-            url={conversationUser?.avatar_url}
-            style={{
-              width: 60,
-              height: 60,
-              borderRadius: 85,
-            }}
-            loaderStyle={{
-              marginLeft: 38,
-              marginTop: 19,
-            }}
-          />
-        )}
-        <ChatItemTextContainer>
-          <ChatItemTitle read={isMessageRead}>{userNickName}</ChatItemTitle>
-          {lastMessage && (
-            <ChatItemMessage read={isMessageRead} numberOfLines={1}>
-              {lastMessage?.message}
-            </ChatItemMessage>
-          )}
-        </ChatItemTextContainer>
-      </ChatItemContainer>
-      <Divider mt={7.5} ml={12} mr={11} />
+      {conversationUser?.avatar_url && (
+        <>
+          <ChatItemContainer onPress={handleSelected}>
+            {conversationUser?.avatar_url && (
+              <Image
+                url={conversationUser?.avatar_url}
+                style={{
+                  width: 60,
+                  height: 60,
+                  borderRadius: 85,
+                }}
+                loaderStyle={{
+                  marginLeft: 38,
+                  marginTop: 19,
+                }}
+              />
+            )}
+            <ChatItemTextContainer>
+              <ChatItemTitle read={isMessageRead}>{userNickName}</ChatItemTitle>
+              {lastMessage && (
+                <ChatItemMessage read={isMessageRead} numberOfLines={1}>
+                  {lastMessage?.message}
+                </ChatItemMessage>
+              )}
+            </ChatItemTextContainer>
+          </ChatItemContainer>
+          <Divider mt={7.5} ml={12} mr={11} />
+        </>
+      )}
     </View>
   )
 }
