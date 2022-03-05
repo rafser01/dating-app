@@ -4,7 +4,7 @@ import { TConversationMember } from '../../fetchers/conversations.types'
 import { TUser } from '../../fetchers/users.types'
 
 interface isNewMsg {
-  lastMessageID: string,
+  lastMessageID: string
   channel_url: string
 }
 

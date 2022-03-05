@@ -3,7 +3,7 @@ import { ParamListBase } from '@react-navigation/native'
 import { Dispatch, SetStateAction } from 'react'
 
 interface isNewMsg {
-  lastMessageID: string,
+  lastMessageID: string
   channel_url: string
 }
 export interface MatchesProps {
