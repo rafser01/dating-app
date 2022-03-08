@@ -32,6 +32,7 @@ import { SendbirdProvider } from './src/contexts/senbird'
 import { RouteProvider } from './src/contexts/route'
 
 import { env } from './src/config/env'
+import { StatusBar } from 'expo-status-bar'
 
 if (env.SENTRY_DSN) {
   Sentry.init({
@@ -96,10 +97,13 @@ const App = () => {
                 <AppWrapper>
                   <ThemeProvider>
                     <PaperProvider theme={paperTheme}>
-                      <RootNavigator
-                        ref={navigationRef}
-                        initialState={initialNavigationState}
-                      />
+                      <>
+                        <RootNavigator
+                          ref={navigationRef}
+                          initialState={initialNavigationState}
+                        />
+                        <StatusBar style="auto" />
+                      </>
                     </PaperProvider>
                   </ThemeProvider>
                 </AppWrapper>

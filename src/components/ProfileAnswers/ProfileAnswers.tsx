@@ -46,6 +46,7 @@ const ProfileAnswers = ({
 
   const handleAddOrUpdateAnswer = (answer: TProfileAnswersQuote) => {
     if (onUserQuotesChange) {
+      console.log('lenght: ', answer.order_index)
       onUserQuotesChange({
         prompt_id: answer.prompt ? answer.prompt.id : '',
         quote: answer.quote,

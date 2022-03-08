@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Modal, View } from 'react-native'
+import { Modal, Platform, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
@@ -40,9 +40,22 @@ const ProfileAnswersModal = ({
   const [updatedAnswer, setUpdatedAnswer] =
     useState<TProfileAnswersQuote>(answer)
 
+  const today = new Date()
+  const ms = today.getMilliseconds()
+  // console.log('...... : ', ms)
+
   useEffect(() => {
     isSignUp && setShowModal(!showModal)
+    //   console.log('...... : ', ms)
+    // if(isSignUp && Platform.OS === 'ios'){
+    //   setShowModal(!showModal)
+    // }
+    // if(isSignUp && Platform.OS === 'android'){
+    //   const isPrompt = answer?.prompt
+    //   !isPrompt && setShowModal(!showModal)
+    // }
   }, [isSignUp])
+
   return (
     <Modal animationType="slide" transparent={false} visible={visible}>
       <SafeAreaView>

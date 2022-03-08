@@ -187,7 +187,7 @@ const ChatItem = ({
 
   return (
     <View>
-      {conversationUser?.avatar_url && (
+      {conversationUser && (
         <>
           <ChatItemContainer onPress={handleSelected}>
             {conversationUser?.avatar_url && (
