@@ -46,7 +46,20 @@ const ProfileAnswers = ({
 
   const handleAddOrUpdateAnswer = (answer: TProfileAnswersQuote) => {
     if (onUserQuotesChange) {
-      console.log('lenght: ', answer.order_index)
+      console.log('lenght: ', answer)
+      // if(answer?.remote === false){
+      //   onUserQuotesChange({
+      //     prompt_id: answer.prompt ? answer.prompt.id : '',
+      //     quote: answer.quote,
+      //     order_index: answer.order_index,
+      //   })
+      // }else{
+      //   onUserQuotesChange({
+      //     prompt_id: answer.prompt ? answer.prompt.id : '',
+      //     quote: answer.quote,
+      //     order_index: answer.order_index,
+      //   })
+      // }
       onUserQuotesChange({
         prompt_id: answer.prompt ? answer.prompt.id : '',
         quote: answer.quote,

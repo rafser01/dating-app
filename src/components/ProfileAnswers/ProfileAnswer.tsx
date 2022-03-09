@@ -117,6 +117,7 @@ const ProfileAnswer = ({
             tintColor="#000"
             onPress={(index) => {
               if (index === 0) {
+                // !isValid && onAddQoute()
                 onQuoteUpdate()
               } else {
                 onQuoteClose()

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Modal, Platform, View } from 'react-native'
+import { Modal, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
@@ -40,8 +40,8 @@ const ProfileAnswersModal = ({
   const [updatedAnswer, setUpdatedAnswer] =
     useState<TProfileAnswersQuote>(answer)
 
-  const today = new Date()
-  const ms = today.getMilliseconds()
+  // const today = new Date()
+  // const ms = today.getMilliseconds()
   // console.log('...... : ', ms)
 
   useEffect(() => {
