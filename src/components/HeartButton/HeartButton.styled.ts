@@ -15,7 +15,7 @@ export const HeartLeftSide = styled.View<{
   height: 21px;
   position: absolute;
   top: 0;
-  border-color: #842bd7;
+  border-color: #B99AFF;
   border-left-width: 3px;
   border-right-width: 3px;
   border-top-width: 3px;
@@ -23,7 +23,7 @@ export const HeartLeftSide = styled.View<{
   border-top-left-radius: 8.4px;
   border-top-right-radius: 8.4px;
   background-color: ${({ emptyBackground }) =>
-    emptyBackground ? '#FFF' : '#842BD7'};
+    emptyBackground ? '#FFF' : '#B99AFF'};
 `
 
 export const HeartTopSide = styled.View<{
@@ -38,7 +38,7 @@ export const HeartTopSide = styled.View<{
   border-left-color: #fff;
   border-left-width: 3px;
   background-color: ${({ emptyBackground }) =>
-    emptyBackground ? '#fff' : '#842BD7'};
+    emptyBackground ? '#fff' : '#B99AFF'};
 `
 
 export const HeartRightSide = styled.View<{
@@ -50,7 +50,7 @@ export const HeartRightSide = styled.View<{
   height: 21px;
   position: absolute;
   top: 0;
-  border-color: #842bd7;
+  border-color: #B99AFF;
   border-right-width: 3px;
   border-left-width: 3px;
   border-top-width: 3px;
@@ -58,7 +58,7 @@ export const HeartRightSide = styled.View<{
   border-top-left-radius: 8.4px;
   border-top-right-radius: 8.4px;
   background-color: ${({ emptyBackground }) =>
-    emptyBackground ? '#FFF' : '#842BD7'};
+    emptyBackground ? '#FFF' : '#B99AFF'};
 `
 
 export const HeartRiightSide = styled.View<{
@@ -73,5 +73,5 @@ export const HeartRiightSide = styled.View<{
   border-left-color: #fff;
   border-left-width: 3px;
   background-color: ${({ emptyBackground }) =>
-    emptyBackground ? '#fff' : '#842BD7'};
+    emptyBackground ? '#fff' : '#B99AFF'};
 `

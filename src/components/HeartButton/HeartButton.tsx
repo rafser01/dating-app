@@ -27,7 +27,9 @@ const HeartButton = ({ onPressed, userId, ...props }: HeartButtonProps) => {
   }
 
   useEffect(() => {
-    setLiked(false)
+    setTimeout(() => {
+      setLiked(false)
+    }, 500)
   }, [userId])
 
   const heartBounceButtonStyle = {

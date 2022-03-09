@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Modal, View } from 'react-native'
+import { Modal, Platform, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
@@ -20,6 +20,10 @@ import {
 import EditPenIcon from '../../assets/icons/editPen.png'
 import ProfilePromptsModal from './ProfilePromptsModal'
 import { TPrompt } from '../../fetchers/prompts.types'
+import { IS_IOS } from '../../constants/breakpoint'
+import { useNavigation } from '@react-navigation/native'
+
+// console.log({IS_IOS})
 
 type Props = {
   visible: boolean
@@ -28,6 +32,8 @@ type Props = {
   answer: TProfileAnswersQuote
   isSignUp?: boolean
 }
+
+const delay = (ms: number) => new Promise((res) => setTimeout(res, ms))
 
 const ProfileAnswersModal = ({
   visible,
@@ -40,21 +46,24 @@ const ProfileAnswersModal = ({
   const [updatedAnswer, setUpdatedAnswer] =
     useState<TProfileAnswersQuote>(answer)
 
-  // const today = new Date()
-  // const ms = today.getMilliseconds()
-  // console.log('...... : ', ms)
+  const navigation = useNavigation()
 
   useEffect(() => {
-    isSignUp && setShowModal(!showModal)
-    //   console.log('...... : ', ms)
-    // if(isSignUp && Platform.OS === 'ios'){
-    //   setShowModal(!showModal)
-    // }
-    // if(isSignUp && Platform.OS === 'android'){
-    //   const isPrompt = answer?.prompt
-    //   !isPrompt && setShowModal(!showModal)
-    // }
+    if (IS_IOS) {
+      console.log('i got here ooo...')
+      isSignUp && setShowModal(!showModal)
+    }
   }, [isSignUp])
+
+  // const showPrompts = async () => {
+  //   if(isSignUp && !IS_IOS){
+  //     setShowModal(false)
+  //     console.log('waiting... 1s')
+  //     await delay(2000)
+  //     console.log('waiting... done')
+  //     isSignUp && setShowModal(true)
+  //   }
+  // }
 
   return (
     <Modal animationType="slide" transparent={false} visible={visible}>
@@ -87,6 +96,18 @@ const ProfileAnswersModal = ({
             </ProfileAnswersModalHeaderButton>
           </ProfileAnswersModalHeader>
           <Divider />
+
+          {!IS_IOS && (
+            <Text
+              style={{
+                textAlign: 'center',
+                alignSelf: 'center',
+                color: 'gray',
+                marginTop: 10,
+              }}>
+              Press the pen icon to add your prefered profile prompt
+            </Text>
+          )}
 
           <ProfileAnswersModalBody>
             <ProfileAnswersModalBodyGroupInput>

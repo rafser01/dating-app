@@ -56,14 +56,15 @@ const DiscoverProfile = ({
     const myUserMatchMode = authUser && authUser.match_mode
     if (myUserMatchMode) {
       if (myUserMatchMode === 'FRIENDS') {
-        return (
-          <RoundButton
-            image={ClapIcon}
-            size={25}
-            imageSize={25}
-            onPress={onPressLike}
-          />
-        )
+        // return (
+        //   <RoundButton
+        //     image={ClapIcon}
+        //     size={25}
+        //     imageSize={25}
+        //     onPress={onPressLike}
+        //   />
+        // )
+        return <HeartButton userId={user.id} onPressed={onPressLike} />
       } else {
         return <HeartButton userId={user.id} onPressed={onPressLike} />
       }

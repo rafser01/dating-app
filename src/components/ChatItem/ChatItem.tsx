@@ -171,19 +171,24 @@ const ChatItem = ({
 
   const getUserNickName = async () => {
     if (user) {
-      if (user?.nickname === 'None') {
-        const name = conversationUser?.first_name
-        const channel_url = currentConversation?.channel_url
-        if (name && channel_url) {
-          setUserNickName(name)
-          await storage.setString(channel_url, name)
-        }
-      } else {
-        setUserNickName(user?.nickname)
+      const name = conversationUser?.first_name
+      const channel_url = currentConversation?.channel_url
+      if (name && channel_url) {
+        setUserNickName(name)
+        await storage.setString(channel_url, name)
       }
+      // if (user?.nickname === 'None') {
+      //   const name = conversationUser?.first_name
+      //   const channel_url = currentConversation?.channel_url
+      //   if (name && channel_url) {
+      //     setUserNickName(name)
+      //     await storage.setString(channel_url, name)
+      //   }
+      // } else {
+      //   setUserNickName(user?.nickname)
+      // }
     }
   }
-  // console.log({user})
 
   return (
     <View>
