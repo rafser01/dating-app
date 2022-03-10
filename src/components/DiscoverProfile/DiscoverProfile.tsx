@@ -13,9 +13,9 @@ import PhotoCard from '../PhotoCard'
 import ProfileAnswerCard from '../ProfileAnswerCard'
 import ProfileDetailsCard from '../ProfileDetailsCard'
 import ProfileAboutCard from '../ProfileAboutCard'
-import RoundButton from '../RoundButton'
+// import RoundButton from '../RoundButton'
 import HeartButton from '../HeartButton'
-import ClapIcon from '../../assets/icons/clap-symbol.png'
+// import ClapIcon from '../../assets/icons/clap-symbol.png'
 
 import { DiscoverProfileProps } from './DiscoverProfile.props'
 import {

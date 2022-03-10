@@ -15,7 +15,7 @@ export const HeartLeftSide = styled.View<{
   height: 21px;
   position: absolute;
   top: 0;
-  border-color: #B99AFF;
+  border-color: #b99aff;
   border-left-width: 3px;
   border-right-width: 3px;
   border-top-width: 3px;
@@ -50,7 +50,7 @@ export const HeartRightSide = styled.View<{
   height: 21px;
   position: absolute;
   top: 0;
-  border-color: #B99AFF;
+  border-color: #b99aff;
   border-right-width: 3px;
   border-left-width: 3px;
   border-top-width: 3px;
