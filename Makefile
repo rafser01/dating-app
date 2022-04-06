@@ -7,9 +7,9 @@ lint:
 	yarn run lint ./src
 	yarn run prettier ./src -c
 
-# .PHONY: test
-# test:
-# 	yarn run test --coverage --watchAll=false
+.PHONY: test
+test:
+	yarn run test --coverage --watchAll=false
 
 .PHONY: build
 build:

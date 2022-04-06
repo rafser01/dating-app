@@ -76,7 +76,8 @@ export const PrimaryNavigator = () => {
   const [showTab, setShowTab] = useState<boolean>(true)
   const [totalUnread, setTotalUnread] = useState(0)
   const [lastUnreadMessages, setLastUnreadMessages] = useState<isNewMsg[]>([])
-  const [lastMessageID, setLastMessageID] = useState('')
+  const [lastMessageID] = useState('')
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [conversations, setConversations] = useState<
     TConversation[] | undefined
   >([])
@@ -115,7 +116,8 @@ export const PrimaryNavigator = () => {
   }, [navigation])
 
   useInterval(() => {
-    async () => await storage.getString(lastMessageID)
+    const refetchData = async () => await storage.getString(lastMessageID)
+    refetchData()
   }, 3000)
 
   useEffect(() => {
