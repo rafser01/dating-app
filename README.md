@@ -35,8 +35,8 @@ cd gather
 - Install dependencies
 
 ```
-yarn install
-yarn add expo-cli
+yarn
+yarn global add expo-cli
 ```
 
 - Run locally
