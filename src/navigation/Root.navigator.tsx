@@ -34,6 +34,9 @@ const RootStack = () => {
       initialRouteName="AUTH_NAVIGATOR"
       screenOptions={{
         gestureEnabled: true,
+        cardStyle: {
+          backgroundColor: 'white',
+        },
       }}>
       {isAuthNavigator ? (
         <Stack.Screen

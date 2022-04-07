@@ -38,6 +38,7 @@ const ImageCard = ({
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ImagePicker.MediaTypeOptions.All,
         allowsEditing: true,
+        quality: 0.2,
       })
       if (!result.cancelled && onImagePick) {
         const visibleImages = userImages?.filter((img) => img?.visible === true)

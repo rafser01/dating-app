@@ -4,8 +4,6 @@ import { IS_BIG_SCREEN, IS_TINY_SCREEN } from '../../constants/breakpoint'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { typography } from '../../theme'
 
-// console.log({SCREEN_WIDTH})
-
 export const SignUpPhoneNameContainer = styled.View`
   flex-direction: row;
 `

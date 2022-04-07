@@ -16,7 +16,7 @@ const RoundButton = ({
   iconColor,
   children,
   imageSize = 15,
-  padding = 10,
+  padding = 17,
   ...props
 }: RoundButtonProps) => {
   return (

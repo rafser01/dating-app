@@ -1,5 +1,5 @@
 import { createStackNavigator } from '@react-navigation/stack'
-import React from 'react'
+import React, { Dispatch, SetStateAction } from 'react'
 
 import { TUser } from '../fetchers/users.types'
 import DiscoverScreen from '../screens/Discover'
@@ -20,13 +20,17 @@ export type HomeParamList = {
   OUT_OF_LIKES_SCREEN: undefined
 }
 
+interface Props {
+  setShowTab: Dispatch<SetStateAction<boolean>>
+}
+
 const Stack = createStackNavigator<HomeParamList>()
-export function HomeNavigator() {
+export function HomeNavigator({ setShowTab }: Props) {
   return (
     <Stack.Navigator
       initialRouteName="DISCOVER_SCREEN"
-      headerMode="screen"
       screenOptions={{
+        headerMode: 'screen',
         cardStyle: {
           backgroundColor: palette.background,
         },
@@ -38,7 +42,9 @@ export function HomeNavigator() {
       />
       <Stack.Screen
         name="DISCOVER_SCREEN"
-        component={DiscoverScreen}
+        children={({ navigation }) => (
+          <DiscoverScreen setShowTab={setShowTab} navigation={navigation} />
+        )}
         options={{ headerShown: false }}
       />
       <Stack.Screen
@@ -50,10 +56,10 @@ export function HomeNavigator() {
         name="MESSAGES_NAVIGATOR"
         component={MessagesNavigator}
         options={{
-          header: ({ navigation, scene }) => (
+          header: ({ navigation, route }) => (
             <MessageHeader
               onBack={() => navigation.push('DISCOVER_SCREEN')}
-              params={scene.route.params}
+              params={route.params}
             />
           ),
         }}

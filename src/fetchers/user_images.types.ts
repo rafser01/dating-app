@@ -6,7 +6,6 @@ export type TUserImage = {
   url: string
   user_id: string
   visible: boolean
-  // presigned_upload_url?: string
 }
 
 export type TGenerateUploadPresignedURLRequest = {

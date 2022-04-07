@@ -41,12 +41,6 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
     getTotalLocalUsers()
   }, [user?.location])
 
-  // const handleCompleteProfile = () => {
-  //   //navigate to profile update screens
-  //   // navigation.navigate('SIGN_UP_NAME_SCREEN')
-  //   setInCompletedSession('SIGN_UP_WAITLIST_SCREEN')
-  // }
-
   const handleShareApp = async () => {
     try {
       const messageAndUrl = subject
@@ -81,7 +75,6 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
 
   const handleNotification = () => {
     navigation.goBack()
-    // navigation.navigate('SIGN_UP_NOTIFICATION_SCREEN')
   }
 
   return (
@@ -103,18 +96,6 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
             Let&apos;s get there
           </SignUpNotificationText>
         </SignUpWaitListButton>
-        {/* <SignUpWaitListButton
-          style={{
-            backgroundColor: 'white',
-            borderColor: 'black',
-            borderWidth: 2,
-            marginBottom: 10,
-          }}
-          onPress={handleCompleteProfile}>
-          <SignUpNotificationText style={{ color: 'black' }}>
-            Complete my profile
-          </SignUpNotificationText>
-        </SignUpWaitListButton> */}
         <SignUpWaitListButton
           style={{ backgroundColor: 'white' }}
           onPress={handleNotification}>

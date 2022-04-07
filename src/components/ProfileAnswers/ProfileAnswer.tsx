@@ -24,13 +24,7 @@ type Props = {
   isSignUp?: boolean
 }
 
-const ProfileAnswer = ({
-  // TODO
-  // onRemoveAnswer,
-  onAddOrUpdateAnswer,
-  answer,
-  isSignUp,
-}: Props) => {
+const ProfileAnswer = ({ onAddOrUpdateAnswer, answer, isSignUp }: Props) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   const [showModal, setShowModal] = useState<boolean>(false)
@@ -117,7 +111,6 @@ const ProfileAnswer = ({
             tintColor="#000"
             onPress={(index) => {
               if (index === 0) {
-                // !isValid && onAddQoute()
                 onQuoteUpdate()
               } else {
                 onQuoteClose()

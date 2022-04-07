@@ -8,9 +8,6 @@ const ABOUT_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.57
 const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.69
 const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
 
-// const QUESTION_FONT_SIZE = SCREEN_WIDTH * 0.0375
-// const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0675
-
 export const ProfileAboutCardContainer = styled.View`
   border-radius: 8px;
   background-color: ${({ theme }) => theme.colors.background};

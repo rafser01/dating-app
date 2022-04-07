@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
-// import { BlurView } from 'expo-blur'
 import { useMutation, useQuery } from 'react-query'
 
 import {
@@ -23,10 +22,7 @@ import {
 } from './Likes.styled'
 import messageHandler from '../../utils/message-handler'
 
-// import PremiumPromptModal from '../../components/PremiumPromptModal'
-
 const LikesScreen = ({ navigation }: LikesProps) => {
-  // const [isPremium, setIsPremium] = useState<boolean>(false)
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
@@ -51,27 +47,11 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     }
   )
 
-  // useEffect(() => {
-  //   const refetchData = navigation.addListener(
-  //     'focus',
-  //     async () => await refetchInterestedUsers()
-  //   )
-  //   return refetchData
-  // }, [navigation])
-
-  // useEffect(() => {
-  //   if (interestedUsers.length > 0 && user && user.premium) {
-  //     setIsPremium(true)
-  //   }
-  // }, [interestedUsers, user])
-
   useOnceCall(() => {
     if (!user?.tutorial_watched) {
       setShowTutorialModal(true)
     }
   }, !!user)
-
-  // console.log(user?.tutorial_watched)
 
   return (
     <SafeAreaView>

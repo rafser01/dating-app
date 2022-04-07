@@ -4,10 +4,7 @@ import { useQuery } from 'react-query'
 import { find } from 'lodash'
 
 import { getConversations } from '../../fetchers/conversations'
-import {
-  TConversationResponse,
-  // TMessage,
-} from '../../fetchers/conversations.types'
+import { TConversationResponse } from '../../fetchers/conversations.types'
 import {
   ChatItemContainer,
   ChatItemTextContainer,
@@ -53,7 +50,6 @@ const ChatItem = ({
 
   const [isMessageRead, setIsMessageRead] = useState<boolean>(false)
   const [lastMgs, setLastMgs] = useState<isNewMsg[]>([])
-  // let lastMessages = []
 
   useInterval(() => {
     if (conversationsData?.data) {
@@ -66,9 +62,6 @@ const ChatItem = ({
       if (currentConversation.unread_message_count === 0) {
         setIsMessageRead(true)
       }
-      // if (currentConversation.unread_message_count > 0) {
-      //   lastMessage && getReadFromStore(lastMessage)
-      // }
       getUserNickName()
     }
   }, [currentConversation])
@@ -82,9 +75,6 @@ const ChatItem = ({
         channel.markAsRead()
       }
     }
-    // if (lastMessage) {
-    //   updateSetReadToStore(lastMessage)
-    // }
     unreadCount()
   }
 
@@ -147,26 +137,6 @@ const ChatItem = ({
     }
   }
 
-  // const updateSetReadToStore = async (lastMessage: TMessage) => {
-  //   if (lastMessage.user.user_id !== user.user_id) {
-  //     const MsgKey = lastMessage.message_id.toString()
-  //     await storage.setString(MsgKey, 'read-isMe')
-  //     setIsMessageRead(true)
-  //   } else {
-  //     const MsgKey = lastMessage.message_id.toString()
-  //     await storage.setString(MsgKey, 'read-notMe')
-  //     setIsMessageRead(true)
-  //   }
-  // }
-
-  // const getReadFromStore = async (lastMessage: TMessage) => {
-  //   const MsgKey = lastMessage.message_id.toString()
-  //   const readState = await storage.getString(MsgKey)
-  //   if (readState === 'read') {
-  //     setIsMessageRead(true)
-  //   }
-  // }
-
   const [userNickName, setUserNickName] = useState<string | null>()
 
   const getUserNickName = async () => {
@@ -177,22 +147,12 @@ const ChatItem = ({
         setUserNickName(name)
         await storage.setString(channel_url, name)
       }
-      // if (user?.nickname === 'None') {
-      //   const name = conversationUser?.first_name
-      //   const channel_url = currentConversation?.channel_url
-      //   if (name && channel_url) {
-      //     setUserNickName(name)
-      //     await storage.setString(channel_url, name)
-      //   }
-      // } else {
-      //   setUserNickName(user?.nickname)
-      // }
     }
   }
 
   return (
     <View>
-      {conversationUser && (
+      {!conversationUser?.deleted && (
         <>
           <ChatItemContainer onPress={handleSelected}>
             {conversationUser?.avatar_url && (

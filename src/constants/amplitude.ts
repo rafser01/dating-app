@@ -148,3 +148,8 @@ export const AMPLITUDE_AGREE_GUIDELINES = 'Agree Guidelines'
 /*
 is_profile_complete
 */
+
+export const AMPLITUDE_IS_WITHIN_25MILES = 'Is Within 25 Miles To DC'
+/*
+profile_miles_away
+*/

@@ -11,7 +11,6 @@ import Input from '../../components/Input'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-// import messageHandler from '../../utils/message-handler'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { SignUpPhoneNumberProps } from './SignUpPhoneNumber.props'
 import {
@@ -50,7 +49,6 @@ const SignUpPhoneNumberScreen = ({
       onError: (err: any) => {
         setShowError(true)
         console.log(err.response.data)
-        // messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

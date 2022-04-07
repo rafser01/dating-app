@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { SafeAreaView } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
@@ -150,6 +150,7 @@ const SettingsEditProfile = (Props: any) => {
                 setLoadingCompleted(false)
                 await mutateUploadImages(
                   images.map((image: UploadImageType) => {
+                    saveToAws(image.uri)
                     return {
                       id: image.id,
                       uri: image.uri,

@@ -13,9 +13,7 @@ import PhotoCard from '../PhotoCard'
 import ProfileAnswerCard from '../ProfileAnswerCard'
 import ProfileDetailsCard from '../ProfileDetailsCard'
 import ProfileAboutCard from '../ProfileAboutCard'
-// import RoundButton from '../RoundButton'
 import HeartButton from '../HeartButton'
-// import ClapIcon from '../../assets/icons/clap-symbol.png'
 
 import { DiscoverProfileProps } from './DiscoverProfile.props'
 import {
@@ -56,14 +54,6 @@ const DiscoverProfile = ({
     const myUserMatchMode = authUser && authUser.match_mode
     if (myUserMatchMode) {
       if (myUserMatchMode === 'FRIENDS') {
-        // return (
-        //   <RoundButton
-        //     image={ClapIcon}
-        //     size={25}
-        //     imageSize={25}
-        //     onPress={onPressLike}
-        //   />
-        // )
         return <HeartButton userId={user.id} onPressed={onPressLike} />
       } else {
         return <HeartButton userId={user.id} onPressed={onPressLike} />

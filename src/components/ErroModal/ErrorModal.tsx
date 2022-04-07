@@ -31,16 +31,9 @@ const ErrorModal = ({
   visible,
   onClose,
   onOk,
-  // ms,
   tutorial,
   islikedPage,
 }: ErrorModalProps) => {
-  // useEffect(() => {
-  //   setTimeout(() => {
-  //     onClose()
-  //   }, ms)
-  // }, [visible])
-
   return (
     <Modal
       animationType="fade"

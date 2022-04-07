@@ -1,5 +1,5 @@
 import { RouteProp } from '@react-navigation/core'
-import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
+import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { AuthParamList } from '../../navigation/Auth.navigator'
 import { UserParamList } from '../../navigation/User.navigator'
 

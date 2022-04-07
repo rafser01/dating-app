@@ -1,7 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation } from 'react-query'
-import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
+import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import * as Amplitude from 'expo-analytics-amplitude'
 
 import { updateUserProfile } from '../../fetchers/users'

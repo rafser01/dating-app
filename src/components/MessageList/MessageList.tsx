@@ -1,5 +1,4 @@
 import React, { useState, useCallback, useEffect } from 'react'
-// import { Avatar } from 'react-native-paper'
 import * as Amplitude from 'expo-analytics-amplitude'
 import {
   GiftedChat,
@@ -10,10 +9,14 @@ import {
 } from 'react-native-gifted-chat'
 import { useQueryClient, useMutation } from 'react-query'
 
-import { pushNotificationNewMessage } from '../../fetchers/users'
+import {
+  pushNotificationNewMessage,
+  updateUserProfile,
+} from '../../fetchers/users'
 import {
   TPushNotificationNewMessageRequest,
   TUser,
+  TUserUpdateRequest,
 } from '../../fetchers/users.types'
 import { typography } from '../../theme'
 import MessageBubble from '../../components/MessageBubble'
@@ -30,8 +33,14 @@ import {
 import {
   AMPLITUDE_SEND_MESSAGE,
   AMPLITUDE_CONVERSATION,
+  AMPLITUDE_PICK_NOTIFICATION_PREFERENCE,
 } from '../../constants/amplitude'
 import InputItem from '../InputItem'
+import Text from '../Text'
+import { TouchableOpacity, View, Image as Img } from 'react-native'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import XIcon from '../../assets/icons/x-icon.png'
+import messageHandler from '../../utils/message-handler'
 
 type Props = {
   previousMessages: IMessage[]
@@ -49,7 +58,6 @@ const MessageList = ({
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
   const {
     sendMessage,
-    // fetchMessages,
     channels,
     currentChannel,
     messages: messagesList,
@@ -103,16 +111,107 @@ const MessageList = ({
     [channels, currentChannel]
   )
 
+  const [showNotifation, setShowNotification] = useState<boolean>(false)
+
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: (response: TUser) => {
+        Amplitude.setUserPropertiesAsync({
+          notifications: response?.push_enabled_new_messages,
+        })
+        Amplitude.logEventWithPropertiesAsync(
+          AMPLITUDE_PICK_NOTIFICATION_PREFERENCE,
+          {
+            notifications: response?.push_enabled_new_messages,
+          }
+        )
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        messageHandler.danger(JSON.stringify(err.response.data), false)
+      },
+    }
+  )
+
+  useEffect(() => {
+    if (conversationUser) {
+      const enabled = conversationUser?.push_enabled_new_messages
+      !enabled && setShowNotification(true)
+    }
+  }, [conversationUser])
+
+  const onRequestClose = () => {
+    setShowNotification(false)
+  }
+
+  const onActivateNotifications = async () => {
+    setShowNotification(false)
+    await mutateUpdateUserProfile({
+      push_enabled_new_messages: true,
+    })
+  }
+
   return (
     <MessageListContainer>
+      {showNotifation && (
+        <View
+          style={{
+            backgroundColor: '#CBC3E3',
+            height: SCREEN_HEIGHT * 0.2,
+            minHeight: 200,
+            flexDirection: 'column',
+            alignItems: 'center',
+            padding: 10,
+          }}>
+          <TouchableOpacity
+            onPress={onRequestClose}
+            style={{ alignSelf: 'flex-end', right: 10, top: 10 }}>
+            <Img source={XIcon} style={{ width: 18, height: 18 }} />
+          </TouchableOpacity>
+          <Text weight="bold" size={16}>
+            See when {conversationUser?.first_name} replies
+          </Text>
+          <Text
+            weight="bold"
+            color="gray"
+            align="center"
+            style={{
+              marginHorizontal: SCREEN_WIDTH * 0.1,
+              marginVertical: 15,
+            }}>
+            Turn on notifications so you know right away when{' '}
+            {conversationUser?.gender === 'FEMALE' ? 'she' : 'he'} messages you
+          </Text>
+          <TouchableOpacity
+            onPress={onActivateNotifications}
+            style={{
+              backgroundColor: '#842BD7',
+              borderRadius: 25,
+              height: 40,
+              width: SCREEN_WIDTH * 0.5,
+              alignItems: 'center',
+              justifyContent: 'center',
+              alignSelf: 'center',
+              marginVertical: 10,
+            }}>
+            <Text size={16} color="white" font="nats">
+              ENABLE PUSH NOTIFICATIONS
+            </Text>
+          </TouchableOpacity>
+        </View>
+      )}
       <GiftedChat
         scrollToBottom
+        isTyping
         infiniteScroll
         placeholder={'Send a message'}
         alwaysShowSend
         bottomOffset={giftedKeyboardOffset()}
         messages={messages}
-        user={{ _id: authUser.id }}
+        user={{
+          _id: authUser.id,
+        }}
         renderDay={(props) => (
           <Day
             {...props}
@@ -148,6 +247,7 @@ const MessageList = ({
               await mutatePushNotificationNewMessage({
                 user_id: conversationUser.id,
               })
+              await onRequestClose()
             }}
           />
         )}

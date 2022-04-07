@@ -31,8 +31,6 @@ import { HELP_URL } from '../../constants/urls'
 import { typography } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
 
-// import { SCREEN_WIDTH } from '../../constants/layout'
-// import SettingsPremium from './components/SettingsPremium'
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
 import LeftIcon from '../../assets/icons/left-icon.png'
 import Image from '../../components/Image'
@@ -41,43 +39,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
-  // console.log('asnaksnlknas: ', user?.avatar_url)
-
-  // const handleStripePayment = async () => {
-  //   setPremiumModal(!premiumModal)
-  //   setStripeModal(true)
-  // }
-
-  // const handlePremium = () => {
-  //   if (plan === '1 MONTH' || !plan) {
-  //     const price = 24.99
-  //     // console.warn(price)
-  //     //Send payment to Google Pay or Apple Pay
-  //     handleStripePayment()
-  //   }
-  //   if (plan === '3 MONTHS') {
-  //     const price = 59.97
-  //     // console.warn(price)
-  //     //Send payment to Google Pay or Apple Pay
-  //     handleStripePayment()
-  //   }
-  //   if (plan === '6 MONTHS') {
-  //     const price = 77.94
-  //     // console.warn(price)
-  //     //Send payment to Google Pay or Apple Pay
-  //     handleStripePayment()
-  //   }
-  //   if (plan === 'LIFETIME') {
-  //     const price = 119.99
-  //     // console.warn(price)
-  //     //Send payment to Google Pay or Apple Pay
-  //     handleStripePayment()
-  //   }
-  // }
-
-  // const [showStripeModal, setShowStripeModal] = useState<boolean>(false)
   const [showProfileModal, setShowProfileModal] = useState<boolean>(false)
-  // const [showPremiumModal, setShowPremiumModal] = useState<boolean>(false)
   const [showModeModal, setShowModeModal] = useState<boolean>(false)
   const [showPreferencesModal, setShowPreferencesModal] =
     useState<boolean>(false)
@@ -133,27 +95,6 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             </Text>
           </SettingsUserNameContainer>
         </SettingsContainerUserItem>
-        {/* Premium modal for future monetization */}
-        {/* {!user?.premium && (
-          <TouchableOpacity
-            onPress={() => setShowPremiumModal(true)}
-            style={{
-              backgroundColor: '#842BD7',
-              borderRadius: 25,
-              height: 50,
-              width: SCREEN_WIDTH * 0.5,
-              alignItems: 'center',
-              justifyContent: 'center',
-              alignSelf: 'center',
-              marginVertical: 10,
-            }}>
-            <Text
-              size={22}
-              style={{ color: 'white', fontFamily: `${typography.nats}` }}>
-              Upgrade to Premium
-            </Text>
-          </TouchableOpacity>
-        )} */}
         <SettingsContainerItem onPress={() => setShowModeModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
             Mode
@@ -242,7 +183,6 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           </View>
         </SettingsContainerItem>
 
-        {/*Edit profile toggle*/}
         <Modal
           animationType="slide"
           transparent={false}
@@ -277,17 +217,6 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             onCancel={() => setShowModeModal(false)}
           />
         </Modal>
-        {/* Premium modal for future monetization */}
-        {/* <Modal
-          animationType="slide"
-          transparent={true}
-          visible={showPremiumModal}>
-          <SettingsPremium
-            onCancel={() => {
-              setShowPremiumModal(false)
-            }}
-          />
-        </Modal> */}
         <AccountModal
           visible={showAccountModal}
           onRequestClose={() => {

@@ -1,4 +1,4 @@
-import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
+import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ParamListBase } from '@react-navigation/native'
 
 export interface ProfileProps {

@@ -60,8 +60,6 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
     })
   }
 
-  // console.log({IS_TINY_SCREEN})
-
   return (
     <>
       <SignUpTemplate

@@ -15,7 +15,7 @@ export const OverlappingImagesItem = styled.Image<{
   resize-mode: cover;
   border-radius: ${({ size }) => `${size * 0.5}px`};
   border-width: 4px;
-  border-color: ${({ theme }) => theme.colors.primary};
+  border-color: white;
 
   ${({ isOverlapp, size }) =>
     isOverlapp &&

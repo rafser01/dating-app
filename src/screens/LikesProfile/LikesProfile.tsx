@@ -103,8 +103,8 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
         <DiscoverDislikeContainer>
           <RoundButton
             image={DislikeIcon}
-            size={35}
-            imageSize={35}
+            size={25}
+            imageSize={25}
             shadowBackground
             onPress={() => {
               handleAction(false)

@@ -14,5 +14,3 @@ web-build/
 .eslintcache
 
 .env
-
-coverage
