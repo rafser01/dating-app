@@ -1,9 +1,7 @@
 import React from 'react'
 import { Platform } from 'react-native'
-//PROPS TYPES
 import { ProfileAboutCardProps } from './ProfileAboutCard.props'
 
-//STYLES
 import {
   ProfileAboutCardContainer,
   ProfileAboutCardTitle,

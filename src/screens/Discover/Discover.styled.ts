@@ -64,5 +64,5 @@ export const DiscoverHeaderContainer = styled(View)`
 `
 
 export const DiscoverProfileContainer = styled(View)`
-  margin-top: -5%;
+  margin-top: -10%;
 `

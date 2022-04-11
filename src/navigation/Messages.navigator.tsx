@@ -25,16 +25,16 @@ export function MessagesNavigator({ route }: any) {
   return (
     <Tab.Navigator
       initialRouteName="CHATS_SCREEN"
-      tabBarOptions={{
-        activeTintColor: theme.colors.primary,
-        inactiveTintColor: theme.colors.disabled,
-        labelStyle: {
+      screenOptions={{
+        tabBarActiveTintColor: theme.colors.primary,
+        tabBarInactiveTintColor: theme.colors.disabled,
+        tabBarLabelStyle: {
           fontSize: 16,
           textTransform: 'capitalize',
           fontWeight: 'bold',
           marginBottom: -7.5,
         },
-        indicatorStyle: {
+        tabBarIndicatorStyle: {
           backgroundColor: theme.colors.primary,
           left: INDICATOR_MARGIN,
           height: 1.5,

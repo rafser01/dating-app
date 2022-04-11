@@ -38,8 +38,8 @@ export function UserNavigator() {
   return (
     <Stack.Navigator
       initialRouteName="SETTINGS_SCREEN"
-      headerMode="screen"
       screenOptions={{
+        headerMode: 'screen',
         cardStyle: {
           backgroundColor: palette.background,
         },

@@ -20,7 +20,6 @@ import BackIcon from '../../../assets/icons/back.png'
 import { useSendbirdContext } from '../../../contexts/senbird'
 import DotIcon from '../../../assets/icons/elipses.png'
 import messageHandler from '../../../utils/message-handler'
-// import { storage } from '../../../utils/storage'
 import { TUser } from '../../../fetchers/users.types'
 
 export interface MessageHeaderProps {

@@ -59,7 +59,6 @@ const queryClient = new QueryClient({
           queryClient.refetchQueries(query.queryKey)
         } catch (err) {
           console.log('TODO: Redirect Login')
-          // NAVIGATE to login
         }
       }
     },
@@ -76,14 +75,21 @@ Notifications.setNotificationHandler({
 
 LogBox.ignoreLogs(['Setting a timer', 'Animated'])
 
+export type RootParamList = {
+  AUTH_NAVIGATOR: undefined
+  PRIMARY_NAVIGATOR: undefined
+}
+
 const App = () => {
   const [initialNavigationState] = useState()
-  const navigationRef = useRef<NavigationContainerRef>(null)
+  const navigationRef = useRef<NavigationContainerRef<RootParamList>>(null)
 
-  setRootNavigation(navigationRef as RefObject<NavigationContainerRef>)
+  setRootNavigation(
+    navigationRef as RefObject<NavigationContainerRef<RootParamList>>
+  )
 
   useBackButtonHandler(
-    navigationRef as RefObject<NavigationContainerRef>,
+    navigationRef as RefObject<NavigationContainerRef<RootParamList>>,
     canExit
   )
 

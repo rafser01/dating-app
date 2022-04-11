@@ -28,7 +28,7 @@ const DiscoverEmptyState = ({
           </DiscoverEmptyStateText>
         ) : (
           <DiscoverEmptyStateText>
-            You&apos;ve seen eveyone who fits your preferences, but check back
+            You&apos;ve seen everyone who fits your preferences, but check back
             soon for new people!
           </DiscoverEmptyStateText>
         )}

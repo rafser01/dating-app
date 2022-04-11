@@ -1,12 +1,7 @@
 import React from 'react'
 import { Platform } from 'react-native'
-
 import Loader from '../Loader'
-
-//PROPS TYPES
 import { ProfileAnswerCardProps } from './ProfileAnswerCard.props'
-
-//STYLES
 import {
   ProfileAnswerCardContainer,
   ProfileAnswerCardQuestion,

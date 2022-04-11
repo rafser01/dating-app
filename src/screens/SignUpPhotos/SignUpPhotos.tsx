@@ -32,6 +32,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const queryClient = useQueryClient()
   const [progress, setProgress] = useState(5)
   const [loadingCompleted, setLoadingCompleted] = useState<boolean>(true)
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [alertImagesRequirement, setAlertImagesRequirement] =
     useState<boolean>(false)
 

@@ -57,7 +57,11 @@ export type TUser = {
     | 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
     | 'SIGN_UP_WELCOME_SCREEN'
 
+  //account
+  deleted?: null | boolean
   profile_completed: boolean
+  //preferences
+  auto_expand_preference?: null | boolean
   // notifications
   email_enabled_new_messages?: null | boolean
   email_enabled_new_matches?: null | boolean

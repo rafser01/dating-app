@@ -22,11 +22,3 @@ export const env: Environment = {
     : 'd7f9391727fb61aa24fe2aab907bef74',
   GOOGLE_MAPS_KEY: 'AIzaSyDQOU5VVg9y7oyzSpxZvwcB3eFqk63GKjc',
 }
-
-// export const env: Environment = {
-//   IS_PRODUCTION: !__DEV__,
-//   API_URL: 'http://localhost:5009',
-//   TARGET_NAME: __DEV__ ? 'dev' : 'production',
-// }
-
-// console.log(env)

@@ -13,13 +13,15 @@ export const ItsAMatchContainer = styled.View`
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: #842bd7;
+  padding-bottom: ${SCREEN_HEIGHT * 0.1}px;
 `
 export const ItsAMatchTitle = styled(Text).attrs(() => ({
-  size: 48,
+  size: 55,
   align: 'center',
-  color: 'primary',
+  color: 'white',
 }))`
-  font-family: ${typography.aclonica};
+  font-family: ${typography.nats};
   margin-bottom: ${MARGIN_BOTTOM_BASE}px;
 `
 export const ItsAMatchText = styled(Text).attrs(() => ({
@@ -43,7 +45,9 @@ export const ItsAMatchButton = styled(Button).attrs(({ theme }) => ({
       marginLeft: 25,
       marginRight: 25,
     },
+    color: 'black',
   },
+  color: 'white',
 }))`
   font-family: ${typography.alata};
 `
@@ -51,7 +55,7 @@ export const ItsAMatchButton = styled(Button).attrs(({ theme }) => ({
 export const ItsAMatchButtonStart = styled(Text).attrs(() => ({
   size: 16,
   align: 'center',
-  color: 'font',
+  color: 'white',
 }))`
   margin-top: -5%;
   font-family: ${typography.alata};

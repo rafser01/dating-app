@@ -44,10 +44,13 @@ export function MatchesNavigator({ setShowTab, setLastUnreadMessages }: Props) {
   }, [newRoute])
 
   return (
-    <Stack.Navigator initialRouteName="MATCHES_SCREEN" headerMode="screen">
+    <Stack.Navigator
+      initialRouteName="MATCHES_SCREEN"
+      screenOptions={{
+        headerMode: 'screen',
+      }}>
       <Stack.Screen
         name="MATCHES_SCREEN"
-        // component={MatchesScreen}
         children={(props) => (
           <MatchesScreen
             setLastUnreadMessages={setLastUnreadMessages}
@@ -62,11 +65,8 @@ export function MatchesNavigator({ setShowTab, setLastUnreadMessages }: Props) {
         name="MESSAGES_NAVIGATOR"
         component={MessagesNavigator}
         options={{
-          header: ({ navigation, scene }) => (
-            <MessageHeader
-              onBack={navigation.goBack}
-              params={scene.route.params}
-            />
+          header: ({ navigation, route }) => (
+            <MessageHeader onBack={navigation.goBack} params={route.params} />
           ),
         }}
       />

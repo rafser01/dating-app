@@ -6,20 +6,6 @@ import {
   HttpError,
 } from './use-http.types'
 
-// export function useStartHttp<T, B>(
-//   request: HttpRequest<T, B>,
-//   cb: HttpCallback<T>,
-//   config?: HttpConfig
-// ): HttpHook<T, B> {
-//   const [fetchApi, loading] = useHttp<T, B>(request, cb, config)
-
-//   useEffect(() => {
-//     fetchApi()
-//   }, [])
-
-//   return [fetchApi, loading]
-// }
-
 export function useHttp<T, B>(
   request: HttpRequest<T, B>,
   cb?: HttpCallback<T>

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Location from 'expo-location'
@@ -26,6 +26,7 @@ import { ActivityIndicator } from 'react-native'
 import { palette } from '../../theme'
 import messageHandler from '../../utils/message-handler'
 import { AMPLITUDE_ENABLE_LOCATION } from '../../constants/amplitude'
+import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -33,6 +34,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const [location, setLocation] = useState<any | null>(null)
   const [loading, setLoading] = useState<boolean>(false)
   const [enabledLocation, setEnabledLocation] = useState<boolean>(false)
+  const [isWithin25MilesDC, setIsWithin25MilesDC] = useState<boolean>(false)
 
   const from = route.params ? route.params.from : 'auth'
 
@@ -40,6 +42,15 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     ['Me'],
     () => getMe()
   )
+
+  useEffect(() => {
+    if (user) {
+      const milesAway = calculateMilesAwayToDC(user)
+      const isWithin25MilesToDC = milesAway && milesAway <= 25
+      console.log({ isWithin25MilesToDC })
+      isWithin25MilesToDC && setIsWithin25MilesDC(isWithin25MilesToDC)
+    }
+  }, [user])
 
   const {
     mutate: mutateUpdateUserProfile,
@@ -75,6 +86,10 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
           })
           setEnabledLocation(true)
           Amplitude.setUserPropertiesAsync({ location: response.name })
+          Amplitude.setUserPropertiesAsync({
+            isWithin25MilesDC: isWithin25MilesDC,
+          })
+          console.log({ isWithin25MilesDC })
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any

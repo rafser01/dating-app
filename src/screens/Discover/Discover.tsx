@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react'
 import {
   Alert,
+  Animated,
   NativeScrollEvent,
   NativeSyntheticEvent,
   View,
+  Image,
 } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import ActionSheet from 'react-native-actionsheet'
@@ -52,16 +54,14 @@ import PreferenceIcon from '../../assets/icons/preference.png'
 import DotIcon from '../../assets/icons/elipses.png'
 import { DiscoverProps } from '.'
 import TutorialModal from '../../components/TutorialModal'
-import { SCREEN_HEIGHT } from '../../constants/layout'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import {
   AMPLITUDE_PROFILE_SHOWN,
   AMPLITUDE_LIKE,
   AMPLITUDE_DISLIKE,
 } from '../../constants/amplitude'
 
-// import { useNavigation } from '@react-navigation/core'
-
-const DiscoverScreen = ({ navigation }: DiscoverProps) => {
+const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
 
@@ -186,6 +186,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     if (!userRecommendation) {
       return
     }
+    await animatedButton()
     await mutateUpsertGrade({
       recipient_user_id: userRecommendation.id,
       liked: false,
@@ -200,6 +201,12 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollSensitivity = 4 / 3
     const offset = e.nativeEvent.contentOffset.y / scrollSensitivity
+    if (offset > 0) {
+      hideNavigator()
+    }
+    if (offset <= 0) {
+      showNavigator()
+    }
     const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
     setScrolled(scrolledPercent > 4 ? true : false)
   }
@@ -235,8 +242,6 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     }
   }, !!user)
 
-  // console.log(user?.tutorial_watched)
-
   const optionArray = ['Report', 'Cancel']
 
   const handleReportUser = async () => {
@@ -258,6 +263,45 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
     actionSheet.current.show()
   }
 
+  const hideNavigator = async () => {
+    setShowTab(false)
+  }
+
+  const showNavigator = async () => {
+    setShowTab(true)
+  }
+
+  //animations
+  const [index, setIndex] = useState(0)
+  const newValue = useRef(new Animated.Value(0)).current
+  const bounceValue = useRef(new Animated.Value(0)).current
+
+  const animatedButton = async () => {
+    setIndex(index === 1 ? 0 : 1)
+    Animated.sequence([
+      Animated.timing(newValue, {
+        toValue: 1,
+        duration: 1000,
+        useNativeDriver: true,
+      }),
+      Animated.timing(bounceValue, {
+        toValue: 1,
+        duration: 1000,
+        useNativeDriver: true,
+      }),
+      Animated.timing(newValue, {
+        toValue: 0,
+        duration: 1000,
+        useNativeDriver: true,
+      }),
+      Animated.timing(bounceValue, {
+        toValue: 0,
+        duration: 1000,
+        useNativeDriver: true,
+      }),
+    ]).start()
+  }
+
   return (
     <DiscoverContainer>
       <DiscoverHeader
@@ -276,6 +320,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
           </View>
         }
       />
+
       <ScrollView
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={20}
@@ -303,6 +348,7 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
               />
             </DiscoverEmptyContainer>
           )}
+
           {!loadingUserRecomendations && userRecommendation && (
             <DiscoverProfileContainer>
               <DiscoverProfile
@@ -313,23 +359,82 @@ const DiscoverScreen = ({ navigation }: DiscoverProps) => {
               />
             </DiscoverProfileContainer>
           )}
+
+          {userRecommendation && (
+            <Animated.View
+              style={[
+                {
+                  top: SCREEN_HEIGHT,
+                  width: SCREEN_WIDTH,
+                  height: SCREEN_HEIGHT,
+                  justifyContent: 'flex-start',
+                  alignItems: 'center',
+                },
+                {
+                  transform: [
+                    {
+                      translateY: newValue.interpolate({
+                        inputRange: [0, 0.5, 1],
+                        outputRange: [SCREEN_HEIGHT, 0, -SCREEN_HEIGHT],
+                      }),
+                    },
+                  ],
+                },
+              ]}>
+              <Animated.View
+                style={{
+                  height: 100,
+                  width: 100,
+                  borderRadius: 50,
+                  justifyContent: 'center',
+                  marginTop: 20,
+                  opacity: bounceValue.interpolate({
+                    inputRange: [0, 0.5, 1],
+                    outputRange: [0, 1, 0],
+                  }),
+                  transform: [
+                    {
+                      scale: bounceValue.interpolate({
+                        inputRange: [0, 0.5, 1],
+                        outputRange: [1, 2, 1],
+                      }),
+                    },
+                  ],
+                }}>
+                <Image
+                  source={DislikeIcon}
+                  style={{
+                    height: 50,
+                    width: 50,
+                    borderRadius: 50,
+                    alignSelf: 'center',
+                  }}
+                  resizeMode="contain"
+                />
+              </Animated.View>
+            </Animated.View>
+          )}
         </DiscoverContent>
       </ScrollView>
+
       {userRecommendation && (
         <DiscoverDislikeContainer>
           <RoundButton
             image={DislikeIcon}
-            size={35}
-            imageSize={35}
+            size={25}
+            imageSize={25}
             shadowBackground
             onPress={handleDislike}
           />
         </DiscoverDislikeContainer>
       )}
+
       <PreferenceModal
         visible={showPreferenceModal}
         onRequestClose={() => setShowPreferenceModal(false)}
+        userRecommendation={userRecommendation}
       />
+
       <ActionSheet
         ref={actionSheet}
         title="Would you like to report this account?"

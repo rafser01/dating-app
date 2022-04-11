@@ -16,7 +16,6 @@ import { ItsAMatchProps } from './ItsAMatch.props'
 import {
   ItsAMatchContainer,
   ItsAMatchTitle,
-  ItsAMatchText,
   ItsAMatchOverlappingImageContent,
   ItsAMatchButton,
   ItsAMatchButtonStart,
@@ -31,10 +30,6 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { data: conversationsData } = useQuery<TConversationResponse, Error>(
     ['Conversations'],
     () => getConversations()
-    // {
-    //   refetchInterval: 2000,
-    //   refetchIntervalInBackground: true,
-    // }
   )
   const conversations = conversationsData?.data || []
 
@@ -70,8 +65,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
 
   return (
     <ItsAMatchContainer>
-      <ItsAMatchTitle>{`It's a match!`}</ItsAMatchTitle>
-      <ItsAMatchText>You and {matchedUser.first_name} matched!</ItsAMatchText>
+      <ItsAMatchTitle>You matched!</ItsAMatchTitle>
       <ItsAMatchOverlappingImageContent>
         {user?.avatar_url && matchedUser.avatar_url && (
           <OverlappingImages

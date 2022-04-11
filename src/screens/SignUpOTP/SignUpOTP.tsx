@@ -18,7 +18,7 @@ import {
   TRegisterUserOrLoginRequest,
   TRegisterUserOrLoginResponse,
 } from '../../fetchers/auth.types'
-import { TUserUpsertPushTokenRequest } from '../../fetchers/users.types'
+import { TUser, TUserUpsertPushTokenRequest } from '../../fetchers/users.types'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import { SCREEN_HEIGHT } from '../../constants/layout'
 import Text from '../../components/Text'
@@ -34,6 +34,7 @@ import {
   AMPLITUDE_LOGIN,
   AMPLITUDE_VERIFY_PHONE_NUMBER,
 } from '../../constants/amplitude'
+import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 
 const CELL_COUNT = 6
 
@@ -88,10 +89,15 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             await mutateUpsertUserPushToken({ expo_push_token: pushToken })
           }
           if (response.profile_completed) {
+            const userData: TUser = response
+            const milesAway = calculateMilesAwayToDC(userData)
+            const isWithin25MilesToDC = milesAway && milesAway <= 25
+            isWithin25MilesToDC && console.log({ isWithin25MilesToDC })
             setIsLoggedIn(true)
             setIsProfileCompleted(response.profile_completed)
             Amplitude.setUserIdAsync(phone)
             Amplitude.setUserPropertiesAsync({
+              isWithin25MilesDC: isWithin25MilesToDC,
               is_profile_completed: response.profile_completed,
               dob: response.birth_date,
               email: response.email,

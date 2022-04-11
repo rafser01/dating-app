@@ -4,8 +4,10 @@
     "slug": "gather",
     "scheme": "gather",
     "version": "2.5.2",
-    "platforms": ["ios", "android"],
-    "sdkVersion": "41.0.0",
+    "platforms": [
+      "ios",
+      "android"
+    ],
     "orientation": "portrait",
     "icon": "./src/assets/icons/logo.png",
     "splash": {
@@ -16,7 +18,9 @@
     "updates": {
       "fallbackToCacheTimeout": 0
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "bundleIdentifier": "com.bauhauslabs.koin",
       "buildNumber": "2.3.0",
@@ -64,7 +68,10 @@
               "host": "it003.app.link"
             }
           ],
-          "category": ["BROWSABLE", "DEFAULT"]
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
       ]
     },
@@ -83,7 +90,9 @@
         }
       ]
     },
-    "plugins": ["sentry-expo"],
+    "plugins": [
+      "sentry-expo"
+    ],
     "description": ""
   }
 }

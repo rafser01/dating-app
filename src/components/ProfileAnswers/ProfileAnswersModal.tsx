@@ -5,7 +5,6 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
 import { ANSWER_MAX_LENGTH } from '../../constants/answer'
 import Divider from '../Divider'
-// import RemoveIcon from '../RemoveIcon'
 import Text from '../Text'
 import {
   ProfileAnswersModalBodyTextInput,
@@ -30,8 +29,6 @@ type Props = {
   isSignUp?: boolean
 }
 
-// const delay = (ms: number) => new Promise((res) => setTimeout(res, ms))
-
 const ProfileAnswersModal = ({
   visible,
   onClose,
@@ -45,7 +42,6 @@ const ProfileAnswersModal = ({
 
   useEffect(() => {
     if (IS_IOS) {
-      console.log('i got here ooo...')
       isSignUp && setShowModal(!showModal)
     }
   }, [isSignUp])

@@ -62,7 +62,6 @@ const EducationModal = () => {
   const actionSheet: any = useRef()
 
   const onShowPicker = () => {
-    //TODO: auto hide the date picker
     setShowPicker(!showPicker)
   }
 

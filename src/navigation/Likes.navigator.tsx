@@ -28,8 +28,8 @@ export function LikesNavigator() {
   return (
     <Stack.Navigator
       initialRouteName="LIKES_SCREEN"
-      headerMode="screen"
       screenOptions={{
+        headerMode: 'screen',
         cardStyle: {
           backgroundColor: palette.background,
         },
@@ -60,10 +60,10 @@ export function LikesNavigator() {
         name="MESSAGES_NAVIGATOR"
         component={MessagesNavigator}
         options={{
-          header: ({ navigation, scene }) => (
+          header: ({ navigation, route }) => (
             <MessageHeader
               onBack={() => navigation.navigate('LIKES_SCREEN')}
-              params={scene.route.params}
+              params={route.params}
             />
           ),
         }}

@@ -41,23 +41,19 @@ const PremiumPromptModal = () => {
   const handlePremium = () => {
     if (plan === '1 MONTH') {
       const price = 24.99
-      console.warn(price)
-      //Send payment to Google Pay or Apple Pay
+      console.log(price)
     }
     if (plan === '3 MONTHS') {
       const price = 59.97
-      console.warn(price)
-      //Send payment to Google Pay or Apple Pay
+      console.log(price)
     }
     if (plan === '6 MONTHS') {
       const price = 77.94
-      console.warn(price)
-      //Send payment to Google Pay or Apple Pay
+      console.log(price)
     }
     if (plan === 'LIFETIME') {
       const price = 119.99
-      console.warn(price)
-      //Send payment to Google Pay or Apple Pay
+      console.log(price)
     }
   }
 

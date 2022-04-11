@@ -30,17 +30,10 @@ const TutorialModal = ({
   visible,
   onClose,
   onOk,
-  // ms,
   tutorial,
   islikedPage,
   okText = 'Ok, got it',
 }: TutorialModalProps) => {
-  // useEffect(() => {
-  //   setTimeout(() => {
-  //     onClose()
-  //   }, ms)
-  // }, [visible])
-
   return (
     <Modal
       animationType="fade"

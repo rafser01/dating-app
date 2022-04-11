@@ -1,13 +1,8 @@
 import React from 'react'
-import { View } from 'react-native'
-import { Bubble, IMessage, BubbleProps } from 'react-native-gifted-chat'
+import { Bubble, IMessage, BubbleProps, Time } from 'react-native-gifted-chat'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import { typography, palette } from '../../theme'
-import {
-  // MessageListBubbleLeftTriangle,
-  // MessageListBubbleRightTriangle,
-  MessageListBubbleContainer,
-} from './MessageBubble.styled'
+import { MessageListBubbleContainer } from './MessageBubble.styled'
 
 const MessageBubble = (props: BubbleProps<IMessage>) => {
   return (
@@ -18,12 +13,10 @@ const MessageBubble = (props: BubbleProps<IMessage>) => {
           left: {
             fontFamily: typography.alata,
             color: 'black',
-            // lineHeight: 30,
           },
           right: {
             fontFamily: typography.alata,
             color: 'white',
-            // lineHeight: 30,
           },
         }}
         wrapperStyle={{
@@ -44,13 +37,27 @@ const MessageBubble = (props: BubbleProps<IMessage>) => {
             marginTop: -7,
           },
         }}
-        renderTime={() => <View />}
+        renderTime={() => (
+          <Time
+            {...props}
+            timeTextStyle={{
+              left: {
+                color: 'gray',
+                fontFamily: typography.alata,
+                fontWeight: 'bold',
+                fontSize: 8,
+              },
+              right: {
+                color: '#e5e5e5',
+                fontFamily: typography.alata,
+                fontWeight: 'bold',
+                fontSize: 8,
+              },
+            }}
+            currentMessage={props.currentMessage}
+          />
+        )}
       />
-      {/* {props.position === 'left' ? (
-        <MessageListBubbleLeftTriangle />
-      ) : (
-        <MessageListBubbleRightTriangle />
-      )} */}
     </MessageListBubbleContainer>
   )
 }

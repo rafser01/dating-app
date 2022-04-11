@@ -1,5 +1,5 @@
 import { RouteProp } from '@react-navigation/native'
-import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
+import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { LikesParamList } from '../../navigation/Likes.navigator'
 
 export interface LikesProfileProps {
