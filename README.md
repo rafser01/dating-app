@@ -47,7 +47,9 @@ yarn start
 
 Note: Use OTP in command line for verification code
 
-## Deploy
+## Deploy (new deploy to store)
+
+Good for when we want to let user know of changes and/or update Expo SDK.
 
 Before run a new build, you will need to change expo `version`, `buildNumber` (IOS) and `versionCode` (android)
 
@@ -79,7 +81,7 @@ Select build type: archive
 
 This will require you to signin to the apple developer's account.
 
-For Two-factor Authentication, contact Eric to authorize your sign in with the 6-digit-code sent to him.
+For Two-factor Authentication, contact Eric to authorize your sign in with the 6-digit-code sent to him (doesn't require every time, but definitely for first time deployers).
 
 The following credentials will be requested (appleId, ascAppId, appleTeamId) will be requested on your terminal.
 
@@ -90,6 +92,7 @@ Once authorized, you will prompted to select with team to deploy with, select Ko
 Continue till the build finishes. Once completed, download the build and upload to testflight.
 
 - OTA Deploy
+  Pushes app over the air to user's phone. Good when you don't need to notify user of change.
 
 ```
 expo publish
