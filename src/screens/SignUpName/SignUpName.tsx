@@ -12,7 +12,6 @@ import {
   SignUpPhoneNameContainer,
   SignUpTemplateSubText,
 } from './SignUpName.styled'
-import messageHandler from '../../utils/message-handler'
 import ProgressBar from '../../components/ProgressBar'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { AMPLITUDE_FILL_NAME } from '../../constants/amplitude'
@@ -37,10 +36,6 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_BIRTHDAY_SCREEN'
         )
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

@@ -19,7 +19,6 @@ import {
 } from './WorkEducation.styled'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import RightIcon from '../../assets/icons/right-icon.png'
-import messageHandler from '../../utils/message-handler'
 
 const WorkModal = () => {
   const queryClient = useQueryClient()
@@ -36,10 +35,6 @@ const WorkModal = () => {
       onSuccess: () => {
         setShowModal(false)
         queryClient.invalidateQueries(['UserProfile', user?.id])
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

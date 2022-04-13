@@ -45,10 +45,8 @@ const SignUpPhoneNumberScreen = ({
           login: route.params ? route.params.login : false,
         })
       },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
+      onError: () => {
         setShowError(true)
-        console.log(err.response.data)
       },
     }
   )

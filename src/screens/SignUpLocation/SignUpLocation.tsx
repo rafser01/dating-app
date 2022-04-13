@@ -24,7 +24,6 @@ import {
 import { PermissionHandler } from '../../utils/permission-handler'
 import { ActivityIndicator } from 'react-native'
 import { palette } from '../../theme'
-import messageHandler from '../../utils/message-handler'
 import { AMPLITUDE_ENABLE_LOCATION } from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 
@@ -59,10 +58,6 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       queryClient.invalidateQueries(['Me'])
       queryClient.invalidateQueries(['UserRecommendations'])
     },
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    onError: (err: any) => {
-      messageHandler.danger(JSON.stringify(err.response.data), false)
-    },
   })
 
   const { mutate: mutateGetLocationName } = useMutation(
@@ -89,10 +84,6 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
             isWithin25MilesDC: isWithin25MilesDC,
           })
         }
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

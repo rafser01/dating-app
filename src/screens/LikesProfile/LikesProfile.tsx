@@ -25,7 +25,6 @@ import {
   LikesProfileContainer,
   LikesProfileDiscoverContainer,
 } from './LikesProfile.styled'
-import messageHandler from '../../utils/message-handler'
 import { AMPLITUDE_MATCH } from '../../constants/amplitude'
 
 const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
@@ -66,8 +65,6 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       onError: (err: any) => {
         if (err.response.data?.msg === 'Out of likes') {
           navigation.navigate('OUT_OF_LIKES_SCREEN')
-        } else {
-          messageHandler.danger(JSON.stringify(err.response.data), false)
         }
       },
     }

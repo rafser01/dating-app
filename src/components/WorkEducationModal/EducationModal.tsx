@@ -19,7 +19,6 @@ import {
 } from './WorkEducation.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import RightIcon from '../../assets/icons/right-icon.png'
-import messageHandler from '../../utils/message-handler'
 import PickerItem from '../PickerItem'
 
 const EducationModal = () => {
@@ -39,10 +38,6 @@ const EducationModal = () => {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserProfile', user?.id])
         setShowModal(false)
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

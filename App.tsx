@@ -8,7 +8,7 @@ import {
   QueryClientProvider,
   Query,
 } from 'react-query'
-
+import { StatusBar } from 'expo-status-bar'
 import {
   SafeAreaProvider,
   initialWindowMetrics,
@@ -18,7 +18,8 @@ import { enableScreens } from 'react-native-screens'
 import * as Sentry from 'sentry-expo'
 import * as Notifications from 'expo-notifications'
 
-import { refreshToken } from './src/fetchers/auth'
+import { REFRESH_TOKEN_STORAGE } from './src/constants/storage'
+import { refreshAccessToken } from './src/fetchers/auth'
 import { RootNavigator, setRootNavigation } from './src/navigation'
 import { exitRoutes } from './src/navigation/constants/exit-routes'
 import { ThemeProvider } from './src/theme'
@@ -30,9 +31,10 @@ import paperTheme from './src/theme/paper-theme'
 import AppWrapper from './AppWrapper'
 import { SendbirdProvider } from './src/contexts/senbird'
 import { RouteProvider } from './src/contexts/route'
+import { storage } from './src/utils/storage'
 
 import { env } from './src/config/env'
-import { StatusBar } from 'expo-status-bar'
+import messageHandler from './src/utils/message-handler'
 
 if (env.SENTRY_DSN) {
   Sentry.init({
@@ -50,16 +52,42 @@ const queryClient = new QueryClient({
   queryCache: new QueryCache({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onError: async (error: any, query: Query) => {
-      if (
-        error?.response?.status === 400 &&
-        error?.response?.data?.error === 'Signature has expired'
-      ) {
-        try {
-          await refreshToken()
-          queryClient.refetchQueries(query.queryKey)
-        } catch (err) {
-          console.log('TODO: Redirect Login')
+      switch (error?.response?.status) {
+        case 500:
+          console.info(
+            'Server error: ',
+            error?.response?.status,
+            error?.response?.data
+          )
+          messageHandler.danger(
+            JSON.stringify(error?.response?.data || {}),
+            false
+          )
+          break
+        case 401: {
+          console.info(
+            'Server error: ',
+            error?.response?.status,
+            error?.response?.data
+          )
+          const refreshToken = await storage.getString(REFRESH_TOKEN_STORAGE)
+          if (refreshToken) {
+            try {
+              await refreshAccessToken(refreshToken)
+              queryClient.refetchQueries(query.queryKey)
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            } catch (err: any) {
+              console.info(
+                "Couldn't refresh token: ",
+                err?.response?.status,
+                err?.response?.data
+              )
+            }
+          }
+          break
         }
+        default:
+          break
       }
     },
   }),

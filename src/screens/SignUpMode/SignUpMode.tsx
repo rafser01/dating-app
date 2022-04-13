@@ -11,7 +11,6 @@ import {
   TMatchOption,
 } from '../../fetchers/users.types'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import messageHandler from '../../utils/message-handler'
 import SelectMode from '../../components/SelectMode'
 import { AuthParamList } from '../../navigation/Auth.navigator'
 import ProgressBar from '../../components/ProgressBar'
@@ -40,10 +39,6 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_PHOTOS_SCREEN'
         )
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

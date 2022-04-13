@@ -20,7 +20,6 @@ import {
   LikesContainer,
   LikesEmptyContainer,
 } from './Likes.styled'
-import messageHandler from '../../utils/message-handler'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
@@ -39,10 +38,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           // console.log(response?.tutorial_watched) //debug updating this value on server side
           setShowTutorialModal(false)
         }
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React from 'react'
 import {
   NavigationContainer,
   NavigationContainerRef,
@@ -8,27 +8,20 @@ import { createStackNavigator } from '@react-navigation/stack'
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
+import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
   PRIMARY_NAVIGATOR: undefined
+  DELETE_ACCOUNT_LANDING_SCREEN: undefined
 }
 
 // Create stack navigator
 const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
-  const { isLoggedIn, isProfileCompleted } = useAuthContext()
+  const { isLoggedIn } = useAuthContext()
 
-  const isAuthNavigator = useMemo(() => {
-    if (!isLoggedIn) {
-      return true
-    }
-    if (!isProfileCompleted) {
-      return true
-    }
-    return false
-  }, [isLoggedIn, isProfileCompleted])
   return (
     <Stack.Navigator
       initialRouteName="AUTH_NAVIGATOR"
@@ -38,7 +31,7 @@ const RootStack = () => {
           backgroundColor: 'white',
         },
       }}>
-      {isAuthNavigator ? (
+      {!isLoggedIn ? (
         <Stack.Screen
           name="AUTH_NAVIGATOR"
           component={AuthNavigator}
@@ -48,13 +41,22 @@ const RootStack = () => {
           }}
         />
       ) : (
-        <Stack.Screen
-          name="PRIMARY_NAVIGATOR"
-          component={PrimaryNavigator}
-          options={{
-            headerShown: false,
-          }}
-        />
+        <>
+          <Stack.Screen
+            name="PRIMARY_NAVIGATOR"
+            component={PrimaryNavigator}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="DELETE_ACCOUNT_LANDING_SCREEN"
+            component={DeleteAccountLandingScreen}
+            options={{
+              headerShown: false,
+            }}
+          />
+        </>
       )}
     </Stack.Navigator>
   )

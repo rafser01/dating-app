@@ -15,7 +15,6 @@ import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpProfileAnswersProps } from './SignUpProfileAnswers.props'
 import { SignUpProfileAnswersContainer } from './SignUpProfileAnswers.styled'
 import { REQUIRED_ANSWERS_QUANTITY } from '../../constants/answer'
-import messageHandler from '../../utils/message-handler'
 
 import ProgressBar from '../../components/ProgressBar'
 import { AMPLITUDE_FILL_ALL_PROMPTS } from '../../constants/amplitude'
@@ -50,10 +49,6 @@ const SignUpProfileAnswersScreen = ({
           response.pending_signup_step || 'SIGN_UP_WELCOME_SCREEN'
         )
       },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
-      },
     }
   )
 
@@ -61,10 +56,6 @@ const SignUpProfileAnswersScreen = ({
     useMutation((body: TUpsertUserQuoteRequest) => upsertUserQuote(body), {
       onSuccess: async () => {
         queryClient.invalidateQueries(['UserQuotes'])
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     })
 

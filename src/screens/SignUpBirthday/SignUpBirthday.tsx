@@ -11,7 +11,6 @@ import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpBirthdayProps } from './SignUpBirthday.props'
 import DateTimePicker from '@react-native-community/datetimepicker'
 import getAge from '../../utils/get-age'
-import messageHandler from '../../utils/message-handler'
 
 import { Text } from '../../components'
 import { SignUpBirthdayButton } from './SignUpBirthday.styled'
@@ -43,10 +42,6 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_GENDER_SCREEN'
         )
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

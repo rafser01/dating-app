@@ -42,7 +42,6 @@ import InputChat from '../InputChat'
 import Text from '../Text'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import XIcon from '../../assets/icons/x-icon.png'
-import messageHandler from '../../utils/message-handler'
 
 type Props = {
   previousMessages: IMessage[]
@@ -128,10 +127,6 @@ const MessageList = ({
             notifications: response?.push_enabled_new_messages,
           }
         )
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

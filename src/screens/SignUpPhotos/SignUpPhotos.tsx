@@ -17,7 +17,6 @@ import {
   REQUIRED_PHOTOS_QUANTITY,
 } from '../../constants/photo'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import messageHandler from '../../utils/message-handler'
 import { SignUpPhotosProps } from './SignUpPhotos.props'
 import {
   SignUpPhotosContainer,
@@ -65,10 +64,6 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
           response.pending_signup_step || 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
         )
       },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
-      },
     }
   )
 
@@ -78,10 +73,6 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
         queryClient.invalidateQueries(['UserImages', user?.id])
         queryClient.invalidateQueries(['Me'])
       },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
-      },
     })
 
   const { mutate: mutateDeleteUserImage, isLoading: loadingDeleteImage } =
@@ -89,10 +80,6 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserImages', user?.id])
         queryClient.invalidateQueries(['Me'])
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     })
 

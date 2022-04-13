@@ -31,7 +31,6 @@ import {
 
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 
-import messageHandler from '../../utils/message-handler'
 import { AMPLITUDE_WIDEN_PREFERENCES } from '../../constants/amplitude'
 import Text from '../Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -84,10 +83,6 @@ const PreferenceModal = ({
         Amplitude.logEventWithPropertiesAsync(AMPLITUDE_WIDEN_PREFERENCES, {
           location: user?.location,
         })
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )
@@ -203,13 +198,7 @@ const PreferenceModal = ({
   const [enableAutoExpand, setEnableAutoExpand] = useState<boolean>(false)
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
-    (body: TUserUpdateRequest) => updateUserProfile(body),
-    {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
-      },
-    }
+    (body: TUserUpdateRequest) => updateUserProfile(body)
   )
 
   return (

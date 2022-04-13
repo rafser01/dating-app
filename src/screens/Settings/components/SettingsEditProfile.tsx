@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { SafeAreaView } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
@@ -24,7 +24,6 @@ import {
 import Text from '../../../components/Text'
 import UploadImage from '../../../components/UploadImage'
 import ProfileAnswers from '../../../components/ProfileAnswers'
-import messageHandler from '../../../utils/message-handler'
 import {
   PHOTOS_QUANTITY,
   REQUIRED_PHOTOS_QUANTITY,
@@ -68,10 +67,6 @@ const SettingsEditProfile = (Props: any) => {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserQuotes', user?.id])
       },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
-      },
     }
   )
 
@@ -83,10 +78,6 @@ const SettingsEditProfile = (Props: any) => {
         queryClient.invalidateQueries(['Me'])
         setLoadingCompleted(true)
       },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
-      },
     }
   )
 
@@ -96,10 +87,6 @@ const SettingsEditProfile = (Props: any) => {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserImages', user?.id])
         queryClient.invalidateQueries(['Me'])
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )
@@ -150,7 +137,6 @@ const SettingsEditProfile = (Props: any) => {
                 setLoadingCompleted(false)
                 await mutateUploadImages(
                   images.map((image: UploadImageType) => {
-                    saveToAws(image.uri)
                     return {
                       id: image.id,
                       uri: image.uri,

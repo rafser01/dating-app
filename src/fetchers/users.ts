@@ -1,6 +1,4 @@
 import { axios, axiosParams } from './axios'
-import { IS_PROFILE_COMPLETED } from '../constants/storage'
-import { storage } from '../utils/storage'
 import {
   URL_USERS_VALIDATE_PROFILE,
   URL_USERS_UPDATE_PROFILE,
@@ -31,14 +29,7 @@ export const validateUserProfile =
       {},
       await axiosParams()
     )
-    const data = res?.data?.data
-    if (data) {
-      const { profile_completed } = data
-      if (profile_completed) {
-        await storage.setString(IS_PROFILE_COMPLETED, 'true')
-      }
-    }
-    return data
+    return res?.data?.data
   }
 
 export const updateUserProfile = async (

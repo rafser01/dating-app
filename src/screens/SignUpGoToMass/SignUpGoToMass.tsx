@@ -7,7 +7,6 @@ import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import ProgressBar from '../../components/ProgressBar'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import messageHandler from '../../utils/message-handler'
 import { SignUpGoToMassProps } from './SignUpGoToMass.props'
 import {
   UserGoToMassStepButton,
@@ -43,10 +42,6 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_MODE_SCREEN'
         )
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

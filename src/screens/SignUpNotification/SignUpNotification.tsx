@@ -12,7 +12,6 @@ import {
   SignUpNotificationButton,
   SignUpNotificationText,
 } from './SignUpNotification.styled'
-import messageHandler from '../../utils/message-handler'
 import { AMPLITUDE_PICK_NOTIFICATION_PREFERENCE } from '../../constants/amplitude'
 import DisableNotificationsModal from '../../components/DisableNotificationsModal'
 
@@ -40,10 +39,6 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       navigation.navigate(
         response.pending_signup_step || 'SIGN_UP_WAITLIST_SCREEN'
       )
-    },
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    onError: (err: any) => {
-      messageHandler.danger(JSON.stringify(err.response.data), false)
     },
   })
 

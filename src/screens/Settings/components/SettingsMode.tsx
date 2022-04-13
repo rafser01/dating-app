@@ -17,7 +17,6 @@ import { Divider } from 'react-native-paper'
 import SelectMode from '../../../components/SelectMode'
 import { MatchOption } from '../../../types/api/match-option'
 import { theme } from '../../../theme'
-import messageHandler from '../../../utils/message-handler'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
 import { AMPLITUDE_CHANGE_MODE } from '../../../constants/amplitude'
@@ -70,10 +69,6 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
         mode: user?.match_mode,
       })
       onSuccess()
-    },
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    onError: (err: any) => {
-      messageHandler.danger(JSON.stringify(err.response.data), false)
     },
   })
 

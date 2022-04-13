@@ -19,7 +19,6 @@ import {
 import BackIcon from '../../../assets/icons/back.png'
 import { useSendbirdContext } from '../../../contexts/senbird'
 import DotIcon from '../../../assets/icons/elipses.png'
-import messageHandler from '../../../utils/message-handler'
 import { TUser } from '../../../fetchers/users.types'
 
 export interface MessageHeaderProps {
@@ -79,10 +78,6 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
         if (!response?.unmatched && response?.reported) {
           Alert.alert('Submitted', 'Account successfully reported')
         }
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

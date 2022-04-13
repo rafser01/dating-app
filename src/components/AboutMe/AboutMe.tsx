@@ -7,7 +7,6 @@ import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 
 import { AboutMeContainer } from './AboutMe.styled'
 import { theme } from '../../theme'
-import messageHandler from '../../utils/message-handler'
 
 const AboutMe = () => {
   const queryClient = useQueryClient()
@@ -18,10 +17,6 @@ const AboutMe = () => {
     {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserProfile', user?.id])
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

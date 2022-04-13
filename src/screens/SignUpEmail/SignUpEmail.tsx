@@ -15,7 +15,6 @@ import {
   SignUpSkipText,
   SignUpTemplateSubText,
 } from './SignUpEmail.styled'
-import messageHandler from '../../utils/message-handler'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { AMPLITUDE_FILL_EMAIL_ADDRESS } from '../../constants/amplitude'
 
@@ -40,10 +39,6 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
           response.pending_signup_step || 'SIGN_UP_LOCATION_SCREEN',
           { from: 'auth' }
         )
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

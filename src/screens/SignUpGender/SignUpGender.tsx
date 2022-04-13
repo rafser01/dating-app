@@ -8,7 +8,6 @@ import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 
 import ProgressBar from '../../components/ProgressBar'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import messageHandler from '../../utils/message-handler'
 import { SignUpGenderProps } from './SignUpGender.props'
 
 import {
@@ -39,10 +38,6 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_GO_TO_MASS_SCREEN'
         )
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

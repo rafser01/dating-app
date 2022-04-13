@@ -1,19 +1,12 @@
 import React, { useState } from 'react'
 import { FlatList, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useMutation } from 'react-query'
-import { useQueryClient } from 'react-query'
 
-import { deleteUserAccount } from '../../fetchers/users'
 import Checkbox from '../../components/Checkbox'
-import { storage } from '../../utils/storage'
+
 import { SURVEY_LIST } from '../../constants/survey'
 import { SurveyCheckbox } from '../../types/survey-checkbox'
 import { SurveyProps } from './Survey.props'
-import messageHandler from '../../utils/message-handler'
-import { useAuthContext } from '../../contexts/auth'
-import { useRouteContext } from '../../contexts/route'
-import { useSendbirdContext } from '../../contexts/senbird'
 import {
   SurveyButton,
   SurveyButtonContainer,
@@ -28,31 +21,9 @@ import { theme } from '../../theme'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 
 const SurveyScreen = ({ navigation }: SurveyProps) => {
-  const queryClient = useQueryClient()
-  const { setCurrentUserRoute } = useRouteContext()
-  const { logout } = useAuthContext()
-  const { clearSendbirdContext } = useSendbirdContext()
   const [surveyList, setSurveyList] = useState<SurveyCheckbox[]>(SURVEY_LIST)
   const [other, setOther] = useState<string>('')
   const [changeState, setChangeState] = useState<boolean>(false)
-
-  const { mutate: mutateDeleteAccount } = useMutation(
-    (reasons: string[]) => deleteUserAccount(reasons),
-    {
-      onSuccess: async () => {
-        logout()
-        clearSendbirdContext()
-        setCurrentUserRoute(null)
-        queryClient.clear()
-        await storage.clear()
-        navigation.navigate('DELETE_ACCOUNT_LANDING_SCREEN')
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
-      },
-    }
-  )
 
   const handleCheck = (checkbox: SurveyCheckbox) => {
     const list = [...surveyList]
@@ -72,7 +43,9 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
       })
       if (reasons.length > 0) {
         reasons.push(other)
-        await mutateDeleteAccount(reasons)
+        navigation.navigate('DELETE_ACCOUNT_LANDING_SCREEN', {
+          reasons,
+        })
       }
     }
   }

@@ -9,16 +9,37 @@ type Environment = {
   GOOGLE_MAPS_KEY?: string
 }
 
-export const env: Environment = {
-  IS_PRODUCTION: !__DEV__,
-  API_URL: __DEV__
-    ? 'https://gatherapp-staging.herokuapp.com/'
-    : 'https://gatherapp-prod.herokuapp.com/',
-  TARGET_NAME: __DEV__ ? 'dev' : 'production',
-  SENTRY_DSN:
-    'https://f6e61dcfc19c47639b87b5adbe477b00@o1132001.ingest.sentry.io/6177178',
-  AMPLITUDE_API_KEY: __DEV__
-    ? '4299a75178a3d7b9e3607defdd3db807'
-    : 'd7f9391727fb61aa24fe2aab907bef74',
-  GOOGLE_MAPS_KEY: 'AIzaSyDQOU5VVg9y7oyzSpxZvwcB3eFqk63GKjc',
+const getEnv = (targetName: TargetsName): Environment => {
+  switch (targetName) {
+    case 'production':
+      return {
+        IS_PRODUCTION: true,
+        API_URL: 'https://gatherapp-prod.herokuapp.com/',
+        TARGET_NAME: targetName,
+        SENTRY_DSN:
+          'https://f6e61dcfc19c47639b87b5adbe477b00@o1132001.ingest.sentry.io/6177178',
+        AMPLITUDE_API_KEY: 'd7f9391727fb61aa24fe2aab907bef74',
+        GOOGLE_MAPS_KEY: 'AIzaSyDQOU5VVg9y7oyzSpxZvwcB3eFqk63GKjc',
+      }
+    case 'staging':
+      return {
+        IS_PRODUCTION: false,
+        API_URL: 'https://gatherapp-staging.herokuapp.com/',
+        TARGET_NAME: targetName,
+        SENTRY_DSN:
+          'https://f6e61dcfc19c47639b87b5adbe477b00@o1132001.ingest.sentry.io/6177178',
+        AMPLITUDE_API_KEY: '4299a75178a3d7b9e3607defdd3db807',
+        GOOGLE_MAPS_KEY: 'AIzaSyDQOU5VVg9y7oyzSpxZvwcB3eFqk63GKjc',
+      }
+    case 'dev':
+    default:
+      return {
+        IS_PRODUCTION: false,
+        API_URL: 'http://localhost:5009',
+        TARGET_NAME: 'dev',
+      }
+  }
 }
+
+export const env = getEnv(__DEV__ ? 'staging' : 'production')
+console.info('Environment:', env)

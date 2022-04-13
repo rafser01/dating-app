@@ -49,7 +49,6 @@ import DislikeIcon from '../../assets/icons/dislike.png'
 import HeartIcon from '../../assets/icons/heart.png'
 import DiscoverProfile from '../../components/DiscoverProfile'
 
-import messageHandler from '../../utils/message-handler'
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
 import PreferenceIcon from '../../assets/icons/preference.png'
 import DotIcon from '../../assets/icons/elipses.png'
@@ -88,9 +87,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         if (userRecommendationsData) {
           setRecommendations(userRecommendationsData)
         }
-      },
-      onError: (error) => {
-        console.error(error.message)
       },
     }
   )
@@ -134,8 +130,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       onError: (err: any) => {
         if (err.response.data?.msg === 'Out of likes') {
           navigation.navigate('OUT_OF_LIKES_SCREEN')
-        } else {
-          messageHandler.danger(JSON.stringify(err.response.data), false)
         }
       },
     }
@@ -149,10 +143,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           Alert.alert('Submitted', 'Account successfully reported')
         }
       },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
-      },
     }
   )
 
@@ -163,10 +153,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         if (response.tutorial_watched) {
           setShowTutorialModal(false)
         }
-      },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
       },
     }
   )

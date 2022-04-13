@@ -28,7 +28,6 @@ import {
 import DeleteAccountModal from '../DeleteAccountModal'
 import { useRouteContext } from '../../contexts/route'
 import { useSendbirdContext } from '../../contexts/senbird'
-import messageHandler from '../../utils/message-handler'
 import { ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { SCREEN_HEIGHT } from '../../constants/layout'
@@ -54,13 +53,7 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
-    (body: TUserUpdateRequest) => updateUserProfile(body),
-    {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
-      },
-    }
+    (body: TUserUpdateRequest) => updateUserProfile(body)
   )
 
   useOnceCall(async () => {

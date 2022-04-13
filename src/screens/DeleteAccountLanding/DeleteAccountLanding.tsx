@@ -1,6 +1,13 @@
 import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useNavigation } from '@react-navigation/native'
+import { useMutation } from 'react-query'
+import { useQueryClient } from 'react-query'
+
+import { storage } from '../../utils/storage'
+import { deleteUserAccount } from '../../fetchers/users'
+import { useAuthContext } from '../../contexts/auth'
+import { useRouteContext } from '../../contexts/route'
+import { useSendbirdContext } from '../../contexts/senbird'
 
 import {
   DeleteAccountLandingButton,
@@ -15,8 +22,27 @@ import {
 } from './DeleteAccountLanding.styled'
 import GroupImage from '../../assets/images/groupImg.png'
 
-const DeleteAccountLandingScreen = () => {
-  const navigation = useNavigation()
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const DeleteAccountLandingScreen = ({ route }: any) => {
+  const { reasons } = route.params
+  const queryClient = useQueryClient()
+  const { setCurrentUserRoute } = useRouteContext()
+  const { logout } = useAuthContext()
+  const { clearSendbirdContext } = useSendbirdContext()
+
+  const { mutate: mutateDeleteAccount } = useMutation(
+    (reasons: string[]) => deleteUserAccount(reasons),
+    {
+      onSuccess: async () => {
+        logout()
+        clearSendbirdContext()
+        setCurrentUserRoute(null)
+        queryClient.clear()
+        await storage.clear()
+      },
+    }
+  )
+
   return (
     <SafeAreaView>
       <DeleteAccountLandingContainer>
@@ -31,8 +57,8 @@ const DeleteAccountLandingScreen = () => {
         <DeleteAccountLandingContentContainer>
           <DeleteAccountLandingImage source={GroupImage} resizeMode="contain" />
           <DeleteAccountLandingButton
-            onPress={() => {
-              navigation.navigate('LANDING_SCREEN')
+            onPress={async () => {
+              await mutateDeleteAccount(reasons)
             }}>
             <DeleteAccountLandingButtonTitle>
               ta ta for now!

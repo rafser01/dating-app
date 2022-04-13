@@ -2,9 +2,8 @@ import { axios } from './axios'
 import { URL_AUTH, URL_AUTH_OTPS, URL_AUTH_REFRESH_TOKEN } from './urls'
 import { storage } from '../utils/storage'
 import {
-  TOKEN_STORAGE,
+  ACCESS_TOKEN_STORAGE,
   REFRESH_TOKEN_STORAGE,
-  IS_PROFILE_COMPLETED,
 } from '../constants/storage'
 import {
   TCreateOTPResponse,
@@ -27,27 +26,23 @@ export const registerUserOrLogin = async (
   })
   const data = res?.data?.data
   if (data) {
-    const { access_token, refresh_token, profile_completed } = data
-    await storage.setString(TOKEN_STORAGE, access_token)
+    const { access_token, refresh_token } = data
+    await storage.setString(ACCESS_TOKEN_STORAGE, access_token)
     await storage.setString(REFRESH_TOKEN_STORAGE, refresh_token)
-    if (profile_completed) {
-      await storage.setString(IS_PROFILE_COMPLETED, 'true')
-    }
-    axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`
   }
   return data
 }
 
-export const refreshToken = async (): Promise<TRefreshTokenResponse> => {
-  const refresh_token = await storage.getString(REFRESH_TOKEN_STORAGE)
+export const refreshAccessToken = async (
+  refreshToken: string
+): Promise<TRefreshTokenResponse> => {
   const res = await axios.post(URL_AUTH_REFRESH_TOKEN.path(), {
-    refresh_token,
+    refresh_token: refreshToken,
   })
   const data = res?.data?.data
   if (data) {
     const { access_token } = data
-    await storage.setString(TOKEN_STORAGE, access_token)
-    axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`
+    await storage.setString(ACCESS_TOKEN_STORAGE, access_token)
   }
   return data
 }

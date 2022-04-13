@@ -8,7 +8,7 @@ import {
   useBlurOnFulfill,
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field'
-import { useMutation } from 'react-query'
+import { useMutation, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 
 import { createOTP, registerUserOrLogin } from '../../fetchers/auth'
@@ -25,8 +25,8 @@ import Text from '../../components/Text'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { palette } from '../../theme'
-import messageHandler from '../../utils/message-handler'
 import ShieldIcon from '../../assets/icons/ShieldIcon.png'
+import messageHandler from '../../utils/message-handler'
 
 import { SignUpOTPProps } from './SignUpOTP.props'
 import {
@@ -39,6 +39,7 @@ import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
+  const queryClient = useQueryClient()
   const { showActionSheetWithOptions } = useActionSheet()
   const { phone, requestId } = route.params
   const [code, setCode] = useState('')
@@ -48,16 +49,10 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     value: code,
     setValue: setCode,
   })
-  const { setIsLoggedIn, setIsProfileCompleted, pushToken } = useAuthContext()
+  const { pushToken } = useAuthContext()
 
   const { mutate: mutateUpsertUserPushToken } = useMutation(
-    (body: TUserUpsertPushTokenRequest) => upsertUserPushToken(body),
-    {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        messageHandler.danger(JSON.stringify(err.response.data), false)
-      },
-    }
+    (body: TUserUpsertPushTokenRequest) => upsertUserPushToken(body)
   )
 
   const { mutate: mutateCreateOTP, isLoading: loadingCreateOTP } = useMutation(
@@ -70,9 +65,6 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           requestId: response.request_id,
           login: route.params ? route.params.login : false,
         })
-      },
-      onError: (err: Error) => {
-        messageHandler.danger(err.message, false)
       },
     }
   )
@@ -92,8 +84,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             const userData: TUser = response
             const milesAway = calculateMilesAwayToDC(userData)
             const isWithin25MilesToDC = milesAway && milesAway <= 25
-            setIsLoggedIn(true)
-            setIsProfileCompleted(response.profile_completed)
+            queryClient.invalidateQueries(['Me'])
             Amplitude.setUserIdAsync(phone)
             Amplitude.setUserPropertiesAsync({
               isWithin25MilesDC: isWithin25MilesToDC,
@@ -126,9 +117,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             )
           }
         },
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        onError: (err: any) => {
-          messageHandler.danger(JSON.stringify(err.response.data), false)
+        onError: () => {
+          messageHandler.danger('Invalid OTP', false)
         },
       }
     )
