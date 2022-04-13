@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import { useQuery } from 'react-query'
-
-import { getMe, getUserInterested } from '../fetchers/users'
-import { TUser } from '../fetchers/users.types'
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
 
@@ -16,9 +12,10 @@ import { MatchesNavigator } from './Matches.navigator'
 import { LikesNavigator } from './Likes.navigator'
 import { useRouteContext } from '../contexts/route'
 import { SCREEN_HEIGHT } from '../constants/layout'
-import { useNavigation } from '@react-navigation/native'
+import { useRoute } from '@react-navigation/native'
 import { useRef } from 'react'
 import { Animated } from 'react-native'
+import { useSendbirdContext } from '../contexts/senbird'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -60,37 +57,27 @@ export type PrimaryParamList = {
 
 const Tab = createBottomTabNavigator()
 
-interface isNewMsg {
-  lastMessageID: string
-  channel_url: string
-}
-
 export const PrimaryNavigator = () => {
   const { currentRoute } = useRouteContext()
-  const navigation = useNavigation()
+  const route = useRoute()
   const [showTab, setShowTab] = useState<boolean>(true)
-  const [totalUnread, setTotalUnread] = useState(0)
-  const [lastUnreadMessages, setLastUnreadMessages] = useState<isNewMsg[]>([])
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
-  const { data: interestedUsersData, refetch: refetchInterestedUsers } =
-    useQuery<TUser[], Error>(['UserInterested', user?.id], () =>
-      getUserInterested()
-    )
+  const {
+    sbUserChannelsUnreadCounts,
+    sbUserChannelsUnreadCount,
+    fetchMatches,
+    interestedUsersData,
+    fetchLikes,
+  } = useSendbirdContext()
+
   const interestedUsersCount = interestedUsersData
     ? interestedUsersData.length
     : 0
 
   useEffect(() => {
-    const refetchData = navigation.addListener(
-      'focus',
-      async () => await refetchInterestedUsers()
-    )
-    return refetchData
-  }, [navigation])
-
-  useEffect(() => {
-    lastUnreadMessages && setTotalUnread(lastUnreadMessages.length)
-  }, [lastUnreadMessages])
+    sbUserChannelsUnreadCount()
+    fetchMatches()
+    fetchLikes()
+  }, [route])
 
   useEffect(() => {
     if (currentRoute) {
@@ -176,19 +163,16 @@ export const PrimaryNavigator = () => {
       />
       <Tab.Screen
         name="MATCHES_NAVIGATOR"
-        children={() => (
-          <MatchesNavigator
-            setShowTab={setShowTab}
-            setLastUnreadMessages={setLastUnreadMessages}
-          />
-        )}
+        children={() => <MatchesNavigator setShowTab={setShowTab} />}
         options={{
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={MessagesIcon} focused={focused} size={22} />
-              {focused && totalUnread && totalUnread > 0 ? (
+              {!focused &&
+              sbUserChannelsUnreadCounts &&
+              sbUserChannelsUnreadCounts > 0 ? (
                 <ItemCountContainer>
-                  <ItemCountText>{totalUnread}</ItemCountText>
+                  <ItemCountText>{sbUserChannelsUnreadCounts}</ItemCountText>
                 </ItemCountContainer>
               ) : null}
             </Item>

@@ -104,7 +104,7 @@ const MessageList = ({
         const channel = channels[currentChannel]
         if (channel) {
           queryClient.invalidateQueries(['Conversations'])
-          channel.markAsRead()
+          await channel.markAsRead()
         }
       }
     },

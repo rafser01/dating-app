@@ -1,4 +1,9 @@
 import { ReactNode } from 'react'
+import {
+  TConversationMember,
+  TConversationResponse,
+} from '../../fetchers/conversations.types'
+import { TUser } from '../../fetchers/users.types'
 
 export interface SendBirdCredentials {
   sb_app_id: string
@@ -29,6 +34,13 @@ export type SendBirdContextType = {
   fetchMessages: (channel: SendBird.GroupChannel) => void
   setCurrentUserChannel: (channelUrl: string) => void
   clearSendbirdContext: () => void
+  sbUserChannelsUnreadCount: () => void
+  fetchMatches: () => void
+  fetchLikes: () => void
+  sbUserChannelsUnreadCounts: number | undefined
+  conversationsData: TConversationResponse | undefined
+  interestedUsersData: TUser[] | undefined
+  matchList: TConversationMember[]
 }
 
 export type SendBirdProviderProps = {

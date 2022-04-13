@@ -32,8 +32,8 @@ export interface MessageHeaderProps {
 const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const navigation = useNavigation()
   const queryClient = useQueryClient()
-  const { setCurrentUserChannel } = useSendbirdContext()
-  const { channels, currentChannel } = useSendbirdContext()
+  const { channels, currentChannel, setCurrentUserChannel, fetchMatches } =
+    useSendbirdContext()
 
   const user = params && params.conversationUser
 
@@ -49,12 +49,13 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
     }
   }
 
-  const handleBack = () => {
+  const handleBack = async () => {
     setCurrentUserChannel('')
     onBack()
     const channel = currentChannel && channels[currentChannel]
     if (channel) {
-      channel.markAsRead()
+      await channel.markAsRead()
+      fetchMatches()
     }
   }
 

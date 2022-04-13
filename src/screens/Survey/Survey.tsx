@@ -93,59 +93,61 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
             </View>
           }
           data={surveyList}
-          renderItem={({ item }) => (
-            <>
-              {item.checked && item.title === 'Other' && setChangeState(true)}
-              {!item.checked && item.title === 'Other' && setChangeState(false)}
-              {!changeState && item?.checked && item?.title !== 'Other' && (
-                <Checkbox
-                  title={item.title}
-                  checked={item.checked}
-                  onCheckChange={(checked) =>
-                    handleCheck({ ...item, checked: checked })
-                  }
-                />
-              )}
-              {!changeState && !item?.checked && (
-                <Checkbox
-                  title={item.title}
-                  checked={item.checked}
-                  onCheckChange={(checked) =>
-                    handleCheck({ ...item, checked: checked })
-                  }
-                />
-              )}
-              {item?.title === 'Other' && item.checked && (
-                <Checkbox
-                  title={item.title}
-                  checked={item.checked}
-                  onCheckChange={(checked) =>
-                    handleCheck({ ...item, checked: checked })
-                  }
-                />
-              )}
-              {item.title === 'Other' && item.checked && (
-                <TextInput
-                  value={other}
-                  multiline={true}
-                  textAlignVertical="auto"
-                  textAlign="left"
-                  onChangeText={setOther}
-                  style={{
-                    paddingTop: 20,
-                    paddingHorizontal: 10,
-                    borderColor: '#717171',
-                    borderWidth: 1,
-                    borderRadius: 10,
-                    minHeight: 100,
-                    maxHeight: SCREEN_HEIGHT * 0.25,
-                    width: SCREEN_WIDTH * 0.75,
-                  }}
-                  selectionColor={theme.colors.primary}
-                />
-              )}
-            </>
-          )}
+          renderItem={({ item }) => {
+            item.checked && item.title === 'Other' && setChangeState(true)
+            !item.checked && item.title === 'Other' && setChangeState(false)
+            return (
+              <>
+                {!changeState && item?.checked && item?.title !== 'Other' && (
+                  <Checkbox
+                    title={item.title}
+                    checked={item.checked}
+                    onCheckChange={(checked) =>
+                      handleCheck({ ...item, checked: checked })
+                    }
+                  />
+                )}
+                {!changeState && !item?.checked && (
+                  <Checkbox
+                    title={item.title}
+                    checked={item.checked}
+                    onCheckChange={(checked) =>
+                      handleCheck({ ...item, checked: checked })
+                    }
+                  />
+                )}
+                {item?.title === 'Other' && item.checked && (
+                  <Checkbox
+                    title={item.title}
+                    checked={item.checked}
+                    onCheckChange={(checked) =>
+                      handleCheck({ ...item, checked: checked })
+                    }
+                  />
+                )}
+                {item.title === 'Other' && item.checked && (
+                  <TextInput
+                    value={other}
+                    multiline={true}
+                    textAlignVertical="auto"
+                    textAlign="left"
+                    onChangeText={setOther}
+                    style={{
+                      paddingTop: 20,
+                      paddingHorizontal: 10,
+                      borderColor: '#717171',
+                      borderWidth: 1,
+                      borderRadius: 10,
+                      minHeight: 100,
+                      maxHeight: SCREEN_HEIGHT * 0.25,
+                      width: SCREEN_WIDTH * 0.75,
+                    }}
+                    selectionColor={theme.colors.primary}
+                  />
+                )}
+              </>
+            )
+          }}
           keyExtractor={(item) => item.id}
           ListFooterComponent={
             <>

@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import SendBirdSyncManager from 'sendbird-syncmanager'
 import { useQuery } from 'react-query'
 
-import { getMe } from '../../fetchers/users'
+import { getMe, getUserInterested } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import { createGenericContext } from '../../utils/create-generic-context'
 import {
@@ -13,6 +13,11 @@ import {
   SendBirdContextType,
   SendBirdProviderProps,
 } from './sendbird.types'
+import {
+  TConversationMember,
+  TConversationResponse,
+} from '../../fetchers/conversations.types'
+import { getConversations } from '../../fetchers/conversations'
 
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
@@ -173,6 +178,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
           }
         )
         await collection.appendMessage(pendingMessage)
+        await channel.markAsRead()
       }
     }
   }
@@ -188,6 +194,67 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     setIsConnected(false)
   }
 
+  //unreadMessageCount
+  const [sbUserChannelsUnreadCounts, setSbUserChannelsUnreadCounts] =
+    useState<number>()
+  const sbUserChannelsUnreadCount = async () => {
+    if (sb) {
+      await sb.getTotalUnreadMessageCount(function (count, error) {
+        if (error) {
+          return
+        }
+        setSbUserChannelsUnreadCounts(count)
+      })
+    }
+  }
+
+  //fetch user interests
+  const { data: interestedUsersData, refetch: refetchInterestedUsers } =
+    useQuery<TUser[], Error>(['UserInterested', user?.id], () =>
+      getUserInterested()
+    )
+
+  const fetchLikes = async () => {
+    await refetchInterestedUsers()
+  }
+
+  //fetch user matches
+  const [matchList, setMatchList] = useState<TConversationMember[]>([])
+
+  const { data: conversationsData, refetch: refetchConversations } = useQuery<
+    TConversationResponse,
+    Error
+  >(['Conversations'], () => getConversations())
+
+  const fetchMatches = async () => {
+    await refetchConversations()
+  }
+
+  useEffect(() => {
+    const channels = conversationsData?.data
+    const sbAppId = conversationsData?.sb_app_id
+    const sbUserAccessToken = conversationsData?.sb_user_access_token
+    if (channels && channels.length > 0 && user) {
+      const matches = channels.map((conversation) => {
+        const member = conversation.members.find((userMatch) => {
+          return userMatch.user_id !== user.id
+        })
+        if (member) {
+          member.channel_url = conversation.channel_url
+        }
+        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+        return member!
+      })
+      setMatchList(matches.filter((match) => match !== undefined))
+    }
+    if (sbAppId && sbUserAccessToken) {
+      updateSendBirdCredentials({
+        sb_app_id: sbAppId,
+        sb_user_access_token: sbUserAccessToken,
+      })
+    }
+  }, [conversationsData, user])
+
   return (
     <SendBirdContextProvider
       value={{
@@ -195,12 +262,19 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         messages,
         channels,
         currentChannel,
+        sbUserChannelsUnreadCounts,
+        conversationsData,
+        matchList,
+        interestedUsersData,
         setMessages,
         updateSendBirdCredentials,
         sendMessage,
         setCurrentUserChannel,
         fetchMessages,
+        fetchLikes,
         clearSendbirdContext,
+        sbUserChannelsUnreadCount,
+        fetchMatches,
       }}>
       {children}
     </SendBirdContextProvider>

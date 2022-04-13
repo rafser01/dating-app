@@ -4,11 +4,7 @@ import { TUser } from '../../fetchers/users.types'
 import ChatItem from '../ChatItem'
 import { ChatListProps } from './ChatList.props'
 
-const ChatList = ({
-  users,
-  onChatPress,
-  setLastUnreadMessages,
-}: ChatListProps) => {
+const ChatList = ({ users, onChatPress }: ChatListProps) => {
   return (
     <FlatList
       data={users}
@@ -19,7 +15,6 @@ const ChatList = ({
             conversationUser: TUser,
             channelUrl: string | undefined
           ) => onChatPress(conversationUser, channelUrl)}
-          setLastUnreadMessages={setLastUnreadMessages}
         />
       )}
       keyExtractor={(item, i) => `${item && item.user_id}-${i}`}

@@ -3,8 +3,6 @@ import { View } from 'react-native'
 import { useQuery } from 'react-query'
 import { find } from 'lodash'
 
-import { getConversations } from '../../fetchers/conversations'
-import { TConversationResponse } from '../../fetchers/conversations.types'
 import {
   ChatItemContainer,
   ChatItemTextContainer,
@@ -17,30 +15,15 @@ import Image from '../Image'
 import { storage } from '../../utils/storage'
 import { TUser } from '../../fetchers/users.types'
 import { getUserProfile } from '../../fetchers/users'
-import useInterval from '../../hooks/use-interval'
 import { useSendbirdContext } from '../../contexts/senbird'
 
-interface isNewMsg {
-  lastMessageID: string
-  channel_url: string
-}
-
-const ChatItem = ({
-  user,
-  onSelected,
-  setLastUnreadMessages,
-}: ChatItemProps) => {
+const ChatItem = ({ user, onSelected }: ChatItemProps) => {
   const { data: conversationUser } = useQuery<TUser, Error>(
     ['UserProfile', user.user_id],
     () => getUserProfile(user.user_id)
   )
 
-  const { channels } = useSendbirdContext()
-
-  const { data: conversationsData, refetch } = useQuery<
-    TConversationResponse,
-    Error
-  >(['Conversations'], () => getConversations())
+  const { channels, conversationsData } = useSendbirdContext()
 
   const conversations = conversationsData?.data || []
 
@@ -49,13 +32,6 @@ const ChatItem = ({
   const lastMessage = currentConversation && currentConversation.last_message
 
   const [isMessageRead, setIsMessageRead] = useState<boolean>(false)
-  const [lastMgs, setLastMgs] = useState<isNewMsg[]>([])
-
-  useInterval(() => {
-    if (conversationsData?.data) {
-      refetch()
-    }
-  }, 3000)
 
   useEffect(() => {
     if (currentConversation) {
@@ -66,73 +42,13 @@ const ChatItem = ({
     }
   }, [currentConversation])
 
-  const handleSelected = () => {
+  const handleSelected = async () => {
     if (conversationUser) {
       onSelected(conversationUser, user.channel_url)
       const channel_url = user?.channel_url
       const channel = channel_url && channels[channel_url]
       if (channel) {
-        channel.markAsRead()
-      }
-    }
-    unreadCount()
-  }
-
-  useEffect(() => {
-    isMyMessage()
-    readState()
-  }, [lastMessage, conversationsData])
-
-  useEffect(() => {
-    setLastUnreadMessages(lastMgs)
-  }, [lastMgs])
-
-  const unreadCount = async () => {
-    if (lastMessage) {
-      setIsMessageRead(true)
-      const lastMessageID = lastMessage.message_id.toString()
-      const msgChannel = currentConversation.channel_url
-      await storage.setString(lastMessageID, lastMessageID)
-      if (lastMgs) {
-        const filteredMgs = lastMgs.filter(
-          (item) => item?.channel_url !== msgChannel
-        )
-        setLastMgs(filteredMgs)
-        setLastUnreadMessages(filteredMgs)
-      }
-    }
-  }
-
-  const readState = async () => {
-    if (lastMessage) {
-      const lastMessageID = lastMessage.message_id.toString()
-      const isMessageInStore = await storage.getString(lastMessageID)
-      if (!isMessageInStore) {
-        const isMyMessage = lastMessage.user.user_id !== user.user_id
-        const msgChannel = currentConversation.channel_url
-        const found =
-          lastMgs && lastMgs.find((item) => item?.channel_url === msgChannel)
-        const isNewMsg = {
-          lastMessageID: lastMessageID,
-          channel_url: msgChannel,
-        }
-        !isMyMessage && !found && setLastMgs([...lastMgs, isNewMsg])
-      }
-    }
-  }
-
-  const isMyMessage = async () => {
-    if (lastMessage) {
-      if (lastMessage.user.user_id !== user.user_id) {
-        setIsMessageRead(true)
-      } else {
-        const lastMessageID = lastMessage.message_id.toString()
-        const isMessageInStore = await storage.getString(lastMessageID)
-        if (isMessageInStore) {
-          setIsMessageRead(true)
-        } else {
-          setIsMessageRead(false)
-        }
+        await channel.markAsRead()
       }
     }
   }
@@ -152,7 +68,7 @@ const ChatItem = ({
 
   return (
     <View>
-      {!conversationUser?.deleted && (
+      {conversationUser && (
         <>
           <ChatItemContainer onPress={handleSelected}>
             {conversationUser?.avatar_url && (

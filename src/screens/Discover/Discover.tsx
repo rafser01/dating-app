@@ -46,6 +46,7 @@ import { DiscoverContent } from './Discover.styled'
 
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
+import HeartIcon from '../../assets/icons/heart.png'
 import DiscoverProfile from '../../components/DiscoverProfile'
 
 import messageHandler from '../../utils/message-handler'
@@ -87,6 +88,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         if (userRecommendationsData) {
           setRecommendations(userRecommendationsData)
         }
+      },
+      onError: (error) => {
+        console.error(error.message)
       },
     }
   )
@@ -171,15 +175,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     if (!userRecommendation) {
       return
     }
-    await mutateUpsertGrade({
-      recipient_user_id: userRecommendation.id,
-      liked: true,
-    })
-    if (currentCandidate + 1 < recommendations.length) {
-      setCurrentCandidate(currentCandidate + 1)
-    } else {
-      refetchUserRecommendations()
-    }
+    await animatedButton()
+    setTimeout(async () => {
+      await mutateUpsertGrade({
+        recipient_user_id: userRecommendation.id,
+        liked: true,
+      })
+      if (currentCandidate + 1 < recommendations.length) {
+        setCurrentCandidate(currentCandidate + 1)
+      } else {
+        refetchUserRecommendations()
+      }
+    }, 1000)
   }
 
   const handleDislike = async () => {
@@ -187,15 +194,17 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       return
     }
     await animatedButton()
-    await mutateUpsertGrade({
-      recipient_user_id: userRecommendation.id,
-      liked: false,
-    })
-    if (currentCandidate + 1 < recommendations.length) {
-      setCurrentCandidate(currentCandidate + 1)
-    } else {
-      refetchUserRecommendations()
-    }
+    setTimeout(async () => {
+      await mutateUpsertGrade({
+        recipient_user_id: userRecommendation.id,
+        liked: false,
+      })
+      if (currentCandidate + 1 < recommendations.length) {
+        setCurrentCandidate(currentCandidate + 1)
+      } else {
+        refetchUserRecommendations()
+      }
+    }, 1000)
   }
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -273,28 +282,40 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   //animations
   const [index, setIndex] = useState(0)
-  const newValue = useRef(new Animated.Value(0)).current
-  const bounceValue = useRef(new Animated.Value(0)).current
+  const [isLike, setIsLike] = useState<boolean>(false)
+  const firstValue = useRef(new Animated.Value(0)).current
+  const secondValue = useRef(new Animated.Value(0)).current
+  const thirdValue = useRef(new Animated.Value(0)).current
 
   const animatedButton = async () => {
     setIndex(index === 1 ? 0 : 1)
     Animated.sequence([
-      Animated.timing(newValue, {
+      Animated.timing(firstValue, {
         toValue: 1,
         duration: 1000,
         useNativeDriver: true,
       }),
-      Animated.timing(bounceValue, {
+      Animated.timing(secondValue, {
         toValue: 1,
-        duration: 1000,
+        duration: 250,
         useNativeDriver: true,
       }),
-      Animated.timing(newValue, {
+      Animated.timing(thirdValue, {
+        toValue: 1,
+        duration: 500,
+        useNativeDriver: true,
+      }),
+      Animated.timing(thirdValue, {
         toValue: 0,
-        duration: 1000,
+        duration: 500,
         useNativeDriver: true,
       }),
-      Animated.timing(bounceValue, {
+      Animated.timing(secondValue, {
+        toValue: 0,
+        duration: 250,
+        useNativeDriver: true,
+      }),
+      Animated.timing(firstValue, {
         toValue: 0,
         duration: 1000,
         useNativeDriver: true,
@@ -351,68 +372,102 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
           {!loadingUserRecomendations && userRecommendation && (
             <DiscoverProfileContainer>
-              <DiscoverProfile
-                user={userRecommendation}
-                onPressLike={() => {
-                  handleLike()
-                }}
-              />
-            </DiscoverProfileContainer>
-          )}
-
-          {userRecommendation && (
-            <Animated.View
-              style={[
-                {
-                  top: SCREEN_HEIGHT,
-                  width: SCREEN_WIDTH,
-                  height: SCREEN_HEIGHT,
-                  justifyContent: 'flex-start',
-                  alignItems: 'center',
-                },
-                {
-                  transform: [
-                    {
-                      translateY: newValue.interpolate({
-                        inputRange: [0, 0.5, 1],
-                        outputRange: [SCREEN_HEIGHT, 0, -SCREEN_HEIGHT],
-                      }),
-                    },
-                  ],
-                },
-              ]}>
               <Animated.View
-                style={{
-                  height: 100,
-                  width: 100,
-                  borderRadius: 50,
-                  justifyContent: 'center',
-                  marginTop: 20,
-                  opacity: bounceValue.interpolate({
-                    inputRange: [0, 0.5, 1],
-                    outputRange: [0, 1, 0],
-                  }),
-                  transform: [
-                    {
-                      scale: bounceValue.interpolate({
-                        inputRange: [0, 0.5, 1],
-                        outputRange: [1, 2, 1],
-                      }),
-                    },
-                  ],
-                }}>
-                <Image
-                  source={DislikeIcon}
-                  style={{
-                    height: 50,
-                    width: 50,
-                    borderRadius: 50,
-                    alignSelf: 'center',
+                style={[
+                  {
+                    zIndex: firstValue.interpolate({
+                      inputRange: [0, 0.5, 1],
+                      outputRange: [0, 0, -10],
+                    }),
+                    opacity: firstValue.interpolate({
+                      inputRange: [0, 0.5, 1],
+                      outputRange: [1, 0.5, 0],
+                    }),
+                  },
+                  {
+                    transform: [
+                      {
+                        translateY: firstValue.interpolate({
+                          inputRange: [0, 0.5, 1],
+                          outputRange: [0, 50, 100],
+                        }),
+                      },
+                    ],
+                  },
+                ]}>
+                <DiscoverProfile
+                  user={userRecommendation}
+                  onPressLike={() => {
+                    setIsLike(true), handleLike()
                   }}
-                  resizeMode="contain"
                 />
               </Animated.View>
-            </Animated.View>
+              <Animated.View
+                style={[
+                  {
+                    width: SCREEN_WIDTH,
+                    height: 250,
+                    alignSelf: 'center',
+                    justifyContent: 'flex-start',
+                    alignItems: 'center',
+                    zIndex: secondValue.interpolate({
+                      inputRange: [0, 0.5, 1],
+                      outputRange: [0, 0, 10],
+                    }),
+                    opacity: secondValue.interpolate({
+                      inputRange: [0, 0.5, 1],
+                      outputRange: [0, 0.5, 1],
+                    }),
+                    position: 'absolute',
+                    backgroundColor: 'white',
+                  },
+                ]}>
+                <Animated.View
+                  style={{
+                    height: 100,
+                    width: 100,
+                    borderRadius: 50,
+                    justifyContent: 'center',
+                    marginTop: SCREEN_WIDTH * 0.2,
+                    opacity: thirdValue.interpolate({
+                      inputRange: [0, 0.5, 1],
+                      outputRange: [0, 0.5, 1],
+                    }),
+                    transform: [
+                      {
+                        scale: thirdValue.interpolate({
+                          inputRange: [0, 0.5, 1],
+                          outputRange: [0, 1, 2],
+                        }),
+                      },
+                    ],
+                  }}>
+                  {!isLike && (
+                    <Image
+                      source={DislikeIcon}
+                      style={{
+                        height: 50,
+                        width: 50,
+                        borderRadius: 50,
+                        alignSelf: 'center',
+                      }}
+                      resizeMode="contain"
+                    />
+                  )}
+                  {isLike && (
+                    <Image
+                      source={HeartIcon}
+                      style={{
+                        height: 50,
+                        width: 50,
+                        alignSelf: 'center',
+                      }}
+                      resizeMode="contain"
+                    />
+                  )}
+                </Animated.View>
+              </Animated.View>
+            </DiscoverProfileContainer>
           )}
         </DiscoverContent>
       </ScrollView>
@@ -424,7 +479,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             size={25}
             imageSize={25}
             shadowBackground
-            onPress={handleDislike}
+            onPress={() => {
+              setIsLike(false)
+              handleDislike()
+            }}
           />
         </DiscoverDislikeContainer>
       )}

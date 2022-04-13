@@ -92,7 +92,6 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             const userData: TUser = response
             const milesAway = calculateMilesAwayToDC(userData)
             const isWithin25MilesToDC = milesAway && milesAway <= 25
-            isWithin25MilesToDC && console.log({ isWithin25MilesToDC })
             setIsLoggedIn(true)
             setIsProfileCompleted(response.profile_completed)
             Amplitude.setUserIdAsync(phone)

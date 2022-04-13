@@ -16,17 +16,11 @@ export type MatchesParamList = {
 }
 
 const Stack = createStackNavigator<MatchesParamList>()
-
-interface isNewMsg {
-  lastMessageID: string
-  channel_url: string
-}
 interface Props {
   setShowTab: Dispatch<SetStateAction<boolean>>
-  setLastUnreadMessages: Dispatch<SetStateAction<isNewMsg[]>>
 }
 
-export function MatchesNavigator({ setShowTab, setLastUnreadMessages }: Props) {
+export function MatchesNavigator({ setShowTab }: Props) {
   const route = useRoute()
   const newRoute = getFocusedRouteNameFromRoute(route)
 
@@ -51,12 +45,7 @@ export function MatchesNavigator({ setShowTab, setLastUnreadMessages }: Props) {
       }}>
       <Stack.Screen
         name="MATCHES_SCREEN"
-        children={(props) => (
-          <MatchesScreen
-            setLastUnreadMessages={setLastUnreadMessages}
-            {...props}
-          />
-        )}
+        children={(props) => <MatchesScreen {...props} />}
         options={{
           header: () => <TabHeader title="Matches" divider />,
         }}

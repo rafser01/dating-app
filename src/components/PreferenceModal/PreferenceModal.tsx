@@ -164,7 +164,6 @@ const PreferenceModal = ({
     const autoExpandPreference = async () => {
       if (!userRecommendation) {
         if (userPreference && user?.auto_expand_preference) {
-          console.log('auto expanding user preference')
           const { max_age, max_distance, min_age } = userPreference
           let decreased_min_age
           let increased_max_age

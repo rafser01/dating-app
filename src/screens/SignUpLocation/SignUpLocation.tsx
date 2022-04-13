@@ -47,7 +47,6 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     if (user) {
       const milesAway = calculateMilesAwayToDC(user)
       const isWithin25MilesToDC = milesAway && milesAway <= 25
-      console.log({ isWithin25MilesToDC })
       isWithin25MilesToDC && setIsWithin25MilesDC(isWithin25MilesToDC)
     }
   }, [user])
@@ -89,7 +88,6 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
           Amplitude.setUserPropertiesAsync({
             isWithin25MilesDC: isWithin25MilesDC,
           })
-          console.log({ isWithin25MilesDC })
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
