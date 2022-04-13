@@ -8,6 +8,13 @@ import {
   GiftedChatProps,
 } from 'react-native-gifted-chat'
 import { useQueryClient, useMutation } from 'react-query'
+import {
+  TouchableOpacity,
+  View,
+  Image as Img,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native'
 
 import {
   pushNotificationNewMessage,
@@ -25,19 +32,14 @@ import { useSendbirdContext } from '../../contexts/senbird'
 import formatMessages from '../../utils/format-messages'
 import Image from '../../components/Image'
 
-import {
-  MessageListContainer,
-  ChatSendButton,
-  ChatSendButtonText,
-} from './MessageList.styled'
+import { MessageListContainer } from './MessageList.styled'
 import {
   AMPLITUDE_SEND_MESSAGE,
   AMPLITUDE_CONVERSATION,
   AMPLITUDE_PICK_NOTIFICATION_PREFERENCE,
 } from '../../constants/amplitude'
-import InputItem from '../InputItem'
+import InputChat from '../InputChat'
 import Text from '../Text'
-import { TouchableOpacity, View, Image as Img } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import XIcon from '../../assets/icons/x-icon.png'
 import messageHandler from '../../utils/message-handler'
@@ -207,7 +209,9 @@ const MessageList = ({
         infiniteScroll
         placeholder={'Send a message'}
         alwaysShowSend
-        bottomOffset={giftedKeyboardOffset()}
+        bottomOffset={
+          Platform.OS === 'ios' ? giftedKeyboardOffset() : undefined
+        }
         messages={messages}
         user={{
           _id: authUser.id,
@@ -238,7 +242,7 @@ const MessageList = ({
         }}
         renderBubble={(props) => <MessageBubble {...props} />}
         renderInputToolbar={(props: GiftedChatProps) => (
-          <InputItem
+          <InputChat
             onSend={async (message: string) => {
               if (!props.user) {
                 return
@@ -251,12 +255,12 @@ const MessageList = ({
             }}
           />
         )}
-        renderSend={({ text }) => (
-          <ChatSendButton>
-            <ChatSendButtonText text={text}>Send</ChatSendButtonText>
-          </ChatSendButton>
-        )}
       />
+      {Platform.OS === 'android' && (
+        <KeyboardAvoidingView
+          behavior="padding"
+          keyboardVerticalOffset={150}></KeyboardAvoidingView>
+      )}
     </MessageListContainer>
   )
 }

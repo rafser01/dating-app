@@ -62,7 +62,6 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
               user_id: conversationUser.id,
             })
           }}
-          manualKeyboard
         />
       </ProfileInputContainer>
     </ProfileContainer>
