@@ -41,7 +41,7 @@ const DisableNotificationsModal = ({
       <TouchableOpacity
         onPress={() => onClose(true)}
         style={{ alignSelf: 'center', marginTop: 70 }}>
-        <Text style={{ fontWeight: 'bold', marginTop: 10 }}>No Now</Text>
+        <Text style={{ fontWeight: 'bold', marginTop: 10 }}>Not Now</Text>
       </TouchableOpacity>
     </DisableNotificationsModalContent>
   )
