@@ -61,9 +61,9 @@ Before run a new build, you will need to change expo `version`, `buildNumber` (I
 expo login
 ```
 
-Use the expo credentials sent to you via slack to login and authorize your terminal for building, deploying and publishing
+Use the expo credentials from 1Password to login and authorize your terminal for building, deploying and publishing
 
-- Android Build
+### Android Build
 
 ```
 expo build:android
@@ -71,7 +71,9 @@ expo build:android
 
 Select build type: app-bundle
 
-- IOS Build
+### IOS Build
+
+#### Build
 
 ```
 expo build:ios
@@ -89,10 +91,15 @@ Check the eas.json file for the credentials (submit.production.ios{ appleId, asc
 
 Once authorized, you will prompted to select with team to deploy with, select Koin Technologies LLC for both prompts.
 
-Continue till the build finishes. Once completed, download the build and upload to testflight.
+Continue until the build finishes. Once completed, download the build
 
-- OTA Deploy
-  Pushes app over the air to user's phone. Good when you don't need to notify user of change.
+#### Upload to Testflight
+
+In order to upload to TestFlight, you'll need [Apple's Transporter app](https://apps.apple.com/us/app/transporter/id1450874784?mt=12).
+
+## OTA Deploy
+
+Pushes app over the air to user's phone. Good when you don't need to notify user of change and/or we need to update the Expo SDK.
 
 ```
 expo publish
