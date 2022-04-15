@@ -40,7 +40,7 @@
     },
     "android": {
       "package": "com.bauhauslabs.koin",
-      "versionCode": 127,
+      "versionCode": 128,
       "config": {
         "branch": {
           "apiKey": "key_live_ag5DDhbM1cEGeg0OCs8vggoltDjYliqa"
