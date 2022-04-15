@@ -118,6 +118,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               mode: userRecommendation.match_mode,
             })
           }
+          if (currentCandidate + 1 < recommendations.length) {
+            setCurrentCandidate(currentCandidate + 1)
+          } else {
+            refetchUserRecommendations()
+          }
         }
         if (response.matched_user) {
           navigation.navigate('ITS_A_MATCH_SCREEN', {
@@ -167,11 +172,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         recipient_user_id: userRecommendation.id,
         liked: true,
       })
-      if (currentCandidate + 1 < recommendations.length) {
-        setCurrentCandidate(currentCandidate + 1)
-      } else {
-        refetchUserRecommendations()
-      }
     }, 1000)
   }
 
@@ -185,11 +185,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         recipient_user_id: userRecommendation.id,
         liked: false,
       })
-      if (currentCandidate + 1 < recommendations.length) {
-        setCurrentCandidate(currentCandidate + 1)
-      } else {
-        refetchUserRecommendations()
-      }
     }, 1000)
   }
 
