@@ -1,6 +1,7 @@
 {
   "expo": {
     "name": "Gather",
+    "owner": "comegather",
     "slug": "gather",
     "scheme": "gather",
     "version": "2.5.5",
