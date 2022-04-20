@@ -325,7 +325,7 @@ const PreferenceModal = ({
               }}
               step={5}
               value={distance}
-              minimumValue={1}
+              minimumValue={5}
               maximumValue={100}
               minimumTrackTintColor={theme.colors.primary}
               maximumTrackTintColor={theme.colors.disabled}
