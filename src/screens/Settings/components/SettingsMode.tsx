@@ -64,6 +64,7 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
     onSuccess: () => {
       queryClient.invalidateQueries(['Me'])
+      queryClient.invalidateQueries(['UserRecommendations'])
       Amplitude.logEventWithPropertiesAsync(AMPLITUDE_CHANGE_MODE, {
         location: user?.location,
         mode: user?.match_mode,
