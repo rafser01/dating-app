@@ -60,10 +60,12 @@ import {
   AMPLITUDE_LIKE,
   AMPLITUDE_DISLIKE,
 } from '../../constants/amplitude'
+import { useRouteContext } from '../../contexts/route'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
+  const { openEmailSettings } = useRouteContext()
 
   const [scrolled, setScrolled] = useState<boolean>(false)
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
@@ -74,6 +76,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [currentCandidate, setCurrentCandidate] = useState<number>(0)
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+
+  useOnceCall(async () => {
+    if (openEmailSettings) {
+      navigation.navigate('USER_NAVIGATOR')
+    }
+  }, openEmailSettings)
 
   const {
     refetch: refetchUserRecommendations,

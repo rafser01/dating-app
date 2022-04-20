@@ -1,14 +1,16 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import {
   NavigationContainer,
   NavigationContainerRef,
 } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
+import * as Linking from 'expo-linking'
 
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
+import { useRouteContext } from '../contexts/route'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -21,6 +23,24 @@ const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
   const { isLoggedIn } = useAuthContext()
+  const { setOpenEmailSettings } = useRouteContext()
+
+  useEffect(() => {
+    const handleUrl = async () => {
+      const url = await Linking.getInitialURL()
+      if (url?.endsWith('/email/unsubscribe')) {
+        setOpenEmailSettings(true)
+      }
+    }
+    const init = async () => {
+      await handleUrl()
+      Linking.addEventListener('url', handleUrl)
+    }
+    init()
+    return () => {
+      Linking.removeEventListener('url', handleUrl)
+    }
+  }, [isLoggedIn])
 
   return (
     <Stack.Navigator

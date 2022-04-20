@@ -32,7 +32,11 @@ import { ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { SCREEN_HEIGHT } from '../../constants/layout'
 
-const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
+const AccountModal = ({
+  visible,
+  onRequestClose,
+  expandEmailSettings,
+}: AccountModalProps) => {
   const queryClient = useQueryClient()
   const theme = useTheme()
   const navigation = useNavigation()
@@ -40,6 +44,9 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
   const { logout } = useAuthContext()
   const { clearSendbirdContext } = useSendbirdContext()
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
+
+  const [expandedPush, setExpandedPush] = useState<boolean>(false)
+  const [expandedMail, setExpandedMail] = useState<boolean>(false)
 
   const [enablePushNewMessage, setEnablePushNewMessage] =
     useState<boolean>(false)
@@ -64,6 +71,12 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
     setEnableEmailNewMatch(user?.email_enabled_new_matches || false)
     setEnableEmailNewLike(user?.email_enabled_new_likes || false)
   }, !!user)
+
+  useOnceCall(async () => {
+    if (expandEmailSettings) {
+      setExpandedMail(true)
+    }
+  }, !!expandEmailSettings)
 
   return (
     <SafeAreaView>
@@ -97,6 +110,8 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
               <List.Section style={{ marginLeft: -5 }}>
                 <List.Accordion
                   title="Push Notifications"
+                  expanded={expandedPush}
+                  onPress={() => setExpandedPush(!expandedPush)}
                   style={{ paddingHorizontal: 0, backgroundColor: 'white' }}>
                   <List.Item
                     title="New messages"
@@ -161,6 +176,8 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
 
                 <List.Accordion
                   title="Email"
+                  expanded={expandedMail}
+                  onPress={() => setExpandedMail(!expandedMail)}
                   style={{ paddingHorizontal: 0, backgroundColor: 'white' }}>
                   <List.Item
                     title="New messages"
@@ -256,7 +273,7 @@ const AccountModal = ({ visible, onRequestClose }: AccountModalProps) => {
           onDelete={() => {
             setShowDeleteModal(false)
             if (onRequestClose) onRequestClose()
-            navigation.navigate('SURVEY_SCREEN')
+            navigation.navigate('SURVEY_SCREEN' as never)
           }}
         />
       </AccountModalContent>

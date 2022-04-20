@@ -35,9 +35,12 @@ import { SettingsNavigator } from '../../navigation/Settings.navigator'
 import LeftIcon from '../../assets/icons/left-icon.png'
 import Image from '../../components/Image'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { useRouteContext } from '../../contexts/route'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { openEmailSettings, setOpenEmailSettings } = useRouteContext()
 
   const [showProfileModal, setShowProfileModal] = useState<boolean>(false)
   const [showModeModal, setShowModeModal] = useState<boolean>(false)
@@ -218,9 +221,11 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           />
         </Modal>
         <AccountModal
-          visible={showAccountModal}
+          visible={showAccountModal || !!openEmailSettings}
+          expandEmailSettings={!!openEmailSettings}
           onRequestClose={() => {
             setShowAccountModal(false)
+            setOpenEmailSettings(false)
           }}
         />
         <WebViewModal

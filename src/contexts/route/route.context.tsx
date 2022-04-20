@@ -8,16 +8,15 @@ const [useRouteContext, RouteContextProvider] =
 
 const RouteProvider = ({ children }: RouteProviderProps) => {
   const [currentRoute, setCurrentRoute] = useState<string | null>(null)
-
-  const setCurrentUserRoute = (route: string) => {
-    setCurrentRoute(route)
-  }
+  const [openEmailSettings, setOpenEmailSettings] = useState<boolean>(false)
 
   return (
     <RouteContextProvider
       value={{
         currentRoute,
-        setCurrentUserRoute,
+        setCurrentUserRoute: setCurrentRoute,
+        openEmailSettings,
+        setOpenEmailSettings,
       }}>
       {children}
     </RouteContextProvider>
