@@ -13,6 +13,7 @@ export interface SendBirdCredentials {
 export interface SendBirdMessageParams {
   channelUrl: string
   message: string
+  recipientUserId: string
 }
 
 export type SendBirdContextType = {

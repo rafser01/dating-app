@@ -16,15 +16,8 @@ import {
   Platform,
 } from 'react-native'
 
-import {
-  pushNotificationNewMessage,
-  updateUserProfile,
-} from '../../fetchers/users'
-import {
-  TPushNotificationNewMessageRequest,
-  TUser,
-  TUserUpdateRequest,
-} from '../../fetchers/users.types'
+import { updateUserProfile } from '../../fetchers/users'
+import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
 import { typography } from '../../theme'
 import MessageBubble from '../../components/MessageBubble'
 import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
@@ -64,11 +57,6 @@ const MessageList = ({
     messages: messagesList,
   } = useSendbirdContext()
 
-  const { mutate: mutatePushNotificationNewMessage } = useMutation(
-    (body: TPushNotificationNewMessageRequest) =>
-      pushNotificationNewMessage(body)
-  )
-
   useEffect(() => {
     if (currentChannel && messagesList[currentChannel]) {
       const formatMsgs = formatMessages(messagesList[currentChannel])
@@ -91,7 +79,11 @@ const MessageList = ({
         setMessages((previousMessages) =>
           GiftedChat.append(previousMessages, [newMsg])
         )
-        sendMessage({ message, channelUrl: currentChannel })
+        sendMessage({
+          message,
+          channelUrl: currentChannel,
+          recipientUserId: conversationUser.id,
+        })
         Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SEND_MESSAGE, {
           mode: conversationUser.match_mode,
           location: conversationUser.location,
@@ -243,9 +235,6 @@ const MessageList = ({
                 return
               }
               await handleSend(message, props.user)
-              await mutatePushNotificationNewMessage({
-                user_id: conversationUser.id,
-              })
               await onRequestClose()
             }}
           />

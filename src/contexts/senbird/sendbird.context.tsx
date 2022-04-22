@@ -3,7 +3,10 @@ import SendBird from 'sendbird'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import SendBirdSyncManager from 'sendbird-syncmanager'
 import { useQuery } from 'react-query'
+import { useMutation } from 'react-query'
 
+import { pushNotificationNewMessage } from '../../fetchers/users'
+import { TPushNotificationNewMessageRequest } from '../../fetchers/users.types'
 import { getMe, getUserInterested } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import { createGenericContext } from '../../utils/create-generic-context'
@@ -26,6 +29,11 @@ const collections: Record<string, unknown> = {}
 
 const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+
+  const { mutate: mutatePushNotificationNewMessage } = useMutation(
+    (body: TPushNotificationNewMessageRequest) =>
+      pushNotificationNewMessage(body)
+  )
 
   const [currentChannel, setCurrentChannel] = useState<string | null>(null)
   const [sendBirdCredentials, setSendBirdCredentials] =
@@ -163,6 +171,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   const sendMessage = async ({
     channelUrl,
     message,
+    recipientUserId,
   }: SendBirdMessageParams) => {
     if (sb) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -174,6 +183,9 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         const pendingMessage = channel.sendUserMessage(
           params,
           (message, error) => {
+            mutatePushNotificationNewMessage({
+              user_id: recipientUserId,
+            })
             collection.handleSendMessageResponse(error, message)
           }
         )

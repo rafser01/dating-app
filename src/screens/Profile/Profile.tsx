@@ -2,10 +2,7 @@ import React, { useCallback } from 'react'
 import { Keyboard } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import * as Amplitude from 'expo-analytics-amplitude'
-import { useMutation } from 'react-query'
 
-import { pushNotificationNewMessage } from '../../fetchers/users'
-import { TPushNotificationNewMessageRequest } from '../../fetchers/users.types'
 import DiscoverProfile from '../../components/DiscoverProfile'
 import InputChat from '../../components/InputChat'
 import { useSendbirdContext } from '../../contexts/senbird'
@@ -20,15 +17,14 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
   const { currentChannel, fetchMessages, sendMessage, channels } =
     useSendbirdContext()
 
-  const { mutate: mutatePushNotificationNewMessage } = useMutation(
-    (body: TPushNotificationNewMessageRequest) =>
-      pushNotificationNewMessage(body)
-  )
-
   const handleSend = useCallback(
     async (message: string) => {
       if (currentChannel) {
-        sendMessage({ message, channelUrl: currentChannel })
+        sendMessage({
+          message,
+          channelUrl: currentChannel,
+          recipientUserId: conversationUser.id,
+        })
         Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SEND_MESSAGE, {
           mode: conversationUser.match_mode,
           location: conversationUser.location,
@@ -58,9 +54,6 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
               return
             }
             await handleSend(message)
-            await mutatePushNotificationNewMessage({
-              user_id: conversationUser.id,
-            })
           }}
         />
       </ProfileInputContainer>
