@@ -1,12 +1,6 @@
 import React, { useState, useCallback, useEffect } from 'react'
 import * as Amplitude from 'expo-analytics-amplitude'
-import {
-  GiftedChat,
-  IMessage,
-  Day,
-  User,
-  GiftedChatProps,
-} from 'react-native-gifted-chat'
+import { GiftedChat, IMessage, Day, User, Send } from 'react-native-gifted-chat'
 import { useQueryClient, useMutation } from 'react-query'
 import {
   TouchableOpacity,
@@ -15,6 +9,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native'
+import { useTheme } from 'styled-components'
 
 import { updateUserProfile } from '../../fetchers/users'
 import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
@@ -31,7 +26,6 @@ import {
   AMPLITUDE_CONVERSATION,
   AMPLITUDE_PICK_NOTIFICATION_PREFERENCE,
 } from '../../constants/amplitude'
-import InputChat from '../InputChat'
 import Text from '../Text'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import XIcon from '../../assets/icons/x-icon.png'
@@ -48,6 +42,7 @@ const MessageList = ({
   conversationUser,
 }: Props) => {
   const queryClient = useQueryClient()
+  const theme = useTheme()
 
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
   const {
@@ -199,11 +194,21 @@ const MessageList = ({
         bottomOffset={
           Platform.OS === 'ios' ? giftedKeyboardOffset() : undefined
         }
+        onSend={(messages: IMessage[]) => {
+          messages.forEach(async (message: IMessage) => {
+            if (!message.user) {
+              return
+            }
+            await handleSend(message.text, message.user)
+            await onRequestClose()
+          })
+        }}
         messages={messages}
         user={{
           _id: authUser.id,
         }}
-        renderDay={(props) => (
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        renderDay={(props: any) => (
           <Day
             {...props}
             textStyle={{ fontFamily: typography.alata, fontWeight: 'bold' }}
@@ -227,16 +232,13 @@ const MessageList = ({
             )
           }
         }}
-        renderBubble={(props) => <MessageBubble {...props} />}
-        renderInputToolbar={(props: GiftedChatProps) => (
-          <InputChat
-            onSend={async (message: string) => {
-              if (!props.user) {
-                return
-              }
-              await handleSend(message, props.user)
-              await onRequestClose()
-            }}
+        renderBubble={(props: never) => <MessageBubble {...props} />}
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        renderSend={(props: any) => (
+          <Send
+            {...props}
+            textStyle={{ color: theme.colors.primary }}
+            label={'Send'}
           />
         )}
       />
