@@ -69,3 +69,10 @@ export const SettingTitleText = styled(Text)`
   font-weight: bold;
   color: ${({ theme }) => theme.colors.paragraph};
 `
+
+export const VersionText = styled(Text)`
+  font-size: 14px;
+  margin-top: 20px;
+  font-weight: 100;
+  color: ${({ theme }) => theme.colors.paragraph};
+`
