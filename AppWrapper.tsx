@@ -21,6 +21,7 @@ type Props = {
 
 const AppWrapper = ({ children }: Props) => {
   const { top } = useSafeAreaInsets()
+
   const { setPushToken } = useAuthContext()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const notificationListener = useRef<any>()

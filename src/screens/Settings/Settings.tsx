@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useMemo } from 'react'
 import { Modal, View, Platform } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { Divider } from 'react-native-paper'
@@ -16,6 +16,7 @@ import {
   Header,
   HeaderButton,
   IconButton,
+  VersionText,
 } from './Settings.styled'
 import Text from '../../components/Text'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
@@ -30,14 +31,18 @@ import WebViewModal from '../../components/WebViewModal'
 import { HELP_URL } from '../../constants/urls'
 import { typography } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
+import app from '../../../app.json'
 
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
 import LeftIcon from '../../assets/icons/left-icon.png'
 import Image from '../../components/Image'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { useRouteContext } from '../../contexts/route'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { openEmailSettings, setOpenEmailSettings } = useRouteContext()
 
   const [showProfileModal, setShowProfileModal] = useState<boolean>(false)
   const [showModeModal, setShowModeModal] = useState<boolean>(false)
@@ -50,6 +55,17 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     const _mode = `${mode}`
     return `${_mode.charAt(0).toUpperCase()}${_mode.slice(1).toLowerCase()}`
   }
+
+  const version = useMemo(() => {
+    let version = app.expo.version
+    if (Platform.OS === 'ios') {
+      version += ` (${app.expo.ios.buildNumber})`
+    }
+    if (Platform.OS === 'android') {
+      version += ` (${app.expo.android.versionCode})`
+    }
+    return version
+  }, [app])
 
   return (
     <ScrollView showsVerticalScrollIndicator={false}>
@@ -182,6 +198,9 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             />
           </View>
         </SettingsContainerItem>
+        <SettingsContainerItem>
+          <VersionText>Version: {version}</VersionText>
+        </SettingsContainerItem>
 
         <Modal
           animationType="slide"
@@ -218,9 +237,11 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           />
         </Modal>
         <AccountModal
-          visible={showAccountModal}
+          visible={showAccountModal || !!openEmailSettings}
+          expandEmailSettings={!!openEmailSettings}
           onRequestClose={() => {
             setShowAccountModal(false)
+            setOpenEmailSettings(false)
           }}
         />
         <WebViewModal

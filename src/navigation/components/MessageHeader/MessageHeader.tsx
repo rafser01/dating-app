@@ -65,7 +65,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
         if (response?.unmatched && !response?.reported) {
           Alert.alert('Submitted', 'Account successfully unmatched')
           queryClient.invalidateQueries(['Conversations'])
-          navigation.navigate('MATCHES_SCREEN')
+          navigation.navigate('MATCHES_SCREEN' as never)
         }
         if (response?.unmatched && response?.reported) {
           Alert.alert(
@@ -73,7 +73,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
             'Account successfully reported and unmatched'
           )
           queryClient.invalidateQueries(['Conversations'])
-          navigation.navigate('MATCHES_SCREEN')
+          navigation.navigate('MATCHES_SCREEN' as never)
         }
         if (!response?.unmatched && response?.reported) {
           Alert.alert('Submitted', 'Account successfully reported')

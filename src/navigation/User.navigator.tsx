@@ -14,18 +14,19 @@ import TabHeader from './components/TabHeader'
 import { SettingsNavigator } from './Settings.navigator'
 
 export type UserParamList = {
-  SETTINGS_SCREEN: undefined
+  SETTINGS_SCREEN: {
+    openEmailSettings: boolean | undefined
+  }
   SURVEY_SCREEN: undefined
   PROFILE_NAVIGATOR: undefined
-  SIGN_UP_LOCATION_SCREEN: {
-    from: 'auth' | 'settings'
-  }
+  SIGN_UP_LOCATION_SCREEN: undefined
 }
 
 const Stack = createStackNavigator<UserParamList>()
 
 export function UserNavigator() {
-  const route = useRoute()
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const route = useRoute<any>()
   const { setCurrentUserRoute } = useRouteContext()
 
   useEffect(() => {
