@@ -39,6 +39,7 @@ import {
   DiscoverPreferenceIcon,
   DiscoverProfileContainer,
   ReportIcon,
+  DiscoverLoader,
 } from './Discover.styled'
 
 import DiscoverEmptyState from './components/DiscoverEmptyState'
@@ -60,6 +61,7 @@ import {
   AMPLITUDE_LIKE,
   AMPLITUDE_DISLIKE,
 } from '../../constants/amplitude'
+import Loader from '../../components/Loader'
 import { useRouteContext } from '../../contexts/route'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -82,6 +84,51 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       navigation.navigate('USER_NAVIGATOR')
     }
   }, openEmailSettings)
+
+  //animations
+  const [index, setIndex] = useState(0)
+  const [isLike, setIsLike] = useState<boolean>(false)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const topRef = useRef<any>(null)
+  const firstValue = useRef(new Animated.Value(0)).current
+  const secondValue = useRef(new Animated.Value(0)).current
+  const thirdValue = useRef(new Animated.Value(0)).current
+
+  const animatedNextProfile = async () => {
+    setIndex(index === 1 ? 0 : 1)
+    Animated.sequence([
+      Animated.timing(firstValue, {
+        toValue: 1,
+        duration: 1000,
+        useNativeDriver: true,
+      }),
+      Animated.timing(secondValue, {
+        toValue: 1,
+        duration: 250,
+        useNativeDriver: true,
+      }),
+      Animated.timing(thirdValue, {
+        toValue: 1,
+        duration: 500,
+        useNativeDriver: true,
+      }),
+      Animated.timing(thirdValue, {
+        toValue: 0,
+        duration: 500,
+        useNativeDriver: true,
+      }),
+      Animated.timing(secondValue, {
+        toValue: 0,
+        duration: 250,
+        useNativeDriver: true,
+      }),
+      Animated.timing(firstValue, {
+        toValue: 0,
+        duration: 1000,
+        useNativeDriver: true,
+      }),
+    ]).start()
+  }
 
   const {
     refetch: refetchUserRecommendations,
@@ -127,7 +174,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             })
           }
           if (currentCandidate + 1 < recommendations.length) {
-            setCurrentCandidate(currentCandidate + 1)
+            await animatedNextProfile()
+            setTimeout(async () => {
+              setCurrentCandidate(currentCandidate + 1)
+              topRef.current?.scrollTo({ y: 0, animated: false })
+            }, 1000)
           } else {
             refetchUserRecommendations()
           }
@@ -174,26 +225,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     if (!userRecommendation) {
       return
     }
-    await animatedButton()
-    setTimeout(async () => {
-      await mutateUpsertGrade({
-        recipient_user_id: userRecommendation.id,
-        liked: true,
-      })
-    }, 1000)
+    await mutateUpsertGrade({
+      recipient_user_id: userRecommendation.id,
+      liked: true,
+    })
   }
 
   const handleDislike = async () => {
     if (!userRecommendation) {
       return
     }
-    await animatedButton()
-    setTimeout(async () => {
-      await mutateUpsertGrade({
-        recipient_user_id: userRecommendation.id,
-        liked: false,
-      })
-    }, 1000)
+    await mutateUpsertGrade({
+      recipient_user_id: userRecommendation.id,
+      liked: false,
+    })
   }
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -269,49 +314,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     setShowTab(true)
   }
 
-  //animations
-  const [index, setIndex] = useState(0)
-  const [isLike, setIsLike] = useState<boolean>(false)
-  const firstValue = useRef(new Animated.Value(0)).current
-  const secondValue = useRef(new Animated.Value(0)).current
-  const thirdValue = useRef(new Animated.Value(0)).current
-
-  const animatedButton = async () => {
-    setIndex(index === 1 ? 0 : 1)
-    Animated.sequence([
-      Animated.timing(firstValue, {
-        toValue: 1,
-        duration: 1000,
-        useNativeDriver: true,
-      }),
-      Animated.timing(secondValue, {
-        toValue: 1,
-        duration: 250,
-        useNativeDriver: true,
-      }),
-      Animated.timing(thirdValue, {
-        toValue: 1,
-        duration: 500,
-        useNativeDriver: true,
-      }),
-      Animated.timing(thirdValue, {
-        toValue: 0,
-        duration: 500,
-        useNativeDriver: true,
-      }),
-      Animated.timing(secondValue, {
-        toValue: 0,
-        duration: 250,
-        useNativeDriver: true,
-      }),
-      Animated.timing(firstValue, {
-        toValue: 0,
-        duration: 1000,
-        useNativeDriver: true,
-      }),
-    ]).start()
-  }
-
   return (
     <DiscoverContainer>
       <DiscoverHeader
@@ -334,7 +336,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       <ScrollView
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={20}
-        onScroll={onScroll}>
+        onScroll={onScroll}
+        ref={topRef}>
+        {loadingUserRecomendations && (
+          <DiscoverLoader>
+            <Loader size={128} />
+          </DiscoverLoader>
+        )}
         <DiscoverContent>
           <TutorialModal
             visible={showTutorialModal}

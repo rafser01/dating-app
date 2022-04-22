@@ -66,3 +66,9 @@ export const DiscoverHeaderContainer = styled(View)`
 export const DiscoverProfileContainer = styled(View)`
   margin-top: -10%;
 `
+
+export const DiscoverLoader = styled.View`
+  position: absolute;
+  margin-top: 50%;
+  margin-left: 28%;
+`
