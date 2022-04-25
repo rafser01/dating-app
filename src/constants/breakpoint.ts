@@ -4,3 +4,10 @@ import { Platform } from 'react-native'
 export const IS_BIG_SCREEN = SCREEN_WIDTH >= 400 ? true : false
 export const IS_TINY_SCREEN = SCREEN_WIDTH <= 375 ? true : false
 export const IS_IOS = Platform.OS === 'ios' ? true : false
+
+export const MEDIA_VALUE = {
+  STANDARD_WIDTH: 414,
+  STANDARD_HEIGHT: 896,
+  SCREEN_PIXEL: 1.273,
+  LARGE_SCREEN_WIDTH: 786,
+}

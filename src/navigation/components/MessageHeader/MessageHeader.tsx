@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Alert, View } from 'react-native'
+import { Alert } from 'react-native'
 import ActionSheet from 'react-native-actionsheet'
 import { useQueryClient, useMutation } from 'react-query'
 import { useNavigation } from '@react-navigation/native'
@@ -13,8 +13,9 @@ import {
   MessageHeaderContainer,
   MessageHeaderIcon,
   MessageHeaderTitle,
-  MessageHeaderContent,
   MessageReportIcon,
+  MessageHeaderWrapper,
+  ImageWrapper,
 } from './MessageHeader.styled'
 import BackIcon from '../../../assets/icons/back.png'
 import { useSendbirdContext } from '../../../contexts/senbird'
@@ -104,18 +105,20 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
 
   return (
     <MessageHeaderContainer>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-        <MessageHeaderContent onPress={handleBack}>
+      <MessageHeaderWrapper>
+        <ImageWrapper onPress={handleBack}>
           <MessageHeaderIcon source={BackIcon} />
-          <MessageHeaderTitle>{userNickName}</MessageHeaderTitle>
-        </MessageHeaderContent>
-        <MessageHeaderContent
+          <MessageHeaderTitle onPress={handleBack}>
+            {userNickName}
+          </MessageHeaderTitle>
+        </ImageWrapper>
+        <ImageWrapper
           onPress={() => {
             actionSheet.current.show()
           }}>
           <MessageReportIcon source={DotIcon} />
-        </MessageHeaderContent>
-      </View>
+        </ImageWrapper>
+      </MessageHeaderWrapper>
 
       <ActionSheet
         ref={actionSheet}
