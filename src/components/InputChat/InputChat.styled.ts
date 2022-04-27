@@ -24,7 +24,7 @@ export const InputChatField = styled(Input)`
 
 export const InputChatButton = styled(TouchableOpacity)`
   position: absolute;
-  top: 15px;
+  top: 5px;
   right: 15px;
 `
 

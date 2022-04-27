@@ -8,10 +8,6 @@ export const ProfileContainer = styled(View)`
   align-items: center;
 `
 export const ProfileInputContainer = styled(View)`
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
   background: white;
   width: ${SCREEN_WIDTH}px;
 `

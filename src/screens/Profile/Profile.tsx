@@ -2,6 +2,7 @@ import React, { useCallback } from 'react'
 import { Keyboard } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import * as Amplitude from 'expo-analytics-amplitude'
+import { KeyboardAvoidingView, Platform } from 'react-native'
 
 import DiscoverProfile from '../../components/DiscoverProfile'
 import InputChat from '../../components/InputChat'
@@ -43,10 +44,16 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
   )
 
   return (
-    <ProfileContainer>
-      <ScrollView>
-        <DiscoverProfile user={conversationUser} hideUserTitle />
-      </ScrollView>
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      style={{ flex: 1 }}
+      contentContainerStyle={{ flex: 1 }}
+      keyboardVerticalOffset={130}>
+      <ProfileContainer>
+        <ScrollView>
+          <DiscoverProfile user={conversationUser} hideUserTitle />
+        </ScrollView>
+      </ProfileContainer>
       <ProfileInputContainer>
         <InputChat
           onSend={async (message: string) => {
@@ -57,7 +64,7 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
           }}
         />
       </ProfileInputContainer>
-    </ProfileContainer>
+    </KeyboardAvoidingView>
   )
 }
 
