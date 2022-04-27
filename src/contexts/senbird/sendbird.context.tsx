@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import SendBird from 'sendbird'
+import { debounce } from 'lodash'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import SendBirdSyncManager from 'sendbird-syncmanager'
 import { useQuery } from 'react-query'
@@ -65,51 +66,58 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     }
   }, [sendBirdCredentials, user])
 
-  const sendBirdInitialization = (
-    userId: string,
-    sb: SendBird.SendBirdInstance,
-    sendBirdCredentials: SendBirdCredentials
-  ) => {
-    const options = new SendBirdSyncManager.Options()
-    options.messageCollectionCapacity = 2000
-    options.maxFailedMessageCountPerChannel = 5
-    SendBirdSyncManager.setup(userId, options)
-      .then(() => {
-        console.info('SyncManager set up done')
-        if (sb) {
-          // Log level and connection handler
-          SendBird.setLogLevel(SendBird.LogLevel.NONE)
-          const handler = new sb.ConnectionHandler()
-          handler.onReconnectStarted = () => {
-            SendBirdSyncManager.getInstance().pauseSync()
-          }
-          handler.onReconnectSucceeded = () => {
-            SendBirdSyncManager.getInstance().resumeSync()
-          }
-          sb.addConnectionHandler(`${userId}_handlerId`, handler)
-          // Connect to sendbird
-          if (sendBirdCredentials) {
-            sb.connect(
-              userId,
-              sendBirdCredentials.sb_user_access_token,
-              async (user, error) => {
-                if (user) {
-                  setIsConnected(true)
-                  await fetchConversations(sb)
+  const sendBirdInitialization = debounce(
+    (
+      userId: string,
+      sb: SendBird.SendBirdInstance,
+      sendBirdCredentials: SendBirdCredentials
+    ) => {
+      const options = new SendBirdSyncManager.Options()
+      options.messageCollectionCapacity = 2000
+      options.maxFailedMessageCountPerChannel = 5
+      SendBirdSyncManager.setup(userId, options)
+        .then(() => {
+          console.info('SyncManager set up done')
+          if (sb) {
+            // Log level and connection handler
+            SendBird.setLogLevel(SendBird.LogLevel.NONE)
+            const handler = new sb.ConnectionHandler()
+            handler.onReconnectStarted = () => {
+              SendBirdSyncManager.getInstance().pauseSync()
+            }
+            handler.onReconnectSucceeded = () => {
+              SendBirdSyncManager.getInstance().resumeSync()
+            }
+            sb.addConnectionHandler(`${userId}_handlerId`, handler)
+            // Connect to sendbird
+            if (sendBirdCredentials) {
+              sb.connect(
+                userId,
+                sendBirdCredentials.sb_user_access_token,
+                async (user, error) => {
+                  if (user) {
+                    setIsConnected(true)
+                    await fetchConversations(sb)
+                  }
+                  if (error) {
+                    console.warn(error.message)
+                    return
+                  }
                 }
-                if (error) {
-                  console.warn(error.message)
-                  return
-                }
-              }
-            )
+              )
+            }
           }
-        }
-      })
-      .catch((err) => {
-        console.error(err)
-      })
-  }
+        })
+        .catch((err) => {
+          console.error(err)
+        })
+    },
+    300,
+    {
+      leading: true,
+      trailing: false,
+    }
+  )
 
   // Fetch conversations once connected
   const fetchConversations = async (sb: SendBird.SendBirdInstance) => {
@@ -168,32 +176,35 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     setSendBirdCredentials(credentials)
   }
 
-  const sendMessage = async ({
-    channelUrl,
-    message,
-    recipientUserId,
-  }: SendBirdMessageParams) => {
-    if (sb) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const collection: any = collections[channelUrl]
-      const channel = channels[channelUrl]
-      if (channel && collection) {
-        const params = new sb.UserMessageParams()
-        params.message = message
-        const pendingMessage = channel.sendUserMessage(
-          params,
-          (message, error) => {
-            mutatePushNotificationNewMessage({
-              user_id: recipientUserId,
-            })
-            collection.handleSendMessageResponse(error, message)
-          }
-        )
-        await collection.appendMessage(pendingMessage)
-        await channel.markAsRead()
+  const sendMessage = debounce(
+    async ({ channelUrl, message, recipientUserId }: SendBirdMessageParams) => {
+      if (sb) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const collection: any = collections[channelUrl]
+        const channel = channels[channelUrl]
+        if (channel && collection) {
+          const params = new sb.UserMessageParams()
+          params.message = message
+          const pendingMessage = channel.sendUserMessage(
+            params,
+            (message, error) => {
+              mutatePushNotificationNewMessage({
+                user_id: recipientUserId,
+              })
+              collection.handleSendMessageResponse(error, message)
+            }
+          )
+          await collection.appendMessage(pendingMessage)
+          await channel.markAsRead()
+        }
       }
+    },
+    300,
+    {
+      leading: true,
+      trailing: false,
     }
-  }
+  )
 
   const setCurrentUserChannel = (channelUrl: string) => {
     setCurrentChannel(channelUrl)
