@@ -1,6 +1,13 @@
 import React, { useState, useCallback, useEffect } from 'react'
 import * as Amplitude from 'expo-analytics-amplitude'
-import { GiftedChat, IMessage, Day, User, Send } from 'react-native-gifted-chat'
+import {
+  GiftedChat,
+  IMessage,
+  Day,
+  User,
+  Send,
+  InputToolbar,
+} from 'react-native-gifted-chat'
 import { useQueryClient, useMutation } from 'react-query'
 import {
   TouchableOpacity,
@@ -203,7 +210,22 @@ const MessageList = ({
             await onRequestClose()
           })
         }}
-        messages={messages}
+        messages={
+          conversationUser.deleted
+            ? [
+                {
+                  text: `${conversationUser.first_name} has deleted their account`,
+                  _id: authUser.id,
+                  user: {
+                    _id: conversationUser.id,
+                    name: conversationUser.first_name || undefined,
+                  },
+                  createdAt: Date.now(),
+                },
+                ...messages,
+              ]
+            : messages
+        }
         user={{
           _id: authUser.id,
         }}
@@ -237,10 +259,23 @@ const MessageList = ({
         renderSend={(props: any) => (
           <Send
             {...props}
-            textStyle={{ color: theme.colors.primary }}
+            textStyle={{
+              color: conversationUser.deleted ? 'gray' : theme.colors.primary,
+            }}
             label={'Send'}
+            disabled={conversationUser.deleted}
           />
         )}
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        renderInputToolbar={(props: any) => {
+          if (conversationUser.deleted) {
+            return null
+          }
+          return <InputToolbar {...props} />
+        }}
+        minComposerHeight={conversationUser.deleted ? 0 : undefined}
+        maxComposerHeight={conversationUser.deleted ? 0 : undefined}
+        minInputToolbarHeight={conversationUser.deleted ? 0 : undefined}
       />
       {Platform.OS === 'android' && (
         <KeyboardAvoidingView

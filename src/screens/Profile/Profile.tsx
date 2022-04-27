@@ -8,9 +8,14 @@ import DiscoverProfile from '../../components/DiscoverProfile'
 import InputChat from '../../components/InputChat'
 import { useSendbirdContext } from '../../contexts/senbird'
 import { ProfileProps } from './Profile.props'
-import { ProfileContainer, ProfileInputContainer } from './Profile.styled'
+import {
+  ProfileContainer,
+  ProfileInputContainer,
+  ProfileCenteredText,
+} from './Profile.styled'
 
 import { AMPLITUDE_SEND_MESSAGE } from '../../constants/amplitude'
+import { Text } from 'react-native-paper'
 
 const ProfileScreen = ({ navigation, route }: ProfileProps) => {
   const conversationUser = route.params.conversationUser
@@ -50,20 +55,28 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
       contentContainerStyle={{ flex: 1 }}
       keyboardVerticalOffset={130}>
       <ProfileContainer>
-        <ScrollView>
-          <DiscoverProfile user={conversationUser} hideUserTitle />
-        </ScrollView>
+        {!conversationUser.deleted ? (
+          <ScrollView>
+            <DiscoverProfile user={conversationUser} hideUserTitle />
+          </ScrollView>
+        ) : (
+          <ProfileCenteredText>
+            <Text>{conversationUser.first_name} has deleted their account</Text>
+          </ProfileCenteredText>
+        )}
       </ProfileContainer>
-      <ProfileInputContainer>
-        <InputChat
-          onSend={async (message: string) => {
-            if (!conversationUser) {
-              return
-            }
-            await handleSend(message)
-          }}
-        />
-      </ProfileInputContainer>
+      {!conversationUser.deleted && (
+        <ProfileInputContainer>
+          <InputChat
+            onSend={async (message: string) => {
+              if (!conversationUser) {
+                return
+              }
+              await handleSend(message)
+            }}
+          />
+        </ProfileInputContainer>
+      )}
     </KeyboardAvoidingView>
   )
 }

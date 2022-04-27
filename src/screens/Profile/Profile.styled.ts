@@ -11,3 +11,9 @@ export const ProfileInputContainer = styled(View)`
   background: white;
   width: ${SCREEN_WIDTH}px;
 `
+
+export const ProfileCenteredText = styled(View)`
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+`

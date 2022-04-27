@@ -57,7 +57,9 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
 
   const getUserNickName = async () => {
     if (user) {
-      const name = conversationUser?.first_name
+      const name = conversationUser?.deleted
+        ? `${conversationUser?.first_name} (Deleted)`
+        : conversationUser?.first_name
       const channel_url = currentConversation?.channel_url
       if (name && channel_url) {
         setUserNickName(name)
@@ -71,7 +73,7 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
       {conversationUser && (
         <>
           <ChatItemContainer onPress={handleSelected}>
-            {conversationUser?.avatar_url && (
+            {conversationUser?.avatar_url && !conversationUser?.deleted && (
               <Image
                 url={conversationUser?.avatar_url}
                 style={{
