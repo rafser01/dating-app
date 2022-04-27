@@ -38,7 +38,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   return (
     <AuthContextProvider
       value={{
-        isLoggedIn: user?.profile_completed || false,
+        isLoggedIn: user ? user?.profile_completed : false,
         logout,
         pushToken,
         setPushToken,

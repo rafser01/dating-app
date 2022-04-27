@@ -24,6 +24,7 @@ import {
   AccountModalAction,
   AccountModalLogOut,
   AccountModalRemoveContainer,
+  ActivityIndicator,
 } from './AccountModal.styled'
 import DeleteAccountModal from '../DeleteAccountModal'
 import { useRouteContext } from '../../contexts/route'
@@ -44,6 +45,7 @@ const AccountModal = ({
   const { logout } = useAuthContext()
   const { clearSendbirdContext } = useSendbirdContext()
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
+  const [showLoader, setShowLoader] = useState<boolean>(false)
 
   const [expandedPush, setExpandedPush] = useState<boolean>(false)
   const [expandedMail, setExpandedMail] = useState<boolean>(false)
@@ -72,6 +74,15 @@ const AccountModal = ({
     setEnableEmailNewLike(user?.email_enabled_new_likes || false)
   }, !!user)
 
+  const logoutHandler = () => {
+    setShowLoader(!showLoader)
+    logout()
+    clearSendbirdContext()
+    setCurrentUserRoute(null)
+    queryClient.clear()
+    setShowLoader(!showLoader)
+  }
+
   useOnceCall(async () => {
     if (expandEmailSettings) {
       setExpandedMail(true)
@@ -86,6 +97,9 @@ const AccountModal = ({
         onDismiss={onRequestClose}
         transparent={false}>
         <ScrollView>
+          {showLoader ? (
+            <ActivityIndicator size="large" color={theme.colors.primary} />
+          ) : null}
           <AccountModalContainer style={{ marginTop: SCREEN_HEIGHT * 0.05 }}>
             <AccountModalHeader>
               <AccountModalTitle>Account</AccountModalTitle>
@@ -244,14 +258,7 @@ const AccountModal = ({
 
             <AccountModalLogOut style={{ marginTop: SCREEN_HEIGHT * 0.1 }}>
               <Divider />
-              <AccountModalAction
-                center={true}
-                onPress={() => {
-                  logout()
-                  clearSendbirdContext()
-                  setCurrentUserRoute(null)
-                  queryClient.clear()
-                }}>
+              <AccountModalAction center={true} onPress={logoutHandler}>
                 <AccountModalText>Log out</AccountModalText>
               </AccountModalAction>
               <Divider />

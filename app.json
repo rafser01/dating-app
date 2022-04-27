@@ -8,11 +8,6 @@
     "platforms": ["ios", "android"],
     "orientation": "portrait",
     "icon": "./src/assets/icons/logo.png",
-    "splash": {
-      "image": "./src/assets/icons/gather-splash-screen.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#842BD7"
-    },
     "updates": {
       "fallbackToCacheTimeout": 0
     },

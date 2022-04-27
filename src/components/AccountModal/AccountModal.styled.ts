@@ -62,3 +62,10 @@ export const AccountModalLogOut = styled.View``
 export const AccountModalRemoveContainer = styled.View`
   margin-top: 15px;
 `
+
+export const ActivityIndicator = styled.ActivityIndicator`
+  position: absolute;
+  top: 60%;
+  left: 40%
+  z-index: 1
+`

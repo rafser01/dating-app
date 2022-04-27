@@ -69,59 +69,64 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     }
   )
 
-  const { mutate: mutateConfirmOTP, isLoading: loadingConfirmOTP } =
-    useMutation(
-      (body: TRegisterUserOrLoginRequest) => registerUserOrLogin(body),
-      {
-        onSuccess: async (response: TRegisterUserOrLoginResponse) => {
-          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_VERIFY_PHONE_NUMBER, {
-            phone,
+  const {
+    mutate: mutateConfirmOTP,
+    isLoading: loadingConfirmOTP,
+    error,
+  } = useMutation(
+    (body: TRegisterUserOrLoginRequest) => registerUserOrLogin(body),
+    {
+      onSuccess: async (response: TRegisterUserOrLoginResponse) => {
+        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_VERIFY_PHONE_NUMBER, {
+          phone,
+        })
+        if (pushToken) {
+          await mutateUpsertUserPushToken({ expo_push_token: pushToken })
+        }
+        if (response.profile_completed) {
+          const userData: TUser = response
+          const milesAway = calculateMilesAwayToDC(userData)
+          const isWithin25MilesToDC = milesAway && milesAway <= 25
+          Amplitude.setUserIdAsync(phone)
+          Amplitude.setUserPropertiesAsync({
+            isWithin25MilesDC: isWithin25MilesToDC,
+            is_profile_completed: response.profile_completed,
+            dob: response.birth_date,
+            email: response.email,
+            gender: response.gender,
+            mass_attendance: response.go_to_mass,
+            location: response.location,
+            mode: response.match_mode,
+            name: response.first_name,
+            notifications:
+              response.email_enabled_new_likes ||
+              response.email_enabled_new_matches ||
+              response.email_enabled_new_messages ||
+              response.push_enabled_new_likes ||
+              response.push_enabled_new_matches ||
+              response.push_enabled_new_messages,
           })
-          if (pushToken) {
-            await mutateUpsertUserPushToken({ expo_push_token: pushToken })
-          }
-          if (response.profile_completed) {
-            const userData: TUser = response
-            const milesAway = calculateMilesAwayToDC(userData)
-            const isWithin25MilesToDC = milesAway && milesAway <= 25
-            queryClient.invalidateQueries(['Me'])
-            Amplitude.setUserIdAsync(phone)
-            Amplitude.setUserPropertiesAsync({
-              isWithin25MilesDC: isWithin25MilesToDC,
-              is_profile_completed: response.profile_completed,
-              dob: response.birth_date,
-              email: response.email,
-              gender: response.gender,
-              mass_attendance: response.go_to_mass,
-              location: response.location,
-              mode: response.match_mode,
-              name: response.first_name,
-              notifications:
-                response.email_enabled_new_likes ||
-                response.email_enabled_new_matches ||
-                response.email_enabled_new_messages ||
-                response.push_enabled_new_likes ||
-                response.push_enabled_new_matches ||
-                response.push_enabled_new_messages,
-            })
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LOGIN, {
-              phone: phone,
-            })
-          } else {
-            Amplitude.setUserIdAsync(phone)
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_ACCOUNT_CREATED, {
-              phone: phone,
-            })
-            navigation.navigate(
-              response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'
-            )
-          }
-        },
-        onError: () => {
+          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LOGIN, {
+            phone: phone,
+          })
+          queryClient.invalidateQueries(['Me'])
+        } else {
+          Amplitude.setUserIdAsync(phone)
+          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_ACCOUNT_CREATED, {
+            phone: phone,
+          })
+          navigation.navigate(
+            response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'
+          )
+        }
+      },
+      onError: () => {
+        if (error) {
           messageHandler.danger('Invalid OTP', false)
-        },
-      }
-    )
+        }
+      },
+    }
+  )
 
   const handleGetCode = async () => {
     await mutateCreateOTP(

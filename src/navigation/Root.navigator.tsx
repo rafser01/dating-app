@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
   NavigationContainer,
   NavigationContainerRef,
 } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
+import { storage } from '../utils/storage'
 import * as Linking from 'expo-linking'
 
 import { AuthNavigator } from './Auth.navigator'
@@ -22,10 +23,15 @@ export type RootParamList = {
 const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
+  const [accessToken, setAccessToken] = useState<string | null>(null)
   const { isLoggedIn } = useAuthContext()
   const { setOpenEmailSettings } = useRouteContext()
 
   useEffect(() => {
+    const setToken = async () => {
+      const token = await storage.getString('TOKEN')
+      setAccessToken(token)
+    }
     const handleUrl = async () => {
       const url = await Linking.getInitialURL()
       if (url?.endsWith('/email/unsubscribe')) {
@@ -36,6 +42,7 @@ const RootStack = () => {
       await handleUrl()
       Linking.addEventListener('url', handleUrl)
     }
+    setToken()
     init()
     return () => {
       Linking.removeEventListener('url', handleUrl)
@@ -51,13 +58,13 @@ const RootStack = () => {
           backgroundColor: 'white',
         },
       }}>
-      {!isLoggedIn ? (
+      {!accessToken ? (
         <Stack.Screen
           name="AUTH_NAVIGATOR"
           component={AuthNavigator}
           options={{
             headerShown: false,
-            animationTypeForReplace: isLoggedIn ? 'push' : 'pop',
+            animationTypeForReplace: accessToken ? 'push' : 'pop',
           }}
         />
       ) : (
