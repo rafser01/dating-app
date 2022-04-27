@@ -8,7 +8,6 @@ import MultiSlider, { LabelProps } from '@ptomasroos/react-native-multi-slider'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { Switch } from 'react-native'
 
-import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import {
   getMe,
   updateUserPreference,
@@ -87,23 +86,28 @@ const PreferenceModal = ({
     }
   )
 
-  useOnceCall(async () => {
-    if (user && user.age) {
+  useEffect(() => {
+    if (user?.age) {
       setMultiSliderValue([user.age - 4, user.age + 4])
     }
-  }, !!user && !userPreference)
+  }, [user?.age])
 
-  useOnceCall(() => {
-    if (userPreference) {
-      const { max_age, max_distance, min_age } = userPreference
-      if (min_age && max_age) {
-        setMultiSliderValue([min_age, max_age])
-      }
-      if (max_distance) {
-        setDistance(max_distance)
-      }
+  useEffect(() => {
+    if (userPreference?.min_age && userPreference?.max_age) {
+      setMultiSliderValue([userPreference?.min_age, userPreference?.max_age])
     }
-  }, !!userPreference)
+    if (userPreference?.max_distance) {
+      setDistance(userPreference?.max_distance)
+    }
+  }, [
+    userPreference?.max_age,
+    userPreference?.max_distance,
+    userPreference?.min_age,
+  ])
+
+  useEffect(() => {
+    setEnableAutoExpand(user?.auto_expand_preference)
+  }, [user?.auto_expand_preference])
 
   const handleMultiSliderValuesChange = (values: number[]) =>
     setMultiSliderValue(values)
