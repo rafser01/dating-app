@@ -10,6 +10,9 @@ export const getLocationName = async (
   location: TGetUserLocationRequest
 ): Promise<TGetUserLocationResponse | undefined> => {
   if (!env.GOOGLE_MAPS_KEY) {
+    if (env.TARGET_NAME === 'dev') {
+      return { name: 'San Francisco' }
+    }
     return
   }
   const res = await axios.get(

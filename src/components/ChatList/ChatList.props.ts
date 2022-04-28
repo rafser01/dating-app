@@ -1,7 +1,8 @@
-import { TConversationMember } from '../../fetchers/conversations.types'
+import { TConversation } from '../../fetchers/conversations.types'
 import { TUser } from '../../fetchers/users.types'
 
 export type ChatListProps = {
-  users: TConversationMember[]
-  onChatPress: (conversationUser: TUser, channelUrl: string | undefined) => void
+  authUser: TUser
+  conversations: TConversation[]
+  onChatPress: (conversation: TConversation) => void
 }

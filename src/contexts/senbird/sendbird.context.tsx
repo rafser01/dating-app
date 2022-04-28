@@ -3,8 +3,9 @@ import SendBird from 'sendbird'
 import { debounce } from 'lodash'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import SendBirdSyncManager from 'sendbird-syncmanager'
-import { useQuery } from 'react-query'
+import { useQuery, useQueryClient } from 'react-query'
 import { useMutation } from 'react-query'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import { pushNotificationNewMessage } from '../../fetchers/users'
 import { TPushNotificationNewMessageRequest } from '../../fetchers/users.types'
@@ -18,10 +19,14 @@ import {
   SendBirdProviderProps,
 } from './sendbird.types'
 import {
-  TConversationMember,
   TConversationResponse,
+  TConversation,
 } from '../../fetchers/conversations.types'
 import { getConversations } from '../../fetchers/conversations'
+import {
+  AMPLITUDE_CONVERSATION,
+  AMPLITUDE_SEND_MESSAGE,
+} from '../../constants/amplitude'
 
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
@@ -29,6 +34,7 @@ const [useSendbirdContext, SendBirdContextProvider] =
 const collections: Record<string, unknown> = {}
 
 const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
+  const queryClient = useQueryClient()
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
   const { mutate: mutatePushNotificationNewMessage } = useMutation(
@@ -36,7 +42,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       pushNotificationNewMessage(body)
   )
 
-  const [currentChannel, setCurrentChannel] = useState<string | null>(null)
   const [sendBirdCredentials, setSendBirdCredentials] =
     useState<SendBirdCredentials | null>(null)
   const [channels, setChannels] = useState<
@@ -177,7 +182,11 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   }
 
   const sendMessage = debounce(
-    async ({ channelUrl, message, recipientUserId }: SendBirdMessageParams) => {
+    async ({
+      channelUrl,
+      message,
+      conversationUser,
+    }: SendBirdMessageParams) => {
       if (sb) {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const collection: any = collections[channelUrl]
@@ -189,8 +198,23 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
             params,
             (message, error) => {
               mutatePushNotificationNewMessage({
-                user_id: recipientUserId,
+                user_id: conversationUser.id,
               })
+              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SEND_MESSAGE, {
+                mode: conversationUser.match_mode,
+                location: conversationUser.location,
+              })
+              if (messages[channelUrl]?.length == 4) {
+                Amplitude.logEventWithPropertiesAsync(AMPLITUDE_CONVERSATION, {
+                  mode: conversationUser.match_mode,
+                  location: conversationUser.location,
+                })
+              }
+              const channel = channels[channelUrl]
+              if (channel) {
+                fetchMessages(channel)
+              }
+              queryClient.invalidateQueries(['Conversations'])
               collection.handleSendMessageResponse(error, message)
             }
           )
@@ -206,12 +230,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     }
   )
 
-  const setCurrentUserChannel = (channelUrl: string) => {
-    setCurrentChannel(channelUrl)
-  }
-
   const clearSendbirdContext = () => {
-    setCurrentChannel(null)
     setSendBirdCredentials(null)
     setMessages({})
     setIsConnected(false)
@@ -242,7 +261,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   }
 
   //fetch user matches
-  const [matchList, setMatchList] = useState<TConversationMember[]>([])
+  const [matchList, setMatchList] = useState<TConversation[]>([])
 
   const { data: conversationsData, refetch: refetchConversations } = useQuery<
     TConversationResponse,
@@ -258,17 +277,12 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     const sbAppId = conversationsData?.sb_app_id
     const sbUserAccessToken = conversationsData?.sb_user_access_token
     if (channels && channels.length > 0 && user) {
-      const matches = channels.map((conversation) => {
-        const member = conversation.members.find((userMatch) => {
-          return userMatch.user_id !== user.id
-        })
-        if (member) {
-          member.channel_url = conversation.channel_url
-        }
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-        return member!
-      })
-      setMatchList(matches.filter((match) => match !== undefined))
+      setMatchList(
+        channels.filter(
+          (channel) =>
+            !!channel.members.find((member) => member.user_id === user.id)
+        )
+      )
     }
     if (sbAppId && sbUserAccessToken) {
       updateSendBirdCredentials({
@@ -281,23 +295,18 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   return (
     <SendBirdContextProvider
       value={{
-        sendBirdCredentials,
         messages,
         channels,
-        currentChannel,
-        sbUserChannelsUnreadCounts,
-        conversationsData,
         matchList,
-        interestedUsersData,
-        setMessages,
-        updateSendBirdCredentials,
         sendMessage,
-        setCurrentUserChannel,
         fetchMessages,
-        fetchLikes,
         clearSendbirdContext,
+        // TODO: remove below
+        sbUserChannelsUnreadCounts,
         sbUserChannelsUnreadCount,
         fetchMatches,
+        interestedUsersData,
+        fetchLikes,
       }}>
       {children}
     </SendBirdContextProvider>

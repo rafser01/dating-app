@@ -41,5 +41,5 @@ const getEnv = (targetName: TargetsName): Environment => {
   }
 }
 
-export const env = getEnv(__DEV__ ? 'staging' : 'production')
+export const env = getEnv(__DEV__ ? 'dev' : 'production')
 console.info('Environment:', env)

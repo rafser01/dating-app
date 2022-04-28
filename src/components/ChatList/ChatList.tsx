@@ -1,23 +1,23 @@
 import React from 'react'
 import { FlatList } from 'react-native'
-import { TUser } from '../../fetchers/users.types'
+
 import ChatItem from '../ChatItem'
 import { ChatListProps } from './ChatList.props'
 
-const ChatList = ({ users, onChatPress }: ChatListProps) => {
+const ChatList = ({ authUser, conversations, onChatPress }: ChatListProps) => {
   return (
     <FlatList
-      data={users}
-      renderItem={(user) => (
+      data={conversations}
+      renderItem={(conversation) => (
         <ChatItem
-          user={user.item}
-          onSelected={(
-            conversationUser: TUser,
-            channelUrl: string | undefined
-          ) => onChatPress(conversationUser, channelUrl)}
+          authUser={authUser}
+          conversation={conversation.item}
+          onSelected={() => onChatPress(conversation.item)}
         />
       )}
-      keyExtractor={(item, i) => `${item && item.user_id}-${i}`}
+      keyExtractor={(conversation, i) =>
+        `${conversation && conversation.channel_url}-${i}`
+      }
     />
   )
 }

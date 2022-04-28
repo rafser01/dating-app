@@ -5,14 +5,14 @@ import ChatScreen from '../screens/Chat'
 import ProfileScreen from '../screens/Profile'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { SCREEN_WIDTH } from '../constants/layout'
-import { TUser } from '../fetchers/users.types'
+import { TConversation } from '../fetchers/conversations.types'
 
 export type MessagesParamList = {
   CHATS_SCREEN: {
-    conversationUser: TUser
+    conversation: TConversation
   }
   PROFILE_SCREEN: {
-    conversationUser: TUser
+    conversation: TConversation
   }
 }
 const INDICATOR_MARGIN = SCREEN_WIDTH * 0.17

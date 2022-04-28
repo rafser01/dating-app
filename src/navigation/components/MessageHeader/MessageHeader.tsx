@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef } from 'react'
 import { Alert } from 'react-native'
 import ActionSheet from 'react-native-actionsheet'
-import { useQueryClient, useMutation } from 'react-query'
+import { useQueryClient, useMutation, useQuery } from 'react-query'
 import { useNavigation } from '@react-navigation/native'
 
 import { reportOrUnmatchUser } from '../../../fetchers/grades'
@@ -18,45 +18,29 @@ import {
   ImageWrapper,
 } from './MessageHeader.styled'
 import BackIcon from '../../../assets/icons/back.png'
-import { useSendbirdContext } from '../../../contexts/senbird'
 import DotIcon from '../../../assets/icons/elipses.png'
 import { TUser } from '../../../fetchers/users.types'
+import { TConversation } from '../../../fetchers/conversations.types'
+import { getMe } from '../../../fetchers/users'
 
 export interface MessageHeaderProps {
   onBack: () => void
-  params?: {
-    conversationUser?: TUser
+  params: {
+    conversation: TConversation
   }
 }
 
 const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const navigation = useNavigation()
   const queryClient = useQueryClient()
-  const { channels, currentChannel, setCurrentUserChannel, fetchMatches } =
-    useSendbirdContext()
 
-  const user = params && params.conversationUser
-
-  const [userNickName, setUserNickName] = useState<string | null>()
-
-  useEffect(() => {
-    getUserNickName()
-  }, [user])
-
-  const getUserNickName = async () => {
-    if (user) {
-      setUserNickName(user?.first_name)
-    }
-  }
+  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const conversationUserChat = params.conversation.members.find(
+    (member) => member.user_id !== authUser?.id
+  )
 
   const handleBack = async () => {
-    setCurrentUserChannel('')
     onBack()
-    const channel = currentChannel && channels[currentChannel]
-    if (channel) {
-      await channel.markAsRead()
-      fetchMatches()
-    }
   }
 
   const { mutate: mutateReportOrUnmatchGrade } = useMutation(
@@ -91,14 +75,14 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
     reported: boolean | undefined,
     unmatched: boolean | undefined
   ) => {
-    if (!user) {
+    if (!conversationUserChat) {
       return
     }
-    if (user) {
+    if (conversationUserChat) {
       await mutateReportOrUnmatchGrade({
         reported: reported,
         unmatched: unmatched,
-        user_id: user.id,
+        user_id: conversationUserChat.user_id,
       })
     }
   }
@@ -109,7 +93,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
         <ImageWrapper onPress={handleBack}>
           <MessageHeaderIcon source={BackIcon} />
           <MessageHeaderTitle onPress={handleBack}>
-            {userNickName}
+            {conversationUserChat?.nickname}
           </MessageHeaderTitle>
         </ImageWrapper>
         <ImageWrapper

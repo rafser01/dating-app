@@ -12,8 +12,8 @@ import { MessagesNavigator } from './Messages.navigator'
 export type HomeParamList = {
   DISCOVER_SCREEN: undefined
   ITS_A_MATCH_SCREEN: {
-    channel_id: string
-    matchedUser: TUser
+    channelUrl: string
+    conversationUser: TUser
     from?: 'DISCOVER_SCREEN'
   }
   MESSAGES_NAVIGATOR: undefined

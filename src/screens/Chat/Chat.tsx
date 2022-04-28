@@ -9,34 +9,35 @@ import MessageList from '../../components/MessageList'
 import { ChatContainer } from './Chat.styled'
 import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
+import { TConversation } from '../../fetchers/conversations.types'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const ChatScreen = ({ route }: any) => {
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
-  const conversationUser = route.params?.conversationUser
+  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const conversation: TConversation = route.params.conversation
 
-  const { messages, currentChannel, fetchMessages, channels } =
-    useSendbirdContext()
+  const { messages, fetchMessages, channels } = useSendbirdContext()
   const [previousMessages, setPreviousMessages] = useState<IMessage[]>([])
 
   useInterval(() => {
-    if (currentChannel) {
-      fetchMessages(channels[currentChannel])
+    const channel = channels[conversation.channel_url]
+    if (channel) {
+      fetchMessages(channel)
     }
   }, 5000)
 
   useEffect(() => {
-    if (messages && currentChannel) {
-      setPreviousMessages(formatMessages(messages[currentChannel]))
+    if (messages && conversation.channel_url) {
+      setPreviousMessages(formatMessages(messages[conversation.channel_url]))
     }
-  }, [messages, currentChannel])
+  }, [messages, conversation.channel_url])
 
   return (
     <ChatContainer>
-      {user && (
+      {authUser && (
         <MessageList
-          authUser={user}
-          conversationUser={conversationUser}
+          authUser={authUser}
+          conversation={conversation}
           previousMessages={previousMessages}
         />
       )}

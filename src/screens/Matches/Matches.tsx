@@ -1,6 +1,8 @@
 import React from 'react'
 import { TUser } from '../../fetchers/users.types'
+import { useQuery } from 'react-query'
 
+import { getMe } from '../../fetchers/users'
 import ChatList from '../../components/ChatList'
 import EmptySection from '../../components/EmptySection'
 
@@ -8,18 +10,21 @@ import { useSendbirdContext } from '../../contexts/senbird'
 import { MatchesProps } from './Matches.props'
 import { MatchesContainer, MatchesEmptyContainer } from './Matches.styled'
 import MessageIcon from '../../assets/icons/message.png'
+import { TConversation } from '../../fetchers/conversations.types'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
-  const { setCurrentUserChannel, matchList } = useSendbirdContext()
+  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { matchList } = useSendbirdContext()
 
-  const handleChatPress = (
-    conversationUser: TUser,
-    channelUrl: string | undefined
-  ) => {
-    if (channelUrl) setCurrentUserChannel(channelUrl)
+  const handleChatPress = (conversation: TConversation) => {
     navigation.push('MESSAGES_NAVIGATOR', {
-      conversationUser: conversationUser,
+      conversation,
     })
+  }
+
+  if (!authUser) {
+    // TODO: loading
+    return null
   }
 
   return (
@@ -33,7 +38,11 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
           />
         </MatchesEmptyContainer>
       ) : (
-        <ChatList users={matchList} onChatPress={handleChatPress} />
+        <ChatList
+          authUser={authUser}
+          conversations={matchList}
+          onChatPress={handleChatPress}
+        />
       )}
     </MatchesContainer>
   )

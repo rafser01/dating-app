@@ -1,5 +1,4 @@
 import React, { useState, useCallback, useEffect } from 'react'
-import * as Amplitude from 'expo-analytics-amplitude'
 import {
   GiftedChat,
   IMessage,
@@ -8,10 +7,11 @@ import {
   Send,
   InputToolbar,
 } from 'react-native-gifted-chat'
-import { useQueryClient } from 'react-query'
+import { useQuery } from 'react-query'
 import { KeyboardAvoidingView, Platform } from 'react-native'
 import { useTheme } from 'styled-components'
 
+import { getUserProfile } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import { typography } from '../../theme'
 import MessageBubble from '../../components/MessageBubble'
@@ -21,49 +21,54 @@ import formatMessages from '../../utils/format-messages'
 import Image from '../../components/Image'
 
 import { MessageListContainer } from './MessageList.styled'
-import {
-  AMPLITUDE_SEND_MESSAGE,
-  AMPLITUDE_CONVERSATION,
-} from '../../constants/amplitude'
+import { TConversation } from '../../fetchers/conversations.types'
 
 import NotificationAlert from './components/NotificationAlert'
 
 type Props = {
   previousMessages: IMessage[]
   authUser: TUser
-  conversationUser: TUser
+  conversation: TConversation
 }
 
 const MessageList = ({
   previousMessages = [],
   authUser,
-  conversationUser,
+  conversation,
 }: Props) => {
-  const queryClient = useQueryClient()
   const theme = useTheme()
   const [showNotifation, setShowNotification] = useState<boolean>(false)
+  const conversationUserChat = conversation.members.find(
+    (member) => member.user_id !== authUser?.id
+  )
+
+  const { data: conversationUser } = useQuery<TUser, Error>(
+    ['UserProfile', conversationUserChat?.user_id],
+    () => getUserProfile(conversationUserChat?.user_id || ''),
+    {
+      enabled: !!conversationUserChat,
+    }
+  )
+
+  const isDeleted =
+    !conversationUserChat || (conversationUser && conversationUser.deleted)
 
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
-  const {
-    sendMessage,
-    channels,
-    currentChannel,
-    messages: messagesList,
-  } = useSendbirdContext()
+  const { sendMessage, messages: messagesList } = useSendbirdContext()
 
   useEffect(() => {
-    if (currentChannel && messagesList[currentChannel]) {
-      const formatMsgs = formatMessages(messagesList[currentChannel])
+    if (messagesList[conversation.channel_url]) {
+      const formatMsgs = formatMessages(messagesList[conversation.channel_url])
       setMessages(formatMsgs)
     }
     if (previousMessages) {
       setMessages(previousMessages)
     }
-  }, [currentChannel && messagesList[currentChannel], previousMessages])
+  }, [messagesList[conversation.channel_url], previousMessages])
 
   const handleSend = useCallback(
     async (message: string, user: User) => {
-      if (currentChannel) {
+      if (conversationUser) {
         const newMsg = {
           _id: new Date().toISOString(),
           text: message,
@@ -75,27 +80,12 @@ const MessageList = ({
         )
         sendMessage({
           message,
-          channelUrl: currentChannel,
-          recipientUserId: conversationUser.id,
+          channelUrl: conversation.channel_url,
+          conversationUser: conversationUser,
         })
-        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SEND_MESSAGE, {
-          mode: conversationUser.match_mode,
-          location: conversationUser.location,
-        })
-        if (messages.length == 4) {
-          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_CONVERSATION, {
-            mode: conversationUser.match_mode,
-            location: conversationUser.location,
-          })
-        }
-        const channel = channels[currentChannel]
-        if (channel) {
-          queryClient.invalidateQueries(['Conversations'])
-          await channel.markAsRead()
-        }
       }
     },
-    [channels, currentChannel]
+    [conversation]
   )
 
   useEffect(() => {
@@ -106,7 +96,7 @@ const MessageList = ({
 
   return (
     <MessageListContainer>
-      {showNotifation && (
+      {showNotifation && conversationUser && (
         <NotificationAlert
           onClose={() => setShowNotification(false)}
           conversationUser={conversationUser}
@@ -127,18 +117,20 @@ const MessageList = ({
               return
             }
             await handleSend(message.text, message.user)
-            onRequestClose()
+            setShowNotification(false)
           })
         }}
         messages={
-          conversationUser.deleted
+          isDeleted
             ? [
                 {
-                  text: `${conversationUser.first_name} has deleted their account`,
+                  text: `${
+                    conversationUser?.first_name || 'User'
+                  } has deleted their account`,
                   _id: authUser.id,
                   user: {
-                    _id: conversationUser.id,
-                    name: conversationUser.first_name || undefined,
+                    _id: '',
+                    name: conversationUser?.first_name || 'User',
                   },
                   createdAt: Date.now(),
                 },
@@ -157,10 +149,10 @@ const MessageList = ({
           />
         )}
         renderAvatar={() => {
-          if (conversationUser.avatar_url) {
+          if (conversationUser?.avatar_url) {
             return (
               <Image
-                url={conversationUser.avatar_url}
+                url={conversationUser?.avatar_url}
                 style={{
                   width: 35,
                   height: 35,
@@ -180,22 +172,21 @@ const MessageList = ({
           <Send
             {...props}
             textStyle={{
-              color: conversationUser.deleted ? 'gray' : theme.colors.primary,
+              color: theme.colors.primary,
             }}
             label={'Send'}
-            disabled={conversationUser.deleted}
           />
         )}
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         renderInputToolbar={(props: any) => {
-          if (conversationUser.deleted) {
+          if (isDeleted) {
             return null
           }
           return <InputToolbar {...props} />
         }}
-        minComposerHeight={conversationUser.deleted ? 0 : undefined}
-        maxComposerHeight={conversationUser.deleted ? 0 : undefined}
-        minInputToolbarHeight={conversationUser.deleted ? 0 : undefined}
+        minComposerHeight={isDeleted ? 0 : undefined}
+        maxComposerHeight={isDeleted ? 0 : undefined}
+        minInputToolbarHeight={isDeleted ? 0 : undefined}
       />
       {Platform.OS === 'android' && (
         <KeyboardAvoidingView
