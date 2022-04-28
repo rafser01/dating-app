@@ -1,0 +1,99 @@
+import React from 'react'
+import * as Amplitude from 'expo-analytics-amplitude'
+
+import { useQueryClient, useMutation } from 'react-query'
+import { TouchableOpacity, View, Image as Img } from 'react-native'
+
+import { updateUserProfile } from '../../../fetchers/users'
+import { TUser, TUserUpdateRequest } from '../../../fetchers/users.types'
+import { AMPLITUDE_PICK_NOTIFICATION_PREFERENCE } from '../../../constants/amplitude'
+import Text from '../../Text'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
+import XIcon from '../../../assets/icons/x-icon.png'
+
+type Props = {
+  onClose: () => void
+  conversationUser: TUser
+}
+
+const NotificationAlert = ({ onClose, conversationUser }: Props) => {
+  const queryClient = useQueryClient()
+
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: (response: TUser) => {
+        if (response) {
+          queryClient.invalidateQueries(['Me'])
+          Amplitude.setUserPropertiesAsync({
+            notifications: response.push_enabled_new_messages,
+          })
+          Amplitude.logEventWithPropertiesAsync(
+            AMPLITUDE_PICK_NOTIFICATION_PREFERENCE,
+            {
+              notifications: response.push_enabled_new_messages,
+            }
+          )
+        }
+      },
+    }
+  )
+
+  const onActivateNotifications = async () => {
+    await mutateUpdateUserProfile({
+      push_enabled_new_messages: true,
+    })
+    onClose()
+  }
+
+  return (
+    <View
+      style={{
+        backgroundColor: '#e7e4f2',
+        height: SCREEN_HEIGHT * 0.2,
+        minHeight: 200,
+        flexDirection: 'column',
+        alignItems: 'center',
+        padding: 10,
+      }}>
+      <TouchableOpacity
+        onPress={onClose}
+        style={{ alignSelf: 'flex-end', right: 10, top: 10 }}>
+        <Img source={XIcon} style={{ width: 18, height: 18 }} />
+      </TouchableOpacity>
+      <Text weight="bold" size={16}>
+        See when {conversationUser?.first_name} replies
+      </Text>
+      <Text
+        weight="bold"
+        color="gray"
+        align="center"
+        style={{
+          marginHorizontal: SCREEN_WIDTH * 0.1,
+          marginVertical: 15,
+        }}>
+        Turn on notifications so you know right away when{' '}
+        {conversationUser?.gender === 'FEMALE' ? 'she' : 'he'} messages you
+      </Text>
+      <TouchableOpacity
+        onPress={onActivateNotifications}
+        style={{
+          backgroundColor: '#842BD7',
+          borderRadius: 25,
+          height: 40,
+          width: SCREEN_WIDTH * 0.6,
+          alignItems: 'center',
+          justifyContent: 'center',
+          alignSelf: 'center',
+          marginVertical: 10,
+          paddingHorizontal: 20,
+        }}>
+        <Text size={16} color="white" font="nats">
+          ENABLE PUSH NOTIFICATIONS
+        </Text>
+      </TouchableOpacity>
+    </View>
+  )
+}
+
+export default NotificationAlert

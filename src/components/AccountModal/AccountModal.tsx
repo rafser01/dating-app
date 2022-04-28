@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useQuery, useQueryClient, useMutation } from 'react-query'
 import { Switch } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
@@ -65,14 +65,16 @@ const AccountModal = ({
     (body: TUserUpdateRequest) => updateUserProfile(body)
   )
 
-  useOnceCall(async () => {
-    setEnablePushNewMessage(user?.push_enabled_new_messages || false)
-    setEnablePushNewMatch(user?.push_enabled_new_matches || false)
-    setEnablePushNewLike(user?.push_enabled_new_likes || false)
-    setEnableEmailNewMessage(user?.email_enabled_new_messages || false)
-    setEnableEmailNewMatch(user?.email_enabled_new_matches || false)
-    setEnableEmailNewLike(user?.email_enabled_new_likes || false)
-  }, !!user)
+  useEffect(() => {
+    if (user) {
+      setEnablePushNewMessage(user.push_enabled_new_messages || false)
+      setEnablePushNewMatch(user.push_enabled_new_matches || false)
+      setEnablePushNewLike(user.push_enabled_new_likes || false)
+      setEnableEmailNewMessage(user.email_enabled_new_messages || false)
+      setEnableEmailNewMatch(user.email_enabled_new_matches || false)
+      setEnableEmailNewLike(user.email_enabled_new_likes || false)
+    }
+  }, [user])
 
   const logoutHandler = () => {
     setShowLoader(!showLoader)
