@@ -1,5 +1,4 @@
 import React from 'react'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { useMutation } from 'react-query'
 import { useQueryClient } from 'react-query'
 
@@ -13,12 +12,10 @@ import {
   DeleteAccountLandingButton,
   DeleteAccountLandingButtonTitle,
   DeleteAccountLandingContainer,
-  DeleteAccountLandingContentContainer,
   DeleteAccountLandingImage,
   DeleteAccountLandingSubtitle,
   DeleteAccountLandingTitle,
-  DeleteAccountLandingTitleContainer,
-  DeleteAccountLandingButtonPadding,
+  ButtonContainer,
 } from './DeleteAccountLanding.styled'
 import GroupImage from '../../assets/images/groupImg.png'
 
@@ -43,31 +40,27 @@ const DeleteAccountLandingScreen = ({ route }: any) => {
     }
   )
 
+  const onPressDelete = async () => {
+    await mutateDeleteAccount(reasons)
+  }
+
   return (
-    <SafeAreaView>
-      <DeleteAccountLandingContainer>
-        <DeleteAccountLandingTitleContainer>
-          <DeleteAccountLandingTitle align="center">
-            Thanks for spending time with us :)
-          </DeleteAccountLandingTitle>
-          <DeleteAccountLandingSubtitle align="center">
-            Good luck out there!
-          </DeleteAccountLandingSubtitle>
-        </DeleteAccountLandingTitleContainer>
-        <DeleteAccountLandingContentContainer>
-          <DeleteAccountLandingImage source={GroupImage} resizeMode="contain" />
-          <DeleteAccountLandingButton
-            onPress={async () => {
-              await mutateDeleteAccount(reasons)
-            }}>
-            <DeleteAccountLandingButtonTitle>
-              ta ta for now!
-            </DeleteAccountLandingButtonTitle>
-          </DeleteAccountLandingButton>
-          <DeleteAccountLandingButtonPadding></DeleteAccountLandingButtonPadding>
-        </DeleteAccountLandingContentContainer>
-      </DeleteAccountLandingContainer>
-    </SafeAreaView>
+    <DeleteAccountLandingContainer>
+      <DeleteAccountLandingTitle align="center">
+        Thanks for spending time with us :)
+      </DeleteAccountLandingTitle>
+      <DeleteAccountLandingSubtitle align="center">
+        Good luck out there!
+      </DeleteAccountLandingSubtitle>
+      <ButtonContainer>
+        <DeleteAccountLandingImage source={GroupImage} />
+        <DeleteAccountLandingButton onPress={onPressDelete}>
+          <DeleteAccountLandingButtonTitle>
+            ta ta for now!
+          </DeleteAccountLandingButtonTitle>
+        </DeleteAccountLandingButton>
+      </ButtonContainer>
+    </DeleteAccountLandingContainer>
   )
 }
 
