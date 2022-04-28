@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useMemo } from 'react'
 import { View } from 'react-native'
 import { useQuery } from 'react-query'
 import { find } from 'lodash'
@@ -12,7 +12,6 @@ import {
 import { ChatItemProps } from './ChatItem.props'
 import Divider from '../Divider'
 import Image from '../Image'
-import { storage } from '../../utils/storage'
 import { TUser } from '../../fetchers/users.types'
 import { getUserProfile } from '../../fetchers/users'
 import { useSendbirdContext } from '../../contexts/senbird'
@@ -27,20 +26,18 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
 
   const conversations = conversationsData?.data || []
 
-  const currentConversation =
-    conversations && find(conversations, { channel_url: user.channel_url })
-  const lastMessage = currentConversation && currentConversation.last_message
-
-  const [isMessageRead, setIsMessageRead] = useState<boolean>(false)
-
-  useEffect(() => {
-    if (currentConversation) {
-      if (currentConversation.unread_message_count === 0) {
-        setIsMessageRead(true)
-      }
-      getUserNickName()
-    }
-  }, [currentConversation])
+  const currentConversation = useMemo(() => {
+    return (
+      conversations && find(conversations, { channel_url: user.channel_url })
+    )
+  }, [conversations])
+  const lastMessage = useMemo(() => {
+    return currentConversation && currentConversation.last_message
+  }, [])
+  const conversationUserName = conversationUser?.deleted
+    ? `${conversationUser?.first_name} (Deleted)`
+    : conversationUser?.first_name
+  const isLastMessageRead = currentConversation?.unread_message_count === 0
 
   const handleSelected = async () => {
     if (conversationUser) {
@@ -49,21 +46,6 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
       const channel = channel_url && channels[channel_url]
       if (channel) {
         await channel.markAsRead()
-      }
-    }
-  }
-
-  const [userNickName, setUserNickName] = useState<string | null>()
-
-  const getUserNickName = async () => {
-    if (user) {
-      const name = conversationUser?.deleted
-        ? `${conversationUser?.first_name} (Deleted)`
-        : conversationUser?.first_name
-      const channel_url = currentConversation?.channel_url
-      if (name && channel_url) {
-        setUserNickName(name)
-        await storage.setString(channel_url, name)
       }
     }
   }
@@ -88,9 +70,11 @@ const ChatItem = ({ user, onSelected }: ChatItemProps) => {
               />
             )}
             <ChatItemTextContainer>
-              <ChatItemTitle read={isMessageRead}>{userNickName}</ChatItemTitle>
+              <ChatItemTitle read={isLastMessageRead}>
+                {conversationUserName}
+              </ChatItemTitle>
               {lastMessage && (
-                <ChatItemMessage read={isMessageRead} numberOfLines={1}>
+                <ChatItemMessage read={isLastMessageRead} numberOfLines={1}>
                   {lastMessage?.message}
                 </ChatItemMessage>
               )}
