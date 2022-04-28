@@ -1,7 +1,6 @@
 import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import {
-  OutOfLikesButton,
   OutOfLikesContainer,
   OutOfLikesDescription,
   OutOfLikesDescriptionContainer,
@@ -16,19 +15,13 @@ const OutOfLikesScreen = () => {
         <OutOfLikesTitle>likes - for today!</OutOfLikesTitle>
         <OutOfLikesDescriptionContainer>
           <OutOfLikesDescription>
-            Want to see more great people?
+            We’re all about intentional connection,
           </OutOfLikesDescription>
+          <OutOfLikesDescription>so we limit likes</OutOfLikesDescription>
           <OutOfLikesDescription>
-            Upgrade to Premium, or wait
+            Come back tomorrow to send more
           </OutOfLikesDescription>
-          <OutOfLikesDescription>
-            until tomorrow for more potential
-          </OutOfLikesDescription>
-          <OutOfLikesDescription>connections</OutOfLikesDescription>
         </OutOfLikesDescriptionContainer>
-        <OutOfLikesButton textProps={{ size: 25 }}>
-          See more today
-        </OutOfLikesButton>
       </OutOfLikesContainer>
     </SafeAreaView>
   )
