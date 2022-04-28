@@ -12,6 +12,7 @@ export const MessageHeaderWrapper = styled.View`
   align-items: center;
   padding-horizontal: ${scale(20)}px;
   margin-top: ${scale(50)}px;
+  border: 1px red;
 `
 
 export const ImageWrapper = styled.TouchableOpacity`
