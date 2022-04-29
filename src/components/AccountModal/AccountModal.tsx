@@ -50,6 +50,9 @@ const AccountModal = ({
   const [expandedPush, setExpandedPush] = useState<boolean>(false)
   const [expandedMail, setExpandedMail] = useState<boolean>(false)
 
+  const [expandedPush, setExpandedPush] = useState<boolean>(false)
+  const [expandedMail, setExpandedMail] = useState<boolean>(false)
+
   const [enablePushNewMessage, setEnablePushNewMessage] =
     useState<boolean>(false)
   const [enablePushNewMatch, setEnablePushNewMatch] = useState<boolean>(false)
@@ -84,6 +87,12 @@ const AccountModal = ({
     queryClient.clear()
     setShowLoader(!showLoader)
   }
+
+  useOnceCall(async () => {
+    if (expandEmailSettings) {
+      setExpandedMail(true)
+    }
+  }, !!expandEmailSettings)
 
   useOnceCall(async () => {
     if (expandEmailSettings) {
