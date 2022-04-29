@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import ActionSheet from 'react-native-actionsheet'
-import { useMutation, useQuery } from 'react-query'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 
 import { calculateMilesAway } from '../../utils/miles-away'
@@ -68,8 +68,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   const { openEmailSettings } = useRouteContext()
+  const queryClient = useQueryClient()
 
   const [scrolled, setScrolled] = useState<boolean>(false)
+  const [scrollDown, setScrollDown] = useState<boolean>(false)
+  const [transformBtn] = useState(new Animated.Value(0))
+  const [prevOffset, setPrevOffset] = useState<number>(0)
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
@@ -184,6 +188,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           }
         }
         if (response.matched_user) {
+          queryClient.invalidateQueries(['Matches'])
           navigation.navigate('ITS_A_MATCH_SCREEN', {
             channelUrl: response.channel_id,
             conversationUser: response.matched_user,
@@ -244,14 +249,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollSensitivity = 4 / 3
     const offset = e.nativeEvent.contentOffset.y / scrollSensitivity
-    if (offset > 0) {
-      hideNavigator()
-    }
-    if (offset <= 0) {
-      showNavigator()
-    }
     const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
     setScrolled(scrolledPercent > 4 ? true : false)
+
+    const scrollDown = prevOffset && offset > 0 && prevOffset < offset
+    setPrevOffset(offset)
+    setShowTab(!scrollDown)
+    setScrollDown(!!scrollDown)
   }
 
   useEffect(() => {
@@ -279,6 +283,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [userRecommendation])
 
+  useEffect(() => {
+    Animated.timing(transformBtn, {
+      toValue: !scrollDown ? 1 : 0,
+      duration: 1000,
+      useNativeDriver: true,
+    }).start()
+  }, [scrollDown])
+
   useOnceCall(() => {
     if (!user?.tutorial_watched) {
       setShowTutorialModal(true)
@@ -304,14 +316,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       return
     }
     actionSheet.current.show()
-  }
-
-  const hideNavigator = async () => {
-    setShowTab(false)
-  }
-
-  const showNavigator = async () => {
-    setShowTab(true)
   }
 
   return (
@@ -470,18 +474,30 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       </ScrollView>
 
       {userRecommendation && (
-        <DiscoverDislikeContainer>
-          <RoundButton
-            image={DislikeIcon}
-            size={25}
-            imageSize={25}
-            shadowBackground
-            onPress={() => {
-              setIsLike(false)
-              handleDislike()
-            }}
-          />
-        </DiscoverDislikeContainer>
+        <Animated.View
+          style={{
+            transform: [
+              {
+                translateY: transformBtn.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [70, 0],
+                }),
+              },
+            ],
+          }}>
+          <DiscoverDislikeContainer>
+            <RoundButton
+              image={DislikeIcon}
+              size={25}
+              imageSize={25}
+              shadowBackground
+              onPress={() => {
+                setIsLike(false)
+                handleDislike()
+              }}
+            />
+          </DiscoverDislikeContainer>
+        </Animated.View>
       )}
 
       <PreferenceModal

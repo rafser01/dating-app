@@ -65,7 +65,7 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       style={{ flex: 1 }}
       contentContainerStyle={{ flex: 1 }}
-      keyboardVerticalOffset={130}>
+      keyboardVerticalOffset={90}>
       {isDeleted ? (
         <ProfileContainer>
           <ProfileCenteredText>

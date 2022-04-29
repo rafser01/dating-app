@@ -23,7 +23,7 @@ const InputChat = ({ onSend }: InputChatProps) => {
           placeholder="Send a message"
           value={message}
           multiline
-          onChangeText={(msg) => setMessage(msg)}
+          onChangeText={(msg: string) => setMessage(msg)}
         />
       </InputChatFieldContainer>
       <InputChatButton

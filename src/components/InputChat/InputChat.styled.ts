@@ -8,6 +8,7 @@ export const InputChatContainer = styled(View)`
   border-top-width: 0.8px;
   border-top-color: ${({ theme }) => theme.colors.divider};
   background: white;
+  padding: 10px;
 `
 
 export const InputChatFieldContainer = styled(View)`
@@ -24,7 +25,7 @@ export const InputChatField = styled(Input)`
 
 export const InputChatButton = styled(TouchableOpacity)`
   position: absolute;
-  top: 5px;
+  top: 15px;
   right: 15px;
 `
 

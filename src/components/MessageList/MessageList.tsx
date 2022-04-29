@@ -109,7 +109,7 @@ const MessageList = ({
         placeholder={'Send a message'}
         alwaysShowSend
         bottomOffset={
-          Platform.OS === 'ios' ? giftedKeyboardOffset() : undefined
+          Platform.OS === 'ios' ? giftedKeyboardOffset() - 20 : undefined
         }
         onSend={(messages: IMessage[]) => {
           messages.forEach(async (message: IMessage) => {
@@ -172,7 +172,10 @@ const MessageList = ({
           <Send
             {...props}
             textStyle={{
-              color: theme.colors.primary,
+              color: props.text ? theme.colors.primary : theme.colors.paragraph,
+              fontSize: 15,
+              fontWeight: 'normal',
+              fontFamily: typography.helvetica,
             }}
             label={'Send'}
           />
@@ -189,9 +192,7 @@ const MessageList = ({
         minInputToolbarHeight={isDeleted ? 0 : undefined}
       />
       {Platform.OS === 'android' && (
-        <KeyboardAvoidingView
-          behavior="padding"
-          keyboardVerticalOffset={150}></KeyboardAvoidingView>
+        <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={150} />
       )}
     </MessageListContainer>
   )

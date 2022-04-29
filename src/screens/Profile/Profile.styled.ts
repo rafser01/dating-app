@@ -7,9 +7,11 @@ export const ProfileContainer = styled(View)`
   justify-content: center;
   align-items: center;
 `
+
 export const ProfileInputContainer = styled(View)`
   background: white;
   width: ${SCREEN_WIDTH}px;
+  padding-bottom: 40px;
 `
 
 export const ProfileCenteredText = styled(View)`

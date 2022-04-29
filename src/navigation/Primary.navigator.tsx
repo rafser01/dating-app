@@ -13,7 +13,6 @@ import { LikesNavigator } from './Likes.navigator'
 import { useRouteContext } from '../contexts/route'
 import { SCREEN_HEIGHT } from '../constants/layout'
 import { useRoute } from '@react-navigation/native'
-import { useRef } from 'react'
 import { Animated } from 'react-native'
 import { useSendbirdContext } from '../contexts/senbird'
 
@@ -61,6 +60,7 @@ export const PrimaryNavigator = () => {
   const { currentRoute } = useRouteContext()
   const route = useRoute()
   const [showTab, setShowTab] = useState<boolean>(true)
+  const [transform] = useState(new Animated.Value(0))
   const {
     sbUserChannelsUnreadCounts,
     sbUserChannelsUnreadCount,
@@ -96,11 +96,8 @@ export const PrimaryNavigator = () => {
     }
   }, [currentRoute])
 
-  //animations scripts
-  const fadeAnim = useRef(new Animated.Value(showTab ? 1 : 0)).current
-
   useEffect(() => {
-    Animated.timing(fadeAnim, {
+    Animated.timing(transform, {
       toValue: showTab ? 1 : 0,
       duration: 1000,
       useNativeDriver: true,
@@ -118,9 +115,10 @@ export const PrimaryNavigator = () => {
         tabBarStyle: {
           backgroundColor: '#191919',
           paddingBottom: 15,
+          position: 'absolute',
           transform: [
             {
-              translateY: fadeAnim.interpolate({
+              translateY: transform.interpolate({
                 inputRange: [0, 1],
                 outputRange: [200, 0],
               }),
