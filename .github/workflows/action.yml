@@ -1,22 +1,33 @@
 name: GitHub Actions
-on: [create, push]
+
+on:
+  pull_request:
+    branches: [main, develop]
+
 jobs:
   mobile-ci:
     name: Mobile CI
     runs-on: ubuntu-latest
-    # env:
-    #   ENV_FILE: .env.ci
     steps:
-      - name: Checkout Repo
+      - name: 🏗 Checkout Repo
         uses: actions/checkout@v2
-      - name: Set up Node.js
+
+      - name: 🏗 Set up Node.js
         uses: actions/setup-node@v2
         with:
           node-version: 14.x
-      - name: Prepare Yarn Cache
+
+      - name: 🏗 Setup Expo
+        uses: expo/expo-github-action@v7
+        with:
+          expo-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: 🏗 Prepare Yarn Cache
         id: yarn-cache-dir-path
         run: echo "::set-output name=dir::$(yarn cache dir)"
-      - name: Setup Yarn Cache
+
+      - name: 🏗 Setup Yarn Cache
         uses: actions/cache@v2
         id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)
         with:
@@ -24,11 +35,20 @@ jobs:
           key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
           restore-keys: |
             ${{ runner.os }}-yarn-
-      - name: Install Mobile Dependencies
-        run: yarn install --dev
+
+      - name: 📦 Install Dependencies
+        run: yarn
+
       - name: Run CI
         run: make lint
+
       - name: Run Tests
         run: make test
-      # - name: Run Build
-      #   run: make build
+
+      - name: 🚀 Publish Expo Preview
+        run: expo publish --non-interactive --release-channel pr-${{ github.event.number }}
+
+      - name: 💬 Comment preview
+        uses: expo/expo-github-action/preview-comment@v7
+        with:
+          channel: pr-${{ github.event.number }}
