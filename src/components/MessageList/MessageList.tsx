@@ -10,6 +10,7 @@ import {
 import { useQuery } from 'react-query'
 import { KeyboardAvoidingView, Platform } from 'react-native'
 import { useTheme } from 'styled-components'
+import { MessageListShimmer } from './Shimmer'
 
 import { getUserProfile } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
@@ -55,14 +56,17 @@ const MessageList = ({
 
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
   const { sendMessage, messages: messagesList } = useSendbirdContext()
+  const [showShimmer, setShowShimmer] = useState<boolean>(true)
 
   useEffect(() => {
     if (messagesList[conversation.channel_url]) {
       const formatMsgs = formatMessages(messagesList[conversation.channel_url])
       setMessages(formatMsgs)
+      setShowShimmer(false)
     }
     if (previousMessages) {
       setMessages(previousMessages)
+      setShowShimmer(false)
     }
   }, [messagesList[conversation.channel_url], previousMessages])
 
@@ -102,95 +106,101 @@ const MessageList = ({
           conversationUser={conversationUser}
         />
       )}
-      <GiftedChat
-        scrollToBottom
-        isTyping
-        infiniteScroll
-        placeholder={'Send a message'}
-        alwaysShowSend
-        bottomOffset={
-          Platform.OS === 'ios' ? giftedKeyboardOffset() - 20 : undefined
-        }
-        onSend={(messages: IMessage[]) => {
-          messages.forEach(async (message: IMessage) => {
-            if (!message.user) {
-              return
-            }
-            await handleSend(message.text, message.user)
-            setShowNotification(false)
-          })
-        }}
-        messages={
-          isDeleted
-            ? [
-                {
-                  text: `${
-                    conversationUser?.first_name || 'User'
-                  } has deleted their account`,
-                  _id: authUser.id,
-                  user: {
-                    _id: '',
-                    name: conversationUser?.first_name || 'User',
+      {showShimmer ? (
+        <MessageListShimmer />
+      ) : (
+        <GiftedChat
+          scrollToBottom
+          isTyping
+          infiniteScroll
+          placeholder={'Send a message'}
+          alwaysShowSend
+          bottomOffset={
+            Platform.OS === 'ios' ? giftedKeyboardOffset() - 20 : undefined
+          }
+          onSend={(messages: IMessage[]) => {
+            messages.forEach(async (message: IMessage) => {
+              if (!message.user) {
+                return
+              }
+              await handleSend(message.text, message.user)
+              setShowNotification(false)
+            })
+          }}
+          messages={
+            isDeleted
+              ? [
+                  {
+                    text: `${
+                      conversationUser?.first_name || 'User'
+                    } has deleted their account`,
+                    _id: authUser.id,
+                    user: {
+                      _id: '',
+                      name: conversationUser?.first_name || 'User',
+                    },
+                    createdAt: Date.now(),
                   },
-                  createdAt: Date.now(),
-                },
-                ...messages,
-              ]
-            : messages
-        }
-        user={{
-          _id: authUser.id,
-        }}
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        renderDay={(props: any) => (
-          <Day
-            {...props}
-            textStyle={{ fontFamily: typography.alata, fontWeight: 'bold' }}
-          />
-        )}
-        renderAvatar={() => {
-          if (conversationUser?.avatar_url) {
-            return (
-              <Image
-                url={conversationUser?.avatar_url}
-                style={{
-                  width: 35,
-                  height: 35,
-                  borderRadius: 20,
-                }}
-                loaderStyle={{
-                  marginLeft: 15,
-                  marginTop: 15,
-                }}
-              />
-            )
+                  ...messages,
+                ]
+              : messages
           }
-        }}
-        renderBubble={(props: never) => <MessageBubble {...props} />}
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        renderSend={(props: any) => (
-          <Send
-            {...props}
-            textStyle={{
-              color: props.text ? theme.colors.primary : theme.colors.paragraph,
-              fontSize: 15,
-              fontWeight: 'normal',
-              fontFamily: typography.helvetica,
-            }}
-            label={'Send'}
-          />
-        )}
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        renderInputToolbar={(props: any) => {
-          if (isDeleted) {
-            return null
-          }
-          return <InputToolbar {...props} />
-        }}
-        minComposerHeight={isDeleted ? 0 : undefined}
-        maxComposerHeight={isDeleted ? 0 : undefined}
-        minInputToolbarHeight={isDeleted ? 0 : undefined}
-      />
+          user={{
+            _id: authUser.id,
+          }}
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          renderDay={(props: any) => (
+            <Day
+              {...props}
+              textStyle={{ fontFamily: typography.alata, fontWeight: 'bold' }}
+            />
+          )}
+          renderAvatar={() => {
+            if (conversationUser?.avatar_url) {
+              return (
+                <Image
+                  url={conversationUser?.avatar_url}
+                  style={{
+                    width: 35,
+                    height: 35,
+                    borderRadius: 20,
+                  }}
+                  loaderStyle={{
+                    marginLeft: 15,
+                    marginTop: 15,
+                  }}
+                />
+              )
+            }
+          }}
+          renderBubble={(props: never) => <MessageBubble {...props} />}
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          renderSend={(props: any) => (
+            <Send
+              {...props}
+              textStyle={{
+                color: props.text
+                  ? theme.colors.primary
+                  : theme.colors.paragraph,
+                fontSize: 15,
+                fontWeight: 'normal',
+                fontFamily: typography.helvetica,
+              }}
+              label={'Send'}
+            />
+          )}
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          renderInputToolbar={(props: any) => {
+            if (isDeleted) {
+              return null
+            }
+            return <InputToolbar {...props} />
+          }}
+          minComposerHeight={isDeleted ? 0 : undefined}
+          maxComposerHeight={isDeleted ? 0 : undefined}
+          minInputToolbarHeight={isDeleted ? 0 : undefined}
+        />
+      )}
       {Platform.OS === 'android' && (
         <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={150} />
       )}
