@@ -19,6 +19,7 @@ const ChatScreen = ({ route }: any) => {
   const { messages, fetchMessages, channels } = useSendbirdContext()
   const [previousMessages, setPreviousMessages] = useState<IMessage[]>([])
 
+  // TODO use handler and subscribtion callback instead poling
   useInterval(() => {
     const channel = channels[conversation.channel_url]
     if (channel) {

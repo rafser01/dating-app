@@ -1,5 +1,6 @@
 import React from 'react'
 import { View } from 'react-native'
+import { useQueryClient } from 'react-query'
 
 import {
   ChatItemContainer,
@@ -13,6 +14,7 @@ import { ChatItemProps } from './ChatItem.props'
 import ChatItemAvatar from './components/ChatItemAvatar'
 
 const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
+  const queryClient = useQueryClient()
   const { channels } = useSendbirdContext()
   const currentConversation = conversation
   const lastMessage = currentConversation.last_message
@@ -27,7 +29,9 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
     const channel_url = currentConversation.channel_url
     const channel = channel_url && channels[channel_url]
     if (channel) {
-      await channel.markAsRead()
+      await channel.markAsRead(() => {
+        queryClient.invalidateQueries(['Counters'])
+      })
     }
   }
 

@@ -6,15 +6,27 @@ import { getMe } from '../../fetchers/users'
 import ChatList from '../../components/ChatList'
 import EmptySection from '../../components/EmptySection'
 
-import { useSendbirdContext } from '../../contexts/senbird'
 import { MatchesProps } from './Matches.props'
 import { MatchesContainer, MatchesEmptyContainer } from './Matches.styled'
 import MessageIcon from '../../assets/icons/message.png'
-import { TConversation } from '../../fetchers/conversations.types'
+import {
+  TConversation,
+  TConversationResponse,
+} from '../../fetchers/conversations.types'
+import { getConversations } from '../../fetchers/conversations'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
-  const { matchList } = useSendbirdContext()
+  const { data: conversationsData } = useQuery<TConversationResponse, Error>(
+    ['Conversations'],
+    () => getConversations()
+  )
+
+  const matchList =
+    conversationsData?.data?.filter(
+      (channel: TConversation) =>
+        !!channel.members.find((member) => member.user_id === authUser?.id)
+    ) || []
 
   const handleChatPress = (conversation: TConversation) => {
     navigation.push('MESSAGES_NAVIGATOR', {

@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react'
+import { useQuery } from 'react-query'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+import { Animated } from 'react-native'
+
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
 
@@ -12,9 +15,9 @@ import { MatchesNavigator } from './Matches.navigator'
 import { LikesNavigator } from './Likes.navigator'
 import { useRouteContext } from '../contexts/route'
 import { SCREEN_HEIGHT } from '../constants/layout'
-import { useRoute } from '@react-navigation/native'
-import { Animated } from 'react-native'
-import { useSendbirdContext } from '../contexts/senbird'
+
+import { TCounters } from '../fetchers/users.types'
+import { getCounters } from '../fetchers/users'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -58,26 +61,12 @@ const Tab = createBottomTabNavigator()
 
 export const PrimaryNavigator = () => {
   const { currentRoute } = useRouteContext()
-  const route = useRoute()
   const [showTab, setShowTab] = useState<boolean>(true)
   const [transform] = useState(new Animated.Value(0))
-  const {
-    sbUserChannelsUnreadCounts,
-    sbUserChannelsUnreadCount,
-    fetchMatches,
-    interestedUsersData,
-    fetchLikes,
-  } = useSendbirdContext()
 
-  const interestedUsersCount = interestedUsersData
-    ? interestedUsersData.length
-    : 0
-
-  useEffect(() => {
-    sbUserChannelsUnreadCount()
-    fetchMatches()
-    fetchLikes()
-  }, [route])
+  const { data: countersData } = useQuery<TCounters, Error>(['Counters'], () =>
+    getCounters()
+  )
 
   useEffect(() => {
     if (currentRoute) {
@@ -150,11 +139,13 @@ export const PrimaryNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={HeartIcon} focused={focused} size={22} />
-              {!focused && interestedUsersCount > 0 && (
-                <ItemCountContainer>
-                  <ItemCountText>{interestedUsersCount}</ItemCountText>
-                </ItemCountContainer>
-              )}
+              {!focused &&
+                !!countersData?.number_likes &&
+                countersData?.number_likes > 0 && (
+                  <ItemCountContainer>
+                    <ItemCountText>{countersData?.number_likes}</ItemCountText>
+                  </ItemCountContainer>
+                )}
             </Item>
           ),
         }}
@@ -167,12 +158,14 @@ export const PrimaryNavigator = () => {
             <Item>
               <Image source={MessagesIcon} focused={focused} size={22} />
               {!focused &&
-              sbUserChannelsUnreadCounts &&
-              sbUserChannelsUnreadCounts > 0 ? (
-                <ItemCountContainer>
-                  <ItemCountText>{sbUserChannelsUnreadCounts}</ItemCountText>
-                </ItemCountContainer>
-              ) : null}
+                !!countersData?.number_matches &&
+                countersData?.number_matches > 0 && (
+                  <ItemCountContainer>
+                    <ItemCountText>
+                      {countersData?.number_matches}
+                    </ItemCountText>
+                  </ItemCountContainer>
+                )}
             </Item>
           ),
         }}

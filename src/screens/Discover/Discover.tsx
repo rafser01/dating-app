@@ -209,6 +209,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: async (response: TReportOrUnmatchUserResponse) => {
         if (!response?.unmatched && response?.reported) {
+          queryClient.invalidateQueries(['Conversations'])
           Alert.alert('Submitted', 'Account successfully reported')
         }
       },

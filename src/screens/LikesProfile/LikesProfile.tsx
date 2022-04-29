@@ -44,6 +44,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
               conversationUser: response.matched_user,
               from: 'LIKES_SCREEN',
             })
+            queryClient.invalidateQueries(['Counters'])
             const milesAway = authUser
               ? calculateMilesAway(authUser, user)
               : undefined

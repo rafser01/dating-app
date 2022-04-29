@@ -116,3 +116,8 @@ export type TUserUpsertPushTokenRequest = {
 export type TPushNotificationNewMessageRequest = {
   user_id: string
 }
+
+export type TCounters = {
+  number_matches: number
+  number_likes: number
+}

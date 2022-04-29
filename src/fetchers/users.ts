@@ -11,6 +11,7 @@ import {
   URL_USERS_RECOMMENDATIONS,
   URL_USER_UPDATE_PUSH_TOKEN,
   URL_USER_PUSH_NOTIFICATION_NEW_MESSAGE,
+  URL_USERS_COUNTERS,
 } from './urls'
 import {
   TUserProfileCompletedResponse,
@@ -20,6 +21,7 @@ import {
   TUserProfileResponse,
   TUserUpsertPushTokenRequest,
   TPushNotificationNewMessageRequest,
+  TCounters,
 } from './users.types'
 
 export const validateUserProfile =
@@ -119,5 +121,10 @@ export const pushNotificationNewMessage = async (
     body,
     await axiosParams()
   )
+  return res?.data?.data
+}
+
+export const getCounters = async (): Promise<TCounters> => {
+  const res = await axios.get(URL_USERS_COUNTERS.path(), await axiosParams())
   return res?.data?.data
 }
