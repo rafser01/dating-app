@@ -134,7 +134,7 @@ export const PrimaryNavigator = () => {
       />
       <Tab.Screen
         name="LIKES_NAVIGATOR"
-        component={LikesNavigator}
+        children={() => <LikesNavigator setShowTab={setShowTab} />}
         options={{
           tabBarIcon: ({ focused }) => (
             <Item>

@@ -1,5 +1,5 @@
 import { createStackNavigator } from '@react-navigation/stack'
-import React from 'react'
+import React, { Dispatch, SetStateAction, useEffect } from 'react'
 import LikesScreen from '../screens/Likes'
 import LikesProfileScreen from '../screens/LikesProfile/LikesProfile'
 import { palette } from '../theme/palette'
@@ -9,6 +9,10 @@ import { TUser } from '../fetchers/users.types'
 import OutOfLikesScreen from '../screens/OutOfLikes'
 import { MessagesNavigator } from './Messages.navigator'
 import MessageHeader from './components/MessageHeader'
+import {
+  getFocusedRouteNameFromRoute,
+  useRoute,
+} from '@react-navigation/native'
 
 export type LikesParamList = {
   LIKES_SCREEN: undefined
@@ -22,9 +26,27 @@ export type LikesParamList = {
   MESSAGES_NAVIGATOR: undefined
 }
 
+interface Props {
+  setShowTab: Dispatch<SetStateAction<boolean>>
+}
+
 const Stack = createStackNavigator<LikesParamList>()
 
-export function LikesNavigator() {
+export function LikesNavigator({ setShowTab }: Props) {
+  const route = useRoute()
+  const newRoute = getFocusedRouteNameFromRoute(route)
+
+  useEffect(() => {
+    if (newRoute) {
+      if (newRoute === 'MESSAGES_NAVIGATOR') {
+        setShowTab(false)
+      } else {
+        setShowTab(true)
+        return
+      }
+    }
+  }, [newRoute])
+
   return (
     <Stack.Navigator
       initialRouteName="LIKES_SCREEN"
