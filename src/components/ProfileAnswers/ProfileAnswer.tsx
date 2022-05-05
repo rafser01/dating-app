@@ -22,9 +22,15 @@ type Props = {
   onAddOrUpdateAnswer: (answer: TProfileAnswersQuote) => void
   answer: TProfileAnswersQuote
   isSignUp?: boolean
+  answersCount: number
 }
 
-const ProfileAnswer = ({ onAddOrUpdateAnswer, answer, isSignUp }: Props) => {
+const ProfileAnswer = ({
+  onAddOrUpdateAnswer,
+  answer,
+  isSignUp,
+  answersCount,
+}: Props) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   const [showModal, setShowModal] = useState<boolean>(false)
@@ -126,6 +132,7 @@ const ProfileAnswer = ({ onAddOrUpdateAnswer, answer, isSignUp }: Props) => {
         onClose={() => setShowModal(false)}
         onSuccess={onQuoteAddOrUpdate}
         answer={answer}
+        answersCount={answersCount}
       />
     </>
   )
