@@ -67,7 +67,7 @@ import { useRouteContext } from '../../contexts/route'
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
-  const { openEmailSettings } = useRouteContext()
+  const { openEmailSettings, openLikes, setOpenLikes } = useRouteContext()
   const queryClient = useQueryClient()
 
   const [scrolled, setScrolled] = useState<boolean>(false)
@@ -88,6 +88,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       navigation.navigate('USER_NAVIGATOR')
     }
   }, openEmailSettings)
+
+  useOnceCall(async () => {
+    if (openLikes) {
+      setOpenLikes(false)
+      navigation.navigate('LIKES_NAVIGATOR')
+    }
+  }, openLikes)
 
   //animations
   const [index, setIndex] = useState(0)
