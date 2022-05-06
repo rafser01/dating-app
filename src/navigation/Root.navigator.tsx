@@ -25,7 +25,7 @@ const Stack = createStackNavigator<RootParamList>()
 const RootStack = () => {
   const [accessToken, setAccessToken] = useState<string | null>(null)
   const { isLoggedIn } = useAuthContext()
-  const { setOpenEmailSettings } = useRouteContext()
+  const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
 
   useEffect(() => {
     const setToken = async () => {
@@ -34,8 +34,11 @@ const RootStack = () => {
     }
     const handleUrl = async () => {
       const url = await Linking.getInitialURL()
-      if (url?.endsWith('/email/unsubscribe')) {
+      if (url?.includes('/email/unsubscribe')) {
         setOpenEmailSettings(true)
+      }
+      if (url?.includes('/open/likes')) {
+        setOpenLikes(true)
       }
     }
     const init = async () => {

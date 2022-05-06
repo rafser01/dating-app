@@ -4,7 +4,9 @@ export type RouteContextType = {
   currentRoute: string | null
   setCurrentUserRoute: (route: string | null) => void
   openEmailSettings: boolean
-  setOpenEmailSettings: (roopenEmailSettingsute: boolean) => void
+  setOpenEmailSettings: (value: boolean) => void
+  openLikes: boolean
+  setOpenLikes: (value: boolean) => void
 }
 
 export type RouteProviderProps = {

@@ -66,6 +66,7 @@ const ProfileAnswers = ({
           onAddOrUpdateAnswer={handleAddOrUpdateAnswer}
           onRemoveAnswer={handleRemoveAnswer}
           answer={answer}
+          answersCount={answers.length}
         />
       ))}
       {quotesQuantity > answers.length &&
@@ -76,6 +77,7 @@ const ProfileAnswers = ({
             onAddOrUpdateAnswer={handleAddOrUpdateAnswer}
             onRemoveAnswer={handleRemoveAnswer}
             answer={emptyUserQuote(answers.length + index)}
+            answersCount={answers.length}
           />
         ))}
       {showRequired && (

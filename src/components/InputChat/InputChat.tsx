@@ -12,10 +12,12 @@ import {
 
 const InputChat = ({ onSend }: InputChatProps) => {
   const [message, setMessage] = useState<string>('')
+
   const handleSend = () => {
     onSend(message)
     setMessage('')
   }
+
   return (
     <InputChatContainer>
       <InputChatFieldContainer>

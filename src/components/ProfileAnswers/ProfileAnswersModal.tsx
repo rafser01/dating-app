@@ -27,6 +27,7 @@ type Props = {
   onSuccess: (quote: TProfileAnswersQuote) => void
   answer: TProfileAnswersQuote
   isSignUp?: boolean
+  answersCount: number
 }
 
 const ProfileAnswersModal = ({
@@ -35,6 +36,7 @@ const ProfileAnswersModal = ({
   onSuccess,
   answer,
   isSignUp,
+  answersCount,
 }: Props) => {
   const [showModal, setShowModal] = useState<boolean>(false)
   const [updatedAnswer, setUpdatedAnswer] =
@@ -109,7 +111,11 @@ const ProfileAnswersModal = ({
               multiline
               numberOfLines={4}
               onChangeText={(text: string) => {
-                setUpdatedAnswer({ ...updatedAnswer, quote: text })
+                setUpdatedAnswer({
+                  ...updatedAnswer,
+                  order_index: answersCount + 1,
+                  quote: text,
+                })
               }}
               maxLength={160}
               defaultValue={updatedAnswer.quote}

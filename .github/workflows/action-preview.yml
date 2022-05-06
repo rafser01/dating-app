@@ -1,4 +1,4 @@
-name: GitHub Actions
+name: GitHub Actions Preview Build
 
 on:
   pull_request:

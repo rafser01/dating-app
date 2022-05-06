@@ -60,6 +60,13 @@ const PreferenceModal = ({
 }: PreferenceModalProps) => {
   const queryClient = useQueryClient()
   const theme = useTheme()
+  const { top } = useSafeAreaInsets()
+  const [selectAge, setSelectAge] = useState<boolean>(
+    user?.auto_expand_preference || false
+  )
+  const [selectDistance, setSelectDistance] = useState<boolean>(
+    user?.auto_expand_preference || false
+  )
   const [modalChange, setModalChange] = useState<boolean>(false)
   const [multiSliderValue, setMultiSliderValue] = useState<number[]>([24, 28])
   const minAge = 18
@@ -104,10 +111,6 @@ const PreferenceModal = ({
     userPreference?.max_distance,
     userPreference?.min_age,
   ])
-
-  useEffect(() => {
-    setEnableAutoExpand(user?.auto_expand_preference)
-  }, [user?.auto_expand_preference])
 
   const handleMultiSliderValuesChange = (values: number[]) =>
     setMultiSliderValue(values)
@@ -198,9 +201,6 @@ const PreferenceModal = ({
     autoExpandPreference()
   }, [user, userRecommendation, userPreference])
 
-  const { top } = useSafeAreaInsets()
-  const [enableAutoExpand, setEnableAutoExpand] = useState<boolean>(false)
-
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body)
   )
@@ -282,15 +282,15 @@ const PreferenceModal = ({
                 See people 2 years either side if I run out
               </Text>
               <Switch
-                thumbColor={enableAutoExpand ? 'white' : '#B4B4B4'}
+                thumbColor={selectAge ? 'white' : '#B4B4B4'}
                 trackColor={{ true: theme.colors.primary, false: '#D3D3D3' }}
                 onValueChange={async (value: boolean) => {
                   await mutateUpdateUserProfile({
                     auto_expand_preference: value,
                   })
-                  setEnableAutoExpand(value)
+                  setSelectAge(value)
                 }}
-                value={enableAutoExpand}
+                value={selectAge}
               />
             </View>
           </View>
@@ -347,15 +347,15 @@ const PreferenceModal = ({
                 See people slightly further away if I run out
               </Text>
               <Switch
-                thumbColor={enableAutoExpand ? 'white' : '#B4B4B4'}
+                thumbColor={selectDistance ? 'white' : '#B4B4B4'}
                 trackColor={{ true: theme.colors.primary, false: '#D3D3D3' }}
                 onValueChange={async (value: boolean) => {
                   await mutateUpdateUserProfile({
                     auto_expand_preference: value,
                   })
-                  setEnableAutoExpand(value)
+                  setSelectDistance(value)
                 }}
-                value={enableAutoExpand}
+                value={selectDistance}
               />
             </View>
           </View>

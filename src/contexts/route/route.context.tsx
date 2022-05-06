@@ -9,6 +9,7 @@ const [useRouteContext, RouteContextProvider] =
 const RouteProvider = ({ children }: RouteProviderProps) => {
   const [currentRoute, setCurrentRoute] = useState<string | null>(null)
   const [openEmailSettings, setOpenEmailSettings] = useState<boolean>(false)
+  const [openLikes, setOpenLikes] = useState<boolean>(false)
 
   return (
     <RouteContextProvider
@@ -17,6 +18,8 @@ const RouteProvider = ({ children }: RouteProviderProps) => {
         setCurrentUserRoute: setCurrentRoute,
         openEmailSettings,
         setOpenEmailSettings,
+        openLikes,
+        setOpenLikes,
       }}>
       {children}
     </RouteContextProvider>
