@@ -11,7 +11,8 @@
     "pretty": "prettier --write ./src",
     "lint": "eslint src",
     "build:ios": "expo build:ios",
-    "build:android": "expo build:android"
+    "build:android": "expo build:android",
+    "release:staging": "expo publish --release-channel staging"
   },
   "dependencies": {
     "@expo/react-native-action-sheet": "^3.13.0",
