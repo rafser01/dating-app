@@ -90,19 +90,23 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
 
     // messages
     const listQuery = channel.createPreviousMessageListQuery()
+    listQuery.limit = 30
     listQuery.reverse = true
-    listQuery.load((listMessages) => {
+    listQuery.load((listMessages, error) => {
       setMessages((messages) => ({
         ...messages,
         [channel.url]: listMessages,
       }))
+      if (error) {
+        console.error('Error during fetch messages: ', error)
+      }
     })
 
     // collection handlers
     const collection = new SendBirdSyncManager.MessageCollection(channel)
     const handler =
       new SendBirdSyncManager.MessageCollection.CollectionHandler()
-    collection.limit = 1000
+    collection.limit = 100
     collection.setCollectionHandler(handler)
 
     // collections
@@ -125,6 +129,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
 
     const listQuery = sendbird.GroupChannel.createMyGroupChannelListQuery()
     listQuery.includeEmpty = true
+    listQuery.limit = 50
     listQuery.memberStateFilter = 'joined_only'
     const collection = new SendBirdSyncManager.ChannelCollection(listQuery)
     const handler =
@@ -255,10 +260,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       value={{
         messages,
         channels,
-        sendMessage: debounce(sendMessage, 300, {
-          leading: true,
-          trailing: false,
-        }),
+        sendMessage,
+        fetchChannels,
         fetchMessages,
         clearSendbirdContext,
       }}>
