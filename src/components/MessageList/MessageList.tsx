@@ -71,7 +71,7 @@ const MessageList = ({
 
   const handleSend = useCallback(
     async (message: string, user: User) => {
-      if (conversationUser) {
+      if (conversationUser || message) {
         const newMsg = {
           _id: new Date().toISOString(),
           text: message,
