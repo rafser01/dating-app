@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import SendBird from 'sendbird'
-import { debounce } from 'lodash'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import SendBirdSyncManager from 'sendbird-syncmanager'
 import { useQuery, useQueryClient } from 'react-query'
