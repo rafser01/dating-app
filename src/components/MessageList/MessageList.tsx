@@ -12,6 +12,7 @@ import { KeyboardAvoidingView, Platform } from 'react-native'
 import { useTheme } from 'styled-components'
 import { MessageListShimmer } from './Shimmer'
 
+import { registerForPushNotificationsAsync } from '../../utils/push-notifications'
 import { getUserProfile } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import { typography } from '../../theme'
@@ -38,6 +39,7 @@ const MessageList = ({
   conversation,
 }: Props) => {
   const theme = useTheme()
+  const pushToken = registerForPushNotificationsAsync()
   const [showNotifation, setShowNotification] = useState<boolean>(false)
   const conversationUserChat = conversation.members.find(
     (member) => member.user_id !== authUser?.id
@@ -56,23 +58,20 @@ const MessageList = ({
 
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
   const { sendMessage, messages: messagesList } = useSendbirdContext()
-  const [showShimmer, setShowShimmer] = useState<boolean>(true)
 
   useEffect(() => {
     if (messagesList[conversation.channel_url]) {
       const formatMsgs = formatMessages(messagesList[conversation.channel_url])
       setMessages(formatMsgs)
-      setShowShimmer(false)
     }
     if (previousMessages) {
       setMessages(previousMessages)
-      setShowShimmer(false)
     }
   }, [messagesList[conversation.channel_url], previousMessages])
 
   const handleSend = useCallback(
     async (message: string, user: User) => {
-      if (conversationUser) {
+      if (conversationUser || message) {
         const newMsg = {
           _id: new Date().toISOString(),
           text: message,
@@ -100,13 +99,13 @@ const MessageList = ({
 
   return (
     <MessageListContainer>
-      {showNotifation && conversationUser && (
+      {showNotifation && conversationUser && !pushToken ? (
         <NotificationAlert
           onClose={() => setShowNotification(false)}
           conversationUser={conversationUser}
         />
-      )}
-      {showShimmer ? (
+      ) : null}
+      {messages.length === 0 ? (
         <MessageListShimmer />
       ) : (
         <GiftedChat

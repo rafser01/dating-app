@@ -4,7 +4,7 @@ import { TUser } from '../../fetchers/users.types'
 export interface SendBirdMessageParams {
   channelUrl: string
   message: string
-  conversationUser: TUser
+  conversationUser: TUser | undefined
 }
 
 export type SendBirdContextType = {

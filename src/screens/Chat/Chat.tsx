@@ -25,7 +25,7 @@ const ChatScreen = ({ route }: any) => {
     if (channel) {
       fetchMessages(channel)
     }
-  }, 5000)
+  }, 2000)
 
   useEffect(() => {
     if (messages && conversation.channel_url) {

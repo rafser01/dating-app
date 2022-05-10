@@ -136,6 +136,7 @@ export const PrimaryNavigator = () => {
         name="LIKES_NAVIGATOR"
         children={() => <LikesNavigator setShowTab={setShowTab} />}
         options={{
+          unmountOnBlur: true,
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={HeartIcon} focused={focused} size={22} />
