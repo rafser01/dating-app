@@ -38,6 +38,7 @@ import LeftIcon from '../../assets/icons/left-icon.png'
 import Image from '../../components/Image'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouteContext } from '../../contexts/route'
+import { getVersion } from '../../utils/version'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -57,13 +58,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
   }
 
   const version = useMemo(() => {
-    let version = app.expo.version
-    if (Platform.OS === 'ios') {
-      version += ` (${app.expo.ios.buildNumber})`
-    }
-    if (Platform.OS === 'android') {
-      version += ` (${app.expo.android.versionCode})`
-    }
+    const version = getVersion()
     return version
   }, [app])
 

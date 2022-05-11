@@ -35,12 +35,17 @@ import { storage } from './src/utils/storage'
 
 import { env } from './src/config/env'
 import messageHandler from './src/utils/message-handler'
+import { getVersion } from './src/utils/version'
+
+import app from './app.json'
 
 if (env.SENTRY_DSN) {
   Sentry.init({
     dsn: env.SENTRY_DSN,
     enableInExpoDevelopment: true,
     debug: __DEV__, // Sentry will try to print out useful debugging information if something goes wrong with sending an event. Set this to `false` in production.
+    release: `gather-app@${getVersion()}`,
+    dist: app.expo.ios.buildNumber,
   })
 }
 
