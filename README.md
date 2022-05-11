@@ -102,8 +102,10 @@ In order to upload to TestFlight, you'll need [Apple's Transporter app](https://
 Pushes app over the air to user's phone. Good when you don't need to notify user of change and/or we need to update the Expo SDK.
 
 ```
-expo publish
+expo publish --release-channel prod
 ```
+
+Publishing to `prod` release channel is the ONLY way the app will connect to our production BE
 
 ## Develop
 

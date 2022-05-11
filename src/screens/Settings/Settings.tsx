@@ -3,6 +3,7 @@ import { Modal, View, Platform } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { Divider } from 'react-native-paper'
 import { useQuery } from 'react-query'
+import * as Updates from 'expo-updates'
 
 import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
@@ -194,7 +195,12 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           </View>
         </SettingsContainerItem>
         <SettingsContainerItem>
-          <VersionText>Version: {version}</VersionText>
+          <VersionText>
+            Version:{' '}
+            {`${version} ${
+              !Updates.releaseChannel.startsWith('prod') ? '- staging' : ''
+            }`}
+          </VersionText>
         </SettingsContainerItem>
 
         <Modal

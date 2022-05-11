@@ -1,3 +1,5 @@
+import * as Updates from 'expo-updates'
+
 export type TargetsName = 'dev' | 'staging' | 'production'
 
 type Environment = {
@@ -26,8 +28,6 @@ const getEnv = (targetName: TargetsName): Environment => {
         IS_PRODUCTION: false,
         API_URL: 'https://gatherapp-staging.herokuapp.com',
         TARGET_NAME: targetName,
-        SENTRY_DSN:
-          'https://f6e61dcfc19c47639b87b5adbe477b00@o1132001.ingest.sentry.io/6177178',
         AMPLITUDE_API_KEY: '4299a75178a3d7b9e3607defdd3db807',
         GOOGLE_MAPS_KEY: 'AIzaSyDQOU5VVg9y7oyzSpxZvwcB3eFqk63GKjc',
       }
@@ -41,5 +41,7 @@ const getEnv = (targetName: TargetsName): Environment => {
   }
 }
 
-export const env = getEnv(__DEV__ ? 'staging' : 'production')
-console.info('Environment:', env)
+export const env = getEnv(
+  Updates.releaseChannel.startsWith('prod') ? 'production' : 'staging'
+)
+console.info({ env })

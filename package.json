@@ -10,9 +10,10 @@
     "prepare": "husky install",
     "pretty": "prettier --write ./src",
     "lint": "eslint src",
-    "build:ios": "expo build:ios",
-    "build:android": "expo build:android",
-    "release:staging": "expo publish --release-channel staging"
+    "build:ios": "expo build:ios --release-channel prod",
+    "build:android": "expo build:android --release-channel prod",
+    "publish:staging": "expo publish --release-channel staging",
+    "publish:prod": "expo publish --release-channel prod"
   },
   "dependencies": {
     "@expo/react-native-action-sheet": "^3.13.0",
