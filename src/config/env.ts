@@ -14,7 +14,7 @@ const getEnv = (targetName: TargetsName): Environment => {
     case 'production':
       return {
         IS_PRODUCTION: true,
-        API_URL: 'https://gatherapp-prod.herokuapp.com/',
+        API_URL: 'https://gatherapp-prod.herokuapp.com',
         TARGET_NAME: targetName,
         SENTRY_DSN:
           'https://f6e61dcfc19c47639b87b5adbe477b00@o1132001.ingest.sentry.io/6177178',
@@ -24,7 +24,7 @@ const getEnv = (targetName: TargetsName): Environment => {
     case 'staging':
       return {
         IS_PRODUCTION: false,
-        API_URL: 'https://gatherapp-staging.herokuapp.com/',
+        API_URL: 'https://gatherapp-staging.herokuapp.com',
         TARGET_NAME: targetName,
         SENTRY_DSN:
           'https://f6e61dcfc19c47639b87b5adbe477b00@o1132001.ingest.sentry.io/6177178',
