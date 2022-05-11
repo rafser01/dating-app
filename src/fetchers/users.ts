@@ -46,8 +46,13 @@ export const updateUserProfile = async (
 }
 
 export const getMe = async (): Promise<TUser> => {
-  const res = await axios.get(URL_USERS_ME.path(), await axiosParams())
-  return res?.data?.data
+  const config = await axiosParams()
+  if (Object.keys(config).length > 0) {
+    const res = await axios.get(URL_USERS_ME.path(), config)
+    return res?.data?.data
+  } else {
+    return Promise.reject('Token invalid')
+  }
 }
 
 export const getUserPreference = async (): Promise<TUserPreference> => {
@@ -69,11 +74,16 @@ export const updateUserPreference = async (
 export const getUserProfile = async (
   userId: string
 ): Promise<TUserProfileResponse> => {
-  const res = await axios.get(
-    URL_USERS_PROFILE.path({ id: userId }),
-    await axiosParams()
-  )
-  return res?.data?.data
+  const config = await axiosParams()
+  if (Object.keys(config).length > 0) {
+    const res = await axios.get(
+      URL_USERS_PROFILE.path({ id: userId }),
+      await axiosParams()
+    )
+    return res?.data?.data
+  } else {
+    return Promise.reject('Token invalid')
+  }
 }
 
 export const deleteUserAccount = async (

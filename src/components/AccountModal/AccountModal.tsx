@@ -78,11 +78,15 @@ const AccountModal = ({
 
   const logoutHandler = () => {
     setShowLoader(!showLoader)
-    logout()
     clearSendbirdContext()
+    logout()
     setCurrentUserRoute(null)
     queryClient.clear()
     setShowLoader(!showLoader)
+    navigation.navigate(
+      'AUTH_NAVIGATOR' as never,
+      { screen: 'LANDING_SCREEN' } as never
+    )
   }
 
   useOnceCall(async () => {

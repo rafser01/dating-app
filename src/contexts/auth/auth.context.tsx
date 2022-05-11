@@ -20,18 +20,13 @@ const [useAuthContext, AuthContextProvider] =
 
 const AuthProvider = ({ children }: AuthProviderProps) => {
   const [pushToken, setPushToken] = useState<string | null>(null)
-  const { data: user, refetch } = useQuery<TUser, Error>(
-    ['Me'],
-    () => getMe(),
-    {
-      retry: false,
-    }
-  )
+  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe(), {
+    retry: false,
+  })
 
   const logout = async () => {
     await storage.remove(ACCESS_TOKEN_STORAGE)
     await storage.remove(REFRESH_TOKEN_STORAGE)
-    await refetch()
     Amplitude.logEventAsync(AMPLITUDE_LOGOUT)
   }
 

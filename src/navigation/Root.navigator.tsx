@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import {
   NavigationContainer,
   NavigationContainerRef,
+  useNavigation,
 } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import { storage } from '../utils/storage'
@@ -26,7 +27,7 @@ const RootStack = () => {
   const [accessToken, setAccessToken] = useState<string | null>(null)
   const { isLoggedIn } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
-
+  const { navigate } = useNavigation()
   useEffect(() => {
     const setToken = async () => {
       const token = await storage.getString('TOKEN')
@@ -52,6 +53,14 @@ const RootStack = () => {
     }
   }, [isLoggedIn])
 
+  useMemo(() => {
+    if (accessToken) {
+      navigate(
+        'PRIMARY_NAVIGATOR' as never,
+        { screen: 'HOME_NAVIGATOR' } as never
+      )
+    }
+  }, [accessToken])
   return (
     <Stack.Navigator
       initialRouteName="AUTH_NAVIGATOR"
@@ -61,33 +70,31 @@ const RootStack = () => {
           backgroundColor: 'white',
         },
       }}>
-      {!accessToken ? (
+      <Stack.Screen
+        name="AUTH_NAVIGATOR"
+        component={AuthNavigator}
+        options={{
+          headerShown: false,
+          animationTypeForReplace: accessToken ? 'push' : 'pop',
+        }}
+      />
+
+      <>
         <Stack.Screen
-          name="AUTH_NAVIGATOR"
-          component={AuthNavigator}
+          name="PRIMARY_NAVIGATOR"
+          component={PrimaryNavigator}
           options={{
             headerShown: false,
-            animationTypeForReplace: accessToken ? 'push' : 'pop',
           }}
         />
-      ) : (
-        <>
-          <Stack.Screen
-            name="PRIMARY_NAVIGATOR"
-            component={PrimaryNavigator}
-            options={{
-              headerShown: false,
-            }}
-          />
-          <Stack.Screen
-            name="DELETE_ACCOUNT_LANDING_SCREEN"
-            component={DeleteAccountLandingScreen}
-            options={{
-              headerShown: false,
-            }}
-          />
-        </>
-      )}
+        <Stack.Screen
+          name="DELETE_ACCOUNT_LANDING_SCREEN"
+          component={DeleteAccountLandingScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
+      </>
     </Stack.Navigator>
   )
 }
