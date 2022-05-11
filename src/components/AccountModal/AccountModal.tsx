@@ -98,10 +98,10 @@ const AccountModal = ({
         visible={visible}
         onDismiss={onRequestClose}
         transparent={false}>
+        {showLoader ? (
+          <ActivityIndicator size="large" color={theme.colors.primary} />
+        ) : null}
         <ScrollView>
-          {showLoader ? (
-            <ActivityIndicator size="large" color={theme.colors.primary} />
-          ) : null}
           <AccountModalContainer style={{ marginTop: SCREEN_HEIGHT * 0.05 }}>
             <AccountModalHeader>
               <AccountModalTitle>Account</AccountModalTitle>
