@@ -53,11 +53,7 @@ const CustomLabelModal = ({
   )
 }
 
-const PreferenceModal = ({
-  visible,
-  onRequestClose,
-  userRecommendation,
-}: PreferenceModalProps) => {
+const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
   const queryClient = useQueryClient()
   const theme = useTheme()
   const { top } = useSafeAreaInsets()
@@ -161,45 +157,6 @@ const PreferenceModal = ({
       ],
       { cancelable: false }
     )
-
-  useEffect(() => {
-    const autoExpandPreference = async () => {
-      if (!userRecommendation) {
-        if (userPreference && user?.auto_expand_preference) {
-          const { max_age, max_distance, min_age } = userPreference
-          let decreased_min_age
-          let increased_max_age
-          let increased_distance
-
-          if (min_age) {
-            const new_min_age = min_age >= 20 ? min_age - 2 : min_age
-            decreased_min_age = new_min_age
-          }
-          if (max_age) {
-            const new_max_age = max_age < 99 ? max_age + 2 : 100
-            increased_max_age = new_max_age
-          }
-          if (max_distance) {
-            const new_distance = max_distance < 96 ? max_distance + 5 : 100
-            increased_distance = new_distance
-          }
-
-          if (increased_max_age && decreased_min_age && increased_distance) {
-            if (increased_max_age <= 100 && decreased_min_age >= 18) {
-              setMultiSliderValue([decreased_min_age, increased_max_age])
-              setDistance(increased_distance)
-              await mutateUpdateUserPreference({
-                max_distance: increased_distance,
-                min_age: decreased_min_age,
-                max_age: increased_max_age,
-              })
-            }
-          }
-        }
-      }
-    }
-    autoExpandPreference()
-  }, [user, userRecommendation, userPreference])
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body)
