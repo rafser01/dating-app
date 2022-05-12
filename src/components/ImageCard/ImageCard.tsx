@@ -10,12 +10,15 @@ import {
   ImageCardRemoveIcon,
   ImageCardPrompt,
   ImageLoader,
+  OptionLabelText,
+  customActionSheetStyles,
 } from './ImageCard.styled'
 import Loader from '../Loader'
 
 import { PermissionHandler } from '../../utils/permission-handler'
 import Image from '../Image'
-import ActionSheet from 'react-native-actionsheet'
+import { ActionSheetCustom } from 'react-native-actionsheet'
+import { View } from 'react-native'
 
 const ImageCard = ({
   order,
@@ -125,7 +128,14 @@ const ImageCard = ({
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
-  const optionArray = ['Update', 'Cancel']
+  const optionArray = [
+    <View key={1}>
+      <OptionLabelText>Update</OptionLabelText>
+    </View>,
+    <View key={2}>
+      <OptionLabelText>Cancel</OptionLabelText>
+    </View>,
+  ]
 
   const showActionSheet = () => {
     actionSheet?.current.show()
@@ -179,9 +189,17 @@ const ImageCard = ({
               </Text>
             </ImageCardPrompt>
           )}
-          <ActionSheet
+          {/**
+           * action sheet custom styles to avoid default styles
+           */}
+          <ActionSheetCustom
             ref={actionSheet}
-            title="Would you like to update your picture?"
+            title={
+              <View>
+                <Text>Would you like to update your picture?</Text>
+              </View>
+            }
+            styles={customActionSheetStyles}
             options={optionArray}
             cancelButtonIndex={1}
             tintColor="#000"
