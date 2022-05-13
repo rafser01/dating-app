@@ -155,6 +155,7 @@ export const PrimaryNavigator = () => {
         name="MATCHES_NAVIGATOR"
         children={() => <MatchesNavigator setShowTab={setShowTab} />}
         options={{
+          unmountOnBlur: true,
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={MessagesIcon} focused={focused} size={22} />
