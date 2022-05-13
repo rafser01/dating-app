@@ -23,6 +23,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [birthdate, setBirthdate] = useState(new Date())
   const [age, setAge] = useState(0)
   const [progress, setProgress] = useState(1)
+  const [valid, setValid] = useState<boolean>(true)
 
   const {
     mutate: mutateUpdateUserProfile,
@@ -52,11 +53,17 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
     }
   }, [age])
 
-  const handleBirthdayChange = (_: unknown, date?: Date) => {
+  const handleBirthdayChange = (event: { type: string }, date?: Date) => {
+    if (event?.type == 'dismissed' && age < 18 && !date) {
+      setShowDatePicker(false)
+      setValid(false)
+      return
+    }
     if (date) {
       setShowDatePicker(false)
       setBirthdate(date)
       setAge(getAge(date))
+      setValid(true)
     }
   }
 
@@ -150,11 +157,11 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
             </View> */}
           </>
         )}
-        {Platform.OS === 'android' && !showDatePicker && (
+        {Platform.OS === 'android' && (!showDatePicker || !valid) && (
           <View>
             {/* <Text>Birth: {birthdate.toDateString()}</Text> */}
             <SignUpBirthdayButton onPress={() => setShowDatePicker(true)}>
-              Update birthday date
+              {age > 0 ? 'Update' : 'Set'} birthday date
             </SignUpBirthdayButton>
 
             <View style={{}}>

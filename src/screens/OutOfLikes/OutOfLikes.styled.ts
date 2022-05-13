@@ -20,12 +20,14 @@ export const OutOfLikesTitle = styled(Text)`
 `
 
 export const OutOfLikesDescriptionContainer = styled(View)`
-  margin-top: 12%;
+  margin-top: 14%;
   margin-bottom: 8%;
   display: flex;
   justify-content: center;
   text-align: center;
   align-items: center;
+  padding-left: 5%;
+  padding-right: 5%;
 `
 
 export const OutOfLikesDescription = styled(Text)`
@@ -36,7 +38,17 @@ export const OutOfLikesDescription = styled(Text)`
   line-height: 35px;
   text-align: center;
 `
-
+export const OutOfLikesText = styled(Text)`
+  font-size: 20px;
+  justify-content: center;
+  align-items: center;
+  color: #676767;
+  font-family: ${typography.alata};
+  font-style: normal;
+  line-height: 30px;
+  font-weight: 500;
+  letter-spacing: 0.5;
+`
 export const OutOfLikesButtonContainer = styled(View)``
 
 export const OutOfLikesButton = styled(Button)`
