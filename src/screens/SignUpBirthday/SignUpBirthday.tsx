@@ -59,6 +59,10 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
       setValid(false)
       return
     }
+    if (event?.type == 'dismissed') {
+      setShowDatePicker(false)
+      return
+    }
     if (date) {
       setShowDatePicker(false)
       setBirthdate(date)
@@ -90,6 +94,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
               value={birthdate}
               display="spinner"
               onChange={handleBirthdayChange}
+              maximumDate={new Date()}
             />
             <View style={{}}>
               <View
@@ -125,8 +130,9 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
             <DateTimePicker
               testID="dateTimePicker"
               value={birthdate}
-              display="spinner"
+              display="default"
               onChange={handleBirthdayChange}
+              maximumDate={new Date()}
             />
             {/* <View style={{}}>
               <View
