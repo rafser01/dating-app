@@ -8,10 +8,7 @@ import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpNameProps } from './SignUpName.props'
 import Input from '../../components/Input'
-import {
-  SignUpPhoneNameContainer,
-  SignUpTemplateSubText,
-} from './SignUpName.styled'
+import { SignUpPhoneNameContainer } from './SignUpName.styled'
 import ProgressBar from '../../components/ProgressBar'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { AMPLITUDE_FILL_NAME } from '../../constants/amplitude'
@@ -61,10 +58,8 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
         title="What's your name?"
         disabled={name.trim().length < 3}
         loading={loadingUpdateUserProfile}
-        onNextPress={handleNextPress}>
-        <SignUpTemplateSubText>
-          {`No background checks are conducted`}
-        </SignUpTemplateSubText>
+        onNextPress={handleNextPress}
+        subtext="What should your matches call you?">
         <SignUpPhoneNameContainer>
           <Input
             mt={24}
