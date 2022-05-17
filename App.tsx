@@ -1,6 +1,6 @@
 import './src/i18n'
 import 'react-native-gesture-handler'
-import React, { useRef, useState, RefObject } from 'react'
+import React, { useRef, useState, RefObject, useEffect } from 'react'
 import { LogBox } from 'react-native'
 import {
   QueryClient,
@@ -8,6 +8,7 @@ import {
   QueryClientProvider,
   Query,
 } from 'react-query'
+import * as Updates from 'expo-updates'
 import { StatusBar } from 'expo-status-bar'
 import {
   SafeAreaProvider,
@@ -124,6 +125,24 @@ const App = () => {
     navigationRef as RefObject<NavigationContainerRef<RootParamList>>,
     canExit
   )
+
+  const checkAppUpdates = async () => {
+    try {
+      const update = await Updates.checkForUpdateAsync()
+      if (update.isAvailable) {
+        await Updates.fetchUpdateAsync()
+        // ... notify user of update ...
+        Updates.reloadAsync()
+      }
+    } catch (error) {
+      // handle or log error
+      console.log('Please try again', error)
+    }
+  }
+
+  useEffect(() => {
+    checkAppUpdates()
+  }, [])
 
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
