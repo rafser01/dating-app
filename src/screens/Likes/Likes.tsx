@@ -10,7 +10,7 @@ import {
 } from '../../fetchers/users'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
-import HeartIcon from '../../assets/icons/heart.png'
+import HeartIcon from '../../assets/icons/heart_primary.png'
 import EmptySection from '../../components/EmptySection'
 import LikeCard from '../../components/LikeCard'
 import { LikesProps } from './Likes.props'
