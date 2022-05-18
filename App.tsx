@@ -18,6 +18,7 @@ import { NavigationContainerRef } from '@react-navigation/native'
 import { enableScreens } from 'react-native-screens'
 import * as Sentry from 'sentry-expo'
 import * as Notifications from 'expo-notifications'
+import { Provider } from 'react-redux'
 
 import { REFRESH_TOKEN_STORAGE } from './src/constants/storage'
 import { refreshAccessToken } from './src/fetchers/auth'
@@ -33,12 +34,13 @@ import AppWrapper from './AppWrapper'
 import { SendbirdProvider } from './src/contexts/senbird'
 import { RouteProvider } from './src/contexts/route'
 import { storage } from './src/utils/storage'
-
+import store from './src/store'
 import { env } from './src/config/env'
 import messageHandler from './src/utils/message-handler'
 import { getVersion } from './src/utils/version'
 
 import app from './app.json'
+import { setLoggedIn, setRefreshToken, setToken } from './src/store/user'
 
 Sentry.init({
   dsn: env.SENTRY_DSN,
@@ -82,6 +84,11 @@ const queryClient = new QueryClient({
               queryClient.refetchQueries(query.queryKey)
               // eslint-disable-next-line @typescript-eslint/no-explicit-any
             } catch (err: any) {
+              storage.clear()
+              queryClient.clear()
+              store?.dispatch(setLoggedIn(false))
+              store?.dispatch(setToken(null))
+              store?.dispatch(setRefreshToken(null))
               console.info(
                 "Couldn't refresh token: ",
                 err?.response?.status,
@@ -154,13 +161,13 @@ const App = () => {
                 <AppWrapper>
                   <ThemeProvider>
                     <PaperProvider theme={paperTheme}>
-                      <>
+                      <Provider store={store}>
                         <RootNavigator
                           ref={navigationRef}
                           initialState={initialNavigationState}
                         />
                         <StatusBar style="auto" />
-                      </>
+                      </Provider>
                     </PaperProvider>
                   </ThemeProvider>
                 </AppWrapper>

@@ -14,6 +14,8 @@ import {
 } from '../../constants/storage'
 import { createGenericContext } from '../../utils/create-generic-context'
 import { AMPLITUDE_LOGOUT } from '../../constants/amplitude'
+import store from '../../store'
+import { setLoggedIn, setRefreshToken, setToken } from '../../store/user'
 
 const [useAuthContext, AuthContextProvider] =
   createGenericContext<AuthContextType>()
@@ -27,13 +29,16 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   const logout = async () => {
     await storage.remove(ACCESS_TOKEN_STORAGE)
     await storage.remove(REFRESH_TOKEN_STORAGE)
+    store?.dispatch(setToken(null))
+    store?.dispatch(setRefreshToken(null))
+    store?.dispatch(setLoggedIn(false))
     Amplitude.logEventAsync(AMPLITUDE_LOGOUT)
   }
 
   return (
     <AuthContextProvider
       value={{
-        isLoggedIn: user ? user?.profile_completed : false,
+        user: user || null,
         logout,
         pushToken,
         setPushToken,

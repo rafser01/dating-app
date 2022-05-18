@@ -7,13 +7,14 @@ import {
 import { createStackNavigator } from '@react-navigation/stack'
 import { storage } from '../utils/storage'
 import * as Linking from 'expo-linking'
-
+import { useDispatch, useSelector } from 'react-redux'
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { useRouteContext } from '../contexts/route'
-
+import { setLoggedIn, setToken } from '../store/user'
+import { RootState } from '../store'
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
   PRIMARY_NAVIGATOR: undefined
@@ -25,12 +26,25 @@ const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
   const [accessToken, setAccessToken] = useState<string | null>(null)
-  const { isLoggedIn } = useAuthContext()
+  const { user } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
   const { navigate } = useNavigation()
+  const dispatch = useDispatch()
+  const { isLoggedIn } = useSelector((state: RootState) => state.auth)
+
+  useMemo(() => {
+    if (user && user?.profile_completed) {
+      dispatch(setLoggedIn(true))
+    } else {
+      dispatch(setLoggedIn(false))
+    }
+  }, [user])
   useEffect(() => {
-    const setToken = async () => {
+    const setTokenLocal = async () => {
       const token = await storage.getString('TOKEN')
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
+      dispatch(setToken(token))
       setAccessToken(token)
     }
     const handleUrl = async () => {
@@ -44,9 +58,10 @@ const RootStack = () => {
     }
     const init = async () => {
       await handleUrl()
+      // TODO: we have to refactor this code due to console warning
       Linking.addEventListener('url', handleUrl)
     }
-    setToken()
+    setTokenLocal()
     init()
     return () => {
       Linking.removeEventListener('url', handleUrl)
@@ -54,13 +69,15 @@ const RootStack = () => {
   }, [isLoggedIn])
 
   useMemo(() => {
-    if (accessToken) {
+    if (isLoggedIn) {
       navigate(
         'PRIMARY_NAVIGATOR' as never,
         { screen: 'HOME_NAVIGATOR' } as never
       )
+    } else {
+      navigate('AUTH_NAVIGATOR' as never, { screen: 'LANDING_SCREEN' } as never)
     }
-  }, [accessToken])
+  }, [isLoggedIn])
   return (
     <Stack.Navigator
       initialRouteName="AUTH_NAVIGATOR"

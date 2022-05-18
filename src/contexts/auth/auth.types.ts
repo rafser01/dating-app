@@ -1,7 +1,8 @@
 import { ReactNode } from 'react'
+import { TUser } from '../../fetchers/users.types'
 
 export type AuthContextType = {
-  isLoggedIn: boolean
+  user: TUser | null
   logout: () => void
   pushToken: string | null
   setPushToken: (token: string) => void
