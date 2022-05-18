@@ -47,7 +47,7 @@ import { DiscoverContent } from './Discover.styled'
 
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
-import HeartIcon from '../../assets/icons/heart.png'
+import HeartIcon from '../../assets/icons/heart_primary.png'
 import DiscoverProfile from '../../components/DiscoverProfile'
 
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'

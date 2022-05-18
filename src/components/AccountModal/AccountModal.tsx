@@ -78,11 +78,15 @@ const AccountModal = ({
 
   const logoutHandler = () => {
     setShowLoader(!showLoader)
-    logout()
     clearSendbirdContext()
+    logout()
     setCurrentUserRoute(null)
     queryClient.clear()
     setShowLoader(!showLoader)
+    navigation.navigate(
+      'AUTH_NAVIGATOR' as never,
+      { screen: 'LANDING_SCREEN' } as never
+    )
   }
 
   useOnceCall(async () => {
@@ -98,10 +102,10 @@ const AccountModal = ({
         visible={visible}
         onDismiss={onRequestClose}
         transparent={false}>
+        {showLoader ? (
+          <ActivityIndicator size="large" color={theme.colors.primary} />
+        ) : null}
         <ScrollView>
-          {showLoader ? (
-            <ActivityIndicator size="large" color={theme.colors.primary} />
-          ) : null}
           <AccountModalContainer style={{ marginTop: SCREEN_HEIGHT * 0.05 }}>
             <AccountModalHeader>
               <AccountModalTitle>Account</AccountModalTitle>

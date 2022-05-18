@@ -18,6 +18,7 @@ import { SCREEN_HEIGHT } from '../constants/layout'
 
 import { TCounters } from '../fetchers/users.types'
 import { getCounters } from '../fetchers/users'
+import { isIOS } from '../utils/helper'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -103,7 +104,9 @@ export const PrimaryNavigator = () => {
         headerShown: false,
         tabBarStyle: {
           backgroundColor: '#191919',
-          paddingBottom: 15,
+          paddingTop: isIOS() ? 0 : 5,
+          height: isIOS() ? '9%' : '9%',
+          paddingBottom: isIOS() ? 15 : 0,
           position: 'absolute',
           transform: [
             {
@@ -118,7 +121,7 @@ export const PrimaryNavigator = () => {
           display: 'none',
         },
         tabBarIconStyle: {
-          marginTop: 15,
+          marginTop: isIOS() ? 15 : 0,
         },
       }}>
       <Tab.Screen
@@ -155,6 +158,7 @@ export const PrimaryNavigator = () => {
         name="MATCHES_NAVIGATOR"
         children={() => <MatchesNavigator setShowTab={setShowTab} />}
         options={{
+          unmountOnBlur: true,
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={MessagesIcon} focused={focused} size={22} />

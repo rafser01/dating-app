@@ -1,5 +1,6 @@
 import styled from 'styled-components/native'
 import Text from '../../components/Text'
+import { scale } from '../../utils/media'
 
 export const SettingsContainer = styled.View`
   padding: 30px 30px;
@@ -48,8 +49,8 @@ export const SettingsContainerItemIcon = styled.Image`
   height: 20px;
 `
 export const Header = styled.View`
-  position: relative;
-  padding: 10px 5px;
+  margin-top: ${scale(50)}px;
+  margin-bottom: ${scale(20)}px;
 `
 export const Content = styled.View`
   padding: 0px 20px;

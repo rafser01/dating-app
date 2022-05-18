@@ -6,10 +6,11 @@ export const LikesContainer = styled(View)`
 `
 
 export const LikesEmptyContainer = styled(View)`
-  height: 98%;
+  height: 94%;
   border: 1px dashed ${({ theme }) => theme.colors.divider};
   border-radius: 10px;
   justify-content: center;
+  align-items: center;
 `
 
 export const LikesCardsContainer = styled(View)`

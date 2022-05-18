@@ -2,8 +2,8 @@ import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import {
   OutOfLikesContainer,
-  OutOfLikesDescription,
   OutOfLikesDescriptionContainer,
+  OutOfLikesText,
   OutOfLikesTitle,
 } from './OutOfLikes.styled'
 
@@ -14,13 +14,10 @@ const OutOfLikesScreen = () => {
         <OutOfLikesTitle>You’re out of</OutOfLikesTitle>
         <OutOfLikesTitle>likes - for today!</OutOfLikesTitle>
         <OutOfLikesDescriptionContainer>
-          <OutOfLikesDescription>
-            We’re all about intentional connection,
-          </OutOfLikesDescription>
-          <OutOfLikesDescription>so we limit likes</OutOfLikesDescription>
-          <OutOfLikesDescription>
-            Come back tomorrow to send more
-          </OutOfLikesDescription>
+          <OutOfLikesText align="center">
+            We’re all about intentional connection, so we limit likes. Come back
+            tomorrow to send more
+          </OutOfLikesText>
         </OutOfLikesDescriptionContainer>
       </OutOfLikesContainer>
     </SafeAreaView>

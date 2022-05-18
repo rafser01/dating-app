@@ -1,6 +1,6 @@
 import './src/i18n'
 import 'react-native-gesture-handler'
-import React, { useRef, useState, RefObject } from 'react'
+import React, { useRef, useState, RefObject, useEffect } from 'react'
 import { LogBox } from 'react-native'
 import {
   QueryClient,
@@ -8,15 +8,18 @@ import {
   QueryClientProvider,
   Query,
 } from 'react-query'
+import * as Updates from 'expo-updates'
 import { StatusBar } from 'expo-status-bar'
 import {
   SafeAreaProvider,
   initialWindowMetrics,
 } from 'react-native-safe-area-context'
+import * as Device from 'expo-device'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { enableScreens } from 'react-native-screens'
 import * as Sentry from 'sentry-expo'
 import * as Notifications from 'expo-notifications'
+import { Provider } from 'react-redux'
 
 import { REFRESH_TOKEN_STORAGE } from './src/constants/storage'
 import { refreshAccessToken } from './src/fetchers/auth'
@@ -32,17 +35,21 @@ import AppWrapper from './AppWrapper'
 import { SendbirdProvider } from './src/contexts/senbird'
 import { RouteProvider } from './src/contexts/route'
 import { storage } from './src/utils/storage'
-
+import store from './src/store'
 import { env } from './src/config/env'
 import messageHandler from './src/utils/message-handler'
+import { getVersion } from './src/utils/version'
 
-if (env.SENTRY_DSN) {
-  Sentry.init({
-    dsn: env.SENTRY_DSN,
-    enableInExpoDevelopment: true,
-    debug: __DEV__, // Sentry will try to print out useful debugging information if something goes wrong with sending an event. Set this to `false` in production.
-  })
-}
+import app from './app.json'
+
+Sentry.init({
+  dsn: env.SENTRY_DSN,
+  enableInExpoDevelopment: true,
+  debug: __DEV__, // Sentry will try to print out useful debugging information if something goes wrong with sending an event. Set this to `false` in production.
+  environment: env.TARGET_NAME,
+  release: `gather-app@${getVersion()}`,
+  dist: app.expo.ios.buildNumber,
+})
 
 enableScreens()
 
@@ -77,6 +84,11 @@ const queryClient = new QueryClient({
               queryClient.refetchQueries(query.queryKey)
               // eslint-disable-next-line @typescript-eslint/no-explicit-any
             } catch (err: any) {
+              storage.clear()
+              queryClient.clear()
+              store?.dispatch(setLoggedIn(false))
+              store?.dispatch(setToken(null))
+              store?.dispatch(setRefreshToken(null))
               console.info(
                 "Couldn't refresh token: ",
                 err?.response?.status,
@@ -121,6 +133,25 @@ const App = () => {
     canExit
   )
 
+  const checkAppUpdates = async () => {
+    if (!Device.isDevice) return
+    try {
+      const update = await Updates.checkForUpdateAsync()
+      if (update.isAvailable) {
+        await Updates.fetchUpdateAsync()
+        // ... notify user of update ...
+        Updates.reloadAsync()
+      }
+    } catch (error) {
+      // handle or log error
+      console.log('Please try again', error)
+    }
+  }
+
+  useEffect(() => {
+    checkAppUpdates()
+  }, [])
+
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <ActionSheetProvider>
@@ -131,13 +162,13 @@ const App = () => {
                 <AppWrapper>
                   <ThemeProvider>
                     <PaperProvider theme={paperTheme}>
-                      <>
+                      <Provider store={store}>
                         <RootNavigator
                           ref={navigationRef}
                           initialState={initialNavigationState}
                         />
                         <StatusBar style="auto" />
-                      </>
+                      </Provider>
                     </PaperProvider>
                   </ThemeProvider>
                 </AppWrapper>

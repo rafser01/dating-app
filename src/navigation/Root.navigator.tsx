@@ -1,18 +1,20 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import {
   NavigationContainer,
   NavigationContainerRef,
+  useNavigation,
 } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import { storage } from '../utils/storage'
 import * as Linking from 'expo-linking'
-
+import { useDispatch, useSelector } from 'react-redux'
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { useRouteContext } from '../contexts/route'
-
+import { setLoggedIn, setToken } from '../store/user'
+import { RootState } from '../store'
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
   PRIMARY_NAVIGATOR: undefined
@@ -24,12 +26,15 @@ const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
   const [accessToken, setAccessToken] = useState<string | null>(null)
-  const { isLoggedIn } = useAuthContext()
+  const { user } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
-
+  const { navigate } = useNavigation()
   useEffect(() => {
-    const setToken = async () => {
+    const setTokenLocal = async () => {
       const token = await storage.getString('TOKEN')
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
+      dispatch(setToken(token))
       setAccessToken(token)
     }
     const handleUrl = async () => {
@@ -43,15 +48,24 @@ const RootStack = () => {
     }
     const init = async () => {
       await handleUrl()
+      // TODO: we have to refactor this code due to console warning
       Linking.addEventListener('url', handleUrl)
     }
-    setToken()
+    setTokenLocal()
     init()
     return () => {
       Linking.removeEventListener('url', handleUrl)
     }
   }, [isLoggedIn])
 
+  useMemo(() => {
+    if (accessToken) {
+      navigate(
+        'PRIMARY_NAVIGATOR' as never,
+        { screen: 'HOME_NAVIGATOR' } as never
+      )
+    }
+  }, [accessToken])
   return (
     <Stack.Navigator
       initialRouteName="AUTH_NAVIGATOR"
@@ -61,33 +75,31 @@ const RootStack = () => {
           backgroundColor: 'white',
         },
       }}>
-      {!accessToken ? (
+      <Stack.Screen
+        name="AUTH_NAVIGATOR"
+        component={AuthNavigator}
+        options={{
+          headerShown: false,
+          animationTypeForReplace: accessToken ? 'push' : 'pop',
+        }}
+      />
+
+      <>
         <Stack.Screen
-          name="AUTH_NAVIGATOR"
-          component={AuthNavigator}
+          name="PRIMARY_NAVIGATOR"
+          component={PrimaryNavigator}
           options={{
             headerShown: false,
-            animationTypeForReplace: accessToken ? 'push' : 'pop',
           }}
         />
-      ) : (
-        <>
-          <Stack.Screen
-            name="PRIMARY_NAVIGATOR"
-            component={PrimaryNavigator}
-            options={{
-              headerShown: false,
-            }}
-          />
-          <Stack.Screen
-            name="DELETE_ACCOUNT_LANDING_SCREEN"
-            component={DeleteAccountLandingScreen}
-            options={{
-              headerShown: false,
-            }}
-          />
-        </>
-      )}
+        <Stack.Screen
+          name="DELETE_ACCOUNT_LANDING_SCREEN"
+          component={DeleteAccountLandingScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
+      </>
     </Stack.Navigator>
   )
 }

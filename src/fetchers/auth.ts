@@ -11,6 +11,8 @@ import {
   TRegisterUserOrLoginResponse,
   TRefreshTokenResponse,
 } from './auth.types'
+import store from '../store'
+import { setRefreshToken, setToken } from '../store/user'
 
 export const createOTP = async (phone: string): Promise<TCreateOTPResponse> => {
   const res = await axios.post(URL_AUTH_OTPS.path(), { mobile_number: phone })
@@ -27,6 +29,8 @@ export const registerUserOrLogin = async (
   const data = res?.data?.data
   if (data) {
     const { access_token, refresh_token } = data
+    store?.dispatch(setToken(access_token))
+    store?.dispatch(setRefreshToken(refresh_token))
     await storage.setString(ACCESS_TOKEN_STORAGE, access_token)
     await storage.setString(REFRESH_TOKEN_STORAGE, refresh_token)
   }

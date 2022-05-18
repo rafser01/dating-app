@@ -3,6 +3,7 @@ import { Modal, View, Platform } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { Divider } from 'react-native-paper'
 import { useQuery } from 'react-query'
+import * as Updates from 'expo-updates'
 
 import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
@@ -38,6 +39,7 @@ import LeftIcon from '../../assets/icons/left-icon.png'
 import Image from '../../components/Image'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouteContext } from '../../contexts/route'
+import { getVersion } from '../../utils/version'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -57,13 +59,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
   }
 
   const version = useMemo(() => {
-    let version = app.expo.version
-    if (Platform.OS === 'ios') {
-      version += ` (${app.expo.ios.buildNumber})`
-    }
-    if (Platform.OS === 'android') {
-      version += ` (${app.expo.android.versionCode})`
-    }
+    const version = getVersion()
     return version
   }, [app])
 
@@ -199,7 +195,12 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           </View>
         </SettingsContainerItem>
         <SettingsContainerItem>
-          <VersionText>Version: {version}</VersionText>
+          <VersionText>
+            Version:{' '}
+            {`${version} ${
+              !Updates.releaseChannel.startsWith('prod') ? '- staging' : ''
+            }`}
+          </VersionText>
         </SettingsContainerItem>
 
         <Modal
@@ -217,7 +218,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
                 Gather
               </Text>
               <HeaderButton
-                style={{ position: 'absolute', top: 15, left: 20 }}
+                style={{ position: 'absolute', top: 5, left: 20 }}
                 onPress={() => setShowProfileModal(false)}>
                 <IconButton source={LeftIcon} />
               </HeaderButton>

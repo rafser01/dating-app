@@ -46,3 +46,35 @@ export const ImageCardRemoveIcon = styled(TouchableOpacity)`
 export const ImageLoader = styled.View`
   position: absolute;
 `
+export const OptionLabelText = styled.Text`
+  font-weight: bold;
+  font-size: 16px;
+`
+export const customActionSheetStyles = {
+  body: {
+    flex: 1,
+    alignSelf: 'flex-end',
+    backgroundColor: 'transparent',
+    paddingLeft: 10,
+    paddingRight: 10,
+    marginBottom: 30,
+  },
+  titleBox: {
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+    height: 50,
+  },
+  buttonBox: {
+    borderBottomLeftRadius: 10,
+    height: 60,
+    borderBottomRightRadius: 10,
+    marginBottom: 10,
+  },
+  cancelButtonBox: {
+    height: 50,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+    borderBottomLeftRadius: 12,
+    borderBottomRightRadius: 12,
+  },
+}

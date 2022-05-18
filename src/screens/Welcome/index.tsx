@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import { useMutation, useQueryClient } from 'react-query'
 
+import { useNavigation } from '@react-navigation/native'
 import { validateUserProfile } from '../../fetchers/users'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
@@ -21,12 +22,16 @@ import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
 
 const WelcomeScreen = () => {
   const queryClient = useQueryClient()
+  const navigation = useNavigation()
 
   const { mutate: mutateValidateUserProfile } = useMutation(
     () => validateUserProfile(),
     {
       onSuccess: (response: TUserProfileCompletedResponse) => {
         queryClient.invalidateQueries(['Me'])
+        if (response?.profile_completed) {
+          navigation.navigate('PRIMARY_NAVIGATOR')
+        }
         Amplitude.setUserPropertiesAsync({
           is_profile_completed: response.profile_completed,
         })

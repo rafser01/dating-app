@@ -10,7 +10,7 @@ import { TPrompt } from '../../fetchers/prompts.types'
 import Divider from '../Divider'
 import Text from '../Text'
 import {
-  ProfileAnswersModalHeader,
+  ProfilePromptModalHeader,
   ProfileAnswersModalHeaderButton,
   ProfileAnswersModalHeaderRow,
 } from './ProfileAnswers.styled'
@@ -33,15 +33,15 @@ const ProfilePromptsModal = ({ visible, onClose, onSuccess }: Props) => {
         <FlatList
           stickyHeaderIndices={[0]}
           ListHeaderComponent={
-            <ProfileAnswersModalHeader>
+            <ProfilePromptModalHeader>
               <Text align="center" size={20} weight="bold">
                 Select a Prompt
               </Text>
-              <ProfileAnswersModalHeaderButton style={{ right: 10, top: 6 }}>
+              <ProfileAnswersModalHeaderButton style={{ right: 10, top: 0 }}>
                 <IconButton icon="close-thick" size={18} onPress={onClose} />
               </ProfileAnswersModalHeaderButton>
               <Divider mt="15px" />
-            </ProfileAnswersModalHeader>
+            </ProfilePromptModalHeader>
           }
           data={prompts}
           keyExtractor={(item) => item.id}

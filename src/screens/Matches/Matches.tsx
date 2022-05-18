@@ -48,7 +48,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     return null
   }
 
-  if (isLoading || matchList.length === 0) return <MessageListShimmer />
+  if (isLoading) return <MessageListShimmer />
 
   return (
     <MatchesContainer>

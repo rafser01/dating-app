@@ -86,7 +86,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     if (!channel) {
       return
     }
-
+    channel.markAsRead()
     // messages
     const listQuery = channel.createPreviousMessageListQuery()
     listQuery.limit = 30

@@ -8,7 +8,7 @@ import Button from '../../components/Button'
 const MARGIN_BOTTOM_BASE = SCREEN_HEIGHT * 0.05
 
 export const ItsAMatchContainer = styled.View`
-  padding-horizontal: 15%;
+  padding-horizontal: 13%;
   height: ${SCREEN_HEIGHT}px;
   display: flex;
   justify-content: center;
@@ -17,7 +17,7 @@ export const ItsAMatchContainer = styled.View`
   padding-bottom: ${SCREEN_HEIGHT * 0.1}px;
 `
 export const ItsAMatchTitle = styled(Text).attrs(() => ({
-  size: 55,
+  size: 53,
   align: 'center',
   color: 'white',
 }))`
