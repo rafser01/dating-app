@@ -14,6 +14,7 @@ import {
   SafeAreaProvider,
   initialWindowMetrics,
 } from 'react-native-safe-area-context'
+import * as Device from 'expo-device'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { enableScreens } from 'react-native-screens'
 import * as Sentry from 'sentry-expo'
@@ -134,6 +135,7 @@ const App = () => {
   )
 
   const checkAppUpdates = async () => {
+    if (!Device.isDevice) return
     try {
       const update = await Updates.checkForUpdateAsync()
       if (update.isAvailable) {

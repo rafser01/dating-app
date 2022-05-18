@@ -218,7 +218,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
                 Gather
               </Text>
               <HeaderButton
-                style={{ position: 'absolute', top: 15, left: 20 }}
+                style={{ position: 'absolute', top: 5, left: 20 }}
                 onPress={() => setShowProfileModal(false)}>
                 <IconButton source={LeftIcon} />
               </HeaderButton>
