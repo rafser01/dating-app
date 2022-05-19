@@ -41,6 +41,7 @@ import messageHandler from './src/utils/message-handler'
 import { getVersion } from './src/utils/version'
 
 import app from './app.json'
+import { setLoggedIn, setRefreshToken, setToken } from './src/store/user'
 
 Sentry.init({
   dsn: env.SENTRY_DSN,

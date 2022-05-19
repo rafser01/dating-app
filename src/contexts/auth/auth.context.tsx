@@ -29,6 +29,9 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   const logout = async () => {
     await storage.remove(ACCESS_TOKEN_STORAGE)
     await storage.remove(REFRESH_TOKEN_STORAGE)
+    store?.dispatch(setToken(null))
+    store?.dispatch(setRefreshToken(null))
+    store?.dispatch(setLoggedIn(false))
     Amplitude.logEventAsync(AMPLITUDE_LOGOUT)
   }
 

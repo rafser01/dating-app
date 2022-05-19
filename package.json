@@ -13,7 +13,11 @@
     "build:ios": "expo build:ios --release-channel prod",
     "build:android": "expo build:android --release-channel prod",
     "publish:staging": "expo publish --release-channel staging",
-    "publish:prod": "expo publish --release-channel prod"
+    "publish:prod": "expo publish --release-channel prod",
+    "build_android": "eas build --platform android",
+    "build_ios": "eas build --platform ios",
+    "submit:android": "eas submit --platform android",
+    "submit:ios": "eas submit --platform ios"
   },
   "dependencies": {
     "@expo/react-native-action-sheet": "^3.13.0",

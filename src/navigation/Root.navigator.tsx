@@ -29,6 +29,16 @@ const RootStack = () => {
   const { user } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
   const { navigate } = useNavigation()
+  const dispatch = useDispatch()
+  const { isLoggedIn } = useSelector((state: RootState) => state.auth)
+
+  useMemo(() => {
+    if (user && user?.profile_completed) {
+      dispatch(setLoggedIn(true))
+    } else {
+      dispatch(setLoggedIn(false))
+    }
+  }, [user])
   useEffect(() => {
     const setTokenLocal = async () => {
       const token = await storage.getString('TOKEN')
@@ -59,13 +69,15 @@ const RootStack = () => {
   }, [isLoggedIn])
 
   useMemo(() => {
-    if (accessToken) {
+    if (isLoggedIn) {
       navigate(
         'PRIMARY_NAVIGATOR' as never,
         { screen: 'HOME_NAVIGATOR' } as never
       )
+    } else {
+      navigate('AUTH_NAVIGATOR' as never, { screen: 'LANDING_SCREEN' } as never)
     }
-  }, [accessToken])
+  }, [isLoggedIn])
   return (
     <Stack.Navigator
       initialRouteName="AUTH_NAVIGATOR"
