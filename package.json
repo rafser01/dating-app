@@ -8,8 +8,8 @@
     "eject": "expo eject",
     "test": "jest --passWithNoTests",
     "prepare": "husky install",
-    "pretty": "prettier --write ./src",
-    "lint": "eslint src",
+    "pretty": "prettier . --write ",
+    "lint": "eslint --ext js,jsx,ts,tsx . --cache --report-unused-disable-directives --max-warnings=0",
     "build:ios": "expo build:ios --release-channel prod",
     "build:android": "expo build:android --release-channel prod",
     "publish:staging": "expo publish --release-channel staging",
@@ -115,8 +115,8 @@
   },
   "private": true,
   "lint-staged": {
-    "*.{js,jsx,ts,tsx}": "eslint --cache --fix",
-    "*.{js,jsx,tsx,css,md}": "prettier --write"
+    "*.{js,jsx,ts,tsx}": "eslint . --cache --fix",
+    "*.{js,jsx,tsx,css,md}": "prettier . --write"
   },
   "jest": {
     "preset": "jest-expo"
