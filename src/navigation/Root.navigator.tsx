@@ -28,7 +28,7 @@ const RootStack = () => {
   const [accessToken, setAccessToken] = useState<string | null>(null)
   const { user } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
-  const { navigate } = useNavigation()
+  const { navigate, getState } = useNavigation()
   const dispatch = useDispatch()
   const { isLoggedIn } = useSelector((state: RootState) => state.auth)
 
@@ -75,7 +75,12 @@ const RootStack = () => {
         { screen: 'HOME_NAVIGATOR' } as never
       )
     } else {
-      navigate('AUTH_NAVIGATOR' as never, { screen: 'LANDING_SCREEN' } as never)
+      if (getState()) {
+        navigate(
+          'AUTH_NAVIGATOR' as never,
+          { screen: 'LANDING_SCREEN' } as never
+        )
+      }
     }
   }, [isLoggedIn])
   return (

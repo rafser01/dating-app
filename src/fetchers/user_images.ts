@@ -1,6 +1,6 @@
 import * as FileSystem from 'expo-file-system'
 
-import { axios, axiosParams } from './axios'
+import { axios } from './axios'
 import {
   URL_USER_IMAGES,
   URL_USER_IMAGES_DELETE,
@@ -18,22 +18,14 @@ import {
 export const generateUploadPresignedURL = async (
   body: TGenerateUploadPresignedURLRequest
 ): Promise<TGenerateUploadPresignedURLResponse> => {
-  const res = await axios.post(
-    URL_USER_IMAGES.path(),
-    body,
-    await axiosParams()
-  )
+  const res = await axios.post(URL_USER_IMAGES.path(), body)
   return res?.data?.data
 }
 
 export const updateUserImage = async (
   body: TUpdateUserImageRequest
 ): Promise<TUserImage> => {
-  const res = await axios.put(
-    URL_USER_IMAGES_UPDATE.path(),
-    body,
-    await axiosParams()
-  )
+  const res = await axios.put(URL_USER_IMAGES_UPDATE.path(), body)
   return res?.data?.data
 }
 
@@ -76,12 +68,11 @@ export const uploadImages = async (
 
 export const getUserImages = async (id?: string): Promise<TUserImage[]> => {
   const res = await axios.get(
-    URL_USER_IMAGES.path({ queryParams: { user_id: id } }),
-    await axiosParams()
+    URL_USER_IMAGES.path({ queryParams: { user_id: id } })
   )
   return res?.data?.data || []
 }
 
 export const deleteUserImage = async (id: string): Promise<void> => {
-  await axios.delete(URL_USER_IMAGES_DELETE.path({ id }), await axiosParams())
+  await axios.delete(URL_USER_IMAGES_DELETE.path({ id }))
 }

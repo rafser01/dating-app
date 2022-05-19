@@ -42,7 +42,9 @@ import { getVersion } from './src/utils/version'
 
 import app from './app.json'
 import { setLoggedIn, setRefreshToken, setToken } from './src/store/user'
+import { initAxiosInterceptor } from './src/fetchers/axios'
 
+initAxiosInterceptor()
 Sentry.init({
   dsn: env.SENTRY_DSN,
   enableInExpoDevelopment: true,
