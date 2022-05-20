@@ -13,7 +13,7 @@ import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { useRouteContext } from '../contexts/route'
-import { setLoggedIn, setToken } from '../store/user'
+import { setLoggedIn, setToken, setUser } from '../store/user'
 import { RootState } from '../store'
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -38,6 +38,7 @@ const RootStack = () => {
     } else {
       dispatch(setLoggedIn(false))
     }
+    dispatch(setUser(user))
   }, [user])
   useEffect(() => {
     const setTokenLocal = async () => {

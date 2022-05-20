@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Divider, Portal } from 'react-native-paper'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import { Alert, View } from 'react-native'
@@ -7,6 +7,7 @@ import { useTheme } from 'styled-components'
 import MultiSlider, { LabelProps } from '@ptomasroos/react-native-multi-slider'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { Switch } from 'react-native'
+import { useSelector } from 'react-redux'
 
 import {
   getMe,
@@ -26,14 +27,19 @@ import {
   ModalPreferenceHeader,
   ModalPreferenceLabel,
   ModalPreferenceContainerSubtitle,
+  SliderSectionGroup,
 } from './PreferenceModal.styled'
 
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { SCREEN_WIDTH } from '../../constants/layout'
 
 import { AMPLITUDE_WIDEN_PREFERENCES } from '../../constants/amplitude'
 import Text from '../Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Margin from '../Margin'
+import { RootState } from '../../store'
+import { useDispatch } from 'react-redux'
+import { setUser } from '../../store/user'
+import { IS_IOS } from '../../constants/breakpoint'
 
 const CustomLabelModal = ({
   oneMarkerLeftPosition,
@@ -57,25 +63,43 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
   const queryClient = useQueryClient()
   const theme = useTheme()
   const { top } = useSafeAreaInsets()
-  const [selectAge, setSelectAge] = useState<boolean>(
-    user?.auto_expand_preference || false
-  )
-  const [selectDistance, setSelectDistance] = useState<boolean>(
-    user?.auto_expand_preference || false
-  )
+
   const [modalChange, setModalChange] = useState<boolean>(false)
   const [multiSliderValue, setMultiSliderValue] = useState<number[]>([24, 28])
   const minAge = 18
   const maxAge = 100
   const [distance, setDistance] = useState(100)
 
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
-
+  const { refetch: refetchUser } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { user } = useSelector((state: RootState) => state?.auth)
+  const dispatch = useDispatch()
+  const [selectAge, setSelectAge] = useState<boolean>(
+    user?.auto_expand_preference || false
+  )
+  const [selectDistance, setSelectDistance] = useState<boolean>(
+    user?.auto_expand_preference || false
+  )
   const { data: userPreference } = useQuery<TUserPreference, Error>(
     ['UserPreference'],
     () => getUserPreference()
   )
 
+  const updateUser = () => {
+    refetchUser().then((response) => {
+      dispatch(setUser(response.data as TUser))
+    })
+  }
+  useEffect(() => {
+    if (user) {
+      if (user?.auto_expand_preference) {
+        setSelectAge(true)
+        setSelectDistance(true)
+      } else {
+        setSelectAge(false)
+        setSelectDistance(false)
+      }
+    }
+  }, [user])
   const { mutate: mutateUpdateUserPreference } = useMutation(
     (body: TUserPreference) => updateUserPreference(body),
     {
@@ -88,6 +112,8 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
       },
     }
   )
+  const { mutate: mutateUpdateUserProfile, isLoading: isUpdateUserLoading } =
+    useMutation((body: TUserUpdateRequest) => updateUserProfile(body))
 
   useEffect(() => {
     if (user?.age) {
@@ -95,6 +121,11 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
     }
   }, [user?.age])
 
+  useMemo(() => {
+    if (!isUpdateUserLoading) {
+      updateUser()
+    }
+  }, [isUpdateUserLoading])
   useEffect(() => {
     if (userPreference?.min_age && userPreference?.max_age) {
       setMultiSliderValue([userPreference?.min_age, userPreference?.max_age])
@@ -158,10 +189,6 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
       { cancelable: false }
     )
 
-  const { mutate: mutateUpdateUserProfile } = useMutation(
-    (body: TUserUpdateRequest) => updateUserProfile(body)
-  )
-
   return (
     <Portal>
       <ModalPreference
@@ -186,19 +213,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
             style={{ paddingVertical: 15, marginLeft: 25 }}>
             Age
           </Text>
-          <View
-            style={{
-              backgroundColor: 'white',
-              borderRadius: 20,
-              height: SCREEN_HEIGHT * 0.17,
-              padding: 20,
-              justifyContent: 'flex-start',
-              alignItems: 'center',
-              marginHorizontal: 15,
-              borderWidth: 2,
-              borderColor: '#cdcdcd',
-              marginBottom: 15,
-            }}>
+          <SliderSectionGroup>
             <Text
               size={16}
               style={{ textAlign: 'left', width: '100%', paddingBottom: 10 }}>
@@ -218,11 +233,11 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
               max={maxAge}
               customLabel={CustomLabelModal}
               unselectedStyle={{
-                borderWidth: 1.85,
+                borderWidth: IS_IOS ? 1.85 : 1,
                 borderColor: theme.colors.disabled,
               }}
               selectedStyle={{
-                borderWidth: 1.85,
+                borderWidth: IS_IOS ? 1.85 : 1,
                 borderColor: theme.colors.primary,
               }}
               sliderLength={SCREEN_WIDTH * 0.8}
@@ -242,7 +257,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 thumbColor={selectAge ? 'white' : '#B4B4B4'}
                 trackColor={{ true: theme.colors.primary, false: '#D3D3D3' }}
                 onValueChange={async (value: boolean) => {
-                  await mutateUpdateUserProfile({
+                  mutateUpdateUserProfile({
                     auto_expand_preference: value,
                   })
                   setSelectAge(value)
@@ -250,7 +265,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 value={selectAge}
               />
             </View>
-          </View>
+          </SliderSectionGroup>
         </ModalPreferenceContainerSubtitle>
 
         <ModalPreferenceContainerSubtitle>
@@ -260,19 +275,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
             style={{ paddingVertical: 15, marginLeft: 25 }}>
             Distance
           </Text>
-          <View
-            style={{
-              backgroundColor: 'white',
-              borderRadius: 20,
-              height: SCREEN_HEIGHT * 0.17,
-              padding: 20,
-              justifyContent: 'flex-start',
-              alignItems: 'center',
-              marginHorizontal: 15,
-              borderWidth: 2,
-              borderColor: '#cdcdcd',
-              marginBottom: 15,
-            }}>
+          <SliderSectionGroup>
             <Text
               size={16}
               style={{ textAlign: 'left', width: '100%', paddingBottom: 10 }}>
@@ -307,7 +310,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 thumbColor={selectDistance ? 'white' : '#B4B4B4'}
                 trackColor={{ true: theme.colors.primary, false: '#D3D3D3' }}
                 onValueChange={async (value: boolean) => {
-                  await mutateUpdateUserProfile({
+                  mutateUpdateUserProfile({
                     auto_expand_preference: value,
                   })
                   setSelectDistance(value)
@@ -315,7 +318,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 value={selectDistance}
               />
             </View>
-          </View>
+          </SliderSectionGroup>
         </ModalPreferenceContainerSubtitle>
       </ModalPreference>
     </Portal>
