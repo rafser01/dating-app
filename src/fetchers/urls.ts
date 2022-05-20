@@ -13,7 +13,6 @@ const validateParams = (params: any) => {
         !String(params[key]).match(UUID_REGEXP) &&
         !String(params[key]).match(INT_REGEXP)
       ) {
-        // eslint-disable-next-line no-console
         console.warn(`${key} param is not uuid/int (${params[key]})`)
       }
     }
@@ -42,14 +41,12 @@ class Url {
     try {
       validateParams(params)
     } catch (err) {
-      // eslint-disable-next-line no-console
       console.error(err, { extra: { route: this.route, props } })
     }
     const search = queryString.stringify(queryParams)
     try {
       return search ? `${this.reverse(params)}?${search}` : this.reverse(params)
     } catch (err) {
-      // eslint-disable-next-line no-console
       console.error(err)
       return '#'
     }

@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { Keyboard, Text } from 'react-native'
+import { Keyboard, Text, Alert } from 'react-native'
 import { useMutation } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 
@@ -21,6 +21,8 @@ import { AMPLITUDE_FILL_EMAIL_ADDRESS } from '../../constants/amplitude'
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
   const [inputPadding, setInputPadding] = useState(0)
+  const mailformat =
+    /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
 
   const {
     mutate: mutateUpdateUserProfile,
@@ -58,8 +60,8 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   }, [])
 
   const handleNextPress = async () => {
-    if (!email || email === '') {
-      return
+    if (!email || email === '' || !email.match(mailformat)) {
+      return Alert.alert('Please enter valid Email.')
     }
     await mutateUpdateUserProfile({ email })
   }

@@ -42,7 +42,6 @@ import { useRouteContext } from '../../contexts/route'
 import { getVersion } from '../../utils/version'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
   const { openEmailSettings, setOpenEmailSettings } = useRouteContext()
 
@@ -195,10 +194,16 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           </View>
         </SettingsContainerItem>
         <SettingsContainerItem>
+          {console.log(
+            "Updates.releaseChannel.startsWith('prod').",
+            Updates.releaseChannel.startsWith('prod')
+          )}
           <VersionText>
             Version:{' '}
             {`${version} ${
-              !Updates.releaseChannel.startsWith('prod') ? '- staging' : ''
+              Updates.releaseChannel.startsWith('prod')
+                ? 'Production'
+                : 'Staging'
             }`}
           </VersionText>
         </SettingsContainerItem>

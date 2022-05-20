@@ -5,10 +5,9 @@ export const getVersion = () => {
   let version = app.expo.version
 
   if (Platform.OS === 'ios') {
-    version += ` (${app.expo.ios.buildNumber})`
+    return version
   } else if (Platform.OS === 'android') {
     version += ` (${app.expo.android.versionCode})`
   }
-
   return version
 }

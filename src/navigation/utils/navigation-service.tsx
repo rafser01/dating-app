@@ -16,7 +16,7 @@ type RootNavigation = {
 
 export const rootNavigation: RootNavigation = {
   navigate: (name: string) => ({
-    name, // eslint-disable-line no-unused-expressions
+    name,
   }),
   goBack: () => {}, // eslint-disable-line @typescript-eslint/no-empty-function
   resetRoot: (state?: PartialState<NavigationState> | NavigationState) => {}, // eslint-disable-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-empty-function
@@ -32,7 +32,6 @@ export const setRootNavigation = (
   for (const method in rootNavigation) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     rootNavigation[method as RootNavigationNames] = (...args: any) => {
-      // eslint-disable-line @typescript-eslint/no-explicit-any
       if (ref.current) {
         return ref.current[method](...args)
       }

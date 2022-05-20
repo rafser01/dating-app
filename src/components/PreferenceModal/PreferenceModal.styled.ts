@@ -2,6 +2,7 @@ import styled from 'styled-components/native'
 import { View, Modal } from 'react-native'
 import { Divider, Text, IconButton } from 'react-native-paper'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { scale } from '../../utils/media'
 
 export const PREFERENCE_MODAL_MARGIN = SCREEN_WIDTH * 0.1
 
@@ -66,4 +67,19 @@ export const ModalPreferenceSliderTitle = styled(Text)<{ left: number }>`
 export const ModalPreferenceSliderContainer = styled(View)`
   justify-content: center;
   width: 100%;
+`
+export const SliderSectionGroup = styled(View)`
+  background-color: white;
+  border-radius: ${scale(20)}px;
+  padding-left: ${scale(20)}px;
+  padding-right: ${scale(20)}px;
+  padding-top: ${scale(20)}px;
+  padding-bottom: ${scale(10)}px;
+  justify-content: flex-start;
+  align-items: center;
+  margin-left: ${scale(15)}px;
+  margin-right: ${scale(15)}px;
+  border-width: ${scale(2)}px;
+  border-color: #cdcdcd;
+  margin-bottom: ${scale(15)}px;
 `

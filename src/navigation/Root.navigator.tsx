@@ -13,7 +13,7 @@ import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { useRouteContext } from '../contexts/route'
-import { setLoggedIn, setToken } from '../store/user'
+import { setLoggedIn, setToken, setUser } from '../store/user'
 import { RootState } from '../store'
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -28,7 +28,7 @@ const RootStack = () => {
   const [accessToken, setAccessToken] = useState<string | null>(null)
   const { user } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
-  const { navigate } = useNavigation()
+  const { navigate, getState } = useNavigation()
   const dispatch = useDispatch()
   const { isLoggedIn } = useSelector((state: RootState) => state.auth)
 
@@ -38,6 +38,7 @@ const RootStack = () => {
     } else {
       dispatch(setLoggedIn(false))
     }
+    dispatch(setUser(user))
   }, [user])
   useEffect(() => {
     const setTokenLocal = async () => {
@@ -75,7 +76,12 @@ const RootStack = () => {
         { screen: 'HOME_NAVIGATOR' } as never
       )
     } else {
-      navigate('AUTH_NAVIGATOR' as never, { screen: 'LANDING_SCREEN' } as never)
+      if (getState()) {
+        navigate(
+          'AUTH_NAVIGATOR' as never,
+          { screen: 'LANDING_SCREEN' } as never
+        )
+      }
     }
   }, [isLoggedIn])
   return (
