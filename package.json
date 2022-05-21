@@ -9,7 +9,7 @@
     "test": "jest --passWithNoTests",
     "prepare": "husky install",
     "pretty": "prettier . --write ",
-    "lint": "eslint --ext js,jsx,ts,tsx . --cache --report-unused-disable-directives --max-warnings=0",
+    "lint": "eslint --ext js,jsx,ts,tsx . --cache --report-unused-disable-directives --max-warnings=0 --fix",
     "build:ios": "expo build:ios --release-channel prod",
     "build:android": "expo build:android --release-channel prod",
     "publish:staging": "expo publish --release-channel staging",

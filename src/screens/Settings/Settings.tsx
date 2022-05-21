@@ -42,7 +42,6 @@ import { useRouteContext } from '../../contexts/route'
 import { getVersion } from '../../utils/version'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
   const { openEmailSettings, setOpenEmailSettings } = useRouteContext()
 

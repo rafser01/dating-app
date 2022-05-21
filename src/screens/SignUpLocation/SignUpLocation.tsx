@@ -22,10 +22,11 @@ import {
   SignUpLocationText,
 } from './SignUpLocation.styled'
 import { PermissionHandler } from '../../utils/permission-handler'
-import { ActivityIndicator } from 'react-native'
+import { ActivityIndicator, StyleProp, ViewStyle } from 'react-native'
 import { palette } from '../../theme'
 import { AMPLITUDE_ENABLE_LOCATION } from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
+import { IS_IOS } from '../../constants/breakpoint'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -128,7 +129,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       navigation.goBack()
     }
   }
-
+  const progressStyle: StyleProp<ViewStyle> = IS_IOS ? { height: 50 } : {}
   return (
     <>
       <SignUpTemplate
@@ -148,7 +149,10 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
               onPress={handleUserLocation}
               disabled={loading}>
               {loading ? (
-                <ActivityIndicator color={palette.background} />
+                <ActivityIndicator
+                  style={progressStyle}
+                  color={palette.background}
+                />
               ) : (
                 `${
                   enabledLocation && location ? 'Update' : 'Enable'
