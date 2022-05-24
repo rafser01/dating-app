@@ -1,14 +1,12 @@
-import React from 'react'
-import { TUser } from '../../fetchers/users.types'
+import React, { useEffect } from 'react'
 import { useQuery } from 'react-query'
+import { useDispatch } from 'react-redux'
+import { useSelector } from 'react-redux'
 
-import { getMe } from '../../fetchers/users'
 import ChatList from '../../components/ChatList'
 import { MessageListShimmer } from '../../components/MessageList/Shimmer'
-
 import EmptySection from '../../components/EmptySection'
 import { useSendbirdContext } from '../../contexts/senbird'
-
 import { MatchesProps } from './Matches.props'
 import { MatchesContainer, MatchesEmptyContainer } from './Matches.styled'
 import MessageIcon from '../../assets/icons/message.png'
@@ -17,25 +15,36 @@ import {
   TConversationResponse,
 } from '../../fetchers/conversations.types'
 import { getConversations } from '../../fetchers/conversations'
+import { RootState } from '../../store'
+import { setConversations } from '../../store/matches'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { channels } = useSendbirdContext()
   const channelIds = Object.keys(channels)
-  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const dispatch = useDispatch()
+  const { conversations } = useSelector((state: RootState) => state.matches)
+  const { user } = useSelector((state: RootState) => state.auth)
+
   const { data: conversationsData, isLoading } = useQuery<
     TConversationResponse,
     Error
   >(['Conversations'], () => getConversations())
 
-  const matchList =
-    conversationsData?.data?.filter(
-      (channel: TConversation) =>
-        !!channel.members.find(
-          (member) =>
-            member.user_id === authUser?.id &&
-            channelIds.includes(channel.channel_url)
-        )
-    ) || []
+  useEffect(() => {
+    if (!conversationsData) return
+    const matchList =
+      conversationsData?.data?.filter(
+        (channel: TConversation) =>
+          !!channel.members.find(
+            (member) =>
+              member.user_id === user?.id &&
+              channelIds.includes(channel.channel_url)
+          )
+      ) || []
+    if (Array.isArray(matchList)) {
+      dispatch(setConversations(matchList))
+    }
+  }, [conversationsData, isLoading])
 
   const handleChatPress = (conversation: TConversation) => {
     navigation.push('MESSAGES_NAVIGATOR', {
@@ -43,7 +52,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     })
   }
 
-  if (!authUser) {
+  if (!user) {
     // TODO: loading
     return null
   }
@@ -52,7 +61,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
 
   return (
     <MatchesContainer>
-      {matchList.length === 0 ? (
+      {conversations.length === 0 ? (
         <MatchesEmptyContainer>
           <EmptySection
             message="You’re new here! No messages yet. Keep liking people to start chatting!"
@@ -62,8 +71,8 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
         </MatchesEmptyContainer>
       ) : (
         <ChatList
-          authUser={authUser}
-          conversations={matchList}
+          authUser={user}
+          conversations={conversations}
           onChatPress={handleChatPress}
         />
       )}
