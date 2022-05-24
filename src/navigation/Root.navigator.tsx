@@ -17,7 +17,9 @@ import { useRouteContext } from '../contexts/route'
 import { setLoggedIn, setToken, setUser } from '../store/user'
 import { AppDispatch, RootState } from '../store'
 import { registerForPushNotificationsAsync } from '../utils/push-notifications'
-import { getConversationsThunk } from '../store/matches'
+import { getConversationsThunk, setChannelIds } from '../store/matches'
+import { useSendbirdContext } from '../contexts/senbird'
+
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
   PRIMARY_NAVIGATOR: undefined
@@ -37,6 +39,17 @@ const RootStack = () => {
 
   const notificationListener = useRef<unknown>()
   const responseListener = useRef<unknown>()
+
+  const { channels } = useSendbirdContext()
+
+  useEffect(() => {
+    if (!isLoggedIn) return
+    dispatch(getConversationsThunk())
+    if (channels) {
+      const channelIds = Object.keys(channels)
+      dispatch(setChannelIds(channelIds))
+    }
+  }, [isLoggedIn, channels])
 
   useEffect(() => {
     if (user && user?.profile_completed) {
