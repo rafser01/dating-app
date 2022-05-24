@@ -63,6 +63,12 @@ import {
 } from '../../constants/amplitude'
 import Loader from '../../components/Loader'
 import { useRouteContext } from '../../contexts/route'
+import { useSelector } from 'react-redux'
+import { AppDispatch, RootState } from '../../store'
+import { useDispatch } from 'react-redux'
+import { setUser } from '../../store/user'
+import { getConversationsThunk, setChannelIds } from '../../store/matches'
+import { useSendbirdContext } from '../../contexts/senbird'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -81,8 +87,26 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [recommendations, setRecommendations] = useState<TUser[]>([])
   const [currentCandidate, setCurrentCandidate] = useState<number>(0)
 
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { data: userData, refetch } = useQuery<TUser, Error>(['Me'], () =>
+    getMe()
+  )
+  const dispatch = useDispatch<AppDispatch>()
+  const { isRefreshTokenLoading, user } = useSelector(
+    (state: RootState) => state.auth
+  )
 
+  const { channels } = useSendbirdContext()
+
+  useEffect(() => {
+    if (!userData) return
+    // init data after refresh token
+    dispatch(setUser(userData))
+    if (channels) {
+      const channelIds = Object.keys(channels)
+      dispatch(setChannelIds(channelIds))
+    }
+    dispatch(getConversationsThunk())
+  }, [userData])
   useOnceCall(async () => {
     if (openEmailSettings) {
       navigation.navigate('USER_NAVIGATOR')
@@ -156,6 +180,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
     }
   )
+
   const userRecommendation =
     recommendations && recommendations.length > 0
       ? recommendations[currentCandidate]
@@ -233,6 +258,17 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
     }
   )
+
+  useEffect(() => {
+    if (!isRefreshTokenLoading) {
+      refetch().then((r) => dispatch(setUser(r.data as TUser)))
+      refetchUserRecommendations().then((response) => {
+        if (response?.data) {
+          setRecommendations(response?.data)
+        }
+      })
+    }
+  }, [isRefreshTokenLoading])
 
   const handleLike = async () => {
     if (!userRecommendation) {

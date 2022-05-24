@@ -41,7 +41,12 @@ import messageHandler from './src/utils/message-handler'
 import { getVersion } from './src/utils/version'
 
 import app from './app.json'
-import { setLoggedIn, setRefreshToken, setToken } from './src/store/user'
+import {
+  setLoggedIn,
+  setRefreshLoading,
+  setRefreshToken,
+  setToken,
+} from './src/store/user'
 import { initAxiosInterceptor } from './src/fetchers/axios'
 
 initAxiosInterceptor()
@@ -82,14 +87,17 @@ const queryClient = new QueryClient({
           )
           const refreshToken = await storage.getString(REFRESH_TOKEN_STORAGE)
           if (refreshToken) {
+            store?.dispatch(setRefreshLoading(true))
             refreshAccessToken(refreshToken)
               .then(() => {
+                store?.dispatch(setRefreshLoading(false))
                 queryClient.refetchQueries(query.queryKey)
               })
               .catch((_e) => {
                 // TODO: send the error log into sentry
                 storage.clear()
                 queryClient.clear()
+                store?.dispatch(setRefreshLoading(false))
                 store?.dispatch(setLoggedIn(false))
                 store?.dispatch(setToken(null))
                 store?.dispatch(setRefreshToken(null))

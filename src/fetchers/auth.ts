@@ -45,8 +45,11 @@ export const refreshAccessToken = async (
   })
   const data = res?.data?.data
   if (data) {
-    const { access_token } = data
+    const { access_token, refresh_token } = data
+    store?.dispatch(setToken(access_token))
+    store?.dispatch(setRefreshToken(refresh_token))
     await storage.setString(ACCESS_TOKEN_STORAGE, access_token)
+    await storage.setString(REFRESH_TOKEN_STORAGE, refresh_token)
   }
   return data
 }

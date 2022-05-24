@@ -33,12 +33,13 @@ const MatchSlice = createSlice({
       builder.addCase(
         getConversationsThunk.fulfilled,
         (state, { payload }: PayloadAction<TConversationResponse>) => {
-          const channelIds = state.channelIds
+          // const channelIds = state.channelIds
           state.isConversationsLoading = false
-          state.conversations =
-            payload.data.filter((channel: TConversation) =>
-              channelIds.includes(channel.channel_url)
-            ) || []
+          state.conversations = payload.data
+          // TODO: validate the logic
+          // .filter((channel: TConversation) =>
+          //     channelIds.includes(channel.channel_url)
+          //   ) || []
         }
       ),
       builder.addCase(getConversationsThunk.rejected, (_state, { error }) => {
