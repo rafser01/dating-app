@@ -104,6 +104,14 @@ const RootStack = () => {
     }
   }, [])
 
+  useMemo(() => {
+    if (user && user?.profile_completed) {
+      dispatch(setLoggedIn(true))
+    } else {
+      dispatch(setLoggedIn(false))
+    }
+    dispatch(setUser(user))
+  }, [user])
   useEffect(() => {
     const setTokenLocal = async () => {
       const token = await storage.getString('TOKEN')

@@ -197,7 +197,9 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           <VersionText>
             Version:{' '}
             {`${version} ${
-              !Updates.releaseChannel.startsWith('prod') ? '- staging' : ''
+              Updates.releaseChannel.startsWith('prod')
+                ? 'Production'
+                : 'Staging'
             }`}
           </VersionText>
         </SettingsContainerItem>
