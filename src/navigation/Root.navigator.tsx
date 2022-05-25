@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   NavigationContainer,
   NavigationContainerRef,
@@ -7,6 +7,7 @@ import {
 import { createStackNavigator } from '@react-navigation/stack'
 import { storage } from '../utils/storage'
 import * as Linking from 'expo-linking'
+import * as Notifications from 'expo-notifications'
 import { useDispatch, useSelector } from 'react-redux'
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
@@ -14,7 +15,11 @@ import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { useRouteContext } from '../contexts/route'
 import { setLoggedIn, setToken, setUser } from '../store/user'
-import { RootState } from '../store'
+import { AppDispatch, RootState } from '../store'
+import { registerForPushNotificationsAsync } from '../utils/push-notifications'
+import { getConversationsThunk, setChannelIds } from '../store/matches'
+import { useSendbirdContext } from '../contexts/senbird'
+
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
   PRIMARY_NAVIGATOR: undefined
@@ -26,11 +31,78 @@ const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
   const [accessToken, setAccessToken] = useState<string | null>(null)
-  const { user } = useAuthContext()
+  const { user, setPushToken } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
   const { navigate, getState } = useNavigation()
-  const dispatch = useDispatch()
+  const dispatch = useDispatch<AppDispatch>()
   const { isLoggedIn } = useSelector((state: RootState) => state.auth)
+
+  const notificationListener = useRef<unknown>()
+  const responseListener = useRef<unknown>()
+
+  const { channels } = useSendbirdContext()
+
+  useEffect(() => {
+    if (!isLoggedIn) return
+    dispatch(getConversationsThunk())
+    if (channels) {
+      const channelIds = Object.keys(channels)
+      dispatch(setChannelIds(channelIds))
+    }
+  }, [isLoggedIn, channels])
+
+  useEffect(() => {
+    if (user && user?.profile_completed) {
+      dispatch(setLoggedIn(true))
+    } else {
+      dispatch(setLoggedIn(false))
+    }
+    dispatch(setUser(user))
+  }, [user])
+
+  useMemo(() => {
+    if (user && user?.profile_completed) {
+      dispatch(setLoggedIn(true))
+    } else {
+      dispatch(setLoggedIn(false))
+    }
+    dispatch(setUser(user))
+  }, [user])
+  useEffect(() => {
+    const init = async () => {
+      const token = await registerForPushNotificationsAsync()
+      if (token) setPushToken(token)
+      // This listener is fired whenever a notification is received while the app is foregrounded
+      notificationListener.current =
+        Notifications.addNotificationReceivedListener(() => {
+          dispatch(getConversationsThunk())
+          // showMessage({
+          //   message: event.request.content.title || '',
+          //   description: event.request.content.body || '',
+          //   type: 'success',
+          // })
+        })
+
+      // This listener is fired whenever a user taps on or interacts with a notification (works when app is foregrounded, backgrounded, or killed)
+      responseListener.current =
+        Notifications.addNotificationResponseReceivedListener(
+          (event: Notifications.NotificationResponse) => {
+            dispatch(getConversationsThunk())
+            console.log(event)
+            navigate(
+              'PRIMARY_NAVIGATOR' as never,
+              { screen: 'MATCHES_NAVIGATOR' } as never
+            )
+          }
+        )
+    }
+
+    init()
+    return () => {
+      Notifications.removeNotificationSubscription(notificationListener.current)
+      Notifications.removeNotificationSubscription(responseListener.current)
+    }
+  }, [])
 
   useMemo(() => {
     if (user && user?.profile_completed) {

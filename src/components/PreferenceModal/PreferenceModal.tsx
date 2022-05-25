@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Divider, Portal } from 'react-native-paper'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import { Alert, View } from 'react-native'
@@ -9,17 +9,8 @@ import * as Amplitude from 'expo-analytics-amplitude'
 import { Switch } from 'react-native'
 import { useSelector } from 'react-redux'
 
-import {
-  getMe,
-  updateUserPreference,
-  getUserPreference,
-  updateUserProfile,
-} from '../../fetchers/users'
-import {
-  TUserPreference,
-  TUser,
-  TUserUpdateRequest,
-} from '../../fetchers/users.types'
+import { updateUserPreference, getUserPreference } from '../../fetchers/users'
+import { TUserPreference } from '../../fetchers/users.types'
 import { PreferenceModalProps } from './PreferenceModal.props'
 import {
   ModalPreference,
@@ -37,8 +28,6 @@ import Text from '../Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Margin from '../Margin'
 import { RootState } from '../../store'
-import { useDispatch } from 'react-redux'
-import { setUser } from '../../store/user'
 import { IS_IOS } from '../../constants/breakpoint'
 
 const CustomLabelModal = ({
@@ -69,63 +58,53 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
   const minAge = 18
   const maxAge = 100
   const [distance, setDistance] = useState(100)
-
-  const { refetch: refetchUser } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const [userPreference, setUserPreference] = useState<TUserPreference | null>(
+    null
+  )
   const { user } = useSelector((state: RootState) => state?.auth)
-  const dispatch = useDispatch()
-  const [selectAge, setSelectAge] = useState<boolean>(
-    user?.auto_expand_preference || false
-  )
+
+  const { data: preference, refetch: refetchPreference } = useQuery<
+    TUserPreference,
+    Error
+  >(['UserPreference'], () => getUserPreference())
   const [selectDistance, setSelectDistance] = useState<boolean>(
-    user?.auto_expand_preference || false
-  )
-  const { data: userPreference } = useQuery<TUserPreference, Error>(
-    ['UserPreference'],
-    () => getUserPreference()
+    userPreference?.see_people_slightly_further_away || false
   )
 
-  const updateUser = () => {
-    refetchUser().then((response) => {
-      dispatch(setUser(response.data as TUser))
+  const [selectAge, setSelectAge] = useState<boolean>(
+    userPreference?.see_people_two_years_side || false
+  )
+
+  const updatePreferences = () => {
+    refetchPreference().then((response) => {
+      setUserPreference(response.data as TUserPreference)
     })
   }
   useEffect(() => {
-    if (user) {
-      if (user?.auto_expand_preference) {
-        setSelectAge(true)
-        setSelectDistance(true)
-      } else {
-        setSelectAge(false)
-        setSelectDistance(false)
-      }
+    if (preference) {
+      setUserPreference(preference)
     }
-  }, [user])
-  const { mutate: mutateUpdateUserPreference } = useMutation(
-    (body: TUserPreference) => updateUserPreference(body),
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['UserPreference'])
-        queryClient.invalidateQueries(['UserRecommendations'])
-        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_WIDEN_PREFERENCES, {
-          location: user?.location,
-        })
-      },
-    }
-  )
-  const { mutate: mutateUpdateUserProfile, isLoading: isUpdateUserLoading } =
-    useMutation((body: TUserUpdateRequest) => updateUserProfile(body))
+  }, [preference])
+
+  const {
+    mutate: mutateUpdateUserPreference,
+    isLoading: isUpdateUserPreferenceLoading,
+  } = useMutation((body: TUserPreference) => updateUserPreference(body), {
+    onSuccess: () => {
+      queryClient.invalidateQueries(['UserPreference'])
+      queryClient.invalidateQueries(['UserRecommendations'])
+      Amplitude.logEventWithPropertiesAsync(AMPLITUDE_WIDEN_PREFERENCES, {
+        location: user?.location,
+      })
+    },
+  })
 
   useEffect(() => {
-    if (user?.age) {
-      setMultiSliderValue([user.age - 4, user.age + 4])
+    if (!isUpdateUserPreferenceLoading) {
+      updatePreferences()
     }
-  }, [user?.age])
+  }, [isUpdateUserPreferenceLoading])
 
-  useMemo(() => {
-    if (!isUpdateUserLoading) {
-      updateUser()
-    }
-  }, [isUpdateUserLoading])
   useEffect(() => {
     if (userPreference?.min_age && userPreference?.max_age) {
       setMultiSliderValue([userPreference?.min_age, userPreference?.max_age])
@@ -133,10 +112,24 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
     if (userPreference?.max_distance) {
       setDistance(userPreference?.max_distance)
     }
+    if (userPreference) {
+      if (userPreference?.see_people_slightly_further_away) {
+        setSelectDistance(true)
+      } else {
+        setSelectDistance(false)
+      }
+      if (userPreference?.see_people_two_years_side) {
+        setSelectAge(true)
+      } else {
+        setSelectAge(false)
+      }
+    }
   }, [
     userPreference?.max_age,
     userPreference?.max_distance,
     userPreference?.min_age,
+    userPreference?.see_people_slightly_further_away,
+    userPreference?.see_people_two_years_side,
   ])
 
   const handleMultiSliderValuesChange = (values: number[]) =>
@@ -257,8 +250,8 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 thumbColor={selectAge ? 'white' : '#B4B4B4'}
                 trackColor={{ true: theme.colors.primary, false: '#D3D3D3' }}
                 onValueChange={async (value: boolean) => {
-                  mutateUpdateUserProfile({
-                    auto_expand_preference: value,
+                  mutateUpdateUserPreference({
+                    see_people_two_years_side: value,
                   })
                   setSelectAge(value)
                 }}
@@ -310,8 +303,8 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 thumbColor={selectDistance ? 'white' : '#B4B4B4'}
                 trackColor={{ true: theme.colors.primary, false: '#D3D3D3' }}
                 onValueChange={async (value: boolean) => {
-                  mutateUpdateUserProfile({
-                    auto_expand_preference: value,
+                  mutateUpdateUserPreference({
+                    see_people_slightly_further_away: value,
                   })
                   setSelectDistance(value)
                 }}

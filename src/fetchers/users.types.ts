@@ -107,6 +107,8 @@ export type TUserPreference = {
   existing_kids?: null | string
   interested_in_gender?: string
   want_family?: null | string
+  see_people_two_years_side?: boolean
+  see_people_slightly_further_away?: boolean
 }
 
 export type TUserUpsertPushTokenRequest = {

@@ -194,10 +194,6 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           </View>
         </SettingsContainerItem>
         <SettingsContainerItem>
-          {console.log(
-            "Updates.releaseChannel.startsWith('prod').",
-            Updates.releaseChannel.startsWith('prod')
-          )}
           <VersionText>
             Version:{' '}
             {`${version} ${

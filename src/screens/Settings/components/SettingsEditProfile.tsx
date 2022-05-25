@@ -78,6 +78,9 @@ const SettingsEditProfile = (Props: any) => {
         queryClient.invalidateQueries(['Me'])
         setLoadingCompleted(true)
       },
+      onError: () => {
+        setLoadingCompleted(true)
+      },
     }
   )
 
@@ -87,6 +90,10 @@ const SettingsEditProfile = (Props: any) => {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserImages', user?.id])
         queryClient.invalidateQueries(['Me'])
+        setLoadingCompleted(true)
+      },
+      onError: () => {
+        setLoadingCompleted(true)
       },
     }
   )

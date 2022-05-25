@@ -6,6 +6,7 @@ const initialState = {
   isLoggedIn: false as boolean,
   token: null as string | null,
   refreshToken: null as string | null,
+  isRefreshTokenLoading: false as boolean,
 }
 const UserSlice = createSlice({
   initialState,
@@ -22,9 +23,17 @@ const UserSlice = createSlice({
     setUser(state, { payload }: PayloadAction<TUser | null>) {
       state.user = payload
     },
+    setRefreshLoading: (state, { payload }: PayloadAction<boolean>) => {
+      state.isRefreshTokenLoading = payload
+    },
   },
   name: 'authSlice',
 })
-export const { setLoggedIn, setToken, setRefreshToken, setUser } =
-  UserSlice.actions
+export const {
+  setLoggedIn,
+  setToken,
+  setRefreshToken,
+  setUser,
+  setRefreshLoading,
+} = UserSlice.actions
 export default UserSlice.reducer

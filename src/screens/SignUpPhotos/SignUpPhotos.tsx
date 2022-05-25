@@ -64,6 +64,9 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
           response.pending_signup_step || 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
         )
       },
+      onError: () => {
+        setLoadingCompleted(true)
+      },
     }
   )
 
@@ -72,6 +75,10 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserImages', user?.id])
         queryClient.invalidateQueries(['Me'])
+        setLoadingCompleted(true)
+      },
+      onError: () => {
+        setLoadingCompleted(true)
       },
     })
 
@@ -109,7 +116,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
             required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={async (images: UploadImageType[]) => {
               setLoadingCompleted(false)
-              await mutateUploadImages(
+              mutateUploadImages(
                 images.map((image: UploadImageType) => {
                   return {
                     id: image.id,

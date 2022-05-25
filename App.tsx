@@ -41,7 +41,12 @@ import messageHandler from './src/utils/message-handler'
 import { getVersion } from './src/utils/version'
 
 import app from './app.json'
-import { setLoggedIn, setRefreshToken, setToken } from './src/store/user'
+import {
+  setLoggedIn,
+  setRefreshLoading,
+  setRefreshToken,
+  setToken,
+} from './src/store/user'
 import { initAxiosInterceptor } from './src/fetchers/axios'
 
 initAxiosInterceptor()
@@ -82,22 +87,30 @@ const queryClient = new QueryClient({
           )
           const refreshToken = await storage.getString(REFRESH_TOKEN_STORAGE)
           if (refreshToken) {
-            try {
-              await refreshAccessToken(refreshToken)
-              queryClient.refetchQueries(query.queryKey)
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            } catch (err: any) {
-              storage.clear()
-              queryClient.clear()
-              store?.dispatch(setLoggedIn(false))
-              store?.dispatch(setToken(null))
-              store?.dispatch(setRefreshToken(null))
-              console.info(
-                "Couldn't refresh token: ",
-                err?.response?.status,
-                err?.response?.data
-              )
-            }
+            store?.dispatch(setRefreshLoading(true))
+            refreshAccessToken(refreshToken)
+              .then(() => {
+                store?.dispatch(setRefreshLoading(false))
+                queryClient.refetchQueries(query.queryKey)
+              })
+              .catch((_e) => {
+                // TODO: send the error log into sentry
+                storage.clear()
+                queryClient.clear()
+                store?.dispatch(setRefreshLoading(false))
+                store?.dispatch(setLoggedIn(false))
+                store?.dispatch(setToken(null))
+                store?.dispatch(setRefreshToken(null))
+                console.info(
+                  "Couldn't refresh token: ",
+                  _e?.response?.status,
+                  _e?.response?.data
+                )
+              })
+          } else {
+            store?.dispatch(setLoggedIn(false))
+            store?.dispatch(setToken(null))
+            store?.dispatch(setRefreshToken(null))
           }
           break
         }
@@ -162,19 +175,19 @@ const App = () => {
           <AuthProvider>
             <RouteProvider>
               <SendbirdProvider>
-                <AppWrapper>
-                  <ThemeProvider>
-                    <PaperProvider theme={paperTheme}>
-                      <Provider store={store}>
+                <Provider store={store}>
+                  <AppWrapper>
+                    <ThemeProvider>
+                      <PaperProvider theme={paperTheme}>
                         <RootNavigator
                           ref={navigationRef}
                           initialState={initialNavigationState}
                         />
                         <StatusBar style="auto" />
-                      </Provider>
-                    </PaperProvider>
-                  </ThemeProvider>
-                </AppWrapper>
+                      </PaperProvider>
+                    </ThemeProvider>
+                  </AppWrapper>
+                </Provider>
               </SendbirdProvider>
             </RouteProvider>
           </AuthProvider>
