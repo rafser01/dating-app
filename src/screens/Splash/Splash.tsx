@@ -20,7 +20,6 @@ export const Splash = ({ navigation }: SplashNotificationProps) => {
   const theme = useTheme()
   LogBox.ignoreAllLogs() //Ignore all log notifications
   const dispatch = useDispatch()
-
   useEffect(() => {
     setTimeout(async () => {
       const access_token = await storage.getString('TOKEN')

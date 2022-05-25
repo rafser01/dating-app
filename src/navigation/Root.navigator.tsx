@@ -60,6 +60,14 @@ const RootStack = () => {
     dispatch(setUser(user))
   }, [user])
 
+  useMemo(() => {
+    if (user && user?.profile_completed) {
+      dispatch(setLoggedIn(true))
+    } else {
+      dispatch(setLoggedIn(false))
+    }
+    dispatch(setUser(user))
+  }, [user])
   useEffect(() => {
     const init = async () => {
       const token = await registerForPushNotificationsAsync()
