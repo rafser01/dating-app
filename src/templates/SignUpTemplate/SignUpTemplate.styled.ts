@@ -41,7 +41,6 @@ export const SignUpTemplateKeyboard = styled.KeyboardAvoidingView`
 export const SignUpTemplateContent = styled.View`
   flex: 1;
   padding-horizontal: 20px;
-  margin-left: ${() => (IS_BIG_SCREEN ? 5 : 0)}%;
 `
 
 export const SignUpTemplateView = styled.View`

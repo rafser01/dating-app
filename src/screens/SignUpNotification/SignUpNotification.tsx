@@ -75,11 +75,11 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
           setIsEnabled(true)
           setShowConfirmModal(false)
         }}
-        onClose={async (isReload) => {
+        onClose={() => {
           setShowConfirmModal(false)
-          if (isReload) {
-            await handleNextPress(false)
-          }
+        }}
+        notNowAction={() => {
+          setIsEnabled(false)
         }}
       />
       {!showConfirmModal && (
