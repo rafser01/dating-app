@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { View } from 'react-native'
 import { useQueryClient } from 'react-query'
 
@@ -12,10 +12,14 @@ import Divider from '../Divider'
 import { useSendbirdContext } from '../../contexts/senbird'
 import { ChatItemProps } from './ChatItem.props'
 import ChatItemAvatar from './components/ChatItemAvatar'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
 
 const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
   const queryClient = useQueryClient()
-  const { channels } = useSendbirdContext()
+  const { user } = useSelector((state: RootState) => state.auth)
+  const { conversations } = useSelector((state: RootState) => state.matches)
+  const { channels, setUser, setConversations } = useSendbirdContext()
   const currentConversation = conversation
   const lastMessage = currentConversation.last_message
   const conversationUser = currentConversation.members.find(
@@ -34,6 +38,15 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
       })
     }
   }
+
+  useEffect(() => {
+    if (user) {
+      setUser(user)
+    }
+    if (conversations) {
+      setConversations(conversations)
+    }
+  }, [user?.id, conversations])
 
   return (
     <View>
