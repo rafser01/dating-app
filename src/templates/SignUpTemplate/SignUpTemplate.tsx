@@ -60,6 +60,7 @@ const SignUpTemplate = ({
           <SignUpTemplateSubText>{subtext}</SignUpTemplateSubText>
         </SignUpTemplateContent>
         <SignUpTemplateIcon
+          isLoaction={title}
           disabled={disabled}
           onPress={() => !loading && onNextPress && onNextPress()}
           style={{
