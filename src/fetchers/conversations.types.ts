@@ -24,6 +24,7 @@ export type TConversation = {
   unread_message_count: number
   sb_app_id: string
   sb_user_access_token: string
+  channel: object
 }
 
 export type TConversationResponse = {

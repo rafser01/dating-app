@@ -12,7 +12,6 @@ import MessageIcon from '../../assets/icons/message.png'
 import { TConversation } from '../../fetchers/conversations.types'
 
 import { RootState } from '../../store'
-
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { conversations, isConversationsLoading } = useSelector(
     (state: RootState) => state.matches
@@ -29,12 +28,16 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     // TODO: loading
     return null
   }
-  if (isConversationsLoading && conversations.length < 1)
+  if (
+    isConversationsLoading &&
+    conversations?.data &&
+    conversations?.data.length < 1
+  )
     return <MessageListShimmer />
 
   return (
     <MatchesContainer>
-      {conversations.length === 0 ? (
+      {!conversations || conversations?.data?.length == 0 ? (
         <MatchesEmptyContainer>
           <EmptySection
             message="You’re new here! No messages yet. Keep liking people to start chatting!"
@@ -45,7 +48,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
       ) : (
         <ChatList
           authUser={user}
-          conversations={conversations}
+          conversations={conversations.data}
           onChatPress={handleChatPress}
         />
       )}

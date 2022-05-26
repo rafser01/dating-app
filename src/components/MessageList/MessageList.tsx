@@ -10,6 +10,7 @@ import {
 import { useQuery } from 'react-query'
 import { KeyboardAvoidingView, Platform } from 'react-native'
 import { useTheme } from 'styled-components'
+
 import { MessageListShimmer } from './Shimmer'
 
 import { registerForPushNotificationsAsync } from '../../utils/push-notifications'
@@ -23,9 +24,13 @@ import formatMessages from '../../utils/format-messages'
 import Image from '../../components/Image'
 
 import { MessageListContainer } from './MessageList.styled'
-import { TConversation } from '../../fetchers/conversations.types'
+import {
+  TConversation,
+  TConversationResponse,
+} from '../../fetchers/conversations.types'
 
 import NotificationAlert from './components/NotificationAlert'
+import { getConversations } from '../../fetchers/conversations'
 
 type Props = {
   previousMessages: IMessage[]
@@ -57,7 +62,17 @@ const MessageList = ({
     !conversationUserChat || (conversationUser && conversationUser.deleted)
 
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
-  const { sendMessage, messages: messagesList } = useSendbirdContext()
+  const {
+    sendMessage,
+    messages: messagesList,
+    setUser,
+    setConversations,
+  } = useSendbirdContext()
+
+  const { data: conversationsData } = useQuery<TConversationResponse, Error>(
+    ['Conversations'],
+    () => getConversations()
+  )
 
   useEffect(() => {
     if (messagesList[conversation.channel_url]) {
@@ -94,8 +109,12 @@ const MessageList = ({
   useEffect(() => {
     if (authUser) {
       setShowNotification(!authUser.push_enabled_new_messages)
+      setUser(authUser)
     }
-  }, [authUser])
+    if (conversationsData) {
+      setConversations(conversationsData)
+    }
+  }, [authUser, conversationsData?.sb_app_id, conversationsData?.data])
 
   return (
     <MessageListContainer>
@@ -105,6 +124,7 @@ const MessageList = ({
           conversationUser={conversationUser}
         />
       ) : null}
+
       {messages.length === 0 ? (
         <MessageListShimmer />
       ) : (
@@ -200,6 +220,7 @@ const MessageList = ({
           minInputToolbarHeight={isDeleted ? 0 : undefined}
         />
       )}
+
       {Platform.OS === 'android' && (
         <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={150} />
       )}

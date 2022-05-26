@@ -36,28 +36,40 @@ const RootStack = () => {
   const { navigate, getState } = useNavigation()
   const dispatch = useDispatch<AppDispatch>()
   const { isLoggedIn } = useSelector((state: RootState) => state.auth)
-
+  const { conversations } = useSelector((state: RootState) => state.matches)
   const notificationListener = useRef<unknown>()
   const responseListener = useRef<unknown>()
 
-  const { channels } = useSendbirdContext()
+  const {
+    channels,
+    setUser: setContextUser,
+    setConversations,
+  } = useSendbirdContext()
 
   useEffect(() => {
-    if (!isLoggedIn) return
-    dispatch(getConversationsThunk())
     if (channels) {
       const channelIds = Object.keys(channels)
       dispatch(setChannelIds(channelIds))
     }
-  }, [isLoggedIn, channels])
+    if (conversations) {
+      setConversations(conversations)
+    }
+  }, [channels, conversations?.sb_app_id, conversations?.data])
 
   useEffect(() => {
-    if (user && user?.profile_completed) {
+    if (!isLoggedIn) return
+    dispatch(getConversationsThunk())
+  }, [isLoggedIn])
+
+  useEffect(() => {
+    if (!user) return
+    if (user?.profile_completed) {
       dispatch(setLoggedIn(true))
     } else {
       dispatch(setLoggedIn(false))
     }
     dispatch(setUser(user))
+    setContextUser(user)
   }, [user])
 
   useMemo(() => {

@@ -1,12 +1,9 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { getConversations } from '../../fetchers/conversations'
-import {
-  TConversation,
-  TConversationResponse,
-} from '../../fetchers/conversations.types'
+import { TConversationResponse } from '../../fetchers/conversations.types'
 
 const initialState = {
-  conversations: [] as TConversation[],
+  conversations: null as TConversationResponse | null,
   channelIds: [] as string[],
   isConversationsLoading: true as boolean,
 }
@@ -19,7 +16,10 @@ export const getConversationsThunk = createAsyncThunk(
 const MatchSlice = createSlice({
   initialState,
   reducers: {
-    setConversations: (state, { payload }: PayloadAction<TConversation[]>) => {
+    setConversations: (
+      state,
+      { payload }: PayloadAction<TConversationResponse | null>
+    ) => {
       state.conversations = payload
     },
     setChannelIds: (state, { payload }: PayloadAction<string[]>) => {
@@ -33,13 +33,8 @@ const MatchSlice = createSlice({
       builder.addCase(
         getConversationsThunk.fulfilled,
         (state, { payload }: PayloadAction<TConversationResponse>) => {
-          // const channelIds = state.channelIds
           state.isConversationsLoading = false
-          state.conversations = payload.data
-          // TODO: validate the logic
-          // .filter((channel: TConversation) =>
-          //     channelIds.includes(channel.channel_url)
-          //   ) || []
+          state.conversations = payload
         }
       ),
       builder.addCase(getConversationsThunk.rejected, (_state, { error }) => {
