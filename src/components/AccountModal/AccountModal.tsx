@@ -32,6 +32,8 @@ import { useSendbirdContext } from '../../contexts/senbird'
 import { ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { SCREEN_HEIGHT } from '../../constants/layout'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
 
 const AccountModal = ({
   visible,
@@ -43,9 +45,12 @@ const AccountModal = ({
   const navigation = useNavigation()
   const { setCurrentUserRoute } = useRouteContext()
   const { logout } = useAuthContext()
-  const { clearSendbirdContext } = useSendbirdContext()
+  const { clearSendbirdContext, setUser, setConversations } =
+    useSendbirdContext()
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
   const [showLoader, setShowLoader] = useState<boolean>(false)
+
+  const { conversations } = useSelector((state: RootState) => state.matches)
 
   const [expandedPush, setExpandedPush] = useState<boolean>(false)
   const [expandedMail, setExpandedMail] = useState<boolean>(false)
@@ -66,6 +71,11 @@ const AccountModal = ({
   )
 
   useEffect(() => {
+    if (!conversations) return
+    setConversations(conversations)
+  }, [conversations])
+
+  useEffect(() => {
     if (user) {
       setEnablePushNewMessage(user.push_enabled_new_messages || false)
       setEnablePushNewMatch(user.push_enabled_new_matches || false)
@@ -73,6 +83,7 @@ const AccountModal = ({
       setEnableEmailNewMessage(user.email_enabled_new_messages || false)
       setEnableEmailNewMatch(user.email_enabled_new_matches || false)
       setEnableEmailNewLike(user.email_enabled_new_likes || false)
+      setUser(user)
     }
   }, [user])
 

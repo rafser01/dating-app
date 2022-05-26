@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import { TConversationResponse } from '../../fetchers/conversations.types'
 import { TUser } from '../../fetchers/users.types'
 
 export interface SendBirdMessageParams {
@@ -16,6 +17,8 @@ export type SendBirdContextType = {
   sendMessage: (message: SendBirdMessageParams) => void
   fetchMessages: (channel: SendBird.GroupChannel) => void
   clearSendbirdContext: () => void
+  setUser: (v: TUser) => void
+  setConversations: (value: TConversationResponse) => void
 }
 
 export type SendBirdProviderProps = {

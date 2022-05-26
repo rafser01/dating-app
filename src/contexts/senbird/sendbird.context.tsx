@@ -2,13 +2,12 @@ import React, { useState, useEffect, useCallback } from 'react'
 import SendBird from 'sendbird'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import SendBirdSyncManager from 'sendbird-syncmanager'
-import { useQuery, useQueryClient } from 'react-query'
+import { useQueryClient } from 'react-query'
 import { useMutation } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 
 import { pushNotificationNewMessage } from '../../fetchers/users'
 import { TPushNotificationNewMessageRequest } from '../../fetchers/users.types'
-import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import { createGenericContext } from '../../utils/create-generic-context'
 import {
@@ -17,11 +16,11 @@ import {
   SendBirdProviderProps,
 } from './sendbird.types'
 import { TConversationResponse } from '../../fetchers/conversations.types'
-import { getConversations } from '../../fetchers/conversations'
 import {
   AMPLITUDE_CONVERSATION,
   AMPLITUDE_SEND_MESSAGE,
 } from '../../constants/amplitude'
+import store from '../../store'
 
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
@@ -45,11 +44,13 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   >({})
   const [messages, setMessages] = useState<Record<string, TMessage[]>>({})
 
-  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
-  const { data: conversationsData } = useQuery<TConversationResponse, Error>(
-    ['Conversations'],
-    () => getConversations()
+  const [user, setUser] = useState<TUser | null>(
+    store?.getState().auth.user || null
   )
+  const [conversations, setConversations] =
+    useState<TConversationResponse | null>(
+      store?.getState().matches.conversations || null
+    )
 
   const { mutate: mutatePushNotificationNewMessage } = useMutation(
     (body: TPushNotificationNewMessageRequest) =>
@@ -58,10 +59,10 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
 
   // create sb
   useEffect(() => {
-    if (!conversationsData?.sb_app_id) {
+    if (!conversations?.sb_app_id) {
       return
     }
-    const sendbird = new SendBird({ appId: conversationsData.sb_app_id })
+    const sendbird = new SendBird({ appId: conversations.sb_app_id })
     if (!sendbird) {
       console.warn('No sendbird')
       return
@@ -70,17 +71,17 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     SendBirdSyncManager.useReactNative(AsyncStorage)
     SendBirdSyncManager.sendBird = sendbird
     setSb(sendbird)
-  }, [conversationsData?.sb_app_id])
+  }, [conversations?.sb_app_id])
 
   // init sb
   useEffect(() => {
-    if (!authUser?.id || !sb) {
+    if (!user?.id || !sb) {
       return
     }
     if (!isConnected) {
       initSendBird(sb)
     }
-  }, [authUser?.id, sb])
+  }, [user?.id, sb])
 
   const fetchMessages = async (channel: SendBird.GroupChannel) => {
     if (!channel) {
@@ -153,14 +154,14 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
 
   const initSendBird = useCallback(
     async (sendbird: SendBird.SendBirdInstance) => {
-      if (!authUser?.id || !conversationsData?.sb_user_access_token) {
+      if (!user?.id || !conversations?.sb_user_access_token) {
         return
       }
       const options = new SendBirdSyncManager.Options()
       options.messageCollectionCapacity = 2000
       options.maxFailedMessageCountPerChannel = 5
       try {
-        await SendBirdSyncManager.setup(authUser.id, options)
+        await SendBirdSyncManager.setup(user.id, options)
         console.info('SyncManager set up done')
         SendBird.setLogLevel(SendBird.LogLevel.NONE)
         const handler = new sendbird.ConnectionHandler()
@@ -170,10 +171,10 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         handler.onReconnectSucceeded = () => {
           SendBirdSyncManager.getInstance().resumeSync()
         }
-        sendbird.addConnectionHandler(`${authUser.id}_handlerId`, handler)
+        sendbird.addConnectionHandler(`${user.id}_handlerId`, handler)
         sendbird.connect(
-          authUser.id,
-          conversationsData.sb_user_access_token,
+          user.id,
+          conversations.sb_user_access_token,
           async (user, error) => {
             if (user) {
               setIsConnected(true)
@@ -189,7 +190,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         console.error('Error during setup SendBirdSyncManager: ', error)
       }
     },
-    [authUser?.id, conversationsData?.sb_user_access_token]
+    [user?.id, conversations?.sb_user_access_token]
   )
 
   const sendMessage = useCallback(
@@ -253,7 +254,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     setIsConnected(false)
     setSb(null)
   }
-
   return (
     <SendBirdContextProvider
       value={{
@@ -263,6 +263,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         fetchChannels,
         fetchMessages,
         clearSendbirdContext,
+        setUser,
+        setConversations,
       }}>
       {children}
     </SendBirdContextProvider>

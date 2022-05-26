@@ -94,19 +94,35 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { isRefreshTokenLoading, user } = useSelector(
     (state: RootState) => state.auth
   )
+  const { conversations } = useSelector((state: RootState) => state.matches)
 
-  const { channels } = useSendbirdContext()
+  const {
+    channels,
+    setUser: setUserInSendBird,
+    setConversations,
+  } = useSendbirdContext()
 
   useEffect(() => {
     if (!userData) return
     // init data after refresh token
+    setUserInSendBird(userData)
     dispatch(setUser(userData))
     if (channels) {
       const channelIds = Object.keys(channels)
       dispatch(setChannelIds(channelIds))
     }
-    dispatch(getConversationsThunk())
   }, [userData])
+
+  useEffect(() => {
+    dispatch(getConversationsThunk())
+  }, [])
+
+  useEffect(() => {
+    if (conversations) {
+      setConversations(conversations)
+    }
+  }, [conversations?.sb_app_id])
+
   useOnceCall(async () => {
     if (openEmailSettings) {
       navigation.navigate('USER_NAVIGATOR')
