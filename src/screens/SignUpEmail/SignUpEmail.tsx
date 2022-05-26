@@ -46,17 +46,12 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   )
 
   useEffect(() => {
-    const showSubscription = Keyboard.addListener('keyboardWillShow', (evt) => {
+    Keyboard.addListener('keyboardWillShow', (evt) => {
       setInputPadding(evt.endCoordinates.height)
     })
-    const hideSubscription = Keyboard.addListener('keyboardWillHide', () => {
+    Keyboard.addListener('keyboardWillHide', () => {
       setInputPadding(0)
     })
-
-    return () => {
-      Keyboard.removeSubscription(showSubscription)
-      Keyboard.removeSubscription(hideSubscription)
-    }
   }, [])
 
   const handleNextPress = async () => {

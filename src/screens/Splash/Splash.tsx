@@ -10,10 +10,12 @@ import { TUser } from '../../fetchers/users.types'
 import { useQuery } from 'react-query'
 import { setRefreshToken, setToken } from '../../store/user'
 import { LABLES } from '../../constants/appConstants'
+import { useIsFocused } from '@react-navigation/native'
 /* eslint @typescript-eslint/no-var-requires: "off" */
 const splashImage = require('../../assets/icons/gather-splash-screen.png')
 
 export const Splash = ({ navigation }: SplashNotificationProps) => {
+  const isFocused = useIsFocused()
   const { data: authUser, isLoading } = useQuery<TUser, Error>(['Me'], () =>
     getMe()
   )
@@ -21,6 +23,9 @@ export const Splash = ({ navigation }: SplashNotificationProps) => {
   LogBox.ignoreAllLogs() //Ignore all log notifications
   const dispatch = useDispatch()
   useEffect(() => {
+    if (!isFocused) {
+      return
+    }
     setTimeout(async () => {
       const access_token = await storage.getString('TOKEN')
       const refresh_token = await storage.getString('REFRESH_TOKEN')
