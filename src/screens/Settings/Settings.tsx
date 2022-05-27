@@ -18,6 +18,8 @@ import {
   HeaderButton,
   IconButton,
   VersionText,
+  SubscribeContainer,
+  SubscribeText,
 } from './Settings.styled'
 import Text from '../../components/Text'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
@@ -106,6 +108,11 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             </Text>
           </SettingsUserNameContainer>
         </SettingsContainerUserItem>
+        {!user?.subscription_id ? (
+          <SubscribeContainer>
+            <SubscribeText>Upgrade to premium</SubscribeText>
+          </SubscribeContainer>
+        ) : null}
         <SettingsContainerItem onPress={() => setShowModeModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
             Mode

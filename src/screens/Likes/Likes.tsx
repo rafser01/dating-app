@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Modal } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useMutation, useQuery } from 'react-query'
@@ -19,10 +20,15 @@ import {
   LikesCardsContainer,
   LikesContainer,
   LikesEmptyContainer,
+  UpgradeModalContainer,
+  UpgradeButton,
+  UpgradeButtonText,
+  UpgradeModalText,
 } from './Likes.styled'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
+  const [showUpgradeModal, setUpgradeModal] = useState<boolean>(true)
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
   const { data: interestedUsersData } = useQuery<TUser[], Error>(
@@ -79,7 +85,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 <LikeCard
                   user={user}
                   key={index}
-                  disabled={false} //Changed to false since moenetisation is postponed.
+                  disabled={showUpgradeModal} //Changed to false since moenetisation is postponed.
                   onPressed={() =>
                     navigation.navigate('LIKES_PROFILE_SCREEN', {
                       user,
@@ -92,6 +98,21 @@ const LikesScreen = ({ navigation }: LikesProps) => {
             {/* {!isPremium && interestedUsers?.length > 0 && (
                 <PremiumPromptModal />
               )} */}
+            <Modal
+              animationType="slide"
+              transparent={true}
+              visible={showUpgradeModal}
+              onBackdropPress={() => setUpgradeModal(!showUpgradeModal)}>
+              <UpgradeModalContainer>
+                <UpgradeButton
+                  onPress={() => setUpgradeModal(!showUpgradeModal)}>
+                  <UpgradeButtonText>Upgrade</UpgradeButtonText>
+                </UpgradeButton>
+                <UpgradeModalText>
+                  See and match with who likes you by upgrading to Premium
+                </UpgradeModalText>
+              </UpgradeModalContainer>
+            </Modal>
           </ScrollView>
         )}
       </LikesContainer>

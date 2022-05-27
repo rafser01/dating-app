@@ -6,6 +6,7 @@ export const SettingsContainer = styled.View`
   padding: 30px 30px;
   flex-direction: column;
   flex: 1;
+  margin-bottom: ${scale(20)}px;
 `
 export const SettingsContainerItem = styled.TouchableOpacity`
   flex-direction: row;
@@ -76,4 +77,18 @@ export const VersionText = styled(Text)`
   margin-top: 20px;
   font-weight: 100;
   color: ${({ theme }) => theme.colors.paragraph};
+`
+
+export const SubscribeContainer = styled.View`
+  width: ${scale(250)}px;
+  height: ${scale(50)}px;
+  justify-content: center;
+  align-items: center;
+  background-color: ${({ theme }) => theme.colors.primary};
+  border-radius: ${scale(30)}px;
+  margin-left: ${scale(50)}px;
+`
+export const SubscribeText = styled(Text)`
+  font-size: 16px;
+  color: ${({ theme }) => theme.colors.white};
 `
