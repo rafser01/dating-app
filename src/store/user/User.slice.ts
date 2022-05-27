@@ -1,4 +1,5 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 
 const initialState = {
@@ -8,6 +9,12 @@ const initialState = {
   refreshToken: null as string | null,
   isRefreshTokenLoading: false as boolean,
 }
+
+export const getUserThunk = createAsyncThunk(
+  `user/getMe`,
+  async () => await getMe()
+)
+
 const UserSlice = createSlice({
   initialState,
   reducers: {
@@ -28,6 +35,14 @@ const UserSlice = createSlice({
     },
   },
   name: 'authSlice',
+  extraReducers: (builder) => {
+    builder.addCase(
+      getUserThunk.fulfilled,
+      (state, { payload }: PayloadAction<TUser>) => {
+        state.user = payload
+      }
+    )
+  },
 })
 export const {
   setLoggedIn,
