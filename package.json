@@ -14,8 +14,8 @@
     "build:android": "expo build:android --release-channel prod",
     "publish:staging": "expo publish --release-channel staging",
     "publish:prod": "expo publish --release-channel prod",
-    "build_android": "eas build -p android",
-    "build_ios": "eas build -p ios",
+    "build_android": "eas build -p android --profile production",
+    "build_ios": "EXPO_NO_CAPABILITY_SYNC=1 eas build -p ios --profile production",
     "submit:android": "eas submit -p android --latest",
     "submit:ios": "eas submit -p ios --latest"
   },
