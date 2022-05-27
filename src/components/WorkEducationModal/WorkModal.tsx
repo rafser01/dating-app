@@ -27,7 +27,7 @@ const WorkModal = () => {
   const [jobTitle, setJobTitle] = useState<string | null>(null)
   const [company, setCompany] = useState<string | null>(null)
 
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { data: user, refetch } = useQuery<TUser, Error>(['Me'], () => getMe())
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
@@ -35,6 +35,7 @@ const WorkModal = () => {
       onSuccess: () => {
         setShowModal(false)
         queryClient.invalidateQueries(['UserProfile', user?.id])
+        refetch()
       },
     }
   )
@@ -178,7 +179,6 @@ const WorkModal = () => {
           <TextInput
             placeholder="Company (or just industry)"
             value={company || ''}
-            multiline={true}
             onChangeText={setCompany}
             style={{
               height: 40,
