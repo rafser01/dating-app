@@ -91,7 +91,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     getMe()
   )
   const dispatch = useDispatch<AppDispatch>()
-  const { isRefreshTokenLoading, user } = useSelector(
+  const { isRefreshTokenLoading, user, isLoggedIn } = useSelector(
     (state: RootState) => state.auth
   )
   const { conversations } = useSelector((state: RootState) => state.matches)
@@ -115,7 +115,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useEffect(() => {
     dispatch(getConversationsThunk())
-  }, [])
+  }, [isRefreshTokenLoading, isLoggedIn])
 
   useEffect(() => {
     if (conversations) {

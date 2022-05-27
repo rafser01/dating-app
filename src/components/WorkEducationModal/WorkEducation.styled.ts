@@ -1,6 +1,8 @@
 import styled from 'styled-components/native'
 import Text from '../Text'
 import { theme } from '../../theme'
+import { StyleSheet } from 'react-native'
+import { SCREEN_WIDTH } from '../../constants/layout'
 
 export const WorkEducationContainer = styled.TouchableOpacity<{
   valid: boolean
@@ -27,3 +29,17 @@ export const IconRightButton = styled.Image`
   height: 16px;
   resize-mode: contain;
 `
+
+export const styles = StyleSheet.create({
+  educationGroup: {
+    height: 40,
+    width: SCREEN_WIDTH * 0.9,
+    marginHorizontal: SCREEN_WIDTH * 0.05,
+    backgroundColor: 'white',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 20,
+    marginVertical: 20,
+    justifyContent: 'center',
+  },
+})
