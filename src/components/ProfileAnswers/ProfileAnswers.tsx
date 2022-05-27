@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
 import { useState } from 'react'
-import { SafeAreaView } from 'react-native'
 
 import { ProfileAnswersProps } from './ProfileAnswers.props'
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
@@ -59,7 +58,7 @@ const ProfileAnswers = ({
   }
 
   return (
-    <SafeAreaView>
+    <>
       {answers.map((answer, i) => (
         <ProfileAnswer
           key={i}
@@ -87,7 +86,7 @@ const ProfileAnswers = ({
             marginLeft: 5,
           }}>{`${quotesQuantity} required`}</Text>
       )}
-    </SafeAreaView>
+    </>
   )
 }
 

@@ -24,6 +24,8 @@ import {
   TPushNotificationNewMessageRequest,
   TCounters,
 } from './users.types'
+import { AMPLITUDE_DELETE_USER } from '../constants/amplitude'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 export const validateUserProfile =
   async (): Promise<TUserProfileCompletedResponse> => {
@@ -76,6 +78,14 @@ export const deleteUserAccount = async (
   reasons: string[]
 ): Promise<{ message: string }> => {
   const res = await axios.post(URL_USERS_DELETE.path(), {
+    delete_reasons: reasons,
+  })
+  Amplitude.setUserPropertiesAsync({
+    num_matches: res.data.num_matches,
+    delete_reasons: reasons,
+  })
+  Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DELETE_USER, {
+    num_matches: res.data.num_matches,
     delete_reasons: reasons,
   })
   return res?.data?.data

@@ -4,11 +4,11 @@ import ActionSheet from 'react-native-actionsheet'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
-import { useMutation, useQuery, useQueryClient } from 'react-query'
+import { useMutation, useQueryClient } from 'react-query'
 
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
-import { updateUserProfile, getMe } from '../../fetchers/users'
-import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
+import { updateUserProfile } from '../../fetchers/users'
+import { TUserUpdateRequest } from '../../fetchers/users.types'
 
 import Margin from '../Margin'
 import { theme } from '../../theme'
@@ -19,6 +19,10 @@ import {
 } from './WorkEducation.styled'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import RightIcon from '../../assets/icons/right-icon.png'
+import { useSelector } from 'react-redux'
+import { AppDispatch, RootState } from '../../store'
+import { useDispatch } from 'react-redux'
+import { getUserThunk } from '../../store/user'
 
 const WorkModal = () => {
   const queryClient = useQueryClient()
@@ -26,8 +30,8 @@ const WorkModal = () => {
   const [showModal, setShowModal] = useState<boolean>(false)
   const [jobTitle, setJobTitle] = useState<string | null>(null)
   const [company, setCompany] = useState<string | null>(null)
-
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const dispatch = useDispatch<AppDispatch>()
+  const { user } = useSelector((state: RootState) => state.auth)
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
@@ -35,6 +39,7 @@ const WorkModal = () => {
       onSuccess: () => {
         setShowModal(false)
         queryClient.invalidateQueries(['UserProfile', user?.id])
+        dispatch(getUserThunk())
       },
     }
   )
@@ -56,6 +61,7 @@ const WorkModal = () => {
   }
 
   const onRequestClose = () => {
+    updateWork()
     setShowModal(false)
   }
 
@@ -178,7 +184,6 @@ const WorkModal = () => {
           <TextInput
             placeholder="Company (or just industry)"
             value={company || ''}
-            multiline={true}
             onChangeText={setCompany}
             style={{
               height: 40,
