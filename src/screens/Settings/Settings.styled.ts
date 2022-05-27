@@ -79,7 +79,7 @@ export const VersionText = styled(Text)`
   color: ${({ theme }) => theme.colors.paragraph};
 `
 
-export const SubscribeContainer = styled.View`
+export const SubscribeContainer = styled.TouchableOpacity`
   width: ${scale(250)}px;
   height: ${scale(50)}px;
   justify-content: center;
