@@ -17,6 +17,7 @@ const DisableNotificationsModal = ({
   visible,
   onClose,
   onOk,
+  notNowAction,
 }: DisableNotificationsModalProps) => {
   return (
     <DisableNotificationsModalContent
@@ -39,7 +40,10 @@ const DisableNotificationsModal = ({
         </DisableNotificationsModalButtonContainer>
       </DisableNotificationsModalContentContainer>
       <TouchableOpacity
-        onPress={() => onClose(true)}
+        onPress={() => {
+          notNowAction()
+          onClose(true)
+        }}
         style={{ alignSelf: 'center', marginTop: 70 }}>
         <Text style={{ fontWeight: 'bold', marginTop: 10 }}>Not Now</Text>
       </TouchableOpacity>
