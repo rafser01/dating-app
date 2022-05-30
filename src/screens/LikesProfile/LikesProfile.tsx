@@ -2,12 +2,10 @@ import React from 'react'
 import { ScrollView } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useMutation, useQuery, useQueryClient } from 'react-query'
+import { useMutation, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 
 import { calculateMilesAway } from '../../utils/miles-away'
-import { getMe } from '../../fetchers/users'
-import { TUser } from '../../fetchers/users.types'
 
 import { upsertGrade } from '../../fetchers/grades'
 import {
@@ -26,17 +24,23 @@ import {
   LikesProfileDiscoverContainer,
 } from './LikesProfile.styled'
 import { AMPLITUDE_MATCH } from '../../constants/amplitude'
+import { useSelector } from 'react-redux'
+import { AppDispatch, RootState } from '../../store'
+import { useDispatch } from 'react-redux'
+import { getConversationsThunk } from '../../store/matches'
 
 const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   const { user } = route.params
   const queryClient = useQueryClient()
-  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { user: authUser } = useSelector((state: RootState) => state.auth)
+  const dispatch = useDispatch<AppDispatch>()
 
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
         queryClient.invalidateQueries(['UserInterested', authUser?.id])
+        dispatch(getConversationsThunk())
         if (response.liked) {
           if (response.matched_user) {
             navigation.navigate('ITS_A_MATCH_SCREEN', {
@@ -72,7 +76,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   )
 
   const handleAction = async (isLike: boolean) => {
-    await mutateUpsertGrade({
+    mutateUpsertGrade({
       recipient_user_id: user.id,
       liked: isLike,
     })
