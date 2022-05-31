@@ -17,7 +17,8 @@
   "submit": {
     "production": {
       "android": {
-        "track": "internal"
+        "track": "internal",
+        "serviceAccountKeyPath": "./pc-api-6536405867817005379-491-0223d6389121.json"
       },
       "ios": {
         "appleId": "niehaues@miamioh.edu",

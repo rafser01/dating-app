@@ -1,8 +1,6 @@
 import React from 'react'
 import { useQuery } from 'react-query'
 
-import { getMe } from '../../fetchers/users'
-import { TUser } from '../../fetchers/users.types'
 import { getConversation } from '../../fetchers/conversations'
 import { TConversation } from '../../fetchers/conversations.types'
 import OverlappingImages from '../../components/OverlappingImages'
@@ -14,10 +12,12 @@ import {
   ItsAMatchButton,
   ItsAMatchButtonStart,
 } from './ItsAMatch.styled'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
 
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { conversationUser, channelUrl, from } = route.params
-  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { user } = useSelector((state: RootState) => state.auth)
 
   const { data: conversation } = useQuery<TConversation, Error>(
     ['Conversation', channelUrl],
@@ -34,9 +34,9 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
     <ItsAMatchContainer>
       <ItsAMatchTitle>You matched!</ItsAMatchTitle>
       <ItsAMatchOverlappingImageContent>
-        {authUser?.avatar_url && conversationUser.avatar_url && (
+        {user?.avatar_url && conversationUser.avatar_url && (
           <OverlappingImages
-            sources={[authUser?.avatar_url, conversationUser.avatar_url]}
+            sources={[user?.avatar_url, conversationUser.avatar_url]}
             size={120}
           />
         )}

@@ -49,7 +49,7 @@ const ProfileAnswersModal = ({
   return (
     <Modal animationType="slide" transparent={false} visible={visible}>
       <SafeAreaView style={{ flex: 1 }}>
-        <View>
+        <View style={{ marginTop: 40 }}>
           <ProfileAnswersModalHeader>
             <Text align="center" size={20} weight="bold">
               Write Answer

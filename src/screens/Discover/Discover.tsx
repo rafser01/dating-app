@@ -66,7 +66,7 @@ import { useRouteContext } from '../../contexts/route'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
-import { setUser } from '../../store/user'
+import { getUserThunk, setUser } from '../../store/user'
 import { getConversationsThunk, setChannelIds } from '../../store/matches'
 import { useSendbirdContext } from '../../contexts/senbird'
 
@@ -91,7 +91,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     getMe()
   )
   const dispatch = useDispatch<AppDispatch>()
-  const { isRefreshTokenLoading, user } = useSelector(
+  const { isRefreshTokenLoading, user, isLoggedIn } = useSelector(
     (state: RootState) => state.auth
   )
   const { conversations } = useSelector((state: RootState) => state.matches)
@@ -115,7 +115,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useEffect(() => {
     dispatch(getConversationsThunk())
-  }, [])
+  }, [isRefreshTokenLoading, isLoggedIn])
 
   useEffect(() => {
     if (conversations) {
@@ -207,6 +207,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
         if (userRecommendation) {
+          dispatch(getUserThunk())
+          dispatch(getConversationsThunk())
           if (response.liked) {
             Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, {
               location: userRecommendation.location,
@@ -256,6 +258,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
     {
       onSuccess: async (response: TReportOrUnmatchUserResponse) => {
+        dispatch(getConversationsThunk())
         if (!response?.unmatched && response?.reported) {
           queryClient.invalidateQueries(['Conversations'])
           Alert.alert('Submitted', 'Account successfully reported')
@@ -269,6 +272,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: (response: TUser) => {
         if (response.tutorial_watched) {
+          dispatch(getUserThunk())
           setShowTutorialModal(false)
         }
       },

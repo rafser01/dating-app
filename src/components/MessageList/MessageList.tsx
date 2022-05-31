@@ -50,7 +50,7 @@ const MessageList = ({
     (member) => member.user_id !== authUser?.id
   )
 
-  const { data: conversationUser } = useQuery<TUser, Error>(
+  const { data: conversationUser, isLoading } = useQuery<TUser, Error>(
     ['UserProfile', conversationUserChat?.user_id],
     () => getUserProfile(conversationUserChat?.user_id || ''),
     {
@@ -125,7 +125,7 @@ const MessageList = ({
         />
       ) : null}
 
-      {messages.length === 0 ? (
+      {isLoading ? (
         <MessageListShimmer />
       ) : (
         <GiftedChat
