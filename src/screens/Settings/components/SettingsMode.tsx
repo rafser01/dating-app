@@ -65,9 +65,10 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
     onSuccess: () => {
       queryClient.invalidateQueries(['Me'])
       queryClient.invalidateQueries(['UserRecommendations'])
+      Amplitude.setUserPropertiesAsync({ mode: selectedMode })
       Amplitude.logEventWithPropertiesAsync(AMPLITUDE_CHANGE_MODE, {
         location: user?.location,
-        mode: user?.match_mode,
+        mode: selectedMode,
       })
       onSuccess()
     },
