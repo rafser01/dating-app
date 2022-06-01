@@ -224,65 +224,74 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       const pendingMessage = channel.sendUserMessage(
         params,
         async (message, error) => {
-          mutatePushNotificationNewMessage({
-            user_id: conversationUser.id,
-          })
+          console.log({ message, error })
 
-          await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SEND_MESSAGE, {
-            mode: conversationUser.match_mode,
-            location: conversationUser.location,
-          })
+          if (!error && message) {
+            mutatePushNotificationNewMessage({
+              user_id: conversationUser?.id || 'unknown',
+            })
 
-          await fetchMessages(channel)
-
-          const messagesForChannel = [message, ...messages[channelUrl]]
-
-          const messsagesWithUserIds = messagesForChannel.map((message) => {
-            return {
-              senderId: message['_sender'].userId,
-              message: message['message'],
-            }
-          })
-
-          console.log({ messsagesWithUserIds })
-
-          if (messsagesWithUserIds?.length == 1) {
             await Amplitude.logEventWithPropertiesAsync(
-              AMPLITUDE_INITIATE_NEW_CONVO,
+              AMPLITUDE_SEND_MESSAGE,
               {
-                mode: conversationUser.match_mode,
-                location: conversationUser.location,
+                mode: conversationUser?.match_mode,
+                location: conversationUser?.location,
               }
             )
-          }
-          // Calculate number of exchanges
-          else if (messsagesWithUserIds?.length >= 4) {
-            let numExchanges = 0
-            let currentUserId = messsagesWithUserIds[0].senderId
 
-            for (const message of messsagesWithUserIds) {
-              if (message.senderId !== currentUserId) {
-                numExchanges += 1
-                currentUserId = message.senderId
+            await fetchMessages(channel)
 
-                if (numExchanges === 4) {
-                  await Amplitude.logEventWithPropertiesAsync(
-                    AMPLITUDE_CONVERSATION,
-                    {
-                      mode: conversationUser.match_mode,
-                      location: conversationUser.location,
-                    }
-                  )
+            const messagesForChannel = [message, ...messages[channelUrl]]
 
-                  break
+            const messsagesWithUserIds = messagesForChannel.map((message) => {
+              return {
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                senderId: (message as any)['_sender'].userId,
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                message: (message as any)['message'],
+              }
+            })
+
+            console.log({ messsagesWithUserIds })
+
+            if (messsagesWithUserIds?.length == 2) {
+              await Amplitude.logEventWithPropertiesAsync(
+                AMPLITUDE_INITIATE_NEW_CONVO,
+                {
+                  mode: conversationUser?.match_mode,
+                  location: conversationUser?.location,
+                }
+              )
+            }
+            // Calculate number of exchanges
+            else if (messsagesWithUserIds?.length > 4) {
+              let numExchanges = 0
+              let currentUserId = messsagesWithUserIds[0].senderId
+
+              for (const message of messsagesWithUserIds) {
+                if (message.senderId !== currentUserId) {
+                  numExchanges += 1
+                  currentUserId = message.senderId
+
+                  if (numExchanges === 4) {
+                    await Amplitude.logEventWithPropertiesAsync(
+                      AMPLITUDE_CONVERSATION,
+                      {
+                        mode: conversationUser?.match_mode,
+                        location: conversationUser?.location,
+                      }
+                    )
+
+                    break
+                  }
                 }
               }
+
+              console.log({ numExchanges })
             }
 
-            console.log({ numExchanges })
+            await queryClient.invalidateQueries(['Conversations'])
           }
-
-          await queryClient.invalidateQueries(['Conversations'])
           collection.handleSendMessageResponse(error, message)
         }
       )
