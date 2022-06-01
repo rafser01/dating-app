@@ -18,6 +18,7 @@ import {
 import { TConversationResponse } from '../../fetchers/conversations.types'
 import {
   AMPLITUDE_CONVERSATION,
+  AMPLITUDE_INITIATE_NEW_CONVO,
   AMPLITUDE_SEND_MESSAGE,
 } from '../../constants/amplitude'
 import store from '../../store'
@@ -160,6 +161,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       const options = new SendBirdSyncManager.Options()
       options.messageCollectionCapacity = 2000
       options.maxFailedMessageCountPerChannel = 5
+
       try {
         await SendBirdSyncManager.setup(user.id, options)
         console.info('SyncManager set up done')
@@ -218,27 +220,73 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
 
       const params = new sb.UserMessageParams()
       params.message = message
+
       const pendingMessage = channel.sendUserMessage(
         params,
-        (message, error) => {
+        async (message, error) => {
           mutatePushNotificationNewMessage({
             user_id: conversationUser.id,
           })
-          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SEND_MESSAGE, {
+
+          await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SEND_MESSAGE, {
             mode: conversationUser.match_mode,
             location: conversationUser.location,
           })
-          if (messages[channelUrl]?.length == 4) {
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_CONVERSATION, {
-              mode: conversationUser.match_mode,
-              location: conversationUser.location,
-            })
+
+          await fetchMessages(channel)
+
+          const messagesForChannel = [message, ...messages[channelUrl]]
+
+          const messsagesWithUserIds = messagesForChannel.map((message) => {
+            return {
+              senderId: message['_sender'].userId,
+              message: message['message'],
+            }
+          })
+
+          console.log({ messsagesWithUserIds })
+
+          if (messsagesWithUserIds?.length == 1) {
+            await Amplitude.logEventWithPropertiesAsync(
+              AMPLITUDE_INITIATE_NEW_CONVO,
+              {
+                mode: conversationUser.match_mode,
+                location: conversationUser.location,
+              }
+            )
           }
-          fetchMessages(channel)
-          queryClient.invalidateQueries(['Conversations'])
+          // Calculate number of exchanges
+          else if (messsagesWithUserIds?.length >= 4) {
+            let numExchanges = 0
+            let currentUserId = messsagesWithUserIds[0].senderId
+
+            for (const message of messsagesWithUserIds) {
+              if (message.senderId !== currentUserId) {
+                numExchanges += 1
+                currentUserId = message.senderId
+
+                if (numExchanges === 4) {
+                  await Amplitude.logEventWithPropertiesAsync(
+                    AMPLITUDE_CONVERSATION,
+                    {
+                      mode: conversationUser.match_mode,
+                      location: conversationUser.location,
+                    }
+                  )
+
+                  break
+                }
+              }
+            }
+
+            console.log({ numExchanges })
+          }
+
+          await queryClient.invalidateQueries(['Conversations'])
           collection.handleSendMessageResponse(error, message)
         }
       )
+
       await collection.appendMessage(pendingMessage)
       await channel.markAsRead(() => {
         queryClient.invalidateQueries(['Counters'])

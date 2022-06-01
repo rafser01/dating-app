@@ -15,8 +15,7 @@ export class MessageHandler {
     })
   }
 
-  format(message: string, key: string) {
-    console.log(key)
+  format(message: string) {
     return JSON.parse(message)
   }
 }
