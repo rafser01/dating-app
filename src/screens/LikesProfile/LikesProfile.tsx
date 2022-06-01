@@ -44,18 +44,13 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
 
         if (response.liked) {
           if (response.matched_user) {
-            navigation.navigate('ITS_A_MATCH_SCREEN', {
-              channelUrl: response.channel_id,
-              conversationUser: response.matched_user,
-              from: 'LIKES_SCREEN',
-            })
-
             queryClient.invalidateQueries(['Counters'])
+
             const milesAway = authUser
               ? calculateMilesAway(authUser, user)
               : undefined
 
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MATCH, {
+            await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MATCH, {
               location: user.location,
               profile_age: user.age,
               mode: user.match_mode,
@@ -63,6 +58,12 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
               preference_age_range_low: user.preferences?.min_age,
               preference_age_range_high: user.preferences?.max_age,
               preference_distance: user.preferences?.max_distance,
+            })
+
+            navigation.navigate('ITS_A_MATCH_SCREEN', {
+              channelUrl: response.channel_id,
+              conversationUser: response.matched_user,
+              from: 'LIKES_SCREEN',
             })
           }
         } else {
