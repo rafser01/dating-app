@@ -42,10 +42,15 @@ export const PointerContainer = styled.View`
     border-radius: ${scale(20)}px;
     border-color: #D7D7D7;
     height: ${scale(30)}px;
-    border-width: 1;
+    border-width: 1px;
 `
 export const Pointer = styled.View`
-    
+    width: ${scale(14)}px;
+    height: ${scale(14)}px;
+    border-radius: ${scale(7)}px;
+    background-color: ${(props) => props.selectedCarousel == props.index ? '#842BD7' : '#DADADA'};
+    align-self: center;
+                  
 `
 export const HorizontalSliderGroup = styled.View`
     justify-content: center;
@@ -58,18 +63,26 @@ export const CarouselHeader = styled.View`
 export const ModalheaderText= styled(Text)`
     padding: 15px 0;
     font-size: 20px;
-    color:#FFFFFF
+    color:#FFFFFF;
 `
+export const PackagesContainer = styled.View`
+    background-color: #F7F7F7;
+    /* height: ${scale(100)}px; */
+    
+`;
+
 export const CarouselCloseView = styled.View`
     width: ${scale(50)}px;
 `
 export const CarouselImage = styled.Image`
 width: ${scale(60)}px;
 height: ${scale(60)}px;
-`
+`;
+
 export const styles = StyleSheet.create({
     modalContainer: {
         alignContent: 'flex-end',
         marginTop: 'auto',
-      }
+      },
+    model: { marginHorizontal: 0, marginBottom: 0 }  
 })
