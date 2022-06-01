@@ -41,6 +41,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       onSuccess: async (response: TUpsertGradeResponse) => {
         queryClient.invalidateQueries(['UserInterested', authUser?.id])
         dispatch(getConversationsThunk())
+
         if (response.liked) {
           if (response.matched_user) {
             navigation.navigate('ITS_A_MATCH_SCREEN', {
@@ -48,10 +49,12 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
               conversationUser: response.matched_user,
               from: 'LIKES_SCREEN',
             })
+
             queryClient.invalidateQueries(['Counters'])
             const milesAway = authUser
               ? calculateMilesAway(authUser, user)
               : undefined
+
             Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MATCH, {
               location: user.location,
               profile_age: user.age,

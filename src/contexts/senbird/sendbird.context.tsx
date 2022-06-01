@@ -88,18 +88,21 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     if (!channel) {
       return
     }
-    channel.markAsRead()
+
+    await channel.markAsRead()
     // messages
     const listQuery = channel.createPreviousMessageListQuery()
     listQuery.limit = 30
     listQuery.reverse = true
-    listQuery.load((listMessages, error) => {
-      setMessages((messages) => ({
-        ...messages,
-        [channel.url]: listMessages,
-      }))
+
+    const listMessages = await listQuery.load((listMessages, error) => {
       if (error) {
         console.error('Error during fetch messages: ', error)
+      } else {
+        setMessages((messages) => ({
+          ...messages,
+          [channel.url]: listMessages,
+        }))
       }
     })
 
@@ -121,6 +124,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       ...channels,
       [channel.url]: channel,
     }))
+
+    return listMessages
   }
 
   const fetchChannels = async (sendbird: SendBird.SendBirdInstance) => {
@@ -239,21 +244,23 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
               }
             )
 
-            await fetchMessages(channel)
+            const messagesForChannel = await fetchMessages(channel)
 
-            const messagesForChannel = [message, ...messages[channelUrl]]
+            if (!messagesForChannel) {
+              console.error("Couldn't fetch new messages")
+              return
+            }
 
             const messsagesWithUserIds = messagesForChannel.map((message) => {
               return {
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                // eslint-disable-next-line
                 senderId: (message as any)['_sender'].userId,
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                // eslint-disable-next-line
                 message: (message as any)['message'],
               }
             })
 
-            console.log({ messsagesWithUserIds })
-
+            // 2 since first message is system generated
             if (messsagesWithUserIds?.length == 2) {
               await Amplitude.logEventWithPropertiesAsync(
                 AMPLITUDE_INITIATE_NEW_CONVO,
@@ -289,8 +296,9 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
 
               console.log({ numExchanges })
             }
-
             await queryClient.invalidateQueries(['Conversations'])
+          } else {
+            console.error(`Error sending message: ${error}`)
           }
           collection.handleSendMessageResponse(error, message)
         }

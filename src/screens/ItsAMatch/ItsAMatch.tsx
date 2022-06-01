@@ -27,6 +27,9 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const goToChat = async () => {
     if (conversation) {
       navigation.push('MESSAGES_NAVIGATOR', { conversation })
+    } else {
+      console.error("No conversation, can't go to chat")
+      console.error({ channelUrl, conversation, route })
     }
   }
 
