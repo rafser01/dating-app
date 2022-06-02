@@ -1,86 +1,82 @@
-import { StyleSheet } from "react-native";
-import styled from "styled-components/native";
-import { Text } from "../../../components";
-import { SCREEN_WIDTH } from "../../../constants/layout";
-import {scale} from '../../../utils/media'
+import { StyleSheet } from 'react-native'
+import styled from 'styled-components/native'
+import { Text } from '../../../components'
+import { SCREEN_WIDTH } from '../../../constants/layout'
+import { scale } from '../../../utils/media'
 
 export const CarouselContainer = styled.View`
-    background-color: #842BD7;
-    padding: ${scale(10)}px;
-    border-top-left-radius: ${scale(25)}px;
-    border-top-right-radius: ${scale(25)}px;      
+  background-color: #842bd7;
+  padding: ${scale(10)}px;
+  border-top-left-radius: ${scale(25)}px;
+  border-top-right-radius: ${scale(25)}px;
 `
 
-export const Carousel = styled.FlatList`
-    
-`;
+export const Carousel = styled.FlatList``
 export const CarouselItem = styled.View`
-    width: ${scale(SCREEN_WIDTH)}px; 
-    flex: 1; 
-    justify-content:center; 
-    align-items: center;
-`;
+  width: ${scale(SCREEN_WIDTH)}px;
+  justify-content: center;
+  align-items: center;
+`
 export const CarouselItemGroup = styled.View`
-    padding-left: ${scale(30)}px; 
-    padding-right: ${scale(30)}px; 
-    padding-top: ${scale(20)}px;
-    padding-bottom: ${scale(20)}px;
+  padding-left: ${scale(30)}px;
+  padding-right: ${scale(30)}px;
+  padding-top: ${scale(10)}px;
+  padding-bottom: ${scale(10)}px;
 `
 export const CarouselItemDescription = styled(Text)`
-    font-weight : 500;
-    font-size: ${scale(20)}px; 
-    color: white;
-`;
+  font-weight: 500;
+  font-size: ${scale(20)}px;
+  color: white;
+`
 export const PointerContainer = styled.View`
-    justify-content: space-between;
-    align-self: center;
-    width: ${scale(80)}px;
-    background-color: white;
-    flex-direction: row;
-    margin-top: ${scale(-15)}px;
-    padding-horizontal: ${scale(10)}px;
-    border-radius: ${scale(20)}px;
-    border-color: #D7D7D7;
-    height: ${scale(30)}px;
-    border-width: 1px;
+  justify-content: space-between;
+  align-self: center;
+  width: ${scale(80)}px;
+  background-color: white;
+  flex-direction: row;
+  margin-top: ${scale(-15)}px;
+  padding-horizontal: ${scale(10)}px;
+  border-radius: ${scale(20)}px;
+  border-color: #d7d7d7;
+  height: ${scale(30)}px;
+  border-width: 1px;
 `
 export const Pointer = styled.View`
-    width: ${scale(14)}px;
-    height: ${scale(14)}px;
-    border-radius: ${scale(7)}px;
-    background-color: ${(props) => props.selectedCarousel == props.index ? '#842BD7' : '#DADADA'};
-    align-self: center;
-                  
+  width: ${scale(14)}px;
+  height: ${scale(14)}px;
+  border-radius: ${scale(7)}px;
+  background-color: ${(props) =>
+    props.selectedCarousel == props.index ? '#842BD7' : '#DADADA'};
+  align-self: center;
 `
 export const HorizontalSliderGroup = styled.View`
-    justify-content: center;
-    align-items: center;
+  justify-content: center;
+  align-items: center;
 `
 export const CarouselHeader = styled.View`
-    flex-direction : row ;
-    justify-content: space-between;
+  flex-direction: row;
+  justify-content: space-between;
 `
-export const ModalheaderText= styled(Text)`
-    padding: 15px 0;
-    font-size: 20px;
-    color:#FFFFFF;
+export const ModalheaderText = styled(Text)`
+  padding: 15px 0;
+  font-size: 20px;
+  color: #ffffff;
 `
 export const PackagesContainer = styled.View`
-    background-color: #F7F7F7;
-    /* height: ${scale(100)}px; */
-    
-`;
+  background-color: #f7f7f7;
+  /* height: ${scale(100)}px; */
+`
 
 export const CarouselCloseView = styled.View`
-    width: ${scale(50)}px;
+  width: ${scale(50)}px;
 `
 export const CarouselImage = styled.Image`
-    width: ${scale(60)}px;
-    height: ${scale(60)}px;
-`;
+  width: ${scale(60)}px;
+  height: ${scale(60)}px;
+`
 export const PackageIconContainer = styled.View`
-    align-self: center;
-    padding: ${scale(10)}px;
+  align-self: center;
+  padding: ${scale(10)}px;
 `
 
 export const PackagePressable = styled.TouchableOpacity`
@@ -91,27 +87,55 @@ export const PackagePressable = styled.TouchableOpacity`
     background-color: white;
     justify-content: center;
     align-items: center;
-    border-color: ${(props) => props.selected === props.index ? '#842BD7' : 'white'};
-    border-width: 2px;
+    border-color: ${(props) =>
+      props.selected === props.index ? '#842BD7' : '#D7D7D7'};
+    border-width:  ${(props) =>
+      props.selected === props.index ? '2px' : '1px'};;
 `
 export const PackageIcon = styled.Image`
-    width: ${scale(40)}px;
-    height: ${scale(40)}px;
-`;
+  width: ${scale(40)}px;
+  height: ${scale(40)}px;
+`
 export const MostPopularView = styled.View`
-    background-color: #4A95F2;
-    top: -${SCREEN_WIDTH * 0.05}px;
-    padding-horizontal: ${scale(10)}px;
-    padding-vertical:${scale(2)}px;
-    border-radius: ${scale(10)}px;
-    margin-top: ${scale(10)}px;
-    position: absolute;
-`;
-
+  background-color: #4a95f2;
+  top: -${SCREEN_WIDTH * 0.05}px;
+  padding-horizontal: ${scale(10)}px;
+  padding-vertical: ${scale(2)}px;
+  border-radius: ${scale(10)}px;
+  margin-top: ${scale(10)}px;
+  position: absolute;
+`
+export const PackageItemContainer = styled.View`
+  justify-content: center;
+  align-items: center;
+`
+export const PressableText = styled.Pressable`
+  padding-left: ${scale(20)}px;
+  padding-right: ${scale(20)}px;
+  margin-bottom: ${scale(10)}px;
+`
+export const TermsText = styled(Text).attrs({
+  size: 13,
+  color: '#6F6F6F',
+  weight: '600',
+})``
+export const PressableContinue = styled.TouchableOpacity`
+  background-color: #842bd7;
+  border-radius: ${scale(25)}px;
+  height: ${scale(50)}px;
+  width: ${scale(SCREEN_WIDTH * 0.9)}px;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  margin-vertical: ${scale(20)}px;
+`
+export const TermsGroup = styled.View`
+  margin-top: ${scale(10)}px;
+`
 export const styles = StyleSheet.create({
-    modalContainer: {
-        alignContent: 'flex-end',
-        marginTop: 'auto',
-      },
-    model: { marginHorizontal: 0, marginBottom: 0 }  
+  modalContainer: {
+    alignContent: 'flex-end',
+    marginTop: 'auto',
+  },
+  model: { marginHorizontal: 0, marginBottom: 0 },
 })

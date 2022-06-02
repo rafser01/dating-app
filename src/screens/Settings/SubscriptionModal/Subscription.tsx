@@ -1,10 +1,14 @@
 import React, { useState } from 'react'
 import Modal from 'react-native-modal'
 import { IconButton } from 'react-native-paper'
-import { Image, Platform, View } from 'react-native'
+import { Platform, View } from 'react-native'
+import _ from 'lodash'
+import { useQuery } from 'react-query'
 
-import { PACKAGE_INITIAL_DATA, subscription_carousel } from '../../../constants/subscription'
-
+import {
+  PACKAGE_INITIAL_DATA,
+  subscription_carousel,
+} from '../../../constants/subscription'
 import {
   SubscriptionModalProps,
   SubscriptionProduct,
@@ -23,25 +27,26 @@ import {
   MostPopularView,
   PackageIcon,
   PackageIconContainer,
+  PackageItemContainer,
   PackagePressable,
   PackagesContainer,
   Pointer,
   PointerContainer,
+  PressableContinue,
+  PressableText,
   styles,
+  TermsGroup,
+  TermsText,
 } from './Subscription.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
-
-import { scale } from '../../../utils/media'
-import { useQuery } from 'react-query'
 import { getSubscriptionPackages } from './Subscription.api'
-import _ from 'lodash'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 import { Text } from '../../../components'
+
 export const Subscription: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
   close,
 }) => {
-  const [selectedCarousel, setSelectedCarousel] = useState<number>(0)
+  const [selectedCarousel] = useState<number>(0)
   const [selected, setSelected] = useState<number>(0)
 
   // TODO: Here i have initialized hard coded data due to api has empty data. Once api will populate data, initial data  should be empty array
@@ -52,7 +57,6 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       initialData: PACKAGE_INITIAL_DATA,
     }
   )
-
 
   function renderPackage(item: SubscriptionProduct, index: number) {
     const monthText =
@@ -90,10 +94,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           setSelected(index)
         }}>
         <PackageIconContainer>
-          <PackageIcon
-            source={imageSource}
-            resizeMode="contain"
-          />
+          <PackageIcon source={imageSource} resizeMode="contain" />
         </PackageIconContainer>
         <Text color="gray" weight="600" size={14} align="center">
           {`${monthText}`}
@@ -107,8 +108,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           {price}
         </Text>
         {index == 0 ? (
-          <MostPopularView
-            >
+          <MostPopularView>
             <Text color="white" weight="600" size={12} align="center">
               {`MOST POPULAR`}
             </Text>
@@ -143,7 +143,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           <HorizontalSliderGroup>
             <Carousel
               width={SCREEN_WIDTH}
-              height={SCREEN_HEIGHT * 0.25}
+              height={SCREEN_HEIGHT * 0.22}
               data={subscription_carousel}
               horizontal={true}
               scrollEnabled={false}
@@ -165,7 +165,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           </HorizontalSliderGroup>
         </CarouselContainer>
         {/** packages */}
-        <PackagesContainer>
+        <PackagesContainer style={{ paddingHorizontal: 20 }}>
           <PointerContainer>
             {[0, 1, 2].map((item, index) => {
               return (
@@ -176,7 +176,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
               )
             })}
           </PointerContainer>
-          <View style={{ justifyContent: 'center', alignItems: 'center' }}>
+          <PackageItemContainer>
             {_.chunk(packages, 2).map((rowArray, index) => {
               {
                 /** package row */
@@ -190,9 +190,27 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
                 </View>
               )
             })}
-          </View>
+          </PackageItemContainer>
+          <TermsGroup>
+            <PressableText>
+              <TermsText>Recurring billing, cancel any time.</TermsText>
+              <TermsText>
+                {`By tapping the Continue, your payment will be charged to your Google Play account, and your subscription will automatically renew for the same package length at the same price until you cancel in settings in the Google play store. By tapping continue, you agree to our`}
+                <TermsText style={{ textDecorationLine: 'underline' }}>
+                  {' '}
+                  Terms.
+                </TermsText>
+              </TermsText>
+            </PressableText>
+          </TermsGroup>
+          <PressableContinue
+          // onPress={openPaymentSheet}
+          >
+            <Text color="white" font="nats" weight="600" size={22}>
+              Continue
+            </Text>
+          </PressableContinue>
         </PackagesContainer>
-        {/** Terms */}
       </View>
     </Modal>
   )

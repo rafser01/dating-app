@@ -54,7 +54,8 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     useState<boolean>(false)
   const [showHelpModal, setShowHelpModal] = useState<boolean>(false)
   const [showAccountModal, setShowAccountModal] = useState<boolean>(false)
-  const [isSubscriptionVisible, setIsSubscriptionVisible] = useState<boolean>(false)
+  const [isSubscriptionVisible, setIsSubscriptionVisible] =
+    useState<boolean>(false)
   const toCapitalizeFirstLetter = (mode: string): string => {
     const _mode = `${mode}`
     return `${_mode.charAt(0).toUpperCase()}${_mode.slice(1).toLowerCase()}`
@@ -110,7 +111,8 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           </SettingsUserNameContainer>
         </SettingsContainerUserItem>
         {!user?.subscription_id ? (
-          <SubscribeContainer onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
+          <SubscribeContainer
+            onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
             <SubscribeText>Upgrade to premium</SubscribeText>
           </SubscribeContainer>
         ) : null}
@@ -267,7 +269,10 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             setShowPreferencesModal(false)
           }}
         />
-        <Subscription close={() => setIsSubscriptionVisible(false)} isSubscriptionVisible={isSubscriptionVisible} />
+        <Subscription
+          close={() => setIsSubscriptionVisible(false)}
+          isSubscriptionVisible={isSubscriptionVisible}
+        />
       </SettingsContainer>
     </ScrollView>
   )
