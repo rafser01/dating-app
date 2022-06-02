@@ -18,6 +18,7 @@ import {
 import { TConversationResponse } from '../../fetchers/conversations.types'
 import {
   AMPLITUDE_CONVERSATION,
+  AMPLITUDE_INITIATE_NEW_CONVO,
   AMPLITUDE_SEND_MESSAGE,
 } from '../../constants/amplitude'
 import store from '../../store'
@@ -87,18 +88,21 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     if (!channel) {
       return
     }
-    channel.markAsRead()
+
+    await channel.markAsRead()
     // messages
     const listQuery = channel.createPreviousMessageListQuery()
     listQuery.limit = 30
     listQuery.reverse = true
-    listQuery.load((listMessages, error) => {
-      setMessages((messages) => ({
-        ...messages,
-        [channel.url]: listMessages,
-      }))
+
+    const listMessages = await listQuery.load((listMessages, error) => {
       if (error) {
         console.error('Error during fetch messages: ', error)
+      } else {
+        setMessages((messages) => ({
+          ...messages,
+          [channel.url]: listMessages,
+        }))
       }
     })
 
@@ -120,6 +124,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       ...channels,
       [channel.url]: channel,
     }))
+
+    return listMessages
   }
 
   const fetchChannels = async (sendbird: SendBird.SendBirdInstance) => {
@@ -160,6 +166,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       const options = new SendBirdSyncManager.Options()
       options.messageCollectionCapacity = 2000
       options.maxFailedMessageCountPerChannel = 5
+
       try {
         await SendBirdSyncManager.setup(user.id, options)
         console.info('SyncManager set up done')
@@ -218,27 +225,85 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
 
       const params = new sb.UserMessageParams()
       params.message = message
+
       const pendingMessage = channel.sendUserMessage(
         params,
-        (message, error) => {
-          mutatePushNotificationNewMessage({
-            user_id: conversationUser.id,
-          })
-          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SEND_MESSAGE, {
-            mode: conversationUser.match_mode,
-            location: conversationUser.location,
-          })
-          if (messages[channelUrl]?.length == 4) {
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_CONVERSATION, {
-              mode: conversationUser.match_mode,
-              location: conversationUser.location,
+        async (message, error) => {
+          console.log({ message, error })
+
+          if (!error && message) {
+            mutatePushNotificationNewMessage({
+              user_id: conversationUser?.id || 'unknown',
             })
+
+            await Amplitude.logEventWithPropertiesAsync(
+              AMPLITUDE_SEND_MESSAGE,
+              {
+                mode: conversationUser?.match_mode,
+                location: conversationUser?.location,
+              }
+            )
+
+            const messagesForChannel = await fetchMessages(channel)
+
+            if (!messagesForChannel) {
+              console.error("Couldn't fetch new messages")
+              return
+            }
+
+            const messsagesWithUserIds = messagesForChannel.map((message) => {
+              return {
+                // eslint-disable-next-line
+                senderId: (message as any)['_sender'].userId,
+                // eslint-disable-next-line
+                message: (message as any)['message'],
+              }
+            })
+
+            // 2 since first message is system generated
+            if (messsagesWithUserIds?.length == 2) {
+              await Amplitude.logEventWithPropertiesAsync(
+                AMPLITUDE_INITIATE_NEW_CONVO,
+                {
+                  mode: conversationUser?.match_mode,
+                  location: conversationUser?.location,
+                }
+              )
+            }
+            // Calculate number of exchanges
+            else if (messsagesWithUserIds?.length > 4) {
+              let numExchanges = 0
+              let currentUserId = messsagesWithUserIds[0].senderId
+
+              for (const message of messsagesWithUserIds) {
+                if (message.senderId !== currentUserId) {
+                  numExchanges += 1
+                  currentUserId = message.senderId
+
+                  if (numExchanges === 4) {
+                    await Amplitude.logEventWithPropertiesAsync(
+                      AMPLITUDE_CONVERSATION,
+                      {
+                        mode: conversationUser?.match_mode,
+                        location: conversationUser?.location,
+                      }
+                    )
+
+                    break
+                  }
+                }
+              }
+
+              console.log({ numExchanges })
+            }
+            await queryClient.invalidateQueries(['Conversations'])
+          } else {
+            console.error(`Error sending message: ${error}`)
           }
-          fetchMessages(channel)
-          queryClient.invalidateQueries(['Conversations'])
           collection.handleSendMessageResponse(error, message)
         }
       )
+
       await collection.appendMessage(pendingMessage)
       await channel.markAsRead(() => {
         queryClient.invalidateQueries(['Counters'])

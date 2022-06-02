@@ -4,11 +4,12 @@ import ActionSheet from 'react-native-actionsheet'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
-import { useMutation, useQuery, useQueryClient } from 'react-query'
+import { useMutation, useQueryClient } from 'react-query'
+import { useSelector } from 'react-redux'
 
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
-import { updateUserProfile, getMe } from '../../fetchers/users'
-import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
+import { updateUserProfile } from '../../fetchers/users'
+import { TUserUpdateRequest } from '../../fetchers/users.types'
 
 import Margin from '../Margin'
 import { theme } from '../../theme'
@@ -16,10 +17,14 @@ import {
   WorkEducationContainer,
   WorkEducationContainerText,
   IconRightButton,
+  styles,
 } from './WorkEducation.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import RightIcon from '../../assets/icons/right-icon.png'
 import PickerItem from '../PickerItem'
+import { AppDispatch, RootState } from '../../store'
+import { useDispatch } from 'react-redux'
+import { getUserThunk } from '../../store/user'
 
 const EducationModal = () => {
   const queryClient = useQueryClient()
@@ -30,13 +35,14 @@ const EducationModal = () => {
   const [institution, setInstitution] = useState<string | undefined>()
   const [gradYear, setGradYear] = useState<string | undefined>()
 
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
-
+  const { user } = useSelector((state: RootState) => state.auth)
+  const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: () => {
         queryClient.invalidateQueries(['UserProfile', user?.id])
+        dispatch(getUserThunk())
         setShowModal(false)
       },
     }
@@ -65,6 +71,7 @@ const EducationModal = () => {
   }
 
   const onRequestClose = () => {
+    updateEducation()
     setShowModal(false)
   }
 
@@ -172,24 +179,17 @@ const EducationModal = () => {
             alignItems: 'center',
           }}>
           <View>
-            <TextInput
-              placeholder="Institution"
-              value={institution}
-              multiline={true}
-              onChangeText={setInstitution}
-              style={{
-                height: 40,
-                width: SCREEN_WIDTH * 0.9,
-                marginHorizontal: SCREEN_WIDTH * 0.05,
-                backgroundColor: 'white',
-                paddingVertical: 10,
-                paddingHorizontal: 20,
-                borderRadius: 20,
-                color: 'black',
-                fontSize: 16,
-                marginVertical: 20,
-              }}
-            />
+            <View style={styles.educationGroup}>
+              <TextInput
+                placeholder="Institution"
+                value={institution}
+                onChangeText={setInstitution}
+                style={{
+                  fontSize: 16,
+                  color: 'black',
+                }}
+              />
+            </View>
             <Pressable
               onPress={onShowPicker}
               style={{

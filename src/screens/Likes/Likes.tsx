@@ -4,11 +4,7 @@ import { ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useMutation, useQuery } from 'react-query'
 
-import {
-  updateUserProfile,
-  getMe,
-  getUserInterested,
-} from '../../fetchers/users'
+import { updateUserProfile, getUserInterested } from '../../fetchers/users'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import HeartIcon from '../../assets/icons/heart_primary.png'
@@ -25,12 +21,14 @@ import {
   UpgradeButtonText,
   UpgradeModalText,
 } from './Likes.styled'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const [showUpgradeModal, setUpgradeModal] = useState<boolean>(true)
 
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { user } = useSelector((state: RootState) => state.auth)
   const { data: interestedUsersData } = useQuery<TUser[], Error>(
     ['UserInterested', user?.id],
     () => getUserInterested()
@@ -41,7 +39,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     {
       onSuccess: (response: TUser) => {
         if (response?.tutorial_watched) {
-          // console.log(response?.tutorial_watched) //debug updating this value on server side
           setShowTutorialModal(false)
         }
       },

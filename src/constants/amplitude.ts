@@ -153,3 +153,8 @@ export const AMPLITUDE_IS_WITHIN_25MILES = 'Is Within 25 Miles To DC'
 /*
 profile_miles_away
 */
+export const AMPLITUDE_DELETE_USER = 'Delete user'
+/*
+Delete user profile
+*/
+export const AMPLITUDE_INITIATE_NEW_CONVO = 'Initiate New Conversation'
