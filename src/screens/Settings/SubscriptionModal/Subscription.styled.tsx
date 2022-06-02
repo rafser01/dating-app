@@ -75,8 +75,37 @@ export const CarouselCloseView = styled.View`
     width: ${scale(50)}px;
 `
 export const CarouselImage = styled.Image`
-width: ${scale(60)}px;
-height: ${scale(60)}px;
+    width: ${scale(60)}px;
+    height: ${scale(60)}px;
+`;
+export const PackageIconContainer = styled.View`
+    align-self: center;
+    padding: ${scale(10)}px;
+`
+
+export const PackagePressable = styled.TouchableOpacity`
+    width: ${scale(SCREEN_WIDTH * 0.42)}px
+    margin: ${scale(10)}px;
+    height: ${scale(SCREEN_WIDTH * 0.38)}px;
+    border-radius: ${scale(10)}px;
+    background-color: white;
+    justify-content: center;
+    align-items: center;
+    border-color: ${(props) => props.selected === props.index ? '#842BD7' : 'white'};
+    border-width: 2px;
+`
+export const PackageIcon = styled.Image`
+    width: ${scale(40)}px;
+    height: ${scale(40)}px;
+`;
+export const MostPopularView = styled.View`
+    background-color: #4A95F2;
+    top: -${SCREEN_WIDTH * 0.05}px;
+    padding-horizontal: ${scale(10)}px;
+    padding-vertical:${scale(2)}px;
+    border-radius: ${scale(10)}px;
+    margin-top: ${scale(10)}px;
+    position: absolute;
 `;
 
 export const styles = StyleSheet.create({
