@@ -33,7 +33,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     {
       onSuccess: (response: TUser) => {
         if (response?.tutorial_watched) {
-          // console.log(response?.tutorial_watched) //debug updating this value on server side
           setShowTutorialModal(false)
         }
       },

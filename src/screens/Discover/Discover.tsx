@@ -209,8 +209,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         if (userRecommendation) {
           dispatch(getUserThunk())
           dispatch(getConversationsThunk())
+
           if (response.liked) {
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, {
+            await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, {
               location: userRecommendation.location,
               mode: userRecommendation.match_mode,
               preference_age_range_low: userRecommendation.preferences?.min_age,
@@ -219,7 +220,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               preference_distance: userRecommendation.preferences?.max_distance,
             })
           } else {
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DISLIKE, {
+            await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DISLIKE, {
               location: userRecommendation.location,
               preference_age_range_low: null,
               preference_age_range_high: null,
@@ -227,6 +228,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               mode: userRecommendation.match_mode,
             })
           }
+
           if (currentCandidate + 1 < recommendations.length) {
             await animatedNextProfile()
             setTimeout(async () => {
@@ -237,6 +239,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             refetchUserRecommendations()
           }
         }
+
         if (response.matched_user) {
           queryClient.invalidateQueries(['Matches'])
           navigation.navigate('ITS_A_MATCH_SCREEN', {
