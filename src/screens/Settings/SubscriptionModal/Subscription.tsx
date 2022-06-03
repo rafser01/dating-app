@@ -24,11 +24,7 @@ import {
   CarouselItemGroup,
   HorizontalSliderGroup,
   ModalheaderText,
-  MostPopularView,
-  PackageIcon,
-  PackageIconContainer,
   PackageItemContainer,
-  PackagePressable,
   PackagesContainer,
   Pointer,
   PointerContainer,
@@ -41,6 +37,7 @@ import {
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import { getSubscriptionPackages } from './Subscription.api'
 import { Text } from '../../../components'
+import { Package } from './components/Package'
 
 export const Subscription: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
@@ -58,65 +55,6 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
     }
   )
 
-  function renderPackage(item: SubscriptionProduct, index: number) {
-    const monthText =
-      item.months > 6
-        ? 'Lifetime'
-        : item.months > 1
-        ? item.months + ' months'
-        : '1 month'
-    const price =
-      item.months > 6
-        ? `$${item.price}`
-        : item.months > 1
-        ? `$${item.price}/ months`
-        : `$${item.price}/ month`
-    let imageSource
-    switch (index) {
-      case 3:
-        imageSource = require('../../../assets/icons/package4.png')
-        break
-      case 2:
-        imageSource = require('../../../assets/icons/package3.png')
-        break
-      case 1:
-        imageSource = require('../../../assets/icons/package2.png')
-        break
-      default:
-        imageSource = require('../../../assets/icons/package1.png')
-    }
-    return (
-      <PackagePressable
-        key={index}
-        selected={selected}
-        index={index}
-        onPress={() => {
-          setSelected(index)
-        }}>
-        <PackageIconContainer>
-          <PackageIcon source={imageSource} resizeMode="contain" />
-        </PackageIconContainer>
-        <Text color="gray" weight="600" size={14} align="center">
-          {`${monthText}`}
-        </Text>
-        <Text
-          style={{ paddingBottom: 20 }}
-          color="gray"
-          weight="600"
-          size={14}
-          align="center">
-          {price}
-        </Text>
-        {index == 0 ? (
-          <MostPopularView>
-            <Text color="white" weight="600" size={12} align="center">
-              {`MOST POPULAR`}
-            </Text>
-          </MostPopularView>
-        ) : null}
-      </PackagePressable>
-    )
-  }
   let i = 0
   return (
     <Modal
@@ -165,7 +103,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           </HorizontalSliderGroup>
         </CarouselContainer>
         {/** packages */}
-        <PackagesContainer style={{ paddingHorizontal: 20 }}>
+        <PackagesContainer>
           <PointerContainer>
             {[0, 1, 2].map((item, index) => {
               return (
@@ -185,7 +123,15 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
                 <View key={index} style={{ flexDirection: 'row' }}>
                   {rowArray.map((item) => {
                     i++
-                    return renderPackage(item, i - 1)
+                    return (
+                      <Package
+                        key={i}
+                        item={item}
+                        index={i - 1}
+                        selected={selected}
+                        setSelected={setSelected}
+                      />
+                    )
                   })}
                 </View>
               )

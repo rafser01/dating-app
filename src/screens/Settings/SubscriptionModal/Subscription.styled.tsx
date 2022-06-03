@@ -64,6 +64,7 @@ export const ModalheaderText = styled(Text)`
 `
 export const PackagesContainer = styled.View`
   background-color: #f7f7f7;
+  padding-horizontal: ${scale(20)}px;
   /* height: ${scale(100)}px; */
 `
 

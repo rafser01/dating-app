@@ -7,3 +7,9 @@ export interface SubscriptionProduct {
   months: number
   price: number
 }
+export interface PackageProps {
+  item: SubscriptionProduct
+  index: number
+  selected: number
+  setSelected: (v: number) => void
+}
