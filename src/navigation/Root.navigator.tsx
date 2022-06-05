@@ -88,11 +88,6 @@ const RootStack = () => {
       notificationListener.current =
         Notifications.addNotificationReceivedListener(() => {
           dispatch(getConversationsThunk())
-          // showMessage({
-          //   message: event.request.content.title || '',
-          //   description: event.request.content.body || '',
-          //   type: 'success',
-          // })
         })
 
       // This listener is fired whenever a user taps on or interacts with a notification (works when app is foregrounded, backgrounded, or killed)
@@ -100,11 +95,25 @@ const RootStack = () => {
         Notifications.addNotificationResponseReceivedListener(
           (event: Notifications.NotificationResponse) => {
             dispatch(getConversationsThunk())
-            console.log(event)
-            navigate(
-              'PRIMARY_NAVIGATOR' as never,
-              { screen: 'MATCHES_NAVIGATOR' } as never
-            )
+            if (event?.notification?.request?.content?.body) {
+              const message: string =
+                event?.notification?.request?.content?.body
+              switch (true) {
+                case message.includes('just liked you'):
+                  navigate(
+                    'PRIMARY_NAVIGATOR' as never,
+                    { screen: 'LIKES_NAVIGATOR' } as never
+                  )
+                  break
+                case message.includes('a new match') ||
+                  message.includes('a new message'):
+                  navigate(
+                    'PRIMARY_NAVIGATOR' as never,
+                    { screen: 'MATCHES_NAVIGATOR' } as never
+                  )
+                  break
+              }
+            }
           }
         )
     }
