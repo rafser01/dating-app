@@ -157,3 +157,4 @@ export const AMPLITUDE_DELETE_USER = 'Delete user'
 /*
 Delete user profile
 */
+export const AMPLITUDE_INITIATE_NEW_CONVO = 'Initiate New Conversation'

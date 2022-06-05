@@ -66,7 +66,7 @@ import { useRouteContext } from '../../contexts/route'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
-import { setUser } from '../../store/user'
+import { getUserThunk, setUser } from '../../store/user'
 import { getConversationsThunk, setChannelIds } from '../../store/matches'
 import { useSendbirdContext } from '../../contexts/senbird'
 
@@ -207,8 +207,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
         if (userRecommendation) {
+          dispatch(getUserThunk())
+          dispatch(getConversationsThunk())
+
           if (response.liked) {
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, {
+            await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, {
               location: userRecommendation.location,
               mode: userRecommendation.match_mode,
               preference_age_range_low: userRecommendation.preferences?.min_age,
@@ -217,7 +220,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               preference_distance: userRecommendation.preferences?.max_distance,
             })
           } else {
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DISLIKE, {
+            await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DISLIKE, {
               location: userRecommendation.location,
               preference_age_range_low: null,
               preference_age_range_high: null,
@@ -225,6 +228,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               mode: userRecommendation.match_mode,
             })
           }
+
           if (currentCandidate + 1 < recommendations.length) {
             await animatedNextProfile()
             setTimeout(async () => {
@@ -235,6 +239,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             refetchUserRecommendations()
           }
         }
+
         if (response.matched_user) {
           queryClient.invalidateQueries(['Matches'])
           navigation.navigate('ITS_A_MATCH_SCREEN', {
@@ -256,6 +261,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
     {
       onSuccess: async (response: TReportOrUnmatchUserResponse) => {
+        dispatch(getConversationsThunk())
         if (!response?.unmatched && response?.reported) {
           queryClient.invalidateQueries(['Conversations'])
           Alert.alert('Submitted', 'Account successfully reported')
@@ -269,6 +275,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: (response: TUser) => {
         if (response.tutorial_watched) {
+          dispatch(getUserThunk())
           setShowTutorialModal(false)
         }
       },
