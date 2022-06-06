@@ -5,9 +5,7 @@ import {
   UploadImageRequiredMessage,
 } from './UploadImage.styled'
 import { useEffect } from 'react'
-import { Platform } from 'react-native'
 import { View } from 'react-native'
-import { PermissionHandler } from '../../utils/permission-handler'
 import { useMemo } from 'react'
 import { UploadImageType } from '../../types/upload-image'
 import ImageCard from '../ImageCard/ImageCard'
@@ -15,6 +13,7 @@ import {
   PHOTOS_QUANTITY,
   REQUIRED_PHOTOS_QUANTITY,
 } from '../../constants/photo'
+import { requestMediaLibraryPermission } from '.'
 
 const UploadImage = ({
   qty = PHOTOS_QUANTITY,
@@ -29,18 +28,8 @@ const UploadImage = ({
 }: UploadImageProps) => {
   const imagesRender = useMemo(() => [...Array(qty).keys()], [qty])
 
-  const requestPermission = async () => {
-    if (Platform.OS !== 'web') {
-      const granted =
-        await PermissionHandler.requestMediaLibraryPermissionsAsync()
-      if (!granted) {
-        alert('Sorry, we need camera roll permissions to make this work!')
-      }
-    }
-  }
-
   useEffect(() => {
-    requestPermission()
+    requestMediaLibraryPermission()
   }, [])
 
   const handlePickImage = (image: UploadImageType) => {
