@@ -59,7 +59,9 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     (phone: string) => createOTP(phone),
     {
       onSuccess: (response: TCreateOTPResponse) => {
-        console.log('OTP', response.otp)
+        if (process.env.NODE_ENV !== 'production') {
+          console.log('OTP', response.otp)
+        }
         navigation.navigate('SIGN_UP_OTP_SCREEN', {
           phone,
           requestId: response.request_id,

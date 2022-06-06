@@ -15,10 +15,10 @@ import {
 } from './ImageCard.styled'
 import Loader from '../Loader'
 
-import { PermissionHandler } from '../../utils/permission-handler'
 import Image from '../Image'
 import { ActionSheetCustom } from 'react-native-actionsheet'
 import { View } from 'react-native'
+import { requestMediaLibraryPermission } from '../UploadImage'
 
 const ImageCard = ({
   order,
@@ -33,96 +33,56 @@ const ImageCard = ({
   const theme = useTheme()
   const exists = !!image
   const [loadingPickImage, setLoadingPickImage] = useState<boolean>(false)
+  const [shouldOpenImagePicker, setShouldOpenImagePicker] =
+    useState<boolean>(false)
 
   const handlePickImage = async () => {
-    const granted =
-      await PermissionHandler.requestMediaLibraryPermissionsAsync()
-    if (granted) {
+    const areMediaLibraryPermissionsGranted =
+      await requestMediaLibraryPermission()
+
+    setShouldOpenImagePicker(false)
+
+    if (areMediaLibraryPermissionsGranted) {
       const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.All,
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
         allowsEditing: true,
         quality: 0.2,
       })
+
       if (!result.cancelled && onImagePick) {
-        const visibleImages = userImages?.filter((img) => img?.visible === true)
-        const lastVisibleImage = visibleImages && visibleImages.pop()
-        if (lastVisibleImage) {
-          if (order - lastVisibleImage?.order_index > 1) {
-            setLoadingPickImage(true)
-            if (!image) {
-              await onImagePick({
-                id: String(order),
-                uri: result.uri,
-                orderIndex: lastVisibleImage?.order_index + 1,
-                visible: true,
-              })
-            } else {
-              await onImagePick({
-                id: String(order),
-                uri: result.uri,
-                orderIndex: image?.orderIndex - 1,
-                visible: true,
-              })
-            }
-          } else {
-            setLoadingPickImage(true)
-            if (!image) {
-              const prevImage = userImages && userImages[order - 1]
-              if (!prevImage?.visible) {
-                await onImagePick({
-                  id: String(order),
-                  uri: result.uri,
-                  orderIndex: order - 1,
-                  visible: true,
-                })
-              } else {
-                await onImagePick({
-                  id: String(order),
-                  uri: result.uri,
-                  orderIndex: order,
-                  visible: true,
-                })
-              }
-            } else {
-              await onImagePick({
-                id: String(order),
-                uri: result.uri,
-                orderIndex: image?.orderIndex,
-                visible: true,
-              })
-            }
-          }
-        } else {
-          setLoadingPickImage(true)
-          await onImagePick({
-            id: String(order),
-            uri: result.uri,
-            orderIndex: order,
-            visible: true,
-          })
-        }
+        setLoadingPickImage(true)
+        await onImagePick({
+          id: String(order),
+          uri: result.uri,
+          orderIndex: order,
+          visible: true,
+        })
       }
+    } else {
+      console.warn('Image permissions not granted')
     }
   }
 
   useEffect(() => {
-    if (exists) {
-      setLoadingPickImage(false)
+    if (shouldOpenImagePicker) {
+      handlePickImage()
     }
-  }, [exists])
+  }, [shouldOpenImagePicker])
 
   useEffect(() => {
-    if (loadingCompleted) {
+    if (loadingCompleted || exists) {
       setLoadingPickImage(false)
     }
-  }, [loadingCompleted])
+  }, [loadingCompleted, exists])
 
   const handleRemoveImage = async () => {
-    if (image && image?.orderIndex < 3) {
-      setAlertImagesRequirement && setAlertImagesRequirement(true)
-      showActionSheet()
-    } else {
-      onImageRemove && image && onImageRemove(image)
+    if (image) {
+      if (userImages.length < 4) {
+        setAlertImagesRequirement && setAlertImagesRequirement(true)
+        showActionSheet()
+      } else {
+        onImageRemove && image && onImageRemove(image)
+      }
     }
   }
 
@@ -204,14 +164,10 @@ const ImageCard = ({
             cancelButtonIndex={1}
             tintColor="#000"
             onPress={(index) => {
+              setAlertImagesRequirement && setAlertImagesRequirement(false)
+              // If update ...
               if (index === 0) {
-                setAlertImagesRequirement && setAlertImagesRequirement(false)
-                onImageRemove && image && onImageRemove(image)
-                handlePickImage()
-                setLoadingPickImage(false)
-              } else {
-                setAlertImagesRequirement && setAlertImagesRequirement(false)
-                return
+                setShouldOpenImagePicker(true)
               }
             }}
           />
