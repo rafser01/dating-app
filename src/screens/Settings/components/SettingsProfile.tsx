@@ -1,15 +1,13 @@
 import React from 'react'
 import { ScrollView } from 'react-native-gesture-handler'
 import DiscoverProfile from '../../../components/DiscoverProfile'
-import { useQuery } from 'react-query'
-
-import { getMe } from '../../../fetchers/users'
-import { TUser } from '../../../fetchers/users.types'
 
 import { ProfileContainer } from '../../Profile/Profile.styled'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../../store'
 
 const SettingsProfile = () => {
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { user } = useSelector((state: RootState) => state.auth)
   return (
     <ProfileContainer>
       <ScrollView>

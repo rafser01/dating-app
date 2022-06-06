@@ -42,6 +42,7 @@ import Image from '../../components/Image'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouteContext } from '../../contexts/route'
 import { getVersion } from '../../utils/version'
+import { Subscription } from './SubscriptionModal'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
@@ -53,7 +54,8 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     useState<boolean>(false)
   const [showHelpModal, setShowHelpModal] = useState<boolean>(false)
   const [showAccountModal, setShowAccountModal] = useState<boolean>(false)
-
+  const [isSubscriptionVisible, setIsSubscriptionVisible] =
+    useState<boolean>(false)
   const toCapitalizeFirstLetter = (mode: string): string => {
     const _mode = `${mode}`
     return `${_mode.charAt(0).toUpperCase()}${_mode.slice(1).toLowerCase()}`
@@ -109,7 +111,8 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           </SettingsUserNameContainer>
         </SettingsContainerUserItem>
         {!user?.subscription_id ? (
-          <SubscribeContainer>
+          <SubscribeContainer
+            onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
             <SubscribeText>Upgrade to premium</SubscribeText>
           </SubscribeContainer>
         ) : null}
@@ -265,6 +268,10 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           onRequestClose={() => {
             setShowPreferencesModal(false)
           }}
+        />
+        <Subscription
+          close={() => setIsSubscriptionVisible(false)}
+          isSubscriptionVisible={isSubscriptionVisible}
         />
       </SettingsContainer>
     </ScrollView>

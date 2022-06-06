@@ -8,7 +8,9 @@ import { ChatContainer } from './Chat.styled'
 
 import { TConversation } from '../../fetchers/conversations.types'
 import { useSelector } from 'react-redux'
-import { RootState } from '../../store'
+import { AppDispatch, RootState } from '../../store'
+import { useDispatch } from 'react-redux'
+import { getConversationsThunk } from '../../store/matches'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const ChatScreen = ({ route }: any) => {
@@ -20,14 +22,17 @@ const ChatScreen = ({ route }: any) => {
     useSendbirdContext()
   const [previousMessages, setPreviousMessages] = useState<IMessage[]>([])
 
+  const dispatch = useDispatch<AppDispatch>()
+
   useEffect(() => {
     const channel = channels[conversation.channel_url]
     if (channel) {
       fetchMessages(channel)
     }
-  }, [conversation?.channel_url])
+  }, [conversation?.channel_url, conversation])
 
   useEffect(() => {
+    dispatch(getConversationsThunk())
     if (user) {
       setUser(user)
     }
