@@ -118,7 +118,7 @@ const ImageCard = ({
   }, [loadingCompleted])
 
   const handleRemoveImage = async () => {
-    if (image && image?.orderIndex < 3) {
+    if (image) {
       setAlertImagesRequirement && setAlertImagesRequirement(true)
       showActionSheet()
     } else {
