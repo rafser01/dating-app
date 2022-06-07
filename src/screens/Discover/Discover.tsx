@@ -11,7 +11,8 @@ import { ScrollView } from 'react-native-gesture-handler'
 import ActionSheet from 'react-native-actionsheet'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
-
+import { storage } from '../../utils/storage'
+import { OUT_OF_LIKES_SCREEN } from '../../constants/storage'
 import { calculateMilesAway } from '../../utils/miles-away'
 import {
   getUserRecommendations,
@@ -30,7 +31,7 @@ import {
 
 import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
-
+import { UpgradePrompt } from '../../components/UpgradePrompt'
 import {
   DiscoverContainer,
   DiscoverDislikeContainer,
@@ -40,6 +41,7 @@ import {
   DiscoverProfileContainer,
   ReportIcon,
   DiscoverLoader,
+  UpgradeModalContainer,
 } from './Discover.styled'
 
 import DiscoverEmptyState from './components/DiscoverEmptyState'
@@ -61,6 +63,7 @@ import {
   AMPLITUDE_LIKE,
   AMPLITUDE_DISLIKE,
 } from '../../constants/amplitude'
+import { Subscription } from '../Settings/SubscriptionModal'
 import Loader from '../../components/Loader'
 import { useRouteContext } from '../../contexts/route'
 import { useSelector } from 'react-redux'
@@ -76,6 +79,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { openEmailSettings, openLikes, setOpenLikes } = useRouteContext()
   const queryClient = useQueryClient()
 
+  const [likeLimit, setLikeLimit] = useState<string | null>('')
+  const [isSubscriptionVisible, setIsSubscriptionVisible] =
+    useState<boolean>(false)
   const [scrolled, setScrolled] = useState<boolean>(false)
   const [scrollDown, setScrollDown] = useState<boolean>(false)
   const [transformBtn] = useState(new Animated.Value(0))
@@ -209,8 +215,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         if (userRecommendation) {
           dispatch(getUserThunk())
           dispatch(getConversationsThunk())
+
           if (response.liked) {
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, {
+            await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, {
               location: userRecommendation.location,
               mode: userRecommendation.match_mode,
               preference_age_range_low: userRecommendation.preferences?.min_age,
@@ -219,7 +226,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               preference_distance: userRecommendation.preferences?.max_distance,
             })
           } else {
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DISLIKE, {
+            await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DISLIKE, {
               location: userRecommendation.location,
               preference_age_range_low: null,
               preference_age_range_high: null,
@@ -227,6 +234,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               mode: userRecommendation.match_mode,
             })
           }
+
           if (currentCandidate + 1 < recommendations.length) {
             await animatedNextProfile()
             setTimeout(async () => {
@@ -237,6 +245,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             refetchUserRecommendations()
           }
         }
+
         if (response.matched_user) {
           queryClient.invalidateQueries(['Matches'])
           navigation.navigate('ITS_A_MATCH_SCREEN', {
@@ -246,8 +255,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
+      onError: async (err: any) => {
         if (err.response.data?.msg === 'Out of likes') {
+          await storage.setString(OUT_OF_LIKES_SCREEN, err.response.data?.msg)
           navigation.navigate('OUT_OF_LIKES_SCREEN')
         }
       },
@@ -322,7 +332,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     setScrollDown(!!scrollDown)
   }
 
-  useEffect(() => {
+  useEffect(async () => {
+    const likesLimit = await storage.getString('OUT_OF_LIKES_SCREEN')
+    setLikeLimit(likesLimit)
     async function updateLocation() {
       const permission = await PermissionHandler.requestLocationPermission()
       setIsLocationEnabled(permission)
@@ -382,6 +394,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     actionSheet.current.show()
   }
 
+  const OnPressLikeHandler = () => {
+    if (likeLimit !== null) return
+    setIsLike(true), handleLike()
+  }
+
   return (
     <DiscoverContainer>
       <DiscoverHeader
@@ -400,6 +417,16 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           </View>
         }
       />
+      {likeLimit ? (
+        <UpgradeModalContainer>
+          <UpgradePrompt
+            promptText="No more likes today. Upgrade to send 3x as many likes per day."
+            onPressUpgrade={() =>
+              setIsSubscriptionVisible(!isSubscriptionVisible)
+            }
+          />
+        </UpgradeModalContainer>
+      ) : null}
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -462,9 +489,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 ]}>
                 <DiscoverProfile
                   user={userRecommendation}
-                  onPressLike={() => {
-                    setIsLike(true), handleLike()
-                  }}
+                  onPressLike={OnPressLikeHandler}
                 />
               </Animated.View>
               <Animated.View
@@ -556,6 +581,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               imageSize={25}
               shadowBackground
               onPress={() => {
+                if (likeLimit !== null) return
                 setIsLike(false)
                 handleDislike()
               }}
@@ -581,6 +607,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             handleReportUser()
           }
         }}
+      />
+      <Subscription
+        close={() => setIsSubscriptionVisible(false)}
+        isSubscriptionVisible={isSubscriptionVisible}
       />
     </DiscoverContainer>
   )

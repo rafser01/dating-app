@@ -1,47 +1,58 @@
-import { View, Image, TouchableOpacity } from 'react-native'
-import styled from 'styled-components'
+import { View, Image } from 'react-native'
+import styled from 'styled-components/native'
 import { SCREEN_HEIGHT } from '../../constants/layout'
 import Text from '../Text'
+import { BlurView } from 'expo-blur'
 
-export const LikeCardContainer = styled(TouchableOpacity)`
-  margin: 2% 0;
+export const LikeCardContainer = styled.TouchableOpacity`
   width: 48%;
-  height: ${SCREEN_HEIGHT * 0.32}px;
-`
-
-export const LikeCardNameContainer = styled(View)`
+  height: ${SCREEN_HEIGHT * 0.4}px;
+  margin-right: 10px;
   border: 1px solid ${({ theme }) => theme.colors.divider};
+  border-radius: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+`
+export const LikeCardDivider = styled.View`
+  height: 1px;
+  border: 1px solid ${({ theme }) => theme.colors.divider};
+`
+export const LikeCardNameContainer = styled.View`
   justify-content: center;
-  height: 25%;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
+`
+export const LikeComment = styled(Text)`
+  margin-left: 10px;
+  font-size: 14px;
+  font-style: italic;
+  color: gray;
+  padding-vertical: 10px;
 `
 export const LikeCardName = styled(Text)`
   margin-left: 10px;
   font-size: 18px;
+  padding-vertical: 10px;
 `
+
 export const LikeCardImageContainer = styled(View)<{ haveImage: boolean }>`
-  height: 75%;
+  height: ${SCREEN_HEIGHT * 0.29}px;
   justify-content: center;
   align-items: center;
-  ${({ haveImage, theme }) =>
-    !haveImage &&
-    `
-  border: 1px solid ${theme.colors.divider};
-  border-bottom-left-radius: 10px;
-  border-bottom-right-radius: 10px;
-  `}
 `
 
 export const LikeCardImage = styled(Image)`
-  resize-mode: cover;
-  height: 100%;
-  width: 100%;
+  resize - mode: cover;
 
-  border-bottom-left-radius: 10px;
-  border-bottom-right-radius: 10px;
 `
 
 export const LikeCardLoader = styled(View)`
+  position: absolute;
+`
+
+export const PhotoBlurContainer = styled(BlurView).attrs(() => ({
+  intensity: 90,
+  BlurTint: 'dark',
+  borderRadius: 8,
+  overflow: 'hidden',
+}))`
   position: absolute;
 `

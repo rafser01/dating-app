@@ -87,5 +87,5 @@ export const MembershipDetailText = styled.Text`
   color: #000000;
   padding-bottom: 10px;
   padding-top: 10px;
-  font-weight: 500px;
+  font-weight: 500;
 `
