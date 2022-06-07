@@ -9,6 +9,8 @@ import { storage } from '../utils/storage'
 import * as Linking from 'expo-linking'
 import * as Notifications from 'expo-notifications'
 import { useDispatch, useSelector } from 'react-redux'
+import { useQueryClient } from 'react-query'
+
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
@@ -39,6 +41,7 @@ const RootStack = () => {
   const { conversations } = useSelector((state: RootState) => state.matches)
   const notificationListener = useRef<unknown>()
   const responseListener = useRef<unknown>()
+  const queryClient = useQueryClient()
 
   const {
     channels,
@@ -87,6 +90,7 @@ const RootStack = () => {
       // This listener is fired whenever a notification is received while the app is foregrounded
       notificationListener.current =
         Notifications.addNotificationReceivedListener(() => {
+          queryClient.invalidateQueries(['Counters'])
           dispatch(getConversationsThunk())
         })
 
@@ -94,6 +98,7 @@ const RootStack = () => {
       responseListener.current =
         Notifications.addNotificationResponseReceivedListener(
           (event: Notifications.NotificationResponse) => {
+            queryClient.invalidateQueries('Counters')
             dispatch(getConversationsThunk())
             if (event?.notification?.request?.content?.body) {
               const message: string =
