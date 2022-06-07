@@ -44,7 +44,7 @@ const ItemCountContainer = styled.View`
   position: relative;
   margin-left: -5px;
   bottom: ${SCREEN_HEIGHT * 0.01}px;
-  background-color: #842bd7;
+  background-color: #6a41ed;
 `
 
 const Item = styled.View`

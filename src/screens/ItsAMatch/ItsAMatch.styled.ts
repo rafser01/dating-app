@@ -13,7 +13,7 @@ export const ItsAMatchContainer = styled.View`
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #842bd7;
+  background-color: #6a41ed;
   padding-bottom: ${SCREEN_HEIGHT * 0.1}px;
 `
 export const ItsAMatchTitle = styled(Text).attrs(() => ({
