@@ -25,6 +25,9 @@ import {
   AccountModalLogOut,
   AccountModalRemoveContainer,
   ActivityIndicator,
+  MembershipText,
+  MembershipWrapper,
+  MembershipDetailText,
 } from './AccountModal.styled'
 import DeleteAccountModal from '../DeleteAccountModal'
 import { useRouteContext } from '../../contexts/route'
@@ -272,6 +275,18 @@ const AccountModal = ({
                 </List.Accordion>
               </List.Section>
             </AccountModalBody>
+            <MembershipWrapper onPress={() => alert('In Progress')}>
+              <MembershipText>Membership</MembershipText>
+              <Divider />
+              <MembershipDetailText>
+                Manage my subscription
+              </MembershipDetailText>
+
+              <MembershipText>
+                1 Month Gather Membership. Subscription{'\n'} ends on May 30,
+                2022.
+              </MembershipText>
+            </MembershipWrapper>
 
             <AccountModalLogOut style={{ marginTop: SCREEN_HEIGHT * 0.1 }}>
               <Divider />
