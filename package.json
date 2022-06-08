@@ -1,9 +1,8 @@
 {
-  "main": "node_modules/expo/AppEntry.js",
   "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "start": "expo start --dev-client",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web",
     "eject": "expo eject",
     "test": "jest --passWithNoTests",
@@ -124,5 +123,7 @@
   },
   "jest": {
     "preset": "jest-expo"
-  }
+  },
+  "name": "gather-app",
+  "version": "1.0.0"
 }
