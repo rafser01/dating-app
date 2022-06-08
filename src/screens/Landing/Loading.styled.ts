@@ -11,7 +11,7 @@ export const LandingContainer = styled(View)`
 
 export const LandingSafeArea = styled(SafeAreaView)`
   flex: 1;
-  background-color: #842bd7;
+  background-color: #6a41ed;
 `
 
 export const LandingLogoContainer = styled(View)`

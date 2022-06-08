@@ -29,7 +29,7 @@ export const SignUpWaitListTitle = styled.Text`
 `
 export const SignUpWaitListNumber = styled.Text`
   font-size: ${() => (IS_BIG_SCREEN ? 54 : 44)}px;
-  color: #842bd7;
+  color: #6a41ed;
   font-weight: 700;
 `
 export const SignUpWaitListButton = styled.TouchableOpacity`

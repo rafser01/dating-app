@@ -83,6 +83,7 @@ const RootStack = () => {
     }
     dispatch(setUser(user))
   }, [user])
+
   useEffect(() => {
     const init = async () => {
       const token = await registerForPushNotificationsAsync()
@@ -138,6 +139,7 @@ const RootStack = () => {
     }
     dispatch(setUser(user))
   }, [user])
+
   useEffect(() => {
     const setTokenLocal = async () => {
       const token = await storage.getString('TOKEN')
@@ -182,6 +184,7 @@ const RootStack = () => {
       }
     }
   }, [isLoggedIn])
+
   return (
     <Stack.Navigator
       initialRouteName="AUTH_NAVIGATOR"
