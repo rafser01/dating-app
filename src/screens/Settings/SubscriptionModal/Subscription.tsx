@@ -1,10 +1,11 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Modal from 'react-native-modal'
 import { IconButton } from 'react-native-paper'
 import { Platform, View } from 'react-native'
 import _ from 'lodash'
 import { useQuery } from 'react-query'
 // import {connectAsync, disconnectAsync, setPurchaseListener, getProductsAsync} from 'expo-in-app-purchases'
+import { initConnection, getProducts, endConnection } from 'react-native-iap'
 
 import { subscription_carousel } from '../../../constants/subscription'
 import {
@@ -44,7 +45,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
 }) => {
   const [selectedCarousel] = useState<number>(0)
   const [selected, setSelected] = useState<number>(0)
-
+  const [rniapInitialized] = useState<boolean>(false)
   // TODO: Here i have initialized hard coded data due to api has empty data. Once api will populate data, initial data  should be empty array
   const { data: packages, isLoading: isProductsLoading } = useQuery<
     SubscriptionProduct[],
@@ -59,6 +60,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
 
   console.log('packages ', packages)
 
+  // TODO: cleanup once subscription feature completed
   // useEffect(() => {
   //   try {
   //     connectAsync().then(  response => {
@@ -83,6 +85,35 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   //     // disconnectAsync()
   //   }
   // }, [])
+
+  const __init__ = async () => {
+    initConnection()
+      .then(async (response) => {
+        console.log('response ', response)
+        try {
+          const products = await getProducts(
+            Platform.select({
+              ios: ['com.bauhauslabs.koin.Premium1'],
+            }) as string[]
+          )
+          console.log('products ', products)
+        } catch (error) {
+          console.warn('Error in procuts fetch ', error)
+        }
+      })
+      .catch((error) => {
+        console.warn('Error in iap connection ', error)
+      })
+  }
+  useEffect(() => {
+    if (!rniapInitialized) {
+      __init__()
+    }
+
+    return () => {
+      endConnection()
+    }
+  }, [])
 
   let i = 0
   return (
