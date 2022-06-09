@@ -15,15 +15,15 @@ export const Package: React.FC<PackageProps> = ({
   setSelected,
 }) => {
   const monthText =
-    item.months > 6
+    item.duration == -1
       ? 'Lifetime'
-      : item.months > 1
-      ? item.months + ' months'
+      : item.duration > 1
+      ? item.duration + ' months'
       : '1 month'
   const price =
-    item.months > 6
+    item.duration > 6
       ? `$${item.price}`
-      : item.months > 1
+      : item.duration > 1
       ? `$${item.price}/ months`
       : `$${item.price}/ month`
   let imageSource

@@ -4,8 +4,11 @@ export interface SubscriptionModalProps {
 }
 export interface SubscriptionProduct {
   id: string
-  months: number
+  duration: number
   price: number
+  order: number
+  platform: string
+  product_id: string
 }
 export interface PackageProps {
   item: SubscriptionProduct

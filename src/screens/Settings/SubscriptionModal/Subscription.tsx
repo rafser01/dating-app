@@ -1,15 +1,12 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import Modal from 'react-native-modal'
 import { IconButton } from 'react-native-paper'
 import { Platform, View } from 'react-native'
 import _ from 'lodash'
 import { useQuery } from 'react-query'
-import * as InAppPurchases from 'expo-in-app-purchases'
+// import {connectAsync, disconnectAsync, setPurchaseListener, getProductsAsync} from 'expo-in-app-purchases'
 
-import {
-  PACKAGE_INITIAL_DATA,
-  subscription_carousel,
-} from '../../../constants/subscription'
+import { subscription_carousel } from '../../../constants/subscription'
 import {
   SubscriptionModalProps,
   SubscriptionProduct,
@@ -39,6 +36,7 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import { getSubscriptionPackages } from './Subscription.api'
 import { Text } from '../../../components'
 import { Package } from './components/Package'
+import { ActivityIndicator } from '../../../components/AccountModal/AccountModal.styled'
 
 export const Subscription: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
@@ -48,21 +46,43 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   const [selected, setSelected] = useState<number>(0)
 
   // TODO: Here i have initialized hard coded data due to api has empty data. Once api will populate data, initial data  should be empty array
-  const { data: packages } = useQuery<SubscriptionProduct[], Error>(
+  const { data: packages, isLoading: isProductsLoading } = useQuery<
+    SubscriptionProduct[],
+    Error
+  >(
     ['SubscriptionPackages'],
     () => getSubscriptionPackages(Platform.OS as 'ios' | 'android'),
     {
-      initialData: PACKAGE_INITIAL_DATA,
+      initialData: [],
     }
   )
 
-  useEffect(() => {
-    InAppPurchases.connectAsync()
+  console.log('packages ', packages)
 
-    return () => {
-      InAppPurchases.disconnectAsync()
-    }
-  }, [])
+  // useEffect(() => {
+  //   try {
+  //     connectAsync().then(  response => {
+  //       console.log('init res ', response)
+  //        const items = Platform.select({
+  //         ios: ['Premium1'],
+  //         android: packages?.map(item => item.product_id)
+  //       });
+  //       console.log('items ', items, packages)
+  //       getProductsAsync(['Premium3']).then( products => {
+  //         console.log('ppppp ', products)
+  //       }).catch(error =>{
+  //         console.log('error in fetch product details ', error)
+  //       })
+  //     })
+
+  //   } catch (error) {
+  //     console.log('Error in in app purchase initializing error', error)
+  //   }
+
+  //   return () => {
+  //     // disconnectAsync()
+  //   }
+  // }, [])
 
   let i = 0
   return (
@@ -114,6 +134,9 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
         {/** packages */}
         <PackagesContainer>
           <PointerContainer>
+            {isProductsLoading && (
+              <ActivityIndicator size={'large'} color="#842BD7" />
+            )}
             {[0, 1, 2].map((item, index) => {
               return (
                 <Pointer
