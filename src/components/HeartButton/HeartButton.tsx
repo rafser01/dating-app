@@ -9,12 +9,16 @@ import {
 import RoundButton from '../RoundButton'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import { HeartButtonProps } from './HeartButton.props'
+import { storage } from '../../utils/storage'
+import { OUT_OF_LIKES_SCREEN } from '../../constants/storage'
 
 const HeartButton = ({ onPressed, userId, ...props }: HeartButtonProps) => {
   const [liked, setLiked] = useState(false)
+  const [likeLimit, setLikeLimit] = useState<string | null>('')
   const [scale] = useState(new Animated.Value(0))
 
   const onPressHeart = () => {
+    if (likeLimit !== null) return
     setLiked(!liked)
     Animated.spring(scale, {
       toValue: 2,
@@ -26,7 +30,13 @@ const HeartButton = ({ onPressed, userId, ...props }: HeartButtonProps) => {
     onPressed && onPressed()
   }
 
+  const getToken = async () => {
+    const likesLimit = await storage.getString(OUT_OF_LIKES_SCREEN)
+    setLikeLimit(likesLimit)
+  }
+
   useEffect(() => {
+    getToken()
     setTimeout(() => {
       setLiked(false)
     }, 500)

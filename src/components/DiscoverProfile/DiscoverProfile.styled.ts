@@ -3,6 +3,7 @@ import styled from 'styled-components/native'
 import { Text } from '../../components'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import { typography } from '../../theme/typography'
+import { scale } from '../../utils/media'
 
 const ABOUT_FONT_SIZE = SCREEN_WIDTH * 0.0675
 
@@ -27,4 +28,18 @@ export const DiscoverProfileAbout = styled(Text).attrs(() => ({
   size: ABOUT_FONT_SIZE,
 }))`
   line-height: ${ABOUT_FONT_SIZE}px;
+`
+export const UpgradeModalContainer = styled.View`
+  background-color: #cecece90;
+  height: ${scale(80)}px;
+  width: 95%;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+  border-radius: ${scale(10)}px;
+  margin-start: ${scale(10)}px;
+  margin-end: ${scale(10)}px;
+  padding-start: ${scale(10)}px;
+  padding-end: ${scale(10)}px;
+  overflow: hidden;
 `

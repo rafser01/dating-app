@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { useEffect } from 'react'
 import { View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { useQuery } from 'react-query'
 
 import { getMe } from '../../fetchers/users'
@@ -63,7 +62,7 @@ const DiscoverProfile = ({
   }
 
   return (
-    <SafeAreaView>
+    <>
       {!hideUserTitle && user && (
         <DiscoverProfileUserName>{user.first_name}</DiscoverProfileUserName>
       )}
@@ -208,7 +207,7 @@ const DiscoverProfile = ({
           marginBottom: 100,
         }}
       />
-    </SafeAreaView>
+    </>
   )
 }
 

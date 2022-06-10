@@ -1,12 +1,16 @@
-import { View } from 'react-native'
 import styled from 'styled-components/native'
 import { scale } from '../../utils/media'
+import { BlurView } from 'expo-blur'
+import { SCREEN_WIDTH } from '../../constants/layout'
+import Text from '../../components/Text'
 
-export const LikesContainer = styled(View)`
-  margin: 0 5%;
+export const LikesContainer = styled.View`
+  flex: 1;
+  padding-horizontal: 20px;
+  padding-top: 20px;
 `
 
-export const LikesEmptyContainer = styled(View)`
+export const LikesEmptyContainer = styled.View`
   height: 94%;
   border: 1px dashed ${({ theme }) => theme.colors.divider};
   border-radius: 10px;
@@ -14,25 +18,72 @@ export const LikesEmptyContainer = styled(View)`
   align-items: center;
 `
 
-export const LikesCardsContainer = styled(View)`
-  flex-direction: row;
-  justify-content: space-between;
-  flex-wrap: wrap;
+export const LikesCardsContainer = styled.View`
+  margin-bottom: 0px;
+`
+
+export const LikesListContainer = styled.FlatList.attrs({})`
+  margin-bottom: 70px;
+`
+
+const IMAGE_SIZE = SCREEN_WIDTH * 0.9
+
+export const PhotoCardContainer = styled.View`
+  margin-top: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+`
+
+export const PhotoBlurContainer = styled(BlurView).attrs(() => ({
+  intensity: 90,
+  BlurTint: 'dark',
+  borderRadius: 8,
+  overflow: 'hidden',
+}))`
+  width: ${IMAGE_SIZE - 30}px;
+  height: ${IMAGE_SIZE - 30}px;
+  position: absolute;
+`
+
+export const LikeCardName = styled(Text)`
+  font-size: 24px;
+`
+
+export const LikeCardContainer = styled.TouchableOpacity`
+  border: 1px #cecece90;
+  border-radius: 10px;
+  padding: 10px;
+`
+export const LikeCardTextContainer = styled.View`
+  height: 5%;
+  width: 100%;
+  margin-top: 30px;
+`
+
+export const UpCardText = styled(Text)`
+  font-size: 20px;
+`
+
+export const UpCardSubText = styled(Text)`
+  font-size: 14px;
+  font-weight: 100;
 `
 
 export const UpgradeModalContainer = styled.View`
   background-color: #cecece90;
   height: ${scale(80)}px;
-  width: 95%;
-  margin-bottom: ${scale(80)}px;
+  width: 100%;
+  margin-bottom: ${scale(90)}px;
   position: absolute;
   bottom: -0;
   justify-content: space-between;
   align-items: center;
   flex-direction: row;
   border-radius: ${scale(10)}px;
-  margin-start: ${scale(10)}px;
-  margin-end: ${scale(10)}px;
+  margin-start: ${scale(20)}px;
+
   padding-start: ${scale(10)}px;
   padding-end: ${scale(10)}px;
   overflow: hidden;
