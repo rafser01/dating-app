@@ -14,6 +14,7 @@ import {
   UserGoToMassStepButtonText,
 } from './SignUpGoToMass.styled'
 import { AMPLITUDE_MASS_ATTENDANCE } from '../../constants/amplitude'
+import { ids } from '../../constants/testConfig'
 
 const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
   const [disabled] = useState(false)
@@ -68,6 +69,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
         closeIcon={false}>
         <UserGoToMassStepContainerButtons>
           <UserGoToMassStepButton
+            testID={ids.testMassDaily}
             onPress={() => {
               setSelectedGoToMass('DAILY')
               Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
@@ -81,6 +83,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
           </UserGoToMassStepButton>
 
           <UserGoToMassStepButton
+            testID={ids.testMassWeekly}
             onPress={() => {
               setSelectedGoToMass('WEEKLY')
               Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
@@ -94,6 +97,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
           </UserGoToMassStepButton>
 
           <UserGoToMassStepButton
+            testID={ids.testMassMostWeeks}
             onPress={() => {
               setSelectedGoToMass('MOST WEEKS')
               Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
@@ -108,6 +112,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
           </UserGoToMassStepButton>
 
           <UserGoToMassStepButton
+            testID={ids.testMassMajorHolidays}
             onPress={() => {
               setSelectedGoToMass('MAJOR HOLIDAYS')
               Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
@@ -122,6 +127,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
           </UserGoToMassStepButton>
 
           <UserGoToMassStepButton
+            testID={ids.testMassIamNot}
             onPress={() => {
               setSelectedGoToMass(`I'M NOT PRACTICING`)
               Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
@@ -136,6 +142,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
           </UserGoToMassStepButton>
 
           <UserGoToMassStepButton
+            testID={ids.testMassIam}
             onPress={() => {
               setSelectedGoToMass(`I'M NOT CATHOLIC`)
               Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {

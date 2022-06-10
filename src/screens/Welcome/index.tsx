@@ -128,7 +128,10 @@ const WelcomeScreen = () => {
           </Text>
         </View>
 
-        <TouchableOpacity onPress={handleLogin} style={styles.button}>
+        <TouchableOpacity
+          testID="testIAgree"
+          onPress={handleLogin}
+          style={styles.button}>
           <Text style={styles.buttonText}>I Agree</Text>
         </TouchableOpacity>
       </ScrollView>
