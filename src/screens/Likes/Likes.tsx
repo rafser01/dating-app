@@ -18,16 +18,17 @@ import {
 } from './Likes.styled'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
+import { ActivityIndicator } from '../../components/AccountModal/AccountModal.styled'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
 
   const { user } = useSelector((state: RootState) => state.auth)
+  const { loading } = useSelector((state: RootState) => state.matches)
   const { data: interestedUsersData } = useQuery<TUser[], Error>(
-    ['UserInterested', user?.id],
+    ['UserInterested'],
     () => getUserInterested()
   )
-
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
@@ -47,6 +48,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
 
   return (
     <SafeAreaView>
+      {loading && <ActivityIndicator color={'#6a41ed'} size={'large'} />}
       <LikesContainer>
         {interestedUsersData && interestedUsersData.length === 0 ? (
           <LikesEmptyContainer>

@@ -19,8 +19,13 @@ import { useRouteContext } from '../contexts/route'
 import { setLoggedIn, setToken, setUser } from '../store/user'
 import { AppDispatch, RootState } from '../store'
 import { registerForPushNotificationsAsync } from '../utils/push-notifications'
-import { getConversationsThunk, setChannelIds } from '../store/matches'
+import {
+  getConversationsThunk,
+  setChannelIds,
+  setLoader,
+} from '../store/matches'
 import { useSendbirdContext } from '../contexts/senbird'
+import { getCounters, getUserInterested } from '../fetchers/users'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -42,7 +47,22 @@ const RootStack = () => {
   const notificationListener = useRef<unknown>()
   const responseListener = useRef<unknown>()
   const queryClient = useQueryClient()
+  const [notification, setNotification] = useState()
 
+  useEffect(() => {
+    prefetch()
+  }, [notification])
+
+  const prefetch = async () => {
+    dispatch(setLoader(true))
+    await queryClient.prefetchQuery(['Counters'], () => getCounters())
+    await queryClient.prefetchQuery(['UserInterested'], () =>
+      getUserInterested()
+    )
+    setTimeout(() => {
+      dispatch(setLoader(false))
+    }, 2000)
+  }
   const {
     channels,
     setUser: setContextUser,
@@ -91,15 +111,17 @@ const RootStack = () => {
       // This listener is fired whenever a notification is received while the app is foregrounded
       notificationListener.current =
         Notifications.addNotificationReceivedListener(() => {
-          queryClient.invalidateQueries(['Counters'])
+          // queryClient.invalidateQueries(['Counters'])
           dispatch(getConversationsThunk())
         })
 
       // This listener is fired whenever a user taps on or interacts with a notification (works when app is foregrounded, backgrounded, or killed)
       responseListener.current =
         Notifications.addNotificationResponseReceivedListener(
-          (event: Notifications.NotificationResponse) => {
+          async (event: Notifications.NotificationResponse) => {
             queryClient.invalidateQueries('Counters')
+            setNotification(event?.notification)
+            // refetch(['Counters', 'UserInterested']);
             dispatch(getConversationsThunk())
             if (event?.notification?.request?.content?.body) {
               const message: string =
@@ -110,14 +132,16 @@ const RootStack = () => {
                     'PRIMARY_NAVIGATOR' as never,
                     { screen: 'LIKES_NAVIGATOR' } as never
                   )
-                  break
+                  return
                 case message.includes('a new match') ||
                   message.includes('a new message'):
+                  // refetch(['Counters']);
+                  dispatch(getConversationsThunk())
                   navigate(
                     'PRIMARY_NAVIGATOR' as never,
                     { screen: 'MATCHES_NAVIGATOR' } as never
                   )
-                  break
+                  return
               }
             }
           }
@@ -130,6 +154,26 @@ const RootStack = () => {
       Notifications.removeNotificationSubscription(responseListener.current)
     }
   }, [])
+
+  // useEffect(()=> {
+  //   setTimeout(() => {
+  //     refetch(['Counters']);
+  //                 dispatch(getConversationsThunk())
+  //                 navigate(
+  //                   'PRIMARY_NAVIGATOR' as never,
+  //                   { screen: 'MATCHES_NAVIGATOR' } as never
+  //                 )
+  //   }, 5000);
+  // }, [])
+
+  // const refetch = (queries: string[]) => {
+  //   dispatch(setLoader(true))
+  //   queryClient.refetchQueries(queries).then(() => {
+  //     setTimeout(() => {
+  //       dispatch(setLoader(false))
+  //     }, 3000);
+  // }).catch( () => dispatch(setLoader(false)))
+  // }
 
   useMemo(() => {
     if (user && user?.profile_completed) {

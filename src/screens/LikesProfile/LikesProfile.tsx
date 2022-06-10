@@ -80,7 +80,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
-        queryClient.invalidateQueries(['UserInterested', authUser?.id])
+        queryClient.invalidateQueries(['UserInterested'])
         queryClient.invalidateQueries(['Counters'])
         dispatch(getConversationsThunk())
 
