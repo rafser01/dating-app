@@ -25,7 +25,7 @@ import {
   setLoader,
 } from '../store/matches'
 import { useSendbirdContext } from '../contexts/senbird'
-import { getCounters, getUserInterested } from '../fetchers/users'
+import { getUserInterested } from '../fetchers/users'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -55,7 +55,7 @@ const RootStack = () => {
 
   const prefetch = async () => {
     dispatch(setLoader(true))
-    await queryClient.prefetchQuery(['Counters'], () => getCounters())
+    // await queryClient.prefetchQuery(['Counters'], () => getCounters())
     await queryClient.prefetchQuery(['UserInterested'], () =>
       getUserInterested()
     )
@@ -111,7 +111,6 @@ const RootStack = () => {
       // This listener is fired whenever a notification is received while the app is foregrounded
       notificationListener.current =
         Notifications.addNotificationReceivedListener(() => {
-          // queryClient.invalidateQueries(['Counters'])
           dispatch(getConversationsThunk())
         })
 
@@ -119,10 +118,12 @@ const RootStack = () => {
       responseListener.current =
         Notifications.addNotificationResponseReceivedListener(
           async (event: Notifications.NotificationResponse) => {
-            queryClient.invalidateQueries('Counters')
-            setNotification(event?.notification)
-            // refetch(['Counters', 'UserInterested']);
+            dispatch(setLoader(true))
+            await queryClient.invalidateQueries('Counters')
+            dispatch(setLoader(false))
+            setNotification(event?.notification as never)
             dispatch(getConversationsThunk())
+
             if (event?.notification?.request?.content?.body) {
               const message: string =
                 event?.notification?.request?.content?.body
@@ -154,26 +155,6 @@ const RootStack = () => {
       Notifications.removeNotificationSubscription(responseListener.current)
     }
   }, [])
-
-  // useEffect(()=> {
-  //   setTimeout(() => {
-  //     refetch(['Counters']);
-  //                 dispatch(getConversationsThunk())
-  //                 navigate(
-  //                   'PRIMARY_NAVIGATOR' as never,
-  //                   { screen: 'MATCHES_NAVIGATOR' } as never
-  //                 )
-  //   }, 5000);
-  // }, [])
-
-  // const refetch = (queries: string[]) => {
-  //   dispatch(setLoader(true))
-  //   queryClient.refetchQueries(queries).then(() => {
-  //     setTimeout(() => {
-  //       dispatch(setLoader(false))
-  //     }, 3000);
-  // }).catch( () => dispatch(setLoader(false)))
-  // }
 
   useMemo(() => {
     if (user && user?.profile_completed) {
