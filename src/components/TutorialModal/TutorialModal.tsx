@@ -106,7 +106,7 @@ const TutorialModal = ({
               }}>
               <Text
                 style={{
-                  color: '#842BD7',
+                  color: '#6A41ED',
                   fontSize: 18,
                   fontWeight: '700',
                   textAlign: 'left',

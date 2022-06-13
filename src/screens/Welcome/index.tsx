@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   button: {
-    backgroundColor: '#842BD7',
+    backgroundColor: '#6A41ED',
     width: SCREEN_WIDTH * 0.8,
     height: 50,
     justifyContent: 'center',

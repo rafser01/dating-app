@@ -84,7 +84,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
           <Button
             color="white"
             textProps={{
-              color: '#842BD7',
+              color: '#6A41ED',
             }}
             onPress={async () => {
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN')

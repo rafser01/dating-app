@@ -26,7 +26,7 @@ export const SettingsContainerUserItem = styled.TouchableOpacity`
   align-items: center;
 `
 export const SettingsUserContainer = styled.View`
-  background-color: #842bd7;
+  background-color: #6a41ed;
   width: 180px;
   height: 180px;
   border-radius: 90px;
