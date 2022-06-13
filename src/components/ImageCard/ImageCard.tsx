@@ -29,6 +29,7 @@ const ImageCard = ({
   setAlertImagesRequirement,
   userImages = [],
   loadingCompleted,
+  testID,
 }: ImageCardProps) => {
   const theme = useTheme()
   const exists = !!image
@@ -103,6 +104,7 @@ const ImageCard = ({
 
   return (
     <ImageCardContainer
+      testID={testID}
       key={order}
       onPress={!loadingPickImage ? handlePickImage : undefined}
       loaded={exists}

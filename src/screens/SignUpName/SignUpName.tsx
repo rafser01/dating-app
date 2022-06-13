@@ -12,6 +12,7 @@ import { SignUpPhoneNameContainer } from './SignUpName.styled'
 import ProgressBar from '../../components/ProgressBar'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { AMPLITUDE_FILL_NAME } from '../../constants/amplitude'
+import { ids } from '../../constants/testConfig'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const [name, setName] = useState('')
@@ -62,6 +63,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
         subtext="What should your matches call you?">
         <SignUpPhoneNameContainer>
           <Input
+            testID={ids.testNameField}
             mt={24}
             value={name}
             onChangeText={(name: string) => {

@@ -11,4 +11,5 @@ export type ImageCardProps = {
   prompt?: string | null
   setAlertImagesRequirement?: Dispatch<SetStateAction<boolean>>
   loadingCompleted?: boolean
+  testID: string
 }
