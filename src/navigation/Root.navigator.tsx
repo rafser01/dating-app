@@ -55,7 +55,7 @@ const RootStack = () => {
 
   const prefetch = async () => {
     dispatch(setLoader(true))
-    // await queryClient.prefetchQuery(['Counters'], () => getCounters())
+    await queryClient.invalidateQueries('Counters')
     await queryClient.prefetchQuery(['UserInterested'], () =>
       getUserInterested()
     )
@@ -118,9 +118,6 @@ const RootStack = () => {
       responseListener.current =
         Notifications.addNotificationResponseReceivedListener(
           async (event: Notifications.NotificationResponse) => {
-            dispatch(setLoader(true))
-            await queryClient.invalidateQueries('Counters')
-            dispatch(setLoader(false))
             setNotification(event?.notification as never)
             dispatch(getConversationsThunk())
 
@@ -136,7 +133,6 @@ const RootStack = () => {
                   return
                 case message.includes('a new match') ||
                   message.includes('a new message'):
-                  // refetch(['Counters']);
                   dispatch(getConversationsThunk())
                   navigate(
                     'PRIMARY_NAVIGATOR' as never,
