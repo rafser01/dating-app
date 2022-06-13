@@ -20,7 +20,7 @@ const ProgressBar = ({ progress }: ProgressType) => {
         style={{
           width: SCREEN_WIDTH * (progress / 8),
           height: 5,
-          backgroundColor: '#842BD7',
+          backgroundColor: '#6A41ED',
         }}></View>
     </View>
   )

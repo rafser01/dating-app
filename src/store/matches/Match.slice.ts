@@ -6,6 +6,7 @@ const initialState = {
   conversations: null as TConversationResponse | null,
   channelIds: [] as string[],
   isConversationsLoading: true as boolean,
+  loading: false as boolean,
 }
 export const getConversationsThunk = createAsyncThunk(
   'matches/getConversations',
@@ -24,6 +25,9 @@ const MatchSlice = createSlice({
     },
     setChannelIds: (state, { payload }: PayloadAction<string[]>) => {
       state.channelIds = payload
+    },
+    setLoader: (state, { payload }: PayloadAction<boolean>) => {
+      state.loading = payload
     },
   },
   extraReducers: (builder) => {
@@ -45,5 +49,5 @@ const MatchSlice = createSlice({
   },
   name: 'matchSlice',
 })
-export const { setConversations, setChannelIds } = MatchSlice.actions
+export const { setConversations, setChannelIds, setLoader } = MatchSlice.actions
 export default MatchSlice.reducer

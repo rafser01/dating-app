@@ -46,7 +46,7 @@ const SelectMode = ({
         <SelectModeOptionContainer>
           <SelectModeOption checked={isDate} onPress={() => setMode('DATE')}>
             <SelectModeOptionTexts>
-              <SelectModeOptionTitle checked={isDate}>
+              <SelectModeOptionTitle testID="testIDDate" checked={isDate}>
                 Date
               </SelectModeOptionTitle>
               <SelectModeOptionText checked={isDate}>
@@ -66,7 +66,10 @@ const SelectMode = ({
             checked={isFriends}
             onPress={() => setMode('FRIENDS')}>
             <SelectModeOptionTexts>
-              <SelectModeOptionTitle size={20} checked={isFriends}>
+              <SelectModeOptionTitle
+                size={20}
+                testID={'testIDFriends'}
+                checked={isFriends}>
                 Friends
               </SelectModeOptionTitle>
               <SelectModeOptionText checked={isFriends}>

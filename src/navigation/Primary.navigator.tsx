@@ -3,6 +3,7 @@ import { useQuery } from 'react-query'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { Animated } from 'react-native'
+import * as Notifications from 'expo-notifications'
 
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
@@ -43,7 +44,7 @@ const ItemCountContainer = styled.View`
   position: relative;
   margin-left: -5px;
   bottom: ${SCREEN_HEIGHT * 0.01}px;
-  background-color: #842bd7;
+  background-color: #6a41ed;
 `
 
 const Item = styled.View`
@@ -68,6 +69,16 @@ export const PrimaryNavigator = () => {
   const { data: countersData } = useQuery<TCounters, Error>(['Counters'], () =>
     getCounters()
   )
+
+  useEffect(() => {
+    if (!countersData) return
+    const likes = countersData?.number_likes
+    const matches = countersData?.number_matches
+    const total = likes + matches
+    if (total > 0) {
+      Notifications.setBadgeCountAsync(total)
+    }
+  }, [countersData?.number_likes, countersData?.number_matches])
 
   useEffect(() => {
     if (currentRoute) {

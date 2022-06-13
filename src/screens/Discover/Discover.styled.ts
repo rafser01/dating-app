@@ -54,9 +54,10 @@ export const DiscoverEmptyContainer = styled.View`
 `
 
 export const DiscoverDislikeContainer = styled(View)`
+  margin-bottom: 12%;
   position: absolute;
   left: 5%;
-  bottom: 90px;
+  bottom: 12.5%;
 `
 export const DiscoverHeaderContainer = styled(View)`
   position: absolute;

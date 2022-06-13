@@ -128,7 +128,10 @@ const WelcomeScreen = () => {
           </Text>
         </View>
 
-        <TouchableOpacity onPress={handleLogin} style={styles.button}>
+        <TouchableOpacity
+          testID="testIAgree"
+          onPress={handleLogin}
+          style={styles.button}>
           <Text style={styles.buttonText}>I Agree</Text>
         </TouchableOpacity>
       </ScrollView>
@@ -155,7 +158,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   button: {
-    backgroundColor: '#842BD7',
+    backgroundColor: '#6A41ED',
     width: SCREEN_WIDTH * 0.8,
     height: 50,
     justifyContent: 'center',

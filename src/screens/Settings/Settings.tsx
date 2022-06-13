@@ -215,7 +215,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
                 align="center"
                 weight="bold"
                 font="alata"
-                color="#842BD7">
+                color="#6A41ED">
                 Gather
               </Text>
               <HeaderButton

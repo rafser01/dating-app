@@ -78,7 +78,7 @@ const NotificationAlert = ({ onClose, conversationUser }: Props) => {
       <TouchableOpacity
         onPress={onActivateNotifications}
         style={{
-          backgroundColor: '#842BD7',
+          backgroundColor: '#6A41ED',
           borderRadius: 25,
           height: 40,
           width: SCREEN_WIDTH * 0.6,
