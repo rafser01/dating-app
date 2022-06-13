@@ -9,6 +9,8 @@ import { storage } from '../utils/storage'
 import * as Linking from 'expo-linking'
 import * as Notifications from 'expo-notifications'
 import { useDispatch, useSelector } from 'react-redux'
+import { useQueryClient } from 'react-query'
+
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
@@ -39,6 +41,7 @@ const RootStack = () => {
   const { conversations } = useSelector((state: RootState) => state.matches)
   const notificationListener = useRef<unknown>()
   const responseListener = useRef<unknown>()
+  const queryClient = useQueryClient()
 
   const {
     channels,
@@ -80,6 +83,7 @@ const RootStack = () => {
     }
     dispatch(setUser(user))
   }, [user])
+
   useEffect(() => {
     const init = async () => {
       const token = await registerForPushNotificationsAsync()
@@ -87,24 +91,35 @@ const RootStack = () => {
       // This listener is fired whenever a notification is received while the app is foregrounded
       notificationListener.current =
         Notifications.addNotificationReceivedListener(() => {
+          queryClient.invalidateQueries(['Counters'])
           dispatch(getConversationsThunk())
-          // showMessage({
-          //   message: event.request.content.title || '',
-          //   description: event.request.content.body || '',
-          //   type: 'success',
-          // })
         })
 
       // This listener is fired whenever a user taps on or interacts with a notification (works when app is foregrounded, backgrounded, or killed)
       responseListener.current =
         Notifications.addNotificationResponseReceivedListener(
           (event: Notifications.NotificationResponse) => {
+            queryClient.invalidateQueries('Counters')
             dispatch(getConversationsThunk())
-            console.log(event)
-            navigate(
-              'PRIMARY_NAVIGATOR' as never,
-              { screen: 'MATCHES_NAVIGATOR' } as never
-            )
+            if (event?.notification?.request?.content?.body) {
+              const message: string =
+                event?.notification?.request?.content?.body
+              switch (true) {
+                case message.includes('just liked you'):
+                  navigate(
+                    'PRIMARY_NAVIGATOR' as never,
+                    { screen: 'LIKES_NAVIGATOR' } as never
+                  )
+                  break
+                case message.includes('a new match') ||
+                  message.includes('a new message'):
+                  navigate(
+                    'PRIMARY_NAVIGATOR' as never,
+                    { screen: 'MATCHES_NAVIGATOR' } as never
+                  )
+                  break
+              }
+            }
           }
         )
     }
@@ -124,6 +139,7 @@ const RootStack = () => {
     }
     dispatch(setUser(user))
   }, [user])
+
   useEffect(() => {
     const setTokenLocal = async () => {
       const token = await storage.getString('TOKEN')
@@ -168,6 +184,7 @@ const RootStack = () => {
       }
     }
   }, [isLoggedIn])
+
   return (
     <Stack.Navigator
       initialRouteName="AUTH_NAVIGATOR"

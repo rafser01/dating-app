@@ -87,7 +87,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
           <SignUpNotificationButton
             style={{
               backgroundColor:
-                isEnabled === null || !isEnabled ? '#f6f6f6' : '#842BD7',
+                isEnabled === null || !isEnabled ? '#f6f6f6' : '#6A41ED',
             }}
             onPress={() => {
               setIsEnabled(true)
@@ -102,7 +102,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
           <SignUpNotificationButton
             style={{
               backgroundColor:
-                isEnabled === null || isEnabled ? '#f6f6f6' : '#842BD7',
+                isEnabled === null || isEnabled ? '#f6f6f6' : '#6A41ED',
             }}
             onPress={() => {
               setShowConfirmModal(true)
