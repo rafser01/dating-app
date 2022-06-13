@@ -60,3 +60,6 @@ export const ItsAMatchButtonStart = styled(Text).attrs(() => ({
   margin-top: -5%;
   font-family: ${typography.alata};
 `
+export const LoaderContainer = styled.View`
+  margin-top: -5%;
+`
