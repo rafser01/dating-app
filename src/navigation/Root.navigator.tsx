@@ -19,8 +19,13 @@ import { useRouteContext } from '../contexts/route'
 import { setLoggedIn, setToken, setUser } from '../store/user'
 import { AppDispatch, RootState } from '../store'
 import { registerForPushNotificationsAsync } from '../utils/push-notifications'
-import { getConversationsThunk, setChannelIds } from '../store/matches'
+import {
+  getConversationsThunk,
+  setChannelIds,
+  setLoader,
+} from '../store/matches'
 import { useSendbirdContext } from '../contexts/senbird'
+import { getUserInterested } from '../fetchers/users'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -42,7 +47,22 @@ const RootStack = () => {
   const notificationListener = useRef<unknown>()
   const responseListener = useRef<unknown>()
   const queryClient = useQueryClient()
+  const [notification, setNotification] = useState()
 
+  useEffect(() => {
+    prefetch()
+  }, [notification])
+
+  const prefetch = async () => {
+    dispatch(setLoader(true))
+    await queryClient.invalidateQueries('Counters')
+    await queryClient.prefetchQuery(['UserInterested'], () =>
+      getUserInterested()
+    )
+    setTimeout(() => {
+      dispatch(setLoader(false))
+    }, 2000)
+  }
   const {
     channels,
     setUser: setContextUser,
@@ -91,16 +111,16 @@ const RootStack = () => {
       // This listener is fired whenever a notification is received while the app is foregrounded
       notificationListener.current =
         Notifications.addNotificationReceivedListener(() => {
-          queryClient.invalidateQueries(['Counters'])
           dispatch(getConversationsThunk())
         })
 
       // This listener is fired whenever a user taps on or interacts with a notification (works when app is foregrounded, backgrounded, or killed)
       responseListener.current =
         Notifications.addNotificationResponseReceivedListener(
-          (event: Notifications.NotificationResponse) => {
-            queryClient.invalidateQueries('Counters')
+          async (event: Notifications.NotificationResponse) => {
+            setNotification(event?.notification as never)
             dispatch(getConversationsThunk())
+
             if (event?.notification?.request?.content?.body) {
               const message: string =
                 event?.notification?.request?.content?.body
@@ -110,14 +130,15 @@ const RootStack = () => {
                     'PRIMARY_NAVIGATOR' as never,
                     { screen: 'LIKES_NAVIGATOR' } as never
                   )
-                  break
+                  return
                 case message.includes('a new match') ||
                   message.includes('a new message'):
+                  dispatch(getConversationsThunk())
                   navigate(
                     'PRIMARY_NAVIGATOR' as never,
                     { screen: 'MATCHES_NAVIGATOR' } as never
                   )
-                  break
+                  return
               }
             }
           }
