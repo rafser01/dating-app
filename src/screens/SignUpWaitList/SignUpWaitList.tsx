@@ -90,7 +90,7 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
         </SignUpWaitListNumber>
         <SignUpWaitListTitle>more signups to launch</SignUpWaitListTitle>
         <SignUpWaitListButton
-          style={{ backgroundColor: '#842BD7', marginTop: 10 }}
+          style={{ backgroundColor: '#6A41ED', marginTop: 10 }}
           onPress={handleShareApp}>
           <SignUpNotificationText style={{ color: 'white' }}>
             Let&apos;s get there

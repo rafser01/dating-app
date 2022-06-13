@@ -158,3 +158,35 @@ For create a screen, layout or reusable component we need to follow the next str
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
 
 Please make sure to update tests as appropriate.
+
+#Bare workflow:
+Install latest packages:
+`npm i` or `yarn`
+
+iOS:
+Xcode version: 12.5xx + (I have upgraded to 13.4.1). This may ask you to upgrade MacOS as well.
+`cd ios`
+`npx pod-install` OR `pod install`
+
+Open project into Xcode:
+Select `ios/Gather.workspace` file from file explorar and open through Xcode
+
+Android:
+It may ask to upgrade android studio:
+
+If you like to ignore, add properties in
+
+gradle.properties ➝ android.injected.studio.version.check=false
+
+Troubleshot:
+
+jlink does not exist:
+
+Install jdk 11:
+
+brew tap AdoptOpenJDK/openjdk
+brew install adoptopenjdk11
+
+Set jdk path:
+
+Project structure: set jdk location Like /Library/Java/JavaVirtualMachines/adoptopenjdk-11.jdk/Contents/Home

@@ -123,7 +123,7 @@ const ErrorModal = ({
                   }}>
                   <Text
                     style={{
-                      color: '#842BD7',
+                      color: '#6A41ED',
                       fontSize: 22,
                       textAlign: 'center',
                       fontFamily: typography.nats,
