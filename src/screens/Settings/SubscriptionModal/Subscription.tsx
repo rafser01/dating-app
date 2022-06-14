@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Modal from 'react-native-modal'
 import { IconButton } from 'react-native-paper'
 import { Platform, View } from 'react-native'
 import _ from 'lodash'
 import { useQuery } from 'react-query'
+import * as InAppPurchases from 'expo-in-app-purchases'
 
 import {
   PACKAGE_INITIAL_DATA,
@@ -54,6 +55,14 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       initialData: PACKAGE_INITIAL_DATA,
     }
   )
+
+  useEffect(() => {
+    InAppPurchases.connectAsync()
+
+    return () => {
+      InAppPurchases.disconnectAsync()
+    }
+  }, [])
 
   let i = 0
   return (
