@@ -3,6 +3,7 @@ import { View, Image } from 'react-native'
 import { Divider } from 'react-native-paper'
 import { Text } from '../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { scale } from '../../utils/media'
 
 const DISCOVER_MARGIN = SCREEN_WIDTH * 0.1
 
@@ -64,12 +65,24 @@ export const DiscoverHeaderContainer = styled(View)`
   top: 0;
 `
 
-export const DiscoverProfileContainer = styled(View)`
-  margin-top: -10%;
-`
+export const DiscoverProfileContainer = styled(View)``
 
 export const DiscoverLoader = styled.View`
   position: absolute;
   margin-top: 50%;
   margin-left: 28%;
+`
+
+export const UpgradeModalContainer = styled.View`
+  background-color: #cecece90;
+  height: ${scale(80)}px;
+  width: 90%;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+  border-radius: ${scale(10)}px;
+  padding-start: ${scale(8)}px;
+  padding-end: ${scale(0)}px;
+  margin-left: 20px;
+  margin-right: 10px;
 `
