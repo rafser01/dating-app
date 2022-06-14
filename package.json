@@ -50,7 +50,6 @@
     "expo-analytics-amplitude": "~11.2.0",
     "expo-application": "~4.1.0",
     "expo-blur": "~11.1.0",
-    "expo-branch": "~5.2.0",
     "expo-constants": "~13.1.1",
     "expo-device": "~4.2.0",
     "expo-file-system": "~14.0.0",

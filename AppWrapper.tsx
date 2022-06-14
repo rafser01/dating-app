@@ -35,12 +35,13 @@ const AppWrapper = ({ children }: Props) => {
         return
       }
       if (Constants.appOwnership === 'standalone') {
-        const { default: Branch } = await import('expo-branch')
-        Branch.subscribe(({ error }: Record<string, unknown>) => {
-          if (error) {
-            console.error('Error from Branch: ')
-          }
-        })
+        // TODO: use react-native-branch
+        // const { default: Branch } = await import('expo-branch')
+        // Branch.subscribe(({ error }: Record<string, unknown>) => {
+        //   if (error) {
+        //     console.error('Error from Branch: ')
+        //   }
+        // })
       }
       await Amplitude.initializeAsync(env.AMPLITUDE_API_KEY)
       Amplitude.setTrackingOptionsAsync({ disableCarrier: true })
