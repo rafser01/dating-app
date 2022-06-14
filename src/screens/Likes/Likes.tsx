@@ -31,6 +31,7 @@ import { RootState } from '../../store'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
 import { SCREEN_WIDTH } from '../../constants/layout'
 const IMAGE_SIZE = SCREEN_WIDTH * 0.9
+import { ActivityIndicator } from '../../components/AccountModal/AccountModal.styled'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const [likeLimit, setLikeLimit] = useState<string | null>('')
@@ -38,8 +39,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
   const { user } = useSelector((state: RootState) => state.auth)
+  const { loading } = useSelector((state: RootState) => state.matches)
   const { data: interestedUsersData } = useQuery<TUser[], Error>(
-    ['UserInterested', user?.id],
+    ['UserInterested'],
     () => getUserInterested()
   )
   const interestedUsersData1 = interestedUsersData?.slice(1)
@@ -68,6 +70,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
 
   const renderHeader = () => (
     <>
+      {loading && <ActivityIndicator color={'#6a41ed'} size={'large'} />}
       <LikeCardContainer
         onPress={() => {
           if (likeLimit === null) {

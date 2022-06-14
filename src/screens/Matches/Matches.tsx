@@ -11,12 +11,23 @@ import { MatchesContainer, MatchesEmptyContainer } from './Matches.styled'
 import MessageIcon from '../../assets/icons/message.png'
 import { TConversation } from '../../fetchers/conversations.types'
 
-import { RootState } from '../../store'
+import { AppDispatch, RootState } from '../../store'
+import { ActivityIndicator } from '../../components/AccountModal/AccountModal.styled'
+import { useDispatch } from 'react-redux'
+import { getUserThunk } from '../../store/user'
+
+import { useTheme } from 'styled-components'
+
 const MatchesScreen = ({ navigation }: MatchesProps) => {
-  const { conversations, isConversationsLoading } = useSelector(
+  const { conversations, isConversationsLoading, loading } = useSelector(
     (state: RootState) => state.matches
   )
-  const { user } = useSelector((state: RootState) => state.auth)
+  const { user, isUserFetchLoading } = useSelector(
+    (state: RootState) => state.auth
+  )
+  const dispatch = useDispatch<AppDispatch>()
+
+  const theme = useTheme()
 
   const handleChatPress = (conversation: TConversation) => {
     navigation.push('MESSAGES_NAVIGATOR', {
@@ -26,14 +37,13 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
 
   if (!user) {
     // TODO: loading
-    return null
+    dispatch(getUserThunk())
+    return <ActivityIndicator color={theme.colors['primary']} size={'large'} />
   }
-  if (
-    isConversationsLoading &&
-    conversations?.data &&
-    conversations?.data.length < 1
-  )
-    return <MessageListShimmer />
+  if (isUserFetchLoading) {
+    return <ActivityIndicator color={theme.colors['primary']} size={'large'} />
+  }
+  if (isConversationsLoading || loading) return <MessageListShimmer />
 
   return (
     <MatchesContainer>

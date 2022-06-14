@@ -72,7 +72,7 @@ const PremiumPromptModal = () => {
         style={{
           width: SCREEN_WIDTH,
           height: SCREEN_HEIGHT * 0.47,
-          backgroundColor: '#842BD7',
+          backgroundColor: '#6A41ED',
           paddingTop: SCREEN_HEIGHT * 0.05,
           flexDirection: 'column',
         }}>

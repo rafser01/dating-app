@@ -17,6 +17,7 @@ import {
 } from './SignUpEmail.styled'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { AMPLITUDE_FILL_EMAIL_ADDRESS } from '../../constants/amplitude'
+import { ids } from '../../constants/testConfig'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
@@ -41,6 +42,11 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
           response.pending_signup_step || 'SIGN_UP_LOCATION_SCREEN',
           { from: 'auth' }
         )
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        console.log('eamil', err)
+        return Alert.alert('This email is already registered to another user')
       },
     }
   )
@@ -93,6 +99,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
           mt={24}
           textContentType="emailAddress"
           value={email}
+          testID={ids.testInputEmail}
           onChangeText={setEmail}
           autoCapitalize="none"
           style={{ flex: 1, fontSize: IS_BIG_SCREEN ? 38 : 34 }}
@@ -101,6 +108,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
       </SignUpEmailContainer>
       <SignUpSkipContainer
         onPress={handleSkipPress}
+        testID={ids.testSkipEmail}
         style={{
           bottom: inputPadding,
         }}>

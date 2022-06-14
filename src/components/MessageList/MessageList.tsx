@@ -8,7 +8,7 @@ import {
   InputToolbar,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
-import { KeyboardAvoidingView, Platform } from 'react-native'
+import { Platform } from 'react-native'
 import { useTheme } from 'styled-components'
 
 import { MessageListShimmer } from './Shimmer'
@@ -219,10 +219,6 @@ const MessageList = ({
           maxComposerHeight={isDeleted ? 0 : undefined}
           minInputToolbarHeight={isDeleted ? 0 : undefined}
         />
-      )}
-
-      {Platform.OS === 'android' && (
-        <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={150} />
       )}
     </MessageListContainer>
   )

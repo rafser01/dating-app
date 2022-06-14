@@ -9,6 +9,8 @@ import { storage } from '../utils/storage'
 import * as Linking from 'expo-linking'
 import * as Notifications from 'expo-notifications'
 import { useDispatch, useSelector } from 'react-redux'
+import { useQueryClient } from 'react-query'
+
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
@@ -17,8 +19,13 @@ import { useRouteContext } from '../contexts/route'
 import { setLoggedIn, setToken, setUser } from '../store/user'
 import { AppDispatch, RootState } from '../store'
 import { registerForPushNotificationsAsync } from '../utils/push-notifications'
-import { getConversationsThunk, setChannelIds } from '../store/matches'
+import {
+  getConversationsThunk,
+  setChannelIds,
+  setLoader,
+} from '../store/matches'
 import { useSendbirdContext } from '../contexts/senbird'
+import { getUserInterested } from '../fetchers/users'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -39,7 +46,23 @@ const RootStack = () => {
   const { conversations } = useSelector((state: RootState) => state.matches)
   const notificationListener = useRef<unknown>()
   const responseListener = useRef<unknown>()
+  const queryClient = useQueryClient()
+  const [notification, setNotification] = useState()
 
+  useEffect(() => {
+    prefetch()
+  }, [notification])
+
+  const prefetch = async () => {
+    dispatch(setLoader(true))
+    await queryClient.invalidateQueries('Counters')
+    await queryClient.prefetchQuery(['UserInterested'], () =>
+      getUserInterested()
+    )
+    setTimeout(() => {
+      dispatch(setLoader(false))
+    }, 2000)
+  }
   const {
     channels,
     setUser: setContextUser,
@@ -80,6 +103,7 @@ const RootStack = () => {
     }
     dispatch(setUser(user))
   }, [user])
+
   useEffect(() => {
     const init = async () => {
       const token = await registerForPushNotificationsAsync()
@@ -88,23 +112,35 @@ const RootStack = () => {
       notificationListener.current =
         Notifications.addNotificationReceivedListener(() => {
           dispatch(getConversationsThunk())
-          // showMessage({
-          //   message: event.request.content.title || '',
-          //   description: event.request.content.body || '',
-          //   type: 'success',
-          // })
         })
 
       // This listener is fired whenever a user taps on or interacts with a notification (works when app is foregrounded, backgrounded, or killed)
       responseListener.current =
         Notifications.addNotificationResponseReceivedListener(
-          (event: Notifications.NotificationResponse) => {
+          async (event: Notifications.NotificationResponse) => {
+            setNotification(event?.notification as never)
             dispatch(getConversationsThunk())
-            console.log(event)
-            navigate(
-              'PRIMARY_NAVIGATOR' as never,
-              { screen: 'MATCHES_NAVIGATOR' } as never
-            )
+
+            if (event?.notification?.request?.content?.body) {
+              const message: string =
+                event?.notification?.request?.content?.body
+              switch (true) {
+                case message.includes('just liked you'):
+                  navigate(
+                    'PRIMARY_NAVIGATOR' as never,
+                    { screen: 'LIKES_NAVIGATOR' } as never
+                  )
+                  return
+                case message.includes('a new match') ||
+                  message.includes('a new message'):
+                  dispatch(getConversationsThunk())
+                  navigate(
+                    'PRIMARY_NAVIGATOR' as never,
+                    { screen: 'MATCHES_NAVIGATOR' } as never
+                  )
+                  return
+              }
+            }
           }
         )
     }
@@ -124,6 +160,7 @@ const RootStack = () => {
     }
     dispatch(setUser(user))
   }, [user])
+
   useEffect(() => {
     const setTokenLocal = async () => {
       const token = await storage.getString('TOKEN')
@@ -168,6 +205,7 @@ const RootStack = () => {
       }
     }
   }, [isLoggedIn])
+
   return (
     <Stack.Navigator
       initialRouteName="AUTH_NAVIGATOR"

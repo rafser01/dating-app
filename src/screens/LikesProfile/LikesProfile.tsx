@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
+import { Animated } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -27,7 +28,8 @@ import { AMPLITUDE_MATCH } from '../../constants/amplitude'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
-import { getConversationsThunk } from '../../store/matches'
+import { getConversationsThunk, setLoader } from '../../store/matches'
+import { DislikeProfileAnimation } from '../Discover/components/animation/DislikeAnimation'
 
 const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   const { user } = route.params
@@ -35,17 +37,51 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   const { user: authUser } = useSelector((state: RootState) => state.auth)
   const dispatch = useDispatch<AppDispatch>()
 
-  const { mutate: mutateUpsertGrade } = useMutation(
+  const firstValue = useRef<Animated.Value>(new Animated.Value(0)).current
+  const secondValue = useRef<Animated.Value>(new Animated.Value(0)).current
+  const thirdValue = useRef<Animated.Value>(new Animated.Value(0)).current
+
+  const animate = async () => {
+    Animated.sequence([
+      Animated.timing(firstValue, {
+        toValue: 1,
+        duration: 1000,
+        useNativeDriver: true,
+      }),
+      Animated.timing(secondValue, {
+        toValue: 1,
+        duration: 250,
+        useNativeDriver: true,
+      }),
+      Animated.timing(thirdValue, {
+        toValue: 1,
+        duration: 500,
+        useNativeDriver: true,
+      }),
+      Animated.timing(thirdValue, {
+        toValue: 0,
+        duration: 500,
+        useNativeDriver: true,
+      }),
+      Animated.timing(secondValue, {
+        toValue: 0,
+        duration: 250,
+        useNativeDriver: true,
+      }),
+      Animated.timing(firstValue, {
+        toValue: 0,
+        duration: 1000,
+        useNativeDriver: true,
+      }),
+    ]).start()
+  }
+
+  const { mutate: mutateUpsertGrade, isLoading } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
-        queryClient.invalidateQueries(['UserInterested', authUser?.id])
-        dispatch(getConversationsThunk())
-
         if (response.liked) {
           if (response.matched_user) {
-            queryClient.invalidateQueries(['Counters'])
-
             const milesAway = authUser
               ? calculateMilesAway(authUser, user)
               : undefined
@@ -67,7 +103,10 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
             })
           }
         } else {
-          navigation.goBack()
+          await animate()
+          setTimeout(() => {
+            navigation.goBack()
+          }, 2600)
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -78,6 +117,18 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       },
     }
   )
+
+  const refetchData = async () => {
+    dispatch(setLoader(true))
+    dispatch(getConversationsThunk())
+    await queryClient.invalidateQueries(['UserInterested'])
+    await queryClient.invalidateQueries(['Counters'])
+    dispatch(setLoader(false))
+  }
+
+  useEffect(() => {
+    refetchData()
+  }, [isLoading])
 
   const handleAction = async (isLike: boolean) => {
     mutateUpsertGrade({
@@ -99,9 +150,37 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
         <ScrollView>
           {user && (
             <LikesProfileDiscoverContainer>
-              <DiscoverProfile
-                user={user}
-                onPressLike={() => handleAction(true)}
+              <Animated.View
+                style={[
+                  {
+                    zIndex: firstValue.interpolate({
+                      inputRange: [0, 0.5, 1],
+                      outputRange: [0, 0, -10],
+                    }),
+                    opacity: firstValue.interpolate({
+                      inputRange: [0, 0.5, 1],
+                      outputRange: [1, 0.5, 0],
+                    }),
+                  },
+                  {
+                    transform: [
+                      {
+                        translateY: firstValue.interpolate({
+                          inputRange: [0, 0.5, 1],
+                          outputRange: [0, 50, 100],
+                        }),
+                      },
+                    ],
+                  },
+                ]}>
+                <DiscoverProfile
+                  user={user}
+                  onPressLike={() => handleAction(true)}
+                />
+              </Animated.View>
+              <DislikeProfileAnimation
+                secondValue={secondValue}
+                thirdValue={thirdValue}
               />
             </LikesProfileDiscoverContainer>
           )}

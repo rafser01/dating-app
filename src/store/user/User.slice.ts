@@ -8,6 +8,7 @@ const initialState = {
   token: null as string | null,
   refreshToken: null as string | null,
   isRefreshTokenLoading: false as boolean,
+  isUserFetchLoading: false as boolean,
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -40,8 +41,19 @@ const UserSlice = createSlice({
       getUserThunk.fulfilled,
       (state, { payload }: PayloadAction<TUser>) => {
         state.user = payload
+        state.isUserFetchLoading = false
       }
-    )
+    ),
+      builder.addCase(getUserThunk.pending, (state) => {
+        state.isUserFetchLoading = true
+      }),
+      builder.addCase(getUserThunk.rejected, (state) => {
+        state.isUserFetchLoading = false
+        state.user = null
+        state.refreshToken = null
+        state.token = null
+        state.isLoggedIn = false
+      })
   },
 })
 export const {

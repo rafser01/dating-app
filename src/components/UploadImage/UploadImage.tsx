@@ -45,6 +45,7 @@ const UploadImage = ({
       <UploadImageContainer>
         {imagesRender.map((i) => (
           <ImageCard
+            testID={`testImageUpload${i}`}
             key={i}
             order={i}
             prompt={showPrompt && i === userImages.length - 1 ? 'Prompt' : null}
