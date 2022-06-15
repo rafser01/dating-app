@@ -159,11 +159,13 @@ Pull requests are welcome. For major changes, please open an issue first to disc
 
 Please make sure to update tests as appropriate.
 
-#Bare workflow:
-Install latest packages:
-`npm i` or `yarn`
+# Bare workflow:
 
-iOS:
+Install latest packages:
+`yarn`
+
+## iOS:
+
 Xcode version: 12.5xx + (I have upgraded to 13.4.1). This may ask you to upgrade MacOS as well.
 `cd ios`
 `npx pod-install` OR `pod install`
@@ -171,7 +173,10 @@ Xcode version: 12.5xx + (I have upgraded to 13.4.1). This may ask you to upgrade
 Open project into Xcode:
 Select `ios/Gather.workspace` file from file explorar and open through Xcode
 
-Android:
+## Android:
+
+### Android Studio
+
 It may ask to upgrade android studio:
 
 If you like to ignore, add properties in
@@ -182,11 +187,20 @@ Troubleshot:
 
 jlink does not exist:
 
-Install jdk 11:
+### Install jdk 11:
 
+```shell
 brew tap AdoptOpenJDK/openjdk
 brew install adoptopenjdk11
+```
 
 Set jdk path:
 
 Project structure: set jdk location Like /Library/Java/JavaVirtualMachines/adoptopenjdk-11.jdk/Contents/Home
+
+if you face android jdk 1.8 issue even you have already installed jdk 11 then simply run this command
+
+```shell
+brew tap homebrew/cask-versions
+brew install --cask zulu11
+```

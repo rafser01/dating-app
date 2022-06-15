@@ -2,7 +2,7 @@ PODS:
   - Amplitude (6.0.0)
   - ASN1Decoder (1.8.0)
   - boost (1.76.0)
-  - Branch (0.35.0)
+  - Branch (1.42.0)
   - DoubleConversion (1.1.6)
   - EASClient (0.2.1):
     - ExpoModulesCore
@@ -13,10 +13,6 @@ PODS:
     - ExpoModulesCore
   - EXBlur (11.1.0):
     - ExpoModulesCore
-  - EXBranch (5.2.0):
-    - Branch (= 0.35.0)
-    - ExpoModulesCore
-    - React-Core
   - EXConstants (13.1.1):
     - ExpoModulesCore
   - EXDevice (4.2.0):
@@ -282,6 +278,9 @@ PODS:
   - React-jsinspector (0.68.2)
   - React-logger (0.68.2):
     - glog
+  - react-native-branch (5.4.1):
+    - Branch (= 1.42.0)
+    - React-Core
   - react-native-netinfo (8.2.0):
     - React-Core
   - react-native-pager-view (5.4.15):
@@ -407,27 +406,6 @@ PODS:
   - Sentry (7.11.0):
     - Sentry/Core (= 7.11.0)
   - Sentry/Core (7.11.0)
-  - Stripe (22.0.0):
-    - Stripe/Stripe3DS2 (= 22.0.0)
-    - StripeApplePay (= 22.0.0)
-    - StripeCore (= 22.0.0)
-    - StripeUICore (= 22.0.0)
-  - stripe-react-native (0.6.1):
-    - React-Core
-    - Stripe (~> 22.0.0)
-    - StripeConnections (~> 22.0.0)
-  - Stripe/Stripe3DS2 (22.0.0):
-    - StripeApplePay (= 22.0.0)
-    - StripeCore (= 22.0.0)
-    - StripeUICore (= 22.0.0)
-  - StripeApplePay (22.0.0):
-    - StripeCore (= 22.0.0)
-  - StripeConnections (22.0.0):
-    - StripeCore (= 22.0.0)
-    - StripeUICore (= 22.0.0)
-  - StripeCore (22.0.0)
-  - StripeUICore (22.0.0):
-    - StripeCore (= 22.0.0)
   - Yoga (1.14.0)
 
 DEPENDENCIES:
@@ -437,7 +415,6 @@ DEPENDENCIES:
   - EXAmplitude (from `../node_modules/expo-analytics-amplitude/ios`)
   - EXApplication (from `../node_modules/expo-application/ios`)
   - EXBlur (from `../node_modules/expo-blur/ios`)
-  - EXBranch (from `../node_modules/expo-branch/ios`)
   - EXConstants (from `../node_modules/expo-constants/ios`)
   - EXDevice (from `../node_modules/expo-device/ios`)
   - EXErrorRecovery (from `../node_modules/expo-error-recovery/ios`)
@@ -477,6 +454,7 @@ DEPENDENCIES:
   - React-jsiexecutor (from `../node_modules/react-native/ReactCommon/jsiexecutor`)
   - React-jsinspector (from `../node_modules/react-native/ReactCommon/jsinspector`)
   - React-logger (from `../node_modules/react-native/ReactCommon/logger`)
+  - react-native-branch (from `../node_modules/react-native-branch`)
   - "react-native-netinfo (from `../node_modules/@react-native-community/netinfo`)"
   - react-native-pager-view (from `../node_modules/react-native-pager-view`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
@@ -502,7 +480,6 @@ DEPENDENCIES:
   - RNReanimated (from `../node_modules/react-native-reanimated`)
   - RNScreens (from `../node_modules/react-native-screens`)
   - "RNSentry (from `../node_modules/@sentry/react-native`)"
-  - "stripe-react-native (from `../node_modules/@stripe/stripe-react-native`)"
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
@@ -512,11 +489,6 @@ SPEC REPOS:
     - Branch
     - fmt
     - Sentry
-    - Stripe
-    - StripeApplePay
-    - StripeConnections
-    - StripeCore
-    - StripeUICore
 
 EXTERNAL SOURCES:
   boost:
@@ -531,8 +503,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-application/ios"
   EXBlur:
     :path: "../node_modules/expo-blur/ios"
-  EXBranch:
-    :path: "../node_modules/expo-branch/ios"
   EXConstants:
     :path: "../node_modules/expo-constants/ios"
   EXDevice:
@@ -607,6 +577,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/jsinspector"
   React-logger:
     :path: "../node_modules/react-native/ReactCommon/logger"
+  react-native-branch:
+    :path: "../node_modules/react-native-branch"
   react-native-netinfo:
     :path: "../node_modules/@react-native-community/netinfo"
   react-native-pager-view:
@@ -657,8 +629,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-screens"
   RNSentry:
     :path: "../node_modules/@sentry/react-native"
-  stripe-react-native:
-    :path: "../node_modules/@stripe/stripe-react-native"
   Yoga:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
@@ -666,13 +636,12 @@ SPEC CHECKSUMS:
   Amplitude: cc34fcd8dfffc3470bc2e05f3a4abb0178f6d963
   ASN1Decoder: 6110fdeacfdb41559b1481457a1645be716610aa
   boost: a7c83b31436843459a1961bfd74b96033dc77234
-  Branch: 9a37f707974a128c37829033c49018b79c7e7a2d
+  Branch: a6f1d597dc7c027360f386d05e8d109043b207d8
   DoubleConversion: 831926d9b8bf8166fd87886c4abab286c2422662
   EASClient: 93565f4d024559b75eac62bc7d50acaa354614f6
   EXAmplitude: 96d6a3f9c2cff499261fc28c952c03b55f7584f9
   EXApplication: d6562af1204162e0ac46d341a7d4e5dc720b33de
   EXBlur: f594bc6b57fc241e906a29e00fb8e54b20c374a8
-  EXBranch: bcbc67d27fd43dd63494093c7fff6960af145267
   EXConstants: fdbe52259365b6a6faaa5e99a3b82cfa6bc2eb61
   EXDevice: 0115b360059ccd32c1701744e374e3259ffbdd3c
   EXErrorRecovery: 3ce46e5d42e53c0371ff048a7f0cbc959968ef4a
@@ -697,8 +666,8 @@ SPEC CHECKSUMS:
   FBLazyVector: a7a655862f6b09625d11c772296b01cd5164b648
   FBReactNativeSpec: 81ce99032d5b586fddd6a38d450f8595f7e04be4
   fmt: ff9d55029c625d3757ed641535fd4a75fedc7ce9
-  glog: 476ee3e89abb49e07f822b48323c51c57124b572
-  RCT-Folly: 4d8508a426467c48885f1151029bc15fa5d7b3b8
+  glog: 72967d82937d9ee58f236577e0f1f47436b6e8ad
+  RCT-Folly: c4b972745ff748fcfa1aae9dccea0b67148ef4d8
   RCTRequired: 3e917ea5377751094f38145fdece525aa90545a0
   RCTTypeSafety: c43c072a4bd60feb49a9570b0517892b4305c45e
   React: 176dd882de001854ced260fad41bb68a31aa4bd0
@@ -711,6 +680,7 @@ SPEC CHECKSUMS:
   React-jsiexecutor: b7b553412f2ec768fe6c8f27cd6bafdb9d8719e6
   React-jsinspector: c5989c77cb89ae6a69561095a61cce56a44ae8e8
   React-logger: a0833912d93b36b791b7a521672d8ee89107aff1
+  react-native-branch: 9348e18c5d37de6bf12a6c562123ba265ffbc2b0
   react-native-netinfo: e922cb2e3eaf9ccdf16b8d4744a89657377aa4a1
   react-native-pager-view: b1914469643f40042e65d78cbf3d3dfebd6fb0d9
   react-native-safe-area-context: f98b0b16d1546d208fc293b4661e3f81a895afd9
@@ -737,14 +707,8 @@ SPEC CHECKSUMS:
   RNScreens: 4d83613b50b74ed277026375dc0810893b0c347f
   RNSentry: 85f6525b5fe8d2ada065858026b338605b3c09da
   Sentry: 0c5cd63d714187b4a39c331c1f0eb04ba7868341
-  Stripe: ee32e594fa4dee4bdf2a8a3039f7fb07a21075dc
-  stripe-react-native: 2cb6a49cd41c6f5b9d40eeb41376336be0919ab8
-  StripeApplePay: e09964f3e2c6b318e53a05c12f3cb7efc592484d
-  StripeConnections: d3068bf688679a51932abb94d956d8a73c213bd7
-  StripeCore: 689b9605ccb78e507f59ddc5e677615e0af16583
-  StripeUICore: f5fe5ad283e132b40077b5eb85b625ebf7de034a
   Yoga: 99652481fcd320aefa4a7ef90095b95acd181952
 
-PODFILE CHECKSUM: d15648e1a032a1574e74beb665798048ff4fc367
+PODFILE CHECKSUM: 2b9eef9407310f43d0eadf800edbae53366ea486
 
-COCOAPODS: 1.11.3
+COCOAPODS: 1.11.2

@@ -9,7 +9,7 @@ import FlashMessage from 'react-native-flash-message'
 import Constants from 'expo-constants'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 // import { showMessage } from 'react-native-flash-message'
-
+import branch from 'react-native-branch'
 import { env } from './src/config/env'
 
 type Props = {
@@ -35,10 +35,10 @@ const AppWrapper = ({ children }: Props) => {
         return
       }
       if (Constants.appOwnership === 'standalone') {
-        const { default: Branch } = await import('expo-branch')
-        Branch.subscribe(({ error }: Record<string, unknown>) => {
+        branch.subscribe(({ error, params, uri }) => {
+          console.log('params, uri...........', params, uri)
           if (error) {
-            console.error('Error from Branch: ')
+            console.log('Error from Branch: ', error)
           }
         })
       }
