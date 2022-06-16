@@ -42,7 +42,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   }
 
   useEffect(() => {
-    if (isMatchedConversationLoading == false) {
+    if (isMatchedConversationLoading == false && !conversation) {
       fetchAgain()
     }
   }, [isMatchedConversationLoading])
