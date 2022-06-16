@@ -1,14 +1,19 @@
 import React, { useEffect, useState } from 'react'
 import Modal from 'react-native-modal'
 import { IconButton } from 'react-native-paper'
-import { Platform, View } from 'react-native'
+import { Alert, Platform, View } from 'react-native'
 import _ from 'lodash'
 import { useQuery } from 'react-query'
-// import {connectAsync, disconnectAsync, setPurchaseListener, getProductsAsync} from 'expo-in-app-purchases'
-import { initConnection, getProducts, endConnection } from 'react-native-iap'
+import {
+  initConnection,
+  getSubscriptions,
+  endConnection,
+  requestSubscription,
+} from 'react-native-iap'
 
 import { subscription_carousel } from '../../../constants/subscription'
 import {
+  AppStoreProduct,
   SubscriptionModalProps,
   SubscriptionProduct,
 } from './Subscription.props'
@@ -44,8 +49,10 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   close,
 }) => {
   const [selectedCarousel] = useState<number>(0)
-  const [selected, setSelected] = useState<number>(0)
+  const [selected, setSelected] = useState<number>(-1)
   const [rniapInitialized] = useState<boolean>(false)
+  const [, setAppStoreproducts] = useState<AppStoreProduct[]>([])
+
   // TODO: Here i have initialized hard coded data due to api has empty data. Once api will populate data, initial data  should be empty array
   const { data: packages, isLoading: isProductsLoading } = useQuery<
     SubscriptionProduct[],
@@ -58,52 +65,35 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
     }
   )
 
-  console.log('packages ', packages)
-
-  // TODO: cleanup once subscription feature completed
-  // useEffect(() => {
-  //   try {
-  //     connectAsync().then(  response => {
-  //       console.log('init res ', response)
-  //        const items = Platform.select({
-  //         ios: ['Premium1'],
-  //         android: packages?.map(item => item.product_id)
-  //       });
-  //       console.log('items ', items, packages)
-  //       getProductsAsync(['Premium3']).then( products => {
-  //         console.log('ppppp ', products)
-  //       }).catch(error =>{
-  //         console.log('error in fetch product details ', error)
-  //       })
-  //     })
-
-  //   } catch (error) {
-  //     console.log('Error in in app purchase initializing error', error)
-  //   }
-
-  //   return () => {
-  //     // disconnectAsync()
-  //   }
-  // }, [])
+  // const {} = useMutation((body: TUserUpdateRequest) => validateSubscriptionToken())
 
   const __init__ = async () => {
     initConnection()
       .then(async (response) => {
-        console.log('response ', response)
-        try {
-          const products = await getProducts(
-            Platform.select({
-              ios: ['com.bauhauslabs.koin.Premium1'],
-            }) as string[]
-          )
-          console.log('products ', products)
-        } catch (error) {
-          console.warn('Error in procuts fetch ', error)
+        if (response == true) {
+          try {
+            const productIds = packages?.map((item) => item.product_id)
+            const products = await getSubscriptions(
+              Platform.select({
+                ios: productIds,
+                android: productIds,
+              }) as string[]
+            )
+            setAppStoreproducts(products as AppStoreProduct[])
+          } catch (error) {
+            console.warn('Error in products fetch ', error)
+          }
         }
       })
       .catch((error) => {
         console.warn('Error in iap connection ', error)
       })
+  }
+  const requestPurchase = async (sku: string) => {
+    const result = await requestSubscription(sku)
+    if (result?.transactionId) {
+      Alert.alert('Thank you for subscribing')
+    }
   }
   useEffect(() => {
     if (!rniapInitialized) {
@@ -213,8 +203,8 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
             </PressableText>
           </TermsGroup>
           <PressableContinue
-          // onPress={openPaymentSheet}
-          >
+            onPress={() => requestPurchase(packages[selected].product_id)}
+            disabled={selected == -1 ? true : false}>
             <Text color="white" font="nats" weight="600" size={22}>
               Continue
             </Text>

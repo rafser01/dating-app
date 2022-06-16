@@ -2,7 +2,6 @@ PODS:
   - Amplitude (6.0.0)
   - ASN1Decoder (1.8.0)
   - boost (1.76.0)
-  - Branch (0.35.0)
   - DoubleConversion (1.1.6)
   - EASClient (0.2.1):
     - ExpoModulesCore
@@ -13,10 +12,6 @@ PODS:
     - ExpoModulesCore
   - EXBlur (11.1.0):
     - ExpoModulesCore
-  - EXBranch (5.2.0):
-    - Branch (= 0.35.0)
-    - ExpoModulesCore
-    - React-Core
   - EXConstants (13.1.1):
     - ExpoModulesCore
   - EXDevice (4.2.0):
@@ -439,7 +434,6 @@ DEPENDENCIES:
   - EXAmplitude (from `../node_modules/expo-analytics-amplitude/ios`)
   - EXApplication (from `../node_modules/expo-application/ios`)
   - EXBlur (from `../node_modules/expo-blur/ios`)
-  - EXBranch (from `../node_modules/expo-branch/ios`)
   - EXConstants (from `../node_modules/expo-constants/ios`)
   - EXDevice (from `../node_modules/expo-device/ios`)
   - EXErrorRecovery (from `../node_modules/expo-error-recovery/ios`)
@@ -512,7 +506,6 @@ SPEC REPOS:
   trunk:
     - Amplitude
     - ASN1Decoder
-    - Branch
     - fmt
     - Sentry
     - Stripe
@@ -534,8 +527,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-application/ios"
   EXBlur:
     :path: "../node_modules/expo-blur/ios"
-  EXBranch:
-    :path: "../node_modules/expo-branch/ios"
   EXConstants:
     :path: "../node_modules/expo-constants/ios"
   EXDevice:
@@ -671,13 +662,11 @@ SPEC CHECKSUMS:
   Amplitude: cc34fcd8dfffc3470bc2e05f3a4abb0178f6d963
   ASN1Decoder: 6110fdeacfdb41559b1481457a1645be716610aa
   boost: a7c83b31436843459a1961bfd74b96033dc77234
-  Branch: 9a37f707974a128c37829033c49018b79c7e7a2d
   DoubleConversion: 831926d9b8bf8166fd87886c4abab286c2422662
   EASClient: 93565f4d024559b75eac62bc7d50acaa354614f6
   EXAmplitude: 96d6a3f9c2cff499261fc28c952c03b55f7584f9
   EXApplication: d6562af1204162e0ac46d341a7d4e5dc720b33de
   EXBlur: f594bc6b57fc241e906a29e00fb8e54b20c374a8
-  EXBranch: bcbc67d27fd43dd63494093c7fff6960af145267
   EXConstants: fdbe52259365b6a6faaa5e99a3b82cfa6bc2eb61
   EXDevice: 0115b360059ccd32c1701744e374e3259ffbdd3c
   EXErrorRecovery: 3ce46e5d42e53c0371ff048a7f0cbc959968ef4a
@@ -702,8 +691,8 @@ SPEC CHECKSUMS:
   FBLazyVector: a7a655862f6b09625d11c772296b01cd5164b648
   FBReactNativeSpec: 81ce99032d5b586fddd6a38d450f8595f7e04be4
   fmt: ff9d55029c625d3757ed641535fd4a75fedc7ce9
-  glog: 72967d82937d9ee58f236577e0f1f47436b6e8ad
-  RCT-Folly: c4b972745ff748fcfa1aae9dccea0b67148ef4d8
+  glog: 476ee3e89abb49e07f822b48323c51c57124b572
+  RCT-Folly: 4d8508a426467c48885f1151029bc15fa5d7b3b8
   RCTRequired: 3e917ea5377751094f38145fdece525aa90545a0
   RCTTypeSafety: c43c072a4bd60feb49a9570b0517892b4305c45e
   React: 176dd882de001854ced260fad41bb68a31aa4bd0

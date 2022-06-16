@@ -16,7 +16,8 @@
     "build_android": "eas build -p android --profile production",
     "build_ios": "EXPO_NO_CAPABILITY_SYNC=1 eas build -p ios --profile production",
     "submit:android": "eas submit -p android --latest",
-    "submit:ios": "eas submit -p ios --latest"
+    "submit:ios": "eas submit -p ios --latest",
+    "adb:reverse": "~/Library/Android/sdk/platform-tools/adb reverse tcp:8081 tcp:8081"
   },
   "dependencies": {
     "@expo/react-native-action-sheet": "^3.13.0",

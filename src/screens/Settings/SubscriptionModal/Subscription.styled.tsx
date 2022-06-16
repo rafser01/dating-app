@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native'
 import styled from 'styled-components/native'
 import { Text } from '../../../components'
-import { SCREEN_WIDTH } from '../../../constants/layout'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import { scale } from '../../../utils/media'
 
 export const CarouselContainer = styled.View`
@@ -9,6 +9,7 @@ export const CarouselContainer = styled.View`
   padding: ${scale(10)}px;
   border-top-left-radius: ${scale(25)}px;
   border-top-right-radius: ${scale(25)}px;
+  height: 30%;
 `
 
 export const Carousel = styled.FlatList``
@@ -16,6 +17,7 @@ export const CarouselItem = styled.View`
   width: ${scale(SCREEN_WIDTH)}px;
   justify-content: center;
   align-items: center;
+  height: 90%;
 `
 export const CarouselItemGroup = styled.View`
   padding-left: ${scale(30)}px;
@@ -65,7 +67,6 @@ export const ModalheaderText = styled(Text)`
 export const PackagesContainer = styled.View`
   background-color: #f7f7f7;
   padding-horizontal: ${scale(20)}px;
-  /* height: ${scale(100)}px; */
 `
 
 export const CarouselCloseView = styled.View`
@@ -77,13 +78,13 @@ export const CarouselImage = styled.Image`
 `
 export const PackageIconContainer = styled.View`
   align-self: center;
-  padding: ${scale(10)}px;
+  padding: 5%;
 `
 
 export const PackagePressable = styled.TouchableOpacity`
     width: ${scale(SCREEN_WIDTH * 0.42)}px
     margin: ${scale(10)}px;
-    height: ${scale(SCREEN_WIDTH * 0.38)}px;
+    height: ${scale(SCREEN_HEIGHT * 0.165)}px;
     border-radius: ${scale(10)}px;
     background-color: white;
     justify-content: center;
@@ -121,7 +122,7 @@ export const TermsText = styled(Text).attrs({
   weight: '600',
 })``
 export const PressableContinue = styled.TouchableOpacity`
-  background-color: #842bd7;
+  background-color: ${(props) => (props.disabled ? '#A88FF9' : '#842bd7')};
   border-radius: ${scale(25)}px;
   height: ${scale(50)}px;
   width: ${scale(SCREEN_WIDTH * 0.9)}px;

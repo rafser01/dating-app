@@ -16,3 +16,26 @@ export interface PackageProps {
   selected: number
   setSelected: (v: number) => void
 }
+export interface AppStoreProduct {
+  countryCode: string
+  currency: string
+  description: string
+  discounts: []
+  introductoryPrice: string
+  introductoryPriceAsAmountIOS: string
+  introductoryPriceNumberOfPeriodsIOS: string
+  introductoryPricePaymentModeIOS: string
+  introductoryPriceSubscriptionPeriodIOS: string
+  localizedPrice: string
+  price: string
+  productId: string
+  subscriptionPeriodNumberIOS: string
+  subscriptionPeriodUnitIOS: string
+  title: string
+  type: string
+}
+
+export interface ValidateSubscriptionTokenRequest {
+  android_purchase_token: string
+  ios_purchase_token: string
+}
