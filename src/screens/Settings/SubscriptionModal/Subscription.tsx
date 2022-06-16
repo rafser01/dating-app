@@ -3,7 +3,7 @@ import Modal from 'react-native-modal'
 import { IconButton } from 'react-native-paper'
 import { Alert, Platform, View } from 'react-native'
 import _ from 'lodash'
-import { useQuery } from 'react-query'
+import { useMutation, useQuery } from 'react-query'
 import {
   initConnection,
   getSubscriptions,
@@ -43,6 +43,9 @@ import { getSubscriptionPackages } from './Subscription.api'
 import { Text } from '../../../components'
 import { Package } from './components/Package'
 import { ActivityIndicator } from '../../../components/AccountModal/AccountModal.styled'
+import { updateUserProfile } from '../../../fetchers/users'
+import { TUserUpdateRequest } from '../../../fetchers/users.types'
+import Loader from '../../../components/Loader'
 
 export const Subscription: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
@@ -52,6 +55,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   const [selected, setSelected] = useState<number>(-1)
   const [rniapInitialized, setIapInitialized] = useState<boolean>(false)
   const [, setAppStoreproducts] = useState<AppStoreProduct[]>([])
+  const [isLoading, setLoading] = useState<boolean>(false)
 
   const { data: packages, isLoading: isProductsLoading } = useQuery<
     SubscriptionProduct[],
@@ -64,8 +68,15 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
     }
   )
 
-  // TODO: will implement the api in another task
-  // const {} = useMutation((body: TUserUpdateRequest) => validateSubscriptionToken())
+  const { mutate: mutateUser } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: () => {
+        setLoading(false)
+        Alert.alert('Thank you for subscribing')
+      },
+    }
+  )
 
   const __init__ = async () => {
     initConnection()
@@ -91,14 +102,16 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       })
   }
   const requestPurchase = async (sku: string) => {
-    const result = await requestSubscription(sku)
-    if (result?.transactionId) {
-      // response from ios
-      //“productId”: string
-      //“transactionDate”: string
-      //“transactionId”: string
-      //“transactionReceipt”: string
-      Alert.alert('Thank you for subscribing')
+    try {
+      const result = await requestSubscription(sku)
+      if (result?.transactionId) {
+        setLoading(true)
+        mutateUser({
+          apple_purchase_receipt: result?.transactionReceipt,
+        })
+      }
+    } catch (error) {
+      Alert.alert('Subscription failed. Try again')
     }
   }
   useEffect(() => {
@@ -210,10 +223,14 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           </TermsGroup>
           <PressableContinue
             onPress={() => requestPurchase(packages[selected].product_id)}
-            disabled={selected == -1 ? true : false}>
-            <Text color="white" font="nats" weight="600" size={22}>
-              Continue
-            </Text>
+            disabled={isLoading ? true : selected == -1 ? true : false}>
+            {isLoading ? (
+              <Loader color="white" size={24} />
+            ) : (
+              <Text color="white" font="nats" weight="600" size={22}>
+                Continue
+              </Text>
+            )}
           </PressableContinue>
         </PackagesContainer>
       </View>
