@@ -50,10 +50,9 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
 }) => {
   const [selectedCarousel] = useState<number>(0)
   const [selected, setSelected] = useState<number>(-1)
-  const [rniapInitialized] = useState<boolean>(false)
+  const [rniapInitialized, setIapInitialized] = useState<boolean>(false)
   const [, setAppStoreproducts] = useState<AppStoreProduct[]>([])
 
-  // TODO: Here i have initialized hard coded data due to api has empty data. Once api will populate data, initial data  should be empty array
   const { data: packages, isLoading: isProductsLoading } = useQuery<
     SubscriptionProduct[],
     Error
@@ -65,12 +64,14 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
     }
   )
 
+  // TODO: will implement the api in another task
   // const {} = useMutation((body: TUserUpdateRequest) => validateSubscriptionToken())
 
   const __init__ = async () => {
     initConnection()
       .then(async (response) => {
         if (response == true) {
+          setIapInitialized(true)
           try {
             const productIds = packages?.map((item) => item.product_id)
             const products = await getSubscriptions(
