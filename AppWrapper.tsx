@@ -35,7 +35,7 @@ const AppWrapper = ({ children }: Props) => {
         return
       }
       if (Constants.appOwnership === 'standalone') {
-        branch.subscribe(({ error, params, uri }) => {
+        branch.subscribe(({ error }) => {
           if (error) {
             console.log('Error from Branch: ', error)
           }
