@@ -14,6 +14,7 @@ import {
 } from './SignUpNotification.styled'
 import { AMPLITUDE_PICK_NOTIFICATION_PREFERENCE } from '../../constants/amplitude'
 import DisableNotificationsModal from '../../components/DisableNotificationsModal'
+import { ids } from '../../constants/testConfig'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
@@ -85,6 +86,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       {!showConfirmModal && (
         <SignUpNotificationContainer>
           <SignUpNotificationButton
+            testID={ids.testEnableNotification}
             style={{
               backgroundColor:
                 isEnabled === null || !isEnabled ? '#f6f6f6' : '#6A41ED',
@@ -100,6 +102,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
             </SignUpNotificationText>
           </SignUpNotificationButton>
           <SignUpNotificationButton
+            testID={ids.testDisableNotification}
             style={{
               backgroundColor:
                 isEnabled === null || isEnabled ? '#f6f6f6' : '#6A41ED',

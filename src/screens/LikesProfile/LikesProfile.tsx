@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { Animated } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
@@ -28,7 +28,7 @@ import { AMPLITUDE_MATCH } from '../../constants/amplitude'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
-import { getConversationsThunk } from '../../store/matches'
+import { getConversationsThunk, setLoader } from '../../store/matches'
 import { DislikeProfileAnimation } from '../Discover/components/animation/DislikeAnimation'
 
 const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
@@ -76,18 +76,12 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     ]).start()
   }
 
-  const { mutate: mutateUpsertGrade } = useMutation(
+  const { mutate: mutateUpsertGrade, isLoading } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
-        queryClient.invalidateQueries(['UserInterested', authUser?.id])
-        queryClient.invalidateQueries(['Counters'])
-        dispatch(getConversationsThunk())
-
         if (response.liked) {
           if (response.matched_user) {
-            queryClient.invalidateQueries(['Counters'])
-
             const milesAway = authUser
               ? calculateMilesAway(authUser, user)
               : undefined
@@ -123,6 +117,18 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       },
     }
   )
+
+  const refetchData = async () => {
+    dispatch(setLoader(true))
+    dispatch(getConversationsThunk())
+    await queryClient.invalidateQueries(['UserInterested'])
+    await queryClient.invalidateQueries(['Counters'])
+    dispatch(setLoader(false))
+  }
+
+  useEffect(() => {
+    refetchData()
+  }, [isLoading])
 
   const handleAction = async (isLike: boolean) => {
     mutateUpsertGrade({

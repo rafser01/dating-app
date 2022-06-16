@@ -9,7 +9,7 @@ import FlashMessage from 'react-native-flash-message'
 import Constants from 'expo-constants'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 // import { showMessage } from 'react-native-flash-message'
-
+import branch from 'react-native-branch'
 import { env } from './src/config/env'
 
 type Props = {
@@ -35,13 +35,11 @@ const AppWrapper = ({ children }: Props) => {
         return
       }
       if (Constants.appOwnership === 'standalone') {
-        // TODO: use react-native-branch
-        // const { default: Branch } = await import('expo-branch')
-        // Branch.subscribe(({ error }: Record<string, unknown>) => {
-        //   if (error) {
-        //     console.error('Error from Branch: ')
-        //   }
-        // })
+        branch.subscribe(({ error, params, uri }) => {
+          if (error) {
+            console.log('Error from Branch: ', error)
+          }
+        })
       }
       await Amplitude.initializeAsync(env.AMPLITUDE_API_KEY)
       Amplitude.setTrackingOptionsAsync({ disableCarrier: true })

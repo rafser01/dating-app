@@ -11,20 +11,34 @@ import {
   ItsAMatchOverlappingImageContent,
   ItsAMatchButton,
   ItsAMatchButtonStart,
+  LoaderContainer,
 } from './ItsAMatch.styled'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
+import Loader from '../../components/Loader'
+import { Alert } from 'react-native'
 
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { conversationUser, channelUrl, from } = route.params
   const { user } = useSelector((state: RootState) => state.auth)
+  const { isConversationsLoading } = useSelector(
+    (state: RootState) => state.matches
+  )
 
-  const { data: conversation } = useQuery<TConversation, Error>(
-    ['Conversation', channelUrl],
-    () => getConversation(channelUrl)
+  const {
+    data: conversation,
+    isLoading: IsMatchedConversationLoading,
+    isError,
+    error,
+  } = useQuery<TConversation, Error>(['Conversation', channelUrl], () =>
+    getConversation(channelUrl)
   )
 
   const goToChat = async () => {
+    if (isError) {
+      Alert.alert(`Conversation Error`, error.message)
+      return
+    }
     if (conversation) {
       navigation.push('MESSAGES_NAVIGATOR', { conversation })
     } else {
@@ -54,9 +68,15 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
         }}>
         Keep Matching
       </ItsAMatchButton>
-      <ItsAMatchButtonStart onPress={goToChat}>
-        Start the chat
-      </ItsAMatchButtonStart>
+      {isConversationsLoading || IsMatchedConversationLoading ? (
+        <LoaderContainer>
+          <Loader color="white" size={24} />
+        </LoaderContainer>
+      ) : (
+        <ItsAMatchButtonStart onPress={goToChat}>
+          Start the chat
+        </ItsAMatchButtonStart>
+      )}
     </ItsAMatchContainer>
   )
 }

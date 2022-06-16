@@ -12,7 +12,7 @@ import { setRefreshToken, setToken } from '../../store/user'
 import { LABLES } from '../../constants/appConstants'
 import { useIsFocused } from '@react-navigation/native'
 /* eslint @typescript-eslint/no-var-requires: "off" */
-const splashImage = require('../../assets/icons/gather-splash-screen.png')
+const splashImage = require('../../assets/icons/splash.png')
 
 export const Splash = ({ navigation }: SplashNotificationProps) => {
   const isFocused = useIsFocused()

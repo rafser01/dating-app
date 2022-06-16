@@ -92,6 +92,11 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   const requestPurchase = async (sku: string) => {
     const result = await requestSubscription(sku)
     if (result?.transactionId) {
+      // response from ios
+      //“productId”: string
+      //“transactionDate”: string
+      //“transactionId”: string
+      //“transactionReceipt”: string
       Alert.alert('Thank you for subscribing')
     }
   }
