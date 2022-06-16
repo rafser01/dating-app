@@ -4,6 +4,7 @@ import { typography } from '../../theme/typography'
 import { SCREEN_HEIGHT } from '../../constants/layout'
 import Text from '../../components/Text'
 import Button from '../../components/Button'
+import { Color } from '../../theme/color'
 
 const MARGIN_BOTTOM_BASE = SCREEN_HEIGHT * 0.05
 
@@ -13,7 +14,7 @@ export const ItsAMatchContainer = styled.View`
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #6a41ed;
+  background-color: ${Color.PURPLE};
   padding-bottom: ${SCREEN_HEIGHT * 0.1}px;
 `
 export const ItsAMatchTitle = styled(Text).attrs(() => ({

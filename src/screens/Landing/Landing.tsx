@@ -18,6 +18,7 @@ import {
   TERMS_OF_SERVICE_URL,
 } from '../../constants/urls'
 import { ids } from '../../constants/testConfig'
+import { Color } from '../../theme/color'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
@@ -86,7 +87,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             color="white"
             testID={ids.testCreateAccount}
             textProps={{
-              color: '#6A41ED',
+              color: Color.PURPLE,
             }}
             onPress={async () => {
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN')

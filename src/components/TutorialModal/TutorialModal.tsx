@@ -4,6 +4,7 @@ import { View, Text, TouchableOpacity, Modal } from 'react-native'
 import { TutorialModalProps } from './TutorialModal.props'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import styled from 'styled-components/native'
+import { Color } from '../../theme/color'
 
 export const MessageListBubbleLeftTriangle = styled.View`
   position: absolute;
@@ -106,7 +107,7 @@ const TutorialModal = ({
               }}>
               <Text
                 style={{
-                  color: '#6A41ED',
+                  color: Color.PURPLE,
                   fontSize: 18,
                   fontWeight: '700',
                   textAlign: 'left',
