@@ -1,5 +1,6 @@
 import styled from 'styled-components/native'
 import Text from '../../components/Text'
+import { Color } from '../../theme/color'
 import { scale } from '../../utils/media'
 
 export const SettingsContainer = styled.View`
@@ -26,7 +27,7 @@ export const SettingsContainerUserItem = styled.TouchableOpacity`
   align-items: center;
 `
 export const SettingsUserContainer = styled.View`
-  background-color: #6a41ed;
+  background-color: ${Color.PURPLE};
   width: 180px;
   height: 180px;
   border-radius: 90px;

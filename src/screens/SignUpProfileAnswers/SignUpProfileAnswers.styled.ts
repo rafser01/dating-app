@@ -20,7 +20,7 @@ export const SignUpProfileAnswersRowButtonRound = styled.TouchableOpacity<{
   top: -5px;
   width: 20px;
   height: 20px;
-  background-color: ${({ valid }) => (valid ? '#ffffff' : '#6A41ED')};
+  background-color: ${({ valid }) => (valid ? '#ffffff' : Color.PURPLE)};
   border-radius: 10px;
   justify-content: center;
 `

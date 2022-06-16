@@ -89,7 +89,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
             testID={ids.testEnableNotification}
             style={{
               backgroundColor:
-                isEnabled === null || !isEnabled ? '#f6f6f6' : '#6A41ED',
+                isEnabled === null || !isEnabled ? '#f6f6f6' : Color.PURPLE,
             }}
             onPress={() => {
               setIsEnabled(true)
@@ -105,7 +105,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
             testID={ids.testDisableNotification}
             style={{
               backgroundColor:
-                isEnabled === null || isEnabled ? '#f6f6f6' : '#6A41ED',
+                isEnabled === null || isEnabled ? '#f6f6f6' : Color.PURPLE,
             }}
             onPress={() => {
               setShowConfirmModal(true)
