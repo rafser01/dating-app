@@ -20,6 +20,7 @@ import { SCREEN_HEIGHT } from '../constants/layout'
 import { TCounters } from '../fetchers/users.types'
 import { getCounters } from '../fetchers/users'
 import { isIOS } from '../utils/helper'
+import { Color } from '../theme/color'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -44,7 +45,7 @@ const ItemCountContainer = styled.View`
   position: relative;
   margin-left: -5px;
   bottom: ${SCREEN_HEIGHT * 0.01}px;
-  background-color: #6a41ed;
+  background-color: ${Color.PURPLE};
 `
 
 const Item = styled.View`

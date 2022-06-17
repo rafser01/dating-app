@@ -2,10 +2,11 @@ import { StyleSheet } from 'react-native'
 import styled from 'styled-components/native'
 import { Text } from '../../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
+import { Color } from '../../../theme/color'
 import { scale } from '../../../utils/media'
 
 export const CarouselContainer = styled.View`
-  background-color: #842bd7;
+  background-color: ${Color.PURPLE};
   padding: ${scale(10)}px;
   border-top-left-radius: ${scale(25)}px;
   border-top-right-radius: ${scale(25)}px;
@@ -48,7 +49,7 @@ export const Pointer = styled.View`
   height: ${scale(14)}px;
   border-radius: ${scale(7)}px;
   background-color: ${(props) =>
-    props.selectedCarousel == props.index ? '#842BD7' : '#DADADA'};
+    props.selectedCarousel == props.index ? Color.PURPLE : '#DADADA'};
   align-self: center;
 `
 export const HorizontalSliderGroup = styled.View`
@@ -90,7 +91,7 @@ export const PackagePressable = styled.TouchableOpacity`
     justify-content: center;
     align-items: center;
     border-color: ${(props) =>
-      props.selected === props.index ? '#842BD7' : '#D7D7D7'};
+      props.selected === props.index ? Color.PURPLE : '#D7D7D7'};
     border-width:  ${(props) =>
       props.selected === props.index ? '2px' : '1px'};;
 `
@@ -122,7 +123,7 @@ export const TermsText = styled(Text).attrs({
   weight: '600',
 })``
 export const PressableContinue = styled.TouchableOpacity`
-  background-color: ${(props) => (props.disabled ? '#A88FF9' : '#842bd7')};
+  background-color: ${(props) => (props.disabled ? '#A88FF9' : Color.PURPLE)};
   border-radius: ${scale(25)}px;
   height: ${scale(50)}px;
   width: ${scale(SCREEN_WIDTH * 0.9)}px;
@@ -139,5 +140,5 @@ export const styles = StyleSheet.create({
     alignContent: 'flex-end',
     marginTop: 'auto',
   },
-  model: { marginHorizontal: 0, marginBottom: 0 },
+  modal: { marginHorizontal: 0, marginBottom: 0 },
 })

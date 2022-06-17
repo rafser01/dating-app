@@ -19,6 +19,7 @@ import LandingLogo from '../../assets/icons/new-logo-purple.png'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { AMPLITUDE_AGREE_GUIDELINES } from '../../constants/amplitude'
 import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
+import { Color } from '../../theme/color'
 
 const WelcomeScreen = () => {
   const queryClient = useQueryClient()
@@ -158,7 +159,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   button: {
-    backgroundColor: '#6A41ED',
+    backgroundColor: Color.PURPLE,
     width: SCREEN_WIDTH * 0.8,
     height: 50,
     justifyContent: 'center',

@@ -1,5 +1,5 @@
 export * from './types'
-import { colors } from './color'
+import { colorTheme } from './color'
 import React, { FC } from 'react'
 import { typography } from './typography'
 import { Theme, ThemeUpdate, THEME_DARK, THEME_LIGHT } from './types'
@@ -9,8 +9,8 @@ export * from './palette'
 export * from './typography'
 
 export const theme: Theme = {
-  colors: colors.THEME_LIGHT,
-  colorTheme: colors,
+  colors: colorTheme.THEME_LIGHT,
+  colorTheme: colorTheme,
   typography,
 }
 

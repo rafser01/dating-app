@@ -1,6 +1,7 @@
 import React from 'react'
 import { View, Platform } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { Color } from '../../theme/color'
 
 type ProgressType = {
   progress: number
@@ -20,7 +21,7 @@ const ProgressBar = ({ progress }: ProgressType) => {
         style={{
           width: SCREEN_WIDTH * (progress / 8),
           height: 5,
-          backgroundColor: '#6A41ED',
+          backgroundColor: Color.PURPLE,
         }}></View>
     </View>
   )

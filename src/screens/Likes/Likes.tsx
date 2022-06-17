@@ -32,6 +32,7 @@ import { UpgradePrompt } from '../../components/UpgradePrompt'
 import { SCREEN_WIDTH } from '../../constants/layout'
 const IMAGE_SIZE = SCREEN_WIDTH * 0.9
 import { ActivityIndicator } from '../../components/AccountModal/AccountModal.styled'
+import { Color } from '../../theme/color'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const [likeLimit, setLikeLimit] = useState<string | null>('')
@@ -70,7 +71,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
 
   const renderHeader = () => (
     <>
-      {loading && <ActivityIndicator color={'#6a41ed'} size={'large'} />}
+      {loading && <ActivityIndicator color={Color.PURPLE} size={'large'} />}
       <LikeCardContainer
         onPress={() => {
           if (likeLimit === null) {

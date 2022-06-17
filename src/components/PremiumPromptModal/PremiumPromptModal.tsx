@@ -10,6 +10,7 @@ import { Text } from '../../components'
 import HeartIcon from '../../assets/icons/heart.png'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import XIcon from '../../assets/icons/x-icon.png'
+import { Color } from '../../theme/color'
 
 const PremiumPromptModal = () => {
   const navigation = useNavigation()
@@ -72,7 +73,7 @@ const PremiumPromptModal = () => {
         style={{
           width: SCREEN_WIDTH,
           height: SCREEN_HEIGHT * 0.47,
-          backgroundColor: '#6A41ED',
+          backgroundColor: Color.PURPLE,
           paddingTop: SCREEN_HEIGHT * 0.05,
           flexDirection: 'column',
         }}>

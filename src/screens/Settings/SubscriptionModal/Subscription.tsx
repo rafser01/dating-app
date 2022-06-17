@@ -11,7 +11,8 @@ import {
   requestSubscription,
 } from 'react-native-iap'
 
-import { subscription_carousel } from '../../../constants/subscription'
+import { SUBSCRIPTION_CAROUSEL_DATA } from '../../../constants/subscription'
+
 import {
   AppStoreProduct,
   SubscriptionModalProps,
@@ -114,7 +115,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   let i = 0
   return (
     <Modal
-      style={styles.model}
+      style={styles.modal}
       onBackdropPress={close}
       isVisible={isSubscriptionVisible}
       animationIn={'slideInUp'}
@@ -138,7 +139,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
             <Carousel
               width={SCREEN_WIDTH}
               height={SCREEN_HEIGHT * 0.22}
-              data={subscription_carousel}
+              data={SUBSCRIPTION_CAROUSEL_DATA}
               horizontal={true}
               scrollEnabled={false}
               renderItem={({ item, index }) => {
