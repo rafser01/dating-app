@@ -15,6 +15,7 @@ import {
 import { AMPLITUDE_PICK_NOTIFICATION_PREFERENCE } from '../../constants/amplitude'
 import DisableNotificationsModal from '../../components/DisableNotificationsModal'
 import { ids } from '../../constants/testConfig'
+import { Color } from '../../theme/color'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
