@@ -1,5 +1,6 @@
 import Text from '../../components/Text'
 import styled from 'styled-components/native'
+import { Color } from '../../theme/color'
 
 export const UserGenderStepText = styled(Text)`
   font-style: normal;
