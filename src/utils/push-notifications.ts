@@ -1,7 +1,7 @@
 import Constants from 'expo-constants'
 import { Platform } from 'react-native'
 import * as Notifications from 'expo-notifications'
-import { EXPO_PUSH } from '../constants/urls'
+import { Url } from '../constants/urls'
 
 export async function registerForPushNotificationsAsync() {
   let token
@@ -40,7 +40,7 @@ export async function sendPushNotification(
   data: Record<string, unknown>,
   sound: string | undefined = 'default'
 ) {
-  await fetch(EXPO_PUSH, {
+  await fetch(Url.EXPO_PUSH, {
     method: 'POST',
     headers: {
       Accept: 'application/json',

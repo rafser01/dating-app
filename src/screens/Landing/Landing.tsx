@@ -12,13 +12,8 @@ import LandingLogo from '../../assets/icons/new-logo.png'
 import { LandingProps } from './Landing.props'
 import Button from '../../components/Button'
 import WebViewModal from '../../components/WebViewModal'
-import {
-  COOKIE_POLICY_URL,
-  PRIVACY_POLICY_URL,
-  TERMS_OF_SERVICE_URL,
-} from '../../constants/urls'
-import { ids } from '../../constants/testConfig'
 import { Color } from '../../theme/color'
+import { testAutomationIds, Url } from '../../constants'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
@@ -28,21 +23,21 @@ const LandingScreen = ({ navigation }: LandingProps) => {
   return (
     <LandingContainer>
       <WebViewModal
-        uri={TERMS_OF_SERVICE_URL}
+        uri={Url.TERMS_OF_SERVICE}
         visible={termsOfServiceVisible}
         onRequestClose={() => {
           setTermsOfServiceVisible(false)
         }}
       />
       <WebViewModal
-        uri={COOKIE_POLICY_URL}
+        uri={Url.COOKIE_POLICY}
         visible={cookiePolicyVisible}
         onRequestClose={() => {
           setCookiePolicyVisible(false)
         }}
       />
       <WebViewModal
-        uri={PRIVACY_POLICY_URL}
+        uri={Url.PRIVACY_POLICY}
         visible={privacyPolicyVisible}
         onRequestClose={() => {
           setPrivacyPolicyVisible(false)
@@ -85,7 +80,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
           </LandingPolicy>
           <Button
             color="white"
-            testID={ids.testCreateAccount}
+            testID={testAutomationIds.testCreateAccount}
             textProps={{
               color: Color.PURPLE,
             }}
@@ -97,7 +92,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
           </Button>
           <Button
             variant="text"
-            testID={ids.testSignIn}
+            testID={testAutomationIds.testSignIn}
             onPress={() =>
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN', { login: true })
             }

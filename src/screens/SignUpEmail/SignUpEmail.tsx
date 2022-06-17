@@ -17,7 +17,7 @@ import {
 } from './SignUpEmail.styled'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { AMPLITUDE_FILL_EMAIL_ADDRESS } from '../../constants/amplitude'
-import { ids } from '../../constants/testConfig'
+import { testAutomationIds } from '../../constants/testConfig'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
@@ -99,7 +99,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
           mt={24}
           textContentType="emailAddress"
           value={email}
-          testID={ids.testInputEmail}
+          testID={testAutomationIds.testInputEmail}
           onChangeText={setEmail}
           autoCapitalize="none"
           style={{ flex: 1, fontSize: IS_BIG_SCREEN ? 38 : 34 }}
@@ -108,7 +108,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
       </SignUpEmailContainer>
       <SignUpSkipContainer
         onPress={handleSkipPress}
-        testID={ids.testSkipEmail}
+        testID={testAutomationIds.testSkipEmail}
         style={{
           bottom: inputPadding,
         }}>
