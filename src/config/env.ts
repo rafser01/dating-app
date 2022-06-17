@@ -32,7 +32,7 @@ const getEnv = (targetName: TargetsName): Environment => {
         TARGET_NAME: targetName,
         AMPLITUDE_API_KEY: '4299a75178a3d7b9e3607defdd3db807',
         GOOGLE_MAPS_KEY: 'AIzaSyDQOU5VVg9y7oyzSpxZvwcB3eFqk63GKjc',
-        REDUX_LOGGING: false,
+        REDUX_LOGGING: true,
       }
     case 'dev':
     default:

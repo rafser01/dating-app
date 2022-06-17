@@ -1,16 +1,20 @@
 import React, { useEffect, useState } from 'react'
 import Modal from 'react-native-modal'
 import { IconButton } from 'react-native-paper'
-import { Platform, View } from 'react-native'
+import { Alert, Platform, View } from 'react-native'
 import _ from 'lodash'
 import { useQuery } from 'react-query'
-import * as InAppPurchases from 'expo-in-app-purchases'
+import {
+  initConnection,
+  getSubscriptions,
+  endConnection,
+  requestSubscription,
+} from 'react-native-iap'
+
+import { SUBSCRIPTION_CAROUSEL_DATA } from '../../../constants/subscription'
 
 import {
-  PACKAGE_INITIAL_DATA,
-  SUBSCRIPTION_CAROUSEL_DATA,
-} from '../../../constants/subscription'
-import {
+  AppStoreProduct,
   SubscriptionModalProps,
   SubscriptionProduct,
 } from './Subscription.props'
@@ -39,28 +43,72 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import { getSubscriptionPackages } from './Subscription.api'
 import { Text } from '../../../components'
 import { Package } from './components/Package'
+import { ActivityIndicator } from '../../../components/AccountModal/AccountModal.styled'
 
 export const Subscription: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
   close,
 }) => {
   const [selectedCarousel] = useState<number>(0)
-  const [selected, setSelected] = useState<number>(0)
+  const [selected, setSelected] = useState<number>(-1)
+  const [rniapInitialized, setIapInitialized] = useState<boolean>(false)
+  const [, setAppStoreproducts] = useState<AppStoreProduct[]>([])
 
-  // TODO: Here i have initialized hard coded data due to api has empty data. Once api will populate data, initial data  should be empty array
-  const { data: packages } = useQuery<SubscriptionProduct[], Error>(
+  const { data: packages, isLoading: isProductsLoading } = useQuery<
+    SubscriptionProduct[],
+    Error
+  >(
     ['SubscriptionPackages'],
     () => getSubscriptionPackages(Platform.OS as 'ios' | 'android'),
     {
-      initialData: PACKAGE_INITIAL_DATA,
+      initialData: [],
     }
   )
 
+  // TODO: will implement the api in another task
+  // const {} = useMutation((body: TUserUpdateRequest) => validateSubscriptionToken())
+
+  const __init__ = async () => {
+    initConnection()
+      .then(async (response) => {
+        if (response == true) {
+          setIapInitialized(true)
+          try {
+            const productIds = packages?.map((item) => item.product_id)
+            const products = await getSubscriptions(
+              Platform.select({
+                ios: productIds,
+                android: productIds,
+              }) as string[]
+            )
+            setAppStoreproducts(products as AppStoreProduct[])
+          } catch (error) {
+            console.warn('Error in products fetch ', error)
+          }
+        }
+      })
+      .catch((error) => {
+        console.warn('Error in iap connection ', error)
+      })
+  }
+  const requestPurchase = async (sku: string) => {
+    const result = await requestSubscription(sku)
+    if (result?.transactionId) {
+      // response from ios
+      //“productId”: string
+      //“transactionDate”: string
+      //“transactionId”: string
+      //“transactionReceipt”: string
+      Alert.alert('Thank you for subscribing')
+    }
+  }
   useEffect(() => {
-    InAppPurchases.connectAsync()
+    if (!rniapInitialized) {
+      __init__()
+    }
 
     return () => {
-      InAppPurchases.disconnectAsync()
+      endConnection()
     }
   }, [])
 
@@ -114,6 +162,9 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
         {/** packages */}
         <PackagesContainer>
           <PointerContainer>
+            {isProductsLoading && (
+              <ActivityIndicator size={'large'} color="#842BD7" />
+            )}
             {[0, 1, 2].map((item, index) => {
               return (
                 <Pointer
@@ -159,8 +210,8 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
             </PressableText>
           </TermsGroup>
           <PressableContinue
-          // onPress={openPaymentSheet}
-          >
+            onPress={() => requestPurchase(packages[selected].product_id)}
+            disabled={selected == -1 ? true : false}>
             <Text color="white" font="nats" weight="600" size={22}>
               Continue
             </Text>
