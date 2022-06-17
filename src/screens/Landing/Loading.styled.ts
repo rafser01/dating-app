@@ -3,6 +3,7 @@ import { Title, Text } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import styled from 'styled-components/native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { Color } from '../../theme/color'
 import { typography } from '../../theme/typography'
 
 export const LandingContainer = styled(View)`
@@ -11,7 +12,7 @@ export const LandingContainer = styled(View)`
 
 export const LandingSafeArea = styled(SafeAreaView)`
   flex: 1;
-  background-color: #6a41ed;
+  background-color: ${Color.PURPLE};
 `
 
 export const LandingLogoContainer = styled(View)`

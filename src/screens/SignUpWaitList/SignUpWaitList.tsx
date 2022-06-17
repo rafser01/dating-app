@@ -17,6 +17,7 @@ import {
 } from './SignUpWaitList.styled'
 import countdownImage from '../../assets/images/countdown.png'
 import messageHandler from '../../utils/message-handler'
+import { Color } from '../../theme/color'
 
 const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
   const [locationUsers, setLocationUsers] = useState(0)
@@ -90,7 +91,7 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
         </SignUpWaitListNumber>
         <SignUpWaitListTitle>more signups to launch</SignUpWaitListTitle>
         <SignUpWaitListButton
-          style={{ backgroundColor: '#6A41ED', marginTop: 10 }}
+          style={{ backgroundColor: Color.PURPLE, marginTop: 10 }}
           onPress={handleShareApp}>
           <SignUpNotificationText style={{ color: 'white' }}>
             Let&apos;s get there

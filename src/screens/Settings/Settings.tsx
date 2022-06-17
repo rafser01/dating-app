@@ -43,6 +43,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouteContext } from '../../contexts/route'
 import { getVersion } from '../../utils/version'
 import { Subscription } from './SubscriptionModal'
+import { Color } from '../../theme/color'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
@@ -225,7 +226,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
                 align="center"
                 weight="bold"
                 font="alata"
-                color="#6A41ED">
+                color={Color.PURPLE}>
                 Gather
               </Text>
               <HeaderButton

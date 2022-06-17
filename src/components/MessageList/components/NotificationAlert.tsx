@@ -10,6 +10,7 @@ import { AMPLITUDE_PICK_NOTIFICATION_PREFERENCE } from '../../../constants/ampli
 import Text from '../../Text'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import XIcon from '../../../assets/icons/x-icon.png'
+import { Color } from '../../../theme/color'
 
 type Props = {
   onClose: () => void
@@ -78,7 +79,7 @@ const NotificationAlert = ({ onClose, conversationUser }: Props) => {
       <TouchableOpacity
         onPress={onActivateNotifications}
         style={{
-          backgroundColor: '#6A41ED',
+          backgroundColor: Color.PURPLE,
           borderRadius: 25,
           height: 40,
           width: SCREEN_WIDTH * 0.6,

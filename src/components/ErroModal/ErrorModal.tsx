@@ -5,6 +5,7 @@ import { ErrorModalProps } from './ErrorModal.props'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import styled from 'styled-components/native'
 import { typography } from '../../theme'
+import { Color } from '../../theme/color'
 
 export const MessageListBubbleLeftTriangle = styled.View`
   position: absolute;
@@ -123,7 +124,7 @@ const ErrorModal = ({
                   }}>
                   <Text
                     style={{
-                      color: '#6A41ED',
+                      color: Color.PURPLE,
                       fontSize: 22,
                       textAlign: 'center',
                       fontFamily: typography.nats,
