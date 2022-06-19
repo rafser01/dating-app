@@ -58,9 +58,8 @@
   [self.window makeKeyAndVisible];
 
   [super application:application didFinishLaunchingWithOptions:launchOptions];
-    [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
-  // [RNBranch.setRequestMetadataKey("insert_user_id", "d7f9391727fb61aa24fe2aab907bef74")]
-
+  [RNBranch.branch setRequestMetadataKey:@"$insert_user_id" value: @"d7f9391727fb61aa24fe2aab907bef74"];
+  [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
   return YES;
 }
 
