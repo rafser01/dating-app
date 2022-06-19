@@ -83,6 +83,10 @@ export type TUser = {
   created_at?: Date | string
   preferences?: TUserPreference
   apple_purchase_receipt?: string
+  productId?: string
+  transactionDate?: string
+  transactionId?: string
+  transactionReceipt?: string
 }
 
 export type TUserUpdateRequest = Omit<

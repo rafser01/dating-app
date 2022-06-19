@@ -19,12 +19,12 @@ export const Package: React.FC<PackageProps> = ({
       ? 'Lifetime'
       : item.duration > 1
       ? item.duration + ' months'
-      : '1 month'
+      : '1 Month'
   const price =
-    item.duration > 6
+    item.duration == -1
       ? `$${item.price}`
       : item.duration > 1
-      ? `$${item.price}/ months`
+      ? `$${item.price}/ ${item.duration} months`
       : `$${item.price}/ month`
   let imageSource
   switch (index) {
@@ -40,6 +40,7 @@ export const Package: React.FC<PackageProps> = ({
     default:
       imageSource = require('../../../../assets/icons/package1.png')
   }
+
   return (
     <PackagePressable
       key={index}

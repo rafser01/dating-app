@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import Modal from 'react-native-modal'
 import { IconButton } from 'react-native-paper'
 import { Alert, Platform, View } from 'react-native'
@@ -47,17 +47,24 @@ import { ActivityIndicator } from '../../../components/AccountModal/AccountModal
 import { updateUserProfile } from '../../../fetchers/users'
 import { TUserUpdateRequest } from '../../../fetchers/users.types'
 import Loader from '../../../components/Loader'
+import WebViewModal from '../../../components/WebViewModal'
+import { TERMS_OF_SERVICE_URL } from '../../../constants/urls'
+
+let currentSlideIndex = 0
 
 export const Subscription: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
   close,
 }) => {
-  const [selectedCarousel] = useState<number>(0)
+  const [selectedCarousel, setSelectedCarousel] = useState<number>(0)
   const [selected, setSelected] = useState<number>(-1)
   const [rniapInitialized, setIapInitialized] = useState<boolean>(false)
   const [, setAppStoreproducts] = useState<AppStoreProduct[]>([])
   const [isLoading, setLoading] = useState<boolean>(false)
+  const [termsOfServiceVisible, setTermsOfServiceVisible] =
+    useState<boolean>(false)
 
+  const list = useRef()
   const { data: packages, isLoading: isProductsLoading } = useQuery<
     SubscriptionProduct[],
     Error
@@ -76,8 +83,30 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
         setLoading(false)
         Alert.alert('Thank you for subscribing')
       },
+      onError: () => {
+        setLoading(false)
+        Alert.alert('Subscription failed. Try again')
+      },
     }
   )
+  useEffect(() => {
+    const unsubscribe = setInterval(() => {
+      _goToNextPage()
+    }, 2500)
+
+    return () => clearInterval(unsubscribe)
+  }, [])
+
+  const _goToNextPage = () => {
+    if (currentSlideIndex >= SUBSCRIPTION_CAROUSEL_DATA.length - 1)
+      currentSlideIndex = -1
+
+    list?.current?.scrollToIndex({
+      index: ++currentSlideIndex,
+      animated: true,
+    })
+    setSelectedCarousel(currentSlideIndex)
+  }
 
   const __init__ = async () => {
     initConnection()
@@ -108,7 +137,10 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       if (result?.transactionId) {
         setLoading(true)
         mutateUser({
-          apple_purchase_receipt: result?.transactionReceipt,
+          productId: result.productId,
+          transactionDate: result.transactionDate,
+          transactionId: result.transactionId,
+          transactionReceipt: result.transactionReceipt,
         })
       }
     } catch (error) {
@@ -134,6 +166,13 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       animationIn={'slideInUp'}
       animationOut={'slideOutDown'}>
       <View style={styles.modalContainer}>
+        <WebViewModal
+          uri={TERMS_OF_SERVICE_URL}
+          visible={termsOfServiceVisible}
+          onRequestClose={() => {
+            setTermsOfServiceVisible(false)
+          }}
+        />
         {/** Section  carousel **/}
         <CarouselContainer>
           <CarouselHeader>
@@ -150,6 +189,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           </CarouselHeader>
           <HorizontalSliderGroup>
             <Carousel
+              ref={list}
               width={SCREEN_WIDTH}
               height={SCREEN_HEIGHT * 0.22}
               data={SUBSCRIPTION_CAROUSEL_DATA}
@@ -214,8 +254,14 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
             <PressableText>
               <TermsText>Recurring billing, cancel any time.</TermsText>
               <TermsText>
-                {`By tapping the Continue, your payment will be charged to your Google Play account, and your subscription will automatically renew for the same package length at the same price until you cancel in settings in the Google play store. By tapping continue, you agree to our`}
-                <TermsText style={{ textDecorationLine: 'underline' }}>
+                {`By tapping the Continue, your payment will be charged to your ${
+                  Platform.OS == 'android' ? 'Google Play' : 'App Store'
+                } account, and your subscription will automatically renew for the same package length at the same price until you cancel in settings in the ${
+                  Platform.OS == 'android' ? 'Google Play store' : 'App Store'
+                }. By tapping continue, you agree to our`}
+                <TermsText
+                  onPress={() => setTermsOfServiceVisible(true)}
+                  style={{ textDecorationLine: 'underline' }}>
                   {' '}
                   Terms.
                 </TermsText>
@@ -223,7 +269,13 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
             </PressableText>
           </TermsGroup>
           <PressableContinue
-            onPress={() => requestPurchase(packages[selected].product_id)}
+            onPress={() => {
+              if (packages) {
+                requestPurchase(packages[selected].product_id)
+              } else {
+                Alert.alert('No packages available')
+              }
+            }}
             disabled={isLoading ? true : selected == -1 ? true : false}>
             {isLoading ? (
               <Loader color="white" size={24} />
