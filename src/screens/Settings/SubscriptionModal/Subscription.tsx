@@ -83,6 +83,10 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
         setLoading(false)
         Alert.alert('Thank you for subscribing')
       },
+      onError: () => {
+        setLoading(false)
+        Alert.alert('Subscription failed. Try again')
+      },
     }
   )
   useEffect(() => {
@@ -133,7 +137,10 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       if (result?.transactionId) {
         setLoading(true)
         mutateUser({
-          apple_purchase_receipt: result?.transactionReceipt,
+          productId: result.productId,
+          transactionDate: result.transactionDate,
+          transactionId: result.transactionId,
+          transactionReceipt: result.transactionReceipt,
         })
       }
     } catch (error) {
