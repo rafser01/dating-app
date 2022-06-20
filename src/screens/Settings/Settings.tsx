@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import { Modal, View, Platform } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
-import { Divider } from 'react-native-paper'
 import { useQuery } from 'react-query'
 import * as Updates from 'expo-updates'
 
@@ -31,7 +30,7 @@ import PreferenceIcon from '../../assets/icons/preference.png'
 import SettingsMode from './components/SettingsMode'
 import { SettingsProps } from '.'
 import WebViewModal from '../../components/WebViewModal'
-import { HELP_URL } from '../../constants/urls'
+import { Url } from '../../constants/urls'
 import { typography } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
 import app from '../../../app.json'
@@ -105,18 +104,20 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
                 fontFamily: `${typography.nats}`,
                 width: '100%',
                 lineHeight: 32,
-                marginBottom: 0,
+                marginBottom: 16,
               }}>
               {user?.first_name}
             </Text>
           </SettingsUserNameContainer>
         </SettingsContainerUserItem>
+
         {!user?.subscription_id ? (
           <SubscribeContainer
             onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
             <SubscribeText>Upgrade to premium</SubscribeText>
           </SubscribeContainer>
         ) : null}
+
         <SettingsContainerItem onPress={() => setShowModeModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
             Mode
@@ -236,7 +237,6 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
               </HeaderButton>
             </Header>
           </SafeAreaView>
-          <Divider />
           <SettingsNavigator />
         </Modal>
 
@@ -258,7 +258,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           }}
         />
         <WebViewModal
-          uri={HELP_URL}
+          uri={Url.HELP_URL}
           visible={showHelpModal}
           onRequestClose={() => {
             setShowHelpModal(false)

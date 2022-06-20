@@ -1,4 +1,4 @@
-export const ids = {
+export const testAutomationIds = {
   testCreateAccount: 'testCreateAccount',
   testSignIn: 'testSignIn',
   testPhone: 'testPhone',

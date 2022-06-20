@@ -27,7 +27,7 @@ import { palette } from '../../theme'
 import { AMPLITUDE_ENABLE_LOCATION } from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { IS_IOS } from '../../constants/breakpoint'
-import { ids } from '../../constants/testConfig'
+import { testAutomationIds } from '../../constants/testConfig'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -148,7 +148,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
           <SignUpLocationMapContainer>
             <SignUpLocationMapButton
               onPress={handleUserLocation}
-              testID={ids.testLocationButton}
+              testID={testAutomationIds.testLocationButton}
               disabled={loading}>
               {loading ? (
                 <ActivityIndicator
@@ -165,7 +165,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
 
           {enabledLocation && location && (
             <SignUpLocationText
-              testID={ids.testLocationName}
+              testID={testAutomationIds.testLocationName}
               style={{
                 marginTop: 15,
                 alignSelf: 'center',

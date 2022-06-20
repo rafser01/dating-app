@@ -21,7 +21,7 @@ import PhoneIcon from '../../assets/icons/PhoneIcon.png'
 import { SCREEN_HEIGHT } from '../../constants/layout'
 import ErrorModal from '../../components/ErroModal'
 import { AMPLITUDE_FILL_PHONE_NUMBER } from '../../constants/amplitude'
-import { ids } from '../../constants/testConfig'
+import { testAutomationIds } from '../../constants/testConfig'
 const SignUpPhoneNumberScreen = ({
   navigation,
   route,
@@ -89,7 +89,7 @@ const SignUpPhoneNumberScreen = ({
           <SignUpPhoneNumberCountryCode />
           <Input
             value={phone}
-            testID={ids.testPhone}
+            testID={testAutomationIds.testPhone}
             onChangeText={handlePhoneChange}
             style={{
               width: '80%',

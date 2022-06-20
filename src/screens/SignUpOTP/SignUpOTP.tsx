@@ -35,7 +35,7 @@ import {
   AMPLITUDE_VERIFY_PHONE_NUMBER,
 } from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
-import { ids } from '../../constants/testConfig'
+import { testAutomationIds } from '../../constants/testConfig'
 
 const CELL_COUNT = 6
 
@@ -212,7 +212,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           renderCell={({ index, symbol, isFocused }) => (
             <View
               key={index}
-              testID={`${ids.testInput}${index}`}
+              testID={`${testAutomationIds.testInput}${index}`}
               style={[
                 styles.inputCell,
                 isFocused && styles.inputCellHighLighted,
