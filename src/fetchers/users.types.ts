@@ -82,13 +82,15 @@ export type TUser = {
   is_fake_user?: null | boolean
   created_at?: Date | string
   preferences?: TUserPreference
-  apple_purchase_receipt?: string
+  apple_purchase_receipt?: AppleReceipt
+}
+
+export interface AppleReceipt {
   productId?: string
   transactionDate?: string
   transactionId?: string
   transactionReceipt?: string
 }
-
 export type TUserUpdateRequest = Omit<
   TUser,
   'id' | 'mobile_number' | 'verified' | 'profile_completed'

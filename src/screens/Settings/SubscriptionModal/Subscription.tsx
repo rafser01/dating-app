@@ -137,10 +137,12 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       if (result?.transactionId) {
         setLoading(true)
         mutateUser({
-          productId: result.productId,
-          transactionDate: result.transactionDate,
-          transactionId: result.transactionId,
-          transactionReceipt: result.transactionReceipt,
+          apple_purchase_receipt: {
+            productId: result.productId,
+            transactionDate: result.transactionDate,
+            transactionId: result.transactionId,
+            transactionReceipt: result.transactionReceipt,
+          },
         })
       }
     } catch (error) {
