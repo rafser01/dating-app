@@ -83,6 +83,7 @@ export type TUser = {
   created_at?: Date | string
   preferences?: TUserPreference
   apple_purchase_receipt?: AppleReceipt
+  subscription: UserSubscription | null
 }
 
 export interface AppleReceipt {
@@ -90,6 +91,11 @@ export interface AppleReceipt {
   transactionDate?: string
   transactionId?: string
   transactionReceipt?: string
+}
+export interface UserSubscription {
+  is_subscribed: boolean
+  product_id: string
+  expiration_date: Date
 }
 export type TUserUpdateRequest = Omit<
   TUser,

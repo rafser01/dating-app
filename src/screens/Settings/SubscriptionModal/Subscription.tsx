@@ -49,6 +49,9 @@ import { TUserUpdateRequest } from '../../../fetchers/users.types'
 import Loader from '../../../components/Loader'
 import WebViewModal from '../../../components/WebViewModal'
 import { TERMS_OF_SERVICE_URL } from '../../../constants/urls'
+import { useDispatch } from 'react-redux'
+import { AppDispatch } from '../../../store'
+import { getUserThunk } from '../../../store/user'
 
 let currentSlideIndex = 0
 
@@ -64,6 +67,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   const [termsOfServiceVisible, setTermsOfServiceVisible] =
     useState<boolean>(false)
 
+  const dispatch = useDispatch<AppDispatch>()
   const list = useRef()
   const { data: packages, isLoading: isProductsLoading } = useQuery<
     SubscriptionProduct[],
@@ -81,6 +85,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
     {
       onSuccess: () => {
         setLoading(false)
+        dispatch(getUserThunk())
         Alert.alert('Thank you for subscribing')
       },
       onError: () => {
@@ -133,9 +138,9 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   }
   const requestPurchase = async (sku: string) => {
     try {
+      setLoading(true)
       const result = await requestSubscription(sku)
       if (result?.transactionId) {
-        setLoading(true)
         mutateUser({
           apple_purchase_receipt: {
             productId: result.productId,
@@ -144,8 +149,11 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
             transactionReceipt: result.transactionReceipt,
           },
         })
+      } else {
+        setLoading(false)
       }
     } catch (error) {
+      setLoading(false)
       Alert.alert('Subscription failed. Try again')
     }
   }

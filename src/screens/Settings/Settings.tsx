@@ -111,7 +111,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           </SettingsUserNameContainer>
         </SettingsContainerUserItem>
 
-        {!user?.subscription_id ? (
+        {!user?.subscription ? (
           <SubscribeContainer
             onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
             <SubscribeText>Upgrade to premium</SubscribeText>
