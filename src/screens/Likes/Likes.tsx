@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import Image from '../../components/Image'
 import { useMutation, useQuery } from 'react-query'
 
@@ -10,8 +10,6 @@ import EmptySection from '../../components/EmptySection'
 import LikeCard from '../../components/LikeCard'
 import { LikesProps } from './Likes.props'
 import TutorialModal from '../../components/TutorialModal'
-import { storage } from '../../utils/storage'
-import { OUT_OF_LIKES_SCREEN } from '../../constants/storage'
 import {
   LikesContainer,
   LikesEmptyContainer,
@@ -35,7 +33,6 @@ import { ActivityIndicator } from '../../components/AccountModal/AccountModal.st
 import { Color } from '../../theme/color'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
-  const [likeLimit, setLikeLimit] = useState<string | null>('')
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
@@ -58,11 +55,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     }
   )
 
-  useEffect(async () => {
-    const likesLimit = await storage.getString(OUT_OF_LIKES_SCREEN)
-    setLikeLimit(likesLimit)
-  }, [])
-
   useOnceCall(() => {
     if (!user?.tutorial_watched) {
       setShowTutorialModal(true)
@@ -74,7 +66,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       {loading && <ActivityIndicator color={Color.PURPLE} size={'large'} />}
       <LikeCardContainer
         onPress={() => {
-          if (likeLimit === null) {
+          if (user.subscription === null) {
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
             })
@@ -92,7 +84,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
               borderRadius: 8,
             }}
           />
-          {likeLimit ? (
+          {user.subscription ? (
             <PhotoBlurContainer
               style={{
                 borderRadius: 10,
@@ -150,7 +142,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 user={item}
                 key={index}
                 index={index}
-                disabled={likeLimit === null ? false : true} //Changed to false since moenetisation is postponed.
+                disabled={user.subscription === null ? false : true} //Changed to false since moenetisation is postponed.
                 onPressed={() =>
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
                     user,
@@ -161,7 +153,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           />
         )
       )}
-      {likeLimit ? (
+      {user.subscription ? (
         <UpgradeModalContainer>
           <UpgradePrompt
             promptText="See and match with who likes you by upgrading to Premium"
