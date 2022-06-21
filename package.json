@@ -23,7 +23,7 @@
     "adb:reverse": "~/Library/Android/sdk/platform-tools/adb reverse tcp:8081 tcp:8081",
     "clean": "npx react-native-clean-project",
     "start-reset-cache": "yarn start --reset-cache ",
-    "gradle": "cd android; ./gradlew cleanBuildCache; ./gradlew clean; cd ..",
+    "gradle": "cd android; ./gradlew clean; cd ..",
     "gem:install": "bundle install; cd ios; bundle install; cd ..; cd android; bundle install; cd ..;",
     "setup": "yarn; yarn pod:install; yarn gradle;",
     "xcode": "xed ios",
