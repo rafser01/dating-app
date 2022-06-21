@@ -1,7 +1,7 @@
 import './src/i18n'
 import 'react-native-gesture-handler'
 import React, { useRef, useState, RefObject, useEffect } from 'react'
-import { LogBox } from 'react-native'
+import { LogBox, AppState } from 'react-native'
 import {
   QueryClient,
   QueryCache,
@@ -39,6 +39,7 @@ import store from './src/store'
 import { env } from './src/config/env'
 import messageHandler from './src/utils/message-handler'
 import { getVersion } from './src/utils/version'
+import { OUT_OF_LIKES_SCREEN } from './src/constants/storage'
 
 import app from './app.json'
 import {
@@ -139,7 +140,8 @@ export type RootParamList = {
 const App = () => {
   const [initialNavigationState] = useState()
   const navigationRef = useRef<NavigationContainerRef<RootParamList>>(null)
-
+  const appState = useRef(AppState.currentState)
+  const [appStateVisible, setAppStateVisible] = useState(appState.current)
   setRootNavigation(
     navigationRef as RefObject<NavigationContainerRef<RootParamList>>
   )
@@ -167,6 +169,36 @@ const App = () => {
   useEffect(() => {
     checkAppUpdates()
   }, [])
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (nextAppState) => {
+      if (
+        appState.current.match(/inactive|background/) &&
+        nextAppState === 'active'
+      ) {
+        console.log('App has come to the foreground!')
+      }
+
+      appState.current = nextAppState
+      setAppStateVisible(appState.current)
+      console.log('AppState', appState.current)
+    })
+
+    return () => {
+      subscription.remove()
+    }
+  }, [])
+
+  const clearStorage = async () => {
+    await storage.remove(OUT_OF_LIKES_SCREEN)
+  }
+
+  useEffect(() => {
+    if (appStateVisible === 'active') {
+      return
+    }
+    clearStorage()
+  }, [appStateVisible])
 
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
