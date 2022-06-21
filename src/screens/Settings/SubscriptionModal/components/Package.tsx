@@ -1,0 +1,75 @@
+import React from 'react'
+import { Text } from '../../../../components'
+import { PackageProps } from '../Subscription.props'
+import {
+  MostPopularView,
+  PackageIcon,
+  PackageIconContainer,
+  PackagePressable,
+} from '../Subscription.styled'
+
+export const Package: React.FC<PackageProps> = ({
+  item,
+  index,
+  selected,
+  setSelected,
+}) => {
+  const monthText =
+    item.duration == -1
+      ? 'Lifetime'
+      : item.duration > 1
+      ? item.duration + ' months'
+      : '1 Month'
+  const price =
+    item.duration == -1
+      ? `$${item.price}`
+      : item.duration > 1
+      ? `$${item.price}/ ${item.duration} months`
+      : `$${item.price}/ month`
+  let imageSource
+  switch (index) {
+    case 3:
+      imageSource = require('../../../../assets/icons/package4.png')
+      break
+    case 2:
+      imageSource = require('../../../../assets/icons/package3.png')
+      break
+    case 1:
+      imageSource = require('../../../../assets/icons/package2.png')
+      break
+    default:
+      imageSource = require('../../../../assets/icons/package1.png')
+  }
+
+  return (
+    <PackagePressable
+      key={index}
+      selected={selected}
+      index={index}
+      onPress={() => {
+        setSelected(index)
+      }}>
+      <PackageIconContainer>
+        <PackageIcon source={imageSource} resizeMode="contain" />
+      </PackageIconContainer>
+      <Text color="gray" weight="600" size={14} align="center">
+        {`${monthText}`}
+      </Text>
+      <Text
+        style={{ paddingBottom: 20 }}
+        color="gray"
+        weight="600"
+        size={14}
+        align="center">
+        {price}
+      </Text>
+      {index == 0 ? (
+        <MostPopularView>
+          <Text color="white" weight="600" size={12} align="center">
+            {`MOST POPULAR`}
+          </Text>
+        </MostPopularView>
+      ) : null}
+    </PackagePressable>
+  )
+}

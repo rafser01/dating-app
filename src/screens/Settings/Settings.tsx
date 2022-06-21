@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import { Modal, View, Platform } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
-import { Divider } from 'react-native-paper'
 import { useQuery } from 'react-query'
 import * as Updates from 'expo-updates'
 
@@ -18,6 +17,8 @@ import {
   HeaderButton,
   IconButton,
   VersionText,
+  SubscribeContainer,
+  SubscribeText,
 } from './Settings.styled'
 import Text from '../../components/Text'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
@@ -29,7 +30,7 @@ import PreferenceIcon from '../../assets/icons/preference.png'
 import SettingsMode from './components/SettingsMode'
 import { SettingsProps } from '.'
 import WebViewModal from '../../components/WebViewModal'
-import { HELP_URL } from '../../constants/urls'
+import { Url } from '../../constants/urls'
 import { typography } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
 import app from '../../../app.json'
@@ -40,6 +41,8 @@ import Image from '../../components/Image'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouteContext } from '../../contexts/route'
 import { getVersion } from '../../utils/version'
+import { Subscription } from './SubscriptionModal'
+import { Color } from '../../theme/color'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
@@ -51,7 +54,8 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     useState<boolean>(false)
   const [showHelpModal, setShowHelpModal] = useState<boolean>(false)
   const [showAccountModal, setShowAccountModal] = useState<boolean>(false)
-
+  const [isSubscriptionVisible, setIsSubscriptionVisible] =
+    useState<boolean>(false)
   const toCapitalizeFirstLetter = (mode: string): string => {
     const _mode = `${mode}`
     return `${_mode.charAt(0).toUpperCase()}${_mode.slice(1).toLowerCase()}`
@@ -100,12 +104,20 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
                 fontFamily: `${typography.nats}`,
                 width: '100%',
                 lineHeight: 32,
-                marginBottom: 0,
+                marginBottom: 16,
               }}>
               {user?.first_name}
             </Text>
           </SettingsUserNameContainer>
         </SettingsContainerUserItem>
+
+        {!user?.subscription_id ? (
+          <SubscribeContainer
+            onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
+            <SubscribeText>Upgrade to premium</SubscribeText>
+          </SubscribeContainer>
+        ) : null}
+
         <SettingsContainerItem onPress={() => setShowModeModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
             Mode
@@ -215,7 +227,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
                 align="center"
                 weight="bold"
                 font="alata"
-                color="#6A41ED">
+                color={Color.PURPLE}>
                 Gather
               </Text>
               <HeaderButton
@@ -225,7 +237,6 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
               </HeaderButton>
             </Header>
           </SafeAreaView>
-          <Divider />
           <SettingsNavigator />
         </Modal>
 
@@ -247,7 +258,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           }}
         />
         <WebViewModal
-          uri={HELP_URL}
+          uri={Url.HELP_URL}
           visible={showHelpModal}
           onRequestClose={() => {
             setShowHelpModal(false)
@@ -258,6 +269,10 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           onRequestClose={() => {
             setShowPreferencesModal(false)
           }}
+        />
+        <Subscription
+          close={() => setIsSubscriptionVisible(false)}
+          isSubscriptionVisible={isSubscriptionVisible}
         />
       </SettingsContainer>
     </ScrollView>

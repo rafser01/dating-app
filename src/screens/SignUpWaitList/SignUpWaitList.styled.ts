@@ -3,6 +3,7 @@ import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Text } from 'react-native-paper'
+import { Color } from '../../theme/color'
 
 export const SignUpWaitListContainer = styled.View`
   flex-direction: column;
@@ -29,7 +30,7 @@ export const SignUpWaitListTitle = styled.Text`
 `
 export const SignUpWaitListNumber = styled.Text`
   font-size: ${() => (IS_BIG_SCREEN ? 54 : 44)}px;
-  color: #6a41ed;
+  color: ${Color.PURPLE};
   font-weight: 700;
 `
 export const SignUpWaitListButton = styled.TouchableOpacity`

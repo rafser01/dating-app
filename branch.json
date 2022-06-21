@@ -1,0 +1,7 @@
+{
+  "debugMode": true,
+  "branchKey": "key_live_ag5DDhbM1cEGeg0OCs8vggoltDjYliqa",
+  "useTestInstance": true,
+  "delayInitToCheckForSearchAds": true,
+  "enableFacebookLinkCheck": true
+}

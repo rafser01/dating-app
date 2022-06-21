@@ -17,7 +17,7 @@ import {
   UserGenderStepButtonText,
 } from './SignUpGender.styled'
 import { AMPLITUDE_PICK_GENDER } from '../../constants/amplitude'
-import { ids } from '../../constants/testConfig'
+import { testAutomationIds } from '../../constants/testConfig'
 
 const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const [disabled] = useState(false)
@@ -65,7 +65,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
         closeIcon={false}>
         <UserGenderStepContainerButtons>
           <UserGenderStepButton
-            testID={ids.testMaleButton}
+            testID={testAutomationIds.testMaleButton}
             onPress={() => {
               setSelectedGender('MALE')
               Amplitude.logEventWithPropertiesAsync(AMPLITUDE_PICK_GENDER, {
@@ -79,7 +79,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
           </UserGenderStepButton>
 
           <UserGenderStepButton
-            testID={ids.testFemaleButton}
+            testID={testAutomationIds.testFemaleButton}
             onPress={() => {
               setSelectedGender('FEMALE')
               Amplitude.logEventWithPropertiesAsync(AMPLITUDE_PICK_GENDER, {

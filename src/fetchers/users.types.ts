@@ -23,6 +23,7 @@ export type TUser = {
   longitude?: null | string
   // profile
   match_mode?: null | TMatchOption
+  subscription_id?: null | number | string
   cannabis?: null | string | string
   company?: null | string | string
   education?: null | string
@@ -81,6 +82,11 @@ export type TUser = {
   is_fake_user?: null | boolean
   created_at?: Date | string
   preferences?: TUserPreference
+  apple_purchase_receipt?: string
+  productId?: string
+  transactionDate?: string
+  transactionId?: string
+  transactionReceipt?: string
 }
 
 export type TUserUpdateRequest = Omit<

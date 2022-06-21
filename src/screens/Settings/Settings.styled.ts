@@ -1,11 +1,13 @@
 import styled from 'styled-components/native'
 import Text from '../../components/Text'
+import { Color } from '../../theme/color'
 import { scale } from '../../utils/media'
 
 export const SettingsContainer = styled.View`
   padding: 30px 30px;
   flex-direction: column;
   flex: 1;
+  margin-bottom: ${scale(20)}px;
 `
 export const SettingsContainerItem = styled.TouchableOpacity`
   flex-direction: row;
@@ -25,7 +27,7 @@ export const SettingsContainerUserItem = styled.TouchableOpacity`
   align-items: center;
 `
 export const SettingsUserContainer = styled.View`
-  background-color: #6a41ed;
+  background-color: ${Color.PURPLE};
   width: 180px;
   height: 180px;
   border-radius: 90px;
@@ -76,4 +78,18 @@ export const VersionText = styled(Text)`
   margin-top: 20px;
   font-weight: 100;
   color: ${({ theme }) => theme.colors.paragraph};
+`
+
+export const SubscribeContainer = styled.TouchableOpacity`
+  width: ${scale(250)}px;
+  height: ${scale(50)}px;
+  justify-content: center;
+  align-items: center;
+  background-color: ${({ theme }) => theme.colors.primary};
+  border-radius: ${scale(30)}px;
+  margin-left: ${scale(50)}px;
+`
+export const SubscribeText = styled(Text)`
+  font-size: 16px;
+  color: ${({ theme }) => theme.colors.white};
 `

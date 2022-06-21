@@ -1,5 +1,6 @@
 import Text from '../../components/Text'
 import styled from 'styled-components/native'
+import { Color } from '../../theme/color'
 
 export const UserGoToMassStepText = styled(Text)`
   font-style: normal;
@@ -18,7 +19,7 @@ export const UserGoToMassStepContainerButtons = styled.View`
 export const UserGoToMassStepButton = styled.TouchableOpacity<{
   touched: boolean
 }>`
-  background: ${({ touched }) => (touched ? '#6A41ED' : '#e7e7e7')};
+  background: ${({ touched }) => (touched ? Color.PURPLE : '#e7e7e7')};
   border-radius: 40px;
   padding-vertical: 8px;
   padding-horizontal: 20px;
