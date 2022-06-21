@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useQuery } from 'react-query'
 
 import { getConversation } from '../../fetchers/conversations'
@@ -21,18 +21,31 @@ import { Alert } from 'react-native'
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { conversationUser, channelUrl, from } = route.params
   const { user } = useSelector((state: RootState) => state.auth)
+  const [isLoader, setLoader] = useState<boolean>(false)
   const { isConversationsLoading } = useSelector(
     (state: RootState) => state.matches
   )
-
   const {
     data: conversation,
-    isLoading: IsMatchedConversationLoading,
+    isLoading: isMatchedConversationLoading,
     isError,
     error,
+    refetch,
   } = useQuery<TConversation, Error>(['Conversation', channelUrl], () =>
     getConversation(channelUrl)
   )
+
+  const fetchAgain = async () => {
+    setLoader(true)
+    await refetch()
+    setLoader(false)
+  }
+
+  useEffect(() => {
+    if (isMatchedConversationLoading == false && !conversation) {
+      fetchAgain()
+    }
+  }, [isMatchedConversationLoading])
 
   const goToChat = async () => {
     if (isError) {
@@ -42,6 +55,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
     if (conversation) {
       navigation.push('MESSAGES_NAVIGATOR', { conversation })
     } else {
+      Alert.alert(`Conversation Error`, 'Conversation not found')
       console.error("No conversation, can't go to chat")
       console.error({ channelUrl, conversation, route })
     }
@@ -68,7 +82,10 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
         }}>
         Keep Matching
       </ItsAMatchButton>
-      {isConversationsLoading || IsMatchedConversationLoading ? (
+      {isConversationsLoading ||
+      isMatchedConversationLoading ||
+      isLoader ||
+      !conversation ? (
         <LoaderContainer>
           <Loader color="white" size={24} />
         </LoaderContainer>
