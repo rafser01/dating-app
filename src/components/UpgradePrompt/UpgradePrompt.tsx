@@ -8,11 +8,12 @@ import {
 
 export const UpgradePrompt = ({
   promptText,
+  buttonText = 'Upgrade',
   onPressUpgrade,
 }: UpgradePromptProps) => (
   <>
     <UpgradeButton onPress={onPressUpgrade}>
-      <UpgradeButtonText>Upgrade</UpgradeButtonText>
+      <UpgradeButtonText>{buttonText}</UpgradeButtonText>
     </UpgradeButton>
     <UpgradeModalText>{promptText}</UpgradeModalText>
   </>

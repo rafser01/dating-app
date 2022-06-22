@@ -38,6 +38,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     useState<boolean>(false)
   const { user } = useSelector((state: RootState) => state.auth)
   const { subscription } = user
+  console.log('subscription..........', subscription)
   const { loading } = useSelector((state: RootState) => state.matches)
   const { data: interestedUsersData } = useQuery<TUser[], Error>(
     ['UserInterested'],
