@@ -258,6 +258,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       onError: async (err: any) => {
         if (err.response.data?.msg === 'Out of likes') {
           await storage.setString(OUT_OF_LIKES_SCREEN, err.response.data?.msg)
+          setLikeLimit(err.response.data?.msg)
           navigation.navigate('OUT_OF_LIKES_SCREEN')
         }
       },
