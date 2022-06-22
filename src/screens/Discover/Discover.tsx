@@ -96,11 +96,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { data: userData, refetch } = useQuery<TUser, Error>(['Me'], () =>
     getMe()
   )
-  const { subscription = null } = userData
   const dispatch = useDispatch<AppDispatch>()
   const { isRefreshTokenLoading, user, isLoggedIn } = useSelector(
     (state: RootState) => state.auth
   )
+  const { subscription } = user
   const { conversations } = useSelector((state: RootState) => state.matches)
 
   const {
