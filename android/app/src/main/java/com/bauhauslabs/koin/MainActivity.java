@@ -6,13 +6,15 @@ import android.os.Bundle;
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
 import com.facebook.react.ReactRootView;
+import io.branch.rnbranch.*; // <-- add this
+import android.content.Intent; // <-- and this
 
 import expo.modules.ReactActivityDelegateWrapper;
 
 public class MainActivity extends ReactActivity {
   @Override
   protected void onCreate(Bundle savedInstanceState) {
-    // Set the theme to AppTheme BEFORE onCreate to support 
+    // Set the theme to AppTheme BEFORE onCreate to support
     // coloring the background, status bar, and navigation bar.
     // This is required for expo-splash-screen.
     setTheme(R.style.AppTheme);
@@ -26,6 +28,24 @@ public class MainActivity extends ReactActivity {
   @Override
   protected String getMainComponentName() {
     return "main";
+  }
+
+  // Override onStart, onNewIntent:
+  @Override
+  protected void onStart() {
+    super.onStart();
+    RNBranchModule.initSession(getIntent().getData(), this);
+    RNBranchModule.setRequestMetadata("insert_user_id", "d7f9391727fb61aa24fe2aab907bef74");
+  }
+
+  @Override
+  public void onNewIntent(Intent intent) {
+    super.onNewIntent(intent);
+    if (intent != null &&
+        intent.hasExtra("branch_force_new_session") &&
+        intent.getBooleanExtra("branch_force_new_session", false)) {
+      RNBranchModule.onNewIntent(intent);
+    }
   }
 
   @Override

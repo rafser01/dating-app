@@ -5,6 +5,8 @@
 #import <React/RCTRootView.h>
 #import <React/RCTLinkingManager.h>
 #import <React/RCTConvert.h>
+#import <RNBranch/RNBranch.h>
+
 
 #import <React/RCTAppSetupUtils.h>
 
@@ -33,6 +35,9 @@
 {
   RCTAppSetupPrepareApp(application);
 
+
+
+
   RCTBridge *bridge = [self.reactDelegate createBridgeWithDelegate:self launchOptions:launchOptions];
 
 #if RCT_NEW_ARCH_ENABLED
@@ -53,7 +58,8 @@
   [self.window makeKeyAndVisible];
 
   [super application:application didFinishLaunchingWithOptions:launchOptions];
-
+  [RNBranch.branch setRequestMetadataKey:@"$insert_user_id" value: @"d7f9391727fb61aa24fe2aab907bef74"];
+  [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
   return YES;
 }
 
@@ -71,6 +77,7 @@
   return [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];
 #endif
 }
+
 
 // Linking API
 - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
