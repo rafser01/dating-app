@@ -37,6 +37,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
   const { user } = useSelector((state: RootState) => state.auth)
+  const { subscription } = user
   const { loading } = useSelector((state: RootState) => state.matches)
   const { data: interestedUsersData } = useQuery<TUser[], Error>(
     ['UserInterested'],
@@ -66,7 +67,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       {loading && <ActivityIndicator color={Color.PURPLE} size={'large'} />}
       <LikeCardContainer
         onPress={() => {
-          if (user.subscription === null) {
+          if (subscription) {
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
             })
@@ -84,14 +85,14 @@ const LikesScreen = ({ navigation }: LikesProps) => {
               borderRadius: 8,
             }}
           />
-          {user.subscription ? (
+          {!subscription && (
             <PhotoBlurContainer
               style={{
                 borderRadius: 10,
                 overflow: 'hidden',
               }}
             />
-          ) : null}
+          )}
         </PhotoCardContainer>
       </LikeCardContainer>
       <LikeCardTextContainer>
@@ -142,7 +143,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 user={item}
                 key={index}
                 index={index}
-                disabled={user.subscription === null ? false : true} //Changed to false since moenetisation is postponed.
+                disabled={subscription ? false : true} //Changed to false since moenetisation is postponed.
                 onPressed={() =>
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
                     user,
@@ -153,7 +154,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           />
         )
       )}
-      {user.subscription ? (
+      {!subscription ? (
         <UpgradeModalContainer>
           <UpgradePrompt
             promptText="See and match with who likes you by upgrading to Premium"
