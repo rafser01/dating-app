@@ -1,5 +1,5 @@
 import styled from 'styled-components/native'
-import { Modal, View } from 'react-native'
+import { Modal, StyleSheet, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
 
 import Text from '../../components/Text'
@@ -77,15 +77,28 @@ export const MembershipWrapper = styled.TouchableOpacity`
   margin: 20px;
 `
 
-export const MembershipText = styled.Text`
+export const MembershipText = styled(Text)`
   font-size: 14px;
   color: #cecece;
   padding-bottom: 10px;
 `
-export const MembershipDetailText = styled.Text`
+export const MembershipDetailText = styled(Text)`
   font-size: 15px;
   color: #000000;
   padding-bottom: 10px;
   padding-top: 10px;
   font-weight: 500;
 `
+export const styles = StyleSheet.create({
+  arrowIcon: {
+    width: 16,
+    height: 16,
+    tintColor: '#191919',
+    alignSelf: 'center',
+    marginRight: 10,
+  },
+  membershipBlockContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+})

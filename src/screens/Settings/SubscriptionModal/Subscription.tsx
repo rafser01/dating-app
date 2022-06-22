@@ -3,21 +3,11 @@ import Modal from 'react-native-modal'
 import { IconButton } from 'react-native-paper'
 import { Alert, Platform, View } from 'react-native'
 import _ from 'lodash'
-import { useMutation, useQuery } from 'react-query'
-import {
-  initConnection,
-  getSubscriptions,
-  endConnection,
-  requestSubscription,
-} from 'react-native-iap'
+import { useMutation } from 'react-query'
 
 import { SUBSCRIPTION_CAROUSEL_DATA } from '../../../constants/subscription'
 
-import {
-  AppStoreProduct,
-  SubscriptionModalProps,
-  SubscriptionProduct,
-} from './Subscription.props'
+import { SubscriptionModalProps } from './Subscription.props'
 import {
   Carousel,
   CarouselCloseView,
@@ -40,7 +30,6 @@ import {
   TermsText,
 } from './Subscription.styled'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
-import { getSubscriptionPackages } from './Subscription.api'
 import { Text } from '../../../components'
 import { Package } from './components/Package'
 import { ActivityIndicator } from '../../../components/AccountModal/AccountModal.styled'
@@ -52,6 +41,7 @@ import { TERMS_OF_SERVICE_URL } from '../../../constants/urls'
 import { useDispatch } from 'react-redux'
 import { AppDispatch } from '../../../store'
 import { getUserThunk } from '../../../store/user'
+import useSubscription from '../../../hooks/use-subscription'
 
 let currentSlideIndex = 0
 
@@ -61,24 +51,12 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
 }) => {
   const [selectedCarousel, setSelectedCarousel] = useState<number>(0)
   const [selected, setSelected] = useState<number>(-1)
-  const [rniapInitialized, setIapInitialized] = useState<boolean>(false)
-  const [, setAppStoreproducts] = useState<AppStoreProduct[]>([])
   const [isLoading, setLoading] = useState<boolean>(false)
   const [termsOfServiceVisible, setTermsOfServiceVisible] =
     useState<boolean>(false)
 
   const dispatch = useDispatch<AppDispatch>()
   const list = useRef()
-  const { data: packages, isLoading: isProductsLoading } = useQuery<
-    SubscriptionProduct[],
-    Error
-  >(
-    ['SubscriptionPackages'],
-    () => getSubscriptionPackages(Platform.OS as 'ios' | 'android'),
-    {
-      initialData: [],
-    }
-  )
 
   const { mutate: mutateUser } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
@@ -87,6 +65,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
         setLoading(false)
         dispatch(getUserThunk())
         Alert.alert('Thank you for subscribing')
+        close()
       },
       onError: () => {
         setLoading(false)
@@ -94,6 +73,11 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       },
     }
   )
+  const { packages, requestPurchase, isProductsLoading } = useSubscription({
+    setLoading,
+    mutateUser,
+  })
+
   useEffect(() => {
     const unsubscribe = setInterval(() => {
       _goToNextPage()
@@ -112,60 +96,6 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
     })
     setSelectedCarousel(currentSlideIndex)
   }
-
-  const __init__ = async () => {
-    initConnection()
-      .then(async (response) => {
-        if (response == true) {
-          setIapInitialized(true)
-          try {
-            const productIds = packages?.map((item) => item.product_id)
-            const products = await getSubscriptions(
-              Platform.select({
-                ios: productIds,
-                android: productIds,
-              }) as string[]
-            )
-            setAppStoreproducts(products as AppStoreProduct[])
-          } catch (error) {
-            console.warn('Error in products fetch ', error)
-          }
-        }
-      })
-      .catch((error) => {
-        console.warn('Error in iap connection ', error)
-      })
-  }
-  const requestPurchase = async (sku: string) => {
-    try {
-      setLoading(true)
-      const result = await requestSubscription(sku)
-      if (result?.transactionId) {
-        mutateUser({
-          apple_purchase_receipt: {
-            productId: result.productId,
-            transactionDate: result.transactionDate,
-            transactionId: result.transactionId,
-            transactionReceipt: result.transactionReceipt,
-          },
-        })
-      } else {
-        setLoading(false)
-      }
-    } catch (error) {
-      setLoading(false)
-      Alert.alert('Subscription failed. Try again')
-    }
-  }
-  useEffect(() => {
-    if (!rniapInitialized) {
-      __init__()
-    }
-
-    return () => {
-      endConnection()
-    }
-  }, [])
 
   let i = 0
   return (
@@ -188,7 +118,10 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           <CarouselHeader>
             <CarouselCloseView>
               <IconButton
-                onPress={close}
+                onPress={() => {
+                  setLoading(false)
+                  close()
+                }}
                 color="white"
                 icon={'close'}
                 size={30}
