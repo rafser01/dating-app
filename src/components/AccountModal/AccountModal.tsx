@@ -103,7 +103,7 @@ const AccountModal = ({
         )
       )
     }
-  }, [packages])
+  }, [packages, user?.subscription])
 
   const logoutHandler = () => {
     setShowLoader(!showLoader)

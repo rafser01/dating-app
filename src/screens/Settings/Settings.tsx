@@ -1,11 +1,8 @@
 import React, { useState, useMemo } from 'react'
 import { Modal, View, Platform } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
-import { useQuery } from 'react-query'
 import * as Updates from 'expo-updates'
 
-import { getMe } from '../../fetchers/users'
-import { TUser } from '../../fetchers/users.types'
 import {
   SettingsContainer,
   SettingsContainerItem,
@@ -43,9 +40,11 @@ import { useRouteContext } from '../../contexts/route'
 import { getVersion } from '../../utils/version'
 import { Subscription } from './SubscriptionModal'
 import { Color } from '../../theme/color'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { user } = useSelector((state: RootState) => state.auth)
   const { openEmailSettings, setOpenEmailSettings } = useRouteContext()
 
   const [showProfileModal, setShowProfileModal] = useState<boolean>(false)
