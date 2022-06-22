@@ -12,7 +12,7 @@ import ActionSheet from 'react-native-actionsheet'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { storage } from '../../utils/storage'
-import { OUT_OF_LIKES_SCREEN } from '../../constants/storage'
+import { OUT_OF_LIKES_SCREEN, SUBSCRIBED_USER } from '../../constants/storage'
 import { calculateMilesAway } from '../../utils/miles-away'
 import {
   getUserRecommendations,
@@ -79,7 +79,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { openEmailSettings, openLikes, setOpenLikes } = useRouteContext()
   const queryClient = useQueryClient()
 
-  const [likeLimit, setLikeLimit] = useState<string | null>('')
+  const [isSubscribedUser, setIsSubscribedUser] = useState<string | null>('')
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
   const [scrolled, setScrolled] = useState<boolean>(false)
@@ -96,6 +96,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { data: userData, refetch } = useQuery<TUser, Error>(['Me'], () =>
     getMe()
   )
+  const { subscription = null } = userData
   const dispatch = useDispatch<AppDispatch>()
   const { isRefreshTokenLoading, user, isLoggedIn } = useSelector(
     (state: RootState) => state.auth
@@ -212,6 +213,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
+        console.log('response ...........', response)
         if (userRecommendation) {
           dispatch(getUserThunk())
           dispatch(getConversationsThunk())
@@ -257,8 +259,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: async (err: any) => {
         if (err.response.data?.msg === 'Out of likes') {
+          if (subscription && subscription.is_subscribed) {
+            await storage.setString(SUBSCRIBED_USER, err.response.data?.msg)
+            setIsSubscribedUser(err.response.data?.msg)
+            return
+          }
           await storage.setString(OUT_OF_LIKES_SCREEN, err.response.data?.msg)
-          setLikeLimit(err.response.data?.msg)
           navigation.navigate('OUT_OF_LIKES_SCREEN')
         }
       },
@@ -334,8 +340,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   useEffect(async () => {
-    const likesLimit = await storage.getString('OUT_OF_LIKES_SCREEN')
-    setLikeLimit(likesLimit)
     async function updateLocation() {
       const permission = await PermissionHandler.requestLocationPermission()
       setIsLocationEnabled(permission)
@@ -396,7 +400,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   const OnPressLikeHandler = () => {
-    if (likeLimit !== null) return
     setIsLike(true), handleLike()
   }
 
@@ -418,10 +421,21 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           </View>
         }
       />
-      {likeLimit ? (
+      {!subscription && (
         <UpgradeModalContainer>
           <UpgradePrompt
             promptText="No more likes today. Upgrade to send 3x as many likes per day."
+            onPressUpgrade={() =>
+              setIsSubscriptionVisible(!isSubscriptionVisible)
+            }
+          />
+        </UpgradeModalContainer>
+      )}
+      {isSubscribedUser && subscription && subscription.is_subscribed ? (
+        <UpgradeModalContainer>
+          <UpgradePrompt
+            promptText="You’re out of likes. Come back tomorrow to send more!"
+            buttonText="Notify me"
             onPressUpgrade={() =>
               setIsSubscriptionVisible(!isSubscriptionVisible)
             }
@@ -582,7 +596,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               imageSize={25}
               shadowBackground
               onPress={() => {
-                if (likeLimit !== null) return
+                if (subscription) return
                 setIsLike(false)
                 handleDislike()
               }}
