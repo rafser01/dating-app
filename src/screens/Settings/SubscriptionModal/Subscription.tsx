@@ -39,12 +39,13 @@ import Loader from '../../../components/Loader'
 import WebViewModal from '../../../components/WebViewModal'
 import { TERMS_OF_SERVICE_URL } from '../../../constants/urls'
 import { useDispatch } from 'react-redux'
-import { AppDispatch } from '../../../store'
+import { AppDispatch, RootState } from '../../../store'
 import { getUserThunk } from '../../../store/user'
 import useSubscription from '../../../hooks/use-subscription'
+import { useSelector } from 'react-redux'
 
 let currentSlideIndex = 0
-
+let timeOutId
 export const Subscription: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
   close,
@@ -52,20 +53,22 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   const [selectedCarousel, setSelectedCarousel] = useState<number>(0)
   const [selected, setSelected] = useState<number>(-1)
   const [isLoading, setLoading] = useState<boolean>(false)
+  const [isPullUser, setPullUser] = useState<boolean>(false)
   const [termsOfServiceVisible, setTermsOfServiceVisible] =
     useState<boolean>(false)
 
   const dispatch = useDispatch<AppDispatch>()
+  const { user } = useSelector((state: RootState) => state.auth)
   const list = useRef()
 
   const { mutate: mutateUser } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: () => {
-        setLoading(false)
-        dispatch(getUserThunk())
         Alert.alert('Thank you for subscribing')
-        close()
+        timeOutId = setInterval(() => {
+          setPullUser(true)
+        }, 2500)
       },
       onError: () => {
         setLoading(false)
@@ -77,6 +80,18 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
     setLoading,
     mutateUser,
   })
+
+  useEffect(() => {
+    if (isPullUser && !user?.subscription) {
+      dispatch(getUserThunk())
+      setPullUser(false)
+    }
+    if (user?.subscription && timeOutId) {
+      setLoading(false)
+      clearInterval(timeOutId)
+      close()
+    }
+  }, [isPullUser])
 
   useEffect(() => {
     const unsubscribe = setInterval(() => {
