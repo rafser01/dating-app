@@ -181,7 +181,6 @@ const App = () => {
 
       appState.current = nextAppState
       setAppStateVisible(appState.current)
-      console.log('AppState', appState.current)
     })
 
     return () => {
