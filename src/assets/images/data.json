@@ -1,0 +1,1461 @@
+{
+  "v": "5.6.5",
+  "fr": 30,
+  "ip": 0,
+  "op": 171,
+  "w": 1200,
+  "h": 1200,
+  "nm": "Sheep 3",
+  "ddd": 0,
+  "assets": [
+    {
+      "id": "image_0",
+      "w": 1277,
+      "h": 1277,
+      "u": "",
+      "p": "data:image/png;base64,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",
+      "e": 1
+    }
+  ],
+  "layers": [
+    {
+      "ddd": 0,
+      "ind": 1,
+      "ty": 2,
+      "nm": "2.png",
+      "cl": "png",
+      "td": 1,
+      "refId": "image_0",
+      "sr": 1,
+      "ks": {
+        "o": { "a": 0, "k": 100, "ix": 11 },
+        "r": { "a": 0, "k": 0, "ix": 10 },
+        "p": { "a": 0, "k": [600, 600, 0], "ix": 2 },
+        "a": { "a": 0, "k": [638.5, 638.5, 0], "ix": 1 },
+        "s": {
+          "a": 1,
+          "k": [
+            {
+              "i": { "x": [0.399, 0.399, 0.667], "y": [1, 1, 1] },
+              "o": { "x": [0.542, 0.542, 0.167], "y": [0, 0, 2.921] },
+              "t": 0,
+              "s": [60, 60, 100]
+            },
+            {
+              "i": { "x": [0.416, 0.416, 0.833], "y": [1, 1, 2.411] },
+              "o": { "x": [0.484, 0.484, 0.333], "y": [0, 0, 0] },
+              "t": 45,
+              "s": [70, 70, 100]
+            },
+            {
+              "i": { "x": [0.833, 0.833, 0.833], "y": [0.833, 0.833, 0.833] },
+              "o": { "x": [0.167, 0.167, 0.167], "y": [0.167, 0.167, 0.167] },
+              "t": 82,
+              "s": [60, 60, 100]
+            },
+            {
+              "i": { "x": [0.531, 0.531, 0.667], "y": [1, 1, 1] },
+              "o": { "x": [0.542, 0.542, 0.167], "y": [0, 0, 0] },
+              "t": 85,
+              "s": [60, 60, 100]
+            },
+            {
+              "i": { "x": [0.054, 0.054, 0.833], "y": [1, 1, 1] },
+              "o": { "x": [0.386, 0.386, 0.333], "y": [0, 0, 0] },
+              "t": 127,
+              "s": [70, 70, 100]
+            },
+            { "t": 169, "s": [60, 60, 100] }
+          ],
+          "ix": 6
+        }
+      },
+      "ao": 0,
+      "ip": 0,
+      "op": 458,
+      "st": 0,
+      "bm": 0
+    },
+    {
+      "ddd": 0,
+      "ind": 2,
+      "ty": 4,
+      "nm": "Fluff main",
+      "parent": 1,
+      "tt": 2,
+      "sr": 1,
+      "ks": {
+        "o": { "a": 0, "k": 100, "ix": 11 },
+        "r": { "a": 0, "k": 0, "ix": 10 },
+        "p": { "a": 0, "k": [638.5, 638.5, 0], "ix": 2 },
+        "a": { "a": 0, "k": [0, 0, 0], "ix": 1 },
+        "s": {
+          "a": 1,
+          "k": [
+            {
+              "i": { "x": [0.833, 0.833, 0.833], "y": [0.833, 0.833, 1.101] },
+              "o": { "x": [0.333, 0.333, 0.333], "y": [0, 0, 0] },
+              "t": 0,
+              "s": [171.667, 171.667, 100]
+            },
+            {
+              "i": { "x": [0.667, 0.667, 0.667], "y": [1, 1, 1] },
+              "o": { "x": [0.167, 0.167, 0.167], "y": [0.167, 0.167, 0.101] },
+              "t": 79,
+              "s": [164.667, 164.667, 100]
+            },
+            { "t": 159, "s": [171.667, 171.667, 100] }
+          ],
+          "ix": 6
+        }
+      },
+      "ao": 0,
+      "ef": [
+        {
+          "ty": 5,
+          "nm": "Elastic Controller",
+          "np": 5,
+          "mn": "Pseudo/MDS Elastic Controller",
+          "ix": 1,
+          "en": 1,
+          "ef": [
+            {
+              "ty": 0,
+              "nm": "Amplitude",
+              "mn": "Pseudo/MDS Elastic Controller-0001",
+              "ix": 1,
+              "v": { "a": 0, "k": 20, "ix": 1 }
+            },
+            {
+              "ty": 0,
+              "nm": "Frequency",
+              "mn": "Pseudo/MDS Elastic Controller-0002",
+              "ix": 2,
+              "v": { "a": 0, "k": 40, "ix": 2 }
+            },
+            {
+              "ty": 0,
+              "nm": "Decay",
+              "mn": "Pseudo/MDS Elastic Controller-0003",
+              "ix": 3,
+              "v": { "a": 0, "k": 60, "ix": 3 }
+            }
+          ]
+        }
+      ],
+      "shapes": [
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "s": { "a": 0, "k": [174, 174], "ix": 2 },
+              "p": { "a": 0, "k": [1, -286], "ix": 3 },
+              "nm": "Ellipse Path 1",
+              "mn": "ADBE Vector Shape - Ellipse",
+              "hd": false
+            },
+            {
+              "ty": "st",
+              "c": {
+                "a": 0,
+                "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+                "ix": 3
+              },
+              "o": { "a": 0, "k": 100, "ix": 4 },
+              "w": { "a": 0, "k": 0, "ix": 5 },
+              "lc": 1,
+              "lj": 2,
+              "bm": 0,
+              "nm": "Stroke 1",
+              "mn": "ADBE Vector Graphic - Stroke",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0.837, -195.983], "ix": 2 },
+              "a": { "a": 0, "k": [1.942, -197.087], "ix": 1 },
+              "s": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": -20,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 24,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 65,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 109,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 150,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 194,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 235,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 279,
+                    "s": [140, 140]
+                  },
+                  { "t": 320, "s": [100, 100] }
+                ],
+                "ix": 3
+              },
+              "r": { "a": 0, "k": 0, "ix": 6 },
+              "o": { "a": 0, "k": 100, "ix": 7 },
+              "sk": { "a": 0, "k": 0, "ix": 4 },
+              "sa": { "a": 0, "k": 0, "ix": 5 },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "1",
+          "np": 3,
+          "cix": 2,
+          "bm": 0,
+          "ix": 1,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        },
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "s": { "a": 0, "k": [174, 174], "ix": 2 },
+              "p": { "a": 0, "k": [1, -286], "ix": 3 },
+              "nm": "Ellipse Path 1",
+              "mn": "ADBE Vector Shape - Ellipse",
+              "hd": false
+            },
+            {
+              "ty": "st",
+              "c": {
+                "a": 0,
+                "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+                "ix": 3
+              },
+              "o": { "a": 0, "k": 100, "ix": 4 },
+              "w": { "a": 0, "k": 0, "ix": 5 },
+              "lc": 1,
+              "lj": 2,
+              "bm": 0,
+              "nm": "Stroke 1",
+              "mn": "ADBE Vector Graphic - Stroke",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [-99.648, -171.711], "ix": 2 },
+              "a": { "a": 0, "k": [0.79, -198.936], "ix": 1 },
+              "s": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": -15,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 29,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 70,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 114,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 155,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 199,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 240,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 284,
+                    "s": [140, 140]
+                  },
+                  { "t": 325, "s": [100, 100] }
+                ],
+                "ix": 3
+              },
+              "r": { "a": 0, "k": 330.08, "ix": 6 },
+              "o": { "a": 0, "k": 100, "ix": 7 },
+              "sk": { "a": 0, "k": 0, "ix": 4 },
+              "sa": { "a": 0, "k": 0, "ix": 5 },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "12",
+          "np": 3,
+          "cix": 2,
+          "bm": 0,
+          "ix": 2,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        },
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "s": { "a": 0, "k": [174, 174], "ix": 2 },
+              "p": { "a": 0, "k": [1, -286], "ix": 3 },
+              "nm": "Ellipse Path 1",
+              "mn": "ADBE Vector Shape - Ellipse",
+              "hd": false
+            },
+            {
+              "ty": "st",
+              "c": {
+                "a": 0,
+                "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+                "ix": 3
+              },
+              "o": { "a": 0, "k": 100, "ix": 4 },
+              "w": { "a": 0, "k": 0, "ix": 5 },
+              "lc": 1,
+              "lj": 2,
+              "bm": 0,
+              "nm": "Stroke 1",
+              "mn": "ADBE Vector Graphic - Stroke",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [99.867, -170.74], "ix": 2 },
+              "a": { "a": 0, "k": [1.729, -199.306], "ix": 1 },
+              "s": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": -15,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 29,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 70,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 114,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 155,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 199,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 240,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 284,
+                    "s": [140, 140]
+                  },
+                  { "t": 325, "s": [100, 100] }
+                ],
+                "ix": 3
+              },
+              "r": { "a": 0, "k": 29.94, "ix": 6 },
+              "o": { "a": 0, "k": 100, "ix": 7 },
+              "sk": { "a": 0, "k": 0, "ix": 4 },
+              "sa": { "a": 0, "k": 0, "ix": 5 },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "2",
+          "np": 3,
+          "cix": 2,
+          "bm": 0,
+          "ix": 3,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        },
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "s": { "a": 0, "k": [174, 174], "ix": 2 },
+              "p": { "a": 0, "k": [1, -286], "ix": 3 },
+              "nm": "Ellipse Path 1",
+              "mn": "ADBE Vector Shape - Ellipse",
+              "hd": false
+            },
+            {
+              "ty": "st",
+              "c": {
+                "a": 0,
+                "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+                "ix": 3
+              },
+              "o": { "a": 0, "k": 100, "ix": 4 },
+              "w": { "a": 0, "k": 0, "ix": 5 },
+              "lc": 1,
+              "lj": 2,
+              "bm": 0,
+              "nm": "Stroke 1",
+              "mn": "ADBE Vector Graphic - Stroke",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [-172.464, -99.138], "ix": 2 },
+              "a": { "a": 0, "k": [1.065, -198.523], "ix": 1 },
+              "s": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": -12,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 32,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 73,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 117,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 158,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 202,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 243,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 287,
+                    "s": [140, 140]
+                  },
+                  { "t": 328, "s": [100, 100] }
+                ],
+                "ix": 3
+              },
+              "r": { "a": 0, "k": 300.02, "ix": 6 },
+              "o": { "a": 0, "k": 100, "ix": 7 },
+              "sk": { "a": 0, "k": 0, "ix": 4 },
+              "sa": { "a": 0, "k": 0, "ix": 5 },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "11",
+          "np": 3,
+          "cix": 2,
+          "bm": 0,
+          "ix": 4,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        },
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "s": { "a": 0, "k": [174, 174], "ix": 2 },
+              "p": { "a": 0, "k": [1, -286], "ix": 3 },
+              "nm": "Ellipse Path 1",
+              "mn": "ADBE Vector Shape - Ellipse",
+              "hd": false
+            },
+            {
+              "ty": "st",
+              "c": {
+                "a": 0,
+                "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+                "ix": 3
+              },
+              "o": { "a": 0, "k": 100, "ix": 4 },
+              "w": { "a": 0, "k": 0, "ix": 5 },
+              "lc": 1,
+              "lj": 2,
+              "bm": 0,
+              "nm": "Stroke 1",
+              "mn": "ADBE Vector Graphic - Stroke",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [171.711, -97.925], "ix": 2 },
+              "a": { "a": 0, "k": [1.121, -199.175], "ix": 1 },
+              "s": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": -12,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 32,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 73,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 117,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 158,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 202,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 243,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 287,
+                    "s": [140, 140]
+                  },
+                  { "t": 328, "s": [100, 100] }
+                ],
+                "ix": 3
+              },
+              "r": { "a": 0, "k": 59.863, "ix": 6 },
+              "o": { "a": 0, "k": 100, "ix": 7 },
+              "sk": { "a": 0, "k": 0, "ix": 4 },
+              "sa": { "a": 0, "k": 0, "ix": 5 },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "3",
+          "np": 3,
+          "cix": 2,
+          "bm": 0,
+          "ix": 5,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        },
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "s": { "a": 0, "k": [174, 174], "ix": 2 },
+              "p": { "a": 0, "k": [1, -286], "ix": 3 },
+              "nm": "Ellipse Path 1",
+              "mn": "ADBE Vector Shape - Ellipse",
+              "hd": false
+            },
+            {
+              "ty": "st",
+              "c": {
+                "a": 0,
+                "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+                "ix": 3
+              },
+              "o": { "a": 0, "k": 100, "ix": 4 },
+              "w": { "a": 0, "k": 0, "ix": 5 },
+              "lc": 1,
+              "lj": 2,
+              "bm": 0,
+              "nm": "Stroke 1",
+              "mn": "ADBE Vector Graphic - Stroke",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [-200.619, 1.104], "ix": 2 },
+              "a": { "a": 0, "k": [0.133, -199.515], "ix": 1 },
+              "s": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": -10,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 34,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 75,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 119,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 160,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 204,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 245,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 289,
+                    "s": [140, 140]
+                  },
+                  { "t": 330, "s": [100, 100] }
+                ],
+                "ix": 3
+              },
+              "r": { "a": 0, "k": 269.962, "ix": 6 },
+              "o": { "a": 0, "k": 100, "ix": 7 },
+              "sk": { "a": 0, "k": 0, "ix": 4 },
+              "sa": { "a": 0, "k": 0, "ix": 5 },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "10",
+          "np": 3,
+          "cix": 2,
+          "bm": 0,
+          "ix": 6,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        },
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "s": { "a": 0, "k": [174, 174], "ix": 2 },
+              "p": { "a": 0, "k": [1, -286], "ix": 3 },
+              "nm": "Ellipse Path 1",
+              "mn": "ADBE Vector Shape - Ellipse",
+              "hd": false
+            },
+            {
+              "ty": "st",
+              "c": {
+                "a": 0,
+                "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+                "ix": 3
+              },
+              "o": { "a": 0, "k": 100, "ix": 4 },
+              "w": { "a": 0, "k": 0, "ix": 5 },
+              "lc": 1,
+              "lj": 2,
+              "bm": 0,
+              "nm": "Stroke 1",
+              "mn": "ADBE Vector Graphic - Stroke",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [197.925, 2.075], "ix": 2 },
+              "a": { "a": 0, "k": [2.123, -199.02], "ix": 1 },
+              "s": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": -10,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 34,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 75,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 119,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 160,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 204,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 245,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 289,
+                    "s": [140, 140]
+                  },
+                  { "t": 330, "s": [100, 100] }
+                ],
+                "ix": 3
+              },
+              "r": { "a": 0, "k": 89.668, "ix": 6 },
+              "o": { "a": 0, "k": 100, "ix": 7 },
+              "sk": { "a": 0, "k": 0, "ix": 4 },
+              "sa": { "a": 0, "k": 0, "ix": 5 },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "4",
+          "np": 3,
+          "cix": 2,
+          "bm": 0,
+          "ix": 7,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        },
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "s": { "a": 0, "k": [174, 174], "ix": 2 },
+              "p": { "a": 0, "k": [1, -286], "ix": 3 },
+              "nm": "Ellipse Path 1",
+              "mn": "ADBE Vector Shape - Ellipse",
+              "hd": false
+            },
+            {
+              "ty": "st",
+              "c": {
+                "a": 0,
+                "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+                "ix": 3
+              },
+              "o": { "a": 0, "k": 100, "ix": 4 },
+              "w": { "a": 0, "k": 0, "ix": 5 },
+              "lc": 1,
+              "lj": 2,
+              "bm": 0,
+              "nm": "Stroke 1",
+              "mn": "ADBE Vector Graphic - Stroke",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [-174.405, 100.619], "ix": 2 },
+              "a": { "a": 0, "k": [1.966, -199.831], "ix": 1 },
+              "s": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": -8,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 36,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 77,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 121,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 162,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 206,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 247,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 291,
+                    "s": [140, 140]
+                  },
+                  { "t": 332, "s": [100, 100] }
+                ],
+                "ix": 3
+              },
+              "r": { "a": 0, "k": 239.571, "ix": 6 },
+              "o": { "a": 0, "k": 100, "ix": 7 },
+              "sk": { "a": 0, "k": 0, "ix": 4 },
+              "sa": { "a": 0, "k": 0, "ix": 5 },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "9",
+          "np": 3,
+          "cix": 2,
+          "bm": 0,
+          "ix": 8,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        },
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "s": { "a": 0, "k": [174, 174], "ix": 2 },
+              "p": { "a": 0, "k": [1, -286], "ix": 3 },
+              "nm": "Ellipse Path 1",
+              "mn": "ADBE Vector Shape - Ellipse",
+              "hd": false
+            },
+            {
+              "ty": "st",
+              "c": {
+                "a": 0,
+                "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+                "ix": 3
+              },
+              "o": { "a": 0, "k": 100, "ix": 4 },
+              "w": { "a": 0, "k": 0, "ix": 5 },
+              "lc": 1,
+              "lj": 2,
+              "bm": 0,
+              "nm": "Stroke 1",
+              "mn": "ADBE Vector Graphic - Stroke",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [168.799, 100.133], "ix": 2 },
+              "a": { "a": 0, "k": [1.943, -196.647], "ix": 1 },
+              "s": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": -8,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 36,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 77,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 121,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 162,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 206,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 247,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 291,
+                    "s": [140, 140]
+                  },
+                  { "t": 332, "s": [100, 100] }
+                ],
+                "ix": 3
+              },
+              "r": { "a": 0, "k": 119.67, "ix": 6 },
+              "o": { "a": 0, "k": 100, "ix": 7 },
+              "sk": { "a": 0, "k": 0, "ix": 4 },
+              "sa": { "a": 0, "k": 0, "ix": 5 },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "5",
+          "np": 3,
+          "cix": 2,
+          "bm": 0,
+          "ix": 9,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        },
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "s": { "a": 0, "k": [174, 174], "ix": 2 },
+              "p": { "a": 0, "k": [1, -286], "ix": 3 },
+              "nm": "Ellipse Path 1",
+              "mn": "ADBE Vector Shape - Ellipse",
+              "hd": false
+            },
+            {
+              "ty": "st",
+              "c": {
+                "a": 0,
+                "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+                "ix": 3
+              },
+              "o": { "a": 0, "k": 100, "ix": 4 },
+              "w": { "a": 0, "k": 0, "ix": 5 },
+              "lc": 1,
+              "lj": 2,
+              "bm": 0,
+              "nm": "Stroke 1",
+              "mn": "ADBE Vector Graphic - Stroke",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [-102.075, 173.92], "ix": 2 },
+              "a": { "a": 0, "k": [0.949, -200.149], "ix": 1 },
+              "s": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": -5,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 39,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 80,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 124,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 165,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 209,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 250,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 294,
+                    "s": [140, 140]
+                  },
+                  { "t": 335, "s": [100, 100] }
+                ],
+                "ix": 3
+              },
+              "r": { "a": 0, "k": 210.025, "ix": 6 },
+              "o": { "a": 0, "k": 100, "ix": 7 },
+              "sk": { "a": 0, "k": 0, "ix": 4 },
+              "sa": { "a": 0, "k": 0, "ix": 5 },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "8",
+          "np": 3,
+          "cix": 2,
+          "bm": 0,
+          "ix": 10,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        },
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "s": { "a": 0, "k": [174, 174], "ix": 2 },
+              "p": { "a": 0, "k": [1, -286], "ix": 3 },
+              "nm": "Ellipse Path 1",
+              "mn": "ADBE Vector Shape - Ellipse",
+              "hd": false
+            },
+            {
+              "ty": "st",
+              "c": {
+                "a": 0,
+                "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+                "ix": 3
+              },
+              "o": { "a": 0, "k": 100, "ix": 4 },
+              "w": { "a": 0, "k": 0, "ix": 5 },
+              "lc": 1,
+              "lj": 2,
+              "bm": 0,
+              "nm": "Stroke 1",
+              "mn": "ADBE Vector Graphic - Stroke",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [98.896, 172.949], "ix": 2 },
+              "a": { "a": 0, "k": [0.846, -198.821], "ix": 1 },
+              "s": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": -5,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 39,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 80,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 124,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 165,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 209,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 250,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 294,
+                    "s": [140, 140]
+                  },
+                  { "t": 335, "s": [100, 100] }
+                ],
+                "ix": 3
+              },
+              "r": { "a": 0, "k": 149.56, "ix": 6 },
+              "o": { "a": 0, "k": 100, "ix": 7 },
+              "sk": { "a": 0, "k": 0, "ix": 4 },
+              "sa": { "a": 0, "k": 0, "ix": 5 },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "6",
+          "np": 3,
+          "cix": 2,
+          "bm": 0,
+          "ix": 11,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        },
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "s": { "a": 0, "k": [174, 174], "ix": 2 },
+              "p": { "a": 0, "k": [1, -286], "ix": 3 },
+              "nm": "Ellipse Path 1",
+              "mn": "ADBE Vector Shape - Ellipse",
+              "hd": false
+            },
+            {
+              "ty": "st",
+              "c": {
+                "a": 0,
+                "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+                "ix": 3
+              },
+              "o": { "a": 0, "k": 100, "ix": 4 },
+              "w": { "a": 0, "k": 0, "ix": 5 },
+              "lc": 1,
+              "lj": 2,
+              "bm": 0,
+              "nm": "Stroke 1",
+              "mn": "ADBE Vector Graphic - Stroke",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [-1.104, 199.163], "ix": 2 },
+              "a": { "a": 0, "k": [0.743, -198.057], "ix": 1 },
+              "s": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 0,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 44,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 85,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 129,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 170,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 214,
+                    "s": [140, 140]
+                  },
+                  {
+                    "i": { "x": [0.371, 0.371], "y": [1, 1] },
+                    "o": { "x": [0.613, 0.613], "y": [0, 0] },
+                    "t": 255,
+                    "s": [100, 100]
+                  },
+                  {
+                    "i": { "x": [0.667, 0.667], "y": [1, 1] },
+                    "o": { "x": [0.304, 0.304], "y": [0, 0] },
+                    "t": 299,
+                    "s": [140, 140]
+                  },
+                  { "t": 340, "s": [100, 100] }
+                ],
+                "ix": 3
+              },
+              "r": { "a": 0, "k": 179.785, "ix": 6 },
+              "o": { "a": 0, "k": 100, "ix": 7 },
+              "sk": { "a": 0, "k": 0, "ix": 4 },
+              "sa": { "a": 0, "k": 0, "ix": 5 },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "7",
+          "np": 3,
+          "cix": 2,
+          "bm": 0,
+          "ix": 12,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        },
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "s": { "a": 0, "k": [646.491, 646.491], "ix": 2 },
+              "p": { "a": 0, "k": [0, 0], "ix": 3 },
+              "nm": "Ellipse Path 1",
+              "mn": "ADBE Vector Shape - Ellipse",
+              "hd": false
+            },
+            {
+              "ty": "st",
+              "c": {
+                "a": 0,
+                "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+                "ix": 3
+              },
+              "o": { "a": 0, "k": 100, "ix": 4 },
+              "w": { "a": 0, "k": 0, "ix": 5 },
+              "lc": 1,
+              "lj": 2,
+              "bm": 0,
+              "nm": "Stroke 1",
+              "mn": "ADBE Vector Graphic - Stroke",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [-1.104, 1.104], "ix": 2 },
+              "a": { "a": 0, "k": [0, 0], "ix": 1 },
+              "s": { "a": 0, "k": [100, 100], "ix": 3 },
+              "r": { "a": 0, "k": 0, "ix": 6 },
+              "o": { "a": 0, "k": 100, "ix": 7 },
+              "sk": { "a": 0, "k": 0, "ix": 4 },
+              "sa": { "a": 0, "k": 0, "ix": 5 },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "Big",
+          "np": 3,
+          "cix": 2,
+          "bm": 0,
+          "ix": 13,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        },
+        {
+          "ty": "mm",
+          "mm": 2,
+          "nm": "Merge Paths 1",
+          "mn": "ADBE Vector Filter - Merge",
+          "hd": false
+        },
+        {
+          "ty": "st",
+          "c": {
+            "a": 0,
+            "k": [0.41568627451, 0.254901960784, 0.929411764706, 1],
+            "ix": 3
+          },
+          "o": { "a": 0, "k": 100, "ix": 4 },
+          "w": { "a": 0, "k": 0, "ix": 5 },
+          "lc": 1,
+          "lj": 1,
+          "ml": 4,
+          "bm": 0,
+          "nm": "Stroke 1",
+          "mn": "ADBE Vector Graphic - Stroke",
+          "hd": false
+        },
+        {
+          "ty": "fl",
+          "c": { "a": 0, "k": [1, 1, 1, 1], "ix": 4 },
+          "o": { "a": 0, "k": 100, "ix": 5 },
+          "r": 1,
+          "bm": 0,
+          "nm": "Fill 1",
+          "mn": "ADBE Vector Graphic - Fill",
+          "hd": false
+        }
+      ],
+      "ip": -20,
+      "op": 438,
+      "st": -20,
+      "bm": 0
+    }
+  ],
+  "markers": []
+}
