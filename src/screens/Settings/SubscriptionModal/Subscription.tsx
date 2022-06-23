@@ -65,7 +65,6 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: () => {
-        Alert.alert('Thank you for subscribing')
         timeOutId = setInterval(() => {
           setPullUser(true)
         }, 2500)
@@ -89,6 +88,8 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
     if (user?.subscription && timeOutId) {
       setLoading(false)
       clearInterval(timeOutId)
+      Alert.alert('Thank you for subscribing')
+      timeOutId = undefined
       close()
     }
   }, [isPullUser])
