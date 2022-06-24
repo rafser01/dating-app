@@ -145,8 +145,8 @@ android {
         applicationId 'com.bauhauslabs.koin'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 167
-        versionName "2.14.2"
+        versionCode 169
+        versionName "3.0.0"
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
         missingDimensionStrategy 'store', 'play'
         if (isNewArchitectureEnabled()) {

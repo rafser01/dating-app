@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { Alert, Platform } from 'react-native'
 import {
   initConnection,
-  getSubscriptions,
   endConnection,
   requestSubscription,
+  getProducts,
+  flushFailedPurchasesCachedAsPendingAndroid,
 } from 'react-native-iap'
 import { useQuery } from 'react-query'
 import { TUserUpdateRequest } from '../../fetchers/users.types'
@@ -39,18 +40,23 @@ const useSubscription = ({ setLoading, mutateUser }: Props) => {
       setLoading(true)
       const result = await requestSubscription(sku)
       if (result?.transactionId) {
-        mutateUser({
-          apple_purchase_receipt: {
-            productId: result.productId,
-            transactionDate: result.transactionDate,
-            transactionId: result.transactionId,
-            transactionReceipt: result.transactionReceipt,
-          },
-        })
+        const receipt =
+          Platform.OS == 'android'
+            ? { android_purchase_token: result?.purchaseToken }
+            : {
+                apple_purchase_receipt: {
+                  productId: result.productId,
+                  transactionDate: result.transactionDate,
+                  transactionId: result.transactionId,
+                  transactionReceipt: result.transactionReceipt,
+                },
+              }
+        mutateUser(receipt)
       } else {
         setLoading(false)
       }
     } catch (error) {
+      console.log('error ', error)
       setLoading(false)
       Alert.alert('Subscription failed. Try again')
     }
@@ -61,8 +67,11 @@ const useSubscription = ({ setLoading, mutateUser }: Props) => {
         if (response == true) {
           setIapInitialized(true)
           try {
+            if (Platform.OS == 'android') {
+              await flushFailedPurchasesCachedAsPendingAndroid()
+            }
             const productIds = packages?.map((item) => item.product_id)
-            const products = await getSubscriptions(
+            const products = await getProducts(
               Platform.select({
                 ios: productIds,
                 android: productIds,
@@ -79,14 +88,14 @@ const useSubscription = ({ setLoading, mutateUser }: Props) => {
       })
   }
   useEffect(() => {
-    if (!rniapInitialized) {
+    if (!rniapInitialized && packages && packages.length > 0) {
       __init__()
     }
 
     return () => {
       endConnection()
     }
-  }, [])
+  }, [packages])
 
   return {
     requestPurchase,
