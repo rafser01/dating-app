@@ -100,7 +100,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { isRefreshTokenLoading, user, isLoggedIn } = useSelector(
     (state: RootState) => state.auth
   )
-  const { subscription } = user
+  const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
 
   const {
@@ -146,6 +146,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   //animations
   const [index, setIndex] = useState(0)
   const [isLike, setIsLike] = useState<boolean>(false)
+  const [isLikeLimit, setIsLikeLimit] = useState<string>('')
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const topRef = useRef<any>(null)
   const firstValue = useRef(new Animated.Value(0)).current
@@ -213,7 +215,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
-        console.log('response ...........', response)
         if (userRecommendation) {
           dispatch(getUserThunk())
           dispatch(getConversationsThunk())
@@ -259,13 +260,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: async (err: any) => {
         if (err.response.data?.msg === 'Out of likes') {
-          if (subscription && subscription.is_subscribed) {
+          if (subscription?.is_subscribed) {
             await storage.setString(SUBSCRIBED_USER, err.response.data?.msg)
             setIsSubscribedUser(err.response.data?.msg)
             return
           }
           await storage.setString(OUT_OF_LIKES_SCREEN, err.response.data?.msg)
-          navigation.navigate('OUT_OF_LIKES_SCREEN')
+          setIsLikeLimit(err.response.data?.msg)
         }
       },
     }
@@ -421,7 +422,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           </View>
         }
       />
-      {!subscription && (
+      {!subscription && !!isLikeLimit && (
         <UpgradeModalContainer>
           <UpgradePrompt
             promptText="No more likes today. Upgrade to send 3x as many likes per day."
@@ -431,7 +432,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           />
         </UpgradeModalContainer>
       )}
-      {isSubscribedUser && subscription && subscription.is_subscribed ? (
+      {isSubscribedUser && subscription?.is_subscribed ? (
         <UpgradeModalContainer>
           <UpgradePrompt
             promptText="You’re out of likes. Come back tomorrow to send more!"
@@ -596,7 +597,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               imageSize={25}
               shadowBackground
               onPress={() => {
-                if (subscription) return
                 setIsLike(false)
                 handleDislike()
               }}

@@ -24,6 +24,8 @@ import {
   LikesProfileContainer,
   LikesProfileDiscoverContainer,
 } from './LikesProfile.styled'
+import { storage } from '../../utils/storage'
+import { OUT_OF_LIKES_SCREEN, SUBSCRIBED_USER } from '../../constants/storage'
 import { AMPLITUDE_MATCH } from '../../constants/amplitude'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
@@ -33,8 +35,10 @@ import { DislikeProfileAnimation } from '../Discover/components/animation/Dislik
 
 const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   const { user } = route.params
+  const { subscription = null } = user || {}
   const queryClient = useQueryClient()
   const { user: authUser } = useSelector((state: RootState) => state.auth)
+
   const dispatch = useDispatch<AppDispatch>()
 
   const firstValue = useRef<Animated.Value>(new Animated.Value(0)).current
@@ -110,9 +114,13 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
+      onError: async (err: any) => {
         if (err.response.data?.msg === 'Out of likes') {
-          navigation.navigate('OUT_OF_LIKES_SCREEN')
+          if (subscription?.is_subscribed) {
+            await storage.setString(SUBSCRIBED_USER, err.response.data?.msg)
+            return
+          }
+          await storage.setString(OUT_OF_LIKES_SCREEN, err.response.data?.msg)
         }
       },
     }

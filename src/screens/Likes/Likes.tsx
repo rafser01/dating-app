@@ -37,8 +37,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
   const { user } = useSelector((state: RootState) => state.auth)
-  const { subscription } = user
-  console.log('subscription..........', subscription)
+  const { subscription = null } = user || {}
   const { loading } = useSelector((state: RootState) => state.matches)
   const { data: interestedUsersData } = useQuery<TUser[], Error>(
     ['UserInterested'],
@@ -96,12 +95,14 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           )}
         </PhotoCardContainer>
       </LikeCardContainer>
-      <LikeCardTextContainer>
-        <UpCardText>Up Next</UpCardText>
-        <UpCardSubText>
-          Premium members can view all their likes at once
-        </UpCardSubText>
-      </LikeCardTextContainer>
+      {interestedUsersData?.length >= 2 ? (
+        <LikeCardTextContainer>
+          <UpCardText>Up Next</UpCardText>
+          <UpCardSubText>
+            Premium members can view all their likes at once
+          </UpCardSubText>
+        </LikeCardTextContainer>
+      ) : null}
     </>
   )
 
