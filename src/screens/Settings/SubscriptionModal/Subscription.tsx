@@ -65,7 +65,6 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: () => {
-        Alert.alert('Thank you for subscribing')
         timeOutId = setInterval(() => {
           setPullUser(true)
         }, 2500)
@@ -86,9 +85,11 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       dispatch(getUserThunk())
       setPullUser(false)
     }
-    if (user?.subscription && timeOutId) {
+    if (user?.subscription && timeOutId && timeOutId !== -1) {
       setLoading(false)
       clearInterval(timeOutId)
+      Alert.alert('Thank you for subscribing')
+      timeOutId = -1
       close()
     }
   }, [isPullUser])
@@ -229,6 +230,9 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           <PressableContinue
             onPress={() => {
               if (packages) {
+                if (timeOutId && timeOutId == -1) {
+                  timeOutId = 0
+                }
                 requestPurchase(packages[selected].product_id)
               } else {
                 Alert.alert('No packages available')
