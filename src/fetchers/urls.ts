@@ -94,3 +94,5 @@ export const URL_REPORT_OR_UNMATCH_USER = url('/grades/report-or-unmatch')
 export const URL_CONVERSATIONS = url('/conversations')
 
 export const URL_SUBSCRIPTION_PACKAGE = url('/subscriptions/products')
+
+export const URL_SUBSCRIPTION_RECEIPT = url('/receipts')
