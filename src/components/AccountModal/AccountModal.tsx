@@ -322,7 +322,9 @@ const AccountModal = ({
                     )
                   } else {
                     // TODO: for android
-                    // Linking.openURL('https://play.google.com/store/account/subscriptions?package=com.bauhauslabs.koin&sku=YOUR_PRODUCT_ID
+                    Linking.openURL(
+                      `https://play.google.com/store/account/subscriptions?package=com.bauhauslabs.koin&sku=${product?.product_id}`
+                    )
                   }
                 }}>
                 <AccountModalSubHeader>Membership</AccountModalSubHeader>

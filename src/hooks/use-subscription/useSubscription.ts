@@ -5,6 +5,7 @@ import {
   endConnection,
   requestSubscription,
   getProducts,
+  getSubscriptions,
   flushFailedPurchasesCachedAsPendingAndroid,
 } from 'react-native-iap'
 import { useQuery } from 'react-query'
@@ -25,6 +26,9 @@ const useSubscription = ({ setLoading, mutateUser }: Props) => {
   const [appStoreProducts, setAppStoreproducts] = useState<AppStoreProduct[]>(
     []
   )
+  const [storeSubscriptionProducts, setStoreSubscriptionProducts] = useState<
+    AppStoreProduct[]
+  >([])
   const { data: packages, isLoading: isProductsLoading } = useQuery<
     SubscriptionProduct[],
     Error
@@ -77,6 +81,15 @@ const useSubscription = ({ setLoading, mutateUser }: Props) => {
                 android: productIds,
               }) as string[]
             )
+            const productsInSubscriptionMethod = await getSubscriptions(
+              Platform.select({
+                ios: productIds,
+                android: productIds,
+              }) as string[]
+            )
+            setStoreSubscriptionProducts(
+              productsInSubscriptionMethod as unknown
+            )
             setAppStoreproducts(products as unknown as AppStoreProduct[])
           } catch (error) {
             console.warn('Error in products fetch ', error)
@@ -103,6 +116,7 @@ const useSubscription = ({ setLoading, mutateUser }: Props) => {
     packages,
     isProductsLoading,
     appStoreProducts,
+    storeSubscriptionProducts,
   }
 }
 export default useSubscription

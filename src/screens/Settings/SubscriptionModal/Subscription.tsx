@@ -75,7 +75,13 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       },
     }
   )
-  const { packages, requestPurchase, isProductsLoading } = useSubscription({
+  const {
+    packages,
+    requestPurchase,
+    isProductsLoading,
+    appStoreProducts,
+    storeSubscriptionProducts,
+  } = useSubscription({
     setLoading,
     mutateUser,
   })
@@ -100,6 +106,21 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
 
     return () => clearInterval(unsubscribe)
   }, [])
+
+  useEffect(() => {
+    if (appStoreProducts?.length > 0) {
+      Alert.alert(
+        'From GetProducts',
+        appStoreProducts.map((i) => i.productId)
+      )
+    }
+    if (storeSubscriptionProducts?.length > 0) {
+      Alert.alert(
+        'From GetSubscription',
+        storeSubscriptionProducts.map((i) => i.productId)
+      )
+    }
+  }, [appStoreProducts, storeSubscriptionProducts])
 
   const _goToNextPage = () => {
     if (!isSubscriptionVisible) return
