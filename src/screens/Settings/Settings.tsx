@@ -42,6 +42,7 @@ import { Subscription } from './SubscriptionModal'
 import { Color } from '../../theme/color'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
+import useSubscription from '../../hooks/use-subscription'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
@@ -64,6 +65,8 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
     const version = getVersion()
     return version
   }, [app])
+
+  const { rniapInitialized } = useSubscription({})
 
   return (
     <ScrollView showsVerticalScrollIndicator={false}>
@@ -110,7 +113,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
           </SettingsUserNameContainer>
         </SettingsContainerUserItem>
 
-        {!user?.subscription ? (
+        {rniapInitialized && !user?.subscription ? (
           <SubscribeContainer
             onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
             <SubscribeText>Upgrade to premium</SubscribeText>

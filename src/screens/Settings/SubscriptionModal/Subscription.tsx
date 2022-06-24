@@ -79,7 +79,6 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
     setLoading,
     mutateUser,
   })
-
   useEffect(() => {
     if (isPullUser && !user?.subscription) {
       dispatch(getUserThunk())
@@ -103,9 +102,9 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   }, [])
 
   const _goToNextPage = () => {
+    if (!isSubscriptionVisible) return
     if (currentSlideIndex >= SUBSCRIPTION_CAROUSEL_DATA.length - 1)
       currentSlideIndex = -1
-
     list?.current?.scrollToIndex({
       index: ++currentSlideIndex,
       animated: true,
