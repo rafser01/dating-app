@@ -45,7 +45,6 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
       setLoading(true)
       const result = await requestSubscription(sku)
       if (result?.transactionId) {
-        // const receipt = Platform.OS == 'android' ? result?.purchaseToken : result.transactionReceipt;
         mutateReceipt({
           receipt: JSON.stringify(result),
           platform: Platform.OS,
