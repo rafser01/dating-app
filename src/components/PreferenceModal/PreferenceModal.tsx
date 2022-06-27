@@ -30,6 +30,8 @@ import Margin from '../Margin'
 import { RootState } from '../../store'
 import { IS_IOS } from '../../constants/breakpoint'
 
+const MILES_INCREMENT = 10
+
 const CustomLabelModal = ({
   oneMarkerLeftPosition,
   oneMarkerValue,
@@ -280,9 +282,9 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 setModalChange(true)
                 setDistance(value)
               }}
-              step={5}
+              step={MILES_INCREMENT}
               value={distance}
-              minimumValue={5}
+              minimumValue={MILES_INCREMENT}
               maximumValue={100}
               minimumTrackTintColor={theme.colors.primary}
               maximumTrackTintColor={theme.colors.disabled}
