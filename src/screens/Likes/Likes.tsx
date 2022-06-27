@@ -95,7 +95,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           )}
         </PhotoCardContainer>
       </LikeCardContainer>
-      {interestedUsersData?.length >= 2 ? (
+      {!subscription && interestedUsersData?.length >= 2 ? (
         <LikeCardTextContainer>
           <UpCardText>Up Next</UpCardText>
           <UpCardSubText>
