@@ -12,7 +12,6 @@ import {
   SubscriptionModalProps,
 } from './Subscription.props'
 import {
-  Carousel,
   CarouselCloseView,
   CarouselContainer,
   CarouselHeader,
@@ -38,13 +37,14 @@ import { Package } from './components/Package'
 import { ActivityIndicator } from '../../../components/AccountModal/AccountModal.styled'
 import Loader from '../../../components/Loader'
 import WebViewModal from '../../../components/WebViewModal'
-import { TERMS_OF_SERVICE_URL } from '../../../constants/urls'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, RootState } from '../../../store'
 import { getUserThunk } from '../../../store/user'
 import useSubscription from '../../../hooks/use-subscription'
 import { useSelector } from 'react-redux'
 import { updateReceipt } from './Subscription.api'
+import { FlatList } from 'react-native-gesture-handler'
+import { Url } from '../../../constants'
 
 let currentSlideIndex = 0
 let timeOutId
@@ -125,7 +125,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       animationOut={'slideOutDown'}>
       <View style={styles.modalContainer}>
         <WebViewModal
-          uri={TERMS_OF_SERVICE_URL}
+          uri={Url.TERMS_OF_SERVICE}
           visible={termsOfServiceVisible}
           onRequestClose={() => {
             setTermsOfServiceVisible(false)
@@ -148,8 +148,9 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
             <ModalheaderText>Upgrade to Premium</ModalheaderText>
             <CarouselCloseView></CarouselCloseView>
           </CarouselHeader>
+
           <HorizontalSliderGroup>
-            <Carousel
+            <FlatList
               ref={list}
               width={SCREEN_WIDTH}
               height={SCREEN_HEIGHT * 0.22}
