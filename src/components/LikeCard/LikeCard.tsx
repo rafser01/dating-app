@@ -6,7 +6,6 @@ import {
   LikeCardContainer,
   LikeCardImageContainer,
   LikeCardName,
-  LikeComment,
   PhotoBlurContainer,
   LikeCardDivider,
 } from './LikeCard.styled'
@@ -14,8 +13,6 @@ import {
 const LikeCard = ({ user, onPressed, disabled }: LikeCardProps) => {
   return (
     <LikeCardContainer onPress={onPressed} disabled={disabled}>
-      <LikeComment>Like your comment</LikeComment>
-      <LikeCardDivider />
       <LikeCardName>{user?.first_name}</LikeCardName>
       <LikeCardDivider />
       <LikeCardImageContainer haveImage={!!user?.avatar_url}>
