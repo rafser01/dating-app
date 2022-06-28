@@ -39,3 +39,8 @@ export interface ValidateSubscriptionTokenRequest {
   android_purchase_token: string
   ios_purchase_token: string
 }
+
+export interface ReceiptPostRequest {
+  receipt: string
+  platform: 'ios' | 'android'
+}

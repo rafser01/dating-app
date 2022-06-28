@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react'
-import { useTheme } from 'styled-components'
 import { LogBox } from 'react-native'
-import { MainContainer, ActivityIndicator } from './Splash.styled'
+import { MainContainer } from './Splash.styled'
 import { SplashNotificationProps } from './Splash.props'
 import { storage } from '../../utils/storage'
 import { useDispatch } from 'react-redux'
@@ -11,15 +10,13 @@ import { useQuery } from 'react-query'
 import { setRefreshToken, setToken } from '../../store/user'
 import { LABLES } from '../../constants/appConstants'
 import { useIsFocused } from '@react-navigation/native'
-/* eslint @typescript-eslint/no-var-requires: "off" */
-const splashImage = require('../../assets/icons/splash.png')
+import { GatherAnimationLogo } from './GatherAnimationLogo'
 
 export const Splash = ({ navigation }: SplashNotificationProps) => {
   const isFocused = useIsFocused()
   const { data: authUser, isLoading } = useQuery<TUser, Error>(['Me'], () =>
     getMe()
   )
-  const theme = useTheme()
   LogBox.ignoreAllLogs() //Ignore all log notifications
   const dispatch = useDispatch()
   useEffect(() => {
@@ -51,8 +48,8 @@ export const Splash = ({ navigation }: SplashNotificationProps) => {
   }, [isLoading])
 
   return (
-    <MainContainer source={splashImage} resizeMode="cover">
-      <ActivityIndicator size="large" color={theme.colors.white} />
+    <MainContainer>
+      <GatherAnimationLogo />
     </MainContainer>
   )
 }

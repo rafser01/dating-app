@@ -1,17 +1,18 @@
 import React, { useState, useEffect } from 'react'
-import { useQuery, useQueryClient, useMutation } from 'react-query'
-import { Switch } from 'react-native'
+import { useQueryClient, useMutation } from 'react-query'
+import { Linking, Platform, Switch, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { useTheme } from 'styled-components'
 import { List } from 'react-native-paper'
 
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
-import { getMe, updateUserProfile } from '../../fetchers/users'
-import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
+import { updateUserProfile } from '../../fetchers/users'
+import { TUserUpdateRequest } from '../../fetchers/users.types'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { useAuthContext } from '../../contexts/auth'
 import { Divider } from 'react-native-paper'
 import { AccountModalProps } from './AccountModal.props'
+import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 import {
   AccountModalContainer,
   AccountModalContent,
@@ -28,6 +29,7 @@ import {
   MembershipText,
   MembershipWrapper,
   MembershipDetailText,
+  styles,
 } from './AccountModal.styled'
 import DeleteAccountModal from '../DeleteAccountModal'
 import { useRouteContext } from '../../contexts/route'
@@ -37,6 +39,9 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { SCREEN_HEIGHT } from '../../constants/layout'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
+import { SubscriptionProduct } from '../../screens/Settings/SubscriptionModal/Subscription.props'
+import useSubscription from '../../hooks/use-subscription'
+import { SettingsContainerItemIcon } from '../../screens/Settings/Settings.styled'
 
 const AccountModal = ({
   visible,
@@ -66,13 +71,13 @@ const AccountModal = ({
     useState<boolean>(false)
   const [enableEmailNewMatch, setEnableEmailNewMatch] = useState<boolean>(false)
   const [enableEmailNewLike, setEnableEmailNewLike] = useState<boolean>(false)
-
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const [product, setProduct] = useState<SubscriptionProduct | undefined>()
+  const { user } = useSelector((state: RootState) => state.auth)
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body)
   )
-
+  const { packages } = useSubscription({})
   useEffect(() => {
     if (!conversations) return
     setConversations(conversations)
@@ -89,6 +94,16 @@ const AccountModal = ({
       setUser(user)
     }
   }, [user])
+
+  useEffect(() => {
+    if (user?.subscription?.is_subscribed && packages?.length > 0) {
+      setProduct(
+        packages?.find(
+          (item) => item.product_id == user?.subscription?.product_id
+        )
+      )
+    }
+  }, [packages, user?.subscription])
 
   const logoutHandler = () => {
     setShowLoader(!showLoader)
@@ -109,6 +124,29 @@ const AccountModal = ({
     }
   }, !!expandEmailSettings)
 
+  const getExpireDate = (v: Date | undefined) => {
+    if (v) {
+      const d = new Date(v)
+      const month = d.toLocaleString('en-us', { month: 'short' })
+      const date = d.getDate()
+      const Year = d.getFullYear()
+      return `${month} ${date}, ${Year}`
+    } else {
+      return 'Invalid Date'
+    }
+  }
+
+  const getTitle = () => {
+    let title = ''
+    if (product?.duration == -1) {
+      title = 'Lifetime Gather Membership'
+    } else if (product?.duration == 1) {
+      title = '1 Month Gather Membership'
+    } else {
+      title = `${product?.duration} Months Gather Membership`
+    }
+    return title
+  }
   return (
     <SafeAreaView>
       <AccountModalContent
@@ -275,18 +313,43 @@ const AccountModal = ({
                 </List.Accordion>
               </List.Section>
             </AccountModalBody>
-            <MembershipWrapper onPress={() => alert('In Progress')}>
-              <MembershipText>Membership</MembershipText>
-              <Divider />
-              <MembershipDetailText>
-                Manage my subscription
-              </MembershipDetailText>
+            {product ? (
+              <MembershipWrapper
+                onPress={() => {
+                  if (Platform.OS == 'ios') {
+                    Linking.openURL(
+                      'https://apps.apple.com/account/subscriptions'
+                    )
+                  } else {
+                    // TODO: for android
+                    Linking.openURL(
+                      `https://play.google.com/store/account/subscriptions?package=com.bauhauslabs.koin&sku=${product?.product_id}`
+                    )
+                  }
+                }}>
+                <AccountModalSubHeader>Membership</AccountModalSubHeader>
+                <Divider />
+                <View style={styles.membershipBlockContainer}>
+                  <View>
+                    <MembershipDetailText>
+                      Manage my subscription
+                    </MembershipDetailText>
 
-              <MembershipText>
-                1 Month Gather Membership. Subscription{'\n'} ends on May 30,
-                2022.
-              </MembershipText>
-            </MembershipWrapper>
+                    <MembershipText>
+                      {`${getTitle()}.\nSubscription ends ${getExpireDate(
+                        user?.subscription?.expiration_date
+                      )}.`}
+                    </MembershipText>
+                  </View>
+                  <SettingsContainerItemIcon
+                    source={ArrowRightIcon}
+                    style={styles.arrowIcon}
+                  />
+                </View>
+
+                <Divider style={{ marginTop: 10 }} />
+              </MembershipWrapper>
+            ) : null}
 
             <AccountModalLogOut style={{ marginTop: SCREEN_HEIGHT * 0.1 }}>
               <Divider />
