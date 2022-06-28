@@ -5,26 +5,31 @@ import {
   endConnection,
   requestSubscription,
   getProducts,
+  getSubscriptions,
   flushFailedPurchasesCachedAsPendingAndroid,
 } from 'react-native-iap'
 import { useQuery } from 'react-query'
-import { TUserUpdateRequest } from '../../fetchers/users.types'
 import { getSubscriptionPackages } from '../../screens/Settings/SubscriptionModal/Subscription.api'
 import {
   AppStoreProduct,
+  ReceiptPostRequest,
   SubscriptionProduct,
 } from '../../screens/Settings/SubscriptionModal/Subscription.props'
 
 type Props = {
   setLoading?: (v: boolean) => void
-  mutateUser?: (body: TUserUpdateRequest) => void
+  mutateReceipt?: (body: ReceiptPostRequest) => void
 }
 
-const useSubscription = ({ setLoading, mutateUser }: Props) => {
+const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
   const [rniapInitialized, setIapInitialized] = useState<boolean>(false)
   const [appStoreProducts, setAppStoreproducts] = useState<AppStoreProduct[]>(
     []
   )
+
+  const [storeSubscriptionProducts, setStoreSubscriptionProducts] = useState<
+    AppStoreProduct[]
+  >([])
   const { data: packages, isLoading: isProductsLoading } = useQuery<
     SubscriptionProduct[],
     Error
@@ -40,18 +45,10 @@ const useSubscription = ({ setLoading, mutateUser }: Props) => {
       setLoading(true)
       const result = await requestSubscription(sku)
       if (result?.transactionId) {
-        const receipt =
-          Platform.OS == 'android'
-            ? { android_purchase_token: result?.purchaseToken }
-            : {
-                apple_purchase_receipt: {
-                  productId: result.productId,
-                  transactionDate: result.transactionDate,
-                  transactionId: result.transactionId,
-                  transactionReceipt: result.transactionReceipt,
-                },
-              }
-        mutateUser(receipt)
+        mutateReceipt({
+          receipt: JSON.stringify(result),
+          platform: Platform.OS,
+        })
       } else {
         setLoading(false)
       }
@@ -76,6 +73,15 @@ const useSubscription = ({ setLoading, mutateUser }: Props) => {
                 ios: productIds,
                 android: productIds,
               }) as string[]
+            )
+            const productsInSubscriptionMethod = await getSubscriptions(
+              Platform.select({
+                ios: productIds,
+                android: productIds,
+              }) as string[]
+            )
+            setStoreSubscriptionProducts(
+              productsInSubscriptionMethod as unknown
             )
             setAppStoreproducts(products as unknown as AppStoreProduct[])
           } catch (error) {
@@ -103,6 +109,7 @@ const useSubscription = ({ setLoading, mutateUser }: Props) => {
     packages,
     isProductsLoading,
     appStoreProducts,
+    storeSubscriptionProducts,
   }
 }
 export default useSubscription

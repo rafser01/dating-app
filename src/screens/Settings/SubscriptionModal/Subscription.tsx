@@ -7,7 +7,10 @@ import { useMutation } from 'react-query'
 
 import { SUBSCRIPTION_CAROUSEL_DATA } from '../../../constants/subscription'
 
-import { SubscriptionModalProps } from './Subscription.props'
+import {
+  ReceiptPostRequest,
+  SubscriptionModalProps,
+} from './Subscription.props'
 import {
   Carousel,
   CarouselCloseView,
@@ -33,8 +36,6 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import { Text } from '../../../components'
 import { Package } from './components/Package'
 import { ActivityIndicator } from '../../../components/AccountModal/AccountModal.styled'
-import { updateUserProfile } from '../../../fetchers/users'
-import { TUserUpdateRequest } from '../../../fetchers/users.types'
 import Loader from '../../../components/Loader'
 import WebViewModal from '../../../components/WebViewModal'
 import { TERMS_OF_SERVICE_URL } from '../../../constants/urls'
@@ -43,6 +44,7 @@ import { AppDispatch, RootState } from '../../../store'
 import { getUserThunk } from '../../../store/user'
 import useSubscription from '../../../hooks/use-subscription'
 import { useSelector } from 'react-redux'
+import { updateReceipt } from './Subscription.api'
 
 let currentSlideIndex = 0
 let timeOutId
@@ -61,8 +63,8 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   const { user } = useSelector((state: RootState) => state.auth)
   const list = useRef()
 
-  const { mutate: mutateUser } = useMutation(
-    (body: TUserUpdateRequest) => updateUserProfile(body),
+  const { mutate: mutateReceipt } = useMutation(
+    (body: ReceiptPostRequest) => updateReceipt(body),
     {
       onSuccess: () => {
         timeOutId = setInterval(() => {
@@ -77,8 +79,9 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   )
   const { packages, requestPurchase, isProductsLoading } = useSubscription({
     setLoading,
-    mutateUser,
+    mutateReceipt,
   })
+
   useEffect(() => {
     if (isPullUser && !user?.subscription) {
       dispatch(getUserThunk())
