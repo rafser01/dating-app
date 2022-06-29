@@ -12,7 +12,6 @@ import {
   SubscriptionModalProps,
 } from './Subscription.props'
 import {
-  Carousel,
   CarouselCloseView,
   CarouselContainer,
   CarouselHeader,
@@ -44,6 +43,7 @@ import { getUserThunk } from '../../../store/user'
 import useSubscription from '../../../hooks/use-subscription'
 import { useSelector } from 'react-redux'
 import { updateReceipt } from './Subscription.api'
+import { FlatList } from 'react-native-gesture-handler'
 import { Url } from '../../../constants'
 
 let currentSlideIndex = 0
@@ -153,8 +153,9 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
             <ModalheaderText>Upgrade to Premium</ModalheaderText>
             <CarouselCloseView></CarouselCloseView>
           </CarouselHeader>
+
           <HorizontalSliderGroup>
-            <Carousel
+            <FlatList
               ref={list}
               width={SCREEN_WIDTH}
               height={SCREEN_HEIGHT * 0.22}
