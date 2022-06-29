@@ -78,7 +78,8 @@ export const CarouselImage = styled.Image`
 `
 export const PackageIconContainer = styled.View`
   align-self: center;
-  padding: 5%;
+  padding: ${Platform.OS == 'android' ? `0` : `5%`};
+  padding-top: ${Platform.OS == 'android' ? `20%` : 0};
 `
 
 export const PackagePressable = styled.TouchableOpacity`
