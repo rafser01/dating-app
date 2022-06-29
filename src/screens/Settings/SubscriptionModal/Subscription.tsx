@@ -47,13 +47,14 @@ import { FlatList } from 'react-native-gesture-handler'
 import { Url } from '../../../constants'
 
 let currentSlideIndex = 0
-let timeOutId
+let timeOutId: string | number | undefined
+
 export const Subscription: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
   close,
 }) => {
-  const [selectedCarousel, setSelectedCarousel] = useState<number>(0)
-  const [selected, setSelected] = useState<number>(-1)
+  const [carouselIndex, setCarouselIndex] = useState<number>(0)
+  const [selectedProductIndex, setSelectedProductIndex] = useState<number>(0)
   const [isLoading, setLoading] = useState<boolean>(false)
   const [isPullUser, setPullUser] = useState<boolean>(false)
   const [termsOfServiceVisible, setTermsOfServiceVisible] =
@@ -69,7 +70,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       onSuccess: () => {
         timeOutId = setInterval(() => {
           setPullUser(true)
-        }, 2500)
+        }, 2000)
       },
       onError: () => {
         setLoading(false)
@@ -77,7 +78,11 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       },
     }
   )
-  const { packages, requestPurchase, isProductsLoading } = useSubscription({
+  const {
+    packages,
+    requestPurchase,
+    isProductsLoading: areProductsLoading,
+  } = useSubscription({
     setLoading,
     mutateReceipt,
   })
@@ -99,7 +104,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   useEffect(() => {
     const unsubscribe = setInterval(() => {
       _goToNextPage()
-    }, 2500)
+    }, 3500)
 
     return () => clearInterval(unsubscribe)
   }, [])
@@ -112,7 +117,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       index: ++currentSlideIndex,
       animated: true,
     })
-    setSelectedCarousel(currentSlideIndex)
+    setCarouselIndex(currentSlideIndex)
   }
 
   let i = 0
@@ -177,15 +182,16 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
         {/** packages */}
         <PackagesContainer>
           <PointerContainer>
-            {isProductsLoading && (
+            {areProductsLoading && (
               <ActivityIndicator size={'large'} color="#842BD7" />
             )}
             {[0, 1, 2].map((item, index) => {
               return (
                 <Pointer
-                  selectedCarousel={selectedCarousel}
+                  selectedCarousel={carouselIndex}
                   index={index}
-                  key={index}></Pointer>
+                  key={index}
+                />
               )
             })}
           </PointerContainer>
@@ -203,8 +209,8 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
                         key={i}
                         item={item}
                         index={i - 1}
-                        selected={selected}
-                        setSelected={setSelected}
+                        selected={selectedProductIndex}
+                        setSelected={setSelectedProductIndex}
                       />
                     )
                   })}
@@ -236,12 +242,14 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
                 if (timeOutId && timeOutId == -1) {
                   timeOutId = 0
                 }
-                requestPurchase(packages[selected].product_id)
+                requestPurchase(packages[selectedProductIndex].product_id)
               } else {
                 Alert.alert('No packages available')
               }
             }}
-            disabled={isLoading ? true : selected == -1 ? true : false}>
+            disabled={
+              isLoading ? true : selectedProductIndex == -1 ? true : false
+            }>
             {isLoading ? (
               <Loader color="white" size={24} />
             ) : (
