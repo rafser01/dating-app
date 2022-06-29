@@ -130,9 +130,9 @@ const AccountModal = ({
       const month = d.toLocaleString('en-us', { month: 'short' })
       const date = d.getDate()
       const Year = d.getFullYear()
-      return `${month} ${date}, ${Year}`
+      return `\nSubscription ends ${month} ${date}, ${Year}.`
     } else {
-      return 'Invalid Date'
+      return ''
     }
   }
 
@@ -336,9 +336,9 @@ const AccountModal = ({
                     </MembershipDetailText>
 
                     <MembershipText>
-                      {`${getTitle()}.\nSubscription ends ${getExpireDate(
+                      {`${getTitle()}.${getExpireDate(
                         user?.subscription?.expiration_date
-                      )}.`}
+                      )}`}
                     </MembershipText>
                   </View>
                   <SettingsContainerItemIcon
