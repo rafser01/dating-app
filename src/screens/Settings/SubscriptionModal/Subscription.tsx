@@ -102,15 +102,16 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   }, [isPullUser])
 
   useEffect(() => {
-    const unsubscribe = setInterval(() => {
-      _goToNextPage()
-    }, 3500)
-
-    return () => clearInterval(unsubscribe)
-  }, [])
+    let unsubscribe
+    if (isSubscriptionVisible) {
+      unsubscribe = setInterval(() => {
+        _goToNextPage()
+      }, 3500)
+    }
+    return () => unsubscribe && clearInterval(unsubscribe)
+  }, [isSubscriptionVisible])
 
   const _goToNextPage = () => {
-    if (!isSubscriptionVisible) return
     if (currentSlideIndex >= SUBSCRIPTION_CAROUSEL_DATA.length - 1)
       currentSlideIndex = -1
     list?.current?.scrollToIndex({
@@ -142,7 +143,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
             <CarouselCloseView>
               <IconButton
                 onPress={() => {
-                  setLoading(false)
+                  if (isLoading) return
                   close()
                 }}
                 color="white"

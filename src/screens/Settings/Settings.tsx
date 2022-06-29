@@ -272,10 +272,12 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             setShowPreferencesModal(false)
           }}
         />
-        <Subscription
-          close={() => setIsSubscriptionVisible(false)}
-          isSubscriptionVisible={isSubscriptionVisible}
-        />
+        {isSubscriptionVisible && (
+          <Subscription
+            close={() => setIsSubscriptionVisible(false)}
+            isSubscriptionVisible={isSubscriptionVisible}
+          />
+        )}
       </SettingsContainer>
     </ScrollView>
   )

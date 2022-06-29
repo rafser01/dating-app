@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 import styled from 'styled-components/native'
 import { Text } from '../../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
@@ -17,13 +17,13 @@ export const CarouselItem = styled.View`
   width: ${SCREEN_WIDTH}px;
   justify-content: center;
   align-items: center;
-  height: 90%;
+  height: ${Platform.OS == 'android' ? `80%` : `90%`};
 `
 export const CarouselItemGroup = styled.View`
   padding-left: ${scale(30)}px;
   padding-right: ${scale(30)}px;
-  padding-top: ${scale(10)}px;
-  padding-bottom: ${scale(10)}px;
+  padding-top: ${Platform.OS == 'android' ? '0px' : `${scale(10)}px`};
+  padding-bottom: ${Platform.OS == 'android' ? '0px' : `${scale(10)}px`};
 `
 export const CarouselItemDescription = styled(Text)`
   font-weight: 500;
