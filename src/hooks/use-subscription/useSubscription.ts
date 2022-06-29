@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Alert, Platform } from 'react-native'
+import { Platform } from 'react-native'
 import {
   initConnection,
   endConnection,
@@ -55,7 +55,6 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
     } catch (error) {
       console.log('error ', error)
       setLoading(false)
-      Alert.alert('Subscription failed. Try again')
     }
   }
   const __init__ = async () => {

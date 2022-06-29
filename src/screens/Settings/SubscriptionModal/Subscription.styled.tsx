@@ -13,9 +13,8 @@ export const CarouselContainer = styled.View`
   height: 30%;
 `
 
-export const Carousel = styled.FlatList``
 export const CarouselItem = styled.View`
-  width: ${scale(SCREEN_WIDTH)}px;
+  width: ${SCREEN_WIDTH}px;
   justify-content: center;
   align-items: center;
   height: 90%;

@@ -12,7 +12,7 @@ import ActionSheet from 'react-native-actionsheet'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { storage } from '../../utils/storage'
-import { OUT_OF_LIKES_SCREEN, SUBSCRIBED_USER } from '../../constants/storage'
+import { IS_OUT_OF_LIKES } from '../../constants/storage'
 import { calculateMilesAway } from '../../utils/miles-away'
 import {
   getUserRecommendations,
@@ -79,7 +79,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { openEmailSettings, openLikes, setOpenLikes } = useRouteContext()
   const queryClient = useQueryClient()
 
-  const [isSubscribedUser, setIsSubscribedUser] = useState<string | null>('')
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
   const [scrolled, setScrolled] = useState<boolean>(false)
@@ -109,7 +108,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     setConversations,
   } = useSendbirdContext()
 
+  const getOutOfLikes = async () => {
+    const isOutOfLikes = await storage.getObject<boolean>(IS_OUT_OF_LIKES)
+    setOutOfLikes(isOutOfLikes ? true : false)
+  }
+
   useEffect(() => {
+    getOutOfLikes()
     if (!userData) return
     // init data after refresh token
     setUserInSendBird(userData)
@@ -146,7 +151,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   //animations
   const [index, setIndex] = useState(0)
   const [isLike, setIsLike] = useState<boolean>(false)
-  const [isLikeLimit, setIsLikeLimit] = useState<string>('')
+  const [isOutOfLikes, setOutOfLikes] = useState(false)
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const topRef = useRef<any>(null)
@@ -206,35 +211,32 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   )
 
-  const userRecommendation =
-    recommendations && recommendations.length > 0
-      ? recommendations[currentCandidate]
-      : null
+  const recommendedUser =
+    recommendations?.length > 0 ? recommendations[currentCandidate] : null
 
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
-        if (userRecommendation) {
+        if (recommendedUser) {
           dispatch(getUserThunk())
           dispatch(getConversationsThunk())
 
           if (response.liked) {
             await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, {
-              location: userRecommendation.location,
-              mode: userRecommendation.match_mode,
-              preference_age_range_low: userRecommendation.preferences?.min_age,
-              preference_age_range_high:
-                userRecommendation.preferences?.max_age,
-              preference_distance: userRecommendation.preferences?.max_distance,
+              location: recommendedUser.location,
+              mode: recommendedUser.match_mode,
+              preference_age_range_low: recommendedUser.preferences?.min_age,
+              preference_age_range_high: recommendedUser.preferences?.max_age,
+              preference_distance: recommendedUser.preferences?.max_distance,
             })
           } else {
             await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DISLIKE, {
-              location: userRecommendation.location,
+              location: recommendedUser.location,
               preference_age_range_low: null,
               preference_age_range_high: null,
               preference_distance: null,
-              mode: userRecommendation.match_mode,
+              mode: recommendedUser.match_mode,
             })
           }
 
@@ -260,13 +262,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: async (err: any) => {
         if (err.response.data?.msg === 'Out of likes') {
-          if (subscription?.is_subscribed) {
-            await storage.setString(SUBSCRIBED_USER, err.response.data?.msg)
-            setIsSubscribedUser(err.response.data?.msg)
-            return
-          }
-          await storage.setString(OUT_OF_LIKES_SCREEN, err.response.data?.msg)
-          setIsLikeLimit(err.response.data?.msg)
+          await storage.setObject(IS_OUT_OF_LIKES, true)
+          setOutOfLikes(true)
         }
       },
     }
@@ -309,21 +306,21 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [isRefreshTokenLoading])
 
   const handleLike = async () => {
-    if (!userRecommendation) {
+    if (!recommendedUser) {
       return
     }
     await mutateUpsertGrade({
-      recipient_user_id: userRecommendation.id,
+      recipient_user_id: recommendedUser.id,
       liked: true,
     })
   }
 
   const handleDislike = async () => {
-    if (!userRecommendation) {
+    if (!recommendedUser) {
       return
     }
     await mutateUpsertGrade({
-      recipient_user_id: userRecommendation.id,
+      recipient_user_id: recommendedUser.id,
       liked: false,
     })
   }
@@ -349,21 +346,21 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [])
 
   useEffect(() => {
-    if (userRecommendation) {
+    if (recommendedUser) {
       const milesAway = user
-        ? calculateMilesAway(user, userRecommendation)
+        ? calculateMilesAway(user, recommendedUser)
         : undefined
       Amplitude.logEventWithPropertiesAsync(AMPLITUDE_PROFILE_SHOWN, {
-        location: userRecommendation.location,
-        mode: userRecommendation.match_mode,
-        profile_age: userRecommendation.age,
-        preference_age_range_low: userRecommendation.preferences?.min_age,
-        preference_age_range_high: userRecommendation.preferences?.max_age,
-        preference_distance: userRecommendation.preferences?.max_distance,
+        location: recommendedUser.location,
+        mode: recommendedUser.match_mode,
+        profile_age: recommendedUser.age,
+        preference_age_range_low: recommendedUser.preferences?.min_age,
+        preference_age_range_high: recommendedUser.preferences?.max_age,
+        preference_distance: recommendedUser.preferences?.max_distance,
         profile_miles_away: milesAway,
       })
     }
-  }, [userRecommendation])
+  }, [recommendedUser])
 
   useEffect(() => {
     Animated.timing(transformBtn, {
@@ -382,19 +379,19 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const optionArray = ['Report', 'Cancel']
 
   const handleReportUser = async () => {
-    if (!userRecommendation) {
+    if (!recommendedUser) {
       return
     }
-    if (user && userRecommendation) {
+    if (user && recommendedUser) {
       await mutateReportOrUnmatchGrade({
         reported: true,
-        user_id: userRecommendation.id,
+        user_id: recommendedUser.id,
       })
     }
   }
 
   const showActionSheet = async () => {
-    if (!userRecommendation) {
+    if (!recommendedUser) {
       return
     }
     actionSheet.current.show()
@@ -408,9 +405,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     <DiscoverContainer>
       <DiscoverHeader
         title="Discover"
-        remove={!!userRecommendation}
+        remove={!!recommendedUser}
         scrolled={scrolled}
-        name={userRecommendation && userRecommendation.first_name}
+        name={recommendedUser?.first_name}
         renderIcon={
           <View style={{ flexDirection: 'row' }}>
             <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
@@ -422,7 +419,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           </View>
         }
       />
-      {!subscription && !!isLikeLimit && (
+      {!subscription?.is_subscribed && isOutOfLikes && (
         <UpgradeModalContainer>
           <UpgradePrompt
             promptText="No more likes today. Upgrade to send 3x as many likes per day."
@@ -432,7 +429,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           />
         </UpgradeModalContainer>
       )}
-      {isSubscribedUser && subscription?.is_subscribed ? (
+      {subscription?.is_subscribed && isOutOfLikes ? (
         <UpgradeModalContainer>
           <UpgradePrompt
             promptText="You’re out of likes. Come back tomorrow to send more!"
@@ -469,7 +466,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             tutorial="If you like someone, pick one thing to like"
           />
 
-          {!loadingUserRecomendations && !userRecommendation && (
+          {!loadingUserRecomendations && !recommendedUser && (
             <DiscoverEmptyContainer>
               <DiscoverEmptyState
                 isLocationEnabled={isLocationEnabled}
@@ -478,7 +475,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             </DiscoverEmptyContainer>
           )}
 
-          {!loadingUserRecomendations && userRecommendation && (
+          {!loadingUserRecomendations && recommendedUser && (
             <DiscoverProfileContainer>
               <Animated.View
                 style={[
@@ -504,8 +501,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   },
                 ]}>
                 <DiscoverProfile
-                  user={userRecommendation}
+                  user={recommendedUser}
                   onPressLike={OnPressLikeHandler}
+                  isOutOfLikes={isOutOfLikes}
                 />
               </Animated.View>
               <Animated.View
@@ -578,7 +576,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         </DiscoverContent>
       </ScrollView>
 
-      {userRecommendation && (
+      {recommendedUser && (
         <Animated.View
           style={{
             transform: [
@@ -608,7 +606,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       <PreferenceModal
         visible={showPreferenceModal}
         onRequestClose={() => setShowPreferenceModal(false)}
-        userRecommendation={userRecommendation}
+        userRecommendation={recommendedUser}
       />
 
       <ActionSheet

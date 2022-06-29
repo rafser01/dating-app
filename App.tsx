@@ -39,7 +39,6 @@ import store from './src/store'
 import { env } from './src/config/env'
 import messageHandler from './src/utils/message-handler'
 import { getVersion } from './src/utils/version'
-import { OUT_OF_LIKES_SCREEN, SUBSCRIBED_USER } from './src/constants/storage'
 
 import app from './app.json'
 import {
@@ -188,16 +187,10 @@ const App = () => {
     }
   }, [])
 
-  const clearStorage = async () => {
-    await storage.remove(OUT_OF_LIKES_SCREEN)
-    await storage.remove(SUBSCRIBED_USER)
-  }
-
   useEffect(() => {
     if (appStateVisible === 'active') {
       return
     }
-    clearStorage()
   }, [appStateVisible])
 
   return (

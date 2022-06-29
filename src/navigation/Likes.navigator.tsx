@@ -6,7 +6,6 @@ import { palette } from '../theme/palette'
 import TabHeader from './components/TabHeader'
 import ItsAMatchScreen from '../screens/ItsAMatch'
 import { TUser } from '../fetchers/users.types'
-import OutOfLikesScreen from '../screens/OutOfLikes'
 import { MessagesNavigator } from './Messages.navigator'
 import MessageHeader from './components/MessageHeader'
 import {
@@ -22,7 +21,6 @@ export type LikesParamList = {
     conversationUser: TUser
     from?: 'LIKES_SCREEN'
   }
-  OUT_OF_LIKES_SCREEN: undefined
   MESSAGES_NAVIGATOR: undefined
 }
 
@@ -71,11 +69,6 @@ export function LikesNavigator({ setShowTab }: Props) {
       <Stack.Screen
         name="ITS_A_MATCH_SCREEN"
         component={ItsAMatchScreen}
-        options={{ headerShown: false }}
-      />
-      <Stack.Screen
-        name="OUT_OF_LIKES_SCREEN"
-        component={OutOfLikesScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen
