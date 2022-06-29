@@ -45,7 +45,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     ['UserInterested'],
     () => getUserInterested()
   )
-  const interestedUsersData1 = interestedUsersData?.slice(1)
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
@@ -132,12 +131,12 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           />
         </LikesEmptyContainer>
       ) : (
-        interestedUsersData?.length > 0 && (
+        interestedUsersData?.length && (
           <LikesListContainer
             contentContainerStyle={{
               paddingBottom: 60,
             }}
-            data={interestedUsersData1}
+            data={interestedUsersData?.slice(1)}
             keyExtractor={(item) => item?.id}
             showsVerticalScrollIndicator={false}
             numColumns={2}
@@ -150,7 +149,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 disabled={subscription ? false : true} //Changed to false since moenetisation is postponed.
                 onPressed={() =>
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
-                    user,
+                    user: item,
                   })
                 }
               />
