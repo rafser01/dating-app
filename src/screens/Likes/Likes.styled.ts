@@ -1,8 +1,8 @@
 import styled from 'styled-components/native'
 import { scale } from '../../utils/media'
-import { BlurView } from 'expo-blur'
-import { SCREEN_WIDTH } from '../../constants/layout'
+
 import Text from '../../components/Text'
+import { StyleSheet } from 'react-native'
 
 export const LikesContainer = styled.View`
   flex: 1;
@@ -26,25 +26,13 @@ export const LikesListContainer = styled.FlatList.attrs({})`
   margin-bottom: 70px;
 `
 
-const IMAGE_SIZE = SCREEN_WIDTH * 0.9
-
 export const PhotoCardContainer = styled.View`
   margin-top: 8px;
   margin-bottom: 8px;
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-`
-
-export const PhotoBlurContainer = styled(BlurView).attrs(() => ({
-  intensity: 90,
-  BlurTint: 'dark',
-  borderRadius: 8,
-  overflow: 'hidden',
-}))`
-  width: ${IMAGE_SIZE - 30}px;
-  height: ${IMAGE_SIZE - 30}px;
-  position: absolute;
+  overflow: hidden;
 `
 
 export const LikeCardName = styled(Text)`
@@ -113,3 +101,12 @@ export const UpgradeModalText = styled.Text`
   padding-right: ${scale(120)}px;
   line-height: ${scale(20)}px;
 `
+export const styles = StyleSheet.create({
+  blurView: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    bottom: 0,
+    right: 0,
+  },
+})

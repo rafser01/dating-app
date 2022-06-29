@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import Image from '../../components/Image'
 import { useMutation, useQuery } from 'react-query'
+import { BlurView } from '@react-native-community/blur'
+import { Platform } from 'react-native'
 
 import { updateUserProfile, getUserInterested } from '../../fetchers/users'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
@@ -15,13 +17,13 @@ import {
   LikesEmptyContainer,
   UpgradeModalContainer,
   PhotoCardContainer,
-  PhotoBlurContainer,
   LikeCardName,
   LikeCardContainer,
   LikeCardTextContainer,
   UpCardText,
   LikesListContainer,
   UpCardSubText,
+  styles,
 } from './Likes.styled'
 import { Subscription } from '../Settings/SubscriptionModal'
 import { useSelector } from 'react-redux'
@@ -86,11 +88,11 @@ const LikesScreen = ({ navigation }: LikesProps) => {
             }}
           />
           {!subscription && (
-            <PhotoBlurContainer
-              style={{
-                borderRadius: 10,
-                overflow: 'hidden',
-              }}
+            <BlurView
+              blurType={Platform.OS == 'android' ? 'dark' : 'light'}
+              blurAmount={15}
+              overlayColor={'dark'}
+              style={styles.blurView}
             />
           )}
         </PhotoCardContainer>

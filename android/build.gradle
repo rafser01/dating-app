@@ -48,6 +48,7 @@ allprojects {
         }
 
         google()
+        jcenter()// Added due to fix @react-native-community/blur
         mavenCentral {
             // We don't want to fetch react-native from Maven Central as there are
             // older versions over there.
