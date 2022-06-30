@@ -4,6 +4,7 @@ import { IconButton } from 'react-native-paper'
 import { Alert, Platform, View } from 'react-native'
 import _ from 'lodash'
 import { useMutation } from 'react-query'
+import * as Sentry from '@sentry/react-native'
 
 import { SUBSCRIPTION_CAROUSEL_DATA } from '../../../constants/subscription'
 
@@ -45,6 +46,7 @@ import { useSelector } from 'react-redux'
 import { updateReceipt } from './Subscription.api'
 import { FlatList } from 'react-native-gesture-handler'
 import { Url } from '../../../constants'
+import { SENTRY_LOG } from './Subscription.constant'
 
 let currentSlideIndex = 0
 let timeOutId: string | number | undefined
@@ -72,9 +74,18 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           setPullUser(true)
         }, 2000)
       },
-      onError: () => {
+      onError: (e) => {
+        console.log('Error from receipt api', e)
+        Sentry.captureException(
+          new Error(
+            JSON.stringify({
+              type: SENTRY_LOG.validate_api_error,
+              error: e,
+            })
+          )
+        )
         setLoading(false)
-        Alert.alert('Subscription failed. Try again')
+        Alert.alert('Error: Subscription receipt api')
       },
     }
   )
