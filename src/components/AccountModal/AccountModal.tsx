@@ -71,7 +71,9 @@ const AccountModal = ({
     useState<boolean>(false)
   const [enableEmailNewMatch, setEnableEmailNewMatch] = useState<boolean>(false)
   const [enableEmailNewLike, setEnableEmailNewLike] = useState<boolean>(false)
-  const [product, setProduct] = useState<SubscriptionProduct | undefined>()
+  const [hasSubscriptionProduct, setProduct] = useState<
+    SubscriptionProduct | undefined
+  >()
   const { user } = useSelector((state: RootState) => state.auth)
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
@@ -138,12 +140,12 @@ const AccountModal = ({
 
   const getTitle = () => {
     let title = ''
-    if (product?.duration == -1) {
+    if (hasSubscriptionProduct?.duration == -1) {
       title = 'Lifetime Gather Membership'
-    } else if (product?.duration == 1) {
+    } else if (hasSubscriptionProduct?.duration == 1) {
       title = '1 Month Gather Membership'
     } else {
-      title = `${product?.duration} Months Gather Membership`
+      title = `${hasSubscriptionProduct?.duration} Months Gather Membership`
     }
     return title
   }
@@ -313,7 +315,8 @@ const AccountModal = ({
                 </List.Accordion>
               </List.Section>
             </AccountModalBody>
-            {product ? (
+
+            {hasSubscriptionProduct && (
               <MembershipWrapper
                 onPress={() => {
                   if (Platform.OS == 'ios') {
@@ -323,7 +326,7 @@ const AccountModal = ({
                   } else {
                     // TODO: for android
                     Linking.openURL(
-                      `https://play.google.com/store/account/subscriptions?package=com.bauhauslabs.koin&sku=${product?.product_id}`
+                      `https://play.google.com/store/account/subscriptions?package=com.bauhauslabs.koin&sku=${hasSubscriptionProduct?.product_id}`
                     )
                   }
                 }}>
@@ -349,7 +352,10 @@ const AccountModal = ({
 
                 <Divider style={{ marginTop: 10 }} />
               </MembershipWrapper>
-            ) : null}
+            )}
+
+            <AccountModalSubHeader>Legal</AccountModalSubHeader>
+            <Divider />
 
             <AccountModalLogOut style={{ marginTop: SCREEN_HEIGHT * 0.1 }}>
               <Divider />
