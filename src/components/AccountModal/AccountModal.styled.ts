@@ -3,6 +3,7 @@ import { Modal, StyleSheet, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
 
 import Text from '../../components/Text'
+import { TouchableOpacity } from 'react-native-gesture-handler'
 
 export const AccountModalContent = styled(Modal)`
   justify-content: flex-start;
@@ -82,6 +83,15 @@ export const MembershipText = styled(Text)`
   color: #cecece;
   padding-bottom: 10px;
 `
+
+export const LegalText = styled(Text)`
+  font-size: 15px;
+  color: #000000;
+  padding-bottom: 10px;
+  padding-top: 10px;
+  font-weight: 500;
+`
+
 export const MembershipDetailText = styled(Text)`
   font-size: 15px;
   color: #000000;
@@ -102,3 +112,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
 })
+
+export const LegalItem = styled(TouchableOpacity)`
+  flex-direction: row;
+  justify-content: space-between;
+`
