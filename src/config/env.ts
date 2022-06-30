@@ -47,6 +47,6 @@ const getEnv = (targetName: TargetsName): Environment => {
   }
 }
 
-export const env = getEnv('production')
-// export const env = getEnv('staging')
+// export const env = getEnv('production')
+export const env = getEnv('staging')
 console.info({ env })
