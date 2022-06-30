@@ -1,5 +1,3 @@
-import * as Updates from 'expo-updates'
-
 export type TargetsName = 'dev' | 'staging' | 'production'
 
 type Environment = {
@@ -49,7 +47,6 @@ const getEnv = (targetName: TargetsName): Environment => {
   }
 }
 
-export const env = getEnv(
-  Updates.releaseChannel.startsWith('prod') ? 'production' : 'staging'
-)
+export const env = getEnv('production')
+// export const env = getEnv('staging')
 console.info({ env })
