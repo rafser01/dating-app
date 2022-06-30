@@ -3,7 +3,6 @@ import { Modal, StyleSheet, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
 
 import Text from '../../components/Text'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 
 export const AccountModalContent = styled(Modal)`
   justify-content: flex-start;
