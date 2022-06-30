@@ -4,7 +4,6 @@ import React, { Dispatch, SetStateAction } from 'react'
 import { TUser } from '../fetchers/users.types'
 import DiscoverScreen from '../screens/Discover'
 import ItsAMatchScreen from '../screens/ItsAMatch'
-import OutOfLikesScreen from '../screens/OutOfLikes'
 import { palette } from '../theme/palette'
 import MessageHeader from './components/MessageHeader'
 import { MessagesNavigator } from './Messages.navigator'
@@ -17,7 +16,6 @@ export type HomeParamList = {
     from?: 'DISCOVER_SCREEN'
   }
   MESSAGES_NAVIGATOR: undefined
-  OUT_OF_LIKES_SCREEN: undefined
 }
 
 interface Props {
@@ -35,11 +33,6 @@ export function HomeNavigator({ setShowTab }: Props) {
           backgroundColor: palette.background,
         },
       }}>
-      <Stack.Screen
-        name="OUT_OF_LIKES_SCREEN"
-        component={OutOfLikesScreen}
-        options={{ headerShown: false }}
-      />
       <Stack.Screen
         name="DISCOVER_SCREEN"
         children={({ navigation }) => (

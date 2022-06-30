@@ -25,6 +25,7 @@ const DiscoverProfile = ({
   user,
   onPressLike,
   hideUserTitle,
+  isOutOfLikes,
 }: DiscoverProfileProps) => {
   const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
 
@@ -49,37 +50,29 @@ const DiscoverProfile = ({
     }
   }, [icon])
 
-  const matchButton = () => {
-    const myUserMatchMode = authUser && authUser.match_mode
-    if (myUserMatchMode) {
-      if (myUserMatchMode === 'FRIENDS') {
-        return <HeartButton userId={user.id} onPressed={onPressLike} />
-      } else {
-        return <HeartButton userId={user.id} onPressed={onPressLike} />
-      }
-    }
-    return null
-  }
-
   return (
     <>
       {!hideUserTitle && user && (
         <DiscoverProfileUserName>{user.first_name}</DiscoverProfileUserName>
       )}
       {/* pic 1 */}
-      {user && user.images_urls && user.images_urls[0] && (
+      {user?.images_urls && user?.images_urls[0] && (
         <View>
           <PhotoCard imageUrl={user.images_urls[0]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
-              {matchButton()}
+              <HeartButton
+                userId={user.id}
+                onPressed={onPressLike}
+                disabled={isOutOfLikes}
+              />
             </DiscoverProfileLikeContainer>
           )}
         </View>
       )}
 
       {/* about me */}
-      {user && user.about && user.first_name && (
+      {user?.about && user?.first_name && (
         <View>
           <ProfileAboutCard about={user.about} title={user.first_name} />
         </View>
@@ -91,7 +84,11 @@ const DiscoverProfile = ({
           <PhotoCard imageUrl={user.images_urls[1]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
-              {matchButton()}
+              <HeartButton
+                userId={user.id}
+                onPressed={onPressLike}
+                disabled={isOutOfLikes}
+              />
             </DiscoverProfileLikeContainer>
           )}
         </View>
@@ -124,7 +121,13 @@ const DiscoverProfile = ({
             answer={userQuotes[0].quote}
           />
           {!hideUserTitle && (
-            <DiscoverProfileLikeCard>{matchButton()}</DiscoverProfileLikeCard>
+            <DiscoverProfileLikeCard>
+              <HeartButton
+                userId={user.id}
+                onPressed={onPressLike}
+                disabled={isOutOfLikes}
+              />
+            </DiscoverProfileLikeCard>
           )}
         </View>
       )}
@@ -135,7 +138,11 @@ const DiscoverProfile = ({
           <PhotoCard imageUrl={user.images_urls[2]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
-              {matchButton()}
+              <HeartButton
+                userId={user.id}
+                onPressed={onPressLike}
+                disabled={isOutOfLikes}
+              />
             </DiscoverProfileLikeContainer>
           )}
         </View>
@@ -147,7 +154,11 @@ const DiscoverProfile = ({
           <PhotoCard imageUrl={user.images_urls[3]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
-              {matchButton()}
+              <HeartButton
+                userId={user.id}
+                onPressed={onPressLike}
+                disabled={isOutOfLikes}
+              />
             </DiscoverProfileLikeContainer>
           )}
         </View>
@@ -161,7 +172,13 @@ const DiscoverProfile = ({
             answer={userQuotes[1].quote}
           />
           {!hideUserTitle && (
-            <DiscoverProfileLikeCard>{matchButton()}</DiscoverProfileLikeCard>
+            <DiscoverProfileLikeCard>
+              <HeartButton
+                userId={user.id}
+                onPressed={onPressLike}
+                disabled={isOutOfLikes}
+              />
+            </DiscoverProfileLikeCard>
           )}
         </View>
       )}
@@ -172,7 +189,11 @@ const DiscoverProfile = ({
           <PhotoCard imageUrl={user.images_urls[4]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
-              {matchButton()}
+              <HeartButton
+                userId={user.id}
+                onPressed={onPressLike}
+                disabled={isOutOfLikes}
+              />
             </DiscoverProfileLikeContainer>
           )}
         </View>
@@ -186,7 +207,13 @@ const DiscoverProfile = ({
             answer={userQuotes[2].quote}
           />
           {!hideUserTitle && (
-            <DiscoverProfileLikeCard>{matchButton()}</DiscoverProfileLikeCard>
+            <DiscoverProfileLikeCard>
+              <HeartButton
+                userId={user.id}
+                onPressed={onPressLike}
+                disabled={isOutOfLikes}
+              />
+            </DiscoverProfileLikeCard>
           )}
         </View>
       )}
@@ -197,7 +224,11 @@ const DiscoverProfile = ({
           <PhotoCard imageUrl={user.images_urls[5]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
-              {matchButton()}
+              <HeartButton
+                userId={user.id}
+                onPressed={onPressLike}
+                disabled={isOutOfLikes}
+              />
             </DiscoverProfileLikeContainer>
           )}
         </View>
