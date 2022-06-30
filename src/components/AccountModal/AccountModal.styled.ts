@@ -113,7 +113,7 @@ export const styles = StyleSheet.create({
   },
 })
 
-export const LegalItem = styled(TouchableOpacity)`
+export const LegalItem = styled.TouchableOpacity`
   flex-direction: row;
   justify-content: space-between;
 `
