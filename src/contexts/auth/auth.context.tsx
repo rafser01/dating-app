@@ -8,10 +8,6 @@ import { TUser } from '../../fetchers/users.types'
 
 import { AuthContextType, AuthProviderProps } from './auth.types'
 import { storage } from '../../utils/storage'
-import {
-  ACCESS_TOKEN_STORAGE,
-  REFRESH_TOKEN_STORAGE,
-} from '../../constants/storage'
 import { createGenericContext } from '../../utils/create-generic-context'
 import { AMPLITUDE_LOGOUT } from '../../constants/amplitude'
 import store from '../../store'
@@ -27,8 +23,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   })
 
   const logout = async () => {
-    await storage.remove(ACCESS_TOKEN_STORAGE)
-    await storage.remove(REFRESH_TOKEN_STORAGE)
+    await storage.clear()
     store?.dispatch(setToken(null))
     store?.dispatch(setRefreshToken(null))
     store?.dispatch(setLoggedIn(false))

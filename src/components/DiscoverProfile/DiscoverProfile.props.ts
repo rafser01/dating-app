@@ -4,4 +4,5 @@ export interface DiscoverProfileProps {
   user: TUser
   onPressLike?: () => void
   hideUserTitle?: boolean
+  isOutOfLikes: boolean
 }
