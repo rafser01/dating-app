@@ -252,7 +252,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         }
 
         if (response.matched_user) {
-          queryClient.invalidateQueries(['Matches'])
+          await queryClient.invalidateQueries(['Matches'])
           navigation.navigate('ITS_A_MATCH_SCREEN', {
             channelUrl: response.channel_id,
             conversationUser: response.matched_user,
