@@ -17,7 +17,7 @@ import {
 import * as Device from 'expo-device'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { enableScreens } from 'react-native-screens'
-import * as Sentry from 'sentry-expo'
+import * as Sentry from '@sentry/react-native'
 import * as Notifications from 'expo-notifications'
 import { Provider } from 'react-redux'
 

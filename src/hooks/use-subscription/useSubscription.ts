@@ -9,12 +9,15 @@ import {
   flushFailedPurchasesCachedAsPendingAndroid,
 } from 'react-native-iap'
 import { useQuery } from 'react-query'
+import * as Sentry from '@sentry/react-native'
+
 import { getSubscriptionPackages } from '../../screens/Settings/SubscriptionModal/Subscription.api'
 import {
   AppStoreProduct,
   ReceiptPostRequest,
   SubscriptionProduct,
 } from '../../screens/Settings/SubscriptionModal/Subscription.props'
+import { SENTRY_LOG } from '../../screens/Settings/SubscriptionModal/Subscription.constant'
 
 type Props = {
   setLoading?: (v: boolean) => void
@@ -54,6 +57,14 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
       }
     } catch (error) {
       console.log('error ', error)
+      Sentry.captureException(
+        new Error(
+          JSON.stringify({
+            type: SENTRY_LOG.purchase_error,
+            error: error,
+          })
+        )
+      )
       setLoading(false)
     }
   }
@@ -61,7 +72,6 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
     initConnection()
       .then(async (response) => {
         if (response == true) {
-          setIapInitialized(true)
           try {
             if (Platform.OS == 'android') {
               await flushFailedPurchasesCachedAsPendingAndroid()
@@ -79,6 +89,7 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
                 android: productIds,
               }) as string[]
             )
+            setIapInitialized(true)
             setStoreSubscriptionProducts(
               productsInSubscriptionMethod as unknown
             )

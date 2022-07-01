@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import Image from '../../components/Image'
 import { useMutation, useQuery } from 'react-query'
+import { BlurView } from '@react-native-community/blur'
+import { Platform } from 'react-native'
 
 import { updateUserProfile, getUserInterested } from '../../fetchers/users'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
@@ -15,13 +17,13 @@ import {
   LikesEmptyContainer,
   UpgradeModalContainer,
   PhotoCardContainer,
-  PhotoBlurContainer,
   LikeCardName,
   LikeCardContainer,
   LikeCardTextContainer,
   UpCardText,
   LikesListContainer,
   UpCardSubText,
+  styles,
 } from './Likes.styled'
 import { Subscription } from '../Settings/SubscriptionModal'
 import { useSelector } from 'react-redux'
@@ -31,6 +33,7 @@ import { SCREEN_WIDTH } from '../../constants/layout'
 const IMAGE_SIZE = SCREEN_WIDTH * 0.9
 import { ActivityIndicator } from '../../components/AccountModal/AccountModal.styled'
 import { Color } from '../../theme/color'
+import useSubscription from '../../hooks/use-subscription'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
@@ -43,7 +46,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     ['UserInterested'],
     () => getUserInterested()
   )
-  const interestedUsersData1 = interestedUsersData?.slice(1)
+  const { rniapInitialized } = useSubscription({})
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
@@ -86,11 +89,11 @@ const LikesScreen = ({ navigation }: LikesProps) => {
             }}
           />
           {!subscription && (
-            <PhotoBlurContainer
-              style={{
-                borderRadius: 10,
-                overflow: 'hidden',
-              }}
+            <BlurView
+              blurType={Platform.OS == 'android' ? 'dark' : 'light'}
+              blurAmount={15}
+              overlayColor={'dark'}
+              style={styles.blurView}
             />
           )}
         </PhotoCardContainer>
@@ -130,12 +133,12 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           />
         </LikesEmptyContainer>
       ) : (
-        interestedUsersData?.length > 0 && (
+        interestedUsersData?.length && (
           <LikesListContainer
             contentContainerStyle={{
               paddingBottom: 60,
             }}
-            data={interestedUsersData1}
+            data={interestedUsersData?.slice(1)}
             keyExtractor={(item) => item?.id}
             showsVerticalScrollIndicator={false}
             numColumns={2}
@@ -148,7 +151,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 disabled={subscription ? false : true} //Changed to false since moenetisation is postponed.
                 onPressed={() =>
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
-                    user,
+                    user: item,
                   })
                 }
               />
@@ -156,7 +159,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           />
         )
       )}
-      {!subscription ? (
+      {rniapInitialized && !subscription ? (
         <UpgradeModalContainer>
           <UpgradePrompt
             promptText="See and match with who likes you by upgrading to Premium"
@@ -167,10 +170,12 @@ const LikesScreen = ({ navigation }: LikesProps) => {
         </UpgradeModalContainer>
       ) : null}
 
-      <Subscription
-        close={() => setIsSubscriptionVisible(false)}
-        isSubscriptionVisible={isSubscriptionVisible}
-      />
+      {isSubscriptionVisible && (
+        <Subscription
+          close={() => setIsSubscriptionVisible(false)}
+          isSubscriptionVisible={isSubscriptionVisible}
+        />
+      )}
     </LikesContainer>
   )
 }
