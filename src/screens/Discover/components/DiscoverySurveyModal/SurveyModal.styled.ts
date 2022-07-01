@@ -1,0 +1,53 @@
+import styled from 'styled-components/native'
+import { StyleSheet } from 'react-native'
+import { Color } from '../../../../theme/color'
+import { scale } from '../../../../utils/media'
+import { Text } from '../../../../components'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../../constants/layout'
+
+export const SurveyHeader = styled.View`
+  background-color: ${Color.PURPLE};
+  padding: ${scale(10)}px;
+  border-top-left-radius: ${scale(15)}px;
+  border-top-right-radius: ${scale(15)}px;
+  align-items: center;
+`
+export const SurveyHeaderMainText = styled(Text)`
+  font-size: 20px;
+  color: ${Color.WHITE};
+  padding-top: 10px;
+`
+
+export const styles = StyleSheet.create({
+  container: { justifyContent: 'flex-end', marginBottom: scale(100) },
+  headerSubtext: {
+    color: Color.WHITE,
+    fontSize: 16,
+    textAlign: 'center',
+    padding: 15,
+  },
+  surveyElementInput: {
+    paddingTop: 20,
+    paddingHorizontal: 10,
+    borderColor: '#717171',
+    borderWidth: 1,
+    borderRadius: 10,
+    minHeight: 100,
+    maxHeight: SCREEN_HEIGHT * 0.25,
+    width: SCREEN_WIDTH * 0.7,
+  },
+  elementContainer: {
+    backgroundColor: Color.WHITE,
+    paddingTop: 20,
+    borderBottomLeftRadius: 15,
+    borderBottomRightRadius: 15,
+  },
+  skipText: { marginTop: 20, color: Color.DISABLED_COLOR },
+  thankyouText: {
+    color: Color.WHITE,
+    fontSize: 18,
+    textAlign: 'center',
+    padding: 15,
+    fontWeight: '600',
+  },
+})

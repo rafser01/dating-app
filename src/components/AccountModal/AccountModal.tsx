@@ -38,10 +38,13 @@ import { ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { SCREEN_HEIGHT } from '../../constants/layout'
 import { useSelector } from 'react-redux'
-import { RootState } from '../../store'
+import { AppDispatch, RootState } from '../../store'
 import { SubscriptionProduct } from '../../screens/Settings/SubscriptionModal/Subscription.props'
 import useSubscription from '../../hooks/use-subscription'
 import { SettingsContainerItemIcon } from '../../screens/Settings/Settings.styled'
+import { storage } from '../../utils/storage'
+import { useDispatch } from 'react-redux'
+import { setNumberOfLikesSentIncrementThunk } from '../../store/user'
 
 const AccountModal = ({
   visible,
@@ -57,7 +60,7 @@ const AccountModal = ({
     useSendbirdContext()
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
   const [showLoader, setShowLoader] = useState<boolean>(false)
-
+  const dispatch = useDispatch<AppDispatch>()
   const { conversations } = useSelector((state: RootState) => state.matches)
 
   const [expandedPush, setExpandedPush] = useState<boolean>(false)
@@ -105,13 +108,15 @@ const AccountModal = ({
     }
   }, [packages, user?.subscription])
 
-  const logoutHandler = () => {
+  const logoutHandler = async () => {
     setShowLoader(!showLoader)
     clearSendbirdContext()
     logout()
     setCurrentUserRoute(null)
     queryClient.clear()
     setShowLoader(!showLoader)
+    dispatch(setNumberOfLikesSentIncrementThunk(0))
+    await storage.clear()
     navigation.navigate(
       'AUTH_NAVIGATOR' as never,
       { screen: 'LANDING_SCREEN' } as never

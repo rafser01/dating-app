@@ -1,6 +1,9 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { RootState } from '..'
 import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
+import { KEY_NUMBER_OF_LIKES } from '../../screens/Discover/components/DiscoverySurveyModal/Survey.constant'
+import { storage } from '../../utils/storage'
 
 const initialState = {
   user: {} as TUser | null,
@@ -9,11 +12,32 @@ const initialState = {
   refreshToken: null as string | null,
   isRefreshTokenLoading: false as boolean,
   isUserFetchLoading: false as boolean,
+  numberOfLikesSent: 0 as number,
+  wasSurveySkipped: false as boolean,
 }
 
 export const getUserThunk = createAsyncThunk(
   `user/getMe`,
   async () => await getMe()
+)
+export const setNumberOfLikesSentIncrementThunk = createAsyncThunk(
+  `user/LikesIncrementStore`,
+  async (cache: number, { getState }) => {
+    if (cache) {
+      return cache
+    }
+    const state: RootState = getState()
+    const likes = state.auth.numberOfLikesSent + 1
+    console.log(
+      'KEY_NUMBER_OF_LIKES(state?.auth?.user?.mobile_number) ',
+      KEY_NUMBER_OF_LIKES(state?.auth?.user?.mobile_number)
+    )
+    await storage.setString(
+      KEY_NUMBER_OF_LIKES(state?.auth?.user?.mobile_number),
+      likes.toString()
+    )
+    return likes
+  }
 )
 
 const UserSlice = createSlice({
@@ -34,6 +58,9 @@ const UserSlice = createSlice({
     setRefreshLoading: (state, { payload }: PayloadAction<boolean>) => {
       state.isRefreshTokenLoading = payload
     },
+    setSurveySkip: (state, { payload }: PayloadAction<boolean>) => {
+      state.wasSurveySkipped = payload
+    },
   },
   name: 'authSlice',
   extraReducers: (builder) => {
@@ -53,7 +80,13 @@ const UserSlice = createSlice({
         state.refreshToken = null
         state.token = null
         state.isLoggedIn = false
-      })
+      }),
+      builder.addCase(
+        setNumberOfLikesSentIncrementThunk.fulfilled,
+        (state, { payload }: PayloadAction<number>) => {
+          state.numberOfLikesSent = payload
+        }
+      )
   },
 })
 export const {
@@ -62,5 +95,6 @@ export const {
   setRefreshToken,
   setUser,
   setRefreshLoading,
+  setSurveySkip,
 } = UserSlice.actions
 export default UserSlice.reducer
