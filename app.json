@@ -38,7 +38,7 @@
     },
     "android": {
       "package": "com.bauhauslabs.koin",
-      "versionCode": 183,
+      "versionCode": 185,
       "googleServicesFile": "./google-services.json",
       "config": {
         "branch": {

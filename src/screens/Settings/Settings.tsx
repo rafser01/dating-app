@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import { Modal, View, Platform } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
-import * as Updates from 'expo-updates'
 
 import {
   SettingsContainer,
@@ -43,6 +42,7 @@ import { Color } from '../../theme/color'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 import useSubscription from '../../hooks/use-subscription'
+import { env } from '../../config/env'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
@@ -210,11 +210,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
         <SettingsContainerItem>
           <VersionText>
             Version:{' '}
-            {`${version} ${
-              Updates.releaseChannel.startsWith('prod')
-                ? 'Production'
-                : 'Staging'
-            }`}
+            {`${version} ${env.IS_PRODUCTION ? 'Production' : 'Staging'}`}
           </VersionText>
         </SettingsContainerItem>
 
@@ -272,10 +268,12 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             setShowPreferencesModal(false)
           }}
         />
-        <Subscription
-          close={() => setIsSubscriptionVisible(false)}
-          isSubscriptionVisible={isSubscriptionVisible}
-        />
+        {isSubscriptionVisible && (
+          <Subscription
+            close={() => setIsSubscriptionVisible(false)}
+            isSubscriptionVisible={isSubscriptionVisible}
+          />
+        )}
       </SettingsContainer>
     </ScrollView>
   )
