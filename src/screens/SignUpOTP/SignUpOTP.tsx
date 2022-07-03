@@ -36,6 +36,7 @@ import {
 } from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { testAutomationIds } from '../../constants/testConfig'
+import { PACKAGE_DATA } from '../../constants/subscription'
 
 const CELL_COUNT = 6
 
@@ -91,7 +92,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           const milesAway = calculateMilesAwayToDC(userData)
           const isWithin25MilesToDC = milesAway && milesAway <= 25
           Amplitude.setUserIdAsync(phone)
-          Amplitude.setUserPropertiesAsync({
+          const userProperties = {
             isWithin25MilesDC: isWithin25MilesToDC,
             is_profile_completed: response.profile_completed,
             dob: response.birth_date,
@@ -108,7 +109,23 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
               response.push_enabled_new_likes ||
               response.push_enabled_new_matches ||
               response.push_enabled_new_messages,
-          })
+          }
+          if (response.subscription) {
+            userProperties['is_subscriber'] = true
+            userProperties['subscription_product_id'] =
+              response.subscription?.product_id
+            subscription_amount = PACKAGE_DATA.filter(
+              (item) =>
+                item.platform == Platform.OS &&
+                item.product_id == response.subscription?.product_id
+            )[0].price
+            userProperties['subscription_duration'] = PACKAGE_DATA.filter(
+              (item) =>
+                item.platform == Platform.OS &&
+                item.product_id == response.subscription?.product_id
+            )[0].duration
+          }
+          Amplitude.setUserPropertiesAsync(userProperties)
           Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LOGIN, {
             phone: phone,
           })
