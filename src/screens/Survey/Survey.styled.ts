@@ -10,7 +10,7 @@ const DIVIDER_WIDTH = SCREEN_WIDTH * 0.6
 
 export const SurveyContainer = styled(View)`
   justify-content: center;
-  padding: ${() => (IS_BIG_SCREEN ? 10 : 0)}% 10%;
+  padding: ${() => (IS_BIG_SCREEN ? 10 : 0)}% 6%;
 `
 
 export const SurveyTitle = styled(Text)`
