@@ -45,6 +45,7 @@ import { SettingsContainerItemIcon } from '../../screens/Settings/Settings.style
 import { storage } from '../../utils/storage'
 import { useDispatch } from 'react-redux'
 import { setNumberOfLikesSentIncrementThunk } from '../../store/user'
+import { RestorePurchase } from './RestorePurchase'
 
 const AccountModal = ({
   visible,
@@ -354,7 +355,9 @@ const AccountModal = ({
 
                 <Divider style={{ marginTop: 10 }} />
               </MembershipWrapper>
-            ) : null}
+            ) : (
+              <RestorePurchase />
+            )}
 
             <AccountModalLogOut style={{ marginTop: SCREEN_HEIGHT * 0.1 }}>
               <Divider />
