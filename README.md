@@ -171,7 +171,7 @@ Xcode version: 12.5xx + (I have upgraded to 13.4.1). This may ask you to upgrade
 `npx pod-install` OR `pod install`
 
 Open project into Xcode:
-Select `ios/Gather.workspace` file from file explorar and open through Xcode
+Select `ios/Gather.workspace` file from file explorer and open through Xcode
 
 ## Android:
 

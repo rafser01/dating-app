@@ -26,6 +26,7 @@ import { AppDispatch, RootState } from '../../../../store'
 import { useDispatch } from 'react-redux'
 import { setSurveySkip } from '../../../../store/user'
 import { AMPLITUDE_HOW_DID_YOU_HEAR_SURVEY } from '../../../../constants/amplitude'
+
 export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
   isVisible,
   isThankYou,
@@ -88,12 +89,12 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
     await logAmplitude('skip')
   }
 
-  const isDisable = () => {
+  const isDisabled = () => {
     if (
       surveyList.filter((item) => item.checked).length > 0 &&
       surveyList.filter((item) => item.checked)[0].id == '6'
     ) {
-      if (otherValue && otherValue.length > 0) {
+      if (otherValue?.length) {
         return false
       } else {
         return true
@@ -133,8 +134,8 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
                 <>
                   <SurveyButtonContainer>
                     <SurveyButton
-                      disabled={isDisable()}
-                      color={isDisable() ? Color.DISABLED_COLOR : Color.PURPLE}
+                      disabled={isDisabled()}
+                      color={isDisabled() ? Color.DISABLED_COLOR : Color.PURPLE}
                       text="Submit"
                       onPress={onSubmitHandler}
                     />
