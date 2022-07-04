@@ -6,7 +6,6 @@ import { BlurView } from 'expo-blur'
 
 export const LikeCardContainer = styled.TouchableOpacity`
   width: 48%;
-  height: ${SCREEN_HEIGHT * 0.4}px;
   margin-right: 10px;
   border: 1px solid ${({ theme }) => theme.colors.divider};
   border-radius: 10px;
