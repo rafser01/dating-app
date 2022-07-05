@@ -69,9 +69,18 @@ import { useRouteContext } from '../../contexts/route'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
-import { getUserThunk, setUser } from '../../store/user'
+import {
+  getUserThunk,
+  setNumberOfLikesSentIncrementThunk,
+  setUser,
+} from '../../store/user'
 import { getConversationsThunk, setChannelIds } from '../../store/matches'
 import { useSendbirdContext } from '../../contexts/senbird'
+import { HowToReachSurveyModal } from './components/DiscoverySurveyModal/SurveyModal'
+import {
+  IS_SURVEY_SUBMITTED,
+  KEY_NUMBER_OF_LIKES,
+} from './components/DiscoverySurveyModal/Survey.constant'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -89,6 +98,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
 
+  const [isSurveyVisible, setSurveyVisible] = useState<boolean>(false)
+  const [isThankYou, setIsThankYou] = useState<boolean>(false)
   const [recommendations, setRecommendations] = useState<TUser[]>([])
   const [currentCandidate, setCurrentCandidate] = useState<number>(0)
 
@@ -96,9 +107,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     getMe()
   )
   const dispatch = useDispatch<AppDispatch>()
-  const { isRefreshTokenLoading, user, isLoggedIn } = useSelector(
-    (state: RootState) => state.auth
-  )
+  const {
+    isRefreshTokenLoading,
+    user,
+    isLoggedIn,
+    numberOfLikesSent,
+    wasSurveySkipped,
+  } = useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
 
@@ -147,6 +162,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       navigation.navigate('LIKES_NAVIGATOR')
     }
   }, openLikes)
+
+  const init = async () => {
+    const cache_likes = await storage.getString(
+      KEY_NUMBER_OF_LIKES(userData?.mobile_number)
+    )
+    if (cache_likes) {
+      dispatch(setNumberOfLikesSentIncrementThunk(parseInt(cache_likes)))
+    }
+  }
 
   //animations
   const [index, setIndex] = useState(0)
@@ -218,6 +242,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
+        dispatch(setNumberOfLikesSentIncrementThunk())
         if (recommendedUser) {
           dispatch(getUserThunk())
           dispatch(getConversationsThunk())
@@ -370,6 +395,30 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }).start()
   }, [scrollDown])
 
+  useEffect(() => {
+    init()
+  }, [])
+
+  useEffect(() => {
+    surveyProcessing()
+  }, [numberOfLikesSent])
+
+  const surveyProcessing = async () => {
+    const wasSurveySubmitted = await storage.getString(
+      IS_SURVEY_SUBMITTED(userData?.mobile_number)
+    )
+    if (
+      numberOfLikesSent &&
+      numberOfLikesSent > 2 &&
+      wasSurveySubmitted != 'true' &&
+      !wasSurveySkipped
+    ) {
+      setTimeout(() => {
+        setSurveyVisible(true)
+      }, 3000)
+    }
+  }
+
   useOnceCall(() => {
     if (!user?.tutorial_watched) {
       setShowTutorialModal(true)
@@ -397,12 +446,19 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     actionSheet.current.show()
   }
 
-  const OnPressLikeHandler = () => {
+  const onPressLikeHandler = () => {
+    // store likes count on async storage
     setIsLike(true), handleLike()
   }
 
   return (
     <DiscoverContainer>
+      <HowToReachSurveyModal
+        setIsThankYou={setIsThankYou}
+        setSurveyVisible={setSurveyVisible}
+        isVisible={isSurveyVisible}
+        isThankYou={isThankYou}
+      />
       <DiscoverHeader
         title="Discover"
         remove={!!recommendedUser}
@@ -502,7 +558,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 ]}>
                 <DiscoverProfile
                   user={recommendedUser}
-                  onPressLike={OnPressLikeHandler}
+                  onPressLike={onPressLikeHandler}
                   isOutOfLikes={isOutOfLikes}
                 />
               </Animated.View>

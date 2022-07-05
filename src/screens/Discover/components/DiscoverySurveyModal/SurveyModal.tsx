@@ -1,0 +1,153 @@
+import React, { useState } from 'react'
+import { HowToReachSurveyModalProps } from './SurveyModal.props'
+import Modal from 'react-native-modal'
+import { styles } from './SurveyModal.styled'
+import { SurveyHeaderContainer } from './components/SurveyHeader'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { logEventWithPropertiesAsync } from 'expo-analytics-amplitude'
+
+import {
+  SurveyButton,
+  SurveyButtonContainer,
+  SurveyContainer,
+} from '../../../Survey/Survey.styled'
+import { FlatList } from 'react-native-gesture-handler'
+import { SurveyCheckbox } from '../../../../types/survey-checkbox'
+import { SurveyElement } from './components/SurveyElement'
+import {
+  HOW_TO_REACH_SURVEY_LIST,
+  IS_SURVEY_SUBMITTED,
+} from './Survey.constant'
+import { Color } from '../../../../theme/color'
+import { Text } from '../../../../components'
+import { storage } from '../../../../utils/storage'
+import { useSelector } from 'react-redux'
+import { AppDispatch, RootState } from '../../../../store'
+import { useDispatch } from 'react-redux'
+import { setSurveySkip } from '../../../../store/user'
+import { AMPLITUDE_HOW_DID_YOU_HEAR_SURVEY } from '../../../../constants/amplitude'
+export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
+  isVisible,
+  isThankYou,
+  setSurveyVisible,
+  setIsThankYou,
+}) => {
+  const [surveyList, setSurveyList] = useState(HOW_TO_REACH_SURVEY_LIST)
+  const [otherValue, setOtherValue] = useState<string | null>(null)
+  const { user } = useSelector((state: RootState) => state.auth)
+  const dispatch = useDispatch<AppDispatch>()
+
+  const handleCheck = (checkbox: SurveyCheckbox) => {
+    const list = [...surveyList]
+    const index = list.findIndex(({ id }) => id === checkbox.id)
+    list[index] = { ...list[index], checked: checkbox.checked }
+    list.forEach((item, i) => {
+      if (i != index) {
+        list[i].checked = false
+      }
+    })
+    setSurveyList(list)
+  }
+
+  const onSubmitHandler = async () => {
+    setIsThankYou(true)
+    await logAmplitude(surveyList.filter((item) => item.checked)[0].title)
+    setTimeout(() => {
+      setSurveyVisible(false)
+    }, 3500)
+  }
+  const getValue = (title: string) => {
+    switch (title) {
+      case surveyList[0].title:
+        return 'Ad'
+      case surveyList[1].title:
+        return 'Banner'
+      case surveyList[2].title:
+        return surveyList[2].title
+      case surveyList[3].title:
+        return 'Email'
+      case surveyList[4].title:
+        return 'Word of Mouth'
+      case surveyList[5].title:
+        return otherValue
+      case 'skip':
+        return 'Skip'
+    }
+  }
+
+  const logAmplitude = async (value: string) => {
+    await logEventWithPropertiesAsync(AMPLITUDE_HOW_DID_YOU_HEAR_SURVEY, {
+      media: getValue(value),
+    })
+    await storage.setString(IS_SURVEY_SUBMITTED(user?.mobile_number), 'true')
+  }
+
+  const onSkipHandler = async () => {
+    dispatch(setSurveySkip(true))
+    setSurveyVisible(false)
+    await logAmplitude('skip')
+  }
+
+  const isDisable = () => {
+    if (
+      surveyList.filter((item) => item.checked).length > 0 &&
+      surveyList.filter((item) => item.checked)[0].id == '6'
+    ) {
+      if (otherValue && otherValue.length > 0) {
+        return false
+      } else {
+        return true
+      }
+    }
+    return surveyList.filter((item) => item.checked).length == 0
+  }
+  return (
+    <Modal
+      isVisible={isVisible}
+      style={[styles.container]}
+      animationIn={'slideInUp'}
+      animationOut={'slideOutDown'}>
+      <SafeAreaView>
+        {/** Header */}
+        <SurveyHeaderContainer isThankYou={isThankYou} />
+        {/** Body */}
+        {!isThankYou && (
+          <SurveyContainer style={styles.elementContainer}>
+            <FlatList
+              data={surveyList || []}
+              renderItem={({ item, index }) => {
+                return (
+                  <SurveyElement
+                    title={item.title}
+                    checked={item.checked}
+                    inputOther={otherValue}
+                    onChangeOther={setOtherValue}
+                    handleCheck={handleCheck}
+                    key={index}
+                    item={item}
+                  />
+                )
+              }}
+              keyExtractor={(item) => item.id}
+              ListFooterComponent={
+                <>
+                  <SurveyButtonContainer>
+                    <SurveyButton
+                      disabled={isDisable()}
+                      color={isDisable() ? Color.DISABLED_COLOR : Color.PURPLE}
+                      text="Submit"
+                      onPress={onSubmitHandler}
+                    />
+                    <Text onPress={onSkipHandler} style={styles.skipText}>
+                      Skip
+                    </Text>
+                  </SurveyButtonContainer>
+                </>
+              }
+            />
+          </SurveyContainer>
+        )}
+      </SafeAreaView>
+    </Modal>
+  )
+}

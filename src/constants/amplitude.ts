@@ -158,3 +158,8 @@ export const AMPLITUDE_DELETE_USER = 'Delete user'
 Delete user profile
 */
 export const AMPLITUDE_INITIATE_NEW_CONVO = 'Initiate New Conversation'
+
+/**
+ * Survey: How did you hear about us
+ */
+export const AMPLITUDE_HOW_DID_YOU_HEAR_SURVEY = 'Survey Response'
