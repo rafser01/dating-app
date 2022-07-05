@@ -11,4 +11,6 @@ export const colorTheme: ColorTheme = {
 
 export const Color = {
   PURPLE: '#6A41ED',
+  WHITE: '#FFFFFF',
+  DISABLED_COLOR: '#989898',
 }
