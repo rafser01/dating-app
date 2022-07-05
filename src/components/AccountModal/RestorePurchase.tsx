@@ -23,7 +23,7 @@ import { getMe } from '../../fetchers/users'
 import { Color } from '../../theme/color'
 import { useDispatch } from 'react-redux'
 import { AppDispatch } from '../../store'
-import { getUserThunk } from '../../store/user'
+import { getUserThunk, setUser } from '../../store/user'
 
 let timeOutId: undefined | ReturnType<typeof setInterval>
 export const RestorePurchase: React.FC = () => {
@@ -38,6 +38,7 @@ export const RestorePurchase: React.FC = () => {
           const user = await getMe()
           if (user?.subscription) {
             dispatch(getUserThunk)
+            dispatch(setUser(user))
             clearInterval(timeOutId)
             setLoading(false)
           }
@@ -66,7 +67,7 @@ export const RestorePurchase: React.FC = () => {
           const sortedAvailablePurchases = availablePurchases.sort(
             (a, b) => b.transactionDate - a.transactionDate
           )
-          if (sortedAvailablePurchases.length > 0) {
+          if (sortedAvailablePurchases.length) {
             mutateReceipt({
               receipt:
                 typeof sortedAvailablePurchases[0] == 'object'

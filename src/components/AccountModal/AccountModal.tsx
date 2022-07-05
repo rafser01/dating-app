@@ -103,7 +103,9 @@ const AccountModal = ({
     if (user?.subscription?.is_subscribed && packages?.length > 0) {
       setProduct(
         packages?.find(
-          (item) => item.product_id == user?.subscription?.product_id
+          (item) =>
+            item.product_id?.toLowerCase() ==
+            user?.subscription?.product_id?.toLowerCase()
         )
       )
     }
