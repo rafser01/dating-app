@@ -63,24 +63,29 @@ export const RestorePurchase: React.FC = () => {
       onPress={async () => {
         setLoading(true)
         if (rniapInitialized) {
-          const availablePurchases = await getAvailablePurchases()
-          const sortedAvailablePurchases = availablePurchases.sort(
-            (a, b) => b.transactionDate - a.transactionDate
-          )
-          if (sortedAvailablePurchases.length) {
-            mutateReceipt({
-              receipt:
-                typeof sortedAvailablePurchases[0] == 'object'
-                  ? JSON.stringify(sortedAvailablePurchases[0])
-                  : sortedAvailablePurchases[0],
-              platform: Platform.OS as 'ios' | 'android',
-            })
-          } else {
-            setLoading(false)
-            Alert.alert(
-              'Restore Purchase',
-              "We couldn't find any previous purchases for you."
+          try {
+            const availablePurchases = await getAvailablePurchases()
+            const sortedAvailablePurchases = availablePurchases.sort(
+              (a, b) => b.transactionDate - a.transactionDate
             )
+            if (sortedAvailablePurchases.length) {
+              mutateReceipt({
+                receipt:
+                  typeof sortedAvailablePurchases[0] == 'object'
+                    ? JSON.stringify(sortedAvailablePurchases[0])
+                    : sortedAvailablePurchases[0],
+                platform: Platform.OS as 'ios' | 'android',
+              })
+            } else {
+              setLoading(false)
+              Alert.alert(
+                'Restore Purchase',
+                "We couldn't find any previous purchases for you."
+              )
+            }
+          } catch (error) {
+            setLoading(false)
+            Alert.alert('Error', error?.message)
           }
         } else {
           setLoading(false)

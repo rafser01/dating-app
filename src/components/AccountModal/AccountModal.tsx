@@ -27,9 +27,11 @@ import {
   AccountModalRemoveContainer,
   ActivityIndicator,
   MembershipText,
-  MembershipWrapper,
   MembershipDetailText,
   styles,
+  LegalItem,
+  LegalText,
+  MembershipWrapper,
 } from './AccountModal.styled'
 import DeleteAccountModal from '../DeleteAccountModal'
 import { useRouteContext } from '../../contexts/route'
@@ -46,6 +48,7 @@ import { storage } from '../../utils/storage'
 import { useDispatch } from 'react-redux'
 import { setNumberOfLikesSentIncrementThunk } from '../../store/user'
 import { RestorePurchase } from './RestorePurchase'
+import { Url } from '../../constants'
 
 const AccountModal = ({
   visible,
@@ -75,7 +78,7 @@ const AccountModal = ({
     useState<boolean>(false)
   const [enableEmailNewMatch, setEnableEmailNewMatch] = useState<boolean>(false)
   const [enableEmailNewLike, setEnableEmailNewLike] = useState<boolean>(false)
-  const [product, setProduct] = useState<SubscriptionProduct | undefined>()
+  const [isSubscribed, setProduct] = useState<SubscriptionProduct | undefined>()
   const { user } = useSelector((state: RootState) => state.auth)
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
@@ -146,12 +149,12 @@ const AccountModal = ({
 
   const getTitle = () => {
     let title = ''
-    if (product?.duration == -1) {
+    if (isSubscribed?.duration == -1) {
       title = 'Lifetime Gather Membership'
-    } else if (product?.duration == 1) {
+    } else if (isSubscribed?.duration == 1) {
       title = '1 Month Gather Membership'
     } else {
-      title = `${product?.duration} Months Gather Membership`
+      title = `${isSubscribed?.duration} Months Gather Membership`
     }
     return title
   }
@@ -172,7 +175,9 @@ const AccountModal = ({
               <AccountModalCloseIcon onPress={onRequestClose} />
             </AccountModalHeader>
             <AccountModalBody style={{ justifyContent: 'center' }}>
-              <AccountModalSubHeader>Phone & Email</AccountModalSubHeader>
+              <AccountModalSubHeader>{`Phone ${
+                user?.email ? '& Email' : ''
+              }`}</AccountModalSubHeader>
               <Divider />
               <AccountModalText>
                 {user &&
@@ -181,8 +186,13 @@ const AccountModal = ({
                   )}
               </AccountModalText>
               <Divider />
-              <AccountModalText>{user && user.email}</AccountModalText>
-              <Divider />
+              {user?.email && (
+                <>
+                  <AccountModalText>{user?.email}</AccountModalText>
+                  <Divider />
+                </>
+              )}
+
               <AccountModalSubHeader tall={true}>
                 Notifications
               </AccountModalSubHeader>
@@ -254,112 +264,141 @@ const AccountModal = ({
                   />
                 </List.Accordion>
 
-                <List.Accordion
-                  title="Email"
-                  expanded={expandedMail}
-                  onPress={() => setExpandedMail(!expandedMail)}
-                  style={{ paddingHorizontal: 0, backgroundColor: 'white' }}>
-                  <List.Item
-                    title="New messages"
-                    right={() => (
-                      <Switch
-                        thumbColor={
-                          enableEmailNewMessage
-                            ? theme.colors.primary
-                            : '#B4B4B4'
-                        }
-                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                        style={{ marginRight: 20 }}
-                        onValueChange={async (value: boolean) => {
-                          await mutateUpdateUserProfile({
-                            email_enabled_new_messages: value,
-                          })
-                          setEnableEmailNewMessage(value)
-                        }}
-                        value={enableEmailNewMessage}
-                      />
-                    )}
-                  />
-                  <List.Item
-                    title="New matches"
-                    right={() => (
-                      <Switch
-                        thumbColor={
-                          enableEmailNewMatch ? theme.colors.primary : '#B4B4B4'
-                        }
-                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                        style={{ marginRight: 20 }}
-                        onValueChange={async (value: boolean) => {
-                          await mutateUpdateUserProfile({
-                            email_enabled_new_matches: value,
-                          })
-                          setEnableEmailNewMatch(value)
-                        }}
-                        value={enableEmailNewMatch}
-                      />
-                    )}
-                  />
-                  <List.Item
-                    title="New likes"
-                    right={() => (
-                      <Switch
-                        thumbColor={
-                          enableEmailNewLike ? theme.colors.primary : '#B4B4B4'
-                        }
-                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                        style={{ marginRight: 20 }}
-                        onValueChange={async (value: boolean) => {
-                          await mutateUpdateUserProfile({
-                            email_enabled_new_likes: value,
-                          })
-                          setEnableEmailNewLike(value)
-                        }}
-                        value={enableEmailNewLike}
-                      />
-                    )}
-                  />
-                </List.Accordion>
+                {user?.email && (
+                  <List.Accordion
+                    title="Email"
+                    expanded={expandedMail}
+                    onPress={() => setExpandedMail(!expandedMail)}
+                    style={{ paddingHorizontal: 0, backgroundColor: 'white' }}>
+                    <List.Item
+                      title="New messages"
+                      right={() => (
+                        <Switch
+                          thumbColor={
+                            enableEmailNewMessage
+                              ? theme.colors.primary
+                              : '#B4B4B4'
+                          }
+                          trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                          style={{ marginRight: 20 }}
+                          onValueChange={async (value: boolean) => {
+                            await mutateUpdateUserProfile({
+                              email_enabled_new_messages: value,
+                            })
+                            setEnableEmailNewMessage(value)
+                          }}
+                          value={enableEmailNewMessage}
+                        />
+                      )}
+                    />
+                    <List.Item
+                      title="New matches"
+                      right={() => (
+                        <Switch
+                          thumbColor={
+                            enableEmailNewMatch
+                              ? theme.colors.primary
+                              : '#B4B4B4'
+                          }
+                          trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                          style={{ marginRight: 20 }}
+                          onValueChange={async (value: boolean) => {
+                            await mutateUpdateUserProfile({
+                              email_enabled_new_matches: value,
+                            })
+                            setEnableEmailNewMatch(value)
+                          }}
+                          value={enableEmailNewMatch}
+                        />
+                      )}
+                    />
+                    <List.Item
+                      title="New likes"
+                      right={() => (
+                        <Switch
+                          thumbColor={
+                            enableEmailNewLike
+                              ? theme.colors.primary
+                              : '#B4B4B4'
+                          }
+                          trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                          style={{ marginRight: 20 }}
+                          onValueChange={async (value: boolean) => {
+                            await mutateUpdateUserProfile({
+                              email_enabled_new_likes: value,
+                            })
+                            setEnableEmailNewLike(value)
+                          }}
+                          value={enableEmailNewLike}
+                        />
+                      )}
+                    />
+                  </List.Accordion>
+                )}
               </List.Section>
-            </AccountModalBody>
-            {product ? (
-              <MembershipWrapper
-                onPress={() => {
-                  if (Platform.OS == 'ios') {
-                    Linking.openURL(
-                      'https://apps.apple.com/account/subscriptions'
-                    )
-                  } else {
-                    // TODO: for android
-                    Linking.openURL(
-                      `https://play.google.com/store/account/subscriptions?package=com.bauhauslabs.koin&sku=${product?.product_id}`
-                    )
-                  }
-                }}>
-                <AccountModalSubHeader>Membership</AccountModalSubHeader>
-                <Divider />
-                <View style={styles.membershipBlockContainer}>
-                  <View>
-                    <MembershipDetailText>
-                      Manage my subscription
-                    </MembershipDetailText>
 
-                    <MembershipText>
-                      {`${getTitle()}.${getExpireDate(
-                        user?.subscription?.expiration_date
-                      )}`}
-                    </MembershipText>
+              {isSubscribed ? (
+                <MembershipWrapper
+                  onPress={() => {
+                    if (Platform.OS == 'ios') {
+                      Linking.openURL(
+                        'https://apps.apple.com/account/subscriptions'
+                      )
+                    } else {
+                      // TODO: for android
+                      Linking.openURL(
+                        `https://play.google.com/store/account/subscriptions?package=com.bauhauslabs.koin&sku=${product?.product_id}`
+                      )
+                    }
+                  }}>
+                  <AccountModalSubHeader>Membership</AccountModalSubHeader>
+                  <Divider />
+                  <View style={styles.membershipBlockContainer}>
+                    <View>
+                      <MembershipDetailText>
+                        Manage my subscription
+                      </MembershipDetailText>
+
+                      <MembershipText>
+                        {`${getTitle()}.${getExpireDate(
+                          user?.subscription?.expiration_date
+                        )}`}
+                      </MembershipText>
+                    </View>
+                    <SettingsContainerItemIcon
+                      source={ArrowRightIcon}
+                      style={styles.arrowIcon}
+                    />
                   </View>
-                  <SettingsContainerItemIcon
-                    source={ArrowRightIcon}
-                    style={styles.arrowIcon}
-                  />
-                </View>
 
-                <Divider style={{ marginTop: 10 }} />
-              </MembershipWrapper>
-            ) : (
-              <RestorePurchase />
-            )}
+                  <Divider style={{ marginTop: 10 }} />
+                </MembershipWrapper>
+              ) : (
+                <RestorePurchase />
+              )}
+              <AccountModalSubHeader tall={true}>Legal</AccountModalSubHeader>
+              <Divider />
+              <LegalItem
+                onPress={() => {
+                  Linking.openURL(Url.PRIVACY_POLICY)
+                }}>
+                <LegalText>Privacy Policy</LegalText>
+                <SettingsContainerItemIcon
+                  source={ArrowRightIcon}
+                  style={styles.arrowIcon}
+                />
+              </LegalItem>
+              <LegalItem
+                onPress={() => {
+                  Linking.openURL(Url.TERMS_OF_SERVICE)
+                }}>
+                <LegalText>Terms of Service</LegalText>
+                <SettingsContainerItemIcon
+                  source={ArrowRightIcon}
+                  style={styles.arrowIcon}
+                />
+              </LegalItem>
+            </AccountModalBody>
 
             <AccountModalLogOut style={{ marginTop: SCREEN_HEIGHT * 0.1 }}>
               <Divider />
