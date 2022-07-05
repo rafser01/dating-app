@@ -92,7 +92,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           const milesAway = calculateMilesAwayToDC(userData)
           const isWithin25MilesToDC = milesAway && milesAway <= 25
           Amplitude.setUserIdAsync(phone)
-          const userProperties = {
+          const userProperties: { [key: string]: unknown } = {
             isWithin25MilesDC: isWithin25MilesToDC,
             is_profile_completed: response.profile_completed,
             dob: response.birth_date,
@@ -112,9 +112,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           }
           if (response.subscription) {
             userProperties['is_subscriber'] = true
-            userProperties['subscription_product_id'] =
-              response.subscription?.product_id
-            subscription_amount = PACKAGE_DATA.filter(
+            userProperties['$productId'] = response.subscription?.product_id
+            userProperties['$price'] = PACKAGE_DATA.filter(
               (item) =>
                 item.platform == Platform.OS &&
                 item.product_id == response.subscription?.product_id

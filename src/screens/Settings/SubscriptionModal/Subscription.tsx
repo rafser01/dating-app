@@ -5,8 +5,12 @@ import { Alert, Platform, View } from 'react-native'
 import _ from 'lodash'
 import { useMutation } from 'react-query'
 import * as Sentry from '@sentry/react-native'
+import * as Amplitude from 'expo-analytics-amplitude'
 
-import { SUBSCRIPTION_CAROUSEL_DATA } from '../../../constants/subscription'
+import {
+  PACKAGE_DATA,
+  SUBSCRIPTION_CAROUSEL_DATA,
+} from '../../../constants/subscription'
 
 import {
   ReceiptPostRequest,
@@ -47,6 +51,7 @@ import { updateReceipt } from './Subscription.api'
 import { FlatList } from 'react-native-gesture-handler'
 import { Url } from '../../../constants'
 import { SENTRY_LOG } from './Subscription.constant'
+import { AMPLITUDE_SUBSCRIPTION } from '../../../constants/amplitude'
 
 let currentSlideIndex = 0
 let timeOutId: string | number | undefined
@@ -104,6 +109,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       setPullUser(false)
     }
     if (user?.subscription && timeOutId && timeOutId !== -1) {
+      logAmplitude()
       setLoading(false)
       clearInterval(timeOutId)
       Alert.alert('Thank you for subscribing')
@@ -111,6 +117,22 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       close()
     }
   }, [isPullUser])
+
+  const logAmplitude = async () => {
+    await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SUBSCRIPTION, {
+      $productId: user?.subscription?.product_id,
+      duration: PACKAGE_DATA.filter(
+        (item) =>
+          item.platform == Platform.OS &&
+          item.product_id == user?.subscription?.product_id
+      )[0].duration,
+      $price: PACKAGE_DATA.filter(
+        (item) =>
+          item.platform == Platform.OS &&
+          item.product_id == user?.subscription?.product_id
+      )[0].price,
+    })
+  }
 
   useEffect(() => {
     let unsubscribe
