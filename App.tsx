@@ -36,7 +36,7 @@ import { SendbirdProvider } from './src/contexts/senbird'
 import { RouteProvider } from './src/contexts/route'
 import { storage } from './src/utils/storage'
 import store from './src/store'
-import { env } from './src/config/env'
+import Config from 'react-native-config'
 import messageHandler from './src/utils/message-handler'
 import { getVersion } from './src/utils/version'
 
@@ -51,10 +51,10 @@ import { initAxiosInterceptor } from './src/fetchers/axios'
 
 initAxiosInterceptor()
 Sentry.init({
-  dsn: env.SENTRY_DSN,
+  dsn: Config.SENTRY_DSN,
   enableInExpoDevelopment: true,
   debug: __DEV__, // Sentry will try to print out useful debugging information if something goes wrong with sending an event. Set this to `false` in production.
-  environment: env.TARGET_NAME,
+  environment: Config.TARGET_NAME,
   release: `gather-app@${getVersion()}`,
   dist: app.expo.ios.buildNumber,
 })

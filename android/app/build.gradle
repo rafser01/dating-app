@@ -1,5 +1,12 @@
 apply plugin: "com.android.application"
 
+project.ext.envConfigFiles = [
+  staging: ".env.staging",
+  production: ".env.production",
+]
+
+apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
+
 import com.android.build.OutputFile
 import org.apache.tools.ant.taskdefs.condition.Os
 
@@ -178,6 +185,7 @@ android {
                 }
             }
         }
+        resValue "string", "build_config_package", "com.bauhauslabs.koin" 
     }
 
     if (isNewArchitectureEnabled()) {
@@ -247,6 +255,20 @@ android {
             signingConfig signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+        }
+    }
+
+    flavorDimensions "appType"
+    productFlavors {
+        staging {
+            dimension "appType"
+            applicationIdSuffix ".staging"
+            resValue "string", "app_name", "Gather (Staging)"
+        }
+        production {
+            dimension "appType"
+            applicationIdSuffix ""
+            resValue "string", "app_name", "Gather"
         }
     }
 
