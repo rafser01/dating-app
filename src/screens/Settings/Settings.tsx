@@ -209,8 +209,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
         </SettingsContainerItem>
         <SettingsContainerItem>
           <VersionText>
-            Version:{' '}
-            {`${version} ${Config.IS_PRODUCTION ? 'Production' : 'Staging'}`}
+            {`Version: ${version} ${Config.TARGET_NAME}`}
           </VersionText>
         </SettingsContainerItem>
 

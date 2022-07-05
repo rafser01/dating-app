@@ -8,7 +8,7 @@ const store = configureStore({
   reducer: rootReducer,
   devTools: process.env.NODE_ENV !== 'production',
   middleware: (getDefaultMiddleware) => {
-    return Config.REDUX_LOGGING
+    return Config.REDUX_LOGGING === 'true'
       ? getDefaultMiddleware().concat(logger)
       : getDefaultMiddleware()
   },
