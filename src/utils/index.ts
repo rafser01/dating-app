@@ -1,3 +1,6 @@
+export * from './push-notifications'
 export { getVersion } from './version'
-export { initSentry } from './initSentry'
+export { initSentry } from './sentry'
+export { queryClient } from './query-client'
+export { setup } from './setup'
 export { storage } from './storage'
