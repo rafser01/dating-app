@@ -17,7 +17,6 @@ import {
 import * as Device from 'expo-device'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { enableScreens } from 'react-native-screens'
-import * as Sentry from '@sentry/react-native'
 import * as Notifications from 'expo-notifications'
 import { Provider } from 'react-redux'
 import { Settings } from 'react-native-fbsdk-next'
@@ -40,11 +39,8 @@ import { SendbirdProvider } from './src/contexts/senbird'
 import { RouteProvider } from './src/contexts/route'
 import { storage } from './src/utils/storage'
 import store from './src/store'
-import { env } from './src/config/env'
 import messageHandler from './src/utils/message-handler'
-import { getVersion } from './src/utils/version'
 
-import app from './app.json'
 import {
   setLoggedIn,
   setRefreshLoading,
@@ -52,16 +48,10 @@ import {
   setToken,
 } from './src/store/user/index'
 import { initAxiosInterceptor } from './src/fetchers/axios'
+import { initSentry } from './src/utils/index'
 
 initAxiosInterceptor()
-Sentry.init({
-  dsn: env.SENTRY_DSN,
-  enableInExpoDevelopment: true,
-  debug: __DEV__, // Sentry will try to print out useful debugging information if something goes wrong with sending an event. Set this to `false` in production.
-  environment: env.TARGET_NAME,
-  release: `gather-app@${getVersion()}`,
-  dist: app.expo.ios.buildNumber,
-})
+initSentry()
 
 // Initializing FB SDK to track events after user coming from Facebook ad
 Settings.initializeSDK()
