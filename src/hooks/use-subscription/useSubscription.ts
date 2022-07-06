@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Platform } from 'react-native'
+import { Alert, Platform } from 'react-native'
 import {
   initConnection,
   endConnection,
@@ -57,6 +57,9 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
       }
     } catch (error) {
       console.log('error ', error)
+      if (error?.message == 'Cannot connect to iTunes Store') {
+        Alert.alert('Simulator not allowed to subscribe')
+      }
       Sentry.captureException(
         new Error(
           JSON.stringify({
