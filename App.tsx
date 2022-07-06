@@ -24,8 +24,11 @@ import { Settings } from 'react-native-fbsdk-next'
 
 import { REFRESH_TOKEN_STORAGE } from './src/constants/storage'
 import { refreshAccessToken } from './src/fetchers/auth'
-import { RootNavigator, setRootNavigation } from './src/navigation'
-import { exitRoutes } from './src/navigation/constants/exit-routes'
+import {
+  canExit,
+  RootNavigator,
+  setRootNavigation,
+} from './src/navigation/index'
 import { ThemeProvider } from './src/theme'
 import { AuthProvider } from './src/contexts/auth/auth.context'
 import { ActionSheetProvider } from '@expo/react-native-action-sheet'
@@ -47,7 +50,7 @@ import {
   setRefreshLoading,
   setRefreshToken,
   setToken,
-} from './src/store/user'
+} from './src/store/user/index'
 import { initAxiosInterceptor } from './src/fetchers/axios'
 
 initAxiosInterceptor()
@@ -60,11 +63,10 @@ Sentry.init({
   dist: app.expo.ios.buildNumber,
 })
 
+// Initializing FB SDK to track events after user coming from Facebook ad
 Settings.initializeSDK()
 
 enableScreens()
-
-const canExit = (routeName: string) => exitRoutes.includes(routeName)
 
 const queryClient = new QueryClient({
   queryCache: new QueryCache({
