@@ -6,7 +6,7 @@
 #import <React/RCTLinkingManager.h>
 #import <React/RCTConvert.h>
 #import <RNBranch/RNBranch.h>
-
+#import <FBSDKCoreKit/FBSDKCoreKit.h>
 
 #import <React/RCTAppSetupUtils.h>
 
@@ -36,6 +36,8 @@
   RCTAppSetupPrepareApp(application);
 
 
+  [[FBSDKApplicationDelegate sharedInstance] application:application
+                       didFinishLaunchingWithOptions:launchOptions];
 
 
   RCTBridge *bridge = [self.reactDelegate createBridgeWithDelegate:self launchOptions:launchOptions];
@@ -81,7 +83,15 @@
 
 // Linking API
 - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
-  return [super application:application openURL:url options:options] || [RCTLinkingManager application:application openURL:url options:options];
+  if ([[FBSDKApplicationDelegate sharedInstance] application:app openURL:url options:options]) {
+    return YES;
+  }
+
+  if ([RCTLinkingManager application:app openURL:url options:options]) {
+    return YES;
+  }
+
+  return NO;
 }
 
 // Universal Links
