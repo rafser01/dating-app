@@ -46,9 +46,9 @@ import {
   setRefreshLoading,
   setRefreshToken,
   setToken,
-} from './src/store/user/index'
+} from './src/store/user'
 import { initAxiosInterceptor } from './src/fetchers/axios'
-import { initSentry } from './src/utils/index'
+import { initSentry } from './src/utils'
 
 initAxiosInterceptor()
 initSentry()
