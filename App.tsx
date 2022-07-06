@@ -20,6 +20,7 @@ import { enableScreens } from 'react-native-screens'
 import * as Sentry from '@sentry/react-native'
 import * as Notifications from 'expo-notifications'
 import { Provider } from 'react-redux'
+import { Settings } from 'react-native-fbsdk-next'
 
 import { REFRESH_TOKEN_STORAGE } from './src/constants/storage'
 import { refreshAccessToken } from './src/fetchers/auth'
@@ -58,6 +59,8 @@ Sentry.init({
   release: `gather-app@${getVersion()}`,
   dist: app.expo.ios.buildNumber,
 })
+
+Settings.initializeSDK()
 
 enableScreens()
 
