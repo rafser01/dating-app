@@ -28,16 +28,14 @@ import {
   RootNavigator,
   setRootNavigation,
 } from './src/navigation/index'
-import { ThemeProvider } from './src/theme'
+import { ThemeProvider, paperTheme } from './src/theme'
 import { AuthProvider } from './src/contexts/auth/auth.context'
 import { ActionSheetProvider } from '@expo/react-native-action-sheet'
 import useBackButtonHandler from './src/hooks/use-back-button-handler'
 import { Provider as PaperProvider } from 'react-native-paper'
-import paperTheme from './src/theme/paper-theme'
 import AppWrapper from './AppWrapper'
 import { SendbirdProvider } from './src/contexts/senbird'
 import { RouteProvider } from './src/contexts/route'
-import { storage } from './src/utils/storage'
 import store from './src/store'
 import messageHandler from './src/utils/message-handler'
 
@@ -48,7 +46,7 @@ import {
   setToken,
 } from './src/store/user'
 import { initAxiosInterceptor } from './src/fetchers/axios'
-import { initSentry } from './src/utils'
+import { initSentry, storage } from './src/utils'
 
 initAxiosInterceptor()
 initSentry()
