@@ -12,6 +12,8 @@ import store, {
   setRefreshToken,
   setToken,
 } from '../store'
+import { captureException } from './sentry'
+import { SENTRY_LOG } from '../screens/Settings/SubscriptionModal/Subscription.constant'
 
 export const queryClient = new QueryClient({
   queryCache: new QueryCache({
@@ -29,12 +31,23 @@ export const queryClient = new QueryClient({
             false
           )
           break
+        case 403:
         case 401: {
           console.info(
             'Server error: ',
             error?.response?.status,
             error?.response?.data
           )
+          const numberOfRefreshTokenTry = store.getState()?.auth.refreshTokenTry
+          if (numberOfRefreshTokenTry > 1) {
+            storage.clear()
+            queryClient.clear()
+            store?.dispatch(setRefreshLoading(false))
+            store?.dispatch(setLoggedIn(false))
+            store?.dispatch(setToken(null))
+            store?.dispatch(setRefreshToken(null))
+            return
+          }
           const refreshToken = await storage.getString(REFRESH_TOKEN_STORAGE)
           if (refreshToken) {
             store?.dispatch(setRefreshLoading(true))
@@ -44,13 +57,17 @@ export const queryClient = new QueryClient({
                 queryClient.refetchQueries(query.queryKey)
               })
               .catch((_e) => {
-                // TODO: send the error log into sentry
                 storage.clear()
                 queryClient.clear()
                 store?.dispatch(setRefreshLoading(false))
                 store?.dispatch(setLoggedIn(false))
                 store?.dispatch(setToken(null))
                 store?.dispatch(setRefreshToken(null))
+                captureException(
+                  _e,
+                  SENTRY_LOG.REFRESH_TOKEN_ERROR,
+                  `Error in refreshAccessToken method`
+                )
                 console.info(
                   "Couldn't refresh token: ",
                   _e?.response?.status,
