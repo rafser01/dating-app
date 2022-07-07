@@ -17,11 +17,15 @@ import { SignUpBirthdayButton } from './SignUpBirthday.styled'
 import ProgressBar from '../../components/ProgressBar'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { AMPLITUDE_FILL_DATE_OF_BIRTH } from '../../constants/amplitude'
+import { subtractYears } from '../../utils/helper'
+import { DEFAULT_AGE } from '../../constants/appConstants'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(true)
-  const [birthdate, setBirthdate] = useState(new Date())
-  const [age, setAge] = useState(0)
+  const [birthdate, setBirthdate] = useState(
+    subtractYears(DEFAULT_AGE, new Date())
+  )
+  const [age, setAge] = useState(DEFAULT_AGE)
   const [progress, setProgress] = useState(1)
   const [valid, setValid] = useState<boolean>(true)
 
@@ -125,7 +129,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
                   color: '#999',
                   marginTop: 10,
                 }}>
-                This can&apos;t be changed later
+                {`This can't be changed later`}
               </Text>
             </View>
           </>
@@ -199,7 +203,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
                   color: '#999',
                   marginTop: 10,
                 }}>
-                This can&apos;t be changed later
+                {`This can't be changed later`}
               </Text>
             </View>
           </View>

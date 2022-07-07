@@ -49,7 +49,7 @@ import { Url } from '../../../constants'
 import { SENTRY_LOG } from './Subscription.constant'
 
 let currentSlideIndex = 0
-let timeOutId: string | number | undefined
+let timeOutId: undefined | ReturnType<typeof setInterval>
 
 export const Subscription: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
