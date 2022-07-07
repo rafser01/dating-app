@@ -12,7 +12,6 @@ import ActionSheet from 'react-native-actionsheet'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { storage } from '../../utils/storage'
-import { IS_OUT_OF_LIKES } from '../../constants/storage'
 import { calculateMilesAway } from '../../utils/miles-away'
 import {
   getUserRecommendations,
@@ -57,12 +56,6 @@ import PreferenceIcon from '../../assets/icons/preference.png'
 import DotIcon from '../../assets/icons/elipses.png'
 import { DiscoverProps } from '.'
 import TutorialModal from '../../components/TutorialModal'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
-import {
-  AMPLITUDE_PROFILE_SHOWN,
-  AMPLITUDE_LIKE,
-  AMPLITUDE_DISLIKE,
-} from '../../constants/amplitude'
 import { Subscription } from '../Settings/SubscriptionModal'
 import Loader from '../../components/Loader'
 import { useRouteContext } from '../../contexts/route'
@@ -76,6 +69,15 @@ import {
 } from '../../store/user'
 import { getConversationsThunk, setChannelIds } from '../../store/matches'
 import { useSendbirdContext } from '../../contexts/senbird'
+import {
+  AMPLITUDE_DISLIKE,
+  AMPLITUDE_LIKE,
+  AMPLITUDE_MATCH,
+  SCREEN_HEIGHT,
+  AMPLITUDE_PROFILE_SHOWN,
+  SCREEN_WIDTH,
+  IS_OUT_OF_LIKES,
+} from '../../constants'
 import { HowToReachSurveyModal } from './components/DiscoverySurveyModal/SurveyModal'
 import {
   IS_SURVEY_SUBMITTED,
@@ -274,14 +276,30 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           } else {
             refetchUserRecommendations()
           }
-        }
 
-        if (response.matched_user) {
-          queryClient.invalidateQueries(['Matches'])
-          navigation.navigate('ITS_A_MATCH_SCREEN', {
-            channelUrl: response.channel_id,
-            conversationUser: response.matched_user,
-          })
+          if (response.matched_user) {
+            await queryClient.invalidateQueries(['Matches'])
+
+            if (userData) {
+              await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MATCH, {
+                location: recommendedUser.location,
+                profile_age: recommendedUser.age,
+                mode: recommendedUser.match_mode,
+                profile_miles_away: calculateMilesAway(
+                  recommendedUser,
+                  userData
+                ),
+                preference_age_range_low: userData.preferences?.min_age,
+                preference_age_range_high: userData.preferences?.max_age,
+                preference_distance: userData.preferences?.max_distance,
+              })
+            }
+
+            navigation.navigate('ITS_A_MATCH_SCREEN', {
+              channelUrl: response.channel_id,
+              conversationUser: response.matched_user,
+            })
+          }
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -362,7 +380,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     setScrollDown(!!scrollDown)
   }
 
-  useEffect(async () => {
+  useEffect(() => {
     async function updateLocation() {
       const permission = await PermissionHandler.requestLocationPermission()
       setIsLocationEnabled(permission)
@@ -482,6 +500,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             onPressUpgrade={() =>
               setIsSubscriptionVisible(!isSubscriptionVisible)
             }
+            buttonText="Upgrade"
           />
         </UpgradeModalContainer>
       )}

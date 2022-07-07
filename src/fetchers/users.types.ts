@@ -83,7 +83,7 @@ export type TUser = {
   created_at?: Date | string
   preferences?: TUserPreference
   apple_purchase_receipt?: AppleReceipt
-  subscription: UserSubscription | null
+  subscription?: UserSubscription
 }
 
 export interface AppleReceipt {
