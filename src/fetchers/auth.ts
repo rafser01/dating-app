@@ -12,7 +12,7 @@ import {
   TRefreshTokenResponse,
 } from './auth.types'
 import store from '../store'
-import { setRefreshToken, setToken } from '../store/user'
+import { setRefreshToken, setToken, setReFreshTokenTry } from '../store/user'
 
 export const createOTP = async (phone: string): Promise<TCreateOTPResponse> => {
   const res = await axios.post(URL_AUTH_OTPS.path(), { mobile_number: phone })
@@ -40,6 +40,7 @@ export const registerUserOrLogin = async (
 export const refreshAccessToken = async (
   refreshToken: string
 ): Promise<TRefreshTokenResponse> => {
+  store.dispatch(setReFreshTokenTry())
   const res = await axios.post(URL_AUTH_REFRESH_TOKEN.path(), {
     refresh_token: refreshToken,
   })

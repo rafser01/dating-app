@@ -14,6 +14,7 @@ const initialState = {
   isUserFetchLoading: false as boolean,
   numberOfLikesSent: 0 as number,
   wasSurveySkipped: false as boolean,
+  refreshTokenTry: 0 as number,
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -61,6 +62,9 @@ const UserSlice = createSlice({
     setSurveySkip: (state, { payload }: PayloadAction<boolean>) => {
       state.wasSurveySkipped = payload
     },
+    setReFreshTokenTry: (state) => {
+      state.refreshTokenTry = state.refreshTokenTry + 1
+    },
   },
   name: 'authSlice',
   extraReducers: (builder) => {
@@ -96,5 +100,6 @@ export const {
   setUser,
   setRefreshLoading,
   setSurveySkip,
+  setReFreshTokenTry,
 } = UserSlice.actions
 export default UserSlice.reducer

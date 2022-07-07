@@ -9,3 +9,14 @@ export const initSentry = () =>
     environment: env.TARGET_NAME,
     release: `gather-app@${getVersion()}`,
   })
+
+export const captureException = (
+  error: ReturnType<typeof Error>,
+  type: string,
+  extraValue: unknown
+) => {
+  Sentry.withScope((scope: Sentry.Scope) => {
+    scope.setExtra(type, extraValue)
+    Sentry.captureException(error)
+  })
+}
