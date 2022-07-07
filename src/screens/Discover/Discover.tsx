@@ -6,6 +6,8 @@ import {
   NativeSyntheticEvent,
   View,
   Image,
+  StatusBar,
+  SafeAreaView,
 } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import ActionSheet from 'react-native-actionsheet'
@@ -13,11 +15,7 @@ import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { storage } from '../../utils/storage'
 import { calculateMilesAway } from '../../utils/miles-away'
-import {
-  getUserRecommendations,
-  getMe,
-  updateUserProfile,
-} from '../../fetchers/users'
+import { getUserRecommendations, updateUserProfile } from '../../fetchers/users'
 import { upsertGrade, reportOrUnmatchUser } from '../../fetchers/grades'
 import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
@@ -83,6 +81,8 @@ import {
   IS_SURVEY_SUBMITTED,
   KEY_NUMBER_OF_LIKES,
 } from './components/DiscoverySurveyModal/Survey.constant'
+import { RefreshNotification } from './components/RefreshNotification'
+import { Color } from '../../theme/color'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -105,9 +105,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [recommendations, setRecommendations] = useState<TUser[]>([])
   const [currentCandidate, setCurrentCandidate] = useState<number>(0)
 
-  const { data: userData, refetch } = useQuery<TUser, Error>(['Me'], () =>
-    getMe()
-  )
   const dispatch = useDispatch<AppDispatch>()
   const {
     isRefreshTokenLoading,
@@ -132,15 +129,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useEffect(() => {
     getOutOfLikes()
-    if (!userData) return
+    if (!user) return
     // init data after refresh token
-    setUserInSendBird(userData)
-    dispatch(setUser(userData))
+    setUserInSendBird(user)
+    dispatch(setUser(user))
     if (channels) {
       const channelIds = Object.keys(channels)
       dispatch(setChannelIds(channelIds))
     }
-  }, [userData])
+  }, [user])
 
   useEffect(() => {
     dispatch(getConversationsThunk())
@@ -167,7 +164,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const init = async () => {
     const cache_likes = await storage.getString(
-      KEY_NUMBER_OF_LIKES(userData?.mobile_number)
+      KEY_NUMBER_OF_LIKES(user?.mobile_number)
     )
     if (cache_likes) {
       dispatch(setNumberOfLikesSentIncrementThunk(parseInt(cache_likes)))
@@ -280,18 +277,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           if (response.matched_user) {
             await queryClient.invalidateQueries(['Matches'])
 
-            if (userData) {
+            if (user) {
               await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MATCH, {
                 location: recommendedUser.location,
                 profile_age: recommendedUser.age,
                 mode: recommendedUser.match_mode,
-                profile_miles_away: calculateMilesAway(
-                  recommendedUser,
-                  userData
-                ),
-                preference_age_range_low: userData.preferences?.min_age,
-                preference_age_range_high: userData.preferences?.max_age,
-                preference_distance: userData.preferences?.max_distance,
+                profile_miles_away: calculateMilesAway(recommendedUser, user),
+                preference_age_range_low: user.preferences?.min_age,
+                preference_age_range_high: user.preferences?.max_age,
+                preference_distance: user.preferences?.max_distance,
               })
             }
 
@@ -339,7 +333,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useEffect(() => {
     if (!isRefreshTokenLoading) {
-      refetch().then((r) => dispatch(setUser(r.data as TUser)))
+      dispatch(getUserThunk())
       refetchUserRecommendations().then((response) => {
         if (response?.data) {
           setRecommendations(response?.data)
@@ -414,6 +408,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [scrollDown])
 
   useEffect(() => {
+    dispatch(getUserThunk())
     init()
   }, [])
 
@@ -423,7 +418,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const surveyProcessing = async () => {
     const wasSurveySubmitted = await storage.getString(
-      IS_SURVEY_SUBMITTED(userData?.mobile_number)
+      IS_SURVEY_SUBMITTED(user?.mobile_number)
     )
     if (
       numberOfLikesSent &&
@@ -469,30 +464,65 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     setIsLike(true), handleLike()
   }
 
+  const isNotificationVisible = () => {
+    const {
+      subscription,
+      push_enabled_likes_refresh,
+      email_enabled_likes_refresh,
+    } = user as TUser
+    if (
+      subscription &&
+      push_enabled_likes_refresh &&
+      email_enabled_likes_refresh &&
+      isOutOfLikes
+    ) {
+      return true
+    } else {
+      return false
+    }
+  }
+
+  const MyStatusBar = ({ backgroundColor, height, ...props }) => (
+    <View style={[{ height: height }, { backgroundColor }]}>
+      <SafeAreaView>
+        <StatusBar translucent backgroundColor={backgroundColor} {...props} />
+      </SafeAreaView>
+    </View>
+  )
+
   return (
     <DiscoverContainer>
+      <MyStatusBar
+        height={isNotificationVisible() ? StatusBar.currentHeight : 0}
+        backgroundColor={
+          isNotificationVisible() ? Color.PURPLE : Color.WHITE
+        }></MyStatusBar>
       <HowToReachSurveyModal
         setIsThankYou={setIsThankYou}
         setSurveyVisible={setSurveyVisible}
         isVisible={isSurveyVisible}
         isThankYou={isThankYou}
       />
-      <DiscoverHeader
-        title="Discover"
-        remove={!!recommendedUser}
-        scrolled={scrolled}
-        name={recommendedUser?.first_name}
-        renderIcon={
-          <View style={{ flexDirection: 'row' }}>
-            <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
-              <DiscoverPreferenceIcon source={PreferenceIcon} />
-            </DiscoverPreference>
-            <DiscoverPreference onPress={showActionSheet}>
-              <ReportIcon source={DotIcon} />
-            </DiscoverPreference>
-          </View>
-        }
-      />
+      {isNotificationVisible() ? (
+        <RefreshNotification />
+      ) : (
+        <DiscoverHeader
+          title="Discover"
+          remove={!!recommendedUser}
+          scrolled={scrolled}
+          name={recommendedUser?.first_name}
+          renderIcon={
+            <View style={{ flexDirection: 'row' }}>
+              <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
+                <DiscoverPreferenceIcon source={PreferenceIcon} />
+              </DiscoverPreference>
+              <DiscoverPreference onPress={showActionSheet}>
+                <ReportIcon source={DotIcon} />
+              </DiscoverPreference>
+            </View>
+          }
+        />
+      )}
       {!subscription?.is_subscribed && isOutOfLikes && (
         <UpgradeModalContainer>
           <UpgradePrompt
