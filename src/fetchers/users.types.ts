@@ -67,9 +67,11 @@ export type TUser = {
   email_enabled_new_messages?: null | boolean
   email_enabled_new_matches?: null | boolean
   email_enabled_new_likes?: null | boolean
+  email_enabled_likes_refresh?: null | boolean
   push_enabled_new_messages?: null | boolean
   push_enabled_new_matches?: null | boolean
   push_enabled_new_likes?: null | boolean
+  push_enabled_likes_refresh?: null | boolean
 
   // price plan
   premium?: null | boolean
