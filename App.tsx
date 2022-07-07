@@ -48,6 +48,7 @@ import {
   setToken,
 } from './src/store/user'
 import { initAxiosInterceptor } from './src/fetchers/axios'
+import { initializeSendbord } from './src/utils/initSendBird'
 
 initAxiosInterceptor()
 Sentry.init({
@@ -60,7 +61,7 @@ Sentry.init({
 })
 
 enableScreens()
-
+export const sendbird = initializeSendbord()
 const canExit = (routeName: string) => exitRoutes.includes(routeName)
 
 const queryClient = new QueryClient({

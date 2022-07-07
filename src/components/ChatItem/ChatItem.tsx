@@ -26,7 +26,6 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
     (member) => member.user_id !== authUser.id
   )
   const isDeleted = !conversationUser
-
   const handleSelected = async () => {
     onSelected()
 
