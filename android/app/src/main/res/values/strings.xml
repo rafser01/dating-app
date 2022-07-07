@@ -1,2 +1,4 @@
 <resources>
+  <string name="facebook_app_id">377196447117657</string>
+  <string name="facebook_client_token">4f7225c8fc4683c65a30fa441e223221</string>
 </resources>
