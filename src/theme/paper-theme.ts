@@ -59,7 +59,7 @@ const fontConfig = {
   },
 }
 
-const paperTheme = {
+export const paperTheme = {
   ...DefaultTheme,
   fonts: configureFonts(fontConfig as any), // eslint-disable-line @typescript-eslint/no-explicit-any
   colors: {
@@ -68,5 +68,3 @@ const paperTheme = {
     accent: palette.accent,
   },
 }
-
-export default paperTheme
