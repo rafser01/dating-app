@@ -73,9 +73,6 @@ export const ActivityIndicator = styled.ActivityIndicator`
   justify-content: center;
   z-index: 1;
 `
-export const MembershipWrapper = styled.TouchableOpacity`
-  margin: 20px;
-`
 
 export const MembershipText = styled(Text)`
   font-size: 14px;
