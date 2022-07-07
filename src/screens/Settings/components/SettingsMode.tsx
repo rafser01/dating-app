@@ -108,7 +108,7 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
             <SettingsModeIcon
               source={ArrowLeftIcon}
               style={{
-                tintColor: '#ababab',
+                tintColor: theme.colors.silverChalice,
               }}
             />
             <Text align="center" color="bold" font="system" size={22}>

@@ -57,7 +57,9 @@ const SelectMode = ({
               <SelectModeOptionCheckIcon
                 source={CheckIcon}
                 style={{
-                  tintColor: isDate ? theme.colors.primary : 'transparent',
+                  tintColor: isDate
+                    ? theme.colors.primary
+                    : theme.colors.transparent,
                 }}
               />
             </SelectModeOptionCheck>
@@ -80,7 +82,9 @@ const SelectMode = ({
               <SelectModeOptionCheckIcon
                 source={CheckIcon}
                 style={{
-                  tintColor: isFriends ? theme.colors.primary : 'transparent',
+                  tintColor: isFriends
+                    ? theme.colors.primary
+                    : theme.colors.transparent,
                 }}
               />
             </SelectModeOptionCheck>

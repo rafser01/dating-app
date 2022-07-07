@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import { Portal } from 'react-native-paper'
+import { theme } from '../../theme'
 import { TimeoutModalProps } from './TimeoutModal.props'
 import {
   TimeoutModalContainer,
@@ -27,7 +28,7 @@ const TimeoutModal = ({
         visible={visible}
         onDismiss={onClose}
         contentContainerStyle={{
-          shadowColor: 'transparent',
+          shadowColor: theme.colors.transparent,
         }}>
         <TimeoutModalIconContainer>
           {icon && width && height && (

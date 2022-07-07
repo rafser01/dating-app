@@ -105,7 +105,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
   return (
     <Modal
       isVisible={isVisible}
-      style={[styles.container]}
+      style={styles.container}
       animationIn={'slideInUp'}
       animationOut={'slideOutDown'}>
       <SafeAreaView>

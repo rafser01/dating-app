@@ -4,7 +4,7 @@ import { View, Text, TouchableOpacity, Modal } from 'react-native'
 import { ErrorModalProps } from './ErrorModal.props'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import styled from 'styled-components/native'
-import { typography } from '../../theme'
+import { theme, typography } from '../../theme'
 import { Color } from '../../theme/color'
 
 export const MessageListBubbleLeftTriangle = styled.View`
@@ -56,7 +56,7 @@ const ErrorModal = ({
               bottom: 0,
               alignItems: 'center',
               justifyContent: 'center',
-              backgroundColor: 'black',
+              backgroundColor: theme.colors.black,
               height: SCREEN_HEIGHT,
               width: SCREEN_WIDTH,
               paddingLeft: 10,
@@ -69,7 +69,7 @@ const ErrorModal = ({
               alignSelf: 'center',
               alignItems: 'center',
               justifyContent: 'space-between',
-              backgroundColor: 'white',
+              backgroundColor: theme.colors.white,
               height: SCREEN_HEIGHT / 3,
               width: islikedPage ? SCREEN_WIDTH * 0.8 : SCREEN_WIDTH * 0.77,
               paddingTop: 35,
@@ -95,7 +95,7 @@ const ErrorModal = ({
                 fontSize: 21,
                 fontWeight: 'normal',
                 textAlign: 'center',
-                color: '#717171',
+                color: theme.colors.grey,
                 lineHeight: 30,
                 fontFamily: typography.nats,
                 paddingHorizontal: 20,
@@ -118,7 +118,7 @@ const ErrorModal = ({
                     height: 60,
                     borderRightWidth: 1,
                     borderTopWidth: 1,
-                    borderColor: '#979797',
+                    borderColor: theme.colors.grey2,
                     justifyContent: 'center',
                     alignContent: 'center',
                   }}>
@@ -138,13 +138,13 @@ const ErrorModal = ({
                     width: '50%',
                     height: 60,
                     borderTopWidth: 1,
-                    borderColor: '#979797',
+                    borderColor: theme.colors.grey2,
                     justifyContent: 'center',
                     alignContent: 'center',
                   }}>
                   <Text
                     style={{
-                      color: '#545454',
+                      color: theme.colors.bold,
                       fontSize: 22,
                       textAlign: 'center',
                       fontFamily: typography.nats,

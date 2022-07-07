@@ -16,6 +16,7 @@ import LocationIcon from '../../assets/icons/location.png'
 import AgeIcon from '../../assets/icons/birthday.png'
 import EducationIcon from '../../assets/icons/education.png'
 import WorkIcon from '../../assets/icons/work.png'
+import { theme } from '../../theme'
 
 function ProfileDetailsCard({
   age,
@@ -30,7 +31,7 @@ function ProfileDetailsCard({
       style={
         Platform.OS === 'ios'
           ? {
-              shadowColor: '#000',
+              shadowColor: theme.colors.black,
               shadowRadius: 2,
               shadowOffset: { width: 0, height: 2 },
               shadowOpacity: 0.16,

@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
     height: 40,
     width: SCREEN_WIDTH * 0.9,
     marginHorizontal: SCREEN_WIDTH * 0.05,
-    backgroundColor: 'white',
+    backgroundColor: theme.colors.white,
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 20,
