@@ -485,11 +485,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const MyStatusBar = ({ backgroundColor, height, ...props }) => (
     <View style={[{ height: height }, { backgroundColor }]}>
       <SafeAreaView>
-        <StatusBar
-          translucent
-          backgroundColor={backgroundColor}
-          {...props}
-        />
+        <StatusBar translucent backgroundColor={backgroundColor} {...props} />
       </SafeAreaView>
     </View>
   )
