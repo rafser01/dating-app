@@ -2,11 +2,11 @@ import Axios from 'axios'
 import { storage } from '../utils/storage'
 import { ACCESS_TOKEN_STORAGE } from '../constants/storage'
 
-import { env } from '../config/env'
+import Config from 'react-native-config'
 import store from '../store'
 
 export const axios = Axios.create({
-  baseURL: `${env.API_URL}/api/v2`,
+  baseURL: `${Config.API_URL}/api/v2`,
   timeout: 15000,
 })
 axios.defaults.headers.common['Accept-Language'] = 'en'
