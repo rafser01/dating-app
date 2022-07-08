@@ -7,26 +7,33 @@ import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 
 import { AuthContextType, AuthProviderProps } from './auth.types'
-import { storage } from '../../utils/storage'
 import { createGenericContext } from '../../utils/create-generic-context'
 import { AMPLITUDE_LOGOUT } from '../../constants/amplitude'
 import store from '../../store'
-import { setLoggedIn, setRefreshToken, setToken } from '../../store/user'
+import { setLoggedIn, setUser } from '../../store/user'
+import { reset } from '../../utils/query-client'
 
 const [useAuthContext, AuthContextProvider] =
   createGenericContext<AuthContextType>()
 
 const AuthProvider = ({ children }: AuthProviderProps) => {
   const [pushToken, setPushToken] = useState<string | null>(null)
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe(), {
+  const {
+    data: user,
+    isLoading: isUserDataLoading,
+    isError,
+  } = useQuery<TUser, Error>(['Me'], () => getMe(), {
     retry: false,
   })
 
+  if (!isUserDataLoading && !isError) {
+    store.dispatch(setUser(user as TUser))
+    if (user && user?.profile_completed) {
+      store.dispatch(setLoggedIn(true))
+    }
+  }
   const logout = async () => {
-    await storage.clear()
-    store?.dispatch(setToken(null))
-    store?.dispatch(setRefreshToken(null))
-    store?.dispatch(setLoggedIn(false))
+    await reset()
     Amplitude.logEventAsync(AMPLITUDE_LOGOUT)
   }
 
@@ -37,6 +44,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
         logout,
         pushToken,
         setPushToken,
+        isUserDataLoading,
       }}>
       {children}
     </AuthContextProvider>

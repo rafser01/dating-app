@@ -7,7 +7,7 @@ import { storage } from '../../utils/storage'
 
 const initialState = {
   user: {} as TUser | null,
-  isLoggedIn: false as boolean,
+  isLoggedIn: null as boolean | null,
   token: null as string | null,
   refreshToken: null as string | null,
   isRefreshTokenLoading: false as boolean,
@@ -15,6 +15,7 @@ const initialState = {
   numberOfLikesSent: 0 as number,
   wasSurveySkipped: false as boolean,
   refreshTokenTry: 0 as number,
+  isForceSignIn: false as boolean,
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -44,7 +45,7 @@ export const setNumberOfLikesSentIncrementThunk = createAsyncThunk(
 const UserSlice = createSlice({
   initialState,
   reducers: {
-    setLoggedIn(state, { payload }: PayloadAction<boolean>) {
+    setLoggedIn(state, { payload }: PayloadAction<boolean | null>) {
       state.isLoggedIn = payload
     },
     setToken(state, { payload }: PayloadAction<string | null>) {
@@ -64,6 +65,9 @@ const UserSlice = createSlice({
     },
     setReFreshTokenTry: (state) => {
       state.refreshTokenTry = state.refreshTokenTry + 1
+    },
+    setForceSignin: (state, { payload }) => {
+      state.isForceSignIn = payload
     },
   },
   name: 'authSlice',
@@ -101,5 +105,6 @@ export const {
   setRefreshLoading,
   setSurveySkip,
   setReFreshTokenTry,
+  setForceSignin,
 } = UserSlice.actions
 export default UserSlice.reducer

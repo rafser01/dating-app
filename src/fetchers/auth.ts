@@ -12,7 +12,12 @@ import {
   TRefreshTokenResponse,
 } from './auth.types'
 import store from '../store'
-import { setRefreshToken, setToken, setReFreshTokenTry } from '../store/user'
+import {
+  setRefreshToken,
+  setToken,
+  setReFreshTokenTry,
+  setLoggedIn,
+} from '../store/user'
 
 export const createOTP = async (phone: string): Promise<TCreateOTPResponse> => {
   const res = await axios.post(URL_AUTH_OTPS.path(), { mobile_number: phone })
@@ -48,6 +53,7 @@ export const refreshAccessToken = async (
   if (data) {
     const { access_token, refresh_token } = data
     store?.dispatch(setToken(access_token))
+    store?.dispatch(setLoggedIn(true))
     store?.dispatch(setRefreshToken(refresh_token))
     await storage.setString(ACCESS_TOKEN_STORAGE, access_token)
     await storage.setString(REFRESH_TOKEN_STORAGE, refresh_token)
