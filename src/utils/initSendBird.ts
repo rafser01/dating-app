@@ -1,6 +1,6 @@
+import Config from 'react-native-config'
 import SendBird from 'sendbird'
-import { env } from '../config/env'
 
 export const initializeSendbord = () => {
-  return new SendBird({ appId: env.SB_APP_ID })
+  return new SendBird({ appId: Config.SB_APP_ID })
 }
