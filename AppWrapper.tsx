@@ -8,9 +8,8 @@ import * as Amplitude from 'expo-analytics-amplitude'
 import FlashMessage from 'react-native-flash-message'
 import Constants from 'expo-constants'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-// import { showMessage } from 'react-native-flash-message'
 import branch from 'react-native-branch'
-import { env } from './src/config/env'
+import Config from 'react-native-config'
 
 type Props = {
   children: ReactNode
@@ -31,7 +30,7 @@ const AppWrapper = ({ children }: Props) => {
 
   useEffect(() => {
     const init = async () => {
-      if (!env.AMPLITUDE_API_KEY) {
+      if (!Config.AMPLITUDE_API_KEY) {
         return
       }
       if (Constants.appOwnership === 'standalone') {
@@ -41,7 +40,7 @@ const AppWrapper = ({ children }: Props) => {
           }
         })
       }
-      await Amplitude.initializeAsync(env.AMPLITUDE_API_KEY)
+      await Amplitude.initializeAsync(Config.AMPLITUDE_API_KEY)
       Amplitude.setTrackingOptionsAsync({ disableCarrier: true })
     }
 

@@ -23,7 +23,7 @@ const getEnv = (targetName: TargetsName): Environment => {
         AMPLITUDE_API_KEY: 'd7f9391727fb61aa24fe2aab907bef74',
         GOOGLE_MAPS_KEY: 'AIzaSyDQOU5VVg9y7oyzSpxZvwcB3eFqk63GKjc',
         REDUX_LOGGING: false,
-        // TODO: shoud be added SB_APP_ID
+        SB_APP_ID: '7EFC9251-C8D8-4B0F-8043-6ED55D724322',
       }
     case 'staging':
       return {

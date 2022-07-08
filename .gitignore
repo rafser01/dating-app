@@ -160,3 +160,6 @@ proguard/
 captures/
 
 pc-api-6536405867817005379-491-0223d6389121.json
+
+.env
+Podfile.lock

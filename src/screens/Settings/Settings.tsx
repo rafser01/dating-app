@@ -42,7 +42,7 @@ import { Color } from '../../theme/color'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 import useSubscription from '../../hooks/use-subscription'
-import { env } from '../../config/env'
+import Config from 'react-native-config'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
@@ -209,8 +209,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
         </SettingsContainerItem>
         <SettingsContainerItem>
           <VersionText>
-            Version:{' '}
-            {`${version} ${env.IS_PRODUCTION ? 'Production' : 'Staging'}`}
+            {`Version: ${version} ${Config.TARGET_NAME}`}
           </VersionText>
         </SettingsContainerItem>
 

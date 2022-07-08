@@ -20,14 +20,18 @@ export const Splash = ({ navigation }: SplashNotificationProps) => {
   LogBox.ignoreAllLogs() //Ignore all log notifications
   const dispatch = useDispatch()
   useEffect(() => {
-    if (!isFocused) {
+    if (!isFocused || !isLoading) {
       return
     }
-    setTimeout(async () => {
+    const unsubscribe = setTimeout(async () => {
       const access_token = await storage.getString('TOKEN')
       const refresh_token = await storage.getString('REFRESH_TOKEN')
-      dispatch(setToken(access_token))
-      dispatch(setRefreshToken(refresh_token))
+      if (access_token) {
+        dispatch(setToken(access_token))
+      }
+      if (refresh_token) {
+        dispatch(setRefreshToken(refresh_token))
+      }
       if (
         authUser &&
         authUser?.pending_signup_step !== LABLES.SIGN_UP_WELCOME_SCREEN
@@ -45,6 +49,9 @@ export const Splash = ({ navigation }: SplashNotificationProps) => {
         navigation.navigate('LANDING_SCREEN')
       }
     }, 3000)
+    return () => {
+      unsubscribe && clearTimeout(unsubscribe)
+    }
   }, [isLoading])
 
   return (

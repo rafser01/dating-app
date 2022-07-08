@@ -7,6 +7,7 @@ import { ThemeProvider as StyledProvider } from 'styled-components'
 export * from './types'
 export * from './palette'
 export * from './typography'
+export * from './paper-theme'
 
 export const theme: Theme = {
   colors: colorTheme.THEME_LIGHT,
