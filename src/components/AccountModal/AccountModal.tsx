@@ -201,7 +201,7 @@ const AccountModal = ({
                   title="Push Notifications"
                   expanded={expandedPush}
                   onPress={() => setExpandedPush(!expandedPush)}
-                  style={{ paddingHorizontal: 0, backgroundColor: 'white' }}>
+                  style={styles.accordianContainer}>
                   <List.Item
                     title="New messages"
                     right={() => (
@@ -268,7 +268,7 @@ const AccountModal = ({
                     title="Email"
                     expanded={expandedMail}
                     onPress={() => setExpandedMail(!expandedMail)}
-                    style={{ paddingHorizontal: 0, backgroundColor: 'white' }}>
+                    style={styles.accordianContainer}>
                     <List.Item
                       title="New messages"
                       right={() => (

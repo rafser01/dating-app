@@ -20,6 +20,7 @@ import * as Amplitude from 'expo-analytics-amplitude'
 import { AMPLITUDE_AGREE_GUIDELINES } from '../../constants/amplitude'
 import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
 import { Color } from '../../theme/color'
+import { theme } from '../../theme'
 
 const WelcomeScreen = () => {
   const queryClient = useQueryClient()
@@ -80,7 +81,7 @@ const WelcomeScreen = () => {
           <Text
             style={{
               fontSize: IS_BIG_SCREEN ? 16 : 14,
-              color: 'gray',
+              color: theme.colors.grey3,
               paddingTop: 10,
             }}>
             Please review and follow our guidelines
@@ -149,7 +150,7 @@ const styles = StyleSheet.create({
   },
   subTitle: {
     fontSize: IS_BIG_SCREEN ? 15 : 13,
-    color: 'gray',
+    color: theme.colors.grey3,
     lineHeight: 24,
   },
   rules: {
@@ -168,7 +169,7 @@ const styles = StyleSheet.create({
     marginVertical: '20%',
   },
   buttonText: {
-    color: 'white',
+    color: theme.colors.white,
     fontSize: 18,
   },
 })

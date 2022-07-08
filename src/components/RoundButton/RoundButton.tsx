@@ -6,6 +6,7 @@ import {
   RoundButtonImg,
   RoundButtonIcon,
 } from './RoundButton.styled'
+import { theme } from '../../theme'
 
 const RoundButton = ({
   size = 15,
@@ -26,7 +27,7 @@ const RoundButton = ({
       style={
         shadowBackground
           ? {
-              shadowColor: '#000',
+              shadowColor: theme.colors.bl,
               shadowOffset: {
                 width: 0,
                 height: 1,

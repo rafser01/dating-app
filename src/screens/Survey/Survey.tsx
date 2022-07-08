@@ -108,7 +108,7 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
                     style={{
                       paddingTop: 20,
                       paddingHorizontal: 10,
-                      borderColor: '#717171',
+                      borderColor: theme.colors.grey,
                       borderWidth: 1,
                       borderRadius: 10,
                       minHeight: 100,

@@ -18,6 +18,7 @@ import {
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { AMPLITUDE_FILL_EMAIL_ADDRESS } from '../../constants/amplitude'
 import { testAutomationIds } from '../../constants/testConfig'
+import { theme } from '../../theme'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
@@ -86,7 +87,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
             style={{
               position: 'absolute',
               marginTop: '9%',
-              color: '#D8D8D8',
+              color: theme.colors.grey5,
               fontSize: 28,
               alignContent: 'center',
               paddingLeft: 10,
@@ -113,7 +114,10 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
           bottom: inputPadding,
         }}>
         <SignUpSkipText
-          style={{ color: email && email !== '' ? 'black' : 'gray' }}>
+          style={{
+            color:
+              email && email !== '' ? theme.colors.black : theme.colors.grey3,
+          }}>
           Skip
         </SignUpSkipText>
       </SignUpSkipContainer>

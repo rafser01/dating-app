@@ -3,6 +3,7 @@ import { Modal, StyleSheet, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
 
 import Text from '../../components/Text'
+import { theme } from '../../theme'
 
 export const AccountModalContent = styled(Modal)`
   justify-content: flex-start;
@@ -99,13 +100,17 @@ export const styles = StyleSheet.create({
   arrowIcon: {
     width: 16,
     height: 16,
-    tintColor: '#191919',
+    tintColor: theme.colors.tintBlack,
     alignSelf: 'center',
     marginRight: 10,
   },
   membershipBlockContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+  },
+  accordianContainer: {
+    paddingHorizontal: 0,
+    backgroundColor: theme.colors.white,
   },
 })
 

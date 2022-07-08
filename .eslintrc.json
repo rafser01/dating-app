@@ -16,7 +16,7 @@
     "ecmaVersion": 12,
     "sourceType": "module"
   },
-  "plugins": ["react", "@typescript-eslint"],
+  "plugins": ["react", "@typescript-eslint", "react-native"],
   "rules": {
     "@typescript-eslint/no-empty-interface": "off",
     "@typescript-eslint/explicit-module-boundary-types": "off",
@@ -27,7 +27,11 @@
       {
         "allowFunctions": true
       }
-    ]
+    ],
+    "react-native/no-color-literals": 2,
+    "react-native/no-inline-styles": 0,
+    "react-native/no-unused-styles": 2,
+    "react-native/no-single-element-style-arrays": 2
   },
   "settings": {
     "react": {

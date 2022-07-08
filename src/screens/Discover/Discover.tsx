@@ -83,6 +83,7 @@ import {
 } from './components/DiscoverySurveyModal/Survey.constant'
 import { RefreshNotification } from './components/RefreshNotification'
 import { Color } from '../../theme/color'
+import { theme } from '../../theme'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -613,25 +614,23 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 />
               </Animated.View>
               <Animated.View
-                style={[
-                  {
-                    width: SCREEN_WIDTH,
-                    height: 250,
-                    alignSelf: 'center',
-                    justifyContent: 'flex-start',
-                    alignItems: 'center',
-                    zIndex: secondValue.interpolate({
-                      inputRange: [0, 0.5, 1],
-                      outputRange: [0, 0, 10],
-                    }),
-                    opacity: secondValue.interpolate({
-                      inputRange: [0, 0.5, 1],
-                      outputRange: [0, 0.5, 1],
-                    }),
-                    position: 'absolute',
-                    backgroundColor: 'white',
-                  },
-                ]}>
+                style={{
+                  width: SCREEN_WIDTH,
+                  height: 250,
+                  alignSelf: 'center',
+                  justifyContent: 'flex-start',
+                  alignItems: 'center',
+                  zIndex: secondValue.interpolate({
+                    inputRange: [0, 0.5, 1],
+                    outputRange: [0, 0, 10],
+                  }),
+                  opacity: secondValue.interpolate({
+                    inputRange: [0, 0.5, 1],
+                    outputRange: [0, 0.5, 1],
+                  }),
+                  position: 'absolute',
+                  backgroundColor: theme.colors.white,
+                }}>
                 <Animated.View
                   style={{
                     height: 100,
