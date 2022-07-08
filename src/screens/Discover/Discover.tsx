@@ -465,6 +465,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   const isNotificationVisible = () => {
+    if (!user) return false
     const {
       subscription,
       push_enabled_likes_refresh,
