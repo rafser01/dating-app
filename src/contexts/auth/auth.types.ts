@@ -6,6 +6,7 @@ export type AuthContextType = {
   logout: () => void
   pushToken: string | null
   setPushToken: (token: string) => void
+  isUserDataLoading: boolean
 }
 
 export type AuthProviderProps = {

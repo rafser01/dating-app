@@ -7,10 +7,12 @@ import { REFRESH_TOKEN_STORAGE } from '../constants/storage'
 import { refreshAccessToken } from '../fetchers/auth'
 
 import store, {
+  setForceSignin,
   setLoggedIn,
   setRefreshLoading,
   setRefreshToken,
   setToken,
+  setUser,
 } from '../store'
 import { captureException } from './sentry'
 import { SENTRY_LOG } from '../screens/Settings/SubscriptionModal/Subscription.constant'
@@ -40,12 +42,7 @@ export const queryClient = new QueryClient({
           )
           const numberOfRefreshTokenTry = store.getState()?.auth.refreshTokenTry
           if (numberOfRefreshTokenTry > 1) {
-            storage.clear()
-            queryClient.clear()
-            store?.dispatch(setRefreshLoading(false))
-            store?.dispatch(setLoggedIn(false))
-            store?.dispatch(setToken(null))
-            store?.dispatch(setRefreshToken(null))
+            reset()
             return
           }
           const refreshToken = await storage.getString(REFRESH_TOKEN_STORAGE)
@@ -56,13 +53,8 @@ export const queryClient = new QueryClient({
                 store?.dispatch(setRefreshLoading(false))
                 queryClient.refetchQueries(query.queryKey)
               })
-              .catch((_e) => {
-                storage.clear()
-                queryClient.clear()
-                store?.dispatch(setRefreshLoading(false))
-                store?.dispatch(setLoggedIn(false))
-                store?.dispatch(setToken(null))
-                store?.dispatch(setRefreshToken(null))
+              .catch(async (_e) => {
+                await reset()
                 captureException(
                   _e,
                   SENTRY_LOG.REFRESH_TOKEN_ERROR,
@@ -87,3 +79,13 @@ export const queryClient = new QueryClient({
     },
   }),
 })
+export const reset = async () => {
+  await storage.clear()
+  queryClient.clear()
+  store?.dispatch(setForceSignin(true))
+  store?.dispatch(setRefreshLoading(false))
+  store?.dispatch(setLoggedIn(false))
+  store?.dispatch(setToken(null))
+  store?.dispatch(setUser(null))
+  store?.dispatch(setRefreshToken(null))
+}

@@ -7,7 +7,12 @@ import { useDispatch } from 'react-redux'
 import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import { useQuery } from 'react-query'
-import { setRefreshToken, setToken } from '../../store/user'
+import {
+  setLoggedIn,
+  setRefreshToken,
+  setToken,
+  setUser,
+} from '../../store/user'
 import { LABLES } from '../../constants/appConstants'
 import { useIsFocused } from '@react-navigation/native'
 import { GatherAnimationLogo } from './GatherAnimationLogo'
@@ -32,6 +37,10 @@ export const Splash = ({ navigation }: SplashNotificationProps) => {
       if (refresh_token) {
         dispatch(setRefreshToken(refresh_token))
       }
+      if (authUser) {
+        dispatch(setUser(authUser))
+        dispatch(setLoggedIn(true))
+      }
       if (
         authUser &&
         authUser?.pending_signup_step !== LABLES.SIGN_UP_WELCOME_SCREEN
@@ -45,8 +54,6 @@ export const Splash = ({ navigation }: SplashNotificationProps) => {
         authUser?.pending_signup_step === LABLES.SIGN_UP_WELCOME_SCREEN
       ) {
         navigation.navigate('PRIMARY_NAVIGATOR')
-      } else if (!access_token && !refresh_token) {
-        navigation.navigate('LANDING_SCREEN')
       }
     }, 3000)
     return () => {
