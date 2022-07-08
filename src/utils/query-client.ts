@@ -13,7 +13,7 @@ import store, {
   setToken,
 } from '../store'
 import { captureException } from './sentry'
-import { SENTRY_LOG } from '../screens/Settings/SubscriptionModal/Subscription.constant'
+import { SENTRY_LOG } from '../constants/sentryLog'
 
 export const queryClient = new QueryClient({
   queryCache: new QueryCache({

@@ -17,7 +17,7 @@ import {
   ReceiptPostRequest,
   SubscriptionProduct,
 } from '../../screens/Settings/SubscriptionModal/Subscription.props'
-import { SENTRY_LOG } from '../../screens/Settings/SubscriptionModal/Subscription.constant'
+import { SENTRY_LOG } from '../../constants/sentryLog'
 
 type Props = {
   setLoading?: (v: boolean) => void

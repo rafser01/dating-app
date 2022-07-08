@@ -46,7 +46,7 @@ import { useSelector } from 'react-redux'
 import { updateReceipt } from './Subscription.api'
 import { FlatList } from 'react-native-gesture-handler'
 import { Url } from '../../../constants'
-import { SENTRY_LOG } from './Subscription.constant'
+import { SENTRY_LOG } from '../../../constants/sentryLog'
 
 let currentSlideIndex = 0
 let timeOutId: undefined | ReturnType<typeof setInterval>

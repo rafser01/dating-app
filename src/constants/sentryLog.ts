@@ -3,4 +3,5 @@ export const SENTRY_LOG = {
   purchase_error: 'purchase_error',
   restore_purchase_error: 'restore_purchase_error',
   REFRESH_TOKEN_ERROR: 'REFRESH_TOKEN_ERROR',
+  SENDBIRD: 'SENDBIRD',
 }

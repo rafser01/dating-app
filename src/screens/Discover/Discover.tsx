@@ -147,7 +147,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     if (conversations) {
       setConversations(conversations)
     }
-  }, [conversations?.sb_app_id])
+  }, [conversations?.data])
 
   useOnceCall(async () => {
     if (openEmailSettings) {
@@ -465,6 +465,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   const isNotificationVisible = () => {
+    if (!user) return false
     const {
       subscription,
       push_enabled_likes_refresh,

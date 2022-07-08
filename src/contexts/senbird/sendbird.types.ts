@@ -19,6 +19,8 @@ export type SendBirdContextType = {
   clearSendbirdContext: () => void
   setUser: (v: TUser) => void
   setConversations: (value: TConversationResponse) => void
+  conversations: object | null
+  fetchChannels: () => void
 }
 
 export type SendBirdProviderProps = {
