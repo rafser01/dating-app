@@ -27,9 +27,10 @@ import { SendbirdProvider } from './src/contexts/senbird'
 import { RouteProvider } from './src/contexts/route'
 import store from './src/store'
 import { queryClient, setup } from './src/utils'
+import { initializeSendbird } from './src/utils/initSendBird'
 
 setup()
-
+export const sendbird = initializeSendbird()
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
   PRIMARY_NAVIGATOR: undefined
