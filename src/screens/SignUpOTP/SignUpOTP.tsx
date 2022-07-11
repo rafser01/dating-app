@@ -111,8 +111,9 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           }
           if (response.subscription) {
             userProperties['is_subscriber'] = true
-            userProperties['$productId'] = response.subscription?.product_id
-            userProperties['$price'] = response?.subscription?.price
+            userProperties['subscription_product_id'] =
+              response.subscription?.product_id
+            userProperties['subscription_price'] = response?.subscription?.price
             userProperties['subscription_duration'] =
               response?.subscription?.duration
           }
