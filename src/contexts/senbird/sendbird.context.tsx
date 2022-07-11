@@ -63,7 +63,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   useEffect(() => {
     if (!sendbird) {
       console.warn('No sendbird')
-
       return
     }
 
@@ -76,6 +75,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     if (!user?.id || !sendbird) {
       return
     }
+
     if (
       !isConnected &&
       conversations?.sb_user_access_token &&
@@ -87,12 +87,12 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   }, [user?.id, conversations?.sb_user_access_token])
 
   const fetchMessages = async (channel: SendBird.GroupChannel) => {
+    console.log({ method: 'fetchMessages()', channel })
     try {
       if (!channel) {
         return
       }
 
-      await channel.markAsRead()
       // messages
       const listQuery = channel.createPreviousMessageListQuery()
       listQuery.limit = 30
@@ -227,6 +227,17 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     }
   }
 
+  /**
+   * Marks a channel as read with Sendbird. Should only be called when
+   * user views a chat.
+   * @param channel
+   * @returns
+   */
+  const markAsRead = async (channel: SendBird.GroupChannel) =>
+    await channel.markAsRead(() => {
+      queryClient.invalidateQueries(['Counters'])
+    })
+
   const sendMessage = useCallback(
     async ({
       channelUrl,
@@ -349,9 +360,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       )
 
       await collection.appendMessage(pendingMessage)
-      await channel.markAsRead(() => {
-        queryClient.invalidateQueries(['Counters'])
-      })
     },
     [channels, collections]
   )
@@ -370,6 +378,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         sendMessage,
         fetchChannels,
         fetchMessages,
+        markAsRead,
         clearSendbirdContext,
         setUser,
         setConversations,
