@@ -33,6 +33,35 @@
           ]
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:937468661481:android:0b32a971865feeb8bc6a78",
+        "android_client_info": {
+          "package_name": "com.bauhauslabs.koin.staging"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "937468661481-jhq0oodbt8hdeih9d1mc1hlcqtavdscn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDtENXyrldCqwwuc1qRv6ZV7RzZtL1Etqg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "937468661481-jhq0oodbt8hdeih9d1mc1hlcqtavdscn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"

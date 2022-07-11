@@ -11,6 +11,7 @@ import {
 } from './ProfileAboutCard.styles'
 
 import AboutIcon from '../../assets/icons/about-icon.png'
+import { theme } from '../../theme'
 
 function ProfileAboutCard({ about, title }: ProfileAboutCardProps) {
   return (
@@ -18,7 +19,7 @@ function ProfileAboutCard({ about, title }: ProfileAboutCardProps) {
       style={
         Platform.OS === 'ios'
           ? {
-              shadowColor: '#000',
+              shadowColor: theme.colors.black,
               shadowRadius: 2,
               shadowOffset: { width: 0, height: 2 },
               shadowOpacity: 0.16,

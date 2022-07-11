@@ -1,3 +1,4 @@
+import { theme } from './../../../../theme/index'
 import { StyleSheet } from 'react-native'
 
 import { SCREEN_WIDTH } from '../../../../constants/layout'
@@ -11,7 +12,7 @@ export const dislikeStyles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     position: 'absolute',
-    backgroundColor: 'white',
+    backgroundColor: theme.colors.white,
   },
   iconAnimate: {
     height: scale(100),

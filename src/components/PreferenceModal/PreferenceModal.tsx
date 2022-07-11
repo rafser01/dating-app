@@ -201,7 +201,8 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
         </ModalPreferenceHeader>
         <Divider />
 
-        <ModalPreferenceContainerSubtitle style={{ backgroundColor: 'white' }}>
+        <ModalPreferenceContainerSubtitle
+          style={{ backgroundColor: theme.colors.white }}>
           <Text
             size={16}
             color="gray"
@@ -218,7 +219,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
               values={[multiSliderValue[0], multiSliderValue[1]]}
               markerStyle={{
                 backgroundColor: theme.colors.primary,
-                borderColor: 'transparent',
+                borderColor: theme.colors.transparent,
               }}
               onValuesChange={(values: number[]) => {
                 setModalChange(true)
@@ -242,7 +243,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 flexDirection: 'row',
                 justifyContent: 'space-between',
                 width: '100%',
-                backgroundColor: 'white',
+                backgroundColor: theme.colors.white,
                 alignItems: 'center',
               }}>
               <Text size={14} style={{ textAlign: 'left' }}>
@@ -295,7 +296,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 flexDirection: 'row',
                 justifyContent: 'space-between',
                 width: '100%',
-                backgroundColor: 'white',
+                backgroundColor: theme.colors.white,
                 alignItems: 'center',
               }}>
               <Text size={14} style={{ textAlign: 'left' }}>

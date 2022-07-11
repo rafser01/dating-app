@@ -16,6 +16,7 @@ import { AMPLITUDE_PICK_NOTIFICATION_PREFERENCE } from '../../constants/amplitud
 import DisableNotificationsModal from '../../components/DisableNotificationsModal'
 import { testAutomationIds } from '../../constants/testConfig'
 import { Color } from '../../theme/color'
+import { theme } from '../../theme'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
@@ -90,14 +91,19 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
             testID={testAutomationIds.testEnableNotification}
             style={{
               backgroundColor:
-                isEnabled === null || !isEnabled ? '#f6f6f6' : Color.PURPLE,
+                isEnabled === null || !isEnabled
+                  ? theme.colors.white4
+                  : Color.PURPLE,
             }}
             onPress={() => {
               setIsEnabled(true)
             }}>
             <SignUpNotificationText
               style={{
-                color: isEnabled === null || !isEnabled ? 'black' : 'white',
+                color:
+                  isEnabled === null || !isEnabled
+                    ? theme.colors.black
+                    : theme.colors.white,
               }}>
               Enable notifications
             </SignUpNotificationText>
@@ -106,14 +112,19 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
             testID={testAutomationIds.testDisableNotification}
             style={{
               backgroundColor:
-                isEnabled === null || isEnabled ? '#f6f6f6' : Color.PURPLE,
+                isEnabled === null || isEnabled
+                  ? theme.colors.white4
+                  : Color.PURPLE,
             }}
             onPress={() => {
               setShowConfirmModal(true)
             }}>
             <SignUpNotificationText
               style={{
-                color: isEnabled === null || isEnabled ? 'black' : 'white',
+                color:
+                  isEnabled === null || isEnabled
+                    ? theme.colors.black
+                    : theme.colors.white,
               }}>
               Disable notifications
             </SignUpNotificationText>

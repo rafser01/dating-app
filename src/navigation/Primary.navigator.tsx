@@ -21,6 +21,7 @@ import { TCounters } from '../fetchers/users.types'
 import { getCounters } from '../fetchers/users'
 import { isIOS } from '../utils/helper'
 import { Color } from '../theme/color'
+import { theme } from '../theme'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -110,7 +111,7 @@ export const PrimaryNavigator = () => {
     <Tab.Navigator
       initialRouteName="HOME_NAVIGATOR"
       sceneContainerStyle={{
-        backgroundColor: 'white',
+        backgroundColor: theme.colors.white,
       }}
       screenOptions={{
         headerShown: false,

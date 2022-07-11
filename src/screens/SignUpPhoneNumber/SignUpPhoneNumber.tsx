@@ -22,6 +22,7 @@ import { SCREEN_HEIGHT } from '../../constants/layout'
 import ErrorModal from '../../components/ErroModal'
 import { AMPLITUDE_FILL_PHONE_NUMBER } from '../../constants/amplitude'
 import { testAutomationIds } from '../../constants/testConfig'
+import { theme } from '../../theme'
 const SignUpPhoneNumberScreen = ({
   navigation,
   route,
@@ -106,7 +107,7 @@ const SignUpPhoneNumberScreen = ({
           width: 10,
           height: 10,
           borderRadius: 10,
-          backgroundColor: transit ? '#000' : '#DFDDDF',
+          backgroundColor: transit ? theme.colors.black : theme.colors.bonjour,
           position: 'absolute',
           marginTop:
             Platform.OS === 'ios'

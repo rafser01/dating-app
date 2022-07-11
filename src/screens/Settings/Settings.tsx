@@ -27,7 +27,7 @@ import SettingsMode from './components/SettingsMode'
 import { SettingsProps } from '.'
 import WebViewModal from '../../components/WebViewModal'
 import { Url } from '../../constants/urls'
-import { typography } from '../../theme'
+import { theme, typography } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
 import app from '../../../app.json'
 
@@ -42,7 +42,7 @@ import { Color } from '../../theme/color'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 import useSubscription from '../../hooks/use-subscription'
-import { env } from '../../config/env'
+import Config from 'react-native-config'
 
 const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
@@ -78,7 +78,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
                 url={user?.avatar_url}
                 style={{
                   borderWidth: 5,
-                  borderColor: 'white',
+                  borderColor: theme.colors.white,
                   width: 170,
                   height: 170,
                   borderRadius: 85,
@@ -86,7 +86,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
                 }}
                 loaderStyle={{
                   marginLeft: 80,
-                  color: 'white',
+                  color: theme.colors.white,
                 }}
               />
             )}
@@ -133,7 +133,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             <Text
               size={18}
               style={{
-                color: '#ababab',
+                color: theme.colors.silverChalice,
                 fontWeight: 'bold',
                 fontFamily: `${typography.nats}`,
               }}>
@@ -146,7 +146,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
               style={{
                 width: 16,
                 height: 16,
-                tintColor: '#ababab',
+                tintColor: theme.colors.silverChalice,
               }}
             />
           </View>
@@ -191,7 +191,7 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
             <Text
               size={18}
               style={{
-                color: '#ababab',
+                color: theme.colors.silverChalice,
                 fontWeight: 'bold',
                 fontFamily: `${typography.nats}`,
               }}>
@@ -202,15 +202,14 @@ const SettingsScreen = ({ navigation }: SettingsProps) => {
               style={{
                 width: 16,
                 height: 16,
-                tintColor: '#ababab',
+                tintColor: theme.colors.silverChalice,
               }}
             />
           </View>
         </SettingsContainerItem>
         <SettingsContainerItem>
           <VersionText>
-            Version:{' '}
-            {`${version} ${env.IS_PRODUCTION ? 'Production' : 'Staging'}`}
+            {`Version: ${version} ${Config.TARGET_NAME}`}
           </VersionText>
         </SettingsContainerItem>
 

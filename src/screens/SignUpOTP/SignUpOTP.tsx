@@ -24,7 +24,7 @@ import { SCREEN_HEIGHT } from '../../constants/layout'
 import Text from '../../components/Text'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import { palette } from '../../theme'
+import { palette, theme } from '../../theme'
 import ShieldIcon from '../../assets/icons/ShieldIcon.png'
 import messageHandler from '../../utils/message-handler'
 
@@ -36,7 +36,6 @@ import {
 } from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { testAutomationIds } from '../../constants/testConfig'
-import { PACKAGE_DATA } from '../../constants/subscription'
 
 const CELL_COUNT = 6
 
@@ -113,16 +112,9 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           if (response.subscription) {
             userProperties['is_subscriber'] = true
             userProperties['$productId'] = response.subscription?.product_id
-            userProperties['$price'] = PACKAGE_DATA.filter(
-              (item) =>
-                item.platform == Platform.OS &&
-                item.product_id == response.subscription?.product_id
-            )[0].price
-            userProperties['subscription_duration'] = PACKAGE_DATA.filter(
-              (item) =>
-                item.platform == Platform.OS &&
-                item.product_id == response.subscription?.product_id
-            )[0].duration
+            userProperties['$price'] = response?.subscription?.price
+            userProperties['subscription_duration'] =
+              response?.subscription?.duration
           }
           Amplitude.setUserPropertiesAsync(userProperties)
           Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LOGIN, {
@@ -252,7 +244,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           width: 8,
           height: 8,
           borderRadius: 8,
-          backgroundColor: '#000',
+          backgroundColor: theme.colors.black,
           position: 'absolute',
           marginTop:
             Platform.OS === 'ios'
@@ -272,7 +264,7 @@ const styles = StyleSheet.create({
     fontSize: 40,
     width: 45,
     height: 45,
-    borderBottomColor: 'black',
+    borderBottomColor: theme.colors.black,
     borderBottomWidth: 1,
     paddingBottom: 10,
   },

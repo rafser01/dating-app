@@ -1,6 +1,7 @@
 import React from 'react'
 import { View, Platform } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { theme } from '../../theme'
 import { Color } from '../../theme/color'
 
 type ProgressType = {
@@ -12,7 +13,7 @@ const ProgressBar = ({ progress }: ProgressType) => {
       style={{
         width: SCREEN_WIDTH,
         height: 5,
-        backgroundColor: '#ddd',
+        backgroundColor: theme.colors.white2,
         position: 'absolute',
         top:
           Platform.OS === 'ios' ? SCREEN_HEIGHT * 0.12 : SCREEN_HEIGHT * 0.09,

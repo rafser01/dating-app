@@ -17,7 +17,6 @@ const ChatScreen = ({ route }: any) => {
   const { user } = useSelector((state: RootState) => state.auth)
   const { conversations } = useSelector((state: RootState) => state.matches)
   const conversation: TConversation = route.params.conversation
-
   const { messages, fetchMessages, channels, setUser, setConversations } =
     useSendbirdContext()
   const [previousMessages, setPreviousMessages] = useState<IMessage[]>([])
@@ -32,7 +31,6 @@ const ChatScreen = ({ route }: any) => {
   }, [conversation?.channel_url, conversation])
 
   useEffect(() => {
-    dispatch(getConversationsThunk())
     if (user) {
       setUser(user)
     }
@@ -42,6 +40,7 @@ const ChatScreen = ({ route }: any) => {
   }, [user?.id, conversations])
 
   useEffect(() => {
+    dispatch(getConversationsThunk())
     if (messages && conversation.channel_url) {
       setPreviousMessages(formatMessages(messages[conversation.channel_url]))
     }

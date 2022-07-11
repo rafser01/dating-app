@@ -4,6 +4,7 @@ import { Color } from '../../../../theme/color'
 import { scale } from '../../../../utils/media'
 import { Text } from '../../../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../../constants/layout'
+import { theme } from '../../../../theme'
 
 export const SurveyHeader = styled.View`
   background-color: ${Color.PURPLE};
@@ -29,7 +30,7 @@ export const styles = StyleSheet.create({
   surveyElementInput: {
     paddingTop: 20,
     paddingHorizontal: 10,
-    borderColor: '#717171',
+    borderColor: theme.colors.grey,
     borderWidth: 1,
     borderRadius: 10,
     minHeight: 100,

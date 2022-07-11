@@ -12,6 +12,7 @@ import {
 import RemoveAccount from '../../assets/images/delete-account-image.png'
 import Button from '../Button'
 import { TouchableOpacity, Text } from 'react-native'
+import { theme } from '../../theme'
 
 const DeleteAccountModal = ({
   visible,
@@ -23,7 +24,7 @@ const DeleteAccountModal = ({
       visible={visible}
       onDismiss={() => onCloseModal()}
       contentContainerStyle={{
-        shadowColor: 'transparent',
+        shadowColor: theme.colors.transparent,
       }}>
       <DeleteAccountImageContainer>
         <DeleteAccountImage source={RemoveAccount} />

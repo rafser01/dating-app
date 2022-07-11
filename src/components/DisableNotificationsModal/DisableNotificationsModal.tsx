@@ -12,6 +12,7 @@ import {
 import DisableNotifications from '../../assets/images/disable-notifications-image.png'
 import Button from '../Button'
 import { TouchableOpacity, Text } from 'react-native'
+import { theme } from '../../theme'
 
 const DisableNotificationsModal = ({
   visible,
@@ -24,7 +25,7 @@ const DisableNotificationsModal = ({
       visible={visible}
       onDismiss={() => onClose(false)}
       contentContainerStyle={{
-        shadowColor: 'transparent',
+        shadowColor: theme.colors.transparent,
       }}>
       <DisableNotificationsImageContainer>
         <DisableNotificationsImage source={DisableNotifications} />

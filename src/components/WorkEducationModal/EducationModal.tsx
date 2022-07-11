@@ -143,7 +143,7 @@ const EducationModal = () => {
           </TouchableOpacity>
           <Text
             style={{
-              color: 'black',
+              color: theme.colors.black,
               fontWeight: 'bold',
               fontSize: 16,
               alignSelf: 'center',
@@ -163,7 +163,9 @@ const EducationModal = () => {
             <Text
               style={{
                 color:
-                  !institution || !gradYear ? theme.colors.disabled : 'black',
+                  !institution || !gradYear
+                    ? theme.colors.disabled
+                    : theme.colors.black,
                 fontWeight: 'bold',
                 fontSize: 16,
               }}>
@@ -174,7 +176,7 @@ const EducationModal = () => {
         <View
           style={{
             flex: 1,
-            backgroundColor: '#f6f6f6',
+            backgroundColor: theme.colors.white4,
             justifyContent: 'space-between',
             alignItems: 'center',
           }}>
@@ -186,7 +188,7 @@ const EducationModal = () => {
                 onChangeText={setInstitution}
                 style={{
                   fontSize: 16,
-                  color: 'black',
+                  color: theme.colors.black,
                 }}
               />
             </View>
@@ -196,14 +198,14 @@ const EducationModal = () => {
                 height: 40,
                 width: SCREEN_WIDTH * 0.9,
                 marginHorizontal: SCREEN_WIDTH * 0.05,
-                backgroundColor: 'white',
+                backgroundColor: theme.colors.white,
                 paddingVertical: 10,
                 paddingHorizontal: 20,
                 borderRadius: 20,
               }}>
               <Text
                 style={{
-                  color: !gradYear ? theme.colors.disabled : 'black',
+                  color: !gradYear ? theme.colors.disabled : theme.colors.black,
                   fontSize: 16,
                 }}>
                 {gradYear || 'Graduation year'}
@@ -214,7 +216,7 @@ const EducationModal = () => {
           {showPicker && (
             <View
               style={{
-                backgroundColor: 'white',
+                backgroundColor: theme.colors.white,
                 width: SCREEN_WIDTH,
                 height: SCREEN_HEIGHT * 0.3,
                 justifyContent: 'center',

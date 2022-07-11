@@ -5,6 +5,7 @@ import { TutorialModalProps } from './TutorialModal.props'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import styled from 'styled-components/native'
 import { Color } from '../../theme/color'
+import { theme } from '../../theme'
 
 export const MessageListBubbleLeftTriangle = styled.View`
   position: absolute;
@@ -56,7 +57,7 @@ const TutorialModal = ({
               bottom: 0,
               alignItems: 'center',
               justifyContent: 'center',
-              backgroundColor: 'black',
+              backgroundColor: theme.colors.black,
               height: SCREEN_HEIGHT,
               width: SCREEN_WIDTH,
               paddingLeft: 10,
@@ -69,7 +70,7 @@ const TutorialModal = ({
               alignSelf: 'center',
               alignItems: 'center',
               justifyContent: 'space-around',
-              backgroundColor: 'white',
+              backgroundColor: theme.colors.white,
               height: SCREEN_HEIGHT / 3,
               width: islikedPage ? SCREEN_WIDTH * 0.8 : SCREEN_WIDTH * 0.77,
               paddingHorizontal: 20,
@@ -95,7 +96,7 @@ const TutorialModal = ({
               style={{
                 width: '100%',
                 height: SCREEN_HEIGHT * 0.001,
-                backgroundColor: '#e5e5e5',
+                backgroundColor: theme.colors.white3,
               }}></View>
             <TouchableOpacity
               onPress={onOk}

@@ -108,7 +108,7 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
             <SettingsModeIcon
               source={ArrowLeftIcon}
               style={{
-                tintColor: '#ababab',
+                tintColor: theme.colors.silverChalice,
               }}
             />
             <Text align="center" color="bold" font="system" size={22}>
@@ -126,11 +126,12 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
           }}>
           <View>
             <Text
-              size={30}
+              size={20}
               align="center"
               color="primary"
               weight="bold"
-              style={{ marginTop: 20 }}>
+              style={{ marginTop: 20 }}
+              numberOfLines={2}>
               What kind of connection are you looking for ?
             </Text>
 

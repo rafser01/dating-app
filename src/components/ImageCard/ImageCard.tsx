@@ -122,7 +122,7 @@ const ImageCard = ({
           />
           <ImageCardRemoveIcon
             style={{
-              shadowColor: '#000',
+              shadowColor: theme.colors.black,
               shadowOffset: {
                 width: 0,
                 height: 1,
@@ -146,7 +146,7 @@ const ImageCard = ({
                 size={16}
                 style={{ margin: 0 }}
               />
-              <Text size={13} color="white">
+              <Text size={13} color={theme.colors.white}>
                 Prompt
               </Text>
             </ImageCardPrompt>

@@ -18,6 +18,7 @@ import {
 import countdownImage from '../../assets/images/countdown.png'
 import messageHandler from '../../utils/message-handler'
 import { Color } from '../../theme/color'
+import { theme } from '../../theme'
 
 const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
   const [locationUsers, setLocationUsers] = useState(0)
@@ -93,15 +94,18 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
         <SignUpWaitListButton
           style={{ backgroundColor: Color.PURPLE, marginTop: 10 }}
           onPress={handleShareApp}>
-          <SignUpNotificationText style={{ color: 'white' }}>
+          <SignUpNotificationText style={{ color: theme.colors.white }}>
             Let&apos;s get there
           </SignUpNotificationText>
         </SignUpWaitListButton>
         <SignUpWaitListButton
-          style={{ backgroundColor: 'white' }}
+          style={{ backgroundColor: theme.colors.white }}
           onPress={handleNotification}>
           <SignUpNotificationText
-            style={{ color: 'gray', textDecorationLine: 'underline' }}>
+            style={{
+              color: theme.colors.grey3,
+              textDecorationLine: 'underline',
+            }}>
             Tap here to get notified when we launch
           </SignUpNotificationText>
         </SignUpWaitListButton>

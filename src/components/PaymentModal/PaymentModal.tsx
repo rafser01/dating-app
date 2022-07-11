@@ -9,7 +9,7 @@ export default function CheckoutScreen() {
   const [loading, setLoading] = useState(false)
 
   const fetchPaymentSheetParams = async () => {
-    const response = await fetch(`${process.env.API_URL}/checkout`, {
+    const response = await fetch(`${process.Config.API_URL}/checkout`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

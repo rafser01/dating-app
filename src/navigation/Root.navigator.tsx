@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
   NavigationContainer,
   NavigationContainerRef,
@@ -16,7 +16,7 @@ import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { useRouteContext } from '../contexts/route'
-import { setLoggedIn, setToken, setUser } from '../store/user'
+import { setForceSignin, setToken, setUser } from '../store/user'
 import { AppDispatch, RootState } from '../store'
 import { registerForPushNotificationsAsync } from '../utils/push-notifications'
 import {
@@ -38,11 +38,13 @@ const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
   const [accessToken, setAccessToken] = useState<string | null>(null)
-  const { user, setPushToken } = useAuthContext()
+  const { user, setPushToken, isUserDataLoading } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
-  const { navigate, getState } = useNavigation()
+  const { navigate } = useNavigation()
   const dispatch = useDispatch<AppDispatch>()
-  const { isLoggedIn } = useSelector((state: RootState) => state.auth)
+  const { isLoggedIn, isRefreshTokenLoading, isForceSignIn } = useSelector(
+    (state: RootState) => state.auth
+  )
   const { conversations } = useSelector((state: RootState) => state.matches)
   const notificationListener = useRef<unknown>()
   const responseListener = useRef<unknown>()
@@ -86,22 +88,8 @@ const RootStack = () => {
 
   useEffect(() => {
     if (!user) return
-    if (user?.profile_completed) {
-      dispatch(setLoggedIn(true))
-    } else {
-      dispatch(setLoggedIn(false))
-    }
     dispatch(setUser(user))
     setContextUser(user)
-  }, [user])
-
-  useMemo(() => {
-    if (user && user?.profile_completed) {
-      dispatch(setLoggedIn(true))
-    } else {
-      dispatch(setLoggedIn(false))
-    }
-    dispatch(setUser(user))
   }, [user])
 
   useEffect(() => {
@@ -152,15 +140,6 @@ const RootStack = () => {
     }
   }, [])
 
-  useMemo(() => {
-    if (user && user?.profile_completed) {
-      dispatch(setLoggedIn(true))
-    } else {
-      dispatch(setLoggedIn(false))
-    }
-    dispatch(setUser(user))
-  }, [user])
-
   useEffect(() => {
     const setTokenLocal = async () => {
       const token = await storage.getString('TOKEN')
@@ -190,21 +169,27 @@ const RootStack = () => {
     }
   }, [isLoggedIn])
 
-  useMemo(() => {
-    if (isLoggedIn) {
-      navigate(
-        'PRIMARY_NAVIGATOR' as never,
-        { screen: 'HOME_NAVIGATOR' } as never
-      )
-    } else {
-      if (getState()) {
+  useEffect(() => {
+    if (isLoggedIn != null && !isUserDataLoading && !isRefreshTokenLoading) {
+      if (isLoggedIn) {
+        navigate(
+          'PRIMARY_NAVIGATOR' as never,
+          { screen: 'HOME_NAVIGATOR' } as never
+        )
+      } else if (isLoggedIn == false) {
         navigate(
           'AUTH_NAVIGATOR' as never,
           { screen: 'LANDING_SCREEN' } as never
         )
       }
     }
-  }, [isLoggedIn])
+  }, [isLoggedIn, isUserDataLoading, isRefreshTokenLoading])
+  useEffect(() => {
+    if (isForceSignIn) {
+      dispatch(setForceSignin(false))
+      navigate('AUTH_NAVIGATOR' as never, { screen: 'LANDING_SCREEN' } as never)
+    }
+  }, [isForceSignIn])
 
   return (
     <Stack.Navigator

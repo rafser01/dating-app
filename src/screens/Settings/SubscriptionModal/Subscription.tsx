@@ -7,10 +7,7 @@ import { useMutation } from 'react-query'
 import * as Sentry from '@sentry/react-native'
 import * as Amplitude from 'expo-analytics-amplitude'
 
-import {
-  PACKAGE_DATA,
-  SUBSCRIPTION_CAROUSEL_DATA,
-} from '../../../constants/subscription'
+import { SUBSCRIPTION_CAROUSEL_DATA } from '../../../constants/subscription'
 
 import {
   ReceiptPostRequest,
@@ -50,11 +47,11 @@ import { useSelector } from 'react-redux'
 import { updateReceipt } from './Subscription.api'
 import { FlatList } from 'react-native-gesture-handler'
 import { Url } from '../../../constants'
-import { SENTRY_LOG } from './Subscription.constant'
 import { AMPLITUDE_SUBSCRIPTION } from '../../../constants/amplitude'
+import { SENTRY_LOG } from '../../../constants/sentryLog'
 
 let currentSlideIndex = 0
-let timeOutId: string | number | undefined
+let timeOutId: undefined | ReturnType<typeof setInterval>
 
 export const Subscription: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
@@ -121,16 +118,8 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   const logAmplitude = async () => {
     await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SUBSCRIPTION, {
       $productId: user?.subscription?.product_id,
-      duration: PACKAGE_DATA.filter(
-        (item) =>
-          item.platform == Platform.OS &&
-          item.product_id == user?.subscription?.product_id
-      )[0].duration,
-      $price: PACKAGE_DATA.filter(
-        (item) =>
-          item.platform == Platform.OS &&
-          item.product_id == user?.subscription?.product_id
-      )[0].price,
+      duration: user?.subscription?.duration,
+      $price: user?.subscription?.price,
     })
   }
 
