@@ -77,7 +77,6 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
         }, 2000)
       },
       onError: (e) => {
-        console.log('Error from receipt api', e)
         Sentry.captureException(
           new Error(
             JSON.stringify({

@@ -465,20 +465,22 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     setIsLike(true), handleLike()
   }
 
-  const isNotificationVisible = () => {
-    if (!user) return false
-    const {
-      subscription,
-      push_enabled_likes_refresh,
-      email_enabled_likes_refresh,
-    } = user as TUser
+  const isNotificationVisible = (): boolean | 'notify' => {
+    if (!user || !user?.subscription) return false
+
+    const { push_enabled_likes_refresh, email_enabled_likes_refresh } =
+      user as TUser
     if (
-      subscription &&
       push_enabled_likes_refresh &&
       email_enabled_likes_refresh &&
       isOutOfLikes
     ) {
       return true
+    } else if (
+      (!push_enabled_likes_refresh || !email_enabled_likes_refresh) &&
+      isOutOfLikes
+    ) {
+      return 'notify'
     } else {
       return false
     }
@@ -497,7 +499,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       <MyStatusBar
         height={isNotificationVisible() ? StatusBar.currentHeight : 0}
         backgroundColor={
-          isNotificationVisible() ? Color.PURPLE : Color.WHITE
+          isNotificationVisible() === true ? Color.PURPLE : Color.WHITE
         }></MyStatusBar>
       <HowToReachSurveyModal
         setIsThankYou={setIsThankYou}
@@ -505,7 +507,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         isVisible={isSurveyVisible}
         isThankYou={isThankYou}
       />
-      {isNotificationVisible() ? (
+      {isNotificationVisible() === true ? (
         <RefreshNotification />
       ) : (
         <DiscoverHeader
@@ -536,17 +538,19 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           />
         </UpgradeModalContainer>
       )}
-      {subscription?.is_subscribed && isOutOfLikes ? (
+      {isNotificationVisible() == 'notify' && (
         <UpgradeModalContainer>
           <UpgradePrompt
             promptText="You’re out of likes. Come back tomorrow to send more!"
             buttonText="Notify me"
             onPressUpgrade={() =>
-              setIsSubscriptionVisible(!isSubscriptionVisible)
+              navigation.navigate('USER_NAVIGATOR', {
+                to: `account_modal_${new Date().getTime()}`,
+              })
             }
           />
         </UpgradeModalContainer>
-      ) : null}
+      )}
 
       <ScrollView
         showsVerticalScrollIndicator={false}
