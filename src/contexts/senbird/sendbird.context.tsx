@@ -87,7 +87,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   }, [user?.id, conversations?.sb_user_access_token])
 
   const fetchMessages = async (channel: SendBird.GroupChannel) => {
-    console.log({ method: 'fetchMessages()', channel })
     try {
       if (!channel) {
         return
@@ -135,7 +134,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
 
       return listMessages
     } catch (error) {
-      console.log('error fetch message ', error)
+      console.error('error fetch message ', error)
       captureException(
         error as Error,
         SENTRY_LOG.SENDBIRD,
