@@ -17,8 +17,14 @@ const ChatScreen = ({ route }: any) => {
   const { user } = useSelector((state: RootState) => state.auth)
   const { conversations } = useSelector((state: RootState) => state.matches)
   const conversation: TConversation = route.params.conversation
-  const { messages, fetchMessages, channels, setUser, setConversations } =
-    useSendbirdContext()
+  const {
+    messages,
+    fetchMessages,
+    channels,
+    setUser,
+    setConversations,
+    markAsRead,
+  } = useSendbirdContext()
   const [previousMessages, setPreviousMessages] = useState<IMessage[]>([])
 
   const dispatch = useDispatch<AppDispatch>()
@@ -27,6 +33,7 @@ const ChatScreen = ({ route }: any) => {
     const channel = channels[conversation.channel_url]
     if (channel) {
       fetchMessages(channel)
+      markAsRead(channel)
     }
   }, [conversation?.channel_url, conversation])
 

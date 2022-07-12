@@ -163,3 +163,8 @@ export const AMPLITUDE_INITIATE_NEW_CONVO = 'Initiate New Conversation'
  * Survey: How did you hear about us
  */
 export const AMPLITUDE_HOW_DID_YOU_HEAR_SURVEY = 'Survey Response'
+
+/**
+ * Subscription: product id, duration and amount/price
+ */
+export const AMPLITUDE_SUBSCRIPTION = 'Subscription'

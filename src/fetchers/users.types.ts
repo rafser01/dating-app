@@ -98,6 +98,9 @@ export interface UserSubscription {
   is_subscribed: boolean
   product_id: string
   expiration_date: Date
+  duration: number
+  platform: 'ios' | 'android'
+  price: number
 }
 export type TUserUpdateRequest = Omit<
   TUser,
