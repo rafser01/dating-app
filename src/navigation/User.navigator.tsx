@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import {
   getFocusedRouteNameFromRoute,
+  ParamListBase,
   useRoute,
 } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
@@ -12,6 +13,7 @@ import SurveyScreen from '../screens/Survey'
 import { palette } from '../theme/palette'
 import TabHeader from './components/TabHeader'
 import { SettingsNavigator } from './Settings.navigator'
+import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 
 export type UserParamList = {
   SETTINGS_SCREEN: {
@@ -23,10 +25,11 @@ export type UserParamList = {
 }
 
 const Stack = createStackNavigator<UserParamList>()
-
-export function UserNavigator() {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const route = useRoute<any>()
+type Props = {
+  navigation: NativeStackNavigationProp<ParamListBase>
+}
+export function UserNavigator(props: Props) {
+  const route = useRoute()
   const { setCurrentUserRoute } = useRouteContext()
 
   useEffect(() => {
@@ -47,7 +50,9 @@ export function UserNavigator() {
       }}>
       <Stack.Screen
         name="SETTINGS_SCREEN"
-        component={SettingsScreen}
+        children={() => (
+          <SettingsScreen params={route?.params || {}} {...props} />
+        )}
         options={{ header: () => <TabHeader title="Settings" divider /> }}
       />
       <Stack.Screen
