@@ -2,7 +2,7 @@
   "scripts": {
     "adb:reverse": "~/Library/Android/sdk/platform-tools/adb reverse tcp:8081 tcp:8081",
     "android:staging": "react-native run-android --variant=stagingDebug --appIdSuffix=staging",
-    "android:production": "react-native run-android --variant=productionDebug --appIdSuffix=production",
+    "android:production": "react-native run-android --variant=productionDebug",
     "clean": "npx react-native-clean-project",
     "gem:install": "bundle install; cd ios; bundle install; cd ..; cd android; bundle install; cd ..;",
     "gradle": "cd android; ./gradlew clean; cd ..",
