@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { Animated } from 'react-native'
+import { Alert, Animated } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -32,6 +32,8 @@ import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
 import { getConversationsThunk, setLoader } from '../../store/matches'
 import { DislikeProfileAnimation } from '../Discover/components/animation/DislikeAnimation'
+import { captureException } from '../../utils/sentry'
+import { SENTRY_LOG } from '../../constants/sentryLog'
 
 const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   const { user } = route.params
@@ -114,6 +116,12 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: async (err: any) => {
+        captureException(
+          err?.response?.data?.msg ? new Error(err.response.data.msg) : err,
+          SENTRY_LOG.UPSERT_GRADE_API_ERROR,
+          ''
+        )
+        Alert.alert('Error', err?.response?.data?.msg || 'Failed to match')
         if (err.response.data?.msg === 'Out of likes') {
           await storage.setObject(IS_OUT_OF_LIKES, true)
         }

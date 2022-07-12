@@ -14,5 +14,5 @@ export const getSubscriptionPackages = async (osType: 'ios' | 'android') => {
 }
 export const updateReceipt = async (body: ReceiptPostRequest) => {
   const url = URL_SUBSCRIPTION_RECEIPT.path()
-  return axios.post(url, body)
+  return await axios.post(url, body)
 }

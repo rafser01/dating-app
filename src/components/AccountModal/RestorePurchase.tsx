@@ -56,7 +56,7 @@ export const RestorePurchase: React.FC = () => {
           )
         )
         setLoading(false)
-        Alert.alert('Receipt api error')
+        Alert.alert('Failed', e?.response?.data?.msg || 'Restore Purchase')
       },
     }
   )
