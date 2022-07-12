@@ -1,62 +1,33 @@
 {
   "project_info": {
-    "project_number": "937468661481",
-    "project_id": "gather-70fd6",
-    "storage_bucket": "gather-70fd6.appspot.com"
+    "project_number": "62939683153",
+    "project_id": "come-gather",
+    "storage_bucket": "come-gather.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:937468661481:android:0b32a971865feeb8bc6a78",
+        "mobilesdk_app_id": "1:62939683153:android:77838fa7ee490da4719b70",
         "android_client_info": {
           "package_name": "com.bauhauslabs.koin"
         }
       },
       "oauth_client": [
         {
-          "client_id": "937468661481-jhq0oodbt8hdeih9d1mc1hlcqtavdscn.apps.googleusercontent.com",
+          "client_id": "62939683153-ecm5hvg39c0jnomdp2fvj6b4jt5ttpb5.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDtENXyrldCqwwuc1qRv6ZV7RzZtL1Etqg"
+          "current_key": "AIzaSyCu_-qszYS_kqonBFHxAqQXEbnqHv9L4_o"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "937468661481-jhq0oodbt8hdeih9d1mc1hlcqtavdscn.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:937468661481:android:0b32a971865feeb8bc6a78",
-        "android_client_info": {
-          "package_name": "com.bauhauslabs.koin.staging"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "937468661481-jhq0oodbt8hdeih9d1mc1hlcqtavdscn.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDtENXyrldCqwwuc1qRv6ZV7RzZtL1Etqg"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "937468661481-jhq0oodbt8hdeih9d1mc1hlcqtavdscn.apps.googleusercontent.com",
+              "client_id": "62939683153-ecm5hvg39c0jnomdp2fvj6b4jt5ttpb5.apps.googleusercontent.com",
               "client_type": 3
             }
           ]
