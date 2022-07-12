@@ -85,7 +85,8 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           )
         )
         setLoading(false)
-        Alert.alert('Error: Subscription receipt api')
+
+        Alert.alert('Failed', e?.response?.data?.msg || 'Subscription')
       },
     }
   )
