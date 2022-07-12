@@ -20,6 +20,7 @@ import EditPenIcon from '../../assets/icons/editPen.png'
 import ProfilePromptsModal from './ProfilePromptsModal'
 import { TPrompt } from '../../fetchers/prompts.types'
 import { IS_IOS } from '../../constants/breakpoint'
+import { theme } from '../../theme'
 
 type Props = {
   visible: boolean
@@ -83,7 +84,7 @@ const ProfileAnswersModal = ({
               style={{
                 textAlign: 'center',
                 alignSelf: 'center',
-                color: 'gray',
+                color: theme.colors.grey3,
                 marginTop: 10,
               }}>
               Press the pen icon to add your prefered profile prompt

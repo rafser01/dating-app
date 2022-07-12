@@ -5,6 +5,7 @@ import { Alert, Platform, View } from 'react-native'
 import _ from 'lodash'
 import { useMutation } from 'react-query'
 import * as Sentry from '@sentry/react-native'
+import * as Amplitude from 'expo-analytics-amplitude'
 
 import { SUBSCRIPTION_CAROUSEL_DATA } from '../../../constants/subscription'
 
@@ -46,7 +47,8 @@ import { useSelector } from 'react-redux'
 import { updateReceipt } from './Subscription.api'
 import { FlatList } from 'react-native-gesture-handler'
 import { Url } from '../../../constants'
-import { SENTRY_LOG } from './Subscription.constant'
+import { AMPLITUDE_SUBSCRIPTION } from '../../../constants/amplitude'
+import { SENTRY_LOG } from '../../../constants/sentryLog'
 
 let currentSlideIndex = 0
 let timeOutId: undefined | ReturnType<typeof setInterval>
@@ -75,7 +77,6 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
         }, 2000)
       },
       onError: (e) => {
-        console.log('Error from receipt api', e)
         Sentry.captureException(
           new Error(
             JSON.stringify({
@@ -85,7 +86,8 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           )
         )
         setLoading(false)
-        Alert.alert('Error: Subscription receipt api')
+
+        Alert.alert('Failed', e?.response?.data?.msg || 'Subscription')
       },
     }
   )
@@ -104,6 +106,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       setPullUser(false)
     }
     if (user?.subscription && timeOutId && timeOutId !== -1) {
+      logAmplitude()
       setLoading(false)
       clearInterval(timeOutId)
       Alert.alert('Thank you for subscribing')
@@ -111,6 +114,14 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       close()
     }
   }, [isPullUser])
+
+  const logAmplitude = async () => {
+    await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SUBSCRIPTION, {
+      $productId: user?.subscription?.product_id,
+      duration: user?.subscription?.duration,
+      $price: user?.subscription?.price,
+    })
+  }
 
   useEffect(() => {
     let unsubscribe

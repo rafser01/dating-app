@@ -131,7 +131,7 @@ const WorkModal = () => {
           </TouchableOpacity>
           <Text
             style={{
-              color: 'black',
+              color: theme.colors.black,
               fontWeight: 'bold',
               fontSize: 16,
               alignSelf: 'center',
@@ -150,7 +150,10 @@ const WorkModal = () => {
             }}>
             <Text
               style={{
-                color: !jobTitle || !company ? theme.colors.disabled : 'black',
+                color:
+                  !jobTitle || !company
+                    ? theme.colors.disabled
+                    : theme.colors.black,
                 fontWeight: 'bold',
                 fontSize: 16,
               }}>
@@ -161,7 +164,7 @@ const WorkModal = () => {
         <View
           style={{
             flex: 1,
-            backgroundColor: '#f6f6f6',
+            backgroundColor: theme.colors.white4,
           }}>
           <TextInput
             placeholder="Your title"
@@ -172,11 +175,11 @@ const WorkModal = () => {
               height: 40,
               width: SCREEN_WIDTH * 0.9,
               marginHorizontal: SCREEN_WIDTH * 0.05,
-              backgroundColor: 'white',
+              backgroundColor: theme.colors.white,
               paddingVertical: 10,
               paddingHorizontal: 20,
               borderRadius: 20,
-              color: 'black',
+              color: theme.colors.black,
               fontSize: 16,
               marginVertical: 20,
             }}
@@ -189,11 +192,11 @@ const WorkModal = () => {
               height: 40,
               width: SCREEN_WIDTH * 0.9,
               marginHorizontal: SCREEN_WIDTH * 0.05,
-              backgroundColor: 'white',
+              backgroundColor: theme.colors.white,
               paddingVertical: 10,
               paddingHorizontal: 20,
               borderRadius: 20,
-              color: 'black',
+              color: theme.colors.black,
               fontSize: 16,
             }}
           />

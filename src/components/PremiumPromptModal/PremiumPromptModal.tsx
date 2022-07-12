@@ -11,6 +11,7 @@ import HeartIcon from '../../assets/icons/heart.png'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import XIcon from '../../assets/icons/x-icon.png'
 import { Color } from '../../theme/color'
+import { theme } from '../../theme'
 
 const PremiumPromptModal = () => {
   const navigation = useNavigation()
@@ -115,7 +116,7 @@ const PremiumPromptModal = () => {
         <TouchableOpacity
           onPress={togglePremiumModal}
           style={{
-            backgroundColor: 'white',
+            backgroundColor: theme.colors.white,
             borderRadius: 25,
             height: 50,
             width: SCREEN_WIDTH * 0.5,

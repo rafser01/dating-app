@@ -67,9 +67,11 @@ export type TUser = {
   email_enabled_new_messages?: null | boolean
   email_enabled_new_matches?: null | boolean
   email_enabled_new_likes?: null | boolean
+  email_enabled_likes_refresh?: null | boolean
   push_enabled_new_messages?: null | boolean
   push_enabled_new_matches?: null | boolean
   push_enabled_new_likes?: null | boolean
+  push_enabled_likes_refresh?: null | boolean
 
   // price plan
   premium?: null | boolean
@@ -83,7 +85,7 @@ export type TUser = {
   created_at?: Date | string
   preferences?: TUserPreference
   apple_purchase_receipt?: AppleReceipt
-  subscription: UserSubscription | null
+  subscription?: UserSubscription
 }
 
 export interface AppleReceipt {
@@ -96,6 +98,9 @@ export interface UserSubscription {
   is_subscribed: boolean
   product_id: string
   expiration_date: Date
+  duration: number
+  platform: 'ios' | 'android'
+  price: number
 }
 export type TUserUpdateRequest = Omit<
   TUser,

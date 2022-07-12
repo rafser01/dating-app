@@ -17,11 +17,16 @@ import { SignUpBirthdayButton } from './SignUpBirthday.styled'
 import ProgressBar from '../../components/ProgressBar'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { AMPLITUDE_FILL_DATE_OF_BIRTH } from '../../constants/amplitude'
+import { subtractYears } from '../../utils/helper'
+import { DEFAULT_AGE } from '../../constants/appConstants'
+import { theme } from '../../theme'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(true)
-  const [birthdate, setBirthdate] = useState(new Date())
-  const [age, setAge] = useState(0)
+  const [birthdate, setBirthdate] = useState(
+    subtractYears(DEFAULT_AGE, new Date())
+  )
+  const [age, setAge] = useState(DEFAULT_AGE)
   const [progress, setProgress] = useState(1)
   const [valid, setValid] = useState<boolean>(true)
 
@@ -106,7 +111,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
                 style={{
                   width: SCREEN_WIDTH * 0.8,
                   height: 2,
-                  backgroundColor: '#dfdfdf',
+                  backgroundColor: theme.colors.altoWhite,
                   marginVertical: SCREEN_HEIGHT * 0.04,
                 }}></View>
               <Text
@@ -122,10 +127,10 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
                   fontWeight: 'normal',
                   fontSize: 18,
                   alignSelf: 'center',
-                  color: '#999',
+                  color: theme.colors.grey4,
                   marginTop: 10,
                 }}>
-                This can&apos;t be changed later
+                {`This can't be changed later`}
               </Text>
             </View>
           </>
@@ -180,7 +185,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
                 style={{
                   width: SCREEN_WIDTH * 0.8,
                   height: 2,
-                  backgroundColor: '#dfdfdf',
+                  backgroundColor: theme.colors.altoWhite,
                   marginVertical: SCREEN_HEIGHT * 0.04,
                 }}></View>
               <Text
@@ -196,10 +201,10 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
                   fontWeight: 'normal',
                   fontSize: 18,
                   alignSelf: 'center',
-                  color: '#999',
+                  color: theme.colors.grey4,
                   marginTop: 10,
                 }}>
-                This can&apos;t be changed later
+                {`This can't be changed later`}
               </Text>
             </View>
           </View>

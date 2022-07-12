@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
 import { View } from 'react-native'
-import { useQueryClient } from 'react-query'
 
 import {
   ChatItemContainer,
@@ -16,28 +15,15 @@ import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 
 const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
-  const queryClient = useQueryClient()
   const { user } = useSelector((state: RootState) => state.auth)
   const { conversations } = useSelector((state: RootState) => state.matches)
-  const { channels, setUser, setConversations } = useSendbirdContext()
+  const { setUser, setConversations } = useSendbirdContext()
   const currentConversation = conversation
   const lastMessage = currentConversation.last_message
-  const conversationUser = currentConversation.members.find(
+  const otherUser = currentConversation.members.find(
     (member) => member.user_id !== authUser.id
   )
-  const isDeleted = !conversationUser
-
-  const handleSelected = async () => {
-    onSelected()
-
-    const channel_url = currentConversation.channel_url
-    const channel = channel_url && channels[channel_url]
-    if (channel) {
-      await channel.markAsRead(() => {
-        queryClient.invalidateQueries(['Counters'])
-      })
-    }
-  }
+  const isDeleted = !otherUser
 
   useEffect(() => {
     if (user) {
@@ -50,13 +36,11 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
 
   return (
     <View>
-      <ChatItemContainer onPress={handleSelected}>
-        {conversationUser && (
-          <ChatItemAvatar conversationsUser={conversationUser} />
-        )}
+      <ChatItemContainer onPress={onSelected}>
+        {otherUser && <ChatItemAvatar conversationsUser={otherUser} />}
         <ChatItemTextContainer>
           <ChatItemTitle read={currentConversation.unread_message_count === 0}>
-            {isDeleted ? 'Deleted User' : conversationUser?.nickname}
+            {isDeleted ? 'Deleted User' : otherUser?.nickname}
           </ChatItemTitle>
           {lastMessage && (
             <ChatItemMessage

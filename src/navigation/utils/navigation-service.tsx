@@ -4,6 +4,7 @@ import {
   NavigationState,
   NavigationContainerRef,
 } from '@react-navigation/native'
+import { exitRoutes } from '../constants/index'
 
 type RootNavigationNames = 'navigate' | 'goBack' | 'resetRoot' | 'getRootState'
 
@@ -38,3 +39,5 @@ export const setRootNavigation = (
     }
   }
 }
+
+export const canExit = (routeName: string) => exitRoutes.includes(routeName)

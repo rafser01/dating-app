@@ -16,7 +16,11 @@ export async function registerForPushNotificationsAsync() {
       console.warn('Failed to get push token for push notification!')
       return
     }
-    token = (await Notifications.getExpoPushTokenAsync()).data
+    token = (
+      await Notifications.getExpoPushTokenAsync({
+        experienceId: '@comegather/gather',
+      })
+    ).data
   } else {
     console.warn('Must use physical device for Push Notifications')
   }
@@ -56,3 +60,12 @@ export async function sendPushNotification(
     }),
   })
 }
+
+export const setNotificationHandler = () =>
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldShowAlert: true,
+      shouldPlaySound: false,
+      shouldSetBadge: false,
+    }),
+  })

@@ -11,25 +11,27 @@ import {
   AccountModalSubHeader,
   ActivityIndicator,
   MembershipDetailText,
-  MembershipWrapper,
   styles,
 } from './AccountModal.styled'
 import useSubscription from '../../hooks/use-subscription'
 import { useMutation } from 'react-query'
 import { updateReceipt } from '../../screens/Settings/SubscriptionModal/Subscription.api'
 import { ReceiptPostRequest } from '../../screens/Settings/SubscriptionModal/Subscription.props'
-import { SENTRY_LOG } from '../../screens/Settings/SubscriptionModal/Subscription.constant'
+import { SENTRY_LOG } from '../../constants/sentryLog'
 import { getMe } from '../../fetchers/users'
 import { Color } from '../../theme/color'
 import { useDispatch } from 'react-redux'
 import { AppDispatch } from '../../store'
 import { getUserThunk, setUser } from '../../store/user'
+import { TouchableOpacity } from 'react-native-gesture-handler'
 
 let timeOutId: undefined | ReturnType<typeof setInterval>
+
 export const RestorePurchase: React.FC = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
   const { rniapInitialized } = useSubscription({})
   const dispatch = useDispatch<AppDispatch>()
+
   const { mutate: mutateReceipt } = useMutation(
     (body: ReceiptPostRequest) => updateReceipt(body),
     {
@@ -54,49 +56,51 @@ export const RestorePurchase: React.FC = () => {
           )
         )
         setLoading(false)
-        Alert.alert('Receipt api error')
+        Alert.alert('Failed', e?.response?.data?.msg || 'Restore Purchase')
       },
     }
   )
+
   return (
-    <MembershipWrapper
-      onPress={async () => {
-        setLoading(true)
-        if (rniapInitialized) {
-          try {
-            const availablePurchases = await getAvailablePurchases()
-            const sortedAvailablePurchases = availablePurchases.sort(
-              (a, b) => b.transactionDate - a.transactionDate
-            )
-            if (sortedAvailablePurchases.length) {
-              mutateReceipt({
-                receipt:
-                  typeof sortedAvailablePurchases[0] == 'object'
-                    ? JSON.stringify(sortedAvailablePurchases[0])
-                    : sortedAvailablePurchases[0],
-                platform: Platform.OS as 'ios' | 'android',
-              })
-            } else {
-              setLoading(false)
-              Alert.alert(
-                'Restore Purchase',
-                "We couldn't find any previous purchases for you."
-              )
-            }
-          } catch (error) {
-            setLoading(false)
-            Alert.alert('Error', error?.message)
-          }
-        } else {
-          setLoading(false)
-        }
-      }}>
+    <>
       <AccountModalSubHeader>Membership</AccountModalSubHeader>
       <Divider />
       {isLoading ? (
         <ActivityIndicator color={Color.PURPLE} size={'small'} />
       ) : (
-        <View style={styles.membershipBlockContainer}>
+        <TouchableOpacity
+          style={styles.membershipBlockContainer}
+          onPress={async () => {
+            setLoading(true)
+            if (rniapInitialized) {
+              try {
+                const availablePurchases = await getAvailablePurchases()
+                const sortedAvailablePurchases = availablePurchases.sort(
+                  (a, b) => b.transactionDate - a.transactionDate
+                )
+                if (sortedAvailablePurchases.length) {
+                  mutateReceipt({
+                    receipt:
+                      typeof sortedAvailablePurchases[0] == 'object'
+                        ? JSON.stringify(sortedAvailablePurchases[0])
+                        : sortedAvailablePurchases[0],
+                    platform: Platform.OS as 'ios' | 'android',
+                  })
+                } else {
+                  setLoading(false)
+                  Alert.alert(
+                    'Restore Purchase',
+                    "We couldn't find any previous purchases for you."
+                  )
+                }
+              } catch (error) {
+                setLoading(false)
+                Alert.alert('Error Restoring Purchase', error?.message)
+              }
+            } else {
+              setLoading(false)
+            }
+          }}>
           <View>
             <MembershipDetailText>Restore Purchases</MembershipDetailText>
           </View>
@@ -104,10 +108,8 @@ export const RestorePurchase: React.FC = () => {
             source={ArrowRightIcon}
             style={styles.arrowIcon}
           />
-        </View>
+        </TouchableOpacity>
       )}
-
-      <Divider style={{ marginTop: 10 }} />
-    </MembershipWrapper>
+    </>
   )
 }

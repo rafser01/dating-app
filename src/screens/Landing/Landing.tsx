@@ -14,6 +14,7 @@ import Button from '../../components/Button'
 import WebViewModal from '../../components/WebViewModal'
 import { Color } from '../../theme/color'
 import { testAutomationIds, Url } from '../../constants'
+import { theme } from '../../theme'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
@@ -57,7 +58,8 @@ const LandingScreen = ({ navigation }: LandingProps) => {
           <LandingTitle>Gather</LandingTitle>
         </LandingLogoContainer>
         <LandingActions>
-          <LandingPolicy style={{ color: 'white', textAlign: 'center' }}>
+          <LandingPolicy
+            style={{ color: theme.colors.white, textAlign: 'center' }}>
             By signing up for Gather, you agree to our{' '}
             <LandingPolicy
               underline
@@ -96,7 +98,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             onPress={() =>
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN', { login: true })
             }
-            style={{ borderWidth: 2, borderColor: 'white' }}
+            style={{ borderWidth: 2, borderColor: theme.colors.white }}
             mt={10}>
             Sign in
           </Button>

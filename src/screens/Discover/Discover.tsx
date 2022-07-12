@@ -6,19 +6,16 @@ import {
   NativeSyntheticEvent,
   View,
   Image,
+  StatusBar,
+  SafeAreaView,
 } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import ActionSheet from 'react-native-actionsheet'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { storage } from '../../utils/storage'
-import { IS_OUT_OF_LIKES } from '../../constants/storage'
 import { calculateMilesAway } from '../../utils/miles-away'
-import {
-  getUserRecommendations,
-  getMe,
-  updateUserProfile,
-} from '../../fetchers/users'
+import { getUserRecommendations, updateUserProfile } from '../../fetchers/users'
 import { upsertGrade, reportOrUnmatchUser } from '../../fetchers/grades'
 import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
@@ -57,12 +54,6 @@ import PreferenceIcon from '../../assets/icons/preference.png'
 import DotIcon from '../../assets/icons/elipses.png'
 import { DiscoverProps } from '.'
 import TutorialModal from '../../components/TutorialModal'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
-import {
-  AMPLITUDE_PROFILE_SHOWN,
-  AMPLITUDE_LIKE,
-  AMPLITUDE_DISLIKE,
-} from '../../constants/amplitude'
 import { Subscription } from '../Settings/SubscriptionModal'
 import Loader from '../../components/Loader'
 import { useRouteContext } from '../../contexts/route'
@@ -76,11 +67,23 @@ import {
 } from '../../store/user'
 import { getConversationsThunk, setChannelIds } from '../../store/matches'
 import { useSendbirdContext } from '../../contexts/senbird'
+import {
+  AMPLITUDE_DISLIKE,
+  AMPLITUDE_LIKE,
+  AMPLITUDE_MATCH,
+  SCREEN_HEIGHT,
+  AMPLITUDE_PROFILE_SHOWN,
+  SCREEN_WIDTH,
+  IS_OUT_OF_LIKES,
+} from '../../constants'
 import { HowToReachSurveyModal } from './components/DiscoverySurveyModal/SurveyModal'
 import {
   IS_SURVEY_SUBMITTED,
   KEY_NUMBER_OF_LIKES,
 } from './components/DiscoverySurveyModal/Survey.constant'
+import { RefreshNotification } from './components/RefreshNotification'
+import { Color } from '../../theme/color'
+import { theme } from '../../theme'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -103,9 +106,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [recommendations, setRecommendations] = useState<TUser[]>([])
   const [currentCandidate, setCurrentCandidate] = useState<number>(0)
 
-  const { data: userData, refetch } = useQuery<TUser, Error>(['Me'], () =>
-    getMe()
-  )
   const dispatch = useDispatch<AppDispatch>()
   const {
     isRefreshTokenLoading,
@@ -130,15 +130,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useEffect(() => {
     getOutOfLikes()
-    if (!userData) return
+    if (!user) return
     // init data after refresh token
-    setUserInSendBird(userData)
-    dispatch(setUser(userData))
+    setUserInSendBird(user)
+    dispatch(setUser(user))
     if (channels) {
       const channelIds = Object.keys(channels)
       dispatch(setChannelIds(channelIds))
     }
-  }, [userData])
+  }, [user])
 
   useEffect(() => {
     dispatch(getConversationsThunk())
@@ -148,7 +148,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     if (conversations) {
       setConversations(conversations)
     }
-  }, [conversations?.sb_app_id])
+  }, [conversations?.data])
 
   useOnceCall(async () => {
     if (openEmailSettings) {
@@ -165,7 +165,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const init = async () => {
     const cache_likes = await storage.getString(
-      KEY_NUMBER_OF_LIKES(userData?.mobile_number)
+      KEY_NUMBER_OF_LIKES(user?.mobile_number)
     )
     if (cache_likes) {
       dispatch(setNumberOfLikesSentIncrementThunk(parseInt(cache_likes)))
@@ -274,14 +274,27 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           } else {
             refetchUserRecommendations()
           }
-        }
 
-        if (response.matched_user) {
-          queryClient.invalidateQueries(['Matches'])
-          navigation.navigate('ITS_A_MATCH_SCREEN', {
-            channelUrl: response.channel_id,
-            conversationUser: response.matched_user,
-          })
+          if (response.matched_user) {
+            await queryClient.invalidateQueries(['Matches'])
+
+            if (user) {
+              await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MATCH, {
+                location: recommendedUser.location,
+                profile_age: recommendedUser.age,
+                mode: recommendedUser.match_mode,
+                profile_miles_away: calculateMilesAway(recommendedUser, user),
+                preference_age_range_low: user.preferences?.min_age,
+                preference_age_range_high: user.preferences?.max_age,
+                preference_distance: user.preferences?.max_distance,
+              })
+            }
+
+            navigation.navigate('ITS_A_MATCH_SCREEN', {
+              channelUrl: response.channel_id,
+              conversationUser: response.matched_user,
+            })
+          }
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -321,7 +334,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useEffect(() => {
     if (!isRefreshTokenLoading) {
-      refetch().then((r) => dispatch(setUser(r.data as TUser)))
+      dispatch(getUserThunk())
       refetchUserRecommendations().then((response) => {
         if (response?.data) {
           setRecommendations(response?.data)
@@ -362,7 +375,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     setScrollDown(!!scrollDown)
   }
 
-  useEffect(async () => {
+  useEffect(() => {
     async function updateLocation() {
       const permission = await PermissionHandler.requestLocationPermission()
       setIsLocationEnabled(permission)
@@ -396,6 +409,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [scrollDown])
 
   useEffect(() => {
+    dispatch(getUserThunk())
     init()
   }, [])
 
@@ -405,7 +419,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const surveyProcessing = async () => {
     const wasSurveySubmitted = await storage.getString(
-      IS_SURVEY_SUBMITTED(userData?.mobile_number)
+      IS_SURVEY_SUBMITTED(user?.mobile_number)
     )
     if (
       numberOfLikesSent &&
@@ -451,30 +465,68 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     setIsLike(true), handleLike()
   }
 
+  const isNotificationVisible = (): boolean | 'notify' => {
+    if (!user || !user?.subscription) return false
+
+    const { push_enabled_likes_refresh, email_enabled_likes_refresh } =
+      user as TUser
+    if (
+      push_enabled_likes_refresh &&
+      email_enabled_likes_refresh &&
+      isOutOfLikes
+    ) {
+      return true
+    } else if (
+      (!push_enabled_likes_refresh || !email_enabled_likes_refresh) &&
+      isOutOfLikes
+    ) {
+      return 'notify'
+    } else {
+      return false
+    }
+  }
+
+  const MyStatusBar = ({ backgroundColor, height, ...props }) => (
+    <View style={[{ height: height }, { backgroundColor }]}>
+      <SafeAreaView>
+        <StatusBar translucent backgroundColor={backgroundColor} {...props} />
+      </SafeAreaView>
+    </View>
+  )
+
   return (
     <DiscoverContainer>
+      <MyStatusBar
+        height={isNotificationVisible() ? StatusBar.currentHeight : 0}
+        backgroundColor={
+          isNotificationVisible() === true ? Color.PURPLE : Color.WHITE
+        }></MyStatusBar>
       <HowToReachSurveyModal
         setIsThankYou={setIsThankYou}
         setSurveyVisible={setSurveyVisible}
         isVisible={isSurveyVisible}
         isThankYou={isThankYou}
       />
-      <DiscoverHeader
-        title="Discover"
-        remove={!!recommendedUser}
-        scrolled={scrolled}
-        name={recommendedUser?.first_name}
-        renderIcon={
-          <View style={{ flexDirection: 'row' }}>
-            <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
-              <DiscoverPreferenceIcon source={PreferenceIcon} />
-            </DiscoverPreference>
-            <DiscoverPreference onPress={showActionSheet}>
-              <ReportIcon source={DotIcon} />
-            </DiscoverPreference>
-          </View>
-        }
-      />
+      {isNotificationVisible() === true ? (
+        <RefreshNotification />
+      ) : (
+        <DiscoverHeader
+          title="Discover"
+          remove={!!recommendedUser}
+          scrolled={scrolled}
+          name={recommendedUser?.first_name}
+          renderIcon={
+            <View style={{ flexDirection: 'row' }}>
+              <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
+                <DiscoverPreferenceIcon source={PreferenceIcon} />
+              </DiscoverPreference>
+              <DiscoverPreference onPress={showActionSheet}>
+                <ReportIcon source={DotIcon} />
+              </DiscoverPreference>
+            </View>
+          }
+        />
+      )}
       {!subscription?.is_subscribed && isOutOfLikes && (
         <UpgradeModalContainer>
           <UpgradePrompt
@@ -482,20 +534,23 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             onPressUpgrade={() =>
               setIsSubscriptionVisible(!isSubscriptionVisible)
             }
+            buttonText="Upgrade"
           />
         </UpgradeModalContainer>
       )}
-      {subscription?.is_subscribed && isOutOfLikes ? (
+      {isNotificationVisible() == 'notify' && (
         <UpgradeModalContainer>
           <UpgradePrompt
             promptText="You’re out of likes. Come back tomorrow to send more!"
             buttonText="Notify me"
             onPressUpgrade={() =>
-              setIsSubscriptionVisible(!isSubscriptionVisible)
+              navigation.navigate('USER_NAVIGATOR', {
+                to: `account_modal_${new Date().getTime()}`,
+              })
             }
           />
         </UpgradeModalContainer>
-      ) : null}
+      )}
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -563,25 +618,23 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 />
               </Animated.View>
               <Animated.View
-                style={[
-                  {
-                    width: SCREEN_WIDTH,
-                    height: 250,
-                    alignSelf: 'center',
-                    justifyContent: 'flex-start',
-                    alignItems: 'center',
-                    zIndex: secondValue.interpolate({
-                      inputRange: [0, 0.5, 1],
-                      outputRange: [0, 0, 10],
-                    }),
-                    opacity: secondValue.interpolate({
-                      inputRange: [0, 0.5, 1],
-                      outputRange: [0, 0.5, 1],
-                    }),
-                    position: 'absolute',
-                    backgroundColor: 'white',
-                  },
-                ]}>
+                style={{
+                  width: SCREEN_WIDTH,
+                  height: 250,
+                  alignSelf: 'center',
+                  justifyContent: 'flex-start',
+                  alignItems: 'center',
+                  zIndex: secondValue.interpolate({
+                    inputRange: [0, 0.5, 1],
+                    outputRange: [0, 0, 10],
+                  }),
+                  opacity: secondValue.interpolate({
+                    inputRange: [0, 0.5, 1],
+                    outputRange: [0, 0.5, 1],
+                  }),
+                  position: 'absolute',
+                  backgroundColor: theme.colors.white,
+                }}>
                 <Animated.View
                   style={{
                     height: 100,

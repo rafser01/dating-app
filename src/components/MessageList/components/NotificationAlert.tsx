@@ -11,6 +11,7 @@ import Text from '../../Text'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import XIcon from '../../../assets/icons/x-icon.png'
 import { Color } from '../../../theme/color'
+import { theme } from '../../../theme'
 
 type Props = {
   onClose: () => void
@@ -50,7 +51,7 @@ const NotificationAlert = ({ onClose, conversationUser }: Props) => {
   return (
     <View
       style={{
-        backgroundColor: '#e7e4f2',
+        backgroundColor: theme.colors.snuffWhite,
         height: SCREEN_HEIGHT * 0.2,
         minHeight: 200,
         flexDirection: 'column',

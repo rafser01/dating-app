@@ -1,5 +1,6 @@
 import React from 'react'
 import { Platform } from 'react-native'
+import { theme } from '../../theme'
 import Loader from '../Loader'
 import { ProfileAnswerCardProps } from './ProfileAnswerCard.props'
 import {
@@ -19,7 +20,7 @@ function ProfileAnswerCard({
       style={
         Platform.OS === 'ios'
           ? {
-              shadowColor: '#000',
+              shadowColor: theme.colors.black,
               shadowRadius: 2,
               shadowOffset: { width: 0, height: 2 },
               shadowOpacity: 0.16,

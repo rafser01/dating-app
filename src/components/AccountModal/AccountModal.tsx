@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useQueryClient, useMutation } from 'react-query'
-import { Linking, Platform, Switch, View } from 'react-native'
+import { Linking, Platform, Switch, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { useTheme } from 'styled-components'
 import { List } from 'react-native-paper'
@@ -31,7 +31,6 @@ import {
   styles,
   LegalItem,
   LegalText,
-  MembershipWrapper,
 } from './AccountModal.styled'
 import DeleteAccountModal from '../DeleteAccountModal'
 import { useRouteContext } from '../../contexts/route'
@@ -202,7 +201,7 @@ const AccountModal = ({
                   title="Push Notifications"
                   expanded={expandedPush}
                   onPress={() => setExpandedPush(!expandedPush)}
-                  style={{ paddingHorizontal: 0, backgroundColor: 'white' }}>
+                  style={styles.accordianContainer}>
                   <List.Item
                     title="New messages"
                     right={() => (
@@ -269,7 +268,7 @@ const AccountModal = ({
                     title="Email"
                     expanded={expandedMail}
                     onPress={() => setExpandedMail(!expandedMail)}
-                    style={{ paddingHorizontal: 0, backgroundColor: 'white' }}>
+                    style={styles.accordianContainer}>
                     <List.Item
                       title="New messages"
                       right={() => (
@@ -338,7 +337,7 @@ const AccountModal = ({
               </List.Section>
 
               {isSubscribed ? (
-                <MembershipWrapper
+                <TouchableOpacity
                   onPress={() => {
                     if (Platform.OS == 'ios') {
                       Linking.openURL(
@@ -372,7 +371,7 @@ const AccountModal = ({
                   </View>
 
                   <Divider style={{ marginTop: 10 }} />
-                </MembershipWrapper>
+                </TouchableOpacity>
               ) : (
                 <RestorePurchase />
               )}
