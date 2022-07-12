@@ -26,6 +26,8 @@ import {
 } from '../store/matches'
 import { useSendbirdContext } from '../contexts/senbird'
 import { getUserInterested } from '../fetchers/users'
+import { captureException } from '../utils/sentry'
+import { SENTRY_LOG } from '../constants/sentryLog'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -109,25 +111,34 @@ const RootStack = () => {
             setNotification(event?.notification as never)
             dispatch(getConversationsThunk())
 
-            if (event?.notification?.request?.content?.body) {
-              const message: string =
-                event?.notification?.request?.content?.body
-              switch (true) {
-                case message.includes('just liked you'):
-                  navigate(
-                    'PRIMARY_NAVIGATOR' as never,
-                    { screen: 'LIKES_NAVIGATOR' } as never
-                  )
-                  return
-                case message.includes('a new match') ||
-                  message.includes('a new message'):
-                  dispatch(getConversationsThunk())
-                  navigate(
-                    'PRIMARY_NAVIGATOR' as never,
-                    { screen: 'MATCHES_NAVIGATOR' } as never
-                  )
-                  return
+            try {
+              if (event?.notification?.request?.content?.body) {
+                const message: string =
+                  event?.notification?.request?.content?.body
+                switch (true) {
+                  case message?.includes('just liked you'):
+                    navigate(
+                      'PRIMARY_NAVIGATOR' as never,
+                      { screen: 'LIKES_NAVIGATOR' } as never
+                    )
+                    return
+                  case message.includes('a new match') ||
+                    message?.includes('a new message'):
+                    dispatch(getConversationsThunk())
+                    navigate(
+                      'PRIMARY_NAVIGATOR' as never,
+                      { screen: 'MATCHES_NAVIGATOR' } as never
+                    )
+                    return
+                }
               }
+            } catch (error: unknown) {
+              captureException(
+                error ||
+                  new Error('addNotificationResponseReceivedListener -> catch'),
+                SENTRY_LOG.NOTIFICATION_ERROR,
+                ''
+              )
             }
           }
         )

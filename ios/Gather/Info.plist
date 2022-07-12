@@ -42,14 +42,14 @@
 			</array>
 		</dict>
 	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>FacebookAppID</key>
 	<string>377196447117657</string>
 	<key>FacebookClientToken</key>
 	<string>4f7225c8fc4683c65a30fa441e223221</string>
 	<key>FacebookDisplayName</key>
 	<string>Gather</string>
-	<key>CFBundleVersion</key>
-	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
