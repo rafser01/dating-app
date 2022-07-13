@@ -8,7 +8,7 @@ import {
   InputToolbar,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
-import { Platform } from 'react-native'
+import { Alert, Platform } from 'react-native'
 import { useTheme } from 'styled-components'
 
 import { MessageListShimmer } from './Shimmer'
@@ -31,6 +31,8 @@ import {
 
 import NotificationAlert from './components/NotificationAlert'
 import { getConversations } from '../../fetchers/conversations'
+import { captureException } from '../../utils/sentry'
+import { SENTRY_LOG } from '../../constants/sentryLog'
 
 type Props = {
   previousMessages: IMessage[]
@@ -63,10 +65,10 @@ const MessageList = ({
 
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
   const {
-    sendMessage,
     messages: messagesList,
     setUser,
     setConversations,
+    sendMessageByChannel
   } = useSendbirdContext()
 
   const { data: conversationsData } = useQuery<TConversationResponse, Error>(
@@ -86,7 +88,19 @@ const MessageList = ({
 
   const handleSend = useCallback(
     async (message: string, user: User) => {
-      if (conversationUser || message) {
+      if(!conversation){
+        Alert.alert('Conversation not found');
+        captureException(new Error('conversation not found'), SENTRY_LOG.CONVERSATION_NOT_FOUND, '')
+        return
+      }
+      if(!conversationUser){
+        Alert.alert('Conversation user not found');
+        captureException(new Error('conversationUser not found'), SENTRY_LOG.CONVERSATION_USER_NOT_FOUND, '')
+        return
+      }
+      if(!message){
+        return
+      }
         const newMsg = {
           _id: new Date().toISOString(),
           text: message,
@@ -96,12 +110,8 @@ const MessageList = ({
         setMessages((previousMessages) =>
           GiftedChat.append(previousMessages, [newMsg])
         )
-        sendMessage({
-          message,
-          channelUrl: conversation.channel_url,
-          conversationUser: conversationUser,
-        })
-      }
+        sendMessageByChannel(conversation.channel_url, conversationUser, message);
+      
     },
     [conversation]
   )

@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { Keyboard } from 'react-native'
+import { Alert, Keyboard } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { KeyboardAvoidingView, Platform } from 'react-native'
 import { useQuery } from 'react-query'
@@ -17,6 +17,8 @@ import {
 import { TConversation } from '../../fetchers/conversations.types'
 import { getMe, getUserProfile } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
+import { captureException } from '../../utils/sentry'
+import { SENTRY_LOG } from '../../constants/sentryLog'
 
 const ProfileScreen = ({ navigation, route }: ProfileProps) => {
   const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
@@ -36,17 +38,24 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
   const isDeleted =
     !conversationUserChat || (conversationUser && conversationUser.deleted)
 
-  const { sendMessage } = useSendbirdContext()
+  const { sendMessageByChannel } = useSendbirdContext()
 
   const handleSend = useCallback(
     async (message: string) => {
-      if (conversationUser) {
-        sendMessage({
-          message,
-          channelUrl: conversation.channel_url,
-          conversationUser,
-        })
+      if(!conversation){
+        Alert.alert('Conversation not found');
+        captureException(new Error('conversation not found'), SENTRY_LOG.CONVERSATION_NOT_FOUND, '')
+        return
       }
+      if(!conversationUser){
+        Alert.alert('Conversation user not found');
+        captureException(new Error('conversationUser not found'), SENTRY_LOG.CONVERSATION_USER_NOT_FOUND, '')
+        return
+      }
+      if(!message){
+        return
+      }
+      sendMessageByChannel(conversation.channel_url, conversationUser, message)
       setTimeout(() => {
         navigation.navigate('CHATS_SCREEN')
         Keyboard.dismiss()
