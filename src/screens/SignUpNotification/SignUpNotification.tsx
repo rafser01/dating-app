@@ -71,7 +71,8 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       title="Never miss a message from someone great"
       disabled={isEnabled === null}
       loading={loadingUser || loadingUpdateUserProfile}
-      onNextPress={handleNextPress}>
+      onNextPress={handleNextPress}
+      closeIcon={!showConfirmModal}>
       <DisableNotificationsModal
         visible={showConfirmModal}
         onOk={() => {
