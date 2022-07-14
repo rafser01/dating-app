@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import {
   GiftedChat,
   IMessage,
@@ -51,7 +51,6 @@ const MessageList = ({
   const conversationUserChat = conversation.members.find(
     (member) => member.user_id !== authUser?.id
   )
-
   const { data: conversationUser, isLoading } = useQuery<TUser, Error>(
     ['UserProfile', conversationUserChat?.user_id],
     () => getUserProfile(conversationUserChat?.user_id || ''),
@@ -68,7 +67,7 @@ const MessageList = ({
     messages: messagesList,
     setUser,
     setConversations,
-    sendMessageByChannel
+    sendMessageByChannel,
   } = useSendbirdContext()
 
   const { data: conversationsData } = useQuery<TConversationResponse, Error>(
@@ -86,35 +85,41 @@ const MessageList = ({
     }
   }, [messagesList[conversation.channel_url], previousMessages])
 
-  const handleSend = useCallback(
-    async (message: string, user: User) => {
-      if(!conversation){
-        Alert.alert('Conversation not found');
-        captureException(new Error('conversation not found'), SENTRY_LOG.CONVERSATION_NOT_FOUND, '')
-        return
-      }
-      if(!conversationUser){
-        Alert.alert('Conversation user not found');
-        captureException(new Error('conversationUser not found'), SENTRY_LOG.CONVERSATION_USER_NOT_FOUND, '')
-        return
-      }
-      if(!message){
-        return
-      }
-        const newMsg = {
-          _id: new Date().toISOString(),
-          text: message,
-          createdAt: Date.now(),
-          user,
-        }
-        setMessages((previousMessages) =>
-          GiftedChat.append(previousMessages, [newMsg])
-        )
-        sendMessageByChannel(conversation.channel_url, conversationUser, message);
-      
-    },
-    [conversation]
-  )
+  const handleSend = (message: string, user: User) => {
+    if (!conversation) {
+      captureException(
+        new Error('conversation not found'),
+        SENTRY_LOG.CONVERSATION_NOT_FOUND,
+        ''
+      )
+      Alert.alert('Conversation not found')
+
+      return
+    }
+    if (!conversationUser) {
+      captureException(
+        new Error('conversationUser not found'),
+        SENTRY_LOG.CONVERSATION_USER_NOT_FOUND,
+        ''
+      )
+      Alert.alert('Conversation user not found')
+
+      return
+    }
+    if (!message) {
+      return
+    }
+    const newMsg = {
+      _id: new Date().toISOString(),
+      text: message,
+      createdAt: Date.now(),
+      user,
+    }
+    setMessages((previousMessages) =>
+      GiftedChat.append(previousMessages, [newMsg])
+    )
+    sendMessageByChannel(conversation.channel_url, conversationUser, message)
+  }
 
   useEffect(() => {
     if (authUser) {
@@ -204,20 +209,22 @@ const MessageList = ({
           }}
           renderBubble={(props: never) => <MessageBubble {...props} />}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          renderSend={(props: any) => (
-            <Send
-              {...props}
-              textStyle={{
-                color: props.text
-                  ? theme.colors.primary
-                  : theme.colors.paragraph,
-                fontSize: 15,
-                fontWeight: 'normal',
-                fontFamily: typography.helvetica,
-              }}
-              label={'Send'}
-            />
-          )}
+          renderSend={(props: any) =>
+            isLoading ? null : (
+              <Send
+                {...props}
+                textStyle={{
+                  color: props.text
+                    ? theme.colors.primary
+                    : theme.colors.paragraph,
+                  fontSize: 15,
+                  fontWeight: 'normal',
+                  fontFamily: typography.helvetica,
+                }}
+                label={'Send'}
+              />
+            )
+          }
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           renderInputToolbar={(props: any) => {
             if (isDeleted) {

@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React from 'react'
 import { Alert, Keyboard } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { KeyboardAvoidingView, Platform } from 'react-native'
@@ -40,29 +40,34 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
 
   const { sendMessageByChannel } = useSendbirdContext()
 
-  const handleSend = useCallback(
-    async (message: string) => {
-      if(!conversation){
-        Alert.alert('Conversation not found');
-        captureException(new Error('conversation not found'), SENTRY_LOG.CONVERSATION_NOT_FOUND, '')
-        return
-      }
-      if(!conversationUser){
-        Alert.alert('Conversation user not found');
-        captureException(new Error('conversationUser not found'), SENTRY_LOG.CONVERSATION_USER_NOT_FOUND, '')
-        return
-      }
-      if(!message){
-        return
-      }
-      sendMessageByChannel(conversation.channel_url, conversationUser, message)
-      setTimeout(() => {
-        navigation.navigate('CHATS_SCREEN')
-        Keyboard.dismiss()
-      }, 500)
-    },
-    [conversation]
-  )
+  const handleSend = (message: string) => {
+    if (!conversation) {
+      Alert.alert('Conversation not found')
+      captureException(
+        new Error('conversation not found'),
+        SENTRY_LOG.CONVERSATION_NOT_FOUND,
+        ''
+      )
+      return
+    }
+    if (!conversationUser) {
+      Alert.alert('Conversation user not found')
+      captureException(
+        new Error('conversationUser not found'),
+        SENTRY_LOG.CONVERSATION_USER_NOT_FOUND,
+        ''
+      )
+      return
+    }
+    if (!message) {
+      return
+    }
+    sendMessageByChannel(conversation.channel_url, conversationUser, message)
+    setTimeout(() => {
+      navigation.navigate('CHATS_SCREEN')
+      Keyboard.dismiss()
+    }, 500)
+  }
 
   if (!conversationUser && !isDeleted) {
     // TODO: loading
@@ -92,11 +97,9 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
           </ProfileContainer>
           <ProfileInputContainer>
             <InputChat
-              onSend={async (message: string) => {
-                if (!conversationUser) {
-                  return
-                }
-                await handleSend(message)
+              isSendVisible={conversationUser ? true : false}
+              onSend={(message: string) => {
+                handleSend(message)
               }}
             />
           </ProfileInputContainer>

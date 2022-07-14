@@ -52,12 +52,10 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
       Alert.alert(`Conversation Error`, error.message)
       return
     }
-    if (conversation) {
+    if (conversationUser) {
       navigation.push('MESSAGES_NAVIGATOR', { conversation })
     } else {
       Alert.alert(`Conversation Error`, 'Conversation not found')
-      console.error("No conversation, can't go to chat")
-      console.error({ channelUrl, conversation, route })
     }
   }
 

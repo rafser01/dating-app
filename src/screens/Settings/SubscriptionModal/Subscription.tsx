@@ -51,7 +51,7 @@ import { AMPLITUDE_SUBSCRIPTION } from '../../../constants/amplitude'
 import { SENTRY_LOG } from '../../../constants/sentryLog'
 
 let currentSlideIndex = 0
-let timeOutId: undefined | ReturnType<typeof setInterval>
+let timeOutId: undefined | ReturnType<typeof setInterval> | number
 
 export const Subscription: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,

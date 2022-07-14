@@ -22,14 +22,14 @@ const ChatScreen = ({ route }: any) => {
     setUser,
     setConversations,
     markAsRead,
-    fetchMessagesByChannelUrl
+    fetchMessagesByChannelUrl,
   } = useSendbirdContext()
   const [previousMessages, setPreviousMessages] = useState<IMessage[]>([])
 
   const dispatch = useDispatch<AppDispatch>()
 
   useEffect(() => {
-    if(conversation?.channel_url){
+    if (conversation?.channel_url) {
       fetchMessagesByChannelUrl(conversation?.channel_url)
       markAsRead(conversation?.channel_url)
     }
