@@ -1,13 +1,19 @@
 import { TUser } from '../fetchers/users.types'
 
-export const calculateMilesAway = (authUser: TUser, user: TUser) => {
-  const lat1 = authUser.latitude ? parseFloat(authUser.latitude) : undefined
-  const lon1 = authUser.longitude ? parseFloat(authUser.longitude) : undefined
-  const lat2 = user.latitude ? parseFloat(user.latitude) : undefined
-  const lon2 = user.longitude ? parseFloat(user.longitude) : undefined
+/**
+ * Calculates distance between 2 users.
+ * @param user1
+ * @param user2
+ * @returns -1 if either user doesn't have lat / lon
+ */
+export const calculateMilesAway = (user1: TUser, user2: TUser): number => {
+  const lat1 = user1.latitude ? parseFloat(user1.latitude) : undefined
+  const lon1 = user1.longitude ? parseFloat(user1.longitude) : undefined
+  const lat2 = user2.latitude ? parseFloat(user2.latitude) : undefined
+  const lon2 = user2.longitude ? parseFloat(user2.longitude) : undefined
 
   if (!lat1 || !lon1 || !lat2 || !lon2) {
-    return null
+    return -1
   }
 
   if (lat1 == lat2 && lon1 == lon2) {

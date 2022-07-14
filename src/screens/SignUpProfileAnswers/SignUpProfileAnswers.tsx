@@ -18,6 +18,7 @@ import { REQUIRED_ANSWERS_QUANTITY } from '../../constants/answer'
 
 import ProgressBar from '../../components/ProgressBar'
 import { AMPLITUDE_FILL_ALL_PROMPTS } from '../../constants/amplitude'
+import { AppEventsLogger } from 'react-native-fbsdk-next'
 
 const SignUpProfileAnswersScreen = ({
   navigation,
@@ -45,6 +46,7 @@ const SignUpProfileAnswersScreen = ({
     {
       onSuccess: (response: TUser) => {
         Amplitude.logEventAsync(AMPLITUDE_FILL_ALL_PROMPTS)
+        AppEventsLogger.logEvent('Finish Signup')
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_WELCOME_SCREEN'
         )
