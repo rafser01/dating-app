@@ -52,7 +52,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
       Alert.alert(`Conversation Error`, error.message)
       return
     }
-    if (conversationUser) {
+    if (conversation) {
       navigation.push('MESSAGES_NAVIGATOR', { conversation })
     } else {
       Alert.alert(`Conversation Error`, 'Conversation not found')
