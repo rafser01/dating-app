@@ -43,7 +43,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
 
   const dispatch = useDispatch<AppDispatch>()
   const tabBarHeight = useBottomTabBarHeight()
-  const bottomIconHeight = tabBarHeight + 60
+  const bottomIconHeight = tabBarHeight + 40
   const firstValue = useRef<Animated.Value>(new Animated.Value(0)).current
   const secondValue = useRef<Animated.Value>(new Animated.Value(0)).current
   const thirdValue = useRef<Animated.Value>(new Animated.Value(0)).current
@@ -198,18 +198,18 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
             </LikesProfileDiscoverContainer>
           )}
         </ScrollView>
-        <DiscoverDislikeContainer style={{ bottom: bottomIconHeight }}>
-          <RoundButton
-            image={DislikeIcon}
-            size={25}
-            imageSize={25}
-            shadowBackground
-            onPress={() => {
-              handleAction(false)
-            }}
-          />
-        </DiscoverDislikeContainer>
       </LikesProfileContainer>
+      <DiscoverDislikeContainer style={{ bottom: bottomIconHeight }}>
+        <RoundButton
+          image={DislikeIcon}
+          size={25}
+          imageSize={25}
+          shadowBackground
+          onPress={() => {
+            handleAction(false)
+          }}
+        />
+      </DiscoverDislikeContainer>
     </SafeAreaView>
   )
 }
