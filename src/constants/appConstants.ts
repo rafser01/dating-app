@@ -3,3 +3,5 @@ export const LABLES = {
   SIGN_UP_EMAIL_SCREEN: 'SIGN_UP_EMAIL_SCREEN',
 }
 export const DEFAULT_AGE = 18
+
+export const ONE_HOUR_IN_MS = 1000 * 60 * 60
