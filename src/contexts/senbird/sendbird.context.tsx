@@ -26,6 +26,7 @@ import { sendbird } from '../../../App'
 import { getConversationsThunk } from '../../store/matches'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
+import { AppEventsLogger } from 'react-native-fbsdk-next'
 
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
@@ -237,6 +238,22 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       queryClient.invalidateQueries(['Counters'])
     })
 
+  const sendMessageAnalytics = async (user: TUser) => {
+    if (user.match_mode && user.location) {
+      const eventParams = {
+        mode: user.match_mode,
+        location: user.location,
+      }
+      await Amplitude.logEventWithPropertiesAsync(
+        AMPLITUDE_SEND_MESSAGE,
+        eventParams
+      )
+      AppEventsLogger.logEvent(AMPLITUDE_SEND_MESSAGE, eventParams)
+    } else {
+      console.warn(`Couldn't fire analytics for send message`)
+    }
+  }
+
   const sendMessage = useCallback(
     async ({
       channelUrl,
@@ -284,13 +301,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
               user_id: conversationUser?.id || 'unknown',
             })
 
-            await Amplitude.logEventWithPropertiesAsync(
-              AMPLITUDE_SEND_MESSAGE,
-              {
-                mode: conversationUser?.match_mode,
-                location: conversationUser?.location,
-              }
-            )
+            if (conversationUser) await sendMessageAnalytics(conversationUser)
 
             const messagesForChannel = await fetchMessages(channel)
 

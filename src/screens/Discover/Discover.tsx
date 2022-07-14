@@ -84,6 +84,7 @@ import {
 import { RefreshNotification } from './components/RefreshNotification'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
+import { AppEventsLogger } from 'react-native-fbsdk-next'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -164,11 +165,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, openLikes)
 
   const init = async () => {
-    const cache_likes = await storage.getString(
-      KEY_NUMBER_OF_LIKES(user?.mobile_number)
-    )
-    if (cache_likes) {
-      dispatch(setNumberOfLikesSentIncrementThunk(parseInt(cache_likes)))
+    if (user?.mobile_number) {
+      const numCachedLikes = await storage.getString(
+        KEY_NUMBER_OF_LIKES(user?.mobile_number)
+      )
+      if (numCachedLikes) {
+        dispatch(setNumberOfLikesSentIncrementThunk(parseInt(numCachedLikes)))
+      }
     }
   }
 
@@ -238,6 +241,43 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const recommendedUser =
     recommendations?.length > 0 ? recommendations[currentCandidate] : null
 
+  /**
+   * Sends analytics to Amplitude and FB
+   * @param recommendedUser
+   * @param response
+   */
+  const sendGradeAnalytics = async (
+    user: TUser,
+    recommendedUser: TUser,
+    response: TUpsertGradeResponse
+  ) => {
+    const eventParams = {
+      location: recommendedUser.location || 'unknown',
+      profile_miles_away: calculateMilesAway(recommendedUser, user),
+      profile_age: recommendedUser.age || 'unknown',
+      mode: recommendedUser.match_mode || 'unknown',
+      preference_age_range_low: user.preferences?.min_age || 'unknown',
+      preference_age_range_high: user.preferences?.max_age || 'unknown',
+      preference_distance: user.preferences?.max_distance || 'unknown',
+    }
+
+    if (response.liked) {
+      await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, eventParams)
+      AppEventsLogger.logEvent(AMPLITUDE_LIKE, eventParams)
+    } else {
+      await Amplitude.logEventWithPropertiesAsync(
+        AMPLITUDE_DISLIKE,
+        eventParams
+      )
+      AppEventsLogger.logEvent(AMPLITUDE_DISLIKE, eventParams)
+    }
+
+    if (response.matched_user) {
+      await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MATCH, eventParams)
+      AppEventsLogger.logEvent(AMPLITUDE_MATCH, eventParams)
+    }
+  }
+
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
@@ -246,24 +286,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         if (recommendedUser) {
           dispatch(getUserThunk())
           dispatch(getConversationsThunk())
-
-          if (response.liked) {
-            await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, {
-              location: recommendedUser.location,
-              mode: recommendedUser.match_mode,
-              preference_age_range_low: recommendedUser.preferences?.min_age,
-              preference_age_range_high: recommendedUser.preferences?.max_age,
-              preference_distance: recommendedUser.preferences?.max_distance,
-            })
-          } else {
-            await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_DISLIKE, {
-              location: recommendedUser.location,
-              preference_age_range_low: null,
-              preference_age_range_high: null,
-              preference_distance: null,
-              mode: recommendedUser.match_mode,
-            })
-          }
+          if (user) await sendGradeAnalytics(user, recommendedUser, response)
 
           if (currentCandidate + 1 < recommendations.length) {
             await animatedNextProfile()
@@ -277,18 +300,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
           if (response.matched_user) {
             await queryClient.invalidateQueries(['Matches'])
-
-            if (user) {
-              await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MATCH, {
-                location: recommendedUser.location,
-                profile_age: recommendedUser.age,
-                mode: recommendedUser.match_mode,
-                profile_miles_away: calculateMilesAway(recommendedUser, user),
-                preference_age_range_low: user.preferences?.min_age,
-                preference_age_range_high: user.preferences?.max_age,
-                preference_distance: user.preferences?.max_distance,
-              })
-            }
 
             navigation.navigate('ITS_A_MATCH_SCREEN', {
               channelUrl: response.channel_id,
