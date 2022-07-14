@@ -5,6 +5,7 @@ import SendBirdSyncManager from 'sendbird-syncmanager'
 import { useQueryClient } from 'react-query'
 import { useMutation } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
+import { AppEventsLogger } from 'react-native-fbsdk-next'
 
 import { pushNotificationNewMessage } from '../../fetchers/users'
 import { TPushNotificationNewMessageRequest } from '../../fetchers/users.types'
@@ -127,7 +128,21 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       }
     })
   }
-
+  const sendMessageAnalytics = async (user: TUser) => {
+    if (user.match_mode && user.location) {
+      const eventParams = {
+        mode: user.match_mode,
+        location: user.location,
+      }
+      await Amplitude.logEventWithPropertiesAsync(
+        AMPLITUDE_SEND_MESSAGE,
+        eventParams
+      )
+      AppEventsLogger.logEvent(AMPLITUDE_SEND_MESSAGE, eventParams)
+    } else {
+      console.warn(`Couldn't fire analytics for send message`)
+    }
+  }
   const initSendBird = async (sendbird: SendBird.SendBirdInstance) => {
     if (
       !user?.id ||
@@ -235,6 +250,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
           mutatePushNotificationNewMessage({
             user_id: user?.id,
           })
+          if (user) await sendMessageAnalytics(user)
 
           await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SEND_MESSAGE, {
             mode: user?.match_mode,

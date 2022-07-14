@@ -33,7 +33,7 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
   const [storeSubscriptionProducts, setStoreSubscriptionProducts] = useState<
     AppStoreProduct[]
   >([])
-  const { data: packages, isLoading: isProductsLoading } = useQuery<
+  const { data: packages, isLoading: areProductsLoading } = useQuery<
     SubscriptionProduct[],
     Error
   >(
@@ -120,7 +120,7 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
     requestPurchase,
     rniapInitialized,
     packages,
-    isProductsLoading,
+    areProductsLoading,
     appStoreProducts,
     storeSubscriptionProducts,
   }

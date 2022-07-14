@@ -1,6 +1,8 @@
 import React from 'react'
 import { DisableNotificationsModalProps } from './DisableNotificationsModal.props'
 import {
+  ButtonCancelWrapper,
+  ButtonWrapper,
   DisableNotificationsImage,
   DisableNotificationsImageContainer,
   DisableNotificationsModalButtonContainer,
@@ -10,8 +12,6 @@ import {
   DisableNotificationsTitle,
 } from './DisableNotificationsModal.styled'
 import DisableNotifications from '../../assets/images/disable-notifications-image.png'
-import Button from '../Button'
-import { TouchableOpacity, Text } from 'react-native'
 import { theme } from '../../theme'
 
 const DisableNotificationsModal = ({
@@ -20,6 +20,11 @@ const DisableNotificationsModal = ({
   onOk,
   notNowAction,
 }: DisableNotificationsModalProps) => {
+  const onNotNowPressHandle = () => {
+    notNowAction()
+    onClose(true)
+  }
+
   return (
     <DisableNotificationsModalContent
       visible={visible}
@@ -36,18 +41,15 @@ const DisableNotificationsModal = ({
           By disabling notifications, you{"'"}ll miss new likes, matches and
           messages from other members.
         </DisableNotificationsParagraph>
-        <DisableNotificationsModalButtonContainer>
-          <Button onPress={() => onOk()}>Enable notifications</Button>
-        </DisableNotificationsModalButtonContainer>
       </DisableNotificationsModalContentContainer>
-      <TouchableOpacity
-        onPress={() => {
-          notNowAction()
-          onClose(true)
-        }}
-        style={{ alignSelf: 'center', marginTop: 70 }}>
-        <Text style={{ fontWeight: 'bold', marginTop: 10 }}>Not Now</Text>
-      </TouchableOpacity>
+      <DisableNotificationsModalButtonContainer>
+        <ButtonWrapper onPress={() => onOk()}>
+          Enable notifications
+        </ButtonWrapper>
+        <ButtonCancelWrapper onPress={onNotNowPressHandle}>
+          Not Now
+        </ButtonCancelWrapper>
+      </DisableNotificationsModalButtonContainer>
     </DisableNotificationsModalContent>
   )
 }

@@ -10,7 +10,7 @@ import {
 } from 'react-native-confirmation-code-field'
 import { useMutation, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
-
+import { AppEventsLogger } from 'react-native-fbsdk-next'
 import { createOTP, registerUserOrLogin } from '../../fetchers/auth'
 import { upsertUserPushToken } from '../../fetchers/users'
 import {
@@ -83,14 +83,16 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         Amplitude.logEventWithPropertiesAsync(AMPLITUDE_VERIFY_PHONE_NUMBER, {
           phone,
         })
-        if (pushToken) {
+
+        Amplitude.setUserIdAsync(phone)
+
+        if (pushToken)
           await mutateUpsertUserPushToken({ expo_push_token: pushToken })
-        }
+
         if (response.profile_completed) {
           const userData: TUser = response
           const milesAway = calculateMilesAwayToDC(userData)
           const isWithin25MilesToDC = milesAway && milesAway <= 25
-          Amplitude.setUserIdAsync(phone)
           const userProperties: { [key: string]: unknown } = {
             isWithin25MilesDC: isWithin25MilesToDC,
             is_profile_completed: response.profile_completed,
@@ -127,10 +129,19 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             { screen: 'HOME_NAVIGATOR' } as never
           )
         } else {
-          Amplitude.setUserIdAsync(phone)
           Amplitude.logEventWithPropertiesAsync(AMPLITUDE_ACCOUNT_CREATED, {
-            phone: phone,
+            phone,
           })
+
+          // Log FB events
+          AppEventsLogger.logEvent(
+            AppEventsLogger.AppEvents.CompletedRegistration,
+            {
+              [AppEventsLogger.AppEventParams.RegistrationMethod]: 'OTP',
+            }
+          )
+          AppEventsLogger.logEvent('Start Signup')
+
           navigation.navigate(
             response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'
           )

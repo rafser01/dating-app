@@ -6,6 +6,7 @@ import _ from 'lodash'
 import { useMutation } from 'react-query'
 import * as Sentry from '@sentry/react-native'
 import * as Amplitude from 'expo-analytics-amplitude'
+import { AppEventsLogger } from 'react-native-fbsdk-next'
 
 import { SUBSCRIPTION_CAROUSEL_DATA } from '../../../constants/subscription'
 
@@ -51,7 +52,7 @@ import { AMPLITUDE_SUBSCRIPTION } from '../../../constants/amplitude'
 import { SENTRY_LOG } from '../../../constants/sentryLog'
 
 let currentSlideIndex = 0
-let timeOutId: undefined | ReturnType<typeof setInterval> | number
+let timer: undefined | ReturnType<typeof setInterval> | number
 
 export const Subscription: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
@@ -72,7 +73,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
     (body: ReceiptPostRequest) => updateReceipt(body),
     {
       onSuccess: () => {
-        timeOutId = setInterval(() => {
+        timer = setInterval(() => {
           setPullUser(true)
         }, 2000)
       },
@@ -91,11 +92,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       },
     }
   )
-  const {
-    packages,
-    requestPurchase,
-    isProductsLoading: areProductsLoading,
-  } = useSubscription({
+  const { packages, requestPurchase, areProductsLoading } = useSubscription({
     setLoading,
     mutateReceipt,
   })
@@ -105,22 +102,33 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       dispatch(getUserThunk())
       setPullUser(false)
     }
-    if (user?.subscription && timeOutId && timeOutId !== -1) {
-      logAmplitude()
+
+    if (user?.subscription && timer && timer !== -1) {
+      logAnalytics()
       setLoading(false)
-      clearInterval(timeOutId)
+      clearInterval(timer)
       Alert.alert('Thank you for subscribing')
-      timeOutId = -1
+      timer = -1
       close()
     }
   }, [isPullUser])
 
-  const logAmplitude = async () => {
-    await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SUBSCRIPTION, {
-      $productId: user?.subscription?.product_id,
-      duration: user?.subscription?.duration,
-      $price: user?.subscription?.price,
-    })
+  const logAnalytics = async () => {
+    if (user?.subscription) {
+      await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SUBSCRIPTION, {
+        $productId: user.subscription.product_id,
+        duration: user.subscription.duration,
+        $price: user.subscription.price,
+      })
+
+      // FB event log
+      AppEventsLogger.logPurchase(user.subscription.price, 'USD', {
+        $productId: user.subscription.product_id,
+        duration: user.subscription.duration,
+      })
+    } else {
+      console.warn('No user?.subsciption - not firing analytics events')
+    }
   }
 
   useEffect(() => {
@@ -262,8 +270,8 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           <PressableContinue
             onPress={() => {
               if (packages) {
-                if (timeOutId && timeOutId == -1) {
-                  timeOutId = 0
+                if (timer && timer == -1) {
+                  timer = 0
                 }
                 requestPurchase(packages[selectedProductIndex].product_id)
               } else {
