@@ -5,6 +5,7 @@ import { IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useMutation, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
 
 import { calculateMilesAway } from '../../utils/miles-away'
 
@@ -17,12 +18,12 @@ import {
 import { LikesProfileProps } from '.'
 import DiscoverProfile from '../../components/DiscoverProfile'
 import RoundButton from '../../components/RoundButton'
-import { DiscoverDislikeContainer } from '../Discover/Discover.styled'
 import DislikeIcon from '../../assets/icons/dislike.png'
 import {
   LikesProfileBackContainer,
   LikesProfileContainer,
   LikesProfileDiscoverContainer,
+  DiscoverDislikeContainer,
 } from './LikesProfile.styled'
 import { storage } from '../../utils/storage'
 import { IS_OUT_OF_LIKES } from '../../constants/storage'
@@ -41,7 +42,8 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   const { user: authUser } = useSelector((state: RootState) => state.auth)
 
   const dispatch = useDispatch<AppDispatch>()
-
+  const tabBarHeight = useBottomTabBarHeight()
+  const bottomIconHeight = tabBarHeight + 40
   const firstValue = useRef<Animated.Value>(new Animated.Value(0)).current
   const secondValue = useRef<Animated.Value>(new Animated.Value(0)).current
   const thirdValue = useRef<Animated.Value>(new Animated.Value(0)).current
@@ -196,18 +198,18 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
             </LikesProfileDiscoverContainer>
           )}
         </ScrollView>
-        <DiscoverDislikeContainer>
-          <RoundButton
-            image={DislikeIcon}
-            size={25}
-            imageSize={25}
-            shadowBackground
-            onPress={() => {
-              handleAction(false)
-            }}
-          />
-        </DiscoverDislikeContainer>
       </LikesProfileContainer>
+      <DiscoverDislikeContainer style={{ bottom: bottomIconHeight }}>
+        <RoundButton
+          image={DislikeIcon}
+          size={25}
+          imageSize={25}
+          shadowBackground
+          onPress={() => {
+            handleAction(false)
+          }}
+        />
+      </DiscoverDislikeContainer>
     </SafeAreaView>
   )
 }

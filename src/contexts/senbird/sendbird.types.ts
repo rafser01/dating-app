@@ -14,14 +14,17 @@ export type SendBirdContextType = {
     (SendBird.UserMessage | SendBird.FileMessage | SendBird.AdminMessage)[]
   >
   channels: Record<string, SendBird.GroupChannel>
-  sendMessage: (message: SendBirdMessageParams) => void
-  fetchMessages: (channel: SendBird.GroupChannel) => void
-  markAsRead: (channel: SendBird.GroupChannel) => void
+  markAsRead: (channelUrl: string) => void
   clearSendbirdContext: () => void
   setUser: (v: TUser) => void
   setConversations: (value: TConversationResponse) => void
   conversations: object | null | undefined
-  fetchChannels: (sendbird: SendBird.SendBirdInstance) => void
+  fetchMessagesByChannelUrl: (channelUrl: string) => void
+  sendMessageByChannel: (
+    channelUrl: string,
+    user: TUser,
+    message: string
+  ) => void
 }
 
 export type SendBirdProviderProps = {

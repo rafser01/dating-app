@@ -1,17 +1,18 @@
-import React, { useState, useCallback, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import {
   GiftedChat,
   IMessage,
-  Day,
   User,
   Send,
   InputToolbar,
+  DayProps,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
-import { Platform } from 'react-native'
+import { Alert, Platform } from 'react-native'
 import { useTheme } from 'styled-components'
 
 import { MessageListShimmer } from './Shimmer'
+import { format, isToday, isYesterday } from 'date-fns'
 
 import { registerForPushNotificationsAsync } from '../../utils/push-notifications'
 import { getUserProfile } from '../../fetchers/users'
@@ -23,7 +24,12 @@ import { useSendbirdContext } from '../../contexts/senbird'
 import formatMessages from '../../utils/format-messages'
 import Image from '../../components/Image'
 
-import { MessageListContainer } from './MessageList.styled'
+import {
+  DateView,
+  DayText,
+  MessageListContainer,
+  TimeText,
+} from './MessageList.styled'
 import {
   TConversation,
   TConversationResponse,
@@ -31,6 +37,9 @@ import {
 
 import NotificationAlert from './components/NotificationAlert'
 import { getConversations } from '../../fetchers/conversations'
+import { captureException } from '../../utils/sentry'
+import { SENTRY_LOG } from '../../constants/sentryLog'
+import { ONE_HOUR_IN_MS } from '../../constants'
 
 type Props = {
   previousMessages: IMessage[]
@@ -49,7 +58,6 @@ const MessageList = ({
   const conversationUserChat = conversation.members.find(
     (member) => member.user_id !== authUser?.id
   )
-
   const { data: conversationUser, isLoading } = useQuery<TUser, Error>(
     ['UserProfile', conversationUserChat?.user_id],
     () => getUserProfile(conversationUserChat?.user_id || ''),
@@ -63,10 +71,10 @@ const MessageList = ({
 
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
   const {
-    sendMessage,
     messages: messagesList,
     setUser,
     setConversations,
+    sendMessageByChannel,
   } = useSendbirdContext()
 
   const { data: conversationsData } = useQuery<TConversationResponse, Error>(
@@ -84,27 +92,41 @@ const MessageList = ({
     }
   }, [messagesList[conversation.channel_url], previousMessages])
 
-  const handleSend = useCallback(
-    async (message: string, user: User) => {
-      if (conversationUser || message) {
-        const newMsg = {
-          _id: new Date().toISOString(),
-          text: message,
-          createdAt: Date.now(),
-          user,
-        }
-        setMessages((previousMessages) =>
-          GiftedChat.append(previousMessages, [newMsg])
-        )
-        sendMessage({
-          message,
-          channelUrl: conversation.channel_url,
-          conversationUser: conversationUser,
-        })
-      }
-    },
-    [conversation]
-  )
+  const handleSend = (message: string, user: User) => {
+    if (!conversation) {
+      captureException(
+        new Error('conversation not found'),
+        SENTRY_LOG.CONVERSATION_NOT_FOUND,
+        ''
+      )
+      Alert.alert('Conversation not found')
+
+      return
+    }
+    if (!conversationUser) {
+      captureException(
+        new Error('conversationUser not found'),
+        SENTRY_LOG.CONVERSATION_USER_NOT_FOUND,
+        ''
+      )
+      Alert.alert('Conversation user not found')
+
+      return
+    }
+    if (!message) {
+      return
+    }
+    const newMsg = {
+      _id: new Date().toISOString(),
+      text: message,
+      createdAt: Date.now(),
+      user,
+    }
+    setMessages((previousMessages) =>
+      GiftedChat.append(previousMessages, [newMsg])
+    )
+    sendMessageByChannel(conversation.channel_url, conversationUser, message)
+  }
 
   useEffect(() => {
     if (authUser) {
@@ -129,6 +151,7 @@ const MessageList = ({
         <MessageListShimmer />
       ) : (
         <GiftedChat
+          dateFormat="llll"
           scrollToBottom
           isTyping
           infiniteScroll
@@ -167,13 +190,35 @@ const MessageList = ({
           user={{
             _id: authUser.id,
           }}
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          renderDay={(props: any) => (
-            <Day
-              {...props}
-              textStyle={{ fontFamily: typography.alata, fontWeight: 'bold' }}
-            />
-          )}
+          renderDay={(
+            props: Readonly<DayProps<IMessage>> &
+              Readonly<{
+                children?: React.ReactNode
+              }>
+          ) => {
+            const previousMessageDate = props.previousMessage
+              ?.createdAt as number
+            const messageDate = props.currentMessage?.createdAt as number
+
+            const dayString = isToday(messageDate)
+              ? 'Today, '
+              : isYesterday(messageDate)
+              ? 'Yesterday, '
+              : format(messageDate, 'E, MMM do, ')
+            const timeString = format(messageDate, 'hh:mm a')
+
+            if (
+              !previousMessageDate ||
+              messageDate - previousMessageDate > ONE_HOUR_IN_MS
+            ) {
+              return (
+                <DateView>
+                  <DayText>{dayString}</DayText>
+                  <TimeText>{timeString}</TimeText>
+                </DateView>
+              )
+            }
+          }}
           renderAvatar={() => {
             if (conversationUser?.avatar_url) {
               return (
@@ -194,20 +239,22 @@ const MessageList = ({
           }}
           renderBubble={(props: never) => <MessageBubble {...props} />}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          renderSend={(props: any) => (
-            <Send
-              {...props}
-              textStyle={{
-                color: props.text
-                  ? theme.colors.primary
-                  : theme.colors.paragraph,
-                fontSize: 15,
-                fontWeight: 'normal',
-                fontFamily: typography.helvetica,
-              }}
-              label={'Send'}
-            />
-          )}
+          renderSend={(props: any) =>
+            isLoading ? null : (
+              <Send
+                {...props}
+                textStyle={{
+                  color: props.text
+                    ? theme.colors.primary
+                    : theme.colors.paragraph,
+                  fontSize: 15,
+                  fontWeight: 'normal',
+                  fontFamily: typography.helvetica,
+                }}
+                label={'Send'}
+              />
+            )
+          }
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           renderInputToolbar={(props: any) => {
             if (isDeleted) {

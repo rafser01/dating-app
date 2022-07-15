@@ -45,7 +45,10 @@ import useSubscription from '../../hooks/use-subscription'
 import { SettingsContainerItemIcon } from '../../screens/Settings/Settings.styled'
 import { storage } from '../../utils/storage'
 import { useDispatch } from 'react-redux'
-import { setNumberOfLikesSentIncrementThunk } from '../../store/user'
+import {
+  getUserThunk,
+  setNumberOfLikesSentIncrementThunk,
+} from '../../store/user'
 import { RestorePurchase } from './RestorePurchase'
 import { Url } from '../../constants'
 
@@ -73,15 +76,24 @@ const AccountModal = ({
     useState<boolean>(false)
   const [enablePushNewMatch, setEnablePushNewMatch] = useState<boolean>(false)
   const [enablePushNewLike, setEnablePushNewLike] = useState<boolean>(false)
+  const [enablePushLikesRefresh, setEnablePushLikesRefresh] =
+    useState<boolean>(false)
   const [enableEmailNewMessage, setEnableEmailNewMessage] =
     useState<boolean>(false)
   const [enableEmailNewMatch, setEnableEmailNewMatch] = useState<boolean>(false)
   const [enableEmailNewLike, setEnableEmailNewLike] = useState<boolean>(false)
+  const [enableEmailLikesRefresh, setEnableEmailLikesRefresh] =
+    useState<boolean>(false)
   const [isSubscribed, setProduct] = useState<SubscriptionProduct | undefined>()
   const { user } = useSelector((state: RootState) => state.auth)
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
-    (body: TUserUpdateRequest) => updateUserProfile(body)
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: () => {
+        dispatch(getUserThunk())
+      },
+    }
   )
   const { packages } = useSubscription({})
   useEffect(() => {
@@ -94,9 +106,11 @@ const AccountModal = ({
       setEnablePushNewMessage(user.push_enabled_new_messages || false)
       setEnablePushNewMatch(user.push_enabled_new_matches || false)
       setEnablePushNewLike(user.push_enabled_new_likes || false)
+      setEnablePushLikesRefresh(user.push_enabled_likes_refresh || false)
       setEnableEmailNewMessage(user.email_enabled_new_messages || false)
       setEnableEmailNewMatch(user.email_enabled_new_matches || false)
       setEnableEmailNewLike(user.email_enabled_new_likes || false)
+      setEnableEmailLikesRefresh(user.email_enabled_likes_refresh || false)
       setUser(user)
     }
   }, [user])
@@ -261,6 +275,27 @@ const AccountModal = ({
                       />
                     )}
                   />
+                  <List.Item
+                    title="Likes refresh"
+                    right={() => (
+                      <Switch
+                        thumbColor={
+                          enablePushLikesRefresh
+                            ? theme.colors.primary
+                            : '#B4B4B4'
+                        }
+                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                        style={{ marginRight: 20 }}
+                        onValueChange={async (value: boolean) => {
+                          mutateUpdateUserProfile({
+                            push_enabled_likes_refresh: value,
+                          })
+                          setEnablePushLikesRefresh(value)
+                        }}
+                        value={enablePushLikesRefresh}
+                      />
+                    )}
+                  />
                 </List.Accordion>
 
                 {user?.email && (
@@ -329,6 +364,27 @@ const AccountModal = ({
                             setEnableEmailNewLike(value)
                           }}
                           value={enableEmailNewLike}
+                        />
+                      )}
+                    />
+                    <List.Item
+                      title="Likes refresh"
+                      right={() => (
+                        <Switch
+                          thumbColor={
+                            enableEmailLikesRefresh
+                              ? theme.colors.primary
+                              : '#B4B4B4'
+                          }
+                          trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                          style={{ marginRight: 20 }}
+                          onValueChange={async (value: boolean) => {
+                            mutateUpdateUserProfile({
+                              email_enabled_likes_refresh: value,
+                            })
+                            setEnableEmailLikesRefresh(value)
+                          }}
+                          value={enableEmailLikesRefresh}
                         />
                       )}
                     />

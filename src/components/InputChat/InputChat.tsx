@@ -10,7 +10,7 @@ import {
   InputChatFieldContainer,
 } from './InputChat.styled'
 
-const InputChat = ({ onSend }: InputChatProps) => {
+const InputChat = ({ onSend, isSendVisible }: InputChatProps) => {
   const [message, setMessage] = useState<string>('')
 
   const handleSend = () => {
@@ -28,13 +28,15 @@ const InputChat = ({ onSend }: InputChatProps) => {
           onChangeText={(msg: string) => setMessage(msg)}
         />
       </InputChatFieldContainer>
-      <InputChatButton
-        disabled={message === '' ? true : false}
-        onPress={handleSend}>
-        <InputChatButtonTitle disabled={message === '' ? true : false}>
-          Send
-        </InputChatButtonTitle>
-      </InputChatButton>
+      {isSendVisible && (
+        <InputChatButton
+          disabled={message === '' ? true : false}
+          onPress={handleSend}>
+          <InputChatButtonTitle disabled={message === '' ? true : false}>
+            Send
+          </InputChatButtonTitle>
+        </InputChatButton>
+      )}
     </InputChatContainer>
   )
 }
