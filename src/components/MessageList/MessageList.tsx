@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import {
   GiftedChat,
   IMessage,
@@ -8,7 +8,7 @@ import {
   DayProps,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
-import { Platform } from 'react-native'
+import { Alert, Platform } from 'react-native'
 import { useTheme } from 'styled-components'
 
 import { MessageListShimmer } from './Shimmer'
@@ -37,6 +37,8 @@ import {
 
 import NotificationAlert from './components/NotificationAlert'
 import { getConversations } from '../../fetchers/conversations'
+import { captureException } from '../../utils/sentry'
+import { SENTRY_LOG } from '../../constants/sentryLog'
 import { ONE_HOUR_IN_MS } from '../../constants'
 
 type Props = {
@@ -56,7 +58,6 @@ const MessageList = ({
   const conversationUserChat = conversation.members.find(
     (member) => member.user_id !== authUser?.id
   )
-
   const { data: conversationUser, isLoading } = useQuery<TUser, Error>(
     ['UserProfile', conversationUserChat?.user_id],
     () => getUserProfile(conversationUserChat?.user_id || ''),
@@ -70,10 +71,10 @@ const MessageList = ({
 
   const [messages, setMessages] = useState<IMessage[]>(previousMessages)
   const {
-    sendMessage,
     messages: messagesList,
     setUser,
     setConversations,
+    sendMessageByChannel,
   } = useSendbirdContext()
 
   const { data: conversationsData } = useQuery<TConversationResponse, Error>(
@@ -91,27 +92,41 @@ const MessageList = ({
     }
   }, [messagesList[conversation.channel_url], previousMessages])
 
-  const handleSend = useCallback(
-    async (message: string, user: User) => {
-      if (conversationUser || message) {
-        const newMsg = {
-          _id: new Date().toISOString(),
-          text: message,
-          createdAt: Date.now(),
-          user,
-        }
-        setMessages((previousMessages) =>
-          GiftedChat.append(previousMessages, [newMsg])
-        )
-        sendMessage({
-          message,
-          channelUrl: conversation.channel_url,
-          conversationUser: conversationUser,
-        })
-      }
-    },
-    [conversation]
-  )
+  const handleSend = (message: string, user: User) => {
+    if (!conversation) {
+      captureException(
+        new Error('conversation not found'),
+        SENTRY_LOG.CONVERSATION_NOT_FOUND,
+        ''
+      )
+      Alert.alert('Conversation not found')
+
+      return
+    }
+    if (!conversationUser) {
+      captureException(
+        new Error('conversationUser not found'),
+        SENTRY_LOG.CONVERSATION_USER_NOT_FOUND,
+        ''
+      )
+      Alert.alert('Conversation user not found')
+
+      return
+    }
+    if (!message) {
+      return
+    }
+    const newMsg = {
+      _id: new Date().toISOString(),
+      text: message,
+      createdAt: Date.now(),
+      user,
+    }
+    setMessages((previousMessages) =>
+      GiftedChat.append(previousMessages, [newMsg])
+    )
+    sendMessageByChannel(conversation.channel_url, conversationUser, message)
+  }
 
   useEffect(() => {
     if (authUser) {
@@ -224,20 +239,22 @@ const MessageList = ({
           }}
           renderBubble={(props: never) => <MessageBubble {...props} />}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          renderSend={(props: any) => (
-            <Send
-              {...props}
-              textStyle={{
-                color: props.text
-                  ? theme.colors.primary
-                  : theme.colors.paragraph,
-                fontSize: 15,
-                fontWeight: 'normal',
-                fontFamily: typography.helvetica,
-              }}
-              label={'Send'}
-            />
-          )}
+          renderSend={(props: any) =>
+            isLoading ? null : (
+              <Send
+                {...props}
+                textStyle={{
+                  color: props.text
+                    ? theme.colors.primary
+                    : theme.colors.paragraph,
+                  fontSize: 15,
+                  fontWeight: 'normal',
+                  fontFamily: typography.helvetica,
+                }}
+                label={'Send'}
+              />
+            )
+          }
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           renderInputToolbar={(props: any) => {
             if (isDeleted) {
