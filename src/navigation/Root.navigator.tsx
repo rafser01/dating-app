@@ -25,9 +25,10 @@ import {
   setLoader,
 } from '../store/matches'
 import { useSendbirdContext } from '../contexts/senbird'
-import { getUserInterested } from '../fetchers/users'
+import { getCounters, getUserInterested } from '../fetchers/users'
 import { captureException } from '../utils/sentry'
 import { SENTRY_LOG } from '../constants/sentryLog'
+import { BACKGROUND_NOTIFICATION_TASK } from '../constants'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -93,6 +94,20 @@ const RootStack = () => {
     dispatch(setUser(user))
     setContextUser(user)
   }, [user])
+  const updateBadge = async () => {
+    const countersData = await getCounters()
+    if (!countersData) return
+    const likes = countersData?.number_likes
+    const matches = countersData?.number_matches
+    const total = likes + matches
+    if (total > 0) {
+      Notifications.setBadgeCountAsync(total)
+    }
+    await queryClient.invalidateQueries('Counters')
+    await queryClient.prefetchQuery(['UserInterested'], () =>
+      getUserInterested()
+    )
+  }
 
   useEffect(() => {
     const init = async () => {
@@ -100,8 +115,9 @@ const RootStack = () => {
       if (token) setPushToken(token)
       // This listener is fired whenever a notification is received while the app is foregrounded
       notificationListener.current =
-        Notifications.addNotificationReceivedListener(() => {
+        Notifications.addNotificationReceivedListener(async () => {
           dispatch(getConversationsThunk())
+          await updateBadge()
         })
 
       // This listener is fired whenever a user taps on or interacts with a notification (works when app is foregrounded, backgrounded, or killed)
@@ -110,7 +126,7 @@ const RootStack = () => {
           async (event: Notifications.NotificationResponse) => {
             setNotification(event?.notification as never)
             dispatch(getConversationsThunk())
-
+            await updateBadge()
             try {
               if (event?.notification?.request?.content?.body) {
                 const message: string =
@@ -201,6 +217,13 @@ const RootStack = () => {
       navigate('AUTH_NAVIGATOR' as never, { screen: 'LANDING_SCREEN' } as never)
     }
   }, [isForceSignIn])
+
+  /**
+   * Register background task for PN
+   */
+  useEffect(() => {
+    Notifications.registerTaskAsync(BACKGROUND_NOTIFICATION_TASK)
+  }, [])
 
   return (
     <Stack.Navigator

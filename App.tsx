@@ -12,6 +12,8 @@ import {
 import * as Device from 'expo-device'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { Provider } from 'react-redux'
+import * as TaskManager from 'expo-task-manager'
+
 import {
   canExit,
   RootNavigator,
@@ -28,6 +30,9 @@ import { RouteProvider } from './src/contexts/route'
 import store from './src/store'
 import { queryClient, setup } from './src/utils'
 import { initializeSendbird } from './src/utils/initSendBird'
+import { BACKGROUND_NOTIFICATION_TASK } from './src/constants'
+import { getCounters, getUserInterested } from './src/fetchers/users'
+import { setBadgeCountAsync } from 'expo-notifications'
 
 setup()
 export const sendbird = initializeSendbird()
@@ -92,6 +97,35 @@ const App = () => {
       return
     }
   }, [appStateVisible])
+
+  /**
+   * Define Task in TaskManager for background service
+   */
+  useEffect(() => {
+    TaskManager.defineTask(
+      BACKGROUND_NOTIFICATION_TASK,
+      async ({ data, error, executionInfo }) => {
+        console.log(
+          'Received a notification in the background!',
+          data,
+          error,
+          executionInfo
+        )
+        const countersData = await getCounters()
+        if (!countersData) return
+        const likes = countersData?.number_likes
+        const matches = countersData?.number_matches
+        const total = likes + matches
+        if (total > 0) {
+          setBadgeCountAsync(total)
+        }
+        await queryClient.invalidateQueries('Counters')
+        await queryClient.prefetchQuery(['UserInterested'], () =>
+          getUserInterested()
+        )
+      }
+    )
+  }, [])
 
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
