@@ -2,16 +2,17 @@ import React, { useState, useEffect } from 'react'
 import {
   GiftedChat,
   IMessage,
-  Day,
   User,
   Send,
   InputToolbar,
+  DayProps,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
 import { Alert, Platform } from 'react-native'
 import { useTheme } from 'styled-components'
 
 import { MessageListShimmer } from './Shimmer'
+import { format, isToday, isYesterday } from 'date-fns'
 
 import { registerForPushNotificationsAsync } from '../../utils/push-notifications'
 import { getUserProfile } from '../../fetchers/users'
@@ -23,7 +24,12 @@ import { useSendbirdContext } from '../../contexts/senbird'
 import formatMessages from '../../utils/format-messages'
 import Image from '../../components/Image'
 
-import { MessageListContainer } from './MessageList.styled'
+import {
+  DateView,
+  DayText,
+  MessageListContainer,
+  TimeText,
+} from './MessageList.styled'
 import {
   TConversation,
   TConversationResponse,
@@ -33,6 +39,7 @@ import NotificationAlert from './components/NotificationAlert'
 import { getConversations } from '../../fetchers/conversations'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
+import { ONE_HOUR_IN_MS } from '../../constants'
 
 type Props = {
   previousMessages: IMessage[]
@@ -144,6 +151,7 @@ const MessageList = ({
         <MessageListShimmer />
       ) : (
         <GiftedChat
+          dateFormat="llll"
           scrollToBottom
           isTyping
           infiniteScroll
@@ -182,13 +190,35 @@ const MessageList = ({
           user={{
             _id: authUser.id,
           }}
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          renderDay={(props: any) => (
-            <Day
-              {...props}
-              textStyle={{ fontFamily: typography.alata, fontWeight: 'bold' }}
-            />
-          )}
+          renderDay={(
+            props: Readonly<DayProps<IMessage>> &
+              Readonly<{
+                children?: React.ReactNode
+              }>
+          ) => {
+            const previousMessageDate = props.previousMessage
+              ?.createdAt as number
+            const messageDate = props.currentMessage?.createdAt as number
+
+            const dayString = isToday(messageDate)
+              ? 'Today, '
+              : isYesterday(messageDate)
+              ? 'Yesterday, '
+              : format(messageDate, 'E, MMM do, ')
+            const timeString = format(messageDate, 'hh:mm a')
+
+            if (
+              !previousMessageDate ||
+              messageDate - previousMessageDate > ONE_HOUR_IN_MS
+            ) {
+              return (
+                <DateView>
+                  <DayText>{dayString}</DayText>
+                  <TimeText>{timeString}</TimeText>
+                </DateView>
+              )
+            }
+          }}
           renderAvatar={() => {
             if (conversationUser?.avatar_url) {
               return (
