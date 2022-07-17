@@ -86,6 +86,7 @@ export type TUser = {
   preferences?: TUserPreference
   apple_purchase_receipt?: AppleReceipt
   subscription?: UserSubscription
+  images?: UserImages[]
 }
 
 export interface AppleReceipt {
@@ -141,4 +142,9 @@ export type TPushNotificationNewMessageRequest = {
 export type TCounters = {
   number_matches: number
   number_likes: number
+}
+
+export interface UserImages {
+  id: string
+  url: string
 }

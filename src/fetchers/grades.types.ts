@@ -4,6 +4,8 @@ export type TUpsertGradeRequest = {
   recipient_user_id: string
   liked: boolean
   reported?: boolean
+  quote_id?: string
+  image_id?: string
 }
 
 export type TUpsertGradeResponse = {
