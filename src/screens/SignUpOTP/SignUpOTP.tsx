@@ -36,12 +36,14 @@ import {
 } from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { testAutomationIds } from '../../constants/testConfig'
+import useNotificationBadge from '../../hooks/use-notification-badge'
 
 const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const queryClient = useQueryClient()
   const { showActionSheetWithOptions } = useActionSheet()
+  const { updateBadge } = useNotificationBadge()
   const { phone, requestId } = route.params
   const [code, setCode] = useState('')
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
@@ -124,6 +126,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             phone: phone,
           })
           queryClient.invalidateQueries(['Me'])
+          await updateBadge(queryClient)
           navigation.navigate(
             'PRIMARY_NAVIGATOR' as never,
             { screen: 'HOME_NAVIGATOR' } as never

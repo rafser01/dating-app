@@ -31,8 +31,7 @@ import store from './src/store'
 import { queryClient, setup } from './src/utils'
 import { initializeSendbird } from './src/utils/initSendBird'
 import { BACKGROUND_NOTIFICATION_TASK } from './src/constants'
-import { getCounters, getUserInterested } from './src/fetchers/users'
-import { setBadgeCountAsync } from 'expo-notifications'
+import useNotificationBadge from './src/hooks/use-notification-badge'
 
 setup()
 export const sendbird = initializeSendbird()
@@ -44,6 +43,7 @@ export type RootParamList = {
 const App = () => {
   const [initialNavigationState] = useState()
   const navigationRef = useRef<NavigationContainerRef<RootParamList>>(null)
+  const { updateBadge } = useNotificationBadge()
   const appState = useRef(AppState.currentState)
   const [appStateVisible, setAppStateVisible] = useState(appState.current)
   setRootNavigation(
@@ -103,18 +103,7 @@ const App = () => {
    */
   useEffect(() => {
     TaskManager.defineTask(BACKGROUND_NOTIFICATION_TASK, async () => {
-      const countersData = await getCounters()
-      if (!countersData) return
-      const likes = countersData?.number_likes
-      const matches = countersData?.number_matches
-      const total = likes + matches
-      if (total > 0) {
-        await setBadgeCountAsync(total)
-      }
-      await queryClient.invalidateQueries('Counters')
-      await queryClient.prefetchQuery(['UserInterested'], () =>
-        getUserInterested()
-      )
+      await updateBadge(queryClient)
     })
   }, [])
 
