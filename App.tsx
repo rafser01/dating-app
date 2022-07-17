@@ -102,29 +102,20 @@ const App = () => {
    * Define Task in TaskManager for background service
    */
   useEffect(() => {
-    TaskManager.defineTask(
-      BACKGROUND_NOTIFICATION_TASK,
-      async ({ data, error, executionInfo }) => {
-        console.log(
-          'Received a notification in the background!',
-          data,
-          error,
-          executionInfo
-        )
-        const countersData = await getCounters()
-        if (!countersData) return
-        const likes = countersData?.number_likes
-        const matches = countersData?.number_matches
-        const total = likes + matches
-        if (total > 0) {
-          setBadgeCountAsync(total)
-        }
-        await queryClient.invalidateQueries('Counters')
-        await queryClient.prefetchQuery(['UserInterested'], () =>
-          getUserInterested()
-        )
+    TaskManager.defineTask(BACKGROUND_NOTIFICATION_TASK, async () => {
+      const countersData = await getCounters()
+      if (!countersData) return
+      const likes = countersData?.number_likes
+      const matches = countersData?.number_matches
+      const total = likes + matches
+      if (total > 0) {
+        await setBadgeCountAsync(total)
       }
-    )
+      await queryClient.invalidateQueries('Counters')
+      await queryClient.prefetchQuery(['UserInterested'], () =>
+        getUserInterested()
+      )
+    })
   }, [])
 
   return (
