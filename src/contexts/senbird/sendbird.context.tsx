@@ -252,10 +252,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
           })
           if (user) await sendMessageAnalytics(user)
 
-          await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SEND_MESSAGE, {
-            mode: user?.match_mode,
-            location: user?.location,
-          })
           fetchMessagesByChannelUrl(channelUrl).then(
             async (messagesForChannel) => {
               const messsagesWithUserIds = messagesForChannel?.map(
