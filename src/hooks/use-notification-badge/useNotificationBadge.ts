@@ -14,7 +14,7 @@ const useNotificationBadge = () => {
       if (status !== 'granted') {
         captureException(
           new Error('Notification permission denied by user'),
-          SENTRY_LOG.GET_COUNTERS_API_ERROR,
+          SENTRY_LOG.NOTIFICATION_PERMISSION_DENIED,
           ''
         )
         return
