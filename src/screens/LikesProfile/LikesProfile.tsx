@@ -16,7 +16,7 @@ import {
 } from '../../fetchers/grades.types'
 
 import { LikesProfileProps } from '.'
-import DiscoverProfile from '../../components/DiscoverProfile'
+import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
 import {
@@ -143,11 +143,32 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     refetchData()
   }, [isLoading])
 
-  const handleAction = async (isLike: boolean) => {
-    mutateUpsertGrade({
-      recipient_user_id: user.id,
-      liked: isLike,
-    })
+  const handleAction = async (
+    isLike: boolean,
+    id?: string,
+    type?: LikeType
+  ) => {
+    if (!isLike) {
+      mutateUpsertGrade({
+        recipient_user_id: user.id,
+        liked: isLike,
+      })
+      return
+    }
+    if (!id || !type) return
+    if (type == 'image') {
+      mutateUpsertGrade({
+        recipient_user_id: user.id,
+        liked: true,
+        image_id: id,
+      })
+    } else {
+      mutateUpsertGrade({
+        recipient_user_id: user.id,
+        liked: true,
+        quote_id: id,
+      })
+    }
   }
 
   return (
@@ -188,7 +209,9 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
                 ]}>
                 <DiscoverProfile
                   user={user}
-                  onPressLike={() => handleAction(true)}
+                  onPressLike={(id: string, type: LikeType) =>
+                    handleAction(true, id, type)
+                  }
                 />
               </Animated.View>
               <DislikeProfileAnimation
