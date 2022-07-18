@@ -14,10 +14,10 @@
     "prepare": "husky install",
     "pretty": "prettier . --write ",
     "setup": "yarn; yarn pod:install; yarn gradle;",
-    "xcode": "xed ios",
     "start": "react-native start",
     "start-reset-cache": "yarn start --reset-cache ",
-    "test": "jest --passWithNoTests"
+    "test": "jest --passWithNoTests",
+    "xcode": "xed ios"
   },
   "dependencies": {
     "@expo/react-native-action-sheet": "^3.13.0",
