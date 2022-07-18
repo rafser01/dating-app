@@ -28,6 +28,8 @@ import { useSendbirdContext } from '../contexts/senbird'
 import { getUserInterested } from '../fetchers/users'
 import { captureException } from '../utils/sentry'
 import { SENTRY_LOG } from '../constants/sentryLog'
+import { BACKGROUND_NOTIFICATION_TASK } from '../constants'
+import useNotificationBadge from '../hooks/use-notification-badge'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -42,6 +44,8 @@ const RootStack = () => {
   const [accessToken, setAccessToken] = useState<string | null>(null)
   const { user, setPushToken, isUserDataLoading } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
+  const { updateBadge } = useNotificationBadge()
+
   const { navigate } = useNavigation()
   const dispatch = useDispatch<AppDispatch>()
   const { isLoggedIn, isRefreshTokenLoading, isForceSignIn } = useSelector(
@@ -100,8 +104,9 @@ const RootStack = () => {
       if (token) setPushToken(token)
       // This listener is fired whenever a notification is received while the app is foregrounded
       notificationListener.current =
-        Notifications.addNotificationReceivedListener(() => {
+        Notifications.addNotificationReceivedListener(async () => {
           dispatch(getConversationsThunk())
+          await updateBadge(queryClient)
         })
 
       // This listener is fired whenever a user taps on or interacts with a notification (works when app is foregrounded, backgrounded, or killed)
@@ -110,7 +115,7 @@ const RootStack = () => {
           async (event: Notifications.NotificationResponse) => {
             setNotification(event?.notification as never)
             dispatch(getConversationsThunk())
-
+            await updateBadge(queryClient)
             try {
               if (event?.notification?.request?.content?.body) {
                 const message: string =
@@ -201,6 +206,13 @@ const RootStack = () => {
       navigate('AUTH_NAVIGATOR' as never, { screen: 'LANDING_SCREEN' } as never)
     }
   }, [isForceSignIn])
+
+  /**
+   * Register background task for PN
+   */
+  useEffect(() => {
+    Notifications.registerTaskAsync(BACKGROUND_NOTIFICATION_TASK)
+  }, [])
 
   return (
     <Stack.Navigator
