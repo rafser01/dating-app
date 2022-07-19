@@ -13,6 +13,7 @@ import store, {
   setRefreshToken,
   setToken,
   setUser,
+  onLogout
 } from '../store'
 import { captureException } from './sentry'
 import { SENTRY_LOG } from '../constants/sentryLog'
@@ -88,4 +89,5 @@ export const reset = async () => {
   store?.dispatch(setToken(null))
   store?.dispatch(setUser(null))
   store?.dispatch(setRefreshToken(null))
+  store?.dispatch(onLogout())
 }

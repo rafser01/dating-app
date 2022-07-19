@@ -17,10 +17,9 @@ import SignUpPhotosScreen from '../screens/SignUpPhotos'
 import SignUpProfileAnswers from '../screens/SignUpProfileAnswers'
 import { palette } from '../theme/palette'
 import WelcomeScreen from '../screens/Welcome'
-import Splash from '../screens/Splash'
 
 export type AuthParamList = {
-  SPLASH_SCREEN: undefined
+  //SPLASH_SCREEN: undefined
   LANDING_SCREEN: undefined
   SIGN_IN_SCREEN: undefined
   SIGN_UP_PHONE_NUMBER_SCREEN?: {
@@ -52,7 +51,7 @@ const Stack = createNativeStackNavigator<AuthParamList>()
 export function AuthNavigator() {
   return (
     <Stack.Navigator
-      initialRouteName={'SPLASH_SCREEN'}
+      initialRouteName={'LANDING_SCREEN'}
       screenOptions={{
         gestureEnabled: true,
         headerShown: false,
@@ -60,7 +59,6 @@ export function AuthNavigator() {
           backgroundColor: palette.background,
         },
       }}>
-      <Stack.Screen name="SPLASH_SCREEN" component={Splash} />
       <Stack.Screen name="LANDING_SCREEN" component={LandingScreen} />
       <Stack.Screen
         name="SIGN_UP_PHONE_NUMBER_SCREEN"

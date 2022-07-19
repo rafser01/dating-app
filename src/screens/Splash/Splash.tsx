@@ -29,6 +29,8 @@ export const Splash = ({ navigation }: SplashNotificationProps) => {
       return
     }
     const unsubscribe = setTimeout(async () => {
+      // TODO:(ALI) Taking token from local storage and moving it over to redux store , instead we can use a persist auth reducer and manage token from there ..
+      // Insted of managing in 2 places
       const access_token = await storage.getString('TOKEN')
       const refresh_token = await storage.getString('REFRESH_TOKEN')
       if (access_token) {
@@ -41,20 +43,20 @@ export const Splash = ({ navigation }: SplashNotificationProps) => {
         dispatch(setUser(authUser))
         dispatch(setLoggedIn(true))
       }
-      if (
-        authUser &&
-        authUser?.pending_signup_step !== LABLES.SIGN_UP_WELCOME_SCREEN
-      ) {
-        navigation.navigate('AUTH_NAVIGATOR', {
-          screen: authUser?.pending_signup_step || LABLES.SIGN_UP_EMAIL_SCREEN,
-        })
-      } else if (
-        access_token &&
-        refresh_token &&
-        authUser?.pending_signup_step === LABLES.SIGN_UP_WELCOME_SCREEN
-      ) {
-        navigation.navigate('PRIMARY_NAVIGATOR')
-      }
+      // if (
+      //   authUser &&
+      //   authUser?.pending_signup_step !== LABLES.SIGN_UP_WELCOME_SCREEN
+      // ) {
+      //   navigation.navigate('AUTH_NAVIGATOR', {
+      //     screen: authUser?.pending_signup_step || LABLES.SIGN_UP_EMAIL_SCREEN,
+      //   })
+      // } else if (
+      //   access_token &&
+      //   refresh_token &&
+      //   authUser?.pending_signup_step === LABLES.SIGN_UP_WELCOME_SCREEN
+      // ) {
+      //   navigation.navigate('PRIMARY_NAVIGATOR')
+      // }
     }, 3000)
     return () => {
       unsubscribe && clearTimeout(unsubscribe)

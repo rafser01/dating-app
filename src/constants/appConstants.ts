@@ -3,3 +3,5 @@ export const LABLES = {
   SIGN_UP_EMAIL_SCREEN: 'SIGN_UP_EMAIL_SCREEN',
 }
 export const DEFAULT_AGE = 18
+
+export const SPLASH_TIMEOUT = 3000

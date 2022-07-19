@@ -69,6 +69,9 @@ const UserSlice = createSlice({
     setForceSignin: (state, { payload }) => {
       state.isForceSignIn = payload
     },
+    onLogout: () => {
+      initialState
+    },
   },
   name: 'authSlice',
   extraReducers: (builder) => {
@@ -106,5 +109,6 @@ export const {
   setSurveySkip,
   setReFreshTokenTry,
   setForceSignin,
+  onLogout,
 } = UserSlice.actions
 export default UserSlice.reducer

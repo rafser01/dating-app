@@ -122,10 +122,10 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             phone: phone,
           })
           queryClient.invalidateQueries(['Me'])
-          navigation.navigate(
-            'PRIMARY_NAVIGATOR' as never,
-            { screen: 'HOME_NAVIGATOR' } as never
-          )
+          // navigation.navigate(
+          //   'PRIMARY_NAVIGATOR' as never,
+          //   { screen: 'HOME_NAVIGATOR' } as never
+          // )
         } else {
           Amplitude.setUserIdAsync(phone)
           Amplitude.logEventWithPropertiesAsync(AMPLITUDE_ACCOUNT_CREATED, {
