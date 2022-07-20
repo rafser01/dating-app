@@ -13,7 +13,7 @@ import store, {
   setRefreshToken,
   setToken,
   setUser,
-  onLogout
+  onLogout,
 } from '../store'
 import { captureException } from './sentry'
 import { SENTRY_LOG } from '../constants/sentryLog'

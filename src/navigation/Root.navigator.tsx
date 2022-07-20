@@ -15,7 +15,6 @@ import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { useRouteContext } from '../contexts/route'
-import { setUser } from '../store/user'
 import { AppDispatch, RootState } from '../store'
 import { registerForPushNotificationsAsync } from '../utils/push-notifications'
 import {
@@ -89,12 +88,9 @@ const RootStack = () => {
   }, [channels, conversations?.sb_app_id, conversations?.data])
 
   useEffect(() => {
-    // TODO: We are taking user from AuthContext and moving it to Redux store
-    // This should be improved and moved to Redux store for good.
-    // There is alread a dispatch to setUser in AuthContext so this is probably not needed.
     if (!user) return
-    dispatch(setUser(user))
-    setContextUser(user) // TODO: ALI-> Make useSendbirdContext use auth/user from redux instead of Auth Context
+    // TODO: ALI-> Make useSendbirdContext use auth/user from redux instead of Auth Context
+    setContextUser(user)
   }, [user])
 
   // TODO:(ALI) Need to test addNotificationResponseReceivedListener works or not after navigation refactor. Maybe needs move listener inside Primary Nav
