@@ -40,6 +40,11 @@ import { getConversations } from '../../fetchers/conversations'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { ONE_HOUR_IN_MS } from '../../constants'
+import { Matches } from '../../fetchers/matches/Maches.props'
+import { getMatch } from '../../fetchers/matches'
+import { TUserQuote } from '../../fetchers/user_quotes.types'
+import { getUserQuotes } from '../../fetchers/user_quotes'
+import { LikedComponent } from './components/Liked.component'
 
 type Props = {
   previousMessages: IMessage[]
@@ -65,6 +70,29 @@ const MessageList = ({
       enabled: !!conversationUserChat,
     }
   )
+  const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
+    ['UserQuotes', authUser.id],
+    () => getUserQuotes(authUser.id)
+  )
+  const {
+    data: matches,
+    isLoading: isMatchDataLoading,
+    isError: isMatchError,
+    error: getMatchError,
+  } = useQuery<Matches, Error>(
+    ['Matches', conversation.channel_url],
+    () => getMatch(conversation?.channel_url),
+    {
+      enabled: !!conversation?.channel_url,
+    }
+  )
+
+  useEffect(() => {
+    if (isMatchDataLoading || !matches) return
+    if (isMatchError) {
+      captureException(getMatchError, SENTRY_LOG.GET_MATCH_API_ERROR, '')
+    }
+  }, [isMatchDataLoading, isMatchError])
 
   const isDeleted =
     !conversationUserChat || (conversationUser && conversationUser.deleted)
@@ -84,13 +112,39 @@ const MessageList = ({
 
   useEffect(() => {
     if (messagesList[conversation.channel_url]) {
-      const formatMsgs = formatMessages(messagesList[conversation.channel_url])
+      const formatMsgs: IMessage[] = formatMessages(
+        messagesList[conversation.channel_url]
+      )
+      const conversationUserGrades =
+        matches &&
+        matches.grades?.filter(
+          (item) =>
+            item.user_id == authUser.id && (!item?.image_id || item?.quote_id)
+        )
+      if (conversationUserGrades && conversationUserGrades?.length > 0) {
+        const likedMsg: IMessage = {
+          _id: 1000,
+          text: `Liked your ${
+            !conversationUserGrades[0].image_id ? 'answer' : 'photo'
+          }.`, // TODO: remove not operator 'photo' : 'answer'
+          // image: authUser?.images[0].url, // TODO: filter with image_id from grades
+          question: userQuotesData && userQuotesData[0].prompt?.text,
+          answer: userQuotesData && userQuotesData[0].quote,
+          user: {
+            _id: conversationUser?.id,
+            name: conversationUser?.first_name,
+          },
+          createdAt: Date.now(),
+        }
+        formatMsgs.splice(1, 0, likedMsg)
+      }
       setMessages(formatMsgs)
     }
-    if (previousMessages) {
-      setMessages(previousMessages)
-    }
-  }, [messagesList[conversation.channel_url], previousMessages])
+    // TODO: redundant usage,
+    // if (previousMessages) {
+    //   setMessages(previousMessages)
+    // }
+  }, [messagesList[conversation.channel_url], matches?.id])
 
   const handleSend = (message: string, user: User) => {
     if (!conversation) {
@@ -236,6 +290,17 @@ const MessageList = ({
                 />
               )
             }
+          }}
+          renderCustomView={(props) => {
+            if (props.currentMessage?.text.includes('Liked your answer')) {
+              return (
+                <LikedComponent
+                  answer={props?.currentMessage?.answer}
+                  question={props?.currentMessage?.question}
+                />
+              )
+            }
+            return null
           }}
           renderBubble={(props: never) => <MessageBubble {...props} />}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
