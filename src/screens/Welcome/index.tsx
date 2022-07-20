@@ -10,7 +10,6 @@ import {
 } from 'react-native'
 import { useMutation, useQueryClient } from 'react-query'
 
-import { useNavigation } from '@react-navigation/native'
 import { validateUserProfile } from '../../fetchers/users'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
@@ -24,7 +23,6 @@ import { theme } from '../../theme'
 
 const WelcomeScreen = () => {
   const queryClient = useQueryClient()
-  const navigation = useNavigation()
 
   const { mutate: mutateValidateUserProfile } = useMutation(
     () => validateUserProfile(),
@@ -32,7 +30,9 @@ const WelcomeScreen = () => {
       onSuccess: (response: TUserProfileCompletedResponse) => {
         queryClient.invalidateQueries(['Me'])
         if (response?.profile_completed) {
-          navigation.navigate('PRIMARY_NAVIGATOR')
+          // navigation.navigate('PRIMARY_NAVIGATOR')
+          // Will automatically navigate to the primary navigator once the condition becomes true in Root Navigator
+          // Based on pending_signup_state , token.
         }
         Amplitude.setUserPropertiesAsync({
           is_profile_completed: response.profile_completed,

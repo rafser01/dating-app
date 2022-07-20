@@ -135,6 +135,9 @@
   "jest": {
     "preset": "jest-expo"
   },
+  "resolutions": {
+    "@types/react": "17.0.2"
+  },
   "name": "gather-app",
   "version": "1.0.0"
 }

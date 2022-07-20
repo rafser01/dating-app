@@ -5,7 +5,6 @@ import {
   useNavigation,
 } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
-import { storage } from '../utils/storage'
 import * as Linking from 'expo-linking'
 import * as Notifications from 'expo-notifications'
 import { useDispatch, useSelector } from 'react-redux'
@@ -16,7 +15,7 @@ import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { useRouteContext } from '../contexts/route'
-import { setForceSignin, setToken, setUser } from '../store/user'
+import { setUser } from '../store/user'
 import { AppDispatch, RootState } from '../store'
 import { registerForPushNotificationsAsync } from '../utils/push-notifications'
 import {
@@ -43,15 +42,12 @@ export type RootParamList = {
 const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
-  // const [accessToken, setAccessToken] = useState<string | null>(null)
-  const { user, setPushToken, isUserDataLoading } = useAuthContext()
+  const { user, setPushToken } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
   const { navigate } = useNavigation()
   const dispatch = useDispatch<AppDispatch>()
   const {
     isLoggedIn,
-    isRefreshTokenLoading,
-    isForceSignIn,
     user: reduxUser,
     token,
   } = useSelector((state: RootState) => state.auth)
@@ -93,17 +89,12 @@ const RootStack = () => {
   }, [channels, conversations?.sb_app_id, conversations?.data])
 
   useEffect(() => {
-    // TODO : This needs to be moved into PrimaryNavigator since it will be only access if user token exists
-    if (!isLoggedIn) return
-    dispatch(getConversationsThunk())
-  }, [isLoggedIn])
-
-  useEffect(() => {
     // TODO: We are taking user from AuthContext and moving it to Redux store
     // This should be improved and moved to Redux store for good.
+    // There is alread a dispatch to setUser in AuthContext so this is probably not needed.
     if (!user) return
     dispatch(setUser(user))
-    setContextUser(user)
+    setContextUser(user) // TODO: ALI-> Make useSendbirdContext use auth/user from redux instead of Auth Context
   }, [user])
 
   // TODO:(ALI) Need to test addNotificationResponseReceivedListener works or not after navigation refactor. Maybe needs move listener inside Primary Nav
@@ -165,14 +156,7 @@ const RootStack = () => {
   }, [])
 
   useEffect(() => {
-    //const setTokenLocal = async () => {
-    // TODO:(ALI) Why are we doing this here ? It is already done in splash
-    // const token = await storage.getString('TOKEN')
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    // dispatch(setToken(token))
-    // setAccessToken(token)
-    // }
+    // TODO: ALI-> Why is dep isLoggedIn used ?
     const handleUrl = async () => {
       const url = await Linking.getInitialURL()
       if (url?.includes('/email/unsubscribe')) {
@@ -187,7 +171,7 @@ const RootStack = () => {
       // TODO: we have to refactor this code due to console warning
       Linking.addEventListener('url', handleUrl)
     }
-    //setTokenLocal()
+
     init()
     return () => {
       Linking.removeEventListener('url', handleUrl)
@@ -207,12 +191,11 @@ const RootStack = () => {
   // TODO: ALI -> 1.Check if access token exists
   // 2. Check if user object exists , if it does then check pending_signup_step and determine based on that logged in or not
   // 3. Base the whole logic on user ,user pending signup step and access token
-  // const { user } = useSelector((state: RootState) => state.auth)
-
   const shouldUserLoggin =
     token &&
     reduxUser &&
     reduxUser.pending_signup_step === LABLES.SIGN_UP_WELCOME_SCREEN
+
   return (
     <Stack.Navigator
       initialRouteName="Splash"

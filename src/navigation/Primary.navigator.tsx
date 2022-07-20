@@ -4,6 +4,7 @@ import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { Animated } from 'react-native'
 import * as Notifications from 'expo-notifications'
+import { useDispatch } from 'react-redux'
 
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
@@ -16,6 +17,8 @@ import { MatchesNavigator } from './Matches.navigator'
 import { LikesNavigator } from './Likes.navigator'
 import { useRouteContext } from '../contexts/route'
 import { SCREEN_HEIGHT } from '../constants/layout'
+import { getConversationsThunk } from '../store/matches'
+import { AppDispatch } from '../store'
 
 import { TCounters } from '../fetchers/users.types'
 import { getCounters } from '../fetchers/users'
@@ -64,6 +67,7 @@ export type PrimaryParamList = {
 const Tab = createBottomTabNavigator()
 
 export const PrimaryNavigator = () => {
+  const dispatch = useDispatch<AppDispatch>()
   const { currentRoute } = useRouteContext()
   const [showTab, setShowTab] = useState<boolean>(true)
   const [transform] = useState(new Animated.Value(0))
@@ -106,6 +110,11 @@ export const PrimaryNavigator = () => {
       useNativeDriver: true,
     }).start()
   }, [showTab])
+
+  useEffect(() => {
+    // TODO: ALI-> Why is this needed here when its already present in Discovery screen
+    dispatch(getConversationsThunk())
+  }, [])
 
   return (
     <Tab.Navigator

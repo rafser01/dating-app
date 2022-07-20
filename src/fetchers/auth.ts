@@ -1,10 +1,7 @@
 import { axios } from './axios'
 import { URL_AUTH, URL_AUTH_OTPS, URL_AUTH_REFRESH_TOKEN } from './urls'
 import { storage } from '../utils/storage'
-import {
-  ACCESS_TOKEN_STORAGE,
-  REFRESH_TOKEN_STORAGE,
-} from '../constants/storage'
+
 import {
   TCreateOTPResponse,
   TRegisterUserOrLoginRequest,
@@ -17,7 +14,7 @@ import {
   setToken,
   setReFreshTokenTry,
   setLoggedIn,
-  setUser
+  setUser,
 } from '../store/user'
 
 export const createOTP = async (phone: string): Promise<TCreateOTPResponse> => {
@@ -41,8 +38,6 @@ export const registerUserOrLogin = async (
     store?.dispatch(setUser(userData))
     store?.dispatch(setToken(access_token))
     store?.dispatch(setRefreshToken(refresh_token))
-    // await storage.setString(ACCESS_TOKEN_STORAGE, access_token)
-    // await storage.setString(REFRESH_TOKEN_STORAGE, refresh_token)
   }
   return data
 }
@@ -60,9 +55,7 @@ export const refreshAccessToken = async (
     store?.dispatch(setToken(access_token))
     store?.dispatch(setLoggedIn(true))
     store?.dispatch(setRefreshToken(refresh_token))
-    // await storage.setString(ACCESS_TOKEN_STORAGE, access_token)
-    // await storage.setString(REFRESH_TOKEN_STORAGE, refresh_token)
-  }else{
+  } else {
     store?.dispatch(setLoggedIn(false))
     store?.dispatch(setToken(null))
     store?.dispatch(setRefreshToken(null))
