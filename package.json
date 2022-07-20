@@ -17,7 +17,9 @@
     "start": "react-native start",
     "start-reset-cache": "yarn start --reset-cache ",
     "test": "jest --passWithNoTests",
-    "xcode": "xed ios"
+    "xcode": "xed ios",
+    "staging:publish": "mv app.json temp.json; cp app-staging.json app.json; yarn expo:publish; mv temp.json app.json",
+    "expo:publish": "expo publish"
   },
   "dependencies": {
     "@expo/react-native-action-sheet": "^3.13.0",
