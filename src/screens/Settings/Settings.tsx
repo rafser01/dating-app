@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react'
 import { Modal, View, Platform } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
+import Constants from 'expo-constants'
 
 import {
   SettingsContainer,
@@ -42,7 +43,6 @@ import { Color } from '../../theme/color'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 import useSubscription from '../../hooks/use-subscription'
-import Config from 'react-native-config'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { to } = props.params
@@ -218,7 +218,9 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
         </SettingsContainerItem>
         <SettingsContainerItem>
           <VersionText>
-            {`Version: ${version} ${Config.TARGET_NAME}`}
+            {`Version: ${version} ${
+              Constants?.manifest?.slug == 'gather' ? 'production' : 'staging'
+            }`}
           </VersionText>
         </SettingsContainerItem>
 
