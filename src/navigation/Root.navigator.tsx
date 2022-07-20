@@ -43,7 +43,7 @@ export type RootParamList = {
 const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
-  const [accessToken, setAccessToken] = useState<string | null>(null)
+  // const [accessToken, setAccessToken] = useState<string | null>(null)
   const { user, setPushToken, isUserDataLoading } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
   const { navigate } = useNavigation()
@@ -53,6 +53,7 @@ const RootStack = () => {
     isRefreshTokenLoading,
     isForceSignIn,
     user: reduxUser,
+    token,
   } = useSelector((state: RootState) => state.auth)
   const { conversations } = useSelector((state: RootState) => state.matches)
   const notificationListener = useRef<unknown>()
@@ -164,14 +165,14 @@ const RootStack = () => {
   }, [])
 
   useEffect(() => {
-    const setTokenLocal = async () => {
-      // TODO:(ALI) Why are we doing this here ? It is already done in splash
-      const token = await storage.getString('TOKEN')
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
-      dispatch(setToken(token))
-      setAccessToken(token)
-    }
+    //const setTokenLocal = async () => {
+    // TODO:(ALI) Why are we doing this here ? It is already done in splash
+    // const token = await storage.getString('TOKEN')
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-ignore
+    // dispatch(setToken(token))
+    // setAccessToken(token)
+    // }
     const handleUrl = async () => {
       const url = await Linking.getInitialURL()
       if (url?.includes('/email/unsubscribe')) {
@@ -186,7 +187,7 @@ const RootStack = () => {
       // TODO: we have to refactor this code due to console warning
       Linking.addEventListener('url', handleUrl)
     }
-    setTokenLocal()
+    //setTokenLocal()
     init()
     return () => {
       Linking.removeEventListener('url', handleUrl)
@@ -209,7 +210,7 @@ const RootStack = () => {
   // const { user } = useSelector((state: RootState) => state.auth)
 
   const shouldUserLoggin =
-    accessToken &&
+    token &&
     reduxUser &&
     reduxUser.pending_signup_step === LABLES.SIGN_UP_WELCOME_SCREEN
   return (
