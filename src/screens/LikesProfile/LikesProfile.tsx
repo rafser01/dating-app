@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useRef } from 'react'
 import { Alert, Animated } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
@@ -83,10 +83,11 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     ]).start()
   }
 
-  const { mutate: mutateUpsertGrade, isLoading } = useMutation(
+  const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
+        await refetchData()
         if (response.liked) {
           if (response.matched_user) {
             const milesAway = authUser
@@ -135,13 +136,10 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     dispatch(setLoader(true))
     dispatch(getConversationsThunk())
     await queryClient.invalidateQueries(['UserInterested'])
+    await queryClient.invalidateQueries('UserRecommendations')
     await queryClient.invalidateQueries(['Counters'])
     dispatch(setLoader(false))
   }
-
-  useEffect(() => {
-    refetchData()
-  }, [isLoading])
 
   const handleAction = async (
     isLike: boolean,
