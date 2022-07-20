@@ -50,6 +50,17 @@ const DiscoverProfile = ({
     }
   }, [icon])
 
+  const onImageLikePress = (index: number) => {
+    if (user?.images && user?.images[index]) {
+      onPressLike(user.images[index].id, 'image')
+    }
+  }
+
+  const onQuoteLike = (index: number) => {
+    if (userQuotes && userQuotes[index]) {
+      onPressLike(userQuotes[index].id, 'quote')
+    }
+  }
   return (
     <>
       {!hideUserTitle && user && (
@@ -63,7 +74,9 @@ const DiscoverProfile = ({
             <DiscoverProfileLikeContainer>
               <HeartButton
                 userId={user.id}
-                onPressed={onPressLike}
+                onPressed={() => {
+                  onImageLikePress(0)
+                }}
                 disabled={isOutOfLikes}
               />
             </DiscoverProfileLikeContainer>
@@ -86,7 +99,9 @@ const DiscoverProfile = ({
             <DiscoverProfileLikeContainer>
               <HeartButton
                 userId={user.id}
-                onPressed={onPressLike}
+                onPressed={() => {
+                  onImageLikePress(1)
+                }}
                 disabled={isOutOfLikes}
               />
             </DiscoverProfileLikeContainer>
@@ -124,7 +139,9 @@ const DiscoverProfile = ({
             <DiscoverProfileLikeCard>
               <HeartButton
                 userId={user.id}
-                onPressed={onPressLike}
+                onPressed={() => {
+                  onQuoteLike(0)
+                }}
                 disabled={isOutOfLikes}
               />
             </DiscoverProfileLikeCard>
@@ -140,7 +157,9 @@ const DiscoverProfile = ({
             <DiscoverProfileLikeContainer>
               <HeartButton
                 userId={user.id}
-                onPressed={onPressLike}
+                onPressed={() => {
+                  onImageLikePress(2)
+                }}
                 disabled={isOutOfLikes}
               />
             </DiscoverProfileLikeContainer>
@@ -156,7 +175,9 @@ const DiscoverProfile = ({
             <DiscoverProfileLikeContainer>
               <HeartButton
                 userId={user.id}
-                onPressed={onPressLike}
+                onPressed={() => {
+                  onImageLikePress(3)
+                }}
                 disabled={isOutOfLikes}
               />
             </DiscoverProfileLikeContainer>
@@ -175,7 +196,9 @@ const DiscoverProfile = ({
             <DiscoverProfileLikeCard>
               <HeartButton
                 userId={user.id}
-                onPressed={onPressLike}
+                onPressed={() => {
+                  onQuoteLike(1)
+                }}
                 disabled={isOutOfLikes}
               />
             </DiscoverProfileLikeCard>
@@ -191,7 +214,9 @@ const DiscoverProfile = ({
             <DiscoverProfileLikeContainer>
               <HeartButton
                 userId={user.id}
-                onPressed={onPressLike}
+                onPressed={() => {
+                  onImageLikePress(4)
+                }}
                 disabled={isOutOfLikes}
               />
             </DiscoverProfileLikeContainer>
@@ -210,7 +235,9 @@ const DiscoverProfile = ({
             <DiscoverProfileLikeCard>
               <HeartButton
                 userId={user.id}
-                onPressed={onPressLike}
+                onPressed={() => {
+                  onQuoteLike(2)
+                }}
                 disabled={isOutOfLikes}
               />
             </DiscoverProfileLikeCard>
@@ -226,7 +253,9 @@ const DiscoverProfile = ({
             <DiscoverProfileLikeContainer>
               <HeartButton
                 userId={user.id}
-                onPressed={onPressLike}
+                onPressed={() => {
+                  onImageLikePress(5)
+                }}
                 disabled={isOutOfLikes}
               />
             </DiscoverProfileLikeContainer>

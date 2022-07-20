@@ -29,6 +29,8 @@ import { SENTRY_LOG } from '../constants/sentryLog'
 import Splash from '../screens/Splash'
 import { LABLES, SPLASH_TIMEOUT } from '../constants/appConstants'
 import { theme } from '../theme'
+import { BACKGROUND_NOTIFICATION_TASK } from '../constants'
+import useNotificationBadge from '../hooks/use-notification-badge'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -43,6 +45,8 @@ const Stack = createStackNavigator<RootParamList>()
 const RootStack = () => {
   const { user, setPushToken } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
+  const { updateBadge } = useNotificationBadge()
+
   const { navigate } = useNavigation()
   const dispatch = useDispatch<AppDispatch>()
   const {
@@ -100,8 +104,9 @@ const RootStack = () => {
       if (token) setPushToken(token)
       // This listener is fired whenever a notification is received while the app is foregrounded
       notificationListener.current =
-        Notifications.addNotificationReceivedListener(() => {
+        Notifications.addNotificationReceivedListener(async () => {
           dispatch(getConversationsThunk())
+          await updateBadge(queryClient)
         })
 
       // This listener is fired whenever a user taps on or interacts with a notification (works when app is foregrounded, backgrounded, or killed)
@@ -110,7 +115,7 @@ const RootStack = () => {
           async (event: Notifications.NotificationResponse) => {
             setNotification(event?.notification as never)
             dispatch(getConversationsThunk())
-
+            await updateBadge(queryClient)
             try {
               if (event?.notification?.request?.content?.body) {
                 const message: string =
@@ -184,7 +189,14 @@ const RootStack = () => {
     }
   }, [])
 
-  // TODO: ALI -> 1.Check if access token exists
+  /**
+   * Register background task for PN
+   */
+  useEffect(() => {
+    Notifications.registerTaskAsync(BACKGROUND_NOTIFICATION_TASK)
+  }, [])
+
+  //1.Check if access token exists
   // 2. Check if user object exists , if it does then check pending_signup_step and determine based on that logged in or not
   // 3. Base the whole logic on user ,user pending signup step and access token
   const shouldUserLoggin =

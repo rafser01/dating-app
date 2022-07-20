@@ -23,7 +23,6 @@ export const Splash = () => {
     getMe()
   )
   LogBox.ignoreAllLogs() //Ignore all log notifications
-  console.log({ isLoading })
 
   const dispatch = useDispatch()
   useEffect(() => {

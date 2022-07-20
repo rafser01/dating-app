@@ -13,6 +13,8 @@ import * as Device from 'expo-device'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { Provider } from 'react-redux'
 import { PersistGate } from 'redux-persist/integration/react'
+import * as TaskManager from 'expo-task-manager'
+
 import {
   canExit,
   RootNavigator,
@@ -29,6 +31,8 @@ import { RouteProvider } from './src/contexts/route'
 import store, { persistor } from './src/store'
 import { queryClient, setup } from './src/utils'
 import { initializeSendbird } from './src/utils/initSendBird'
+import { BACKGROUND_NOTIFICATION_TASK } from './src/constants'
+import useNotificationBadge from './src/hooks/use-notification-badge'
 
 setup()
 export const sendbird = initializeSendbird()
@@ -40,6 +44,7 @@ export type RootParamList = {
 const App = () => {
   const [initialNavigationState] = useState()
   const navigationRef = useRef<NavigationContainerRef<RootParamList>>(null)
+  const { updateBadge } = useNotificationBadge()
   const appState = useRef(AppState.currentState)
   const [appStateVisible, setAppStateVisible] = useState(appState.current)
   setRootNavigation(
@@ -93,6 +98,15 @@ const App = () => {
       return
     }
   }, [appStateVisible])
+
+  /**
+   * Define Task in TaskManager for background service
+   */
+  useEffect(() => {
+    TaskManager.defineTask(BACKGROUND_NOTIFICATION_TASK, async () => {
+      await updateBadge(queryClient)
+    })
+  }, [])
 
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>

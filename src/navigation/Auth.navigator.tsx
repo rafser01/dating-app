@@ -60,7 +60,11 @@ export function AuthNavigator() {
     // This logic is to redirect users who tried to register with a phone number
     // Redirect them to their last stopped screen
     // Note: Since Redux Auth state is persisted, users from pending auth screen won't be able to come back to login/sign in screen ever
-    if (user && user?.pending_signup_step !== LABLES.SIGN_UP_WELCOME_SCREEN) {
+    if (
+      user &&
+      Object.keys(user).length !== 0 &&
+      user?.pending_signup_step !== LABLES.SIGN_UP_WELCOME_SCREEN
+    ) {
       navigation.navigate('AUTH_NAVIGATOR', {
         screen: user?.pending_signup_step || LABLES.SIGN_UP_EMAIL_SCREEN,
       })

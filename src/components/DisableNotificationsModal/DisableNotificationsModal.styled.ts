@@ -1,10 +1,11 @@
-import { Image, TouchableOpacity, View } from 'react-native'
+import { Image, View } from 'react-native'
 import { Modal } from 'react-native-paper'
 import styled from 'styled-components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { Text } from '../../components'
 import { typography } from '../../theme/typography'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import Button from '../Button'
 
 const MARGIN_X_MODAL = SCREEN_WIDTH * 0.05
 const MARGIN_Y_MODAL = SCREEN_HEIGHT * (IS_BIG_SCREEN ? 0.23 : 0.15)
@@ -45,9 +46,18 @@ export const DisableNotificationsParagraph = styled(Text)`
 export const DisableNotificationsModalContentContainer = styled(View)`
   margin-left: 30px;
 `
-export const DisableNotificationsModalButtonContainer = styled(
-  TouchableOpacity
-)`
-  margin-top: 35px;
-  width: 70%;
+export const DisableNotificationsModalButtonContainer = styled(View)`
+  margin-top: 45px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+`
+export const ButtonWrapper = styled(Button)`
+  flex: 2;
+  margin-horizontal: 10px;
+`
+export const ButtonCancelWrapper = styled(Button)`
+  flex: 1;
+  margin-horizontal: 10px;
 `

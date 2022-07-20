@@ -5,6 +5,7 @@ import { IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useMutation, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
 
 import { calculateMilesAway } from '../../utils/miles-away'
 
@@ -15,14 +16,14 @@ import {
 } from '../../fetchers/grades.types'
 
 import { LikesProfileProps } from '.'
-import DiscoverProfile from '../../components/DiscoverProfile'
+import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 import RoundButton from '../../components/RoundButton'
-import { DiscoverDislikeContainer } from '../Discover/Discover.styled'
 import DislikeIcon from '../../assets/icons/dislike.png'
 import {
   LikesProfileBackContainer,
   LikesProfileContainer,
   LikesProfileDiscoverContainer,
+  DiscoverDislikeContainer,
 } from './LikesProfile.styled'
 import { storage } from '../../utils/storage'
 import { IS_OUT_OF_LIKES } from '../../constants/storage'
@@ -41,7 +42,8 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   const { user: authUser } = useSelector((state: RootState) => state.auth)
 
   const dispatch = useDispatch<AppDispatch>()
-
+  const tabBarHeight = useBottomTabBarHeight()
+  const bottomIconHeight = tabBarHeight + 40
   const firstValue = useRef<Animated.Value>(new Animated.Value(0)).current
   const secondValue = useRef<Animated.Value>(new Animated.Value(0)).current
   const thirdValue = useRef<Animated.Value>(new Animated.Value(0)).current
@@ -141,11 +143,32 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     refetchData()
   }, [isLoading])
 
-  const handleAction = async (isLike: boolean) => {
-    mutateUpsertGrade({
-      recipient_user_id: user.id,
-      liked: isLike,
-    })
+  const handleAction = async (
+    isLike: boolean,
+    id?: string,
+    type?: LikeType
+  ) => {
+    if (!isLike) {
+      mutateUpsertGrade({
+        recipient_user_id: user.id,
+        liked: isLike,
+      })
+      return
+    }
+    if (!id || !type) return
+    if (type == 'image') {
+      mutateUpsertGrade({
+        recipient_user_id: user.id,
+        liked: true,
+        image_id: id,
+      })
+    } else {
+      mutateUpsertGrade({
+        recipient_user_id: user.id,
+        liked: true,
+        quote_id: id,
+      })
+    }
   }
 
   return (
@@ -186,7 +209,9 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
                 ]}>
                 <DiscoverProfile
                   user={user}
-                  onPressLike={() => handleAction(true)}
+                  onPressLike={(id: string, type: LikeType) =>
+                    handleAction(true, id, type)
+                  }
                 />
               </Animated.View>
               <DislikeProfileAnimation
@@ -196,18 +221,18 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
             </LikesProfileDiscoverContainer>
           )}
         </ScrollView>
-        <DiscoverDislikeContainer>
-          <RoundButton
-            image={DislikeIcon}
-            size={25}
-            imageSize={25}
-            shadowBackground
-            onPress={() => {
-              handleAction(false)
-            }}
-          />
-        </DiscoverDislikeContainer>
       </LikesProfileContainer>
+      <DiscoverDislikeContainer style={{ bottom: bottomIconHeight }}>
+        <RoundButton
+          image={DislikeIcon}
+          size={25}
+          imageSize={25}
+          shadowBackground
+          onPress={() => {
+            handleAction(false)
+          }}
+        />
+      </DiscoverDislikeContainer>
     </SafeAreaView>
   )
 }

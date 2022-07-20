@@ -2,9 +2,9 @@
 
 Meet new Catholics on Gather! Whether you want to make new friends or date someone special, Gather helps you meet new Catholics and start real, authentic relationships. Match, chat, and then meet new Catholics on this Catholic friending/dating app. Meet cool people, make new friends, or date and find love. Start online, end offline.
 
-## Docs
+## API Docs
 
-API Documentation: https://documenter.getpostman.com/view/7156055/TzecCQpD
+API Documentation: https://gatherapp-staging.herokuapp.com/docs
 
 ## Styles Guide
 
@@ -18,86 +18,81 @@ So here’s the hierarchy:
 - Chat: Helvetica Neue
 - Everything else: Alata
 
-## Setup:
+## Setup & Run Locally:
 
-- Clone repository
+### Clone repository
 
 ```
 git clone https://github.com/Come-Gather/gather-app.git
 ```
 
-- Change directory
+### Change directory
 
 ```
 cd gather
 ```
 
-- Install dependencies
+### Install dependencies
 
 ```
-yarn
-yarn global add expo-cli
+yarn setup
 ```
 
-- Run locally
+### Run Android
 
 ```
-yarn start
+yarn android:staging
+```
+
+### Run iOS
+
+```
+yarn ios:staging
 ```
 
 Note: Use OTP in command line for verification code
 
-## Deploy (new deploy to store)
+## Internal / Staging Testing
 
-Good for when we want to let user know of changes and/or update Expo SDK.
+We have separate apps set up in Google Play and App Store Connect to make testing more straightforward
 
-Before run a new build, you will need to change expo `version`, `buildNumber` (IOS) and `versionCode` (android)
+### Android Internal Testing
 
-![carbon](https://user-images.githubusercontent.com/19823989/140742577-4f3b2a48-17d7-43a4-aea4-1e43834349a1.png)
+1. Open Android Studio
+2. Build -> Generate Signed Bundle
+3. Get keystore info from 1Password
+4. Select `stagingRelease` variant
+5. Create new internal testing release in Google Play
+6. Add this build and rollout to internal testing group
 
-- Setup credentials
+### iOS Internal Testing
 
-```
-expo login
-```
+1. Open xCode
+2. Select Gather (Staging) scheme
+3. Product -> Archive
+4. Distribute to Testflight
+5. Add internal testing group on Testflight
 
-Use the expo credentials from 1Password to login and authorize your terminal for building, deploying and publishing
+## Production Builds
 
-### Android Build
+## Android Production Build
 
-```
-expo build:android
-```
+1. Open Android Studio
+2. Build -> Generate Signed Bundle
+3. Get keystore info from 1Password
+4. Select `productionRelease` variant
+5. Create new internal testing release in Google Play
+6. Add this build and rollout to internal testing group
 
-Select build type: app-bundle
+### IOS Production Build
 
-### IOS Build
+1. Open xCode
+2. Select Gather scheme
+3. Product -> Archive
+4. Distribute to Testflight
+5. Add internal testing group on Testflight
 
-#### Build
-
-```
-expo build:ios
-```
-
-Select build type: archive
-
-This will require you to signin to the apple developer's account.
-
-For Two-factor Authentication, contact Eric to authorize your sign in with the 6-digit-code sent to him (doesn't require every time, but definitely for first time deployers).
-
-The following credentials will be requested (appleId, ascAppId, appleTeamId) will be requested on your terminal.
-
-Check the eas.json file for the credentials (submit.production.ios{ appleId, ascAppId, appleTeamId })
-
-Once authorized, you will prompted to select with team to deploy with, select Koin Technologies LLC for both prompts.
-
-Continue until the build finishes. Once completed, download the build
-
-#### Upload to Testflight
-
-In order to upload to TestFlight, you'll need [Apple's Transporter app](https://apps.apple.com/us/app/transporter/id1450874784?mt=12).
-
-## OTA Deploy
+## OTA Deploy (TBD)
 
 Pushes app over the air to user's phone. Good when you don't need to notify user of change and/or we need to update the Expo SDK.
 
@@ -107,13 +102,7 @@ expo publish --release-channel prod
 
 Publishing to `prod` release channel is the ONLY way the app will connect to our production BE
 
-## Develop
-
-For run the sim locally and press Run on Android or Run on iOS
-
-open the url = http://localhost:19002/
-
-![image](https://user-images.githubusercontent.com/19823989/140751605-b5bcd673-ac47-4acb-bf10-12aa5b8eea9b.png)
+## App Structure
 
 We defined the following structure to work
 
@@ -158,34 +147,6 @@ For create a screen, layout or reusable component we need to follow the next str
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
 
 Please make sure to update tests as appropriate.
-
-# Bare workflow:
-
-Install latest packages:
-`yarn`
-
-## iOS:
-
-Xcode version: 12.5xx + (I have upgraded to 13.4.1). This may ask you to upgrade MacOS as well.
-`cd ios`
-`npx pod-install` OR `pod install`
-
-Open project into Xcode:
-Select `ios/Gather.workspace` file from file explorer and open through Xcode
-
-## Android:
-
-### Android Studio
-
-It may ask to upgrade android studio:
-
-If you like to ignore, add properties in
-
-gradle.properties ➝ android.injected.studio.version.check=false
-
-Troubleshot:
-
-jlink does not exist:
 
 ### Install jdk 11:
 

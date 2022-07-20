@@ -15,3 +15,7 @@ export const LikesProfileBackContainer = styled(View)`
 export const LikesProfileDiscoverContainer = styled(View)`
   margin-top: -10%;
 `
+export const DiscoverDislikeContainer = styled(View)`
+  position: absolute;
+  left: 5%;
+`

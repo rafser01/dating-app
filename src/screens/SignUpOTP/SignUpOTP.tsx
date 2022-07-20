@@ -10,7 +10,7 @@ import {
 } from 'react-native-confirmation-code-field'
 import { useMutation, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
-
+import { AppEventsLogger } from 'react-native-fbsdk-next'
 import { createOTP, registerUserOrLogin } from '../../fetchers/auth'
 import { upsertUserPushToken } from '../../fetchers/users'
 import {
@@ -36,12 +36,14 @@ import {
 } from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { testAutomationIds } from '../../constants/testConfig'
+import useNotificationBadge from '../../hooks/use-notification-badge'
 
 const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const queryClient = useQueryClient()
   const { showActionSheetWithOptions } = useActionSheet()
+  const { updateBadge } = useNotificationBadge()
   const { phone, requestId } = route.params
   const [code, setCode] = useState('')
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
@@ -83,15 +85,17 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         Amplitude.logEventWithPropertiesAsync(AMPLITUDE_VERIFY_PHONE_NUMBER, {
           phone,
         })
-        if (pushToken) {
+
+        Amplitude.setUserIdAsync(phone)
+
+        if (pushToken)
           await mutateUpsertUserPushToken({ expo_push_token: pushToken })
-        }
+
         if (response.profile_completed) {
           // TODO: Ali - What is the difference between having state profile_completed=true & pending_signup_step:SIGN_UP_WELCOME_SCREEN ?
           const userData: TUser = response
           const milesAway = calculateMilesAwayToDC(userData)
           const isWithin25MilesToDC = milesAway && milesAway <= 25
-          Amplitude.setUserIdAsync(phone)
           const userProperties: { [key: string]: unknown } = {
             isWithin25MilesDC: isWithin25MilesToDC,
             is_profile_completed: response.profile_completed,
@@ -124,11 +128,21 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           })
           queryClient.invalidateQueries(['Me'])
           // User will be navigated to Primary Navigator as condition in Root will be met
+          await updateBadge(queryClient)
         } else {
-          Amplitude.setUserIdAsync(phone)
           Amplitude.logEventWithPropertiesAsync(AMPLITUDE_ACCOUNT_CREATED, {
-            phone: phone,
+            phone,
           })
+
+          // Log FB events
+          AppEventsLogger.logEvent(
+            AppEventsLogger.AppEvents.CompletedRegistration,
+            {
+              [AppEventsLogger.AppEventParams.RegistrationMethod]: 'OTP',
+            }
+          )
+          AppEventsLogger.logEvent('Start Signup')
+
           navigation.navigate(
             response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'
           )
