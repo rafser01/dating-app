@@ -83,7 +83,6 @@ const App = () => {
           appState.current.match(/inactive|background/) &&
           nextAppState === 'active'
         ) {
-          console.log('App has come to the foreground!')
           // TODO: For iOS, Background service (remote notification) not trigged in task-manager, so once app is foregrounded, fetch counters, likes and messages
           if (Platform.OS == 'ios') {
             store?.dispatch(getConversationsThunk())
