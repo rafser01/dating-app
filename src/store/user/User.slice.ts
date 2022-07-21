@@ -30,10 +30,6 @@ export const setNumberOfLikesSentIncrementThunk = createAsyncThunk(
     }
     const state: RootState = getState()
     const likes = state.auth.numberOfLikesSent + 1
-    console.log(
-      'KEY_NUMBER_OF_LIKES(state?.auth?.user?.mobile_number) ',
-      KEY_NUMBER_OF_LIKES(state?.auth?.user?.mobile_number)
-    )
     await storage.setString(
       KEY_NUMBER_OF_LIKES(state?.auth?.user?.mobile_number),
       likes.toString()

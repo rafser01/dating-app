@@ -212,23 +212,18 @@ const RootStack = () => {
         cardStyle: styles.cardStyle,
         headerShown: false,
       }}>
-      {isSplashLoading && <Stack.Screen name="Splash" component={Splash} />}
-
-      {!shouldUserLoggin && !isSplashLoading ? (
+      {isSplashLoading ? (
+        <Stack.Screen name="Splash" component={Splash} />
+      ) : !shouldUserLoggin ? (
         <Stack.Screen name="AUTH_NAVIGATOR" component={AuthNavigator} />
       ) : (
-        !isSplashLoading && (
-          <>
-            <Stack.Screen
-              name="PRIMARY_NAVIGATOR"
-              component={PrimaryNavigator}
-            />
-            <Stack.Screen
-              name="DELETE_ACCOUNT_LANDING_SCREEN"
-              component={DeleteAccountLandingScreen}
-            />
-          </>
-        )
+        <>
+          <Stack.Screen name="PRIMARY_NAVIGATOR" component={PrimaryNavigator} />
+          <Stack.Screen
+            name="DELETE_ACCOUNT_LANDING_SCREEN"
+            component={DeleteAccountLandingScreen}
+          />
+        </>
       )}
     </Stack.Navigator>
   )

@@ -21,15 +21,9 @@ export const Splash = () => {
     if (!isFocused || !isLoading) {
       return
     }
-    // Note: Ali -> Not sure if setTimeout is needed here anymore, confirm with Karim & Rakin
-    const unsubscribe = setTimeout(async () => {
-      if (authUser) {
-        dispatch(setUser(authUser))
-        dispatch(setLoggedIn(true))
-      }
-    }, 3000)
-    return () => {
-      unsubscribe && clearTimeout(unsubscribe)
+    if (authUser) {
+      dispatch(setUser(authUser))
+      dispatch(setLoggedIn(true))
     }
   }, [isLoading])
 
