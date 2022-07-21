@@ -24,6 +24,7 @@ import {
   LikesProfileContainer,
   LikesProfileDiscoverContainer,
   DiscoverDislikeContainer,
+  styles,
 } from './LikesProfile.styled'
 import { storage } from '../../utils/storage'
 import { IS_OUT_OF_LIKES } from '../../constants/storage'
@@ -181,7 +182,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
         </LikesProfileBackContainer>
         <ScrollView>
           {user && (
-            <LikesProfileDiscoverContainer>
+            <LikesProfileDiscoverContainer style={styles.profileContainer}>
               <Animated.View
                 style={[
                   {
