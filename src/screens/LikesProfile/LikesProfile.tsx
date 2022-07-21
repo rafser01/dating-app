@@ -181,7 +181,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
             onPress={() => navigation.goBack()}
           />
         </LikesProfileBackContainer>
-        <ScrollView>
+        <ScrollView style={{ paddingTop: '5%', marginBottom: '5%' }}>
           {user && (
             <LikesProfileDiscoverContainer>
               <Animated.View
