@@ -9,11 +9,15 @@ import {
 import RoundButton from '../RoundButton'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import { HeartButtonProps } from './HeartButton.props'
+import { ActivityIndicator } from '../AccountModal/AccountModal.styled'
+import { palette } from '../../theme'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
 
 const HeartButton = ({ onPressed, userId, ...props }: HeartButtonProps) => {
   const [liked, setLiked] = useState(false)
   const [scale] = useState(new Animated.Value(0))
-
+  const { loading } = useSelector((state: RootState) => state.matches)
   const onPressHeart = () => {
     setLiked(!liked)
     Animated.spring(scale, {
@@ -65,9 +69,15 @@ const HeartButton = ({ onPressed, userId, ...props }: HeartButtonProps) => {
           {...props}
           as={Animated.View}
           style={heartBounceButtonStyle}>
-          <HeartLeftSide />
-          <HeartRightSide />
-          {!liked && centerNonFilled}
+          {loading ? (
+            <ActivityIndicator size={'small'} color={palette.primary} />
+          ) : (
+            <>
+              <HeartLeftSide />
+              <HeartRightSide />
+              {!liked && centerNonFilled}
+            </>
+          )}
         </HeartContainer>
       </RoundButton>
     </TouchableWithoutFeedback>
