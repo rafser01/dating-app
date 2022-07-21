@@ -1,8 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react'
 import { Modal, View, Platform } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
-import Constants from 'expo-constants'
-import DeviceInfo from 'react-native-device-info'
 
 import {
   SettingsContainer,
@@ -78,8 +76,6 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   }, [to])
 
   const { rniapInitialized } = useSubscription({})
-
-  console.log({ DeviceInfo, Constants })
 
   return (
     <ScrollView showsVerticalScrollIndicator={false}>
