@@ -44,6 +44,7 @@ import { Color } from '../../theme/color'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 import useSubscription from '../../hooks/use-subscription'
+import Config from 'react-native-config'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { to } = props.params
@@ -171,7 +172,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
         </SettingsContainerItem>
         <SettingsContainerItem onPress={() => setShowAccountModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
-            Account TEST
+            Account
           </Text>
           <SettingsContainerItemIcon source={SettingIcon} />
         </SettingsContainerItem>
@@ -221,11 +222,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
         </SettingsContainerItem>
         <SettingsContainerItem>
           <VersionText>
-            {`Version: ${version} ${
-              `TEST`
-              // Constants?.manifest?.slug == 'gather' ? 'production' : 'staging'
-              // DeviceInfo.getBundleId().includes('staging') ? 'staging' : 'prod'
-            }`}
+            {`Version: ${version} ${Config.TARGET_NAME}`}
           </VersionText>
         </SettingsContainerItem>
 
