@@ -129,7 +129,6 @@ const RootStack = () => {
                     return
                   case message.includes('a new match') ||
                     message?.includes('a new message'):
-                    dispatch(getConversationsThunk())
                     navigate(
                       'PRIMARY_NAVIGATOR' as never,
                       { screen: 'MATCHES_NAVIGATOR' } as never
