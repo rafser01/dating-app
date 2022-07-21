@@ -171,7 +171,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
         </SettingsContainerItem>
         <SettingsContainerItem onPress={() => setShowAccountModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
-            Account
+            Account TEST
           </Text>
           <SettingsContainerItemIcon source={SettingIcon} />
         </SettingsContainerItem>
@@ -222,8 +222,9 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
         <SettingsContainerItem>
           <VersionText>
             {`Version: ${version} ${
+              `TEST`
               // Constants?.manifest?.slug == 'gather' ? 'production' : 'staging'
-              DeviceInfo.getBundleId().includes('staging') ? 'staging' : 'prod'
+              // DeviceInfo.getBundleId().includes('staging') ? 'staging' : 'prod'
             }`}
           </VersionText>
         </SettingsContainerItem>
