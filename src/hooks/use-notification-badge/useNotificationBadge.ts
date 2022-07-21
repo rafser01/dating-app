@@ -8,7 +8,6 @@ import { SENTRY_LOG } from '../../constants/sentryLog'
 const useNotificationBadge = () => {
   const updateBadge = async (queryClient: null | QueryClient) => {
     const { status: existingStatus } = await Notifications.getPermissionsAsync()
-    console.log('status --- ', existingStatus)
     if (existingStatus !== 'granted') {
       const { status } = await Notifications.requestPermissionsAsync()
       if (status !== 'granted') {
