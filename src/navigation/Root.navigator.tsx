@@ -27,7 +27,7 @@ import { getUserInterested } from '../fetchers/users'
 import { captureException } from '../utils/sentry'
 import { SENTRY_LOG } from '../constants/sentryLog'
 import Splash from '../screens/Splash'
-import { LABLES, SPLASH_TIMEOUT } from '../constants/appConstants'
+import { SPLASH_TIMEOUT } from '../constants/appConstants'
 import { theme } from '../theme'
 import { BACKGROUND_NOTIFICATION_TASK } from '../constants'
 import useNotificationBadge from '../hooks/use-notification-badge'
@@ -195,13 +195,10 @@ const RootStack = () => {
     Notifications.registerTaskAsync(BACKGROUND_NOTIFICATION_TASK)
   }, [])
 
-  //1.Check if access token exists
-  // 2. Check if user object exists , if it does then check pending_signup_step and determine based on that logged in or not
-  // 3. Base the whole logic on user ,user pending signup step and access token
-  const shouldUserLogin =
-    token &&
-    reduxUser &&
-    reduxUser.pending_signup_step === LABLES.SIGN_UP_WELCOME_SCREEN
+  // 1.Check if access token exists
+  // 2. Check if user object exists , if it does then check profile_completed and determine based on that logged in or not
+  // 3. Base the whole logic on user ,user profile_completed and access token
+  const shouldUserLogin = token && reduxUser && reduxUser?.profile_completed
 
   return (
     <Stack.Navigator
