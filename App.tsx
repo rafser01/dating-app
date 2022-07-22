@@ -119,14 +119,14 @@ const App = () => {
   }, [])
 
   return (
-    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <ActionSheetProvider>
-        <QueryClientProvider client={queryClient}>
-          <AuthProvider>
-            <RouteProvider>
-              <SendbirdProvider>
-                <Provider store={store}>
-                  <PersistGate loading={null} persistor={persistor}>
+    <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
+        <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+          <ActionSheetProvider>
+            <QueryClientProvider client={queryClient}>
+              <AuthProvider>
+                <RouteProvider>
+                  <SendbirdProvider>
                     <AppWrapper>
                       <ThemeProvider>
                         <PaperProvider theme={paperTheme}>
@@ -138,14 +138,14 @@ const App = () => {
                         </PaperProvider>
                       </ThemeProvider>
                     </AppWrapper>
-                  </PersistGate>
-                </Provider>
-              </SendbirdProvider>
-            </RouteProvider>
-          </AuthProvider>
-        </QueryClientProvider>
-      </ActionSheetProvider>
-    </SafeAreaProvider>
+                  </SendbirdProvider>
+                </RouteProvider>
+              </AuthProvider>
+            </QueryClientProvider>
+          </ActionSheetProvider>
+        </SafeAreaProvider>
+      </PersistGate>
+    </Provider>
   )
 }
 
