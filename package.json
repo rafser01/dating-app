@@ -1,11 +1,13 @@
 {
   "scripts": {
     "adb:reverse": "~/Library/Android/sdk/platform-tools/adb reverse tcp:8081 tcp:8081",
+    "android": "yarn android:staging",
     "android:staging": "react-native run-android --variant=stagingDebug --appIdSuffix=staging",
     "android:production": "react-native run-android --variant=productionDebug",
     "clean": "npx react-native-clean-project",
     "gem:install": "bundle install; cd ios; bundle install; cd ..; cd android; bundle install; cd ..;",
     "gradle": "cd android; ./gradlew clean; cd ..",
+    "ios": "yarn ios:staging",
     "ios:staging": "react-native run-ios --scheme 'Gather (Staging)'",
     "ios:production": "react-native run-ios --scheme 'Gather'",
     "lint": "eslint --ext js,jsx,ts,tsx . --cache --report-unused-disable-directives --max-warnings=0",
@@ -17,7 +19,9 @@
     "start": "react-native start",
     "start-reset-cache": "yarn start --reset-cache ",
     "test": "jest --passWithNoTests",
-    "xcode": "xed ios"
+    "xcode": "xed ios",
+    "staging:publish": "mv app.json temp.json; cp app-staging.json app.json; yarn expo:publish; mv temp.json app.json",
+    "expo:publish": "expo publish"
   },
   "dependencies": {
     "@expo/react-native-action-sheet": "^3.13.0",

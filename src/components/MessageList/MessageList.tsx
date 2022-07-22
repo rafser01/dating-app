@@ -117,26 +117,34 @@ const MessageList = ({
       )
       const conversationUserGrades =
         matches &&
-        matches.grades?.filter(
-          (item) =>
-            item.user_id == authUser.id && (!item?.image_id || item?.quote_id)
-        )
-      if (conversationUserGrades && conversationUserGrades?.length > 0) {
-        const likedMsg: IMessage = {
+        matches.grades?.filter((item) => item.user_id != authUser.id)[0]
+      if (conversationUserGrades) {
+        const payload: IMessage = {
           _id: 1000,
-          text: `Liked your ${
-            !conversationUserGrades[0].image_id ? 'answer' : 'photo'
-          }.`, // TODO: remove not operator 'photo' : 'answer'
-          // image: authUser?.images[0].url, // TODO: filter with image_id from grades
-          question: userQuotesData && userQuotesData[0].prompt?.text,
-          answer: userQuotesData && userQuotesData[0].quote,
           user: {
             _id: conversationUser?.id,
             name: conversationUser?.first_name,
           },
-          createdAt: Date.now(),
+          createdAt: messages && messages[messages.length - 1]?.createdAt,
         }
-        formatMsgs.splice(1, 0, likedMsg)
+
+        if (conversationUserGrades?.image_id) {
+          payload.text = `Liked your photo.`
+          payload.image = authUser?.images?.filter(
+            (item) => item.id == conversationUserGrades.image_id
+          )[0].url
+          formatMsgs.splice(messages.length - 2, 0, payload)
+        } else if (conversationUserGrades?.quote_id) {
+          payload.text = `Liked your answer.`
+          const quote =
+            userQuotesData &&
+            userQuotesData.filter(
+              (item) => item.id == conversationUserGrades.quote_id
+            )
+          payload.question = quote && quote[0].prompt.text
+          payload.answer = quote && quote[0].quote
+          formatMsgs.splice(messages.length - 2, 0, payload)
+        }
       }
       setMessages(formatMsgs)
     }
@@ -292,7 +300,7 @@ const MessageList = ({
             }
           }}
           renderCustomView={(props) => {
-            if (props.currentMessage?.text.includes('Liked your answer')) {
+            if (props?.currentMessage?.answer) {
               return (
                 <LikedComponent
                   answer={props?.currentMessage?.answer}

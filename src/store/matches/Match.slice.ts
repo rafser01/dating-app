@@ -1,6 +1,8 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { SENTRY_LOG } from '../../constants/sentryLog'
 import { getConversations } from '../../fetchers/conversations'
 import { TConversationResponse } from '../../fetchers/conversations.types'
+import { captureException } from '../../utils/sentry'
 
 const initialState = {
   conversations: null as TConversationResponse | null,
@@ -31,20 +33,20 @@ const MatchSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(getConversationsThunk.pending, (state) => {
-      state.isConversationsLoading = true
-    }),
-      builder.addCase(
-        getConversationsThunk.fulfilled,
-        (state, { payload }: PayloadAction<TConversationResponse>) => {
-          state.isConversationsLoading = false
-          state.conversations = payload
-        }
-      ),
+    builder.addCase(
+      getConversationsThunk.fulfilled,
+      (state, { payload }: PayloadAction<TConversationResponse>) => {
+        state.isConversationsLoading = false
+        state.conversations = payload
+      }
+    ),
       builder.addCase(getConversationsThunk.rejected, (_state, { error }) => {
-        // TODO: send log into sentry for the error tracking
-        console.log('Get conversations error -> ', error)
         _state.isConversationsLoading = false
+        captureException(
+          error as Error,
+          SENTRY_LOG.CONVERSATION_FETCH_ERROR,
+          ''
+        )
       })
   },
   name: 'matchSlice',

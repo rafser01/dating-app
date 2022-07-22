@@ -108,13 +108,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [currentCandidate, setCurrentCandidate] = useState<number>(0)
 
   const dispatch = useDispatch<AppDispatch>()
-  const {
-    isRefreshTokenLoading,
-    user,
-    isLoggedIn,
-    numberOfLikesSent,
-    wasSurveySkipped,
-  } = useSelector((state: RootState) => state.auth)
+  const { isRefreshTokenLoading, user, numberOfLikesSent, wasSurveySkipped } =
+    useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
 
@@ -140,10 +135,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       dispatch(setChannelIds(channelIds))
     }
   }, [user])
-
-  useEffect(() => {
-    dispatch(getConversationsThunk())
-  }, [isRefreshTokenLoading, isLoggedIn])
 
   useEffect(() => {
     if (conversations) {
@@ -284,6 +275,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk())
         if (recommendedUser) {
+          //TODO: Note for cleanup
           dispatch(getUserThunk())
           dispatch(getConversationsThunk())
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
