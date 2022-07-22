@@ -198,7 +198,7 @@ const RootStack = () => {
   //1.Check if access token exists
   // 2. Check if user object exists , if it does then check pending_signup_step and determine based on that logged in or not
   // 3. Base the whole logic on user ,user pending signup step and access token
-  const shouldUserLoggin =
+  const shouldUserLogin =
     token &&
     reduxUser &&
     reduxUser.pending_signup_step === LABLES.SIGN_UP_WELCOME_SCREEN
@@ -213,7 +213,7 @@ const RootStack = () => {
       }}>
       {isSplashLoading ? (
         <Stack.Screen name="Splash" component={Splash} />
-      ) : !shouldUserLoggin ? (
+      ) : !shouldUserLogin ? (
         <Stack.Screen name="AUTH_NAVIGATOR" component={AuthNavigator} />
       ) : (
         <>

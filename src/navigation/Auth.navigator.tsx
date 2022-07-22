@@ -23,7 +23,6 @@ import { useSelector } from 'react-redux'
 import { RootState } from '../store'
 
 export type AuthParamList = {
-  //SPLASH_SCREEN: undefined
   LANDING_SCREEN: undefined
   SIGN_IN_SCREEN: undefined
   SIGN_UP_PHONE_NUMBER_SCREEN?: {

@@ -29,11 +29,8 @@ const WelcomeScreen = () => {
     {
       onSuccess: (response: TUserProfileCompletedResponse) => {
         queryClient.invalidateQueries(['Me'])
-        if (response?.profile_completed) {
-          // navigation.navigate('PRIMARY_NAVIGATOR')
-          // Will automatically navigate to the primary navigator once the condition becomes true in Root Navigator
-          // Based on pending_signup_state , token.
-        }
+        // Will automatically navigate to the primary navigator once the condition becomes true in Root Navigator
+        // Based on pending_signup_state , token.
         Amplitude.setUserPropertiesAsync({
           is_profile_completed: response.profile_completed,
         })
