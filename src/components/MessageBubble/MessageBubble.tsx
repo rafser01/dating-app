@@ -22,7 +22,9 @@ const MessageBubble = (props: BubbleProps<IMessage>) => {
         }}
         wrapperStyle={{
           left: {
-            backgroundColor: isLikedAnswer ? '#EDE2DD' : '#f6f6f6',
+            backgroundColor: isLikedAnswer
+              ? palette.orangeLight
+              : palette.white4,
             paddingHorizontal: 3,
             paddingVertical: 3,
             borderRadius: 12,

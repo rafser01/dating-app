@@ -45,6 +45,7 @@ import { getMatch } from '../../fetchers/matches'
 import { TUserQuote } from '../../fetchers/user_quotes.types'
 import { getUserQuotes } from '../../fetchers/user_quotes'
 import { LikedComponent } from './components/Liked.component'
+import _ from 'lodash'
 
 type Props = {
   previousMessages: IMessage[]
@@ -127,7 +128,6 @@ const MessageList = ({
           },
           createdAt: messages && messages[messages.length - 1]?.createdAt,
         }
-
         if (conversationUserGrades?.image_id) {
           payload.text = `Liked your photo.`
           payload.image = authUser?.images?.filter(
@@ -146,7 +146,10 @@ const MessageList = ({
           formatMsgs.splice(messages.length, 0, payload)
         }
       }
-      setMessages(formatMsgs)
+
+      if (!_.differenceWith(messages, formatMsgs, _.isEqual).length) {
+        setMessages(formatMsgs)
+      }
     }
   }, [messagesList[conversation.channel_url], matches?.id])
 

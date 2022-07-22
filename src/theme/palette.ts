@@ -32,4 +32,5 @@ export const palette: Palette = {
   altoWhite: '#dfdfdf',
   silverChalice: '#ababab',
   bonjour: '#DFDDDF',
+  orangeLight: '#EDE2DD',
 }

@@ -37,16 +37,12 @@ import {
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { testAutomationIds } from '../../constants/testConfig'
 import useNotificationBadge from '../../hooks/use-notification-badge'
-import { useDispatch } from 'react-redux'
-import { AppDispatch } from '../../store'
-import { getConversationsThunk } from '../../store/matches'
 
 const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const queryClient = useQueryClient()
 
-  const dispatch = useDispatch<AppDispatch>()
   const { showActionSheetWithOptions } = useActionSheet()
   const { updateBadge } = useNotificationBadge()
   const { phone, requestId } = route.params
@@ -132,8 +128,6 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             phone: phone,
           })
           queryClient.invalidateQueries(['Me'])
-          // Note: once user logout and try to login again without reloading app, we need the following action
-          dispatch(getConversationsThunk())
           // User will be navigated to Primary Navigator as condition in Root will be met
           await updateBadge(queryClient)
         } else {
