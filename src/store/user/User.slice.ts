@@ -30,10 +30,6 @@ export const setNumberOfLikesSentIncrementThunk = createAsyncThunk(
     }
     const state: RootState = getState()
     const likes = state.auth.numberOfLikesSent + 1
-    console.log(
-      'KEY_NUMBER_OF_LIKES(state?.auth?.user?.mobile_number) ',
-      KEY_NUMBER_OF_LIKES(state?.auth?.user?.mobile_number)
-    )
     await storage.setString(
       KEY_NUMBER_OF_LIKES(state?.auth?.user?.mobile_number),
       likes.toString()
@@ -68,6 +64,9 @@ const UserSlice = createSlice({
     },
     setForceSignin: (state, { payload }) => {
       state.isForceSignIn = payload
+    },
+    onLogout: () => {
+      initialState
     },
   },
   name: 'authSlice',
@@ -106,5 +105,6 @@ export const {
   setSurveySkip,
   setReFreshTokenTry,
   setForceSignin,
+  onLogout,
 } = UserSlice.actions
 export default UserSlice.reducer

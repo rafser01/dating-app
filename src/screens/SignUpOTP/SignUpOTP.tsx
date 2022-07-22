@@ -97,6 +97,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           await mutateUpsertUserPushToken({ expo_push_token: pushToken })
 
         if (response.profile_completed) {
+          // TODO: Ali - What is the difference between having state profile_completed=true & pending_signup_step:SIGN_UP_WELCOME_SCREEN ?
           const userData: TUser = response
           const milesAway = calculateMilesAwayToDC(userData)
           const isWithin25MilesToDC = milesAway && milesAway <= 25
@@ -133,11 +134,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           queryClient.invalidateQueries(['Me'])
           // Note: once user logout and try to login again without reloading app, we need the following action
           dispatch(getConversationsThunk())
+          // User will be navigated to Primary Navigator as condition in Root will be met
           await updateBadge(queryClient)
-          navigation.navigate(
-            'PRIMARY_NAVIGATOR' as never,
-            { screen: 'HOME_NAVIGATOR' } as never
-          )
         } else {
           Amplitude.logEventWithPropertiesAsync(AMPLITUDE_ACCOUNT_CREATED, {
             phone,

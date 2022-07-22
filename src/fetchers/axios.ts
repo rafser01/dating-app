@@ -1,6 +1,4 @@
 import Axios from 'axios'
-import { storage } from '../utils/storage'
-import { ACCESS_TOKEN_STORAGE } from '../constants/storage'
 
 import Config from 'react-native-config'
 import store from '../store'
@@ -12,10 +10,11 @@ export const axios = Axios.create({
 axios.defaults.headers.common['Accept-Language'] = 'en'
 
 export const axiosParams = async () => {
-  const access_token = await storage.getString(ACCESS_TOKEN_STORAGE)
+  const access_token = store?.getState()?.auth?.token
   if (!access_token) {
     return {}
   }
+
   return {
     headers: {
       Authorization: `Bearer ${access_token}`,
