@@ -16,6 +16,12 @@ import { reset } from '../../utils/query-client'
 const [useAuthContext, AuthContextProvider] =
   createGenericContext<AuthContextType>()
 
+/**
+ *
+ * @deprecated
+ * Only used for Setting user dispatch for Redux store & setting Push token & logout
+ * To be removed in future , but make sure NOT to extend its functionality in future instead use Redux.
+ */
 const AuthProvider = ({ children }: AuthProviderProps) => {
   const [pushToken, setPushToken] = useState<string | null>(null)
   const {

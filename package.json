@@ -108,6 +108,7 @@
     "react-redux": "^8.0.1",
     "reanimated-bottom-sheet": "^1.0.0-alpha.22",
     "redux-logger": "^3.0.6",
+    "redux-persist": "^6.0.0",
     "sendbird": "^3.1.8",
     "sendbird-syncmanager": "^1.1.30",
     "sentry-expo": "^4.2.0",
@@ -140,6 +141,9 @@
   },
   "jest": {
     "preset": "jest-expo"
+  },
+  "resolutions": {
+    "@types/react": "17.0.2"
   },
   "name": "gather-app",
   "version": "1.0.0"

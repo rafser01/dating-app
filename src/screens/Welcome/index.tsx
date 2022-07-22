@@ -9,8 +9,8 @@ import {
   ScrollView,
 } from 'react-native'
 import { useMutation, useQueryClient } from 'react-query'
+import { useDispatch } from 'react-redux'
 
-import { useNavigation } from '@react-navigation/native'
 import { validateUserProfile } from '../../fetchers/users'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
@@ -19,21 +19,22 @@ import LandingLogo from '../../assets/icons/new-logo-purple.png'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { AMPLITUDE_AGREE_GUIDELINES } from '../../constants/amplitude'
 import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
+import { getUserThunk } from '../../store/user/User.slice'
+import { AppDispatch } from '../../store'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
 
 const WelcomeScreen = () => {
   const queryClient = useQueryClient()
-  const navigation = useNavigation()
-
+  const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateValidateUserProfile } = useMutation(
     () => validateUserProfile(),
     {
-      onSuccess: (response: TUserProfileCompletedResponse) => {
-        queryClient.invalidateQueries(['Me'])
-        if (response?.profile_completed) {
-          navigation.navigate('PRIMARY_NAVIGATOR')
-        }
+      onSuccess: async (response: TUserProfileCompletedResponse) => {
+        await queryClient.invalidateQueries(['Me'])
+        dispatch(getUserThunk())
+        // Will automatically navigate to the primary navigator once the condition becomes true in Root Navigator
+        // Based on profile_true , token.
         Amplitude.setUserPropertiesAsync({
           is_profile_completed: response.profile_completed,
         })

@@ -12,6 +12,7 @@ import {
 import * as Device from 'expo-device'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { Provider } from 'react-redux'
+import { PersistGate } from 'redux-persist/integration/react'
 import * as TaskManager from 'expo-task-manager'
 
 import {
@@ -27,7 +28,7 @@ import { Provider as PaperProvider } from 'react-native-paper'
 import AppWrapper from './AppWrapper'
 import { SendbirdProvider } from './src/contexts/senbird'
 import { RouteProvider } from './src/contexts/route'
-import store from './src/store'
+import store, { persistor } from './src/store'
 import { queryClient, setup } from './src/utils'
 import { initializeSendbird } from './src/utils/initSendBird'
 import { BACKGROUND_NOTIFICATION_TASK } from './src/constants'
@@ -125,17 +126,19 @@ const App = () => {
             <RouteProvider>
               <SendbirdProvider>
                 <Provider store={store}>
-                  <AppWrapper>
-                    <ThemeProvider>
-                      <PaperProvider theme={paperTheme}>
-                        <RootNavigator
-                          ref={navigationRef}
-                          initialState={initialNavigationState}
-                        />
-                        <StatusBar style="auto" />
-                      </PaperProvider>
-                    </ThemeProvider>
-                  </AppWrapper>
+                  <PersistGate loading={null} persistor={persistor}>
+                    <AppWrapper>
+                      <ThemeProvider>
+                        <PaperProvider theme={paperTheme}>
+                          <RootNavigator
+                            ref={navigationRef}
+                            initialState={initialNavigationState}
+                          />
+                          <StatusBar style="auto" />
+                        </PaperProvider>
+                      </ThemeProvider>
+                    </AppWrapper>
+                  </PersistGate>
                 </Provider>
               </SendbirdProvider>
             </RouteProvider>

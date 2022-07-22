@@ -4,5 +4,6 @@ export const LABLES = {
 }
 export const DEFAULT_AGE = 18
 
+export const SPLASH_TIMEOUT = 3000
 export const ONE_HOUR_IN_MS = 1000 * 60 * 60
 export const BACKGROUND_NOTIFICATION_TASK = 'BACKGROUND-NOTIFICATION-TASK'
