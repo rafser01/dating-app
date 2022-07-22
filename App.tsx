@@ -1,7 +1,7 @@
 import './src/i18n'
 import 'react-native-gesture-handler'
 import React, { useRef, useState, RefObject, useEffect } from 'react'
-import { AppState } from 'react-native'
+import { AppState, Platform } from 'react-native'
 import { QueryClientProvider } from 'react-query'
 import * as Updates from 'expo-updates'
 import { StatusBar } from 'expo-status-bar'
@@ -12,6 +12,9 @@ import {
 import * as Device from 'expo-device'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { Provider } from 'react-redux'
+import { PersistGate } from 'redux-persist/integration/react'
+import * as TaskManager from 'expo-task-manager'
+
 import {
   canExit,
   RootNavigator,
@@ -25,9 +28,12 @@ import { Provider as PaperProvider } from 'react-native-paper'
 import AppWrapper from './AppWrapper'
 import { SendbirdProvider } from './src/contexts/senbird'
 import { RouteProvider } from './src/contexts/route'
-import store from './src/store'
+import store, { persistor } from './src/store'
 import { queryClient, setup } from './src/utils'
 import { initializeSendbird } from './src/utils/initSendBird'
+import { BACKGROUND_NOTIFICATION_TASK } from './src/constants'
+import useNotificationBadge from './src/hooks/use-notification-badge'
+import { getConversationsThunk } from './src/store/matches'
 
 setup()
 export const sendbird = initializeSendbird()
@@ -39,6 +45,7 @@ export type RootParamList = {
 const App = () => {
   const [initialNavigationState] = useState()
   const navigationRef = useRef<NavigationContainerRef<RootParamList>>(null)
+  const { updateBadge } = useNotificationBadge()
   const appState = useRef(AppState.currentState)
   const [appStateVisible, setAppStateVisible] = useState(appState.current)
   setRootNavigation(
@@ -70,17 +77,24 @@ const App = () => {
   }, [])
 
   useEffect(() => {
-    const subscription = AppState.addEventListener('change', (nextAppState) => {
-      if (
-        appState.current.match(/inactive|background/) &&
-        nextAppState === 'active'
-      ) {
-        console.log('App has come to the foreground!')
-      }
+    const subscription = AppState.addEventListener(
+      'change',
+      async (nextAppState) => {
+        if (
+          appState.current.match(/inactive|background/) &&
+          nextAppState === 'active'
+        ) {
+          // TODO: For iOS, Background service (remote notification) not trigged in task-manager, so once app is foregrounded, fetch counters, likes and messages
+          if (Platform.OS == 'ios') {
+            store?.dispatch(getConversationsThunk())
+            await updateBadge(queryClient)
+          }
+        }
 
-      appState.current = nextAppState
-      setAppStateVisible(appState.current)
-    })
+        appState.current = nextAppState
+        setAppStateVisible(appState.current)
+      }
+    )
 
     return () => {
       subscription.remove()
@@ -93,6 +107,17 @@ const App = () => {
     }
   }, [appStateVisible])
 
+  /**
+   * Define Task in TaskManager for background service
+   */
+  useEffect(() => {
+    // This is works on android.
+    TaskManager.defineTask(BACKGROUND_NOTIFICATION_TASK, async () => {
+      store?.dispatch(getConversationsThunk())
+      await updateBadge(queryClient)
+    })
+  }, [])
+
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <ActionSheetProvider>
@@ -101,17 +126,19 @@ const App = () => {
             <RouteProvider>
               <SendbirdProvider>
                 <Provider store={store}>
-                  <AppWrapper>
-                    <ThemeProvider>
-                      <PaperProvider theme={paperTheme}>
-                        <RootNavigator
-                          ref={navigationRef}
-                          initialState={initialNavigationState}
-                        />
-                        <StatusBar style="auto" />
-                      </PaperProvider>
-                    </ThemeProvider>
-                  </AppWrapper>
+                  <PersistGate loading={null} persistor={persistor}>
+                    <AppWrapper>
+                      <ThemeProvider>
+                        <PaperProvider theme={paperTheme}>
+                          <RootNavigator
+                            ref={navigationRef}
+                            initialState={initialNavigationState}
+                          />
+                          <StatusBar style="auto" />
+                        </PaperProvider>
+                      </ThemeProvider>
+                    </AppWrapper>
+                  </PersistGate>
                 </Provider>
               </SendbirdProvider>
             </RouteProvider>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useRef } from 'react'
 import { Alert, Animated } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
@@ -16,7 +16,7 @@ import {
 } from '../../fetchers/grades.types'
 
 import { LikesProfileProps } from '.'
-import DiscoverProfile from '../../components/DiscoverProfile'
+import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
 import {
@@ -24,6 +24,7 @@ import {
   LikesProfileContainer,
   LikesProfileDiscoverContainer,
   DiscoverDislikeContainer,
+  styles,
 } from './LikesProfile.styled'
 import { storage } from '../../utils/storage'
 import { IS_OUT_OF_LIKES } from '../../constants/storage'
@@ -83,10 +84,11 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     ]).start()
   }
 
-  const { mutate: mutateUpsertGrade, isLoading } = useMutation(
+  const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
+        await refetchData()
         if (response.liked) {
           if (response.matched_user) {
             const milesAway = authUser
@@ -135,19 +137,37 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     dispatch(setLoader(true))
     dispatch(getConversationsThunk())
     await queryClient.invalidateQueries(['UserInterested'])
+    await queryClient.invalidateQueries('UserRecommendations')
     await queryClient.invalidateQueries(['Counters'])
     dispatch(setLoader(false))
   }
 
-  useEffect(() => {
-    refetchData()
-  }, [isLoading])
-
-  const handleAction = async (isLike: boolean) => {
-    mutateUpsertGrade({
-      recipient_user_id: user.id,
-      liked: isLike,
-    })
+  const handleAction = async (
+    isLike: boolean,
+    id?: string,
+    type?: LikeType
+  ) => {
+    if (!isLike) {
+      mutateUpsertGrade({
+        recipient_user_id: user.id,
+        liked: isLike,
+      })
+      return
+    }
+    if (!id || !type) return
+    if (type == 'image') {
+      mutateUpsertGrade({
+        recipient_user_id: user.id,
+        liked: true,
+        image_id: id,
+      })
+    } else {
+      mutateUpsertGrade({
+        recipient_user_id: user.id,
+        liked: true,
+        quote_id: id,
+      })
+    }
   }
 
   return (
@@ -162,7 +182,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
         </LikesProfileBackContainer>
         <ScrollView>
           {user && (
-            <LikesProfileDiscoverContainer>
+            <LikesProfileDiscoverContainer style={styles.profileContainer}>
               <Animated.View
                 style={[
                   {
@@ -188,7 +208,9 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
                 ]}>
                 <DiscoverProfile
                   user={user}
-                  onPressLike={() => handleAction(true)}
+                  onPressLike={(id: string, type: LikeType) =>
+                    handleAction(true, id, type)
+                  }
                 />
               </Animated.View>
               <DislikeProfileAnimation

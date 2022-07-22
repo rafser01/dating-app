@@ -5,18 +5,16 @@ import {
   useNavigation,
 } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
-import { storage } from '../utils/storage'
 import * as Linking from 'expo-linking'
 import * as Notifications from 'expo-notifications'
 import { useDispatch, useSelector } from 'react-redux'
 import { useQueryClient } from 'react-query'
-
+import { StyleSheet } from 'react-native'
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { useRouteContext } from '../contexts/route'
-import { setForceSignin, setToken, setUser } from '../store/user'
 import { AppDispatch, RootState } from '../store'
 import { registerForPushNotificationsAsync } from '../utils/push-notifications'
 import {
@@ -28,30 +26,40 @@ import { useSendbirdContext } from '../contexts/senbird'
 import { getUserInterested } from '../fetchers/users'
 import { captureException } from '../utils/sentry'
 import { SENTRY_LOG } from '../constants/sentryLog'
+import Splash from '../screens/Splash'
+import { SPLASH_TIMEOUT } from '../constants/appConstants'
+import { theme } from '../theme'
+import { BACKGROUND_NOTIFICATION_TASK } from '../constants'
+import useNotificationBadge from '../hooks/use-notification-badge'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
   PRIMARY_NAVIGATOR: undefined
   DELETE_ACCOUNT_LANDING_SCREEN: undefined
+  Splash: undefined
 }
 
 // Create stack navigator
 const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = () => {
-  const [accessToken, setAccessToken] = useState<string | null>(null)
-  const { user, setPushToken, isUserDataLoading } = useAuthContext()
+  const { user, setPushToken } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
+  const { updateBadge } = useNotificationBadge()
+
   const { navigate } = useNavigation()
   const dispatch = useDispatch<AppDispatch>()
-  const { isLoggedIn, isRefreshTokenLoading, isForceSignIn } = useSelector(
-    (state: RootState) => state.auth
-  )
+  const {
+    isLoggedIn,
+    user: reduxUser,
+    token,
+  } = useSelector((state: RootState) => state.auth)
   const { conversations } = useSelector((state: RootState) => state.matches)
   const notificationListener = useRef<unknown>()
   const responseListener = useRef<unknown>()
   const queryClient = useQueryClient()
   const [notification, setNotification] = useState()
+  const [isSplashLoading, setIsSplashLoading] = useState(true)
 
   useEffect(() => {
     prefetch()
@@ -69,7 +77,7 @@ const RootStack = () => {
   }
   const {
     channels,
-    setUser: setContextUser,
+    setUser: setContextUser, // TODO: ALI-> If we move the user state to redux for good then we dont even need this.
     setConversations,
   } = useSendbirdContext()
 
@@ -84,24 +92,21 @@ const RootStack = () => {
   }, [channels, conversations?.sb_app_id, conversations?.data])
 
   useEffect(() => {
-    if (!isLoggedIn) return
-    dispatch(getConversationsThunk())
-  }, [isLoggedIn])
-
-  useEffect(() => {
     if (!user) return
-    dispatch(setUser(user))
+    // TODO: ALI-> Make useSendbirdContext use auth/user from redux instead of Auth Context
     setContextUser(user)
   }, [user])
 
+  // TODO:(ALI) Need to test addNotificationResponseReceivedListener works or not after navigation refactor. Maybe needs move listener inside Primary Nav
   useEffect(() => {
     const init = async () => {
       const token = await registerForPushNotificationsAsync()
       if (token) setPushToken(token)
       // This listener is fired whenever a notification is received while the app is foregrounded
       notificationListener.current =
-        Notifications.addNotificationReceivedListener(() => {
+        Notifications.addNotificationReceivedListener(async () => {
           dispatch(getConversationsThunk())
+          await updateBadge(queryClient)
         })
 
       // This listener is fired whenever a user taps on or interacts with a notification (works when app is foregrounded, backgrounded, or killed)
@@ -110,7 +115,7 @@ const RootStack = () => {
           async (event: Notifications.NotificationResponse) => {
             setNotification(event?.notification as never)
             dispatch(getConversationsThunk())
-
+            await updateBadge(queryClient)
             try {
               if (event?.notification?.request?.content?.body) {
                 const message: string =
@@ -124,7 +129,6 @@ const RootStack = () => {
                     return
                   case message.includes('a new match') ||
                     message?.includes('a new message'):
-                    dispatch(getConversationsThunk())
                     navigate(
                       'PRIMARY_NAVIGATOR' as never,
                       { screen: 'MATCHES_NAVIGATOR' } as never
@@ -152,13 +156,7 @@ const RootStack = () => {
   }, [])
 
   useEffect(() => {
-    const setTokenLocal = async () => {
-      const token = await storage.getString('TOKEN')
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
-      dispatch(setToken(token))
-      setAccessToken(token)
-    }
+    // TODO: ALI-> Why is dep isLoggedIn used ?
     const handleUrl = async () => {
       const url = await Linking.getInitialURL()
       if (url?.includes('/email/unsubscribe')) {
@@ -173,7 +171,7 @@ const RootStack = () => {
       // TODO: we have to refactor this code due to console warning
       Linking.addEventListener('url', handleUrl)
     }
-    setTokenLocal()
+
     init()
     return () => {
       Linking.removeEventListener('url', handleUrl)
@@ -181,61 +179,48 @@ const RootStack = () => {
   }, [isLoggedIn])
 
   useEffect(() => {
-    if (isLoggedIn != null && !isUserDataLoading && !isRefreshTokenLoading) {
-      if (isLoggedIn) {
-        navigate(
-          'PRIMARY_NAVIGATOR' as never,
-          { screen: 'HOME_NAVIGATOR' } as never
-        )
-      } else if (isLoggedIn == false) {
-        navigate(
-          'AUTH_NAVIGATOR' as never,
-          { screen: 'LANDING_SCREEN' } as never
-        )
-      }
+    const unsubscribe = setTimeout(async () => {
+      setIsSplashLoading(false)
+    }, SPLASH_TIMEOUT)
+
+    return () => {
+      unsubscribe && clearTimeout(unsubscribe)
     }
-  }, [isLoggedIn, isUserDataLoading, isRefreshTokenLoading])
+  }, [])
+
+  /**
+   * Register background task for PN
+   */
   useEffect(() => {
-    if (isForceSignIn) {
-      dispatch(setForceSignin(false))
-      navigate('AUTH_NAVIGATOR' as never, { screen: 'LANDING_SCREEN' } as never)
-    }
-  }, [isForceSignIn])
+    Notifications.registerTaskAsync(BACKGROUND_NOTIFICATION_TASK)
+  }, [])
+
+  // 1.Check if access token exists
+  // 2. Check if user object exists , if it does then check profile_completed and determine based on that logged in or not
+  // 3. Base the whole logic on user ,user profile_completed and access token
+  const shouldUserLogin = token && reduxUser && reduxUser?.profile_completed
 
   return (
     <Stack.Navigator
-      initialRouteName="AUTH_NAVIGATOR"
+      initialRouteName="Splash"
       screenOptions={{
         gestureEnabled: true,
-        cardStyle: {
-          backgroundColor: 'white',
-        },
+        cardStyle: styles.cardStyle,
+        headerShown: false,
       }}>
-      <Stack.Screen
-        name="AUTH_NAVIGATOR"
-        component={AuthNavigator}
-        options={{
-          headerShown: false,
-          animationTypeForReplace: accessToken ? 'push' : 'pop',
-        }}
-      />
-
-      <>
-        <Stack.Screen
-          name="PRIMARY_NAVIGATOR"
-          component={PrimaryNavigator}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="DELETE_ACCOUNT_LANDING_SCREEN"
-          component={DeleteAccountLandingScreen}
-          options={{
-            headerShown: false,
-          }}
-        />
-      </>
+      {isSplashLoading ? (
+        <Stack.Screen name="Splash" component={Splash} />
+      ) : !shouldUserLogin ? (
+        <Stack.Screen name="AUTH_NAVIGATOR" component={AuthNavigator} />
+      ) : (
+        <>
+          <Stack.Screen name="PRIMARY_NAVIGATOR" component={PrimaryNavigator} />
+          <Stack.Screen
+            name="DELETE_ACCOUNT_LANDING_SCREEN"
+            component={DeleteAccountLandingScreen}
+          />
+        </>
+      )}
     </Stack.Navigator>
   )
 }
@@ -252,3 +237,9 @@ export const RootNavigator = React.forwardRef<
 })
 
 RootNavigator.displayName = 'RootNavigator'
+
+const styles = StyleSheet.create({
+  cardStyle: {
+    backgroundColor: theme.colors.white,
+  },
+})

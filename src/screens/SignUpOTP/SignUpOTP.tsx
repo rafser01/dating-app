@@ -36,12 +36,14 @@ import {
 } from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { testAutomationIds } from '../../constants/testConfig'
+import useNotificationBadge from '../../hooks/use-notification-badge'
 
 const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const queryClient = useQueryClient()
   const { showActionSheetWithOptions } = useActionSheet()
+  const { updateBadge } = useNotificationBadge()
   const { phone, requestId } = route.params
   const [code, setCode] = useState('')
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
@@ -90,6 +92,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           await mutateUpsertUserPushToken({ expo_push_token: pushToken })
 
         if (response.profile_completed) {
+          // TODO: Ali - What is the difference between having state profile_completed=true & pending_signup_step:SIGN_UP_WELCOME_SCREEN ?
           const userData: TUser = response
           const milesAway = calculateMilesAwayToDC(userData)
           const isWithin25MilesToDC = milesAway && milesAway <= 25
@@ -124,10 +127,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             phone: phone,
           })
           queryClient.invalidateQueries(['Me'])
-          navigation.navigate(
-            'PRIMARY_NAVIGATOR' as never,
-            { screen: 'HOME_NAVIGATOR' } as never
-          )
+          // User will be navigated to Primary Navigator as condition in Root will be met
+          await updateBadge(queryClient)
         } else {
           Amplitude.logEventWithPropertiesAsync(AMPLITUDE_ACCOUNT_CREATED, {
             phone,

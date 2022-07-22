@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from '../../components/Image'
-import { useMutation, useQuery } from 'react-query'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
 import { BlurView } from '@react-native-community/blur'
 import { Platform } from 'react-native'
 
@@ -36,6 +36,7 @@ import { Color } from '../../theme/color'
 import useSubscription from '../../hooks/use-subscription'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
+  const queryClient = useQueryClient()
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
@@ -44,7 +45,8 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const { loading } = useSelector((state: RootState) => state.matches)
   const { data: interestedUsersData } = useQuery<TUser[], Error>(
     ['UserInterested'],
-    () => getUserInterested()
+    () => getUserInterested(),
+    { initialData: [] }
   )
   const { rniapInitialized } = useSubscription({})
 
@@ -58,6 +60,14 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       },
     }
   )
+
+  useEffect(() => {
+    refetchCounters()
+  }, interestedUsersData?.length)
+
+  const refetchCounters = async () => {
+    await queryClient.invalidateQueries(['Counters'])
+  }
 
   useOnceCall(() => {
     if (!user?.tutorial_watched) {

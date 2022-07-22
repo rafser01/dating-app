@@ -47,7 +47,7 @@ import { DiscoverContent } from './Discover.styled'
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
 import HeartIcon from '../../assets/icons/heart_primary.png'
-import DiscoverProfile from '../../components/DiscoverProfile'
+import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
 import PreferenceIcon from '../../assets/icons/preference.png'
@@ -108,13 +108,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [currentCandidate, setCurrentCandidate] = useState<number>(0)
 
   const dispatch = useDispatch<AppDispatch>()
-  const {
-    isRefreshTokenLoading,
-    user,
-    isLoggedIn,
-    numberOfLikesSent,
-    wasSurveySkipped,
-  } = useSelector((state: RootState) => state.auth)
+  const { isRefreshTokenLoading, user, numberOfLikesSent, wasSurveySkipped } =
+    useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
 
@@ -140,10 +135,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       dispatch(setChannelIds(channelIds))
     }
   }, [user])
-
-  useEffect(() => {
-    dispatch(getConversationsThunk())
-  }, [isRefreshTokenLoading, isLoggedIn])
 
   useEffect(() => {
     if (conversations) {
@@ -284,6 +275,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk())
         if (recommendedUser) {
+          //TODO: Note for cleanup
           dispatch(getUserThunk())
           dispatch(getConversationsThunk())
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
@@ -354,14 +346,23 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [isRefreshTokenLoading])
 
-  const handleLike = async () => {
+  const handleLike = async (id: string, type: LikeType) => {
     if (!recommendedUser) {
       return
     }
-    await mutateUpsertGrade({
-      recipient_user_id: recommendedUser.id,
-      liked: true,
-    })
+    if (type == 'image') {
+      mutateUpsertGrade({
+        recipient_user_id: recommendedUser.id,
+        liked: true,
+        image_id: id,
+      })
+    } else {
+      mutateUpsertGrade({
+        recipient_user_id: recommendedUser.id,
+        liked: true,
+        quote_id: id,
+      })
+    }
   }
 
   const handleDislike = async () => {
@@ -471,9 +472,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     actionSheet.current.show()
   }
 
-  const onPressLikeHandler = () => {
+  const onPressLikeHandler = (id: string, type: LikeType) => {
     // store likes count on async storage
-    setIsLike(true), handleLike()
+    setIsLike(true), handleLike(id, type)
   }
 
   const isNotificationVisible = (): boolean | 'notify' => {

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 
 import LandingScreen from '../screens/Landing'
@@ -17,10 +17,12 @@ import SignUpPhotosScreen from '../screens/SignUpPhotos'
 import SignUpProfileAnswers from '../screens/SignUpProfileAnswers'
 import { palette } from '../theme/palette'
 import WelcomeScreen from '../screens/Welcome'
-import Splash from '../screens/Splash'
+import { LABLES } from '../constants/appConstants'
+import { useNavigation } from '@react-navigation/native'
+import { useSelector } from 'react-redux'
+import { RootState } from '../store'
 
 export type AuthParamList = {
-  SPLASH_SCREEN: undefined
   LANDING_SCREEN: undefined
   SIGN_IN_SCREEN: undefined
   SIGN_UP_PHONE_NUMBER_SCREEN?: {
@@ -50,9 +52,27 @@ export type AuthParamList = {
 const Stack = createNativeStackNavigator<AuthParamList>()
 
 export function AuthNavigator() {
+  const navigation = useNavigation()
+  const { user } = useSelector((state: RootState) => state.auth)
+
+  useEffect(() => {
+    // This logic is to redirect users who tried to register with a phone number
+    // Redirect them to their last stopped screen
+    // Note: Since Redux Auth state is persisted, users from pending auth screen won't be able to come back to login/sign in screen ever
+    if (
+      user &&
+      Object.keys(user).length !== 0 &&
+      user?.pending_signup_step !== LABLES.SIGN_UP_WELCOME_SCREEN
+    ) {
+      navigation.navigate('AUTH_NAVIGATOR', {
+        screen: user?.pending_signup_step || LABLES.SIGN_UP_EMAIL_SCREEN,
+      })
+    }
+  }, [])
+
   return (
     <Stack.Navigator
-      initialRouteName={'SPLASH_SCREEN'}
+      initialRouteName={'LANDING_SCREEN'}
       screenOptions={{
         gestureEnabled: true,
         headerShown: false,
@@ -60,7 +80,6 @@ export function AuthNavigator() {
           backgroundColor: palette.background,
         },
       }}>
-      <Stack.Screen name="SPLASH_SCREEN" component={Splash} />
       <Stack.Screen name="LANDING_SCREEN" component={LandingScreen} />
       <Stack.Screen
         name="SIGN_UP_PHONE_NUMBER_SCREEN"

@@ -1,0 +1,88 @@
+{
+  "expo": {
+    "name": "Gather",
+    "owner": "comegather",
+    "slug": "gather-staging",
+    "scheme": "gather",
+    "version": "3.3.0",
+    "platforms": ["ios", "android"],
+    "orientation": "portrait",
+    "icon": "./src/assets/icons/logo.png",
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "bundleIdentifier": "com.bauhauslabs.koin",
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "buildNumber": "0",
+      "config": {
+        "branch": {
+          "apiKey": "key_live_ag5DDhbM1cEGeg0OCs8vggoltDjYliqa"
+        }
+      },
+      "userInterfaceStyle": "light",
+      "supportsTablet": true,
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "UIRequiresFullScreen": true,
+        "NSCameraUsageDescription": "Gather requires access to your camera to let you add pictures to your groups, events, and profile",
+        "NSPhotoLibraryUsageDescription": "Gather needs to access your camera roll so that you can upload images to your groups, events, and profile. Your images will not be shared without your permission",
+        "NSPhotoLibraryAddUsageDescription": "Gather needs to access your camera roll so that you can upload images to your groups, events, and profile. Your images will not be shared without your permission",
+        "NSLocationWhenInUseUsageDescription": "The Gather app needs your location to find Catholics near you!"
+      },
+      "associatedDomains": [
+        "applinks:it003.app.link",
+        "applinks:it003-alternate.app.link"
+      ]
+    },
+    "android": {
+      "package": "com.bauhauslabs.koin",
+      "versionCode": 190,
+      "googleServicesFile": "./google-services.json",
+      "config": {
+        "branch": {
+          "apiKey": "key_live_ag5DDhbM1cEGeg0OCs8vggoltDjYliqa"
+        }
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "BILLING",
+        "CAMERA",
+        "WRITE_EXTERNAL_STORAGE",
+        "CAMERA_ROLL"
+      ],
+      "icon": "./src/assets/icons/logo.png",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "https",
+              "host": "it003.app.link"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "web": {
+      "favicon": "./src/assets/icons/logo.png"
+    },
+    "hooks": {
+      "postPublish": [
+        {
+          "file": "sentry-expo/upload-sourcemaps",
+          "config": {
+            "organization": "bauhaus-labs",
+            "project": "gather",
+            "authToken": "0868c041d24545ba8db752a18eac9cc22733eee78b2d4c9caca96e051ec5b9e1"
+          }
+        }
+      ]
+    },
+    "plugins": ["sentry-expo"],
+    "description": ""
+  }
+}
