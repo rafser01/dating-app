@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import SendBird, { UserMessage } from 'sendbird'
-import AsyncStorage from '@react-native-async-storage/async-storage'
-import SendBirdSyncManager from 'sendbird-syncmanager'
+
 import { useQueryClient } from 'react-query'
 import { useMutation } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
@@ -11,7 +10,11 @@ import { pushNotificationNewMessage } from '../../fetchers/users'
 import { TPushNotificationNewMessageRequest } from '../../fetchers/users.types'
 import { TUser } from '../../fetchers/users.types'
 import { createGenericContext } from '../../utils/create-generic-context'
-import { SendBirdContextType, SendBirdProviderProps } from './sendbird.types'
+import {
+  SendBirdContextType,
+  SendbirdIncomingMessage,
+  SendBirdProviderProps,
+} from './sendbird.types'
 import { TConversationResponse } from '../../fetchers/conversations.types'
 import {
   AMPLITUDE_CONVERSATION,
@@ -27,22 +30,14 @@ import { SENTRY_LOG, SENTRY_LOG_SENDBIRD } from '../../constants/sentryLog'
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
 
-type TChannel = SendBird.GroupChannel
-type TMessage =
-  | SendBird.UserMessage
-  | SendBird.FileMessage
-  | SendBird.AdminMessage
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type TMessageCollection = any
-
 let numberOfConnection = 0
 const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   const queryClient = useQueryClient()
 
   const [isConnected, setIsConnected] = useState<boolean>(false)
-  const [channels, setChannels] = useState<Record<string, TChannel>>({})
-  const [, setCollections] = useState<Record<string, TMessageCollection>>({})
-  const [messages, setMessages] = useState<Record<string, TMessage[]>>({})
+  const [messages, setMessages] = useState<
+    Record<string, SendbirdIncomingMessage[]>
+  >({})
 
   const [user, setUser] = useState<TUser | null>(
     store?.getState().auth.user || null
@@ -60,9 +55,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       console.warn('No sendbird')
       return
     }
-
-    SendBirdSyncManager.useReactNative(AsyncStorage)
-    SendBirdSyncManager.sendBird = sendbird
   }, [sendbird?.currentUser])
 
   useEffect(() => {
@@ -80,6 +72,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     }
   }, [user?.id, conversations?.sb_user_access_token])
 
+  //TODO: till sendbird.currentUser not found, fetchMessagesByChannelUrl does not works.
   const fetchMessagesByChannelUrl = async (channelUrl: string) => {
     return new Promise((resolve) => {
       try {
@@ -89,8 +82,9 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         // messages
         sendbird.GroupChannel.getChannel(
           channelUrl,
-          async (openChannel, error) => {
+          async (groupChannel, error) => {
             if (error) {
+              console.log('error ', error)
               captureException(
                 error,
                 SENTRY_LOG_SENDBIRD.SENDBIRD_OPEN_CHANNEL_ERROR,
@@ -98,7 +92,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
               )
               return
             }
-            const listQuery = openChannel.createPreviousMessageListQuery()
+
+            const listQuery = groupChannel.createPreviousMessageListQuery()
             listQuery.limit = 20
             listQuery.reverse = true
 
@@ -110,11 +105,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                   'Error during fetch messages'
                 )
               } else {
-                setMessages((messages) => ({
-                  ...messages,
-                  [channelUrl]: listMessages,
-                }))
-                resolve(listMessages)
+                saveMessages(channelUrl, listMessages)
+                return resolve(listMessages)
               }
             })
           }
@@ -126,6 +118,17 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
           'error fetch message'
         )
       }
+    })
+  }
+
+  const saveMessages = (
+    channelUrl: string,
+    newMsgs: SendbirdIncomingMessage[]
+  ) => {
+    console.log('channel url ', channelUrl, newMsgs, saveMessages.caller)
+    setMessages({
+      ...messages,
+      [channelUrl]: newMsgs,
     })
   }
   const sendMessageAnalytics = async (user: TUser) => {
@@ -151,19 +154,16 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     ) {
       return
     }
-    const options = new SendBirdSyncManager.Options()
-    options.messageCollectionCapacity = 2000
-    options.maxFailedMessageCountPerChannel = 5
 
     try {
-      await SendBirdSyncManager.setup(user.id, options)
       SendBird.setLogLevel(SendBird.LogLevel.NONE)
       const handler = new sendbird.ConnectionHandler()
-      handler.onReconnectStarted = () => {
-        SendBirdSyncManager.getInstance().pauseSync()
-      }
+
       handler.onReconnectSucceeded = () => {
-        SendBirdSyncManager.getInstance().resumeSync()
+        setIsConnected(true)
+      }
+      handler.onReconnectFailed = () => {
+        setIsConnected(false)
       }
       sendbird.addConnectionHandler(`${user.id}_handlerId`, handler)
       sendbird.connect(
@@ -307,8 +307,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   }
   const clearSendbirdContext = () => {
     setMessages({})
-    setCollections({})
-    setChannels({})
     setIsConnected(false)
   }
   const check = (channelUrl: string): boolean => {
@@ -335,7 +333,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     <SendBirdContextProvider
       value={{
         messages,
-        channels,
         markAsRead,
         clearSendbirdContext,
         setUser,
@@ -343,6 +340,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         conversations,
         fetchMessagesByChannelUrl,
         sendMessageByChannel,
+        isConnected,
+        saveMessages,
       }}>
       {children}
     </SendBirdContextProvider>

@@ -20,7 +20,10 @@ import { TUser } from '../../fetchers/users.types'
 import { typography } from '../../theme'
 import MessageBubble from '../../components/MessageBubble'
 import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
-import { useSendbirdContext } from '../../contexts/senbird'
+import {
+  SendbirdIncomingMessage,
+  useSendbirdContext,
+} from '../../contexts/senbird'
 import formatMessages from '../../utils/format-messages'
 import Image from '../../components/Image'
 
@@ -40,21 +43,23 @@ import { getConversations } from '../../fetchers/conversations'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { ONE_HOUR_IN_MS } from '../../constants'
+import { sendbird } from '../../../App'
 
 type Props = {
-  previousMessages: IMessage[]
+  // previousMessages: SendbirdIncomingMessage[]
   authUser: TUser
   conversation: TConversation
 }
 
 const MessageList = ({
-  previousMessages = [],
+  // previousMessages = [],
   authUser,
   conversation,
 }: Props) => {
   const theme = useTheme()
   const pushToken = registerForPushNotificationsAsync()
   const [showNotifation, setShowNotification] = useState<boolean>(false)
+
   const conversationUserChat = conversation.members.find(
     (member) => member.user_id !== authUser?.id
   )
@@ -65,17 +70,34 @@ const MessageList = ({
       enabled: !!conversationUserChat,
     }
   )
-
-  const isDeleted =
-    !conversationUserChat || (conversationUser && conversationUser.deleted)
-
-  const [messages, setMessages] = useState<IMessage[]>(previousMessages)
   const {
     messages: messagesList,
     setUser,
     setConversations,
     sendMessageByChannel,
+    saveMessages,
+    fetchMessagesByChannelUrl,
   } = useSendbirdContext()
+
+  const [messages, setConversationMessages] = useState<
+    IMessage[] | SendbirdIncomingMessage[]
+  >(formatMessages(messagesList[conversation?.channel_url]) || [])
+  useEffect(() => {
+    if (conversation?.channel_url) {
+      const channelHandler = new sendbird.ChannelHandler()
+      channelHandler.onMessageReceived = async (channel, message) => {
+        console.log('-- ', channel, message)
+        const listMessages = await fetchMessagesByChannelUrl(
+          conversation?.channel_url
+        )
+        saveMessages(conversation?.channel_url, listMessages)
+      }
+      sendbird.addChannelHandler(conversation?.channel_url, channelHandler)
+    }
+  }, [conversation?.channel_url])
+
+  const isDeleted =
+    !conversationUserChat || (conversationUser && conversationUser.deleted)
 
   const { data: conversationsData } = useQuery<TConversationResponse, Error>(
     ['Conversations'],
@@ -85,12 +107,15 @@ const MessageList = ({
   useEffect(() => {
     if (messagesList[conversation.channel_url]) {
       const formatMsgs = formatMessages(messagesList[conversation.channel_url])
-      setMessages(formatMsgs)
+      setConversationMessages(formatMsgs)
     }
-    if (previousMessages) {
-      setMessages(previousMessages)
-    }
-  }, [messagesList[conversation.channel_url], previousMessages])
+    // if (messagesList) {
+    //   setConversationMessages(formatMessages(messagesList[conversation?.channel_url]))
+    // }
+  }, [
+    messagesList[conversation.channel_url],
+    messagesList[conversation?.channel_url]?.length,
+  ])
 
   const handleSend = (message: string, user: User) => {
     if (!conversation) {
@@ -122,9 +147,10 @@ const MessageList = ({
       createdAt: Date.now(),
       user,
     }
-    setMessages((previousMessages) =>
-      GiftedChat.append(previousMessages, [newMsg])
-    )
+    const existingMsg = formatMessages(messagesList[conversation?.channel_url])
+    existingMsg.unshift(newMsg)
+    setConversationMessages(existingMsg)
+    GiftedChat.append(existingMsg, [newMsg])
     sendMessageByChannel(conversation.channel_url, conversationUser, message)
   }
 

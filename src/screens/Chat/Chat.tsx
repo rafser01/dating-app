@@ -1,8 +1,6 @@
-import React, { useEffect, useState } from 'react'
-import { IMessage } from 'react-native-gifted-chat'
+import React, { useEffect } from 'react'
 
 import { useSendbirdContext } from '../../contexts/senbird'
-import formatMessages from '../../utils/format-messages'
 import MessageList from '../../components/MessageList'
 import { ChatContainer } from './Chat.styled'
 
@@ -24,7 +22,6 @@ const ChatScreen = ({ route }: any) => {
     markAsRead,
     fetchMessagesByChannelUrl,
   } = useSendbirdContext()
-  const [previousMessages, setPreviousMessages] = useState<IMessage[]>([])
 
   const dispatch = useDispatch<AppDispatch>()
 
@@ -46,20 +43,11 @@ const ChatScreen = ({ route }: any) => {
 
   useEffect(() => {
     dispatch(getConversationsThunk())
-    if (messages && conversation.channel_url) {
-      setPreviousMessages(formatMessages(messages[conversation.channel_url]))
-    }
   }, [messages, conversation.channel_url])
 
   return (
     <ChatContainer>
-      {user && (
-        <MessageList
-          authUser={user}
-          conversation={conversation}
-          previousMessages={previousMessages}
-        />
-      )}
+      {user && <MessageList authUser={user} conversation={conversation} />}
     </ChatContainer>
   )
 }
