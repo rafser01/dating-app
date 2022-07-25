@@ -56,16 +56,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     }
   }, [sendbird?.currentUser])
 
-  useEffect(() => {
-    const token =
-      conversations?.sb_user_access_token ||
-      store?.getState().matches.conversations?.sb_user_access_token
-    const isConnected = store?.getState().matches.isSendBirdConnected
-    if (!isConnected && token && !sendbird.currentUser) {
-      initSendBird()
-    }
-  }, [conversations])
-
   const fetchMessagesByChannelUrl = async (channelUrl: string) => {
     return new Promise((resolve, reject) => {
       try {

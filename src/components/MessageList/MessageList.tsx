@@ -75,7 +75,6 @@ const MessageList = ({
     saveMessages,
     fetchMessagesByChannelUrl,
     markAsRead,
-    initSendBird,
   } = useSendbirdContext()
 
   const {
@@ -169,16 +168,6 @@ const MessageList = ({
       fetchMessagesByChannelUrl(conversation?.channel_url).then(() => {
         markAsRead(conversation?.channel_url)
       })
-    } else if (!isSendBirdConnected) {
-      conversations && setConversations(conversations)
-      initSendBird()
-      setTimeout(() => {
-        fetchMessagesByChannelUrl(conversation?.channel_url)
-      }, 2000)
-    } else {
-      if (conversations) {
-        setConversations(conversations)
-      }
     }
   }, [
     conversation?.channel_url,
