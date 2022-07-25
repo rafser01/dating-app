@@ -39,7 +39,13 @@ import NotificationAlert from './components/NotificationAlert'
 import { getConversations } from '../../fetchers/conversations'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
-import { ONE_HOUR_IN_MS } from '../../constants'
+import { GRADE_MESSAGE_ID, ONE_HOUR_IN_MS } from '../../constants'
+import { Matches } from '../../fetchers/matches/Maches.props'
+import { getMatch } from '../../fetchers/matches'
+import { TUserQuote } from '../../fetchers/user_quotes.types'
+import { getUserQuotes } from '../../fetchers/user_quotes'
+import { LikedComponent } from './components/Liked.component'
+import _ from 'lodash'
 
 type Props = {
   previousMessages: IMessage[]
@@ -65,6 +71,29 @@ const MessageList = ({
       enabled: !!conversationUserChat,
     }
   )
+  const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
+    ['UserQuotes', authUser.id],
+    () => getUserQuotes(authUser.id)
+  )
+  const {
+    data: matches,
+    isLoading: isMatchDataLoading,
+    isError: isMatchError,
+    error: getMatchError,
+  } = useQuery<Matches, Error>(
+    ['Matches', conversation.channel_url],
+    () => getMatch(conversation?.channel_url),
+    {
+      enabled: !!conversation?.channel_url,
+    }
+  )
+
+  useEffect(() => {
+    if (isMatchDataLoading || !matches) return
+    if (isMatchError) {
+      captureException(getMatchError, SENTRY_LOG.GET_MATCH_API_ERROR, '')
+    }
+  }, [isMatchDataLoading, isMatchError])
 
   const isDeleted =
     !conversationUserChat || (conversationUser && conversationUser.deleted)
@@ -84,13 +113,45 @@ const MessageList = ({
 
   useEffect(() => {
     if (messagesList[conversation.channel_url]) {
-      const formatMsgs = formatMessages(messagesList[conversation.channel_url])
-      setMessages(formatMsgs)
+      const formatMsgs: IMessage[] = formatMessages(
+        messagesList[conversation.channel_url]
+      )
+      const conversationUserGrades =
+        matches &&
+        matches.grades?.filter((item) => item.user_id != authUser.id)[0]
+      if (conversationUserGrades) {
+        const payload: IMessage = {
+          _id: GRADE_MESSAGE_ID,
+          user: {
+            _id: conversationUser?.id,
+            name: conversationUser?.first_name,
+          },
+          createdAt: messages && messages[messages.length - 1]?.createdAt,
+        }
+        if (conversationUserGrades?.image_id) {
+          payload.text = `Liked your photo.`
+          payload.image = authUser?.images?.filter(
+            (item) => item.id == conversationUserGrades.image_id
+          )[0].url
+          formatMsgs.splice(messages.length - 1, 0, payload)
+        } else if (conversationUserGrades?.quote_id) {
+          payload.text = `Liked your answer.`
+          const quote =
+            userQuotesData &&
+            userQuotesData.filter(
+              (item) => item.id == conversationUserGrades.quote_id
+            )
+          payload.question = quote && quote[0].prompt.text
+          payload.answer = quote && quote[0].quote
+          formatMsgs.splice(messages.length, 0, payload)
+        }
+      }
+
+      if (!_.differenceWith(messages, formatMsgs, _.isEqual).length) {
+        setMessages(formatMsgs)
+      }
     }
-    if (previousMessages) {
-      setMessages(previousMessages)
-    }
-  }, [messagesList[conversation.channel_url], previousMessages])
+  }, [messagesList[conversation.channel_url], matches?.id])
 
   const handleSend = (message: string, user: User) => {
     if (!conversation) {
@@ -236,6 +297,17 @@ const MessageList = ({
                 />
               )
             }
+          }}
+          renderCustomView={(props) => {
+            if (props?.currentMessage?.answer) {
+              return (
+                <LikedComponent
+                  answer={props?.currentMessage?.answer}
+                  question={props?.currentMessage?.question}
+                />
+              )
+            }
+            return null
           }}
           renderBubble={(props: never) => <MessageBubble {...props} />}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any

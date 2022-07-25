@@ -13,6 +13,7 @@ import { useAuthContext } from '../../contexts/auth'
 import { Divider } from 'react-native-paper'
 import { AccountModalProps } from './AccountModal.props'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
+import { setConversations as setConversationsAtStore } from '../../store/matches'
 import {
   AccountModalContainer,
   AccountModalContent,
@@ -134,6 +135,8 @@ const AccountModal = ({
     setCurrentUserRoute(null)
     queryClient.clear()
     setShowLoader(!showLoader)
+    //TODO: rakin -> test on real device to avoid crash issue
+    dispatch(setConversationsAtStore([]))
     dispatch(setNumberOfLikesSentIncrementThunk(0))
     await storage.clear()
     navigation.navigate(
