@@ -16,8 +16,7 @@ import { RootState } from '../../store'
 
 const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
-  const { conversations } = useSelector((state: RootState) => state.matches)
-  const { setUser, setConversations } = useSendbirdContext()
+  const { setUser } = useSendbirdContext()
   const currentConversation = conversation
   const lastMessage = currentConversation.last_message
   const otherUser = currentConversation.members.find(
@@ -29,10 +28,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
     if (user) {
       setUser(user)
     }
-    if (conversations) {
-      setConversations(conversations)
-    }
-  }, [user?.id, conversations])
+  }, [user?.id])
 
   return (
     <View>

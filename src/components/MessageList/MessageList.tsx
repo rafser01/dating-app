@@ -33,17 +33,15 @@ import {
   MessageListContainer,
   TimeText,
 } from './MessageList.styled'
-import {
-  TConversation,
-  TConversationResponse,
-} from '../../fetchers/conversations.types'
+import { TConversation } from '../../fetchers/conversations.types'
 
 import NotificationAlert from './components/NotificationAlert'
-import { getConversations } from '../../fetchers/conversations'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { ONE_HOUR_IN_MS } from '../../constants'
 import { sendbird } from '../../../App'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
 
 type Props = {
   // previousMessages: SendbirdIncomingMessage[]
@@ -71,13 +69,20 @@ const MessageList = ({
     }
   )
   const {
-    messages: messagesList,
     setUser,
     setConversations,
     sendMessageByChannel,
     saveMessages,
     fetchMessagesByChannelUrl,
+    markAsRead,
+    initSendBird,
   } = useSendbirdContext()
+
+  const {
+    messages: messagesList,
+    conversations,
+    isSendBirdConnected,
+  } = useSelector((state: RootState) => state.matches)
 
   const [messages, setConversationMessages] = useState<
     IMessage[] | SendbirdIncomingMessage[]
@@ -85,8 +90,8 @@ const MessageList = ({
   useEffect(() => {
     if (conversation?.channel_url) {
       const channelHandler = new sendbird.ChannelHandler()
-      channelHandler.onMessageReceived = async (channel, message) => {
-        console.log('-- ', channel, message)
+      //**_channel, _message */
+      channelHandler.onMessageReceived = async () => {
         const listMessages = await fetchMessagesByChannelUrl(
           conversation?.channel_url
         )
@@ -99,23 +104,21 @@ const MessageList = ({
   const isDeleted =
     !conversationUserChat || (conversationUser && conversationUser.deleted)
 
-  const { data: conversationsData } = useQuery<TConversationResponse, Error>(
-    ['Conversations'],
-    () => getConversations()
-  )
-
   useEffect(() => {
     if (messagesList[conversation.channel_url]) {
       const formatMsgs = formatMessages(messagesList[conversation.channel_url])
       setConversationMessages(formatMsgs)
     }
-    // if (messagesList) {
-    //   setConversationMessages(formatMessages(messagesList[conversation?.channel_url]))
-    // }
   }, [
     messagesList[conversation.channel_url],
     messagesList[conversation?.channel_url]?.length,
   ])
+
+  useEffect(() => {
+    if (conversations) {
+      setConversations(conversations)
+    }
+  }, [conversation?.sb_user_access_token])
 
   const handleSend = (message: string, user: User) => {
     if (!conversation) {
@@ -159,10 +162,29 @@ const MessageList = ({
       setShowNotification(!authUser.push_enabled_new_messages)
       setUser(authUser)
     }
-    if (conversationsData) {
-      setConversations(conversationsData)
+  }, [authUser])
+
+  useEffect(() => {
+    if (conversation?.channel_url && isSendBirdConnected) {
+      fetchMessagesByChannelUrl(conversation?.channel_url).then(() => {
+        markAsRead(conversation?.channel_url)
+      })
+    } else if (!isSendBirdConnected) {
+      conversations && setConversations(conversations)
+      initSendBird()
+      setTimeout(() => {
+        fetchMessagesByChannelUrl(conversation?.channel_url)
+      }, 2000)
+    } else {
+      if (conversations) {
+        setConversations(conversations)
+      }
     }
-  }, [authUser, conversationsData?.sb_app_id, conversationsData?.data])
+  }, [
+    conversation?.channel_url,
+    conversation?.last_message,
+    isSendBirdConnected,
+  ])
 
   return (
     <MessageListContainer>
