@@ -275,20 +275,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk())
         if (recommendedUser) {
-          //TODO: Note for cleanup
-          dispatch(getUserThunk())
           dispatch(getConversationsThunk())
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
-
-          if (currentCandidate + 1 < recommendations.length) {
-            await animatedNextProfile()
-            setTimeout(async () => {
-              setCurrentCandidate(currentCandidate + 1)
-              topRef.current?.scrollTo({ y: 0, animated: false })
-            }, 1000)
-          } else {
-            refetchUserRecommendations()
-          }
+          setTimeout(async () => {
+            topRef.current?.scrollTo({ y: 0, animated: false })
+          }, 1000)
 
           if (response.matched_user) {
             await queryClient.invalidateQueries(['Matches'])
@@ -306,6 +297,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           await storage.setObject(IS_OUT_OF_LIKES, true)
           setOutOfLikes(true)
         }
+        await refetchUserRecommendations()
+      },
+      onMutate: async () => {
+        if (currentCandidate + 1 < recommendations.length) {
+          setCurrentCandidate(currentCandidate + 1)
+        } else {
+          refetchUserRecommendations()
+        }
+        await animatedNextProfile()
       },
     }
   )
