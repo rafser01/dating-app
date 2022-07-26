@@ -5,9 +5,9 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   View,
-  Image,
   StatusBar,
   SafeAreaView,
+  StyleSheet,
 } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import ActionSheet from 'react-native-actionsheet'
@@ -39,6 +39,8 @@ import {
   ReportIcon,
   DiscoverLoader,
   UpgradeModalContainer,
+  DiscoverPreferenceContainer,
+  DiscoverImage,
 } from './Discover.styled'
 
 import DiscoverEmptyState from './components/DiscoverEmptyState'
@@ -528,14 +530,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           scrolled={scrolled}
           name={recommendedUser?.first_name}
           renderIcon={
-            <View style={{ flexDirection: 'row' }}>
+            <DiscoverPreferenceContainer>
               <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
                 <DiscoverPreferenceIcon source={PreferenceIcon} />
               </DiscoverPreference>
               <DiscoverPreference onPress={showActionSheet}>
                 <ReportIcon source={DotIcon} />
               </DiscoverPreference>
-            </View>
+            </DiscoverPreferenceContainer>
           }
         />
       )}
@@ -630,65 +632,42 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 />
               </Animated.View>
               <Animated.View
-                style={{
-                  width: SCREEN_WIDTH,
-                  height: 250,
-                  alignSelf: 'center',
-                  justifyContent: 'flex-start',
-                  alignItems: 'center',
-                  zIndex: secondValue.interpolate({
-                    inputRange: [0, 0.5, 1],
-                    outputRange: [0, 0, 10],
-                  }),
-                  opacity: secondValue.interpolate({
-                    inputRange: [0, 0.5, 1],
-                    outputRange: [0, 0.5, 1],
-                  }),
-                  position: 'absolute',
-                  backgroundColor: theme.colors.white,
-                }}>
-                <Animated.View
-                  style={{
-                    height: 100,
-                    width: 100,
-                    borderRadius: 50,
-                    justifyContent: 'center',
-                    marginTop: SCREEN_WIDTH * 0.2,
-                    opacity: thirdValue.interpolate({
+                style={[
+                  styles.animatedContainer,
+                  {
+                    zIndex: secondValue.interpolate({
+                      inputRange: [0, 0.5, 1],
+                      outputRange: [0, 0, 10],
+                    }),
+                    opacity: secondValue.interpolate({
                       inputRange: [0, 0.5, 1],
                       outputRange: [0, 0.5, 1],
                     }),
-                    transform: [
-                      {
-                        scale: thirdValue.interpolate({
-                          inputRange: [0, 0.5, 1],
-                          outputRange: [0, 1, 2],
-                        }),
-                      },
-                    ],
-                  }}>
+                  },
+                ]}>
+                <Animated.View
+                  style={[
+                    styles.innerAnimatedContainer,
+                    {
+                      opacity: thirdValue.interpolate({
+                        inputRange: [0, 0.5, 1],
+                        outputRange: [0, 0.5, 1],
+                      }),
+                      transform: [
+                        {
+                          scale: thirdValue.interpolate({
+                            inputRange: [0, 0.5, 1],
+                            outputRange: [0, 1, 2],
+                          }),
+                        },
+                      ],
+                    },
+                  ]}>
                   {!isLike && (
-                    <Image
-                      source={DislikeIcon}
-                      style={{
-                        height: 50,
-                        width: 50,
-                        borderRadius: 50,
-                        alignSelf: 'center',
-                      }}
-                      resizeMode="contain"
-                    />
+                    <DiscoverImage source={DislikeIcon} resizeMode="contain" />
                   )}
                   {isLike && (
-                    <Image
-                      source={HeartIcon}
-                      style={{
-                        height: 50,
-                        width: 50,
-                        alignSelf: 'center',
-                      }}
-                      resizeMode="contain"
-                    />
+                    <DiscoverImage source={HeartIcon} resizeMode="contain" />
                   )}
                 </Animated.View>
               </Animated.View>
@@ -751,3 +730,22 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 }
 
 export default DiscoverScreen
+
+const styles = StyleSheet.create({
+  animatedContainer: {
+    width: SCREEN_WIDTH,
+    height: 250,
+    alignSelf: 'center',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    position: 'absolute',
+    backgroundColor: theme.colors.white,
+  },
+  innerAnimatedContainer: {
+    height: 100,
+    width: 100,
+    borderRadius: 50,
+    justifyContent: 'center',
+    marginTop: SCREEN_WIDTH * 0.2,
+  },
+})

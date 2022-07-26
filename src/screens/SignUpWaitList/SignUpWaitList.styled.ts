@@ -1,3 +1,4 @@
+import { theme } from '../../theme'
 import styled from 'styled-components/native'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
@@ -40,9 +41,24 @@ export const SignUpWaitListButton = styled.TouchableOpacity`
   justify-content: center;
   align-items: center;
   margin-bottom: 10px;
+  background-color: ${Color.PURPLE};
+  margin-top: 10px;
+`
+export const SignUpWaitListButton2 = styled.TouchableOpacity`
+  border-radius: 25px;
+  width: ${SCREEN_WIDTH * 0.8}px;
+  height: 50px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
 `
 export const SignUpNotificationText = styled.Text`
   font-size: ${() => (IS_BIG_SCREEN ? 16 : 12)}px;
+`
+export const SignUpWaitListNotification = styled.Text`
+  font-size: ${() => (IS_BIG_SCREEN ? 16 : 12)}px;
+  color: ${theme.colors.grey3};
+  text-decoration: underline;
 `
 
 export const SignUpTemplateContainer = styled(SafeAreaView)`

@@ -19,6 +19,7 @@ import {
   DiscoverProfileLikeCard,
   DiscoverProfileLikeContainer,
   DiscoverProfileUserName,
+  DiscoverProfileBottomView,
 } from './DiscoverProfile.styled'
 
 const DiscoverProfile = ({
@@ -262,11 +263,7 @@ const DiscoverProfile = ({
           )}
         </View>
       )}
-      <View
-        style={{
-          marginBottom: 100,
-        }}
-      />
+      <DiscoverProfileBottomView />
     </>
   )
 }

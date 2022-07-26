@@ -1,5 +1,5 @@
 import React from 'react'
-import { Platform } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 import { theme } from '../../theme'
 import Loader from '../Loader'
 import { ProfileAnswerCardProps } from './ProfileAnswerCard.props'
@@ -17,16 +17,7 @@ function ProfileAnswerCard({
 }: ProfileAnswerCardProps) {
   return (
     <ProfileAnswerCardContainer
-      style={
-        Platform.OS === 'ios'
-          ? {
-              shadowColor: theme.colors.black,
-              shadowRadius: 2,
-              shadowOffset: { width: 0, height: 2 },
-              shadowOpacity: 0.16,
-            }
-          : { elevation: 8 }
-      }>
+      style={Platform.OS === 'ios' ? styles.shadow : styles.elevation}>
       <ProfileAnswerCardQuestion weight={answer ? 'bold' : 'normal'}>
         {question}
       </ProfileAnswerCardQuestion>
@@ -41,3 +32,13 @@ function ProfileAnswerCard({
 }
 
 export default ProfileAnswerCard
+
+const styles = StyleSheet.create({
+  shadow: {
+    shadowColor: theme.colors.black,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.16,
+  },
+  elevation: { elevation: 8 },
+})

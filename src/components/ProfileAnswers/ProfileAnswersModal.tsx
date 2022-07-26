@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Modal, View } from 'react-native'
+import { Modal, View, StyleSheet } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
@@ -49,14 +49,14 @@ const ProfileAnswersModal = ({
 
   return (
     <Modal animationType="slide" transparent={false} visible={visible}>
-      <SafeAreaView style={{ flex: 1 }}>
-        <View style={{ marginTop: 40 }}>
+      <SafeAreaView style={styles.safeView}>
+        <View style={styles.innerContainer}>
           <ProfileAnswersModalHeader>
             <Text align="center" size={20} weight="bold">
               Write Answer
             </Text>
             <ProfileAnswersModalHeaderButton
-              style={{ position: 'absolute', top: 15, left: 20 }}
+              style={styles.headerButton}
               onPress={() => {
                 setUpdatedAnswer(answer)
                 onClose()
@@ -67,7 +67,7 @@ const ProfileAnswersModal = ({
             </ProfileAnswersModalHeaderButton>
             <ProfileAnswersModalHeaderButton
               disabled={!updatedAnswer.quote}
-              style={{ position: 'absolute', top: 15, right: 20 }}
+              style={styles.doneButtonStyle}
               onPress={() => onSuccess(updatedAnswer)}>
               <Text
                 size={15}
@@ -80,13 +80,7 @@ const ProfileAnswersModal = ({
           <Divider />
 
           {!IS_IOS && (
-            <Text
-              style={{
-                textAlign: 'center',
-                alignSelf: 'center',
-                color: theme.colors.grey3,
-                marginTop: 10,
-              }}>
+            <Text style={styles.promptTextStyle}>
               Press the pen icon to add your prefered profile prompt
             </Text>
           )}
@@ -106,7 +100,7 @@ const ProfileAnswersModal = ({
               </ProfileAnswersModalButtonEdit>
             </ProfileAnswersModalBodyGroupInput>
             <ProfileAnswersModalBodyTextArea
-              style={{ minHeight: 150 }}
+              style={styles.bodyTextArea}
               multiline
               numberOfLines={4}
               onChangeText={(text: string) => {
@@ -118,7 +112,7 @@ const ProfileAnswersModal = ({
               maxLength={160}
               defaultValue={updatedAnswer.quote}
             />
-            <Text style={{ position: 'absolute', bottom: 30, right: 25 }}>
+            <Text style={styles.answerLengthStyle}>
               {ANSWER_MAX_LENGTH - updatedAnswer.quote.length}
             </Text>
           </ProfileAnswersModalBody>
@@ -137,3 +131,18 @@ const ProfileAnswersModal = ({
 }
 
 export default ProfileAnswersModal
+
+const styles = StyleSheet.create({
+  safeView: { flex: 1 },
+  innerContainer: { marginTop: 40 },
+  headerButton: { position: 'absolute', top: 15, left: 20 },
+  doneButtonStyle: { position: 'absolute', top: 15, right: 20 },
+  promptTextStyle: {
+    textAlign: 'center',
+    alignSelf: 'center',
+    color: theme.colors.grey3,
+    marginTop: 10,
+  },
+  bodyTextArea: { minHeight: 150 },
+  answerLengthStyle: { position: 'absolute', bottom: 30, right: 25 },
+})

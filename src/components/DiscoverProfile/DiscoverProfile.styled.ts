@@ -43,3 +43,6 @@ export const UpgradeModalContainer = styled.View`
   padding-end: ${scale(10)}px;
   overflow: hidden;
 `
+export const DiscoverProfileBottomView = styled(View)`
+  margin-bottom: 100px;
+`

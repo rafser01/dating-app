@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { View, Modal, TouchableOpacity, Image } from 'react-native'
+import { View, Modal, TouchableOpacity, Image, StyleSheet } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { useQuery } from 'react-query'
 
@@ -70,44 +70,27 @@ const PremiumPromptModal = () => {
       transparent={true}
       onRequestClose={onRequestClose}
       visible={showTab}>
-      <TouchableOpacity
-        style={{
-          width: SCREEN_WIDTH,
-          height: SCREEN_HEIGHT * 0.47,
-          backgroundColor: Color.PURPLE,
-          paddingTop: SCREEN_HEIGHT * 0.05,
-          flexDirection: 'column',
-        }}>
-        <View style={{ alignSelf: 'center', marginTop: 20 }}>
+      <TouchableOpacity style={styles.container}>
+        <View style={styles.closeContainer}>
           <Image
             source={HeartIcon}
-            style={{ width: 22, height: 22, marginTop: SCREEN_WIDTH * 0.15 }}
+            style={styles.heartIcon}
             resizeMode="contain"
           />
           <TouchableOpacity
             onPress={onRequestClose}
-            style={{ position: 'absolute', left: SCREEN_WIDTH * 0.42 }}>
-            <Image source={XIcon} style={{ width: 18, height: 18 }} />
+            style={styles.closeIconStyle}>
+            <Image source={XIcon} style={styles.closeIconImageStyle} />
           </TouchableOpacity>
         </View>
 
-        <View
-          style={{
-            alignSelf: 'center',
-            marginVertical: 15,
-            width: SCREEN_WIDTH * 0.9,
-          }}>
+        <View style={styles.alreadyLikedContainer}>
           <Text color="white" weight="600" size={24} align="center">
             {`See who's already liked you`}
           </Text>
         </View>
 
-        <View
-          style={{
-            alignSelf: 'center',
-            marginVertical: 15,
-            width: SCREEN_WIDTH * 0.7,
-          }}>
+        <View style={styles.upgradeTextContainer}>
           <Text color="white" weight="600" size={18} align="center">
             {`Upgade to premium to see the ${interestedUsers.length} people who already liked you`}
           </Text>
@@ -115,16 +98,7 @@ const PremiumPromptModal = () => {
 
         <TouchableOpacity
           onPress={togglePremiumModal}
-          style={{
-            backgroundColor: theme.colors.white,
-            borderRadius: 25,
-            height: 50,
-            width: SCREEN_WIDTH * 0.5,
-            alignItems: 'center',
-            justifyContent: 'center',
-            alignSelf: 'center',
-            marginVertical: 10,
-          }}>
+          style={styles.premiumModalContainer}>
           <Text size={22} color="black" font="nats">
             Upgrade to Premium
           </Text>
@@ -142,3 +116,37 @@ const PremiumPromptModal = () => {
 }
 
 export default PremiumPromptModal
+
+const styles = StyleSheet.create({
+  container: {
+    width: SCREEN_WIDTH,
+    height: SCREEN_HEIGHT * 0.47,
+    backgroundColor: Color.PURPLE,
+    paddingTop: SCREEN_HEIGHT * 0.05,
+    flexDirection: 'column',
+  },
+  closeContainer: { alignSelf: 'center', marginTop: 20 },
+  heartIcon: { width: 22, height: 22, marginTop: SCREEN_WIDTH * 0.15 },
+  closeIconStyle: { position: 'absolute', left: SCREEN_WIDTH * 0.42 },
+  closeIconImageStyle: { width: 18, height: 18 },
+  alreadyLikedContainer: {
+    alignSelf: 'center',
+    marginVertical: 15,
+    width: SCREEN_WIDTH * 0.9,
+  },
+  upgradeTextContainer: {
+    alignSelf: 'center',
+    marginVertical: 15,
+    width: SCREEN_WIDTH * 0.7,
+  },
+  premiumModalContainer: {
+    backgroundColor: theme.colors.white,
+    borderRadius: 25,
+    height: 50,
+    width: SCREEN_WIDTH * 0.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    marginVertical: 10,
+  },
+})

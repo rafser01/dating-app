@@ -37,6 +37,7 @@ export const AccountModalCloseIcon = styled(IconButton).attrs({
 `
 export const AccountModalBody = styled.View`
   padding: 0 20px 0 20px;
+  justify-content: center;
 `
 export const AccountModalSubHeader = styled(Text).attrs(() => ({
   size: 16,
@@ -112,6 +113,13 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 0,
     backgroundColor: theme.colors.white,
   },
+  marginRight: {
+    marginRight: 20,
+  },
+  marginTop: {
+    marginTop: 10,
+  },
+  marginLeft: { marginLeft: -5 },
 })
 
 export const LegalItem = styled.TouchableOpacity`

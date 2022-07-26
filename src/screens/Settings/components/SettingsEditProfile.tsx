@@ -42,6 +42,11 @@ import { UploadImageType } from '../../../types/upload-image'
 
 const Content = styled.View`
   padding: 0px 20px;
+  margin-bottom: 100px;
+`
+
+const StyledText = styled(Text)`
+  margin-top: 15px;
 `
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -104,34 +109,22 @@ const SettingsEditProfile = (Props: any) => {
   return (
     <SafeAreaView>
       <ScrollView>
-        <Content style={{ marginBottom: 100 }}>
+        <Content>
           {((userImagesData &&
             userImagesData.length < REQUIRED_PHOTOS_QUANTITY) ||
             (userQuotesData &&
               userQuotesData.length < REQUIRED_ANSWERS_QUANTITY)) && (
-            <Text
-              size={12}
-              align="center"
-              color="font"
-              style={{
-                marginTop: 15,
-              }}>
+            <StyledText size={12} align="center" color="font">
               Gather requires {REQUIRED_PHOTOS_QUANTITY_TEXT} user images and{' '}
               {REQUIRED_ANSWERS_QUANTITY_TEXT} responses to ensure you get the
               best matches possible
-            </Text>
+            </StyledText>
           )}
           {alertImagesRequirement && (
-            <Text
-              size={12}
-              align="center"
-              color="font"
-              style={{
-                marginTop: 15,
-              }}>
+            <StyledText size={12} align="center" color="font">
               Gather requires {REQUIRED_PHOTOS_QUANTITY_TEXT} user images to
               ensure you get the best matches possible.
-            </Text>
+            </StyledText>
           )}
           <SettingTitleText>My Photos</SettingTitleText>
           {userImagesData && (

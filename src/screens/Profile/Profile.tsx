@@ -1,7 +1,7 @@
 import React from 'react'
 import { Alert, Keyboard } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
-import { KeyboardAvoidingView, Platform } from 'react-native'
+import { KeyboardAvoidingView, Platform, StyleSheet } from 'react-native'
 import { useQuery } from 'react-query'
 import { Text } from 'react-native-paper'
 
@@ -77,8 +77,8 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      style={{ flex: 1 }}
-      contentContainerStyle={{ flex: 1 }}
+      style={styles.flex}
+      contentContainerStyle={styles.flex}
       keyboardVerticalOffset={90}>
       {isDeleted ? (
         <ProfileContainer>
@@ -110,3 +110,9 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
 }
 
 export default ProfileScreen
+
+const styles = StyleSheet.create({
+  flex: {
+    flex: 1,
+  },
+})

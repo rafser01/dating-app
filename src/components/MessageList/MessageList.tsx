@@ -17,7 +17,6 @@ import { format, isToday, isYesterday } from 'date-fns'
 import { registerForPushNotificationsAsync } from '../../utils/push-notifications'
 import { getUserProfile } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
-import { typography } from '../../theme'
 import MessageBubble from '../../components/MessageBubble'
 import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
 import { useSendbirdContext } from '../../contexts/senbird'
@@ -29,6 +28,7 @@ import {
   DayText,
   MessageListContainer,
   TimeText,
+  styles,
 } from './MessageList.styled'
 import {
   TConversation,
@@ -285,15 +285,8 @@ const MessageList = ({
               return (
                 <Image
                   url={conversationUser?.avatar_url}
-                  style={{
-                    width: 35,
-                    height: 35,
-                    borderRadius: 20,
-                  }}
-                  loaderStyle={{
-                    marginLeft: 15,
-                    marginTop: 15,
-                  }}
+                  style={styles.imageStyle}
+                  loaderStyle={styles.loaderStyle}
                 />
               )
             }
@@ -315,14 +308,14 @@ const MessageList = ({
             isLoading ? null : (
               <Send
                 {...props}
-                textStyle={{
-                  color: props.text
-                    ? theme.colors.primary
-                    : theme.colors.paragraph,
-                  fontSize: 15,
-                  fontWeight: 'normal',
-                  fontFamily: typography.helvetica,
-                }}
+                textStyle={[
+                  {
+                    color: props.text
+                      ? theme.colors.primary
+                      : theme.colors.paragraph,
+                  },
+                  styles.sendTextStyle,
+                ]}
                 label={'Send'}
               />
             )

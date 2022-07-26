@@ -1,3 +1,4 @@
+import { theme } from '../../theme'
 import styled from 'styled-components/native'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
@@ -29,4 +30,14 @@ export const SignUpTemplateSubText = styled.Text`
   position: absolute;
   font-family: ${typography.nats};
   width: ${SCREEN_WIDTH}px;
+`
+
+export const SignUpEmailText = styled.Text`
+  position: absolute;
+  margin-top: 9%;
+  color: ${theme.colors.grey3};
+  font-size: 28px;
+  align-content: center;
+  padding-left: 10;
+  padding-bottom: 0;
 `

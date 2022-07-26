@@ -3,6 +3,8 @@ import { scale } from '../../utils/media'
 
 import Text from '../../components/Text'
 import { StyleSheet } from 'react-native'
+import { SCREEN_WIDTH } from '../../constants/layout'
+const IMAGE_SIZE = SCREEN_WIDTH * 0.9
 
 export const LikesContainer = styled.View`
   flex: 1;
@@ -108,5 +110,13 @@ export const styles = StyleSheet.create({
     left: 0,
     bottom: 0,
     right: 0,
+  },
+  contentContainerStyle: {
+    paddingBottom: 60,
+  },
+  imageStyle: {
+    width: IMAGE_SIZE - 30,
+    height: IMAGE_SIZE - 30,
+    borderRadius: 8,
   },
 })

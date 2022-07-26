@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { Keyboard, Text, Alert } from 'react-native'
+import { Keyboard, Alert, StyleSheet } from 'react-native'
 import { useMutation } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 
@@ -14,6 +14,7 @@ import {
   SignUpSkipContainer,
   SignUpSkipText,
   SignUpTemplateSubText,
+  SignUpEmailText,
 } from './SignUpEmail.styled'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { AMPLITUDE_FILL_EMAIL_ADDRESS } from '../../constants/amplitude'
@@ -83,18 +84,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
       </SignUpTemplateSubText>
       <SignUpEmailContainer>
         {(!email || email === '') && (
-          <Text
-            style={{
-              position: 'absolute',
-              marginTop: '9%',
-              color: theme.colors.grey5,
-              fontSize: 28,
-              alignContent: 'center',
-              paddingLeft: 10,
-              paddingBottom: 0,
-            }}>
-            email@example.com
-          </Text>
+          <SignUpEmailText>email@example.com</SignUpEmailText>
         )}
         <Input
           mt={24}
@@ -103,7 +93,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
           testID={testAutomationIds.testInputEmail}
           onChangeText={setEmail}
           autoCapitalize="none"
-          style={{ flex: 1, fontSize: IS_BIG_SCREEN ? 38 : 34 }}
+          style={styles.inputStyle}
           autoFocus
         />
       </SignUpEmailContainer>
@@ -126,3 +116,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
 }
 
 export default SignUpEmailScreen
+
+const styles = StyleSheet.create({
+  inputStyle: { flex: 1, fontSize: IS_BIG_SCREEN ? 38 : 34 },
+})

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Modal } from 'react-native'
+import { Modal, StyleSheet } from 'react-native'
 import { WebViewModalPROPS } from './WebViewModal.props'
 import { WebView } from 'react-native-webview'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -28,7 +28,7 @@ const WebViewModal = ({ uri, onRequestClose, ...props }: WebViewModalPROPS) => {
         startInLoadingState
         source={{ uri }}
         allowsBackForwardNavigationGestures
-        style={{ flex: 1 }}
+        style={styles.container}
         renderLoading={() => (
           <WebViewLoader style={{ marginTop: -(top * 2) }}>
             <Loader size={24} />
@@ -43,3 +43,9 @@ const WebViewModal = ({ uri, onRequestClose, ...props }: WebViewModalPROPS) => {
 }
 
 export default WebViewModal
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+})

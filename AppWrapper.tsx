@@ -2,7 +2,7 @@ import { useFonts } from 'expo-font'
 import React, { ReactNode, useEffect } from 'react'
 import { useCallback } from 'react'
 import { useState } from 'react'
-import { View } from 'react-native'
+import { View, StyleSheet } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
 import * as Amplitude from 'expo-analytics-amplitude'
 import FlashMessage from 'react-native-flash-message'
@@ -66,7 +66,7 @@ const AppWrapper = ({ children }: Props) => {
 
   if (!appIsReady && !fontsLoaded) return null
   return (
-    <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
+    <View style={styles.container} onLayout={onLayoutRootView}>
       <FlashMessage position="top" style={{ paddingTop: top }} />
       {children}
     </View>
@@ -74,3 +74,7 @@ const AppWrapper = ({ children }: Props) => {
 }
 
 export default AppWrapper
+
+const styles = StyleSheet.create({
+  container: { flex: 1 },
+})

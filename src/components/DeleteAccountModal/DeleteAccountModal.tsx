@@ -8,10 +8,11 @@ import {
   DeleteAccountModalContentContainer,
   DeleteAccountParagraph,
   DeleteAccountTitle,
+  DeleteAccountModalCloseText,
+  DeleteAccountModalCloseModal,
 } from './DeleteAccountModal.styled'
 import RemoveAccount from '../../assets/images/delete-account-image.png'
 import Button from '../Button'
-import { TouchableOpacity, Text } from 'react-native'
 import { theme } from '../../theme'
 
 const DeleteAccountModal = ({
@@ -38,11 +39,9 @@ const DeleteAccountModal = ({
           <Button onPress={() => onDelete()}>Confirm delete</Button>
         </DeleteAccountModalButtonContainer>
       </DeleteAccountModalContentContainer>
-      <TouchableOpacity
-        onPress={() => onCloseModal()}
-        style={{ alignSelf: 'center', marginTop: 70 }}>
-        <Text style={{ fontWeight: 'bold', marginTop: 10 }}>Cancel</Text>
-      </TouchableOpacity>
+      <DeleteAccountModalCloseModal onPress={() => onCloseModal()}>
+        <DeleteAccountModalCloseText>Cancel</DeleteAccountModalCloseText>
+      </DeleteAccountModalCloseModal>
     </DeleteAccountModalContent>
   )
 }

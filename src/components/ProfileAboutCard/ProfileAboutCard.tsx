@@ -1,5 +1,5 @@
 import React from 'react'
-import { Platform } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 import { ProfileAboutCardProps } from './ProfileAboutCard.props'
 
 import {
@@ -16,16 +16,7 @@ import { theme } from '../../theme'
 function ProfileAboutCard({ about, title }: ProfileAboutCardProps) {
   return (
     <ProfileAboutCardContainer
-      style={
-        Platform.OS === 'ios'
-          ? {
-              shadowColor: theme.colors.black,
-              shadowRadius: 2,
-              shadowOffset: { width: 0, height: 2 },
-              shadowOpacity: 0.16,
-            }
-          : { elevation: 8 }
-      }>
+      style={Platform.OS === 'ios' ? styles.shadow : styles.elevation}>
       <ProfileAboutContainer>
         <ProfileAboutIcon source={AboutIcon} resizeMode="contain" />
         <ProfileAboutCardTitle>About {title}</ProfileAboutCardTitle>
@@ -36,3 +27,13 @@ function ProfileAboutCard({ about, title }: ProfileAboutCardProps) {
 }
 
 export default ProfileAboutCard
+
+const styles = StyleSheet.create({
+  shadow: {
+    shadowColor: theme.colors.black,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.16,
+  },
+  elevation: { elevation: 8 },
+})

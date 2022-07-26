@@ -20,24 +20,24 @@ const RoundButton = ({
   padding = 17,
   ...props
 }: RoundButtonProps) => {
+  const shadowBackgroundStyle = shadowBackground
+    ? {
+        shadowColor: theme.colors.black,
+        shadowOffset: {
+          width: 0,
+          height: 1,
+        },
+        shadowOpacity: 0.125,
+        shadowRadius: 2.5,
+        elevation: 2,
+      }
+    : undefined
+
   return (
     <RoundButtonContainer
       {...props}
       backgroundColor={backgroundColor}
-      style={
-        shadowBackground
-          ? {
-              shadowColor: theme.colors.bl,
-              shadowOffset: {
-                width: 0,
-                height: 1,
-              },
-              shadowOpacity: 0.125,
-              shadowRadius: 2.5,
-              elevation: 2,
-            }
-          : undefined
-      }>
+      style={shadowBackgroundStyle}>
       {children ? (
         children
       ) : (

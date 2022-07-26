@@ -22,6 +22,9 @@ export const DiscoverDivider = styled(Divider)`
   margin-top: ${SCREEN_HEIGHT * 0.025}px;
   margin-left: ${DISCOVER_MARGIN}px;
 `
+export const DiscoverPreferenceContainer = styled.View`
+  flex-direction: row;
+`
 
 export const DiscoverPreference = styled.TouchableOpacity`
   margin-top: 20px;
@@ -85,4 +88,10 @@ export const UpgradeModalContainer = styled.View`
   padding-end: ${scale(0)}px;
   margin-left: 20px;
   margin-right: 10px;
+`
+
+export const DiscoverImage = styled.Image`
+  height: 50px;
+  width: 50px;
+  align-self: center;
 `

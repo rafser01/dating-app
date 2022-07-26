@@ -232,7 +232,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
                 /** package row */
               }
               return (
-                <View key={index} style={{ flexDirection: 'row' }}>
+                <View key={index} style={styles.subscriptionRow}>
                   {rowArray.map((item) => {
                     i++
                     return (
@@ -260,6 +260,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
                 }. By tapping continue, you agree to our`}
                 <TermsText
                   onPress={() => setTermsOfServiceVisible(true)}
+                  // eslint-disable-next-line react-native/no-inline-styles
                   style={{ textDecorationLine: 'underline' }}>
                   {' '}
                   Terms.

@@ -1,6 +1,7 @@
 import React from 'react'
 import { useQuery } from 'react-query'
 
+import { StyleSheet } from 'react-native'
 import { TUser } from '../../../../fetchers/users.types'
 import { getUserProfile } from '../../../../fetchers/users'
 import Image from '../../../Image'
@@ -25,17 +26,22 @@ const ChatItemAvatar = ({ conversationsUser }: ChatItemAvatarProps) => {
   ) : (
     <Image
       url={avatarUrl}
-      style={{
-        width: 60,
-        height: 60,
-        borderRadius: 85,
-      }}
-      loaderStyle={{
-        marginLeft: 38,
-        marginTop: 19,
-      }}
+      style={styles.imageStyle}
+      loaderStyle={styles.loaderStyle}
     />
   )
 }
 
 export default ChatItemAvatar
+
+const styles = StyleSheet.create({
+  imageStyle: {
+    width: 60,
+    height: 60,
+    borderRadius: 85,
+  },
+  loaderStyle: {
+    marginLeft: 38,
+    marginTop: 19,
+  },
+})
