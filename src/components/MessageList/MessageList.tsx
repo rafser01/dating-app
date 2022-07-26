@@ -70,18 +70,15 @@ const MessageList = ({
   )
   const {
     setUser,
-    setConversations,
     sendMessageByChannel,
     saveMessages,
     fetchMessagesByChannelUrl,
     markAsRead,
   } = useSendbirdContext()
 
-  const {
-    messages: messagesList,
-    conversations,
-    isSendBirdConnected,
-  } = useSelector((state: RootState) => state.matches)
+  const { messages: messagesList, isSendBirdConnected } = useSelector(
+    (state: RootState) => state.matches
+  )
 
   const [messages, setConversationMessages] = useState<
     IMessage[] | SendbirdIncomingMessage[]
@@ -112,12 +109,6 @@ const MessageList = ({
     messagesList[conversation.channel_url],
     messagesList[conversation?.channel_url]?.length,
   ])
-
-  useEffect(() => {
-    if (conversations) {
-      setConversations(conversations)
-    }
-  }, [conversation?.sb_user_access_token])
 
   const handleSend = (message: string, user: User) => {
     if (!conversation) {
