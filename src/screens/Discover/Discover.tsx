@@ -85,6 +85,7 @@ import { RefreshNotification } from './components/RefreshNotification'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
 import { AppEventsLogger } from 'react-native-fbsdk-next'
+import * as Sentry from '@sentry/react-native'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -105,7 +106,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [isSurveyVisible, setSurveyVisible] = useState<boolean>(false)
   const [isThankYou, setIsThankYou] = useState<boolean>(false)
   const [recommendations, setRecommendations] = useState<TUser[]>([])
-  const [currentCandidate, setCurrentCandidate] = useState<number>(0)
+  const [currentRecommendationIndex, setCurrentRecommendationIndex] =
+    useState<number>(0)
 
   const dispatch = useDispatch<AppDispatch>()
   const { isRefreshTokenLoading, user, numberOfLikesSent, wasSurveySkipped } =
@@ -166,18 +168,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
-  //animations
   const [index, setIndex] = useState(0)
   const [isLike, setIsLike] = useState<boolean>(false)
   const [isOutOfLikes, setOutOfLikes] = useState(false)
 
+  //animations
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const topRef = useRef<any>(null)
   const firstValue = useRef(new Animated.Value(0)).current
   const secondValue = useRef(new Animated.Value(0)).current
   const thirdValue = useRef(new Animated.Value(0)).current
 
-  const animatedNextProfile = async () => {
+  const animateNextRecommendation = async () => {
     setIndex(index === 1 ? 0 : 1)
     Animated.sequence([
       Animated.timing(firstValue, {
@@ -220,17 +222,22 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     ['UserRecommendations'],
     () => getUserRecommendations(),
     {
-      onSuccess: (userRecommendationsData: TUser[]) => {
-        setCurrentCandidate(0)
-        if (userRecommendationsData) {
-          setRecommendations(userRecommendationsData)
+      onSuccess: (recommendations: TUser[]) => {
+        setCurrentRecommendationIndex(0)
+        if (recommendations) {
+          setRecommendations(recommendations)
         }
+      },
+      onError: (err) => {
+        console.error('Error refetching recommendations: ' + err)
       },
     }
   )
 
   const recommendedUser =
-    recommendations?.length > 0 ? recommendations[currentCandidate] : null
+    recommendations?.length > 0
+      ? recommendations[currentRecommendationIndex]
+      : null
 
   /**
    * Sends analytics to Amplitude and FB
@@ -269,13 +276,26 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
+  const advanceToNextRecommendation = async () => {
+    await animateNextRecommendation()
+
+    // Necessary to ensure existing recommendation goes away
+    // and new recommendation appears
+    setTimeout(async () => {
+      if (currentRecommendationIndex + 1 >= recommendations.length) {
+        await refetchUserRecommendations()
+      }
+      setCurrentRecommendationIndex(currentRecommendationIndex + 1)
+    }, 1000)
+  }
+
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk())
+
         if (recommendedUser) {
-          dispatch(getConversationsThunk())
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
           setTimeout(async () => {
             topRef.current?.scrollTo({ y: 0, animated: false })
@@ -299,14 +319,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         }
         await refetchUserRecommendations()
       },
-      onMutate: async () => {
-        if (currentCandidate + 1 < recommendations.length) {
-          setCurrentCandidate(currentCandidate + 1)
-        } else {
-          refetchUserRecommendations()
-        }
-        await animatedNextProfile()
-      },
+      onMutate: () => advanceToNextRecommendation(),
     }
   )
 
@@ -367,12 +380,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const handleDislike = async () => {
     if (!recommendedUser) {
-      return
+      console.error('No recommended user to dislike!')
+      Sentry.captureException(new Error('No recommended user to dislike'))
+      await advanceToNextRecommendation()
+    } else {
+      await mutateUpsertGrade({
+        recipient_user_id: recommendedUser.id,
+        liked: false,
+      })
     }
-    await mutateUpsertGrade({
-      recipient_user_id: recommendedUser.id,
-      liked: false,
-    })
   }
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
