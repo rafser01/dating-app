@@ -29,6 +29,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Margin from '../Margin'
 import { RootState } from '../../store'
 import { IS_IOS } from '../../constants/breakpoint'
+import { MAX_DISTANCE } from '../../constants'
 
 const MILES_INCREMENT = 10
 
@@ -286,7 +287,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
               step={MILES_INCREMENT}
               value={distance}
               minimumValue={MILES_INCREMENT}
-              maximumValue={100}
+              maximumValue={MAX_DISTANCE}
               minimumTrackTintColor={theme.colors.primary}
               maximumTrackTintColor={theme.colors.disabled}
               style={{ width: '100%' }}
