@@ -113,6 +113,7 @@ export const PrimaryNavigator = () => {
 
   useEffect(() => {
     // TODO: ALI-> Why is this needed here when its already present in Discovery screen
+    // Rakin - In Discovery screen, it's conditional call. So only call once meet the condition.
     dispatch(getConversationsThunk())
   }, [])
 

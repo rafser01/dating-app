@@ -63,7 +63,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
 
   useEffect(() => {
     refetchCounters()
-  }, interestedUsersData?.length)
+  }, [interestedUsersData?.length])
 
   const refetchCounters = async () => {
     await queryClient.invalidateQueries(['Counters'])

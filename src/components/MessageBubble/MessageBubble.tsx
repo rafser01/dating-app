@@ -5,6 +5,7 @@ import { typography, palette } from '../../theme'
 import { MessageListBubbleContainer } from './MessageBubble.styled'
 
 const MessageBubble = (props: BubbleProps<IMessage>) => {
+  const isLikedAnswer = props.currentMessage?._id == 1000
   return (
     <MessageListBubbleContainer>
       <Bubble
@@ -21,7 +22,9 @@ const MessageBubble = (props: BubbleProps<IMessage>) => {
         }}
         wrapperStyle={{
           left: {
-            backgroundColor: '#f6f6f6',
+            backgroundColor: isLikedAnswer
+              ? palette.orangeLight
+              : palette.white4,
             paddingHorizontal: 3,
             paddingVertical: 3,
             borderRadius: 12,

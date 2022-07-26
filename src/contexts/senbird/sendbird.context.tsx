@@ -288,7 +288,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       )
     })
   }
-  const clearSendbirdContext = () => {
+  const clearMessagesFromRedux = () => {
     store.dispatch(setMessages({}))
     store?.dispatch(setSendBirdConnection(false))
   }
@@ -308,7 +308,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     <SendBirdContextProvider
       value={{
         markAsRead,
-        clearSendbirdContext,
+        clearMessagesFromRedux,
         setUser,
         setConversations,
         conversations,

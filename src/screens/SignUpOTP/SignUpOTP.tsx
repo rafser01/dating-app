@@ -42,6 +42,7 @@ const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const queryClient = useQueryClient()
+
   const { showActionSheetWithOptions } = useActionSheet()
   const { updateBadge } = useNotificationBadge()
   const { phone, requestId } = route.params

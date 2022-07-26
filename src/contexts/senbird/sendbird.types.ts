@@ -12,7 +12,7 @@ export interface SendBirdMessageParams {
 export type SendBirdContextType = {
   messages: Record<string, SendbirdIncomingMessage[]>
   markAsRead: (channelUrl: string) => void
-  clearSendbirdContext: () => void
+  clearMessagesFromRedux: () => void
   setUser: (v: TUser) => void
   setConversations: (value: TConversationResponse) => void
   conversations: object | null | undefined
