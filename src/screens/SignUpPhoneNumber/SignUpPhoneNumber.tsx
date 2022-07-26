@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
-import { View, Platform, Alert } from 'react-native'
+import { View, Platform, Alert, StyleSheet } from 'react-native'
 
 import { useMutation } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
@@ -92,29 +92,21 @@ const SignUpPhoneNumberScreen = ({
             value={phone}
             testID={testAutomationIds.testPhone}
             onChangeText={handlePhoneChange}
-            style={{
-              width: '80%',
-              fontSize: IS_BIG_SCREEN ? 38 : 34,
-              paddingBottom: 0,
-            }}
+            style={styles.inputStyle}
             keyboardType="numeric"
             autoFocus
           />
         </SignUpPhoneNumberContainer>
       </SignUpTemplate>
       <View
-        style={{
-          width: 10,
-          height: 10,
-          borderRadius: 10,
-          backgroundColor: transit ? theme.colors.black : theme.colors.bonjour,
-          position: 'absolute',
-          marginTop:
-            Platform.OS === 'ios'
-              ? SCREEN_HEIGHT * 0.16
-              : SCREEN_HEIGHT * 0.135,
-          marginLeft: 20,
-        }}
+        style={[
+          styles.container,
+          {
+            backgroundColor: transit
+              ? theme.colors.black
+              : theme.colors.bonjour,
+          },
+        ]}
       />
       {showError && (
         <ErrorModal
@@ -130,3 +122,20 @@ const SignUpPhoneNumberScreen = ({
 }
 
 export default SignUpPhoneNumberScreen
+
+const styles = StyleSheet.create({
+  inputStyle: {
+    width: '80%',
+    fontSize: IS_BIG_SCREEN ? 38 : 34,
+    paddingBottom: 0,
+  },
+  container: {
+    width: 10,
+    height: 10,
+    borderRadius: 10,
+    position: 'absolute',
+    marginTop:
+      Platform.OS === 'ios' ? SCREEN_HEIGHT * 0.16 : SCREEN_HEIGHT * 0.135,
+    marginLeft: 20,
+  },
+})

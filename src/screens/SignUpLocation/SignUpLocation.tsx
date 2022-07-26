@@ -164,13 +164,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
           </SignUpLocationMapContainer>
 
           {enabledLocation && location && (
-            <SignUpLocationText
-              testID={testAutomationIds.testLocationName}
-              style={{
-                marginTop: 15,
-                alignSelf: 'center',
-                alignItems: 'center',
-              }}>
+            <SignUpLocationText testID={testAutomationIds.testLocationName}>
               Current Location: {location.location}
             </SignUpLocationText>
           )}

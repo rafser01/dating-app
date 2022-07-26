@@ -1,5 +1,7 @@
 import styled from 'styled-components/native'
 import { Color } from '../../theme/color'
+import { StyleSheet } from 'react-native'
+import { typography } from '../../theme'
 
 export const MessageListContainer = styled.View`
   flex: 1;
@@ -22,3 +24,20 @@ export const TimeText = styled.Text`
   color: ${Color.DISABLED_COLOR};
   font-size: 10;
 `
+
+export const styles = StyleSheet.create({
+  imageStyle: {
+    width: 35,
+    height: 35,
+    borderRadius: 20,
+  },
+  loaderStyle: {
+    marginLeft: 15,
+    marginTop: 15,
+  },
+  sendTextStyle: {
+    fontSize: 15,
+    fontWeight: 'normal',
+    fontFamily: typography.helvetica,
+  },
+})

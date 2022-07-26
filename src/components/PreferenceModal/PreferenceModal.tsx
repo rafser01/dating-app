@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Divider, Portal } from 'react-native-paper'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
-import { Alert, View } from 'react-native'
+import { Alert, View, StyleSheet } from 'react-native'
 import Slider from '@react-native-community/slider'
 import { useTheme } from 'styled-components'
 import MultiSlider, { LabelProps } from '@ptomasroos/react-native-multi-slider'
@@ -187,7 +187,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
   return (
     <Portal>
       <ModalPreference
-        style={{ height: '100%' }}
+        style={styles.modalPreferenceStyle}
         visible={visible}
         animated={true}
         onRequestClose={onRequestClose}
@@ -195,7 +195,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
         <Margin mt={`${top}px`} />
         <ModalPreferenceHeader>
           <ModalPreferenceCloseIcon onPress={handleCloseModal} />
-          <Text size={20} style={{ paddingVertical: 15 }}>
+          <Text size={20} style={styles.preferenceText}>
             Preferences
           </Text>
         </ModalPreferenceHeader>
@@ -203,16 +203,11 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
 
         <ModalPreferenceContainerSubtitle
           style={{ backgroundColor: theme.colors.white }}>
-          <Text
-            size={16}
-            color="gray"
-            style={{ paddingVertical: 15, marginLeft: 25 }}>
+          <Text size={16} color="gray" style={styles.ageStyle}>
             Age
           </Text>
           <SliderSectionGroup>
-            <Text
-              size={16}
-              style={{ textAlign: 'left', width: '100%', paddingBottom: 10 }}>
+            <Text size={16} style={styles.betweenText}>
               Between {multiSliderValue[0]} and {multiSliderValue[1]}
             </Text>
             <MultiSlider
@@ -229,24 +224,21 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
               max={maxAge}
               customLabel={CustomLabelModal}
               unselectedStyle={{
-                borderWidth: IS_IOS ? 1.85 : 1,
+                ...styles.unselectedStyle,
                 borderColor: theme.colors.disabled,
               }}
               selectedStyle={{
-                borderWidth: IS_IOS ? 1.85 : 1,
+                ...styles.selectedStyle,
                 borderColor: theme.colors.primary,
               }}
               sliderLength={SCREEN_WIDTH * 0.8}
             />
             <View
               style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                width: '100%',
                 backgroundColor: theme.colors.white,
-                alignItems: 'center',
+                ...styles.switchContainerStyle,
               }}>
-              <Text size={14} style={{ textAlign: 'left' }}>
+              <Text size={14} style={styles.textAlign}>
                 See people 2 years either side if I run out
               </Text>
               <Switch
@@ -265,16 +257,11 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
         </ModalPreferenceContainerSubtitle>
 
         <ModalPreferenceContainerSubtitle>
-          <Text
-            size={16}
-            color="gray"
-            style={{ paddingVertical: 15, marginLeft: 25 }}>
+          <Text size={16} color="gray" style={styles.distanceText}>
             Distance
           </Text>
           <SliderSectionGroup>
-            <Text
-              size={16}
-              style={{ textAlign: 'left', width: '100%', paddingBottom: 10 }}>
+            <Text size={16} style={styles.milesText}>
               Up to {Math.floor(distance)} miles away
             </Text>
             <Slider
@@ -289,17 +276,14 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
               maximumValue={100}
               minimumTrackTintColor={theme.colors.primary}
               maximumTrackTintColor={theme.colors.disabled}
-              style={{ width: '100%' }}
+              style={styles.sliderStyle}
             />
             <View
               style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                width: '100%',
+                ...styles.peopleAwayContainer,
                 backgroundColor: theme.colors.white,
-                alignItems: 'center',
               }}>
-              <Text size={14} style={{ textAlign: 'left' }}>
+              <Text size={14} style={styles.textAlignLeft}>
                 See people slightly further away if I run out
               </Text>
               <Switch
@@ -322,3 +306,33 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
 }
 
 export default PreferenceModal
+
+const styles = StyleSheet.create({
+  modalPreferenceStyle: { height: '100%' },
+  preferenceText: { paddingVertical: 15 },
+  ageStyle: { paddingVertical: 15, marginLeft: 25 },
+  betweenText: { textAlign: 'left', width: '100%', paddingBottom: 10 },
+  unselectedStyle: {
+    borderWidth: IS_IOS ? 1.85 : 1,
+  },
+  selectedStyle: {
+    borderWidth: IS_IOS ? 1.85 : 1,
+  },
+  switchContainerStyle: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    alignItems: 'center',
+  },
+  textAlign: { textAlign: 'left' },
+  distanceText: { paddingVertical: 15, marginLeft: 25 },
+  milesText: { textAlign: 'left', width: '100%', paddingBottom: 10 },
+  sliderStyle: { width: '100%' },
+  peopleAwayContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    alignItems: 'center',
+  },
+  textAlignLeft: { textAlign: 'left' },
+})

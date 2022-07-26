@@ -111,26 +111,8 @@ const ImageCard = ({
       disabled={exists}>
       {image ? (
         <>
-          <Image
-            url={image.uri}
-            style={{
-              resizeMode: 'cover',
-              borderRadius: 10,
-              width: '100%',
-              height: '100%',
-            }}
-          />
-          <ImageCardRemoveIcon
-            style={{
-              shadowColor: theme.colors.black,
-              shadowOffset: {
-                width: 0,
-                height: 1,
-              },
-              shadowOpacity: 0.125,
-              shadowRadius: 2.5,
-              elevation: 2,
-            }}>
+          <Image url={image.uri} style={customActionSheetStyles.imageStyle} />
+          <ImageCardRemoveIcon>
             <IconButton
               icon="close-thick"
               color={theme.colors.font}
@@ -144,7 +126,7 @@ const ImageCard = ({
                 icon="check"
                 color="#ffffff"
                 size={16}
-                style={{ margin: 0 }}
+                style={customActionSheetStyles.iconButton}
               />
               <Text size={13} color={theme.colors.white}>
                 Prompt

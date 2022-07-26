@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react'
-import { Modal, View, Platform } from 'react-native'
+import { Modal, View, Platform, StyleSheet } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 
 import {
@@ -85,38 +85,17 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             {user?.avatar_url && (
               <Image
                 url={user?.avatar_url}
-                style={{
-                  borderWidth: 5,
-                  borderColor: theme.colors.white,
-                  width: 170,
-                  height: 170,
-                  borderRadius: 85,
-                  alignSelf: 'center',
-                }}
-                loaderStyle={{
-                  marginLeft: 80,
-                  color: theme.colors.white,
-                }}
+                style={styles.imageStyle}
+                loaderStyle={styles.imageLoaderStyle}
               />
             )}
           </SettingsUserContainer>
           <SettingsUserNameContainer onPress={() => setShowProfileModal(true)}>
             <SettingsContainerItemIcon
               source={PenIcon}
-              style={{
-                width: 30,
-                height: 30,
-              }}
+              style={styles.iconStyle}
             />
-            <Text
-              align="center"
-              size={20}
-              style={{
-                fontFamily: `${typography.nats}`,
-                width: '100%',
-                lineHeight: 32,
-                marginBottom: 16,
-              }}>
+            <Text align="center" size={20} style={styles.firstName}>
               {user?.first_name}
             </Text>
           </SettingsUserNameContainer>
@@ -133,30 +112,15 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
             Mode
           </Text>
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}>
-            <Text
-              size={18}
-              style={{
-                color: theme.colors.silverChalice,
-                fontWeight: 'bold',
-                fontFamily: `${typography.nats}`,
-              }}>
+          <View style={styles.rowCenter}>
+            <Text size={18} style={styles.modeTextStyle}>
               {user?.match_mode
                 ? toCapitalizeFirstLetter(user?.match_mode)
                 : 'Select Mode'}
             </Text>
             <SettingsContainerItemIcon
               source={ArrowRightIcon}
-              style={{
-                width: 16,
-                height: 16,
-                tintColor: theme.colors.silverChalice,
-              }}
+              style={styles.arrowRightIcon}
             />
           </View>
         </SettingsContainerItem>
@@ -178,10 +142,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           </Text>
           <SettingsContainerItemIcon
             source={HandIcon}
-            style={{
-              width: 30,
-              height: 30,
-            }}
+            style={styles.iconStyle}
           />
         </SettingsContainerItem>
         <SettingsContainerItem
@@ -191,28 +152,13 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
             Location
           </Text>
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}>
-            <Text
-              size={18}
-              style={{
-                color: theme.colors.silverChalice,
-                fontWeight: 'bold',
-                fontFamily: `${typography.nats}`,
-              }}>
+          <View style={styles.rowCenter}>
+            <Text size={18} style={styles.locationText}>
               {user?.location || ''}
             </Text>
             <SettingsContainerItemIcon
               source={ArrowRightIcon}
-              style={{
-                width: 16,
-                height: 16,
-                tintColor: theme.colors.silverChalice,
-              }}
+              style={styles.arrowRightIcon}
             />
           </View>
         </SettingsContainerItem>
@@ -236,9 +182,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                 color={Color.PURPLE}>
                 Gather
               </Text>
-              <HeaderButton
-                style={{ position: 'absolute', top: 5, left: 20 }}
-                onPress={() => setShowProfileModal(false)}>
+              <HeaderButton onPress={() => setShowProfileModal(false)}>
                 <IconButton source={LeftIcon} />
               </HeaderButton>
             </Header>
@@ -288,3 +232,48 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
 }
 
 export default SettingsScreen
+
+const styles = StyleSheet.create({
+  imageStyle: {
+    borderWidth: 5,
+    borderColor: theme.colors.white,
+    width: 170,
+    height: 170,
+    borderRadius: 85,
+    alignSelf: 'center',
+  },
+  imageLoaderStyle: {
+    marginLeft: 80,
+    color: theme.colors.white,
+  },
+  iconStyle: {
+    width: 30,
+    height: 30,
+  },
+  rowCenter: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  locationText: {
+    color: theme.colors.silverChalice,
+    fontWeight: 'bold',
+    fontFamily: typography.nats,
+  },
+  arrowRightIcon: {
+    width: 16,
+    height: 16,
+    tintColor: theme.colors.silverChalice,
+  },
+  firstName: {
+    fontFamily: typography.nats,
+    width: '100%',
+    lineHeight: 32,
+    marginBottom: 16,
+  },
+  modeTextStyle: {
+    color: theme.colors.silverChalice,
+    fontWeight: 'bold',
+    fontFamily: `${typography.nats}`,
+  },
+})

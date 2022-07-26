@@ -1,10 +1,11 @@
-import { View } from 'react-native'
+import { View, TextInput } from 'react-native'
 import { Divider } from 'react-native-paper'
 import styled from 'styled-components'
 import { Text } from '../../components'
 import Button from '../../components/Button'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { SCREEN_WIDTH } from '../../constants/layout'
+import { SCREEN_HEIGHT } from '../../constants/layout'
 
 const DIVIDER_WIDTH = SCREEN_WIDTH * 0.6
 
@@ -44,4 +45,14 @@ export const SurveyButtonContainer = styled(View)`
 `
 export const SurveyButton = styled(Button)`
   width: 50%;
+`
+export const SurveyTextInput = styled(TextInput)`
+  padding-top: 20px;
+  padding-horizontal: 10px;
+  border-color: ${({ theme }) => theme.colors.grey};
+  border-width: 1px;
+  border-radius: 10px;
+  min-height: 100px;
+  max-height: ${SCREEN_HEIGHT * 0.25}px;
+  width: ${SCREEN_WIDTH * 0.75}px;
 `

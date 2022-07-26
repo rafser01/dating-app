@@ -51,4 +51,12 @@ export const styles = StyleSheet.create({
     padding: 15,
     fontWeight: '600',
   },
+  surveryHeaderContainer: {
+    height: '45%',
+    backgroundColor: Color.PURPLE,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 20,
+  },
+  logoStyle: { aspectRatio: 1 / 1, width: 60, height: 60 },
 })

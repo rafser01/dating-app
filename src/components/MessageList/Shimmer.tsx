@@ -1,7 +1,7 @@
 import React, { useEffect, createRef } from 'react'
 import { createShimmerPlaceholder } from 'react-native-shimmer-placeholder'
 import { LinearGradient } from 'expo-linear-gradient'
-import { Animated, View } from 'react-native'
+import { Animated, View, StyleSheet } from 'react-native'
 import { scale } from '../../utils/media'
 const ShimmerPlaceholder = createShimmerPlaceholder(LinearGradient)
 
@@ -29,7 +29,7 @@ export const MessageListShimmer = () => {
     <>
       {[1, 2, 3, 4, 5, 6, 7].map((item, index) => {
         return (
-          <View key={item + index} style={{ flexDirection: 'row' }}>
+          <View key={item + index} style={styles.row}>
             <ShimmerPlaceholder
               ref={avatarRef}
               width={scale(60)}
@@ -37,7 +37,7 @@ export const MessageListShimmer = () => {
               style={{ margin: scale(15) }}
               shimmerStyle={{ borderRadius: scale(30) }}
             />
-            <View style={{ justifyContent: 'center' }}>
+            <View style={styles.center}>
               <ShimmerPlaceholder
                 ref={firstLineRef}
                 style={{ marginBottom: scale(15) }}
@@ -51,3 +51,8 @@ export const MessageListShimmer = () => {
     </>
   )
 }
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row' },
+  center: { justifyContent: 'center' },
+})

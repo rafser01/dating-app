@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Image } from 'react-native'
+import { StyleSheet } from 'react-native'
 import {
   LandingContainer,
   LandingSafeArea,
@@ -7,6 +7,7 @@ import {
   LandingActions,
   LandingPolicy,
   LandingLogoContainer,
+  LandingImage,
 } from './Loading.styled'
 import LandingLogo from '../../assets/icons/new-logo.png'
 import { LandingProps } from './Landing.props'
@@ -46,20 +47,11 @@ const LandingScreen = ({ navigation }: LandingProps) => {
       />
       <LandingSafeArea>
         <LandingLogoContainer>
-          <Image
-            style={{
-              width: 90,
-              height: 90,
-              resizeMode: 'contain',
-              alignSelf: 'center',
-            }}
-            source={LandingLogo}
-          />
+          <LandingImage source={LandingLogo} />
           <LandingTitle>Gather</LandingTitle>
         </LandingLogoContainer>
         <LandingActions>
-          <LandingPolicy
-            style={{ color: theme.colors.white, textAlign: 'center' }}>
+          <LandingPolicy style={styles.landingPolicyTextContainer}>
             By signing up for Gather, you agree to our{' '}
             <LandingPolicy
               underline
@@ -98,7 +90,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             onPress={() =>
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN', { login: true })
             }
-            style={{ borderWidth: 2, borderColor: theme.colors.white }}
+            style={styles.buttonStyle}
             mt={10}>
             Sign in
           </Button>
@@ -109,3 +101,11 @@ const LandingScreen = ({ navigation }: LandingProps) => {
 }
 
 export default LandingScreen
+
+const styles = StyleSheet.create({
+  landingPolicyTextContainer: {
+    color: theme.colors.white,
+    textAlign: 'center',
+  },
+  buttonStyle: { borderWidth: 2, borderColor: theme.colors.white },
+})

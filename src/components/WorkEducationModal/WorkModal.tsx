@@ -16,8 +16,8 @@ import {
   WorkEducationContainer,
   WorkEducationContainerText,
   IconRightButton,
+  styles,
 } from './WorkEducation.styled'
-import { SCREEN_WIDTH } from '../../constants/layout'
 import RightIcon from '../../assets/icons/right-icon.png'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
@@ -83,12 +83,7 @@ const WorkModal = () => {
 
   return (
     <WorkEducationContainer valid={isValid} onPress={showActionSheet}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}>
+      <View style={styles.rowCenter}>
         <WorkEducationContainerText valid={isValid}>
           {(jobTitle && company && `${jobTitle} at ${company}`) || 'Add job'}
         </WorkEducationContainerText>
@@ -120,7 +115,7 @@ const WorkModal = () => {
         onRequestClose={onRequestClose}
         animationType="slide">
         <Margin mt={`${top}px`} />
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View style={styles.rowCenter}>
           <TouchableOpacity onPress={onRequestClose}>
             <IconButton
               icon="arrow-left"
@@ -129,76 +124,38 @@ const WorkModal = () => {
               onPress={onRequestClose}
             />
           </TouchableOpacity>
-          <Text
-            style={{
-              color: theme.colors.black,
-              fontWeight: 'bold',
-              fontSize: 16,
-              alignSelf: 'center',
-            }}>
-            Add job
-          </Text>
+          <Text style={styles.addJobStyle}>Add job</Text>
           <Pressable
             onPress={updateWork}
             disabled={!jobTitle || !company}
-            style={{
-              height: 40,
-              width: 60,
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: 10,
-            }}>
+            style={styles.addContainer}>
             <Text
-              style={{
-                color:
-                  !jobTitle || !company
-                    ? theme.colors.disabled
-                    : theme.colors.black,
-                fontWeight: 'bold',
-                fontSize: 16,
-              }}>
+              style={[
+                {
+                  color:
+                    !jobTitle || !company
+                      ? theme.colors.disabled
+                      : theme.colors.black,
+                },
+                styles.addText,
+              ]}>
               Add
             </Text>
           </Pressable>
         </View>
-        <View
-          style={{
-            flex: 1,
-            backgroundColor: theme.colors.white4,
-          }}>
+        <View style={styles.yourTitleContainer}>
           <TextInput
             placeholder="Your title"
             value={jobTitle || ''}
             textAlign="left"
             onChangeText={setJobTitle}
-            style={{
-              height: 40,
-              width: SCREEN_WIDTH * 0.9,
-              marginHorizontal: SCREEN_WIDTH * 0.05,
-              backgroundColor: theme.colors.white,
-              paddingVertical: 10,
-              paddingHorizontal: 20,
-              borderRadius: 20,
-              color: theme.colors.black,
-              fontSize: 16,
-              marginVertical: 20,
-            }}
+            style={styles.yourTitleTextInput}
           />
           <TextInput
             placeholder="Company (or just industry)"
             value={company || ''}
             onChangeText={setCompany}
-            style={{
-              height: 40,
-              width: SCREEN_WIDTH * 0.9,
-              marginHorizontal: SCREEN_WIDTH * 0.05,
-              backgroundColor: theme.colors.white,
-              paddingVertical: 10,
-              paddingHorizontal: 20,
-              borderRadius: 20,
-              color: theme.colors.black,
-              fontSize: 16,
-            }}
+            style={styles.companyTextInput}
           />
         </View>
       </Modal>

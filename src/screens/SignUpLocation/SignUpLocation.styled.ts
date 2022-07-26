@@ -20,6 +20,9 @@ export const SignUpLocationText = styled(Text)`
   letter-spacing: -0.3px;
   color: #6f6f6f;
   text-align: center;
+  margin-top: 15px;
+  align-self: center;
+  align-items: center;
 `
 
 export const SignUpLocationMapContainer = styled.View`

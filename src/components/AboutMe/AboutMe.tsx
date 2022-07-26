@@ -1,5 +1,5 @@
 import React from 'react'
-import { TextInput } from 'react-native'
+import { TextInput, StyleSheet } from 'react-native'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 
 import { updateUserProfile, getMe } from '../../fetchers/users'
@@ -42,9 +42,7 @@ const AboutMe = () => {
           const value = e.nativeEvent.text
           await updateAboutMe(value)
         }}
-        style={{
-          fontSize: 16,
-        }}
+        style={styles.textInputStyle}
         selectionColor={theme.colors.primary}
       />
     </AboutMeContainer>
@@ -52,3 +50,7 @@ const AboutMe = () => {
 }
 
 export default AboutMe
+
+const styles = StyleSheet.create({
+  textInputStyle: { fontSize: 16 },
+})

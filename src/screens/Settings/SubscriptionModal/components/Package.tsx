@@ -6,6 +6,7 @@ import {
   PackageIcon,
   PackageIconContainer,
   PackagePressable,
+  styles,
 } from '../Subscription.styled'
 
 export const Package: React.FC<PackageProps> = ({
@@ -56,7 +57,7 @@ export const Package: React.FC<PackageProps> = ({
         {`${monthText}`}
       </Text>
       <Text
-        style={{ paddingBottom: 20 }}
+        style={styles.priceText}
         color="gray"
         weight="600"
         size={14}

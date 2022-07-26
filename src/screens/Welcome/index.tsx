@@ -50,41 +50,20 @@ const WelcomeScreen = () => {
   }
 
   return (
-    <SafeAreaView
-      style={{
-        width: SCREEN_WIDTH * 0.8,
-        height: SCREEN_HEIGHT,
-        flexDirection: 'column',
-        marginHorizontal: SCREEN_WIDTH * 0.1,
-      }}>
+    <SafeAreaView style={styles.container}>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={{
-          width: '100%',
-          height: '100%',
-          flexDirection: 'column',
-        }}>
-        <View style={{ marginTop: '30%', marginBottom: 10 }}>
+        style={styles.scrollViewStyle}>
+        <View style={styles.landingLogoContainer}>
           <Image
             source={LandingLogo}
             resizeMode="contain"
-            style={{ width: 70, height: 70 }}
+            style={styles.logoStyle}
           />
         </View>
-        <View style={{ marginVertical: 10, flexDirection: 'column' }}>
-          <Text
-            style={{
-              fontSize: IS_BIG_SCREEN ? 34 : 28,
-              fontWeight: '700',
-            }}>
-            Welcome to Gather
-          </Text>
-          <Text
-            style={{
-              fontSize: IS_BIG_SCREEN ? 16 : 14,
-              color: theme.colors.grey3,
-              paddingTop: 10,
-            }}>
+        <View style={styles.welcomeContainer}>
+          <Text style={styles.welcomeText}>Welcome to Gather</Text>
+          <Text style={styles.reviewText}>
             Please review and follow our guidelines
           </Text>
         </View>
@@ -93,7 +72,7 @@ const WelcomeScreen = () => {
             <Image
               source={CheckIcon}
               resizeMode="contain"
-              style={{ width: 20, height: 20, marginRight: 10 }}
+              style={styles.checkIconStyle}
             />
             <Text style={styles.title}>Meaningful</Text>
           </View>
@@ -107,7 +86,7 @@ const WelcomeScreen = () => {
             <Image
               source={CheckIcon}
               resizeMode="contain"
-              style={{ width: 20, height: 20, marginRight: 10 }}
+              style={styles.checkIconStyle}
             />
             <Text style={styles.title}>Catholic</Text>
           </View>
@@ -121,7 +100,7 @@ const WelcomeScreen = () => {
             <Image
               source={CheckIcon}
               resizeMode="contain"
-              style={{ width: 20, height: 20, marginRight: 10 }}
+              style={styles.checkIconStyle}
             />
             <Text style={styles.title}>Safe</Text>
           </View>
@@ -145,6 +124,12 @@ const WelcomeScreen = () => {
 export default WelcomeScreen
 
 const styles = StyleSheet.create({
+  container: {
+    width: SCREEN_WIDTH * 0.8,
+    height: SCREEN_HEIGHT,
+    flexDirection: 'column',
+    marginHorizontal: SCREEN_WIDTH * 0.1,
+  },
   title: {
     fontSize: IS_BIG_SCREEN ? 22 : 16,
     fontWeight: '600',
@@ -173,4 +158,22 @@ const styles = StyleSheet.create({
     color: theme.colors.white,
     fontSize: 18,
   },
+  scrollViewStyle: {
+    width: '100%',
+    height: '100%',
+    flexDirection: 'column',
+  },
+  landingLogoContainer: { marginTop: '30%', marginBottom: 10 },
+  logoStyle: { width: 70, height: 70 },
+  welcomeContainer: { marginVertical: 10, flexDirection: 'column' },
+  welcomeText: {
+    fontSize: IS_BIG_SCREEN ? 34 : 28,
+    fontWeight: '700',
+  },
+  reviewText: {
+    fontSize: IS_BIG_SCREEN ? 16 : 14,
+    color: theme.colors.grey3,
+    paddingTop: 10,
+  },
+  checkIconStyle: { width: 20, height: 20, marginRight: 10 },
 })

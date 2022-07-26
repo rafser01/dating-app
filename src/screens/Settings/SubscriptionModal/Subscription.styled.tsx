@@ -141,4 +141,6 @@ export const styles = StyleSheet.create({
     marginTop: 'auto',
   },
   modal: { marginHorizontal: 0, marginBottom: 0 },
+  priceText: { paddingBottom: 20 },
+  subscriptionRow: { flexDirection: 'row' },
 })

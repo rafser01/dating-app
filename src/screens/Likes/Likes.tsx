@@ -29,8 +29,6 @@ import { Subscription } from '../Settings/SubscriptionModal'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
-import { SCREEN_WIDTH } from '../../constants/layout'
-const IMAGE_SIZE = SCREEN_WIDTH * 0.9
 import { ActivityIndicator } from '../../components/AccountModal/AccountModal.styled'
 import { Color } from '../../theme/color'
 import useSubscription from '../../hooks/use-subscription'
@@ -92,11 +90,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
         <PhotoCardContainer>
           <Image
             url={interestedUsersData && interestedUsersData[0]?.avatar_url}
-            style={{
-              width: IMAGE_SIZE - 30,
-              height: IMAGE_SIZE - 30,
-              borderRadius: 8,
-            }}
+            style={styles.imageStyle}
           />
           {!subscription && (
             <BlurView
@@ -145,9 +139,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       ) : (
         interestedUsersData?.length && (
           <LikesListContainer
-            contentContainerStyle={{
-              paddingBottom: 60,
-            }}
+            contentContainerStyle={styles.contentContainerStyle}
             data={interestedUsersData?.slice(1)}
             keyExtractor={(item) => item?.id}
             showsVerticalScrollIndicator={false}

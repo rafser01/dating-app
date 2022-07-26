@@ -2,7 +2,7 @@ import React from 'react'
 import * as Amplitude from 'expo-analytics-amplitude'
 
 import { useQueryClient, useMutation } from 'react-query'
-import { TouchableOpacity, View, Image as Img } from 'react-native'
+import { TouchableOpacity, View, Image as Img, StyleSheet } from 'react-native'
 
 import { updateUserProfile } from '../../../fetchers/users'
 import { TUser, TUserUpdateRequest } from '../../../fetchers/users.types'
@@ -49,19 +49,9 @@ const NotificationAlert = ({ onClose, conversationUser }: Props) => {
   }
 
   return (
-    <View
-      style={{
-        backgroundColor: theme.colors.snuffWhite,
-        height: SCREEN_HEIGHT * 0.2,
-        minHeight: 200,
-        flexDirection: 'column',
-        alignItems: 'center',
-        padding: 10,
-      }}>
-      <TouchableOpacity
-        onPress={onClose}
-        style={{ alignSelf: 'flex-end', right: 10, top: 10 }}>
-        <Img source={XIcon} style={{ width: 18, height: 18 }} />
+    <View style={styles.container}>
+      <TouchableOpacity onPress={onClose} style={styles.onCloseContainer}>
+        <Img source={XIcon} style={styles.imageStyle} />
       </TouchableOpacity>
       <Text weight="bold" size={16}>
         See when {conversationUser?.first_name} replies
@@ -70,26 +60,13 @@ const NotificationAlert = ({ onClose, conversationUser }: Props) => {
         weight="bold"
         color="gray"
         align="center"
-        style={{
-          marginHorizontal: SCREEN_WIDTH * 0.1,
-          marginVertical: 15,
-        }}>
+        style={styles.notificationText}>
         Turn on notifications so you know right away when{' '}
         {conversationUser?.gender === 'FEMALE' ? 'she' : 'he'} messages you
       </Text>
       <TouchableOpacity
         onPress={onActivateNotifications}
-        style={{
-          backgroundColor: Color.PURPLE,
-          borderRadius: 25,
-          height: 40,
-          width: SCREEN_WIDTH * 0.6,
-          alignItems: 'center',
-          justifyContent: 'center',
-          alignSelf: 'center',
-          marginVertical: 10,
-          paddingHorizontal: 20,
-        }}>
+        style={styles.enableContainer}>
         <Text size={16} color="white" font="nats">
           ENABLE PUSH NOTIFICATIONS
         </Text>
@@ -99,3 +76,31 @@ const NotificationAlert = ({ onClose, conversationUser }: Props) => {
 }
 
 export default NotificationAlert
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: theme.colors.snuffWhite,
+    height: SCREEN_HEIGHT * 0.2,
+    minHeight: 200,
+    flexDirection: 'column',
+    alignItems: 'center',
+    padding: 10,
+  },
+  onCloseContainer: { alignSelf: 'flex-end', right: 10, top: 10 },
+  imageStyle: { width: 18, height: 18 },
+  notificationText: {
+    marginHorizontal: SCREEN_WIDTH * 0.1,
+    marginVertical: 15,
+  },
+  enableContainer: {
+    backgroundColor: Color.PURPLE,
+    borderRadius: 25,
+    height: 40,
+    width: SCREEN_WIDTH * 0.6,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    marginVertical: 10,
+    paddingHorizontal: 20,
+  },
+})

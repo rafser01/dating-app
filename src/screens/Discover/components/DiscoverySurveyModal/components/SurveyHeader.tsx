@@ -1,7 +1,6 @@
 import React from 'react'
 import { View, Image } from 'react-native'
 import { Text } from '../../../../../components'
-import { Color } from '../../../../../theme/color'
 import {
   styles,
   SurveyHeader,
@@ -14,19 +13,12 @@ interface Props {
 export const SurveyHeaderContainer: React.FC<Props> = ({ isThankYou }) => {
   if (isThankYou) {
     return (
-      <View
-        style={{
-          height: '45%',
-          backgroundColor: Color.PURPLE,
-          justifyContent: 'center',
-          alignItems: 'center',
-          borderRadius: 20,
-        }}>
+      <View style={styles.surveryHeaderContainer}>
         <Text style={styles.thankyouText}>
           Thanks for helping grow the flock
         </Text>
         <Image
-          style={{ aspectRatio: 1 / 1, width: 60, height: 60 }}
+          style={styles.logoStyle}
           source={require('../../../../../assets/icons/new-logo.png')}
         />
       </View>

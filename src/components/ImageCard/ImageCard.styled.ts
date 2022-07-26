@@ -1,6 +1,7 @@
 import { TouchableOpacity } from 'react-native'
 import styled from 'styled-components/native'
 import { SCREEN_WIDTH } from '../../constants/layout'
+import { theme } from '../../theme'
 
 const IMAGE_SIZE = SCREEN_WIDTH * 0.27
 
@@ -41,6 +42,11 @@ export const ImageCardRemoveIcon = styled(TouchableOpacity)`
   background: white;
   align-items: center;
   justify-content: center;
+  shadow-color: ${theme.colors.black};
+  shadow-offset: { width: 0, height: 1 };
+  shadow-opacity: 0.125;
+  shadow-radius: 2.5;
+  elevation: 2;
 `
 
 export const ImageLoader = styled.View`
@@ -77,4 +83,11 @@ export const customActionSheetStyles = {
     borderBottomLeftRadius: 12,
     borderBottomRightRadius: 12,
   },
+  imageStyle: {
+    resizeMode: 'cover',
+    borderRadius: 10,
+    width: '100%',
+    height: '100%',
+  },
+  iconButton: { margin: 0 },
 }

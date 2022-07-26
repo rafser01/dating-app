@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { SafeAreaView, View, TouchableOpacity, ScrollView } from 'react-native'
+import { SafeAreaView, View, TouchableOpacity } from 'react-native'
 import styled from 'styled-components/native'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
@@ -37,12 +37,33 @@ const SettingsModeIcon = styled.Image`
 
 const SettingsModeContent = styled.View`
   padding: 0px 20px;
+  height: ${SCREEN_HEIGHT - 0.72}px;
+  justify-content: space-between;
 `
 const SettingsModeButton = styled.TouchableOpacity`
   background-color: ${theme.colors.primary}
   border-radius: 50px;
   padding: 10px 10px;
   width: 250px;
+`
+
+const SettingsModeScrollView = styled.ScrollView`
+  width: ${SCREEN_WIDTH}px;
+  height: ${SCREEN_HEIGHT}px;
+  padding: 10px;
+  flex-direction: column;
+`
+const SettingsModeButtonContainer = styled.View`
+  position: relative;
+  align-items: center;
+  align-self: center;
+  margin-top: ${IS_BIG_SCREEN ? SCREEN_HEIGHT * 0.07 : SCREEN_HEIGHT * 0.035}px;
+`
+const SettingsModeConnectText = styled(Text)`
+  margin-top: 20px;
+`
+const SettingsModeModeText = styled(Text)`
+  margin-top: 25px;
 `
 interface SettingsModeProps {
   onCancel: () => void
@@ -95,14 +116,7 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
 
   return (
     <SafeAreaView>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        style={{
-          width: SCREEN_WIDTH,
-          height: SCREEN_HEIGHT,
-          flexDirection: 'column',
-          padding: 10,
-        }}>
+      <SettingsModeScrollView showsVerticalScrollIndicator={false}>
         <SettingsModeHeader>
           <TouchableOpacity onPress={onCancel}>
             <SettingsModeIcon
@@ -119,31 +133,22 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
 
         <Divider />
 
-        <SettingsModeContent
-          style={{
-            height: SCREEN_HEIGHT * 0.72,
-            justifyContent: 'space-between',
-          }}>
+        <SettingsModeContent>
           <View>
-            <Text
+            <SettingsModeConnectText
               size={20}
               align="center"
               color="primary"
               weight="bold"
-              style={{ marginTop: 20 }}
               numberOfLines={2}>
               What kind of connection are you looking for ?
-            </Text>
+            </SettingsModeConnectText>
 
-            <Text
-              size={16}
-              align="center"
-              color="bold"
-              style={{ marginTop: 25 }}>
+            <SettingsModeModeText size={16} align="center" color="bold">
               {
                 "Choose a mode depending on what you're looking for. You can switch this at any time."
               }
-            </Text>
+            </SettingsModeModeText>
             <SelectMode
               value={selectedMode}
               showSubTitle={false}
@@ -151,15 +156,7 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
             />
           </View>
 
-          <View
-            style={{
-              position: 'relative',
-              alignSelf: 'center',
-              alignItems: 'center',
-              marginTop: IS_BIG_SCREEN
-                ? SCREEN_HEIGHT * 0.07
-                : SCREEN_HEIGHT * 0.035,
-            }}>
+          <SettingsModeButtonContainer>
             <SettingsModeButton
               onPress={handleDone}
               disabled={loadingUser || loadingUpdateUserProfile}>
@@ -171,9 +168,9 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
                 (selectedMode && toCapitalizeFirstLetter(selectedMode)) || ''
               }`}</Text>
             </SettingsModeButton>
-          </View>
+          </SettingsModeButtonContainer>
         </SettingsModeContent>
-      </ScrollView>
+      </SettingsModeScrollView>
     </SafeAreaView>
   )
 }

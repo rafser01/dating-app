@@ -1,4 +1,4 @@
-import { Image, TouchableOpacity, View } from 'react-native'
+import { Image, TouchableOpacity, View, Text as RNText } from 'react-native'
 import { Modal } from 'react-native-paper'
 import styled from 'styled-components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
@@ -46,4 +46,12 @@ export const DeleteAccountParagraph = styled(Text)`
   color: ${({ theme }) => theme.colors.bold};
   font-family: ${typography.system};
   padding-right: 20px;
+`
+export const DeleteAccountModalCloseModal = styled(TouchableOpacity)`
+  align-self: center;
+  margin-top: 70px;
+`
+export const DeleteAccountModalCloseText = styled(RNText)`
+  font-weight: bold;
+  margin-top: 10px;
 `
