@@ -120,6 +120,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: async (err: any) => {
+        dispatch(setLoader(false))
         captureException(
           err?.response?.data?.msg ? new Error(err.response.data.msg) : err,
           SENTRY_LOG.UPSERT_GRADE_API_ERROR,
@@ -129,6 +130,9 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
         if (err.response.data?.msg === 'Out of likes') {
           await storage.setObject(IS_OUT_OF_LIKES, true)
         }
+      },
+      onMutate: () => {
+        dispatch(setLoader(true))
       },
     }
   )
