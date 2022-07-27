@@ -49,7 +49,6 @@ import { getUserQuotes } from '../../fetchers/user_quotes'
 import { LikedComponent } from './components/Liked.component'
 
 type Props = {
-  // previousMessages: SendbirdIncomingMessage[]
   authUser: TUser
   conversation: TConversation
 }
@@ -111,7 +110,11 @@ const MessageList = ({ authUser, conversation }: Props) => {
   useEffect(() => {
     if (conversation?.channel_url) {
       const channelHandler = new sendbird.ChannelHandler()
-      //**_channel, _message */
+      /**
+       * channel {Channel}
+       * message {SendbirdIncomingMessage}
+       * @description onMessageReceived event provide those above arguments.
+       */
       channelHandler.onMessageReceived = async () => {
         const listMessages = await fetchMessagesByChannelUrl(
           conversation?.channel_url
