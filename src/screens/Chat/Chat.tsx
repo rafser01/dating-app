@@ -1,8 +1,6 @@
-import React, { useEffect, useState } from 'react'
-import { IMessage } from 'react-native-gifted-chat'
+import React, { useEffect } from 'react'
 
 import { useSendbirdContext } from '../../contexts/senbird'
-import formatMessages from '../../utils/format-messages'
 import MessageList from '../../components/MessageList'
 import { ChatContainer } from './Chat.styled'
 
@@ -17,23 +15,9 @@ const ChatScreen = ({ route }: any) => {
   const { user } = useSelector((state: RootState) => state.auth)
   const { conversations } = useSelector((state: RootState) => state.matches)
   const conversation: TConversation = route.params.conversation
-  const {
-    messages,
-    setUser,
-    setConversations,
-    markAsRead,
-    fetchMessagesByChannelUrl,
-  } = useSendbirdContext()
-  const [previousMessages, setPreviousMessages] = useState<IMessage[]>([])
+  const { messages, setUser, setConversations } = useSendbirdContext()
 
   const dispatch = useDispatch<AppDispatch>()
-
-  useEffect(() => {
-    if (conversation?.channel_url) {
-      fetchMessagesByChannelUrl(conversation?.channel_url)
-      markAsRead(conversation?.channel_url)
-    }
-  }, [conversation?.channel_url, conversation?.last_message])
 
   useEffect(() => {
     if (user) {
@@ -42,24 +26,15 @@ const ChatScreen = ({ route }: any) => {
     if (conversations) {
       setConversations(conversations)
     }
-  }, [user?.id, conversations])
+  }, [user?.id, conversations?.data?.length])
 
   useEffect(() => {
     dispatch(getConversationsThunk())
-    if (messages && conversation.channel_url) {
-      setPreviousMessages(formatMessages(messages[conversation.channel_url]))
-    }
   }, [messages, conversation.channel_url])
 
   return (
     <ChatContainer>
-      {user && (
-        <MessageList
-          authUser={user}
-          conversation={conversation}
-          previousMessages={previousMessages}
-        />
-      )}
+      {user && <MessageList authUser={user} conversation={conversation} />}
     </ChatContainer>
   )
 }

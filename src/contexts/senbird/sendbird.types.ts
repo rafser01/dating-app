@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import { AdminMessage, FileMessage, UserMessage } from 'sendbird'
 import { TConversationResponse } from '../../fetchers/conversations.types'
 import { TUser } from '../../fetchers/users.types'
 
@@ -9,24 +10,26 @@ export interface SendBirdMessageParams {
 }
 
 export type SendBirdContextType = {
-  messages: Record<
-    string,
-    (SendBird.UserMessage | SendBird.FileMessage | SendBird.AdminMessage)[]
-  >
-  channels: Record<string, SendBird.GroupChannel>
+  messages: Record<string, SendbirdIncomingMessage[]>
   markAsRead: (channelUrl: string) => void
-  clearSendbirdContext: () => void
+  clearMessagesFromRedux: () => void
   setUser: (v: TUser) => void
   setConversations: (value: TConversationResponse) => void
   conversations: object | null | undefined
-  fetchMessagesByChannelUrl: (channelUrl: string) => void
+  fetchMessagesByChannelUrl: (
+    channelUrl: string
+  ) => Promise<SendbirdIncomingMessage[]>
   sendMessageByChannel: (
     channelUrl: string,
     user: TUser,
     message: string
   ) => void
+  initSendBird: () => void
+  saveMessages: (channelUrl: string, newMsgs: SendbirdIncomingMessage[]) => void
 }
 
 export type SendBirdProviderProps = {
   children: ReactNode
 }
+
+export type SendbirdIncomingMessage = UserMessage | FileMessage | AdminMessage

@@ -19,7 +19,10 @@ import { getUserProfile } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import MessageBubble from '../../components/MessageBubble'
 import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
-import { useSendbirdContext } from '../../contexts/senbird'
+import {
+  SendbirdIncomingMessage,
+  useSendbirdContext,
+} from '../../contexts/senbird'
 import formatMessages from '../../utils/format-messages'
 import Image from '../../components/Image'
 
@@ -30,37 +33,31 @@ import {
   TimeText,
   styles,
 } from './MessageList.styled'
-import {
-  TConversation,
-  TConversationResponse,
-} from '../../fetchers/conversations.types'
+import { TConversation } from '../../fetchers/conversations.types'
 
 import NotificationAlert from './components/NotificationAlert'
-import { getConversations } from '../../fetchers/conversations'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
+import { sendbird } from '../../../App'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
 import { GRADE_MESSAGE_ID, ONE_HOUR_IN_MS } from '../../constants'
 import { Matches } from '../../fetchers/matches/Maches.props'
 import { getMatch } from '../../fetchers/matches'
 import { TUserQuote } from '../../fetchers/user_quotes.types'
 import { getUserQuotes } from '../../fetchers/user_quotes'
 import { LikedComponent } from './components/Liked.component'
-import _ from 'lodash'
 
 type Props = {
-  previousMessages: IMessage[]
   authUser: TUser
   conversation: TConversation
 }
 
-const MessageList = ({
-  previousMessages = [],
-  authUser,
-  conversation,
-}: Props) => {
+const MessageList = ({ authUser, conversation }: Props) => {
   const theme = useTheme()
   const pushToken = registerForPushNotificationsAsync()
   const [showNotifation, setShowNotification] = useState<boolean>(false)
+
   const conversationUserChat = conversation.members.find(
     (member) => member.user_id !== authUser?.id
   )
@@ -95,27 +92,46 @@ const MessageList = ({
     }
   }, [isMatchDataLoading, isMatchError])
 
+  const {
+    setUser,
+    sendMessageByChannel,
+    saveMessages,
+    fetchMessagesByChannelUrl,
+    markAsRead,
+  } = useSendbirdContext()
+
+  const { messages: messagesList, isSendBirdConnected } = useSelector(
+    (state: RootState) => state.matches
+  )
+
+  const [messages, setConversationMessages] = useState<
+    IMessage[] | SendbirdIncomingMessage[]
+  >(formatMessages(messagesList[conversation?.channel_url]) || [])
+  useEffect(() => {
+    if (conversation?.channel_url) {
+      const channelHandler = new sendbird.ChannelHandler()
+      /**
+       * channel {Channel}
+       * message {SendbirdIncomingMessage}
+       * @description onMessageReceived event provide those above arguments.
+       */
+      channelHandler.onMessageReceived = async () => {
+        const listMessages = await fetchMessagesByChannelUrl(
+          conversation?.channel_url
+        )
+        saveMessages(conversation?.channel_url, listMessages)
+      }
+      sendbird.addChannelHandler(conversation?.channel_url, channelHandler)
+    }
+  }, [conversation?.channel_url])
+
   const isDeleted =
     !conversationUserChat || (conversationUser && conversationUser.deleted)
 
-  const [messages, setMessages] = useState<IMessage[]>(previousMessages)
-  const {
-    messages: messagesList,
-    setUser,
-    setConversations,
-    sendMessageByChannel,
-  } = useSendbirdContext()
-
-  const { data: conversationsData } = useQuery<TConversationResponse, Error>(
-    ['Conversations'],
-    () => getConversations()
-  )
-
   useEffect(() => {
     if (messagesList[conversation.channel_url]) {
-      const formatMsgs: IMessage[] = formatMessages(
-        messagesList[conversation.channel_url]
-      )
+      const formatMsgs = formatMessages(messagesList[conversation.channel_url])
+
       const conversationUserGrades =
         matches &&
         matches.grades?.filter((item) => item.user_id != authUser.id)[0]
@@ -146,12 +162,15 @@ const MessageList = ({
           formatMsgs.splice(messages.length, 0, payload)
         }
       }
-
-      if (!_.differenceWith(messages, formatMsgs, _.isEqual).length) {
-        setMessages(formatMsgs)
+      if (messages?.length != formatMsgs?.length) {
+        setConversationMessages(formatMsgs)
       }
     }
-  }, [messagesList[conversation.channel_url], matches?.id])
+  }, [
+    messagesList[conversation.channel_url],
+    messagesList[conversation?.channel_url]?.length,
+    matches?.id,
+  ])
 
   const handleSend = (message: string, user: User) => {
     if (!conversation) {
@@ -183,9 +202,10 @@ const MessageList = ({
       createdAt: Date.now(),
       user,
     }
-    setMessages((previousMessages) =>
-      GiftedChat.append(previousMessages, [newMsg])
-    )
+    const existingMsg = formatMessages(messagesList[conversation?.channel_url])
+    existingMsg.unshift(newMsg)
+    setConversationMessages(existingMsg)
+    GiftedChat.append(existingMsg, [newMsg])
     sendMessageByChannel(conversation.channel_url, conversationUser, message)
   }
 
@@ -194,10 +214,19 @@ const MessageList = ({
       setShowNotification(!authUser.push_enabled_new_messages)
       setUser(authUser)
     }
-    if (conversationsData) {
-      setConversations(conversationsData)
+  }, [authUser])
+
+  useEffect(() => {
+    if (conversation?.channel_url && isSendBirdConnected) {
+      fetchMessagesByChannelUrl(conversation?.channel_url).then(() => {
+        markAsRead(conversation?.channel_url)
+      })
     }
-  }, [authUser, conversationsData?.sb_app_id, conversationsData?.data])
+  }, [
+    conversation?.channel_url,
+    conversation?.last_message,
+    isSendBirdConnected,
+  ])
 
   return (
     <MessageListContainer>

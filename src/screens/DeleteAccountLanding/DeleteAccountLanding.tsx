@@ -25,14 +25,14 @@ const DeleteAccountLandingScreen = ({ route }: any) => {
   const queryClient = useQueryClient()
   const { setCurrentUserRoute } = useRouteContext()
   const { logout } = useAuthContext()
-  const { clearSendbirdContext } = useSendbirdContext()
+  const { clearMessagesFromRedux } = useSendbirdContext()
 
   const { mutate: mutateDeleteAccount } = useMutation(
     (reasons: string[]) => deleteUserAccount(reasons),
     {
       onSuccess: async () => {
         logout()
-        clearSendbirdContext()
+        clearMessagesFromRedux()
         setCurrentUserRoute(null)
         queryClient.clear()
         await storage.clear()

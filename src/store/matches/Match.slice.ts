@@ -3,12 +3,15 @@ import { SENTRY_LOG } from '../../constants/sentryLog'
 import { getConversations } from '../../fetchers/conversations'
 import { TConversationResponse } from '../../fetchers/conversations.types'
 import { captureException } from '../../utils/sentry'
+import { SendbirdIncomingMessage } from '../../contexts/senbird/sendbird.types'
 
 const initialState = {
   conversations: null as TConversationResponse | null,
   channelIds: [] as string[],
   isConversationsLoading: true as boolean,
   loading: false as boolean,
+  messages: {} as { [key: string]; [value: SendbirdIncomingMessage[]] },
+  isSendBirdConnected: false as boolean,
 }
 export const getConversationsThunk = createAsyncThunk(
   'matches/getConversations',
@@ -31,6 +34,12 @@ const MatchSlice = createSlice({
     setLoader: (state, { payload }: PayloadAction<boolean>) => {
       state.loading = payload
     },
+    setMessages: (state, { payload }) => {
+      state.messages = payload
+    },
+    setSendBirdConnection: (state, { payload }: PayloadAction<boolean>) => {
+      state.isSendBirdConnected = payload
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(
@@ -51,5 +60,11 @@ const MatchSlice = createSlice({
   },
   name: 'matchSlice',
 })
-export const { setConversations, setChannelIds, setLoader } = MatchSlice.actions
+export const {
+  setConversations,
+  setChannelIds,
+  setLoader,
+  setMessages,
+  setSendBirdConnection,
+} = MatchSlice.actions
 export default MatchSlice.reducer

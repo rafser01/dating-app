@@ -63,7 +63,7 @@ const AccountModal = ({
   const navigation = useNavigation()
   const { setCurrentUserRoute } = useRouteContext()
   const { logout } = useAuthContext()
-  const { clearSendbirdContext, setUser, setConversations } =
+  const { clearMessagesFromRedux, setUser, setConversations } =
     useSendbirdContext()
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
   const [showLoader, setShowLoader] = useState<boolean>(false)
@@ -130,12 +130,11 @@ const AccountModal = ({
 
   const logoutHandler = async () => {
     setShowLoader(!showLoader)
-    clearSendbirdContext()
+    clearMessagesFromRedux()
     logout()
     setCurrentUserRoute(null)
     queryClient.clear()
     setShowLoader(!showLoader)
-    //TODO: rakin -> test on real device to avoid crash issue
     dispatch(setConversationsAtStore([]))
     dispatch(setNumberOfLikesSentIncrementThunk(0))
     await storage.clear()

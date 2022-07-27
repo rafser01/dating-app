@@ -18,9 +18,12 @@ const store = configureStore({
   reducer: persistedReducer,
   devTools: process.env.NODE_ENV !== 'production',
   middleware: (getDefaultMiddleware) => {
+    const customizedMiddleWare = getDefaultMiddleware({
+      serializableCheck: false,
+    })
     return Config.REDUX_LOGGING === 'true'
-      ? getDefaultMiddleware().concat(logger)
-      : getDefaultMiddleware()
+      ? customizedMiddleWare.concat(logger)
+      : customizedMiddleWare
   },
 })
 
