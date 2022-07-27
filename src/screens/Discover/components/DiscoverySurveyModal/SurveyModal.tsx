@@ -3,8 +3,8 @@ import { HowToReachSurveyModalProps } from './SurveyModal.props'
 import Modal from 'react-native-modal'
 import { styles } from './SurveyModal.styled'
 import { SurveyHeaderContainer } from './components/SurveyHeader'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { logEventWithPropertiesAsync } from 'expo-analytics-amplitude'
+import { KeyboardAvoidingView } from 'react-native'
 
 import {
   SurveyButton,
@@ -108,7 +108,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
       style={styles.container}
       animationIn={'slideInUp'}
       animationOut={'slideOutDown'}>
-      <SafeAreaView>
+      <KeyboardAvoidingView behavior="position" enabled>
         {/** Header */}
         <SurveyHeaderContainer isThankYou={isThankYou} />
         {/** Body */}
@@ -148,7 +148,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
             />
           </SurveyContainer>
         )}
-      </SafeAreaView>
+      </KeyboardAvoidingView>
     </Modal>
   )
 }
