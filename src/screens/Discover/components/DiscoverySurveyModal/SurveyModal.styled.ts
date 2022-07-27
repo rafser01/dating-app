@@ -1,5 +1,5 @@
 import styled from 'styled-components/native'
-import { StyleSheet } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 import { Color } from '../../../../theme/color'
 import { scale } from '../../../../utils/media'
 import { Text } from '../../../../components'
@@ -20,7 +20,7 @@ export const SurveyHeaderMainText = styled(Text)`
 `
 
 export const styles = StyleSheet.create({
-  container: { justifyContent: 'flex-end', marginBottom: scale(100) },
+  container: { justifyContent: 'center' },
   headerSubtext: {
     color: Color.WHITE,
     fontSize: 16,
@@ -28,14 +28,15 @@ export const styles = StyleSheet.create({
     padding: 15,
   },
   surveyElementInput: {
-    paddingTop: 20,
+    paddingTop: Platform.OS == 'android' ? 0 : 20,
     paddingHorizontal: 10,
     borderColor: theme.colors.grey,
     borderWidth: 1,
     borderRadius: 10,
-    minHeight: 100,
+    minHeight: 60,
     maxHeight: SCREEN_HEIGHT * 0.25,
     width: SCREEN_WIDTH * 0.7,
+    alignSelf: 'center',
   },
   elementContainer: {
     backgroundColor: Color.WHITE,
