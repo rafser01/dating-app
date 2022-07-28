@@ -21,6 +21,7 @@ import {
   DiscoverProfileUserName,
   DiscoverProfileBottomView,
 } from './DiscoverProfile.styled'
+import { TUserImage } from '../../fetchers/user_images.types'
 
 const DiscoverProfile = ({
   user,
@@ -62,15 +63,21 @@ const DiscoverProfile = ({
       onPressLike(userQuotes[index].id, 'quote')
     }
   }
+
+  const imageUrls =
+    user?.images
+      ?.filter((image: TUserImage) => !image.deleted)
+      .map((image) => image.url) || []
+
   return (
     <>
       {!hideUserTitle && user && (
         <DiscoverProfileUserName>{user.first_name}</DiscoverProfileUserName>
       )}
       {/* pic 1 */}
-      {user?.images_urls && user?.images_urls[0] && (
+      {imageUrls[0] && (
         <View>
-          <PhotoCard imageUrl={user.images_urls[0]} />
+          <PhotoCard imageUrl={imageUrls[0]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               <HeartButton
@@ -93,9 +100,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 2 */}
-      {user && user.images_urls && user.images_urls[1] && (
+      {imageUrls[1] && (
         <View>
-          <PhotoCard imageUrl={user.images_urls[1]} />
+          <PhotoCard imageUrl={imageUrls[1]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               <HeartButton
@@ -151,9 +158,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 3 */}
-      {user && user.images_urls && user.images_urls[2] && (
+      {imageUrls[2] && (
         <View>
-          <PhotoCard imageUrl={user.images_urls[2]} />
+          <PhotoCard imageUrl={imageUrls[2]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               <HeartButton
@@ -169,9 +176,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 4 */}
-      {user && user.images_urls && user.images_urls[3] && (
+      {imageUrls[3] && (
         <View>
-          <PhotoCard imageUrl={user.images_urls[3]} />
+          <PhotoCard imageUrl={imageUrls[3]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               <HeartButton
@@ -208,9 +215,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 5 */}
-      {user && user.images_urls && user.images_urls[4] && (
+      {imageUrls[4] && (
         <View>
-          <PhotoCard imageUrl={user.images_urls[4]} />
+          <PhotoCard imageUrl={imageUrls[4]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               <HeartButton
@@ -247,9 +254,9 @@ const DiscoverProfile = ({
       )}
 
       {/* pic 6 */}
-      {user && user.images_urls && user.images_urls[5] && (
+      {imageUrls[5] && (
         <View>
-          <PhotoCard imageUrl={user.images_urls[5]} />
+          <PhotoCard imageUrl={imageUrls[5]} />
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               <HeartButton

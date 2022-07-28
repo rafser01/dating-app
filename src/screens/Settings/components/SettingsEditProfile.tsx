@@ -61,6 +61,9 @@ const SettingsEditProfile = (Props: any) => {
     () => getUserImages(user?.id)
   )
 
+  const userImages =
+    userImagesData?.filter((imageData) => !imageData.deleted) || []
+
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
     ['UserQuotes', user?.id],
     () => getUserQuotes(user?.id)
@@ -110,8 +113,7 @@ const SettingsEditProfile = (Props: any) => {
     <SafeAreaView>
       <ScrollView>
         <Content>
-          {((userImagesData &&
-            userImagesData.length < REQUIRED_PHOTOS_QUANTITY) ||
+          {(userImages.length < REQUIRED_PHOTOS_QUANTITY ||
             (userQuotesData &&
               userQuotesData.length < REQUIRED_ANSWERS_QUANTITY)) && (
             <StyledText size={12} align="center" color="font">
@@ -127,7 +129,7 @@ const SettingsEditProfile = (Props: any) => {
             </StyledText>
           )}
           <SettingTitleText>My Photos</SettingTitleText>
-          {userImagesData && (
+          {userImages && (
             <UploadImage
               showPrompt={false}
               showRequired={false}
@@ -155,7 +157,7 @@ const SettingsEditProfile = (Props: any) => {
               showMessage={(isDisable) => {
                 // pass
               }}
-              userImages={userImagesData}
+              userImages={userImages}
               loadingCompleted={loadingCompleted}
               setAlertImagesRequirement={setAlertImagesRequirement}
             />
