@@ -41,6 +41,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   const [user, setUser] = useState<TUser | null>(
     store?.getState().auth.user || null
   )
+
+  // TODO: Rakin, set conversations are not using now. On next refactor or related task will cleanup this setter.
   const [conversations, setConversations] =
     useState<TConversationResponse | null>()
 

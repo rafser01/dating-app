@@ -33,4 +33,7 @@ export const palette: Palette = {
   silverChalice: '#ababab',
   bonjour: '#DFDDDF',
   orangeLight: '#EDE2DD',
+  gradientGray1: '#F9F9F9',
+  gradientGray2: '#F2F2F2',
+  gradientGray3: '#DADADA',
 }

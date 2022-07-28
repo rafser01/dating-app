@@ -13,6 +13,8 @@ import { ScrollView } from 'react-native-gesture-handler'
 import ActionSheet from 'react-native-actionsheet'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
+import LinearGradient from 'react-native-linear-gradient'
+
 import { storage } from '../../utils/storage'
 import { calculateMilesAway } from '../../utils/miles-away'
 import { getUserRecommendations, updateUserProfile } from '../../fetchers/users'
@@ -30,7 +32,6 @@ import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
 import {
-  DiscoverContainer,
   DiscoverDislikeContainer,
   DiscoverEmptyContainer,
   DiscoverPreference,
@@ -67,7 +68,7 @@ import {
   setNumberOfLikesSentIncrementThunk,
   setUser,
 } from '../../store/user'
-import { getConversationsThunk, setChannelIds } from '../../store/matches'
+import { getConversationsThunk } from '../../store/matches'
 import { useSendbirdContext } from '../../contexts/senbird'
 import {
   AMPLITUDE_DISLIKE,
@@ -88,6 +89,7 @@ import { Color } from '../../theme/color'
 import { theme } from '../../theme'
 import { AppEventsLogger } from 'react-native-fbsdk-next'
 import * as Sentry from '@sentry/react-native'
+import { useTheme } from 'styled-components'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 
@@ -118,12 +120,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
-
-  const {
-    channels,
-    setUser: setUserInSendBird,
-    setConversations,
-  } = useSendbirdContext()
+  const theme = useTheme()
+  const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
 
   const getOutOfLikes = async () => {
     const isOutOfLikes = await storage.getObject<boolean>(IS_OUT_OF_LIKES)
@@ -136,10 +134,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     // init data after refresh token
     setUserInSendBird(user)
     dispatch(setUser(user))
-    if (channels) {
-      const channelIds = Object.keys(channels)
-      dispatch(setChannelIds(channelIds))
-    }
   }, [user])
 
   useEffect(() => {
@@ -534,8 +528,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     </View>
   )
 
+  const { white, gradientGray1, gradientGray2, gradientGray3 } = theme.colors
   return (
-    <DiscoverContainer>
+    <LinearGradient
+      style={styles.container}
+      colors={[white, gradientGray1, gradientGray2, gradientGray3]}
+      locations={[0.2, 0.4, 0.5, 1]}>
       <MyStatusBar
         height={isNotificationVisible() ? StatusBar.currentHeight : 0}
         backgroundColor={
@@ -751,7 +749,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         close={() => setIsSubscriptionVisible(false)}
         isSubscriptionVisible={isSubscriptionVisible}
       />
-    </DiscoverContainer>
+    </LinearGradient>
   )
 }
 
@@ -774,4 +772,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: SCREEN_WIDTH * 0.2,
   },
+  container: { flex: 1 },
 })

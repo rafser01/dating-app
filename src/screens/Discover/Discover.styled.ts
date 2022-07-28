@@ -7,11 +7,6 @@ import { scale } from '../../utils/media'
 
 const DISCOVER_MARGIN = SCREEN_WIDTH * 0.1
 
-export const DiscoverContainer = styled(View)`
-  position: relative;
-  flex: 1;
-`
-
 export const DiscoverTitle = styled(Text)`
   font-size: 25px;
   margin-top: ${SCREEN_HEIGHT * 0.05}px;
