@@ -25,7 +25,7 @@ import { subtractYears } from '../../utils/helper'
 import { DEFAULT_AGE } from '../../constants/appConstants'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
-  const [showDatePicker, setShowDatePicker] = useState<boolean>(true)
+  const [showDatePicker, setShowDatePicker] = useState<boolean>(false)
   const [birthdate, setBirthdate] = useState(
     subtractYears(DEFAULT_AGE, new Date())
   )

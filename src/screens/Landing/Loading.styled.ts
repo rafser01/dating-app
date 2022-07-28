@@ -56,6 +56,6 @@ export const LandingPolicy = styled(Text)<{ underline?: boolean }>`
 export const LandingImage = styled(Image)`
   width: 90;
   height: 90;
-  resizemode: contain;
+  resize-mode: contain;
   align-self: center;
 `
