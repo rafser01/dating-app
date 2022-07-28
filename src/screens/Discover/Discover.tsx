@@ -88,6 +88,8 @@ import { Color } from '../../theme/color'
 import { theme } from '../../theme'
 import { AppEventsLogger } from 'react-native-fbsdk-next'
 import * as Sentry from '@sentry/react-native'
+import { captureException } from '../../utils/sentry'
+import { SENTRY_LOG } from '../../constants/sentryLog'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -315,9 +317,17 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: async (err: any) => {
-        if (err.response.data?.msg === 'Out of likes') {
+        if (err?.response?.data?.msg === 'Out of likes') {
           await storage.setObject(IS_OUT_OF_LIKES, true)
           setOutOfLikes(true)
+        } else {
+          captureException(
+            err?.response?.data?.msg
+              ? new Error(err?.response?.data?.msg)
+              : new Error(JSON.stringify(err?.response?.data)),
+            SENTRY_LOG.UPSERT_GRADE_API_ERROR,
+            ''
+          )
         }
         await refetchUserRecommendations()
       },
