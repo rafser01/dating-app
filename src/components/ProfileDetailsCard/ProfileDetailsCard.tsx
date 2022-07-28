@@ -60,10 +60,10 @@ function ProfileDetailsCard({
         )}
       </ProfileDetailsContentContainer>
 
-      {company && occupation && <ProfileDetailsHorizontalDivider />}
+      {company && occupation ? <ProfileDetailsHorizontalDivider /> : null}
 
       <ProfileDetailsContentContainer>
-        {company && occupation && (
+        {company && occupation ? (
           <ProfileDetailsWorkContent>
             <ProfileDetailsIcon
               source={WorkIcon}
@@ -82,7 +82,7 @@ function ProfileDetailsCard({
                 }>{`${occupation} at ${company}`}</ProfileDetailsWorkText>
             )}
           </ProfileDetailsWorkContent>
-        )}
+        ) : null}
       </ProfileDetailsContentContainer>
 
       {education && <ProfileDetailsHorizontalDivider />}
