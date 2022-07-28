@@ -112,7 +112,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       ) : null}
     </>
   )
-
   return (
     <LikesContainer>
       {interestedUsersData?.length === 0 ? (
@@ -161,7 +160,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           />
         )
       )}
-      {rniapInitialized && !subscription ? (
+      {interestedUsersData?.length && rniapInitialized && !subscription ? (
         <UpgradeModalContainer>
           <UpgradePrompt
             promptText="See and match with who likes you by upgrading to Premium"
