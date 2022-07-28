@@ -241,7 +241,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                 (message) => {
                   return {
                     // eslint-disable-next-line
-                    senderId: (message as any)['_sender'].userId,
+                    senderId: (message as any)['_sender']?.userId,
                     // eslint-disable-next-line
                     message: (message as any)['message'],
                   }
