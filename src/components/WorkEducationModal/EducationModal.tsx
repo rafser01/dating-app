@@ -159,6 +159,7 @@ const EducationModal = () => {
             <View style={styles.educationGroup}>
               <TextInput
                 placeholder="Institution"
+                placeholderTextColor={theme.colors.grey3}
                 value={institution}
                 onChangeText={setInstitution}
                 style={styles.textInputStyle}
@@ -170,9 +171,7 @@ const EducationModal = () => {
               <Text
                 style={[
                   {
-                    color: !gradYear
-                      ? theme.colors.disabled
-                      : theme.colors.black,
+                    color: !gradYear ? theme.colors.grey3 : theme.colors.black,
                   },
                   styles.gradYearText,
                 ]}>

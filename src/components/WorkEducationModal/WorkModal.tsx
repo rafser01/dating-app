@@ -146,6 +146,7 @@ const WorkModal = () => {
         <View style={styles.yourTitleContainer}>
           <TextInput
             placeholder="Your title"
+            placeholderTextColor={theme.colors.grey3}
             value={jobTitle || ''}
             textAlign="left"
             onChangeText={setJobTitle}
@@ -153,6 +154,7 @@ const WorkModal = () => {
           />
           <TextInput
             placeholder="Company (or just industry)"
+            placeholderTextColor={theme.colors.grey3}
             value={company || ''}
             onChangeText={setCompany}
             style={styles.companyTextInput}
