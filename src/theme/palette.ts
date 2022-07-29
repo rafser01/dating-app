@@ -24,6 +24,7 @@ export const palette: Palette = {
   grey3: 'gray',
   grey4: '#999',
   grey5: '#D8D8D8',
+  grey6: '#EEEEEE',
   snuffWhite: '#e7e4f2',
   white2: '#ddd',
   white3: '#e5e5e5',
@@ -31,4 +32,8 @@ export const palette: Palette = {
   altoWhite: '#dfdfdf',
   silverChalice: '#ababab',
   bonjour: '#DFDDDF',
+  orangeLight: '#EDE2DD',
+  gradientGray1: '#F9F9F9',
+  gradientGray2: '#F2F2F2',
+  gradientGray3: '#DADADA',
 }

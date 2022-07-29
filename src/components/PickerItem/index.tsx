@@ -1,5 +1,6 @@
 import React, { Dispatch, SetStateAction } from 'react'
 import { Picker } from '@react-native-picker/picker'
+import { StyleSheet } from 'react-native'
 
 interface PropsType {
   gradYear: string | undefined
@@ -11,10 +12,7 @@ const PickerItem = ({ gradYear, setGradYear }: PropsType) => {
     <Picker
       mode="dialog"
       selectedValue={gradYear}
-      style={{
-        width: '80%',
-        height: '80%',
-      }}
+      style={styles.pickerContainer}
       onValueChange={(itemValue) => setGradYear(itemValue)}>
       <Picker.Item label="1980" value="1980" />
       <Picker.Item label="1981" value="1981" />
@@ -77,3 +75,10 @@ const PickerItem = ({ gradYear, setGradYear }: PropsType) => {
 }
 
 export default PickerItem
+
+const styles = StyleSheet.create({
+  pickerContainer: {
+    width: '80%',
+    height: '80%',
+  },
+})

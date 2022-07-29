@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { FlatList, TextInput, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import Checkbox from '../../components/Checkbox'
@@ -16,9 +16,9 @@ import {
   SurveySubtitle,
   SurveyTitle,
   SurveyText,
+  SurveyTextInput,
 } from './Survey.styled'
 import { theme } from '../../theme'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 
 const SurveyScreen = ({ navigation }: SurveyProps) => {
   const [surveyList, setSurveyList] = useState<SurveyCheckbox[]>(SURVEY_LIST)
@@ -99,22 +99,12 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
                   />
                 )}
                 {item.title === 'Other' && item.checked && (
-                  <TextInput
+                  <SurveyTextInput
                     value={other}
                     multiline={true}
                     textAlignVertical="auto"
                     textAlign="left"
                     onChangeText={setOther}
-                    style={{
-                      paddingTop: 20,
-                      paddingHorizontal: 10,
-                      borderColor: theme.colors.grey,
-                      borderWidth: 1,
-                      borderRadius: 10,
-                      minHeight: 100,
-                      maxHeight: SCREEN_HEIGHT * 0.25,
-                      width: SCREEN_WIDTH * 0.75,
-                    }}
                     selectionColor={theme.colors.primary}
                   />
                 )}

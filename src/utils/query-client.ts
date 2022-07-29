@@ -3,18 +3,9 @@ import { storage } from '.'
 import messageHandler from './message-handler'
 import { QueryClient, QueryCache, Query } from 'react-query'
 
-import { REFRESH_TOKEN_STORAGE } from '../constants/storage'
 import { refreshAccessToken } from '../fetchers/auth'
 
-import store, {
-  setForceSignin,
-  setLoggedIn,
-  setRefreshLoading,
-  setRefreshToken,
-  setToken,
-  setUser,
-  onLogout,
-} from '../store'
+import store, { setRefreshLoading, onLogout } from '../store'
 import { captureException } from './sentry'
 import { SENTRY_LOG } from '../constants/sentryLog'
 
@@ -46,7 +37,7 @@ export const queryClient = new QueryClient({
             reset()
             return
           }
-          const refreshToken = await storage.getString(REFRESH_TOKEN_STORAGE)
+          const refreshToken = store.getState()?.auth?.refreshToken
           if (refreshToken) {
             store?.dispatch(setRefreshLoading(true))
             refreshAccessToken(refreshToken)
@@ -68,9 +59,7 @@ export const queryClient = new QueryClient({
                 )
               })
           } else {
-            store?.dispatch(setLoggedIn(false))
-            store?.dispatch(setToken(null))
-            store?.dispatch(setRefreshToken(null))
+            await reset()
           }
           break
         }
@@ -83,11 +72,5 @@ export const queryClient = new QueryClient({
 export const reset = async () => {
   await storage.clear()
   queryClient.clear()
-  store?.dispatch(setForceSignin(true))
-  store?.dispatch(setRefreshLoading(false))
-  store?.dispatch(setLoggedIn(false))
-  store?.dispatch(setToken(null))
-  store?.dispatch(setUser(null))
-  store?.dispatch(setRefreshToken(null))
   store?.dispatch(onLogout())
 }

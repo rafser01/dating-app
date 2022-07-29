@@ -1,5 +1,5 @@
 import React from 'react'
-import { Platform } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 import { ProfileDetailsCardProps } from '.'
 import {
   ProfileDetailsCardContainer,
@@ -29,14 +29,7 @@ function ProfileDetailsCard({
   return (
     <ProfileDetailsCardContainer
       style={
-        Platform.OS === 'ios'
-          ? {
-              shadowColor: theme.colors.black,
-              shadowRadius: 2,
-              shadowOffset: { width: 0, height: 2 },
-              shadowOpacity: 0.16,
-            }
-          : { elevation: 8 }
+        Platform.OS === 'ios' ? styles.shadowStyle : styles.elevationStyle
       }>
       <ProfileDetailsContentContainer>
         {age && (
@@ -44,9 +37,9 @@ function ProfileDetailsCard({
             <ProfileDetailsIcon
               source={AgeIcon}
               resizeMode="cover"
-              style={{ width: 20, height: 20 }}
+              style={styles.profileDetailsIcon}
             />
-            <ProfileDetailsText style={{ marginLeft: 5, marginRight: 10 }}>
+            <ProfileDetailsText style={styles.profileAgeText}>
               {age}
             </ProfileDetailsText>
           </ProfileDetailsContent>
@@ -58,7 +51,7 @@ function ProfileDetailsCard({
             <ProfileDetailsIcon
               source={LocationIcon}
               resizeMode="contain"
-              style={{ marginLeft: 10, marginRight: 5, width: 18, height: 18 }}
+              style={styles.profileLocationIcon}
             />
             <ProfileDetailsText numberOfLines={1}>
               {location}
@@ -67,15 +60,15 @@ function ProfileDetailsCard({
         )}
       </ProfileDetailsContentContainer>
 
-      {company && occupation && <ProfileDetailsHorizontalDivider />}
+      {company && occupation ? <ProfileDetailsHorizontalDivider /> : null}
 
       <ProfileDetailsContentContainer>
-        {company && occupation && (
+        {company && occupation ? (
           <ProfileDetailsWorkContent>
             <ProfileDetailsIcon
               source={WorkIcon}
               resizeMode="contain"
-              style={{ marginRight: 10, width: 18, height: 18 }}
+              style={styles.workIconStyle}
             />
             {isMe ? (
               <ProfileDetailsText
@@ -89,7 +82,7 @@ function ProfileDetailsCard({
                 }>{`${occupation} at ${company}`}</ProfileDetailsWorkText>
             )}
           </ProfileDetailsWorkContent>
-        )}
+        ) : null}
       </ProfileDetailsContentContainer>
 
       {education && <ProfileDetailsHorizontalDivider />}
@@ -100,7 +93,7 @@ function ProfileDetailsCard({
             <ProfileDetailsIcon
               source={EducationIcon}
               resizeMode="contain"
-              style={{ marginLeft: -7, width: 28, height: 28, marginRight: 5 }}
+              style={styles.educationIconStyle}
             />
             {isMe ? (
               <ProfileDetailsText>{education}</ProfileDetailsText>
@@ -115,3 +108,23 @@ function ProfileDetailsCard({
 }
 
 export default ProfileDetailsCard
+
+const styles = StyleSheet.create({
+  shadowStyle: {
+    shadowColor: theme.colors.black,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.16,
+  },
+  elevationStyle: { elevation: 8 },
+  profileDetailsIcon: { width: 20, height: 20 },
+  profileLocationIcon: {
+    marginLeft: 10,
+    marginRight: 5,
+    width: 18,
+    height: 18,
+  },
+  profileAgeText: { marginLeft: 5, marginRight: 10 },
+  workIconStyle: { marginRight: 10, width: 18, height: 18 },
+  educationIconStyle: { marginLeft: -7, width: 28, height: 28, marginRight: 5 },
+})

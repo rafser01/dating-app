@@ -59,6 +59,8 @@ export const Content = styled.View`
 `
 export const HeaderButton = styled.TouchableOpacity`
   position: absolute;
+  top: 5px;
+  left: 20px;
 `
 export const IconButton = styled.Image`
   width: 20px;

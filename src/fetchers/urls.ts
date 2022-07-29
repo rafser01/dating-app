@@ -96,3 +96,5 @@ export const URL_CONVERSATIONS = url('/conversations')
 export const URL_SUBSCRIPTION_PACKAGE = url('/subscriptions/products')
 
 export const URL_SUBSCRIPTION_RECEIPT = url('/receipts')
+
+export const URL_MATCHES = url('/matches/:id')

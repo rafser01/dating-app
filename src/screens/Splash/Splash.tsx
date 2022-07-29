@@ -8,12 +8,16 @@ import { useQuery } from 'react-query'
 import { setLoggedIn, setUser } from '../../store/user'
 import { useIsFocused } from '@react-navigation/native'
 import { GatherAnimationLogo } from './GatherAnimationLogo'
+import useNotificationBadge from '../../hooks/use-notification-badge'
 
 export const Splash = () => {
   const isFocused = useIsFocused()
-  const { data: authUser, isLoading } = useQuery<TUser, Error>(['Me'], () =>
-    getMe()
-  )
+  const { updateBadge } = useNotificationBadge()
+  const {
+    data: authUser,
+    isLoading,
+    error,
+  } = useQuery<TUser, Error>(['Me'], () => getMe())
   LogBox.ignoreAllLogs() //Ignore all log notifications
 
   const dispatch = useDispatch()
@@ -26,6 +30,12 @@ export const Splash = () => {
       dispatch(setLoggedIn(true))
     }
   }, [isLoading])
+
+  useEffect(() => {
+    if (error) {
+      updateBadge(null)
+    }
+  }, [error])
 
   return (
     <MainContainer>

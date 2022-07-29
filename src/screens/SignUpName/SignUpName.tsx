@@ -2,7 +2,7 @@ import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
-
+import { StyleSheet } from 'react-native'
 import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import SignUpTemplate from '../../templates/SignUpTemplate'
@@ -69,7 +69,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
             onChangeText={(name: string) => {
               setName(name)
             }}
-            style={{ flex: 1, fontSize: IS_BIG_SCREEN ? 38 : 34 }}
+            style={styles.inputStyle}
             autoFocus
           />
         </SignUpPhoneNameContainer>
@@ -81,3 +81,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
 }
 
 export default SignUpNameScreen
+
+const styles = StyleSheet.create({
+  inputStyle: { flex: 1, fontSize: IS_BIG_SCREEN ? 38 : 34 },
+})

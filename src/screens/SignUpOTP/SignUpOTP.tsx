@@ -42,6 +42,7 @@ const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const queryClient = useQueryClient()
+
   const { showActionSheetWithOptions } = useActionSheet()
   const { updateBadge } = useNotificationBadge()
   const { phone, requestId } = route.params
@@ -252,19 +253,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           <Text color="primary">Didn&#39;t get a code?</Text>
         </TouchableOpacity>
       </SignUpTemplate>
-      <View
-        style={{
-          width: 8,
-          height: 8,
-          borderRadius: 8,
-          backgroundColor: theme.colors.black,
-          position: 'absolute',
-          marginTop:
-            Platform.OS === 'ios'
-              ? SCREEN_HEIGHT * 0.16
-              : SCREEN_HEIGHT * 0.135,
-          marginLeft: 20,
-        }}></View>
+      <View style={styles.view}></View>
     </>
   )
 }
@@ -283,6 +272,16 @@ const styles = StyleSheet.create({
   },
   inputCellHighLighted: {
     borderBottomColor: palette.primary,
+  },
+  view: {
+    width: 8,
+    height: 8,
+    borderRadius: 8,
+    backgroundColor: theme.colors.black,
+    position: 'absolute',
+    marginTop:
+      Platform.OS === 'ios' ? SCREEN_HEIGHT * 0.16 : SCREEN_HEIGHT * 0.135,
+    marginLeft: 20,
   },
 })
 

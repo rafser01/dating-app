@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import SendBird, { UserMessage } from 'sendbird'
-import AsyncStorage from '@react-native-async-storage/async-storage'
-import SendBirdSyncManager from 'sendbird-syncmanager'
+
 import { useQueryClient } from 'react-query'
 import { useMutation } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
@@ -11,42 +10,39 @@ import { pushNotificationNewMessage } from '../../fetchers/users'
 import { TPushNotificationNewMessageRequest } from '../../fetchers/users.types'
 import { TUser } from '../../fetchers/users.types'
 import { createGenericContext } from '../../utils/create-generic-context'
-import { SendBirdContextType, SendBirdProviderProps } from './sendbird.types'
+import {
+  SendBirdContextType,
+  SendbirdIncomingMessage,
+  SendBirdProviderProps,
+} from './sendbird.types'
 import { TConversationResponse } from '../../fetchers/conversations.types'
 import {
   AMPLITUDE_CONVERSATION,
   AMPLITUDE_INITIATE_NEW_CONVO,
   AMPLITUDE_SEND_MESSAGE,
 } from '../../constants/amplitude'
-import store from '../../store'
+
 import { sendbird } from '../../../App'
-import { getConversationsThunk } from '../../store/matches'
+import {
+  getConversationsThunk,
+  setMessages,
+  setSendBirdConnection,
+} from '../../store/matches'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG, SENTRY_LOG_SENDBIRD } from '../../constants/sentryLog'
+import store from '../../store'
 
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
 
-type TChannel = SendBird.GroupChannel
-type TMessage =
-  | SendBird.UserMessage
-  | SendBird.FileMessage
-  | SendBird.AdminMessage
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type TMessageCollection = any
-
-let numberOfConnection = 0
 const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   const queryClient = useQueryClient()
-
-  const [isConnected, setIsConnected] = useState<boolean>(false)
-  const [channels, setChannels] = useState<Record<string, TChannel>>({})
-  const [, setCollections] = useState<Record<string, TMessageCollection>>({})
-  const [messages, setMessages] = useState<Record<string, TMessage[]>>({})
 
   const [user, setUser] = useState<TUser | null>(
     store?.getState().auth.user || null
   )
+
+  // TODO: Rakin, set conversations are not using now. On next refactor or related task will cleanup this setter.
   const [conversations, setConversations] =
     useState<TConversationResponse | null>()
 
@@ -60,28 +56,10 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       console.warn('No sendbird')
       return
     }
-
-    SendBirdSyncManager.useReactNative(AsyncStorage)
-    SendBirdSyncManager.sendBird = sendbird
   }, [sendbird?.currentUser])
 
-  useEffect(() => {
-    if (!user?.id || !sendbird) {
-      return
-    }
-
-    if (
-      !isConnected &&
-      conversations?.sb_user_access_token &&
-      numberOfConnection == 0 &&
-      !sendbird.currentUser
-    ) {
-      initSendBird(sendbird)
-    }
-  }, [user?.id, conversations?.sb_user_access_token])
-
   const fetchMessagesByChannelUrl = async (channelUrl: string) => {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       try {
         if (!check(channelUrl)) {
           return false
@@ -89,17 +67,20 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         // messages
         sendbird.GroupChannel.getChannel(
           channelUrl,
-          async (openChannel, error) => {
+          async (groupChannel, error) => {
             if (error) {
               captureException(
                 error,
                 SENTRY_LOG_SENDBIRD.SENDBIRD_OPEN_CHANNEL_ERROR,
                 ''
               )
-              return
+              return reject(error)
             }
-            const listQuery = openChannel.createPreviousMessageListQuery()
-            listQuery.limit = 20
+
+            const listQuery = groupChannel.createPreviousMessageListQuery()
+            const messages = store?.getState().matches.messages
+            listQuery.limit =
+              (messages[channelUrl] && messages[channelUrl].length + 1) || 20
             listQuery.reverse = true
 
             await listQuery.load((listMessages, error) => {
@@ -109,12 +90,10 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                   SENTRY_LOG.SENDBIRD,
                   'Error during fetch messages'
                 )
+                return reject(error)
               } else {
-                setMessages((messages) => ({
-                  ...messages,
-                  [channelUrl]: listMessages,
-                }))
-                resolve(listMessages)
+                saveMessages(channelUrl, listMessages)
+                return resolve(listMessages)
               }
             })
           }
@@ -125,8 +104,22 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
           SENTRY_LOG.SENDBIRD,
           'error fetch message'
         )
+        return reject(error)
       }
     })
+  }
+
+  const saveMessages = (
+    channelUrl: string,
+    newMsgs: SendbirdIncomingMessage[]
+  ) => {
+    const messages = store?.getState().matches.messages
+    store?.dispatch(
+      setMessages({
+        ...messages,
+        [channelUrl]: newMsgs,
+      })
+    )
   }
   const sendMessageAnalytics = async (user: TUser) => {
     if (user.match_mode && user.location) {
@@ -143,50 +136,42 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       console.warn(`Couldn't fire analytics for send message`)
     }
   }
-  const initSendBird = async (sendbird: SendBird.SendBirdInstance) => {
-    if (
-      !user?.id ||
-      !conversations?.sb_user_access_token ||
-      numberOfConnection > 0
-    ) {
+  const initSendBird = async () => {
+    const conversations = store?.getState().matches.conversations
+    const token =
+      conversations?.sb_user_access_token ||
+      store?.getState().matches.conversations?.sb_user_access_token
+
+    if (!user?.id || !token) {
       return
     }
-    const options = new SendBirdSyncManager.Options()
-    options.messageCollectionCapacity = 2000
-    options.maxFailedMessageCountPerChannel = 5
 
     try {
-      await SendBirdSyncManager.setup(user.id, options)
       SendBird.setLogLevel(SendBird.LogLevel.NONE)
       const handler = new sendbird.ConnectionHandler()
-      handler.onReconnectStarted = () => {
-        SendBirdSyncManager.getInstance().pauseSync()
-      }
+
       handler.onReconnectSucceeded = () => {
-        SendBirdSyncManager.getInstance().resumeSync()
+        store?.dispatch(setSendBirdConnection(true))
+      }
+      handler.onReconnectFailed = () => {
+        store?.dispatch(setSendBirdConnection(false))
       }
       sendbird.addConnectionHandler(`${user.id}_handlerId`, handler)
-      sendbird.connect(
-        user.id,
-        conversations?.sb_user_access_token?.toString(),
-        async (user, error) => {
-          if (error) {
-            console.error('Sendbird connection error', error.message)
-            captureException(
-              error,
-              SENTRY_LOG.SENDBIRD,
-              'Sendbird connection error'
-            )
-            return
-          }
-          numberOfConnection++
-          if (user) {
-            setIsConnected(true)
-          }
+      sendbird.connect(user.id, token.toString(), async (user, error) => {
+        if (error) {
+          console.error('Sendbird connection error', error.message)
+          captureException(
+            error,
+            SENTRY_LOG.SENDBIRD,
+            'Sendbird connection error'
+          )
+          return
         }
-      )
+        if (user) {
+          store?.dispatch(setSendBirdConnection(true))
+        }
+      })
     } catch (error) {
-      console.error('Error during setup SendBirdSyncManager: ', error)
       captureException(
         error as Error,
         SENTRY_LOG.SENDBIRD,
@@ -258,7 +243,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                 (message) => {
                   return {
                     // eslint-disable-next-line
-                    senderId: (message as any)['_sender'].userId,
+                    senderId: (message as any)['_sender']?.userId,
                     // eslint-disable-next-line
                     message: (message as any)['message'],
                   }
@@ -305,11 +290,9 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       )
     })
   }
-  const clearSendbirdContext = () => {
-    setMessages({})
-    setCollections({})
-    setChannels({})
-    setIsConnected(false)
+  const clearMessagesFromRedux = () => {
+    store.dispatch(setMessages({}))
+    store?.dispatch(setSendBirdConnection(false))
   }
   const check = (channelUrl: string): boolean => {
     if (!channelUrl) {
@@ -320,29 +303,21 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       )
       return false
     }
-    if (!sendbird.currentUser) {
-      captureException(
-        new Error('Sendbird connection issue'),
-        SENTRY_LOG.SENDBIRD_FETCH_MESSAGES_ERROR,
-        ''
-      )
-      return false
-    }
     return true
   }
 
   return (
     <SendBirdContextProvider
       value={{
-        messages,
-        channels,
         markAsRead,
-        clearSendbirdContext,
+        clearMessagesFromRedux,
         setUser,
         setConversations,
         conversations,
         fetchMessagesByChannelUrl,
         sendMessageByChannel,
+        saveMessages,
+        initSendBird,
       }}>
       {children}
     </SendBirdContextProvider>

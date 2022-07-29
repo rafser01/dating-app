@@ -1,4 +1,4 @@
-import { View } from 'react-native'
+import { View, Image } from 'react-native'
 import { Title, Text } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import styled from 'styled-components/native'
@@ -51,4 +51,11 @@ export const LandingPolicy = styled(Text)<{ underline?: boolean }>`
   font-size: 12px;
   text-align: center;
   textDecorationLine: ${({ underline }) => (underline ? 'underline' : 'none')};
+`
+
+export const LandingImage = styled(Image)`
+  width: 90;
+  height: 90;
+  resize-mode: contain;
+  align-self: center;
 `

@@ -15,6 +15,7 @@ import {
   setReFreshTokenTry,
   setLoggedIn,
   setUser,
+  onLogout,
 } from '../store/user'
 
 export const createOTP = async (phone: string): Promise<TCreateOTPResponse> => {
@@ -56,10 +57,8 @@ export const refreshAccessToken = async (
     store?.dispatch(setLoggedIn(true))
     store?.dispatch(setRefreshToken(refresh_token))
   } else {
-    store?.dispatch(setLoggedIn(false))
-    store?.dispatch(setToken(null))
-    store?.dispatch(setRefreshToken(null))
     await storage.clear()
+    store?.dispatch(onLogout()) // logout because we have no tokens
   }
   return data
 }

@@ -5,14 +5,16 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   View,
-  Image,
   StatusBar,
   SafeAreaView,
+  StyleSheet,
 } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import ActionSheet from 'react-native-actionsheet'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
+import LinearGradient from 'react-native-linear-gradient'
+
 import { storage } from '../../utils/storage'
 import { calculateMilesAway } from '../../utils/miles-away'
 import { getUserRecommendations, updateUserProfile } from '../../fetchers/users'
@@ -30,7 +32,6 @@ import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
 import {
-  DiscoverContainer,
   DiscoverDislikeContainer,
   DiscoverEmptyContainer,
   DiscoverPreference,
@@ -39,6 +40,8 @@ import {
   ReportIcon,
   DiscoverLoader,
   UpgradeModalContainer,
+  DiscoverPreferenceContainer,
+  DiscoverImage,
 } from './Discover.styled'
 
 import DiscoverEmptyState from './components/DiscoverEmptyState'
@@ -65,7 +68,7 @@ import {
   setNumberOfLikesSentIncrementThunk,
   setUser,
 } from '../../store/user'
-import { getConversationsThunk, setChannelIds } from '../../store/matches'
+import { getConversationsThunk } from '../../store/matches'
 import { useSendbirdContext } from '../../contexts/senbird'
 import {
   AMPLITUDE_DISLIKE,
@@ -85,13 +88,16 @@ import { RefreshNotification } from './components/RefreshNotification'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
 import { AppEventsLogger } from 'react-native-fbsdk-next'
+import * as Sentry from '@sentry/react-native'
+import { useTheme } from 'styled-components'
+import { captureException } from '../../utils/sentry'
+import { SENTRY_LOG } from '../../constants/sentryLog'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   const { openEmailSettings, openLikes, setOpenLikes } = useRouteContext()
   const queryClient = useQueryClient()
-
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
   const [scrolled, setScrolled] = useState<boolean>(false)
@@ -105,19 +111,21 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [isSurveyVisible, setSurveyVisible] = useState<boolean>(false)
   const [isThankYou, setIsThankYou] = useState<boolean>(false)
   const [recommendations, setRecommendations] = useState<TUser[]>([])
-  const [currentCandidate, setCurrentCandidate] = useState<number>(0)
+  const [currentRecommendationIndex, setCurrentRecommendationIndex] =
+    useState<number>(0)
 
   const dispatch = useDispatch<AppDispatch>()
-  const { isRefreshTokenLoading, user, numberOfLikesSent, wasSurveySkipped } =
-    useSelector((state: RootState) => state.auth)
+  const {
+    isRefreshTokenLoading,
+    user,
+    numberOfLikesSent,
+    wasSurveySkipped,
+    token,
+  } = useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
-
-  const {
-    channels,
-    setUser: setUserInSendBird,
-    setConversations,
-  } = useSendbirdContext()
+  const theme = useTheme()
+  const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
 
   const getOutOfLikes = async () => {
     const isOutOfLikes = await storage.getObject<boolean>(IS_OUT_OF_LIKES)
@@ -130,10 +138,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     // init data after refresh token
     setUserInSendBird(user)
     dispatch(setUser(user))
-    if (channels) {
-      const channelIds = Object.keys(channels)
-      dispatch(setChannelIds(channelIds))
-    }
   }, [user])
 
   useEffect(() => {
@@ -166,18 +170,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
-  //animations
   const [index, setIndex] = useState(0)
   const [isLike, setIsLike] = useState<boolean>(false)
   const [isOutOfLikes, setOutOfLikes] = useState(false)
 
+  //animations
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const topRef = useRef<any>(null)
   const firstValue = useRef(new Animated.Value(0)).current
   const secondValue = useRef(new Animated.Value(0)).current
   const thirdValue = useRef(new Animated.Value(0)).current
 
-  const animatedNextProfile = async () => {
+  const animateNextRecommendation = async () => {
     setIndex(index === 1 ? 0 : 1)
     Animated.sequence([
       Animated.timing(firstValue, {
@@ -220,17 +224,23 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     ['UserRecommendations'],
     () => getUserRecommendations(),
     {
-      onSuccess: (userRecommendationsData: TUser[]) => {
-        setCurrentCandidate(0)
-        if (userRecommendationsData) {
-          setRecommendations(userRecommendationsData)
+      enabled: !!token,
+      onSuccess: (recommendations: TUser[]) => {
+        setCurrentRecommendationIndex(0)
+        if (recommendations) {
+          setRecommendations(recommendations)
         }
+      },
+      onError: (err) => {
+        console.error('Error refetching recommendations: ' + err)
       },
     }
   )
 
   const recommendedUser =
-    recommendations?.length > 0 ? recommendations[currentCandidate] : null
+    recommendations?.length > 0
+      ? recommendations[currentRecommendationIndex]
+      : null
 
   /**
    * Sends analytics to Amplitude and FB
@@ -269,26 +279,30 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
+  const advanceToNextRecommendation = async () => {
+    await animateNextRecommendation()
+
+    // Necessary to ensure existing recommendation goes away
+    // and new recommendation appears
+    setTimeout(async () => {
+      if (currentRecommendationIndex + 1 >= recommendations.length) {
+        await refetchUserRecommendations()
+      }
+      setCurrentRecommendationIndex(currentRecommendationIndex + 1)
+    }, 1000)
+  }
+
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk())
-        if (recommendedUser) {
-          //TODO: Note for cleanup
-          dispatch(getUserThunk())
-          dispatch(getConversationsThunk())
-          if (user) await sendGradeAnalytics(user, recommendedUser, response)
 
-          if (currentCandidate + 1 < recommendations.length) {
-            await animatedNextProfile()
-            setTimeout(async () => {
-              setCurrentCandidate(currentCandidate + 1)
-              topRef.current?.scrollTo({ y: 0, animated: false })
-            }, 1000)
-          } else {
-            refetchUserRecommendations()
-          }
+        if (recommendedUser) {
+          if (user) await sendGradeAnalytics(user, recommendedUser, response)
+          setTimeout(async () => {
+            topRef.current?.scrollTo({ y: 0, animated: false })
+          }, 1000)
 
           if (response.matched_user) {
             await queryClient.invalidateQueries(['Matches'])
@@ -302,11 +316,21 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: async (err: any) => {
-        if (err.response.data?.msg === 'Out of likes') {
+        if (err?.response?.data?.msg === 'Out of likes') {
           await storage.setObject(IS_OUT_OF_LIKES, true)
           setOutOfLikes(true)
+        } else {
+          captureException(
+            err?.response?.data?.msg
+              ? new Error(err?.response?.data?.msg)
+              : new Error(JSON.stringify(err?.response?.data)),
+            SENTRY_LOG.UPSERT_GRADE_API_ERROR,
+            ''
+          )
         }
+        await refetchUserRecommendations()
       },
+      onMutate: () => advanceToNextRecommendation(),
     }
   )
 
@@ -367,12 +391,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const handleDislike = async () => {
     if (!recommendedUser) {
-      return
+      console.error('No recommended user to dislike!')
+      Sentry.captureException(new Error('No recommended user to dislike'))
+      await advanceToNextRecommendation()
+    } else {
+      await mutateUpsertGrade({
+        recipient_user_id: recommendedUser.id,
+        liked: false,
+      })
     }
-    await mutateUpsertGrade({
-      recipient_user_id: recommendedUser.id,
-      liked: false,
-    })
   }
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -506,8 +533,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     </View>
   )
 
+  const { white, gradientGray1, gradientGray2, gradientGray3 } = theme.colors
   return (
-    <DiscoverContainer>
+    <LinearGradient
+      style={styles.container}
+      colors={[white, gradientGray1, gradientGray2, gradientGray3]}
+      locations={[0.2, 0.4, 0.5, 1]}>
       <MyStatusBar
         height={isNotificationVisible() ? StatusBar.currentHeight : 0}
         backgroundColor={
@@ -528,14 +559,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           scrolled={scrolled}
           name={recommendedUser?.first_name}
           renderIcon={
-            <View style={{ flexDirection: 'row' }}>
+            <DiscoverPreferenceContainer>
               <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
                 <DiscoverPreferenceIcon source={PreferenceIcon} />
               </DiscoverPreference>
               <DiscoverPreference onPress={showActionSheet}>
                 <ReportIcon source={DotIcon} />
               </DiscoverPreference>
-            </View>
+            </DiscoverPreferenceContainer>
           }
         />
       )}
@@ -630,65 +661,42 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 />
               </Animated.View>
               <Animated.View
-                style={{
-                  width: SCREEN_WIDTH,
-                  height: 250,
-                  alignSelf: 'center',
-                  justifyContent: 'flex-start',
-                  alignItems: 'center',
-                  zIndex: secondValue.interpolate({
-                    inputRange: [0, 0.5, 1],
-                    outputRange: [0, 0, 10],
-                  }),
-                  opacity: secondValue.interpolate({
-                    inputRange: [0, 0.5, 1],
-                    outputRange: [0, 0.5, 1],
-                  }),
-                  position: 'absolute',
-                  backgroundColor: theme.colors.white,
-                }}>
-                <Animated.View
-                  style={{
-                    height: 100,
-                    width: 100,
-                    borderRadius: 50,
-                    justifyContent: 'center',
-                    marginTop: SCREEN_WIDTH * 0.2,
-                    opacity: thirdValue.interpolate({
+                style={[
+                  styles.animatedContainer,
+                  {
+                    zIndex: secondValue.interpolate({
+                      inputRange: [0, 0.5, 1],
+                      outputRange: [0, 0, 10],
+                    }),
+                    opacity: secondValue.interpolate({
                       inputRange: [0, 0.5, 1],
                       outputRange: [0, 0.5, 1],
                     }),
-                    transform: [
-                      {
-                        scale: thirdValue.interpolate({
-                          inputRange: [0, 0.5, 1],
-                          outputRange: [0, 1, 2],
-                        }),
-                      },
-                    ],
-                  }}>
+                  },
+                ]}>
+                <Animated.View
+                  style={[
+                    styles.innerAnimatedContainer,
+                    {
+                      opacity: thirdValue.interpolate({
+                        inputRange: [0, 0.5, 1],
+                        outputRange: [0, 0.5, 1],
+                      }),
+                      transform: [
+                        {
+                          scale: thirdValue.interpolate({
+                            inputRange: [0, 0.5, 1],
+                            outputRange: [0, 1, 2],
+                          }),
+                        },
+                      ],
+                    },
+                  ]}>
                   {!isLike && (
-                    <Image
-                      source={DislikeIcon}
-                      style={{
-                        height: 50,
-                        width: 50,
-                        borderRadius: 50,
-                        alignSelf: 'center',
-                      }}
-                      resizeMode="contain"
-                    />
+                    <DiscoverImage source={DislikeIcon} resizeMode="contain" />
                   )}
                   {isLike && (
-                    <Image
-                      source={HeartIcon}
-                      style={{
-                        height: 50,
-                        width: 50,
-                        alignSelf: 'center',
-                      }}
-                      resizeMode="contain"
-                    />
+                    <DiscoverImage source={HeartIcon} resizeMode="contain" />
                   )}
                 </Animated.View>
               </Animated.View>
@@ -724,11 +732,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         </Animated.View>
       )}
 
-      <PreferenceModal
-        visible={showPreferenceModal}
-        onRequestClose={() => setShowPreferenceModal(false)}
-        userRecommendation={recommendedUser}
-      />
+      {showPreferenceModal && (
+        <PreferenceModal
+          visible={showPreferenceModal}
+          onRequestClose={() => setShowPreferenceModal(false)}
+          userRecommendation={recommendedUser}
+        />
+      )}
 
       <ActionSheet
         ref={actionSheet}
@@ -742,12 +752,34 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           }
         }}
       />
-      <Subscription
-        close={() => setIsSubscriptionVisible(false)}
-        isSubscriptionVisible={isSubscriptionVisible}
-      />
-    </DiscoverContainer>
+      {isSubscriptionVisible && (
+        <Subscription
+          close={() => setIsSubscriptionVisible(false)}
+          isSubscriptionVisible={isSubscriptionVisible}
+        />
+      )}
+    </LinearGradient>
   )
 }
 
 export default DiscoverScreen
+
+const styles = StyleSheet.create({
+  animatedContainer: {
+    width: SCREEN_WIDTH,
+    height: 250,
+    alignSelf: 'center',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    position: 'absolute',
+    backgroundColor: theme.colors.white,
+  },
+  innerAnimatedContainer: {
+    height: 100,
+    width: 100,
+    borderRadius: 50,
+    justifyContent: 'center',
+    marginTop: SCREEN_WIDTH * 0.2,
+  },
+  container: { flex: 1 },
+})

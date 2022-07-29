@@ -19,7 +19,6 @@ import {
   IconRightButton,
   styles,
 } from './WorkEducation.styled'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import RightIcon from '../../assets/icons/right-icon.png'
 import PickerItem from '../PickerItem'
 import { AppDispatch, RootState } from '../../store'
@@ -94,12 +93,7 @@ const EducationModal = () => {
 
   return (
     <WorkEducationContainer valid={isValid} onPress={showActionSheet}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}>
+      <View style={styles.rowCenter}>
         <WorkEducationContainerText valid={isValid}>
           {(institution && gradYear && `${institution} ${gradYear}`) ||
             'Add education'}
@@ -132,7 +126,7 @@ const EducationModal = () => {
         onRequestClose={onRequestClose}
         animationType="slide">
         <Margin mt={`${top}px`} />
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View style={styles.rowSpaceBetween}>
           <TouchableOpacity onPress={onRequestClose}>
             <IconButton
               icon="arrow-left"
@@ -141,87 +135,53 @@ const EducationModal = () => {
               onPress={onRequestClose}
             />
           </TouchableOpacity>
-          <Text
-            style={{
-              color: theme.colors.black,
-              fontWeight: 'bold',
-              fontSize: 16,
-              alignSelf: 'center',
-            }}>
-            Add education
-          </Text>
+          <Text style={styles.addEducation}>Add education</Text>
           <Pressable
             onPress={updateEducation}
             disabled={!institution || !gradYear}
-            style={{
-              height: 40,
-              width: 60,
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: 10,
-            }}>
+            style={styles.addContainer}>
             <Text
-              style={{
-                color:
-                  !institution || !gradYear
-                    ? theme.colors.disabled
-                    : theme.colors.black,
-                fontWeight: 'bold',
-                fontSize: 16,
-              }}>
+              style={[
+                {
+                  color:
+                    !institution || !gradYear
+                      ? theme.colors.disabled
+                      : theme.colors.black,
+                },
+                styles.addText,
+              ]}>
               Add
             </Text>
           </Pressable>
         </View>
-        <View
-          style={{
-            flex: 1,
-            backgroundColor: theme.colors.white4,
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}>
+        <View style={styles.educationGroupContainer}>
           <View>
             <View style={styles.educationGroup}>
               <TextInput
                 placeholder="Institution"
+                placeholderTextColor={theme.colors.grey3}
                 value={institution}
                 onChangeText={setInstitution}
-                style={{
-                  fontSize: 16,
-                  color: theme.colors.black,
-                }}
+                style={styles.textInputStyle}
               />
             </View>
             <Pressable
               onPress={onShowPicker}
-              style={{
-                height: 40,
-                width: SCREEN_WIDTH * 0.9,
-                marginHorizontal: SCREEN_WIDTH * 0.05,
-                backgroundColor: theme.colors.white,
-                paddingVertical: 10,
-                paddingHorizontal: 20,
-                borderRadius: 20,
-              }}>
+              style={styles.gradYearContainerStyle}>
               <Text
-                style={{
-                  color: !gradYear ? theme.colors.disabled : theme.colors.black,
-                  fontSize: 16,
-                }}>
+                style={[
+                  {
+                    color: !gradYear ? theme.colors.grey3 : theme.colors.black,
+                  },
+                  styles.gradYearText,
+                ]}>
                 {gradYear || 'Graduation year'}
               </Text>
             </Pressable>
           </View>
 
           {showPicker && (
-            <View
-              style={{
-                backgroundColor: theme.colors.white,
-                width: SCREEN_WIDTH,
-                height: SCREEN_HEIGHT * 0.3,
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}>
+            <View style={styles.pickerContainer}>
               <PickerItem gradYear={gradYear} setGradYear={setGradYear} />
             </View>
           )}

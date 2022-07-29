@@ -126,3 +126,7 @@ export const ProfileAnswersButtonContainer = styled(View)`
 export const ProfileAnswersButton = styled(IconButton)`
   background: ${({ theme }) => theme.colors.primary};
 `
+
+export const ProfileAnswersQuote = styled(Text)`
+  margin-left: 5px;
+`

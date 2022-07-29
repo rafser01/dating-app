@@ -13,6 +13,7 @@ import { useAuthContext } from '../../contexts/auth'
 import { Divider } from 'react-native-paper'
 import { AccountModalProps } from './AccountModal.props'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
+import { setConversations as setConversationsAtStore } from '../../store/matches'
 import {
   AccountModalContainer,
   AccountModalContent,
@@ -62,7 +63,7 @@ const AccountModal = ({
   const navigation = useNavigation()
   const { setCurrentUserRoute } = useRouteContext()
   const { logout } = useAuthContext()
-  const { clearSendbirdContext, setUser, setConversations } =
+  const { clearMessagesFromRedux, setUser, setConversations } =
     useSendbirdContext()
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
   const [showLoader, setShowLoader] = useState<boolean>(false)
@@ -129,17 +130,14 @@ const AccountModal = ({
 
   const logoutHandler = async () => {
     setShowLoader(!showLoader)
-    clearSendbirdContext()
+    clearMessagesFromRedux()
     logout()
     setCurrentUserRoute(null)
     queryClient.clear()
     setShowLoader(!showLoader)
+    dispatch(setConversationsAtStore([]))
     dispatch(setNumberOfLikesSentIncrementThunk(0))
     await storage.clear()
-    navigation.navigate(
-      'AUTH_NAVIGATOR' as never,
-      { screen: 'LANDING_SCREEN' } as never
-    )
   }
 
   useOnceCall(async () => {
@@ -187,7 +185,7 @@ const AccountModal = ({
               <AccountModalTitle>Account</AccountModalTitle>
               <AccountModalCloseIcon onPress={onRequestClose} />
             </AccountModalHeader>
-            <AccountModalBody style={{ justifyContent: 'center' }}>
+            <AccountModalBody>
               <AccountModalSubHeader>{`Phone ${
                 user?.email ? '& Email' : ''
               }`}</AccountModalSubHeader>
@@ -210,7 +208,7 @@ const AccountModal = ({
                 Notifications
               </AccountModalSubHeader>
               <Divider />
-              <List.Section style={{ marginLeft: -5 }}>
+              <List.Section style={styles.marginLeft}>
                 <List.Accordion
                   title="Push Notifications"
                   expanded={expandedPush}
@@ -226,7 +224,7 @@ const AccountModal = ({
                             : '#B4B4B4'
                         }
                         trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                        style={{ marginRight: 20 }}
+                        style={styles.marginRight}
                         onValueChange={async (value: boolean) => {
                           await mutateUpdateUserProfile({
                             push_enabled_new_messages: value,
@@ -245,7 +243,7 @@ const AccountModal = ({
                           enablePushNewMatch ? theme.colors.primary : '#B4B4B4'
                         }
                         trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                        style={{ marginRight: 20 }}
+                        style={styles.marginRight}
                         onValueChange={async (value: boolean) => {
                           await mutateUpdateUserProfile({
                             push_enabled_new_matches: value,
@@ -264,7 +262,7 @@ const AccountModal = ({
                           enablePushNewLike ? theme.colors.primary : '#B4B4B4'
                         }
                         trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                        style={{ marginRight: 20 }}
+                        style={styles.marginRight}
                         onValueChange={async (value: boolean) => {
                           await mutateUpdateUserProfile({
                             push_enabled_new_likes: value,
@@ -285,7 +283,7 @@ const AccountModal = ({
                             : '#B4B4B4'
                         }
                         trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                        style={{ marginRight: 20 }}
+                        style={styles.marginRight}
                         onValueChange={async (value: boolean) => {
                           mutateUpdateUserProfile({
                             push_enabled_likes_refresh: value,
@@ -314,7 +312,7 @@ const AccountModal = ({
                               : '#B4B4B4'
                           }
                           trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                          style={{ marginRight: 20 }}
+                          style={styles.marginRight}
                           onValueChange={async (value: boolean) => {
                             await mutateUpdateUserProfile({
                               email_enabled_new_messages: value,
@@ -335,7 +333,7 @@ const AccountModal = ({
                               : '#B4B4B4'
                           }
                           trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                          style={{ marginRight: 20 }}
+                          style={styles.marginRight}
                           onValueChange={async (value: boolean) => {
                             await mutateUpdateUserProfile({
                               email_enabled_new_matches: value,
@@ -356,7 +354,7 @@ const AccountModal = ({
                               : '#B4B4B4'
                           }
                           trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                          style={{ marginRight: 20 }}
+                          style={styles.marginRight}
                           onValueChange={async (value: boolean) => {
                             await mutateUpdateUserProfile({
                               email_enabled_new_likes: value,
@@ -377,7 +375,7 @@ const AccountModal = ({
                               : '#B4B4B4'
                           }
                           trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                          style={{ marginRight: 20 }}
+                          style={styles.marginRight}
                           onValueChange={async (value: boolean) => {
                             mutateUpdateUserProfile({
                               email_enabled_likes_refresh: value,
@@ -426,7 +424,7 @@ const AccountModal = ({
                     />
                   </View>
 
-                  <Divider style={{ marginTop: 10 }} />
+                  <Divider style={styles.marginTop} />
                 </TouchableOpacity>
               ) : (
                 <RestorePurchase />

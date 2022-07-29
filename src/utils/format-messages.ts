@@ -15,8 +15,8 @@ function formatMessages(
       text: chat.message,
       createdAt: chat.createdAt,
       user: {
-        _id: chat.sender?.userId,
-        name: chat.sender?.nickname,
+        _id: chat?._sender?.userId,
+        name: chat?._sender?.nickname,
       },
     }))
     return formattedMsgs

@@ -17,11 +17,7 @@ import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { useRouteContext } from '../contexts/route'
 import { AppDispatch, RootState } from '../store'
 import { registerForPushNotificationsAsync } from '../utils/push-notifications'
-import {
-  getConversationsThunk,
-  setChannelIds,
-  setLoader,
-} from '../store/matches'
+import { getConversationsThunk, setLoader } from '../store/matches'
 import { useSendbirdContext } from '../contexts/senbird'
 import { getUserInterested } from '../fetchers/users'
 import { captureException } from '../utils/sentry'
@@ -76,20 +72,16 @@ const RootStack = () => {
     }, 2000)
   }
   const {
-    channels,
     setUser: setContextUser, // TODO: ALI-> If we move the user state to redux for good then we dont even need this.
-    setConversations,
+
+    initSendBird,
   } = useSendbirdContext()
 
   useEffect(() => {
-    if (channels) {
-      const channelIds = Object.keys(channels)
-      dispatch(setChannelIds(channelIds))
+    if (user && conversations?.sb_user_access_token) {
+      initSendBird()
     }
-    if (conversations) {
-      setConversations(conversations)
-    }
-  }, [channels, conversations?.sb_app_id, conversations?.data])
+  }, [conversations?.sb_user_access_token])
 
   useEffect(() => {
     if (!user) return

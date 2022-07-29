@@ -3,8 +3,8 @@ import { useState } from 'react'
 
 import { ProfileAnswersProps } from './ProfileAnswers.props'
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
-import Text from '../../components/Text'
 import ProfileAnswer from './ProfileAnswer'
+import { ProfileAnswersQuote } from './ProfileAnswers.styled'
 
 const emptyUserQuote = (orderIndex: number): TProfileAnswersQuote => ({
   order_index: orderIndex,
@@ -80,11 +80,7 @@ const ProfileAnswers = ({
           />
         ))}
       {showRequired && (
-        <Text
-          color="paragraph"
-          style={{
-            marginLeft: 5,
-          }}>{`${quotesQuantity} required`}</Text>
+        <ProfileAnswersQuote color="paragraph">{`${quotesQuantity} required`}</ProfileAnswersQuote>
       )}
     </>
   )

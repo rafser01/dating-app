@@ -1,5 +1,5 @@
 import React from 'react'
-import { Modal } from 'react-native'
+import { Modal, StyleSheet } from 'react-native'
 import { FlatList } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { IconButton } from 'react-native-paper'
@@ -37,7 +37,7 @@ const ProfilePromptsModal = ({ visible, onClose, onSuccess }: Props) => {
               <Text align="center" size={20} weight="bold">
                 Select a Prompt
               </Text>
-              <ProfileAnswersModalHeaderButton style={{ right: 10, top: 0 }}>
+              <ProfileAnswersModalHeaderButton style={styles.closeIconStyle}>
                 <IconButton icon="close-thick" size={18} onPress={onClose} />
               </ProfileAnswersModalHeaderButton>
               <Divider mt="15px" />
@@ -57,3 +57,7 @@ const ProfilePromptsModal = ({ visible, onClose, onSuccess }: Props) => {
 }
 
 export default ProfilePromptsModal
+
+const styles = StyleSheet.create({
+  closeIconStyle: { right: 10, top: 0 },
+})
