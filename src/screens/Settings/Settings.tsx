@@ -214,12 +214,14 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             setShowHelpModal(false)
           }}
         />
-        <PreferenceModal
-          visible={showPreferencesModal}
-          onRequestClose={() => {
-            setShowPreferencesModal(false)
-          }}
-        />
+        {showPreferencesModal && (
+          <PreferenceModal
+            visible={showPreferencesModal}
+            onRequestClose={() => {
+              setShowPreferencesModal(false)
+            }}
+          />
+        )}
         {isSubscriptionVisible && (
           <Subscription
             close={() => setIsSubscriptionVisible(false)}

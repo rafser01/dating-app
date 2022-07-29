@@ -31,5 +31,5 @@ export const SignUpBirthdayCantChangeText = styled(Text)`
   font-size: 18px;
   align-self: center;
   color: ${theme.colors.grey4};
-  margin--top: 10px;
+  margin-top: 10px;
 `

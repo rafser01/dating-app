@@ -98,7 +98,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const actionSheet: any = useRef()
   const { openEmailSettings, openLikes, setOpenLikes } = useRouteContext()
   const queryClient = useQueryClient()
-
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
   const [scrolled, setScrolled] = useState<boolean>(false)
@@ -116,8 +115,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     useState<number>(0)
 
   const dispatch = useDispatch<AppDispatch>()
-  const { isRefreshTokenLoading, user, numberOfLikesSent, wasSurveySkipped } =
-    useSelector((state: RootState) => state.auth)
+  const {
+    isRefreshTokenLoading,
+    user,
+    numberOfLikesSent,
+    wasSurveySkipped,
+    token,
+  } = useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
   const theme = useTheme()
@@ -220,6 +224,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     ['UserRecommendations'],
     () => getUserRecommendations(),
     {
+      enabled: !!token,
       onSuccess: (recommendations: TUser[]) => {
         setCurrentRecommendationIndex(0)
         if (recommendations) {
@@ -727,11 +732,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         </Animated.View>
       )}
 
-      <PreferenceModal
-        visible={showPreferenceModal}
-        onRequestClose={() => setShowPreferenceModal(false)}
-        userRecommendation={recommendedUser}
-      />
+      {showPreferenceModal && (
+        <PreferenceModal
+          visible={showPreferenceModal}
+          onRequestClose={() => setShowPreferenceModal(false)}
+          userRecommendation={recommendedUser}
+        />
+      )}
 
       <ActionSheet
         ref={actionSheet}
@@ -745,10 +752,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           }
         }}
       />
-      <Subscription
-        close={() => setIsSubscriptionVisible(false)}
-        isSubscriptionVisible={isSubscriptionVisible}
-      />
+      {isSubscriptionVisible && (
+        <Subscription
+          close={() => setIsSubscriptionVisible(false)}
+          isSubscriptionVisible={isSubscriptionVisible}
+        />
+      )}
     </LinearGradient>
   )
 }

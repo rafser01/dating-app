@@ -138,10 +138,6 @@ const AccountModal = ({
     dispatch(setConversationsAtStore([]))
     dispatch(setNumberOfLikesSentIncrementThunk(0))
     await storage.clear()
-    navigation.navigate(
-      'AUTH_NAVIGATOR' as never,
-      { screen: 'LANDING_SCREEN' } as never
-    )
   }
 
   useOnceCall(async () => {

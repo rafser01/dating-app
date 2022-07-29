@@ -65,8 +65,19 @@ const UserSlice = createSlice({
     setForceSignin: (state, { payload }) => {
       state.isForceSignIn = payload
     },
-    onLogout: () => {
-      initialState
+    // TODO:ALI-> There is a better way to set the reducer to initialState , but directly returning initialState is not working so i did it manually for all state.
+    // Have to come back to it and clean up later
+    onLogout: (state) => {
+      state.isLoggedIn = false
+      state.token = null
+      state.refreshToken = null
+      state.user = null
+      state.isRefreshTokenLoading = false
+      state.isUserFetchLoading = false
+      state.numberOfLikesSent = 0
+      state.wasSurveySkipped = false
+      state.refreshTokenTry = 0
+      state.isForceSignIn = false
     },
   },
   name: 'authSlice',
