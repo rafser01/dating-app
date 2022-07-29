@@ -23,6 +23,7 @@ const useNotificationBadge = () => {
     try {
       countersData = await getCounters()
     } catch (error) {
+      await Notifications.setBadgeCountAsync(0)
       captureException(error as Error, SENTRY_LOG.GET_COUNTERS_API_ERROR, '')
     }
     if (!countersData) return
@@ -31,6 +32,8 @@ const useNotificationBadge = () => {
     const total = likes + matches
     if (total > 0) {
       await Notifications.setBadgeCountAsync(total)
+    } else {
+      await Notifications.setBadgeCountAsync(0)
     }
     if (queryClient) {
       await queryClient.invalidateQueries('Counters')
