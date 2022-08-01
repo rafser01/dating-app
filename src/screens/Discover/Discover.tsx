@@ -225,14 +225,17 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     () => getUserRecommendations(),
     {
       enabled: !!token,
-      onSuccess: (recommendations: TUser[]) => {
+      onSuccess: async (recommendations: TUser[]) => {
+        firstValue.setValue(0)
+        secondValue.setValue(0)
+        thirdValue.setValue(0)
         setCurrentRecommendationIndex(0)
         if (recommendations) {
           setRecommendations(recommendations)
         }
       },
       onError: (err) => {
-        console.error('Error refetching recommendations: ' + err)
+        captureException(err as Error, SENTRY_LOG.RECOMMENDATION_API_ERROR, '')
       },
     }
   )
@@ -393,7 +396,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     if (!recommendedUser) {
       console.error('No recommended user to dislike!')
       Sentry.captureException(new Error('No recommended user to dislike'))
-      await advanceToNextRecommendation()
+      await animateNextRecommendation()
     } else {
       await mutateUpsertGrade({
         recipient_user_id: recommendedUser.id,
