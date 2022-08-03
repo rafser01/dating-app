@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import {
+  createNavigationContainerRef,
   NavigationContainer,
-  NavigationContainerRef,
-  useNavigation,
 } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import * as Linking from 'expo-linking'
@@ -17,17 +16,18 @@ import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { useRouteContext } from '../contexts/route'
 import { AppDispatch, RootState } from '../store'
 import { registerForPushNotificationsAsync } from '../utils/push-notifications'
-import { getConversationsThunk, setLoader } from '../store/matches'
+import { getConversationsThunk } from '../store/matches'
 import { useSendbirdContext } from '../contexts/senbird'
-import { getUserInterested } from '../fetchers/users'
-import { captureException } from '../utils/sentry'
-import { SENTRY_LOG } from '../constants/sentryLog'
 import Splash from '../screens/Splash'
-import { SPLASH_TIMEOUT } from '../constants/appConstants'
 import { theme } from '../theme'
 import { BACKGROUND_NOTIFICATION_TASK } from '../constants'
 import useNotificationBadge from '../hooks/use-notification-badge'
+import { responseHandler } from '../service'
+import { sendbird } from '../../App'
+import { linkingConfig } from './utils/Linking.navigation'
+import { NotificationResponse } from 'expo-notifications'
 
+export const navigationRef = createNavigationContainerRef()
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
   PRIMARY_NAVIGATOR: undefined
@@ -35,120 +35,51 @@ export type RootParamList = {
   Splash: undefined
 }
 
-// Create stack navigator
 const Stack = createStackNavigator<RootParamList>()
+type Props = {
+  isReady: boolean
+}
 
-const RootStack = () => {
+const RootStack = ({ isReady }: Props) => {
   const { user, setPushToken } = useAuthContext()
   const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
   const { updateBadge } = useNotificationBadge()
-
-  const { navigate } = useNavigation()
   const dispatch = useDispatch<AppDispatch>()
-  const {
-    isLoggedIn,
-    user: reduxUser,
-    token,
-  } = useSelector((state: RootState) => state.auth)
-  const { conversations } = useSelector((state: RootState) => state.matches)
+  const { user: reduxUser, token } = useSelector(
+    (state: RootState) => state.auth
+  )
+
   const notificationListener = useRef<unknown>()
-  const responseListener = useRef<unknown>()
   const queryClient = useQueryClient()
-  const [notification, setNotification] = useState()
-  const [isSplashLoading, setIsSplashLoading] = useState(true)
 
-  useEffect(() => {
-    prefetch()
-  }, [notification])
-
-  const prefetch = async () => {
-    dispatch(setLoader(true))
-    await queryClient.invalidateQueries('Counters')
-    await queryClient.prefetchQuery(['UserInterested'], () =>
-      getUserInterested()
-    )
-    setTimeout(() => {
-      dispatch(setLoader(false))
-    }, 2000)
-  }
   const {
     setUser: setContextUser, // TODO: ALI-> If we move the user state to redux for good then we dont even need this.
-
-    initSendBird,
   } = useSendbirdContext()
 
   useEffect(() => {
-    if (user && conversations?.sb_user_access_token) {
-      initSendBird()
-    }
-  }, [conversations?.sb_user_access_token])
-
-  useEffect(() => {
     if (!user) return
-    // TODO: ALI-> Make useSendbirdContext use auth/user from redux instead of Auth Context
     setContextUser(user)
   }, [user])
 
-  // TODO:(ALI) Need to test addNotificationResponseReceivedListener works or not after navigation refactor. Maybe needs move listener inside Primary Nav
   useEffect(() => {
     const init = async () => {
       const token = await registerForPushNotificationsAsync()
       if (token) setPushToken(token)
-      // This listener is fired whenever a notification is received while the app is foregrounded
+
       notificationListener.current =
         Notifications.addNotificationReceivedListener(async () => {
           dispatch(getConversationsThunk())
           await updateBadge(queryClient)
         })
-
-      // This listener is fired whenever a user taps on or interacts with a notification (works when app is foregrounded, backgrounded, or killed)
-      responseListener.current =
-        Notifications.addNotificationResponseReceivedListener(
-          async (event: Notifications.NotificationResponse) => {
-            setNotification(event?.notification as never)
-            dispatch(getConversationsThunk())
-            await updateBadge(queryClient)
-            try {
-              if (event?.notification?.request?.content?.body) {
-                const message: string =
-                  event?.notification?.request?.content?.body
-                switch (true) {
-                  case message?.includes('just liked you'):
-                    navigate(
-                      'PRIMARY_NAVIGATOR' as never,
-                      { screen: 'LIKES_NAVIGATOR' } as never
-                    )
-                    return
-                  case message.includes('a new match') ||
-                    message?.includes('a new message'):
-                    navigate(
-                      'PRIMARY_NAVIGATOR' as never,
-                      { screen: 'MATCHES_NAVIGATOR' } as never
-                    )
-                    return
-                }
-              }
-            } catch (error: unknown) {
-              captureException(
-                error ||
-                  new Error('addNotificationResponseReceivedListener -> catch'),
-                SENTRY_LOG.NOTIFICATION_ERROR,
-                ''
-              )
-            }
-          }
-        )
     }
 
     init()
     return () => {
       Notifications.removeNotificationSubscription(notificationListener.current)
-      Notifications.removeNotificationSubscription(responseListener.current)
     }
   }, [])
 
   useEffect(() => {
-    // TODO: ALI-> Why is dep isLoggedIn used ?
     const handleUrl = async () => {
       const url = await Linking.getInitialURL()
       if (url?.includes('/email/unsubscribe')) {
@@ -167,16 +98,6 @@ const RootStack = () => {
     init()
     return () => {
       Linking.removeEventListener('url', handleUrl)
-    }
-  }, [isLoggedIn])
-
-  useEffect(() => {
-    const unsubscribe = setTimeout(async () => {
-      setIsSplashLoading(false)
-    }, SPLASH_TIMEOUT)
-
-    return () => {
-      unsubscribe && clearTimeout(unsubscribe)
     }
   }, [])
 
@@ -200,7 +121,7 @@ const RootStack = () => {
         cardStyle: styles.cardStyle,
         headerShown: false,
       }}>
-      {isSplashLoading ? (
+      {!isReady ? (
         <Stack.Screen name="Splash" component={Splash} />
       ) : !shouldUserLogin ? (
         <Stack.Screen name="AUTH_NAVIGATOR" component={AuthNavigator} />
@@ -217,16 +138,53 @@ const RootStack = () => {
   )
 }
 
-export const RootNavigator = React.forwardRef<
-  NavigationContainerRef,
-  Partial<React.ComponentProps<typeof NavigationContainer>>
->((props, ref) => {
+export const RootNavigator = () => {
+  const dispatch = useDispatch<AppDispatch>()
+  const { conversations } = useSelector((state: RootState) => state.matches)
+  const { updateBadge } = useNotificationBadge()
+  const [isReady, setReady] = useState<boolean>(false)
+  const { initSendBird } = useSendbirdContext()
+
+  const queryClient = useQueryClient()
+  const [hasPendingNotification, setPendingNotification] =
+    useState<boolean>(false)
+
+  useEffect(() => {
+    if (conversations?.sb_user_access_token && !sendbird.currentUser) {
+      const initialize = async () => {
+        await initSendBird()
+      }
+      initialize()
+    }
+  }, [conversations?.sb_user_access_token])
+
+  useEffect(() => {
+    if (isReady && hasPendingNotification) {
+      handleNotification()
+    }
+  }, [isReady, hasPendingNotification])
+
+  const handleNotification = async () => {
+    const event =
+      (await Notifications.getLastNotificationResponseAsync()) as NotificationResponse
+    await responseHandler({
+      event,
+      dispatch,
+      initSendBird,
+      queryClient,
+      updateBadge,
+    })
+  }
+
   return (
-    <NavigationContainer {...props} ref={ref}>
-      <RootStack />
+    <NavigationContainer
+      onReady={() => setReady(true)}
+      linking={linkingConfig({ setPendingNotification, handleNotification })}
+      ref={navigationRef}>
+      <RootStack isReady={isReady} />
     </NavigationContainer>
   )
-})
+}
 
 RootNavigator.displayName = 'RootNavigator'
 

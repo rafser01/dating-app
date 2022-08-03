@@ -137,47 +137,51 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     }
   }
   const initSendBird = async () => {
-    const conversations = store?.getState().matches.conversations
-    const token =
-      conversations?.sb_user_access_token ||
-      store?.getState().matches.conversations?.sb_user_access_token
+    return new Promise((resolve, reject) => {
+      const conversations = store?.getState().matches.conversations
+      const token =
+        conversations?.sb_user_access_token ||
+        store?.getState().matches.conversations?.sb_user_access_token
 
-    if (!user?.id || !token) {
-      return
-    }
-
-    try {
-      SendBird.setLogLevel(SendBird.LogLevel.NONE)
-      const handler = new sendbird.ConnectionHandler()
-
-      handler.onReconnectSucceeded = () => {
-        store?.dispatch(setSendBirdConnection(true))
+      if (!user?.id || !token) {
+        return
       }
-      handler.onReconnectFailed = () => {
-        store?.dispatch(setSendBirdConnection(false))
-      }
-      sendbird.addConnectionHandler(`${user.id}_handlerId`, handler)
-      sendbird.connect(user.id, token.toString(), async (user, error) => {
-        if (error) {
-          console.error('Sendbird connection error', error.message)
-          captureException(
-            error,
-            SENTRY_LOG.SENDBIRD,
-            'Sendbird connection error'
-          )
-          return
-        }
-        if (user) {
+
+      try {
+        SendBird.setLogLevel(SendBird.LogLevel.NONE)
+        const handler = new sendbird.ConnectionHandler()
+
+        handler.onReconnectSucceeded = () => {
           store?.dispatch(setSendBirdConnection(true))
         }
-      })
-    } catch (error) {
-      captureException(
-        error as Error,
-        SENTRY_LOG.SENDBIRD,
-        'Error during setup SendBirdSyncManager'
-      )
-    }
+        handler.onReconnectFailed = () => {
+          store?.dispatch(setSendBirdConnection(false))
+        }
+        sendbird.addConnectionHandler(`${user.id}_handlerId`, handler)
+        sendbird.connect(user.id, token.toString(), async (user, error) => {
+          if (error) {
+            console.error('Sendbird connection error', error.message)
+            captureException(
+              error,
+              SENTRY_LOG.SENDBIRD,
+              'Sendbird connection error'
+            )
+            return reject(error)
+          }
+          if (user) {
+            store?.dispatch(setSendBirdConnection(true))
+            return resolve(true)
+          }
+        })
+      } catch (error) {
+        captureException(
+          error as Error,
+          SENTRY_LOG.SENDBIRD,
+          'Error during setup SendBirdSyncManager'
+        )
+        return reject(error)
+      }
+    })
   }
 
   /**

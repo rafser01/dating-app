@@ -33,7 +33,6 @@ const Stack = createStackNavigator<LikesParamList>()
 export function LikesNavigator({ setShowTab }: Props) {
   const route = useRoute()
   const newRoute = getFocusedRouteNameFromRoute(route)
-
   useEffect(() => {
     if (newRoute) {
       if (newRoute === 'MESSAGES_NAVIGATOR') {

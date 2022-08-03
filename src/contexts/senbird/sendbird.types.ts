@@ -24,7 +24,7 @@ export type SendBirdContextType = {
     user: TUser,
     message: string
   ) => void
-  initSendBird: () => void
+  initSendBird: () => Promise<boolean>
   saveMessages: (channelUrl: string, newMsgs: SendbirdIncomingMessage[]) => void
 }
 
