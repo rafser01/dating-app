@@ -59,7 +59,6 @@ import { DiscoverProps } from '.'
 import TutorialModal from '../../components/TutorialModal'
 import { Subscription } from '../Settings/SubscriptionModal'
 import Loader from '../../components/Loader'
-import { useRouteContext } from '../../contexts/route'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
@@ -96,7 +95,6 @@ import { SENTRY_LOG } from '../../constants/sentryLog'
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
-  const { openEmailSettings, openLikes, setOpenLikes } = useRouteContext()
   const queryClient = useQueryClient()
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
@@ -145,19 +143,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       setConversations(conversations)
     }
   }, [conversations?.data])
-
-  useOnceCall(async () => {
-    if (openEmailSettings) {
-      navigation.navigate('USER_NAVIGATOR')
-    }
-  }, openEmailSettings)
-
-  useOnceCall(async () => {
-    if (openLikes) {
-      setOpenLikes(false)
-      navigation.navigate('LIKES_NAVIGATOR')
-    }
-  }, openLikes)
 
   const init = async () => {
     if (user?.mobile_number) {

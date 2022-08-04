@@ -7,15 +7,18 @@ import {
   DEEP_LINK_ROOT,
 } from '../constants'
 import { navigationRef } from '../Root.navigator'
+import { ActionType } from '../../service'
 
 type Props = {
   setPendingNotification: (v: boolean) => void
-  handleNotification: () => void
+  handleAction: (v: ActionType) => void
+  setPendingDeeplinkAction: (v: boolean) => void
 }
 
 export const linkingConfig = ({
   setPendingNotification,
-  handleNotification,
+  handleAction,
+  setPendingDeeplinkAction,
 }: Props): LinkingOptions<ParamListBase> => {
   return {
     prefixes: [
@@ -26,9 +29,13 @@ export const linkingConfig = ({
     async getInitialURL() {
       let url: string | null = await Linking.getInitialURL()
       if (url != null) {
+        if (!navigationRef.isReady()) {
+          setPendingDeeplinkAction(true)
+        } else {
+          handleAction('deepLink')
+        }
         return url
       }
-
       const response = await Notifications.getLastNotificationResponseAsync()
       url = response?.notification.request.content.data.url as string
 
@@ -44,7 +51,7 @@ export const linkingConfig = ({
           if (!navigationRef.isReady()) {
             setPendingNotification(true)
           } else {
-            handleNotification()
+            handleAction('notification')
           }
           listener(url)
         })

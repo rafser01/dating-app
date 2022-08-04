@@ -4,7 +4,6 @@ import {
   NavigationContainer,
 } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
-import * as Linking from 'expo-linking'
 import * as Notifications from 'expo-notifications'
 import { useDispatch, useSelector } from 'react-redux'
 import { useQueryClient } from 'react-query'
@@ -13,7 +12,6 @@ import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
-import { useRouteContext } from '../contexts/route'
 import { AppDispatch, RootState } from '../store'
 import { registerForPushNotificationsAsync } from '../utils/push-notifications'
 import { getConversationsThunk } from '../store/matches'
@@ -22,10 +20,11 @@ import Splash from '../screens/Splash'
 import { theme } from '../theme'
 import { BACKGROUND_NOTIFICATION_TASK } from '../constants'
 import useNotificationBadge from '../hooks/use-notification-badge'
-import { responseHandler } from '../service'
+import { ActionType, responseHandler } from '../service'
 import { sendbird } from '../../App'
 import { linkingConfig } from './utils/Linking.navigation'
 import { NotificationResponse } from 'expo-notifications'
+import { handleDeepLinkAction } from '../service/DeepLink.service'
 
 export const navigationRef = createNavigationContainerRef()
 export type RootParamList = {
@@ -42,7 +41,6 @@ type Props = {
 
 const RootStack = ({ isReady }: Props) => {
   const { user, setPushToken } = useAuthContext()
-  const { setOpenEmailSettings, setOpenLikes } = useRouteContext()
   const { updateBadge } = useNotificationBadge()
   const dispatch = useDispatch<AppDispatch>()
   const { user: reduxUser, token } = useSelector(
@@ -76,28 +74,6 @@ const RootStack = ({ isReady }: Props) => {
     init()
     return () => {
       Notifications.removeNotificationSubscription(notificationListener.current)
-    }
-  }, [])
-
-  useEffect(() => {
-    const handleUrl = async () => {
-      const url = await Linking.getInitialURL()
-      if (url?.includes('/email/unsubscribe')) {
-        setOpenEmailSettings(true)
-      }
-      if (url?.includes('/open/likes')) {
-        setOpenLikes(true)
-      }
-    }
-    const init = async () => {
-      await handleUrl()
-      // TODO: we have to refactor this code due to console warning
-      Linking.addEventListener('url', handleUrl)
-    }
-
-    init()
-    return () => {
-      Linking.removeEventListener('url', handleUrl)
     }
   }, [])
 
@@ -144,6 +120,8 @@ export const RootNavigator = () => {
   const { updateBadge } = useNotificationBadge()
   const [isReady, setReady] = useState<boolean>(false)
   const { initSendBird } = useSendbirdContext()
+  const [hasPendingDeepLinkAction, setPendingDeeplinkAction] =
+    useState<boolean>(false)
 
   const queryClient = useQueryClient()
   const [hasPendingNotification, setPendingNotification] =
@@ -159,27 +137,40 @@ export const RootNavigator = () => {
   }, [conversations?.sb_user_access_token])
 
   useEffect(() => {
-    if (isReady && hasPendingNotification) {
-      handleNotification()
+    if (isReady) {
+      if (hasPendingNotification) {
+        setPendingNotification(false)
+        handleAction('notification')
+      } else if (hasPendingDeepLinkAction) {
+        setPendingDeeplinkAction(false)
+        handleAction('deepLink')
+      }
     }
   }, [isReady, hasPendingNotification])
 
-  const handleNotification = async () => {
-    const event =
-      (await Notifications.getLastNotificationResponseAsync()) as NotificationResponse
-    await responseHandler({
-      event,
-      dispatch,
-      initSendBird,
-      queryClient,
-      updateBadge,
-    })
+  const handleAction = async (type: ActionType) => {
+    if (type == 'notification') {
+      const event =
+        (await Notifications.getLastNotificationResponseAsync()) as NotificationResponse
+      await responseHandler({
+        event,
+        dispatch,
+        initSendBird,
+        queryClient,
+        updateBadge,
+      })
+    } else if (type == 'deepLink') {
+      await handleDeepLinkAction({ initSendBird })
+    }
   }
-
   return (
     <NavigationContainer
       onReady={() => setReady(true)}
-      linking={linkingConfig({ setPendingNotification, handleNotification })}
+      linking={linkingConfig({
+        setPendingNotification,
+        handleAction,
+        setPendingDeeplinkAction,
+      })}
       ref={navigationRef}>
       <RootStack isReady={isReady} />
     </NavigationContainer>

@@ -1,13 +1,12 @@
 import * as Notifications from 'expo-notifications'
-import { getConversationsThunk, setConversations } from '../store/matches'
+import { getConversationsThunk } from '../store/matches'
 import { QueryClient } from 'react-query'
 import { navigationRef } from '../navigation'
 import { captureException } from '../utils/sentry'
 import { SENTRY_LOG } from '../constants/sentryLog'
-import { getConversation, getConversations } from '../fetchers/conversations'
-import { sendbird } from '../../App'
-import store from '../store'
+import { navigateToChatScreen } from './helper'
 
+export type ActionType = 'notification' | 'deepLink'
 export type TResponseHandler = {
   dispatch: (action: unknown) => void
   event: Notifications.NotificationResponse
@@ -47,30 +46,7 @@ export const responseHandler = async ({
           )
           return
         case message?.includes('a new message'):
-          if (!sendbird.currentUser) {
-            const sb_access_token =
-              store?.getState().matches.conversations?.sb_user_access_token
-            if (!sb_access_token) {
-              const conversations = await getConversations()
-              store?.dispatch(setConversations(conversations))
-              await initSendBird()
-            }
-          }
-
-          if (payload?.channelId) {
-            const conversation = await getConversation(
-              payload?.channelId as string
-            )
-            if (conversation) {
-              navigate('MESSAGES_NAVIGATOR' as never, { conversation } as never)
-            }
-          } else {
-            navigate(
-              'PRIMARY_NAVIGATOR' as never,
-              { screen: 'MATCHES_NAVIGATOR' } as never
-            )
-          }
-
+          await navigateToChatScreen(payload?.channelId as string, initSendBird)
           return
       }
     }

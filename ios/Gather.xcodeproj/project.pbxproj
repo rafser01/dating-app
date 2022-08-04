@@ -11,6 +11,7 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
+		4F07DD3828985E53002D3DCD /* Gather.entitlements in Resources */ = {isa = PBXBuildFile; fileRef = 4F07DD3728985E23002D3DCD /* Gather.entitlements */; };
 		4FDFFB8B285158C600C18D21 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4FDFFB8A285158C600C18D21 /* StoreKit.framework */; };
 		534F0FDD6EB3416B8ECD2217 /* noop-file.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97B8CD3F546648068002DBEC /* noop-file.swift */; };
 		8D10518C99B34A9B935F6C6F /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1AE07DA5173A47DF975BDE62 /* GoogleService-Info.plist */; };
@@ -29,6 +30,7 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = Gather/main.m; sourceTree = "<group>"; };
 		1AE07DA5173A47DF975BDE62 /* GoogleService-Info.plist */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Gather/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		4E3BDF3B7358299F244E21C9 /* Pods-Gather.staging.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gather.staging.release.xcconfig"; path = "Target Support Files/Pods-Gather/Pods-Gather.staging.release.xcconfig"; sourceTree = "<group>"; };
+		4F07DD3728985E23002D3DCD /* Gather.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; name = Gather.entitlements; path = Gather/Gather.entitlements; sourceTree = "<group>"; };
 		4FDFFB8A285158C600C18D21 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		58EEBF8E8E6FB1BC6CAF49B5 /* libPods-Gather.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Gather.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5F56288941EAF63296D61391 /* Pods-Gather.staging.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gather.staging.debug.xcconfig"; path = "Target Support Files/Pods-Gather/Pods-Gather.staging.debug.xcconfig"; sourceTree = "<group>"; };
@@ -64,6 +66,7 @@
 		13B07FAE1A68108700A75B9A /* Gather */ = {
 			isa = PBXGroup;
 			children = (
+				4F07DD3728985E23002D3DCD /* Gather.entitlements */,
 				BB2F792B24A3F905000567C9 /* Supporting */,
 				008F07F21AC5B25A0029DE68 /* main.jsbundle */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
@@ -257,6 +260,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4F07DD3828985E53002D3DCD /* Gather.entitlements in Resources */,
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,

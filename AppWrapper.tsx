@@ -6,10 +6,10 @@ import { View, StyleSheet } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
 import * as Amplitude from 'expo-analytics-amplitude'
 import FlashMessage from 'react-native-flash-message'
-import Constants from 'expo-constants'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import branch from 'react-native-branch'
 import Config from 'react-native-config'
+import { captureException } from './src/utils/sentry'
 
 type Props = {
   children: ReactNode
@@ -29,16 +29,16 @@ const AppWrapper = ({ children }: Props) => {
   })
 
   useEffect(() => {
+    /** Initialize branch */
     const init = async () => {
+      branch.subscribe(async ({ error }) => {
+        if (error) {
+          captureException(new Error(error), '', '')
+          return
+        }
+      })
       if (!Config.AMPLITUDE_API_KEY) {
         return
-      }
-      if (Constants.appOwnership === 'standalone') {
-        branch.subscribe(({ error }) => {
-          if (error) {
-            console.log('Error from Branch: ', error)
-          }
-        })
       }
       await Amplitude.initializeAsync(Config.AMPLITUDE_API_KEY)
       Amplitude.setTrackingOptionsAsync({ disableCarrier: true })
