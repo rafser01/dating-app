@@ -13,4 +13,5 @@ export const typography: Record<Fonts, string> = {
   helvetica: 'HelveticaNeue-Regular',
   helveticaBold: 'HelveticaNeue-Bold',
   helveticaItalic: 'HelveticaNeue-Italic',
+  times: 'Times',
 }
