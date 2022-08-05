@@ -26,14 +26,15 @@ import {
   styles,
 } from './Likes.styled'
 import { Subscription } from '../Settings/SubscriptionModal'
-import { useSelector } from 'react-redux'
-import { RootState } from '../../store'
+import { useDispatch, useSelector } from 'react-redux'
+import { AppDispatch, getUserThunk, RootState } from '../../store'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
 import { ActivityIndicator } from '../../components/AccountModal/AccountModal.styled'
 import { Color } from '../../theme/color'
 import useSubscription from '../../hooks/use-subscription'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
+  const dispatch = useDispatch<AppDispatch>()
   const queryClient = useQueryClient()
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
@@ -53,6 +54,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     {
       onSuccess: (response: TUser) => {
         if (response?.likes_tutorial_watched) {
+          dispatch(getUserThunk())
           setShowTutorialModal(false)
         }
       },
