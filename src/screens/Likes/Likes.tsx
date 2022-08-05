@@ -52,7 +52,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: (response: TUser) => {
-        if (response?.tutorial_watched) {
+        if (response?.likes_tutorial_watched) {
           setShowTutorialModal(false)
         }
       },
@@ -68,7 +68,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   }
 
   useOnceCall(() => {
-    if (!user?.tutorial_watched) {
+    if (!user?.likes_tutorial_watched) {
       setShowTutorialModal(true)
     }
   }, !!user)
@@ -102,7 +102,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           )}
         </PhotoCardContainer>
       </LikeCardContainer>
-      {!subscription && interestedUsersData?.length >= 2 ? (
+      {!subscription &&
+      interestedUsersData &&
+      interestedUsersData.length >= 2 ? (
         <LikeCardTextContainer>
           <UpCardText>Up Next</UpCardText>
           <UpCardSubText>
@@ -128,7 +130,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
             onOk={async () => {
               setShowTutorialModal(false)
               await mutateUpdateUserProfile({
-                tutorial_watched: true,
+                likes_tutorial_watched: true,
               })
             }}
             ms={5000}

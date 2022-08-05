@@ -1,7 +1,8 @@
 {
   "debugMode": true,
-  "branchKey": "key_live_ag5DDhbM1cEGeg0OCs8vggoltDjYliqa",
+  "liveKey": "key_live_pm7VVH9u6uWZ4liPKkNSigolCFkx4DR3",
+  "testKey": "key_test_ig9LIJYx9C053iaMUlNMjmngCwou0B5j",
   "useTestInstance": true,
   "delayInitToCheckForSearchAds": true,
-  "enableFacebookLinkCheck": true
+  "appleSearchAdsDebugMode": true
 }

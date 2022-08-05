@@ -35,7 +35,6 @@ import { SettingsNavigator } from '../../navigation/Settings.navigator'
 import LeftIcon from '../../assets/icons/left-icon.png'
 import Image from '../../components/Image'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useRouteContext } from '../../contexts/route'
 import { getVersion } from '../../utils/version'
 import { Subscription } from './SubscriptionModal'
 import { Color } from '../../theme/color'
@@ -45,9 +44,8 @@ import useSubscription from '../../hooks/use-subscription'
 import Config from 'react-native-config'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
-  const { to } = props.params
+  const { to, openEmailSettings } = props.params
   const { user } = useSelector((state: RootState) => state.auth)
-  const { openEmailSettings, setOpenEmailSettings } = useRouteContext()
 
   const [showProfileModal, setShowProfileModal] = useState<boolean>(false)
   const [showModeModal, setShowModeModal] = useState<boolean>(false)
@@ -74,6 +72,12 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
       }, 500)
     }
   }, [to])
+
+  useEffect(() => {
+    if (openEmailSettings) {
+      setShowAccountModal(true)
+    }
+  }, [openEmailSettings])
 
   const { rniapInitialized } = useSubscription({})
 
@@ -200,11 +204,10 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           />
         </Modal>
         <AccountModal
-          visible={showAccountModal || !!openEmailSettings}
+          visible={showAccountModal}
           expandEmailSettings={!!openEmailSettings}
           onRequestClose={() => {
             setShowAccountModal(false)
-            setOpenEmailSettings(false)
           }}
         />
         <WebViewModal

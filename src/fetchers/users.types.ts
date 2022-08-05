@@ -76,7 +76,8 @@ export type TUser = {
   // price plan
   premium?: null | boolean
   // tutorials
-  tutorial_watched?: null | boolean
+  tutorial_watched?: boolean
+  likes_tutorial_watched?: boolean
   // whitelist
   go_to_mass?: null | string
   is_enabled_region?: null | boolean

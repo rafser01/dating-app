@@ -3,5 +3,5 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 
 export interface SettingsProps {
   navigation: NativeStackNavigationProp<ParamListBase>
-  params: { to?: 'account_modal' }
+  params: { to?: 'account_modal'; openEmailSettings: boolean }
 }

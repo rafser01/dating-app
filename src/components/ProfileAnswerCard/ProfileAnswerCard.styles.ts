@@ -2,6 +2,8 @@ import styled from 'styled-components/native'
 import { typography } from '../../theme/typography'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import Text from '../Text'
+import { theme } from '../../theme'
+import { StyleSheet } from 'react-native'
 
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
 const QUESTION_FONT_SIZE = SCREEN_WIDTH * 0.0375
@@ -24,13 +26,22 @@ export const ProfileAnswerCardQuestion = styled(Text).attrs(() => ({
   font-family: ${typography.alata};
   margin-bottom: ${SCREEN_WIDTH * 0.05}px;
 `
-export const ProfileAnswerCardAnswer = styled(Text).attrs(() => ({
-  size: ANSWER_FONT_SIZE,
-}))`
-  font-family: ${typography.alata};
-  line-height: ${ANSWER_FONT_SIZE * 1.3}px;
-`
 
 export const ProfileAnswerCardLoader = styled.View`
   position: absolute;
 `
+
+export const styles = StyleSheet.create({
+  answer: {
+    fontFamily: typography.times,
+    fontSize: ANSWER_FONT_SIZE,
+    lineHeight: ANSWER_FONT_SIZE * 1.3,
+  },
+  shadow: {
+    shadowColor: theme.colors.black,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.16,
+  },
+  elevation: { elevation: 8 },
+})
