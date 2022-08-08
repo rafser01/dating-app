@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react'
 import {
   GiftedChat,
   IMessage,
-  User,
   Send,
   InputToolbar,
   DayProps,
@@ -13,6 +12,7 @@ import { useTheme } from 'styled-components'
 
 import { MessageListShimmer } from './Shimmer'
 import { format, isToday, isYesterday } from 'date-fns'
+import { useNetInfo } from '@react-native-community/netinfo'
 
 import { registerForPushNotificationsAsync } from '../../utils/push-notifications'
 import { getUserProfile } from '../../fetchers/users'
@@ -57,6 +57,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const theme = useTheme()
   const pushToken = registerForPushNotificationsAsync()
   const [showNotifation, setShowNotification] = useState<boolean>(false)
+  const netInfo = useNetInfo()
 
   const conversationUserChat = conversation.members.find(
     (member) => member.user_id !== authUser?.id
@@ -172,7 +173,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
     matches?.id,
   ])
 
-  const handleSend = (message: string, user: User) => {
+  const handleSend = (message: string) => {
     if (!conversation) {
       captureException(
         new Error('conversation not found'),
@@ -180,9 +181,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
         ''
       )
       Alert.alert('Conversation not found')
-
       return
     }
+
     if (!conversationUser) {
       captureException(
         new Error('conversationUser not found'),
@@ -190,22 +191,25 @@ const MessageList = ({ authUser, conversation }: Props) => {
         ''
       )
       Alert.alert('Conversation user not found')
+      return
+    }
+
+    if (!message) {
+      captureException(
+        new Error('No message to send'),
+        SENTRY_LOG.CONVERSATION_USER_NOT_FOUND,
+        ''
+      )
 
       return
     }
-    if (!message) {
-      return
+
+    if (!netInfo.isConnected) {
+      Alert.alert(
+        "Not currently connected to internet. We'll try our best to deliver your message."
+      )
     }
-    const newMsg = {
-      _id: new Date().toISOString(),
-      text: message,
-      createdAt: Date.now(),
-      user,
-    }
-    const existingMsg = formatMessages(messagesList[conversation?.channel_url])
-    existingMsg.unshift(newMsg)
-    setConversationMessages(existingMsg)
-    GiftedChat.append(existingMsg, [newMsg])
+
     sendMessageByChannel(conversation.channel_url, conversationUser, message)
   }
 
@@ -252,10 +256,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
           }
           onSend={(messages: IMessage[]) => {
             messages.forEach(async (message: IMessage) => {
-              if (!message.user) {
-                return
-              }
-              await handleSend(message.text, message.user)
+              await handleSend(message.text)
               setShowNotification(false)
             })
           }}
