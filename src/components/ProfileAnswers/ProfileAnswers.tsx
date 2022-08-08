@@ -19,7 +19,6 @@ const ProfileAnswers = ({
   onUserQuotesChange,
   onDisabled,
   quotesQuantity = 3,
-  isSignUp,
 }: ProfileAnswersProps) => {
   const [userAnswers, setUserAnswers] = useState<TProfileAnswersQuote[]>([])
 
@@ -53,32 +52,24 @@ const ProfileAnswers = ({
     }
   }
 
-  const handleRemoveAnswer = (answer: TProfileAnswersQuote) => {
-    console.log(answer)
+  const answersToDisplay = []
+  for (let i = 0; i < quotesQuantity; i++) {
+    const answer =
+      answers.find((answer) => answer.order_index === i) || emptyUserQuote(i)
+
+    answersToDisplay.push(
+      <ProfileAnswer
+        key={i}
+        onAddOrUpdateAnswer={handleAddOrUpdateAnswer}
+        answer={answer}
+        answersCount={answers.length}
+      />
+    )
   }
 
   return (
     <>
-      {answers.map((answer, i) => (
-        <ProfileAnswer
-          key={i}
-          onAddOrUpdateAnswer={handleAddOrUpdateAnswer}
-          onRemoveAnswer={handleRemoveAnswer}
-          answer={answer}
-          answersCount={answers.length}
-        />
-      ))}
-      {quotesQuantity > answers.length &&
-        [...Array(quotesQuantity - answers.length).keys()].map((index) => (
-          <ProfileAnswer
-            isSignUp={isSignUp}
-            key={answers.length + index}
-            onAddOrUpdateAnswer={handleAddOrUpdateAnswer}
-            onRemoveAnswer={handleRemoveAnswer}
-            answer={emptyUserQuote(answers.length + index)}
-            answersCount={answers.length}
-          />
-        ))}
+      {answersToDisplay}
       {showRequired && (
         <ProfileAnswersQuote color="paragraph">{`${quotesQuantity} required`}</ProfileAnswersQuote>
       )}
