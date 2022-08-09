@@ -1,7 +1,10 @@
 import * as FileSystem from 'expo-file-system'
+import Config from 'react-native-config'
+import { captureException } from '../utils/sentry'
 
 import { axios } from './axios'
 import {
+  URL_CLOUDINARY,
   URL_USER_IMAGES,
   URL_USER_IMAGES_DELETE,
   URL_USER_IMAGES_UPDATE,
@@ -13,6 +16,7 @@ import {
   TUpdateUserImageRequest,
   TUserImage,
   TUploadImageType,
+  TCloudinaryImageUploadRequest,
 } from './user_images.types'
 
 export const generateUploadPresignedURL = async (
@@ -40,6 +44,28 @@ export const s3PresignedUpload = async ({
   })
 }
 
+export const uploadIntoCloudinary = async (
+  reqData: TCloudinaryImageUploadRequest,
+  uri: string
+) => {
+  const signedUrl = URL_CLOUDINARY.path({
+    queryParams: {
+      api_key: Config.CLOUDINARY_API_KEY,
+    },
+  })
+  const rawString = await FileSystem.readAsStringAsync(uri, {
+    encoding: 'base64',
+  })
+  const base64String = `data:image/jpg;base64,${rawString}`
+
+  const data = {
+    file: base64String,
+    ...reqData,
+  }
+  const response = axios.post(signedUrl, data)
+  return response
+}
+
 export const uploadImages = async (
   images: TUploadImageType[]
 ): Promise<void> => {
@@ -53,6 +79,12 @@ export const uploadImages = async (
         content_type: contentType,
       }
       const data = await generateUploadPresignedURL(body)
+      const { signature, public_id, timestamp } = data
+
+      // Cloudinary image upload
+      await uploadIntoCloudinary({ signature, public_id, timestamp }, image.uri)
+
+      // s3 Image upload
       await s3PresignedUpload({
         contentType,
         presignedURL: data.presigned_upload_url,
@@ -60,6 +92,7 @@ export const uploadImages = async (
       })
       await updateUserImage({ ...body, visible: true })
     } catch (err) {
+      captureException(err as Error, '', '')
       console.error(`Image-${image.orderIndex}`, 'failed to upload: ', err)
     }
   })

@@ -39,7 +39,6 @@ const UploadImage = ({
   const handleRemove = (photo: UploadImageType) => {
     if (onRemove) onRemove([photo])
   }
-
   return (
     <View>
       <UploadImageContainer>
@@ -53,7 +52,7 @@ const UploadImage = ({
               .map((image) => {
                 return {
                   id: image.id,
-                  uri: image.url,
+                  uri: image.url || image.s3_url,
                   orderIndex: image.order_index,
                   visible: image.visible,
                   remote: true,
