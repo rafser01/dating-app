@@ -1,5 +1,6 @@
 import pathToRegexp from 'path-to-regexp-es6'
 import queryString from 'query-string'
+import Config from 'react-native-config'
 
 const UUID_REGEXP =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
@@ -98,3 +99,7 @@ export const URL_SUBSCRIPTION_PACKAGE = url('/subscriptions/products')
 export const URL_SUBSCRIPTION_RECEIPT = url('/receipts')
 
 export const URL_MATCHES = url('/matches/:id')
+
+export const URL_CLOUDINARY = url(
+  `https://api.cloudinary.com/v1_1/${Config.CLOUD_NAME}/image/upload`
+)
