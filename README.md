@@ -165,3 +165,16 @@ if you face android jdk 1.8 issue even you have already installed jdk 11 then si
 brew tap homebrew/cask-versions
 brew install --cask zulu11
 ```
+
+# PUSH NOTIFICATION Configuration for production and staging
+
+Changes required in following files:
+
+- Experience ID in generate token
+- app.json
+  - slug
+  - bundle id
+- Bundle id in info.plist
+- Update slug url in Expo.plist
+
+Note: Updates will take effect once we publish changes through build and `expo publish` command (one time only). On next time build, we should only update bundle id through Xcode no other changes required. We have pointed same certificate for production and staging.

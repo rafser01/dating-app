@@ -1,5 +1,7 @@
 import Constants from 'expo-constants'
 import { Platform } from 'react-native'
+import Config from 'react-native-config'
+
 import * as Notifications from 'expo-notifications'
 import { Url } from '../constants/urls'
 
@@ -18,7 +20,7 @@ export async function registerForPushNotificationsAsync() {
     }
     token = (
       await Notifications.getExpoPushTokenAsync({
-        experienceId: '@comegather/gather',
+        experienceId: Config?.EXPERIENCE_ID,
       })
     ).data
   } else {

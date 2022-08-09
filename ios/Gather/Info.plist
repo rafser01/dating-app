@@ -23,22 +23,13 @@
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.bauhauslabs.koin</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>gather</string>
-				<string>com.bauhauslabs.koin</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>com.googleusercontent.apps.937468661481-dehtbltremtudf3sseeqg6412navo2vp</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>fb377196447117657</string>
 			</array>
 		</dict>
 	</array>
@@ -109,30 +100,17 @@
 	<string>Light</string>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-  <key>branch_universal_link_domains</key>
-      <array>
-          <string>comegather.app.link</string>
-          <string>comegather-alternate.app.link</string>
-      </array>
-      <key>CFBundleURLTypes</key>
-      <array>
-          <dict>
-              <key>CFBundleTypeRole</key>
-              <string>Editor</string>
-              <key>CFBundleURLSchemes</key>
-              <array>
-                  <string>gather</string>
-              </array>
-              <key>CFBundleURLName</key>
-              <string>com.bauhauslabs.koin</string>
-          </dict>
-      </array>
-      <key>branch_key</key>
-      <dict>
-          <key>live</key>
-          <string>key_live_pm7VVH9u6uWZ4liPKkNSigolCFkx4DR3</string>
-          <key>test</key>
-          <string>key_test_ig9LIJYx9C053iaMUlNMjmngCwou0B5j</string>
-      </dict>
+	<key>branch_key</key>
+	<dict>
+		<key>live</key>
+		<string>key_live_pm7VVH9u6uWZ4liPKkNSigolCFkx4DR3</string>
+		<key>test</key>
+		<string>key_test_ig9LIJYx9C053iaMUlNMjmngCwou0B5j</string>
+	</dict>
+	<key>branch_universal_link_domains</key>
+	<array>
+		<string>comegather.app.link</string>
+		<string>comegather-alternate.app.link</string>
+	</array>
 </dict>
 </plist>
