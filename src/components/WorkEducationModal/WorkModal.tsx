@@ -1,6 +1,5 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import { Modal, TextInput, Text, Pressable, View } from 'react-native'
-import ActionSheet from 'react-native-actionsheet'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
@@ -28,8 +27,8 @@ const WorkModal = () => {
   const queryClient = useQueryClient()
   const { top } = useSafeAreaInsets()
   const [showModal, setShowModal] = useState<boolean>(false)
-  const [jobTitle, setJobTitle] = useState<string | null>(null)
-  const [company, setCompany] = useState<string | null>(null)
+  const [jobTitle, setJobTitle] = useState<string>()
+  const [company, setCompany] = useState<string>()
   const dispatch = useDispatch<AppDispatch>()
   const { user } = useSelector((state: RootState) => state.auth)
 
@@ -53,9 +52,6 @@ const WorkModal = () => {
     }
   }, !!user)
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const actionSheet: any = useRef()
-
   const onUpdateWork = () => {
     setShowModal(true)
   }
@@ -74,40 +70,19 @@ const WorkModal = () => {
     }
   }
 
-  const showActionSheet = () => {
-    actionSheet?.current.show()
-  }
-
   const isValid = !!jobTitle || !!company
-  const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
+  const workText = isValid
+    ? `${jobTitle ? jobTitle : ''}${company ? ` at ${company}` : ''}`
+    : 'Add job'
 
   return (
-    <WorkEducationContainer valid={isValid} onPress={showActionSheet}>
+    <WorkEducationContainer valid={isValid} onPress={onUpdateWork}>
       <View style={styles.rowCenter}>
         <WorkEducationContainerText valid={isValid}>
-          {(jobTitle && company && `${jobTitle} at ${company}`) || 'Add job'}
+          {workText}
         </WorkEducationContainerText>
         <IconRightButton source={RightIcon} />
       </View>
-
-      <ActionSheet
-        ref={actionSheet}
-        title={
-          isValid
-            ? 'Would you like to update your job title?'
-            : 'Would you like to add your job title?'
-        }
-        options={optionArray}
-        cancelButtonIndex={1}
-        tintColor="#000"
-        onPress={(index) => {
-          if (index === 0) {
-            onUpdateWork()
-          } else {
-            return
-          }
-        }}
-      />
 
       <Modal
         visible={showModal}

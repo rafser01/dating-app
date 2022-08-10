@@ -4,7 +4,7 @@
     "owner": "comegather",
     "slug": "gather-staging",
     "scheme": "gather",
-    "version": "3.5.1",
+    "version": "3.6.0",
     "platforms": ["ios", "android"],
     "orientation": "portrait",
     "icon": "./src/assets/icons/logo.png",
@@ -38,7 +38,7 @@
     },
     "android": {
       "package": "com.bauhauslabs.koin",
-      "versionCode": 195,
+      "versionCode": 197,
       "googleServicesFile": "./google-services.json",
       "config": {
         "branch": {
