@@ -1,3 +1,5 @@
+import { SpacingType } from './spacing'
+
 export const THEME_LIGHT = 'THEME_LIGHT'
 export const THEME_DARK = 'THEME_DARK'
 
@@ -44,6 +46,7 @@ export type Theme = {
   colors: Palette
   colorTheme: ColorTheme
   typography: Record<string, unknown>
+  spacing: SpacingType[]
 }
 
 export type ThemeUpdate = (theme: Theme) => Theme

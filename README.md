@@ -10,6 +10,21 @@ API Documentation: https://gatherapp-staging.herokuapp.com/docs
 
 https://www.figma.com/file/bLQt0zwr5iBdc2jcqxGuVc/Pivot?node-id=0%3A1
 
+- Spacing should be consistent and whitespace thought of as a first class technique up there with color and typefaces.
+- Should be used for borders widths, margins, paddings.
+
+```
+import { spacing } from 'theme/spacing'
+
+const styles = StyleSheet.create({
+ styleName : {
+     margin: spacing[1],
+     padding: spacing[2],
+ }
+}
+
+```
+
 ## Fonts:
 
 So here’s the hierarchy:
