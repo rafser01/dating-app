@@ -37,7 +37,7 @@ const SettingsModeIcon = styled.Image`
 
 const SettingsModeContent = styled.View`
   padding: 0px 20px;
-  height: ${SCREEN_HEIGHT - 0.72}px;
+  height: ${SCREEN_HEIGHT * 0.72}px;
   justify-content: space-between;
 `
 const SettingsModeButton = styled.TouchableOpacity`
