@@ -1,6 +1,5 @@
 import Constants from 'expo-constants'
 import { Platform } from 'react-native'
-import Config from 'react-native-config'
 
 import * as Notifications from 'expo-notifications'
 import { Url } from '../constants/urls'
@@ -18,11 +17,7 @@ export async function registerForPushNotificationsAsync() {
       console.warn('Failed to get push token for push notification!')
       return
     }
-    token = (
-      await Notifications.getExpoPushTokenAsync({
-        experienceId: Config?.EXPERIENCE_ID,
-      })
-    ).data
+    token = (await Notifications.getExpoPushTokenAsync()).data
   } else {
     console.warn('Must use physical device for Push Notifications')
   }
