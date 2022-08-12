@@ -25,6 +25,8 @@ import { sendbird } from '../../App'
 import { linkingConfig } from './utils/Linking.navigation'
 import { NotificationResponse } from 'expo-notifications'
 import { handleDeepLinkAction } from '../service/DeepLink.service'
+import { useInitApp } from '../hooks/use-init-app/use-init-app'
+import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
 
 export const navigationRef = createNavigationContainerRef()
 export type RootParamList = {
@@ -120,6 +122,8 @@ export const RootNavigator = () => {
   const { updateBadge } = useNotificationBadge()
   const [isReady, setReady] = useState<boolean>(false)
   const { initSendBird } = useSendbirdContext()
+  const { isLowerThanMinimumVersion } = useInitApp()
+
   const [hasPendingDeepLinkAction, setPendingDeeplinkAction] =
     useState<boolean>(false)
 
@@ -163,6 +167,7 @@ export const RootNavigator = () => {
       await handleDeepLinkAction({ initSendBird })
     }
   }
+
   return (
     <NavigationContainer
       onReady={() => setReady(true)}
@@ -173,6 +178,7 @@ export const RootNavigator = () => {
       })}
       ref={navigationRef}>
       <RootStack isReady={isReady} />
+      <ForceUpdate isVisible={isLowerThanMinimumVersion} />
     </NavigationContainer>
   )
 }
