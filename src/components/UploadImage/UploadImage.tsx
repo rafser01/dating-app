@@ -52,7 +52,7 @@ const UploadImage = ({
               .map((image) => {
                 return {
                   id: image.id,
-                  uri: image.url || image.s3_url,
+                  uri: image.url || image?.s3_url || image?.cloudinary_url,
                   orderIndex: image.order_index,
                   visible: image.visible,
                   remote: true,
