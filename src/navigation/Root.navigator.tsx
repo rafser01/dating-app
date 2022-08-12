@@ -178,7 +178,7 @@ export const RootNavigator = () => {
       })}
       ref={navigationRef}>
       <RootStack isReady={isReady} />
-      <ForceUpdate isVisibale={isLowerThanMinimumVersion} />
+      <ForceUpdate isVisible={isLowerThanMinimumVersion} />
     </NavigationContainer>
   )
 }

@@ -3,25 +3,24 @@ import { Linking, Platform, TouchableOpacity, View } from 'react-native'
 import Modal from 'react-native-modal'
 
 import { Text } from '../../../components'
-import { PRODUCTION_PACKAGE_OR_BUNDLE_ID } from '../../../constants'
+import { APP_STORE_LINK, PLAY_STORE_LINK } from '../../../constants'
 import { captureException } from '../../../utils/sentry'
 import { styles } from './ForceUpdate.style'
 
 export interface TForceUpdateProps {
-  isVisibale: boolean
+  isVisible: boolean
 }
-export const ForceUpdate = ({ isVisibale }: TForceUpdateProps) => {
+export const ForceUpdate = ({ isVisible }: TForceUpdateProps) => {
   const onPress = () => {
     if (Platform.OS == 'android') {
-      const link = `market://details?id=${PRODUCTION_PACKAGE_OR_BUNDLE_ID}`
+      const link = PLAY_STORE_LINK
       Linking.canOpenURL(link)
         .then((supported) => {
           supported && Linking.openURL(link)
         })
         .catch((e) => captureException(e as Error, '', ''))
     } else {
-      const link =
-        'itms-apps://apps.apple.com/id/app/gather-catholic-relationships/id1489387099?l=id'
+      const link = APP_STORE_LINK
       Linking.canOpenURL(link)
         .then((supported) => {
           supported && Linking.openURL(link)
@@ -31,7 +30,7 @@ export const ForceUpdate = ({ isVisibale }: TForceUpdateProps) => {
   }
 
   return (
-    <Modal style={styles.modal} visible={isVisibale}>
+    <Modal style={styles.modal} visible={isVisible}>
       <View style={styles.container}>
         <View style={styles.innerContainer}>
           <View style={styles.textContainer}>
