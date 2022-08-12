@@ -4,6 +4,7 @@ import React, { FC } from 'react'
 import { typography } from './typography'
 import { Theme, ThemeUpdate, THEME_DARK, THEME_LIGHT } from './types'
 import { ThemeProvider as StyledProvider } from 'styled-components'
+import { spacing } from './spacing'
 export * from './types'
 export * from './palette'
 export * from './typography'
@@ -13,6 +14,7 @@ export const theme: Theme = {
   colors: colorTheme.THEME_LIGHT,
   colorTheme: colorTheme,
   typography,
+  spacing,
 }
 
 export const changeTheme: ThemeUpdate = ({ colors, colorTheme, ...rest }) => ({

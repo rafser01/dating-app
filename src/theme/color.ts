@@ -9,6 +9,7 @@ export const colorTheme: ColorTheme = {
   [THEME_DARK]: darkTheme,
 }
 
+// TODO : Move this colors to palette.ts and update its reference everywhere.
 export const Color = {
   PURPLE: '#6A41ED',
   WHITE: '#FFFFFF',

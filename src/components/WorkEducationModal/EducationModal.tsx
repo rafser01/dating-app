@@ -1,6 +1,5 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import { Modal, TextInput, Text, Pressable, View } from 'react-native'
-import ActionSheet from 'react-native-actionsheet'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { IconButton } from 'react-native-paper'
@@ -51,15 +50,14 @@ const EducationModal = () => {
     if (user?.education) {
       const education = user?.education
       const educationArray = education?.split(' ')
-      const gradYear = educationArray?.pop()
-      const institution = educationArray.join(' ')
-      setInstitution(institution)
-      setGradYear(gradYear)
+
+      setInstitution(educationArray[0])
+
+      if (educationArray?.length === 2) {
+        setGradYear(educationArray[1])
+      }
     }
   }, !!user)
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const actionSheet: any = useRef()
 
   const onShowPicker = () => {
     setShowPicker(!showPicker)
@@ -74,51 +72,32 @@ const EducationModal = () => {
     setShowModal(false)
   }
 
+  const getEducationString = () => {
+    if (institution) {
+      return `${institution}${gradYear ? ` ${gradYear}` : ''}`
+    } else {
+      return undefined
+    }
+  }
+
   const updateEducation = async () => {
-    if (institution !== '' || gradYear !== '') {
+    if (institution) {
       await mutateUpdateUserProfile({
-        education: `${institution} ${gradYear}`,
+        education: getEducationString(),
       })
     }
   }
 
-  const showActionSheet = () => {
-    actionSheet?.current.show()
-  }
-
-  const isValid =
-    (institution !== '' && institution !== undefined) ||
-    (gradYear !== '' && gradYear !== undefined)
-  const optionArray = isValid ? ['Update', 'Cancel'] : ['Add', 'Cancel']
+  const isValid = institution !== undefined
 
   return (
-    <WorkEducationContainer valid={isValid} onPress={showActionSheet}>
+    <WorkEducationContainer valid={isValid} onPress={onUpdateEducation}>
       <View style={styles.rowCenter}>
         <WorkEducationContainerText valid={isValid}>
-          {(institution && gradYear && `${institution} ${gradYear}`) ||
-            'Add education'}
+          {getEducationString() || 'Add education'}
         </WorkEducationContainerText>
         <IconRightButton source={RightIcon} />
       </View>
-
-      <ActionSheet
-        ref={actionSheet}
-        title={
-          isValid
-            ? 'Would you like to update your education?'
-            : 'Would you like to add your education?'
-        }
-        options={optionArray}
-        cancelButtonIndex={1}
-        tintColor="#000"
-        onPress={(index) => {
-          if (index === 0) {
-            onUpdateEducation()
-          } else {
-            return
-          }
-        }}
-      />
 
       <Modal
         visible={showModal}

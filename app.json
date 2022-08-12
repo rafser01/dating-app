@@ -4,7 +4,7 @@
     "owner": "comegather",
     "slug": "gather",
     "scheme": "gather",
-    "version": "3.5.2",
+    "version": "3.6.0",
     "platforms": ["ios", "android"],
     "orientation": "portrait",
     "icon": "./src/assets/icons/logo.png",
@@ -18,7 +18,7 @@
       "buildNumber": "0",
       "config": {
         "branch": {
-          "apiKey": "key_live_ag5DDhbM1cEGeg0OCs8vggoltDjYliqa"
+          "apiKey": "key_live_pm7VVH9u6uWZ4liPKkNSigolCFkx4DR3"
         }
       },
       "userInterfaceStyle": "light",
@@ -38,7 +38,7 @@
     },
     "android": {
       "package": "com.bauhauslabs.koin",
-      "versionCode": 196,
+      "versionCode": 197,
       "googleServicesFile": "./google-services.json",
       "config": {
         "branch": {

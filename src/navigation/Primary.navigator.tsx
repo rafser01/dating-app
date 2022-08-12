@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useQuery } from 'react-query'
+import { useQuery, useQueryClient } from 'react-query'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { Animated } from 'react-native'
@@ -18,13 +18,16 @@ import { LikesNavigator } from './Likes.navigator'
 import { useRouteContext } from '../contexts/route'
 import { SCREEN_HEIGHT } from '../constants/layout'
 import { getConversationsThunk } from '../store/matches'
-import { AppDispatch } from '../store'
+import { AppDispatch, RootState } from '../store'
 
 import { TCounters } from '../fetchers/users.types'
 import { getCounters } from '../fetchers/users'
 import { isIOS } from '../utils/helper'
 import { Color } from '../theme/color'
 import { theme } from '../theme'
+import { sendbird } from '../../App'
+import useNotificationBadge from '../hooks/use-notification-badge'
+import { useSelector } from 'react-redux'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -71,9 +74,13 @@ export const PrimaryNavigator = () => {
   const { currentRoute } = useRouteContext()
   const [showTab, setShowTab] = useState<boolean>(true)
   const [transform] = useState(new Animated.Value(0))
-
+  const { updateBadge } = useNotificationBadge()
+  const queryClient = useQueryClient()
   const { data: countersData } = useQuery<TCounters, Error>(['Counters'], () =>
     getCounters()
+  )
+  const { isSendBirdConnected } = useSelector(
+    (state: RootState) => state.matches
   )
 
   useEffect(() => {
@@ -102,6 +109,22 @@ export const PrimaryNavigator = () => {
       setShowTab(true)
     }
   }, [currentRoute])
+
+  const channelHandler = new sendbird.ChannelHandler()
+  channelHandler.onMessageReceived = async () => {
+    dispatch(getConversationsThunk())
+    await updateBadge(queryClient)
+  }
+
+  useEffect(() => {
+    if (sendbird.currentUser) {
+      sendbird.removeAllChannelHandlers()
+      sendbird.addChannelHandler('channel', channelHandler)
+    }
+    return () => {
+      sendbird.removeChannelHandler('channel')
+    }
+  }, [isSendBirdConnected])
 
   useEffect(() => {
     Animated.timing(transform, {

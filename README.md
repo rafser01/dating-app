@@ -10,6 +10,21 @@ API Documentation: https://gatherapp-staging.herokuapp.com/docs
 
 https://www.figma.com/file/bLQt0zwr5iBdc2jcqxGuVc/Pivot?node-id=0%3A1
 
+- Spacing should be consistent and whitespace thought of as a first class technique up there with color and typefaces.
+- Should be used for borders widths, margins, paddings.
+
+```
+import { spacing } from 'theme/spacing'
+
+const styles = StyleSheet.create({
+ styleName : {
+     margin: spacing[1],
+     padding: spacing[2],
+ }
+}
+
+```
+
 ## Fonts:
 
 So here’s the hierarchy:
@@ -165,3 +180,16 @@ if you face android jdk 1.8 issue even you have already installed jdk 11 then si
 brew tap homebrew/cask-versions
 brew install --cask zulu11
 ```
+
+# PUSH NOTIFICATION Configuration for production and staging
+
+Changes required in following files:
+
+- Experience ID in generate token
+- app.json
+  - slug
+  - bundle id
+- Bundle id in info.plist
+- Update slug url in Expo.plist
+
+Note: Updates will take effect once we publish changes through build and `expo publish` command (one time only). On next time build, we should only update bundle id through Xcode no other changes required. We have pointed same certificate for production and staging.

@@ -100,6 +100,10 @@ export const URL_SUBSCRIPTION_RECEIPT = url('/receipts')
 
 export const URL_MATCHES = url('/matches/:id')
 
+// Add new Public URL here , if you didn't add axios request interceptor will reject the api call without access token
+
+export const PUBLIC_URLS = ['/otp', '/users', '/refresh_token']
+
 export const URL_CLOUDINARY = url(
   `https://api.cloudinary.com/v1_1/${Config.CLOUD_NAME}/image/upload`
 )
