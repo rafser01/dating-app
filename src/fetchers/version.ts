@@ -1,4 +1,6 @@
-import { axios } from './axios'
+import axios from 'axios'
+import Config from 'react-native-config'
+
 import { URL_MINIMUM_VERSION } from './urls'
 
 export interface TMinimumVersion {
@@ -6,5 +8,7 @@ export interface TMinimumVersion {
 }
 
 export const getMinimumVersion = async (): Promise<TMinimumVersion> => {
-  return await axios.get(URL_MINIMUM_VERSION.path())
+  return await (
+    await axios.get(`${Config.API_URL}${URL_MINIMUM_VERSION.path()}`)
+  ).data
 }

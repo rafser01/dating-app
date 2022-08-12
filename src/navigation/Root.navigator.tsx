@@ -25,8 +25,8 @@ import { sendbird } from '../../App'
 import { linkingConfig } from './utils/Linking.navigation'
 import { NotificationResponse } from 'expo-notifications'
 import { handleDeepLinkAction } from '../service/DeepLink.service'
-import { getMinimumVersion } from '../fetchers/version'
-import { captureException } from '../utils/sentry'
+import { useInitApp } from '../hooks/use-init-app/use-init-app'
+import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
 
 export const navigationRef = createNavigationContainerRef()
 export type RootParamList = {
@@ -45,7 +45,6 @@ const RootStack = ({ isReady }: Props) => {
   const { user, setPushToken } = useAuthContext()
   const { updateBadge } = useNotificationBadge()
   const dispatch = useDispatch<AppDispatch>()
-  const [minimumVersion, setMinimumVersion] = useState<string | null>(null)
   const { user: reduxUser, token } = useSelector(
     (state: RootState) => state.auth
   )
@@ -56,16 +55,6 @@ const RootStack = ({ isReady }: Props) => {
   const {
     setUser: setContextUser, // TODO: ALI-> If we move the user state to redux for good then we dont even need this.
   } = useSendbirdContext()
-
-  useEffect(() => {
-    getMinimumVersion()
-      .then(({ minimum_version }) => {
-        setMinimumVersion(minimum_version)
-      })
-      .catch((err) => {
-        captureException(err as Error, '', '')
-      })
-  }, [])
 
   useEffect(() => {
     if (!user) return
@@ -110,7 +99,7 @@ const RootStack = ({ isReady }: Props) => {
         cardStyle: styles.cardStyle,
         headerShown: false,
       }}>
-      {!isReady || !minimumVersion ? (
+      {!isReady ? (
         <Stack.Screen name="Splash" component={Splash} />
       ) : !shouldUserLogin ? (
         <Stack.Screen name="AUTH_NAVIGATOR" component={AuthNavigator} />
@@ -133,6 +122,8 @@ export const RootNavigator = () => {
   const { updateBadge } = useNotificationBadge()
   const [isReady, setReady] = useState<boolean>(false)
   const { initSendBird } = useSendbirdContext()
+  const { isLowerThanMinimumVersion } = useInitApp()
+
   const [hasPendingDeepLinkAction, setPendingDeeplinkAction] =
     useState<boolean>(false)
 
@@ -176,6 +167,7 @@ export const RootNavigator = () => {
       await handleDeepLinkAction({ initSendBird })
     }
   }
+
   return (
     <NavigationContainer
       onReady={() => setReady(true)}
@@ -186,6 +178,7 @@ export const RootNavigator = () => {
       })}
       ref={navigationRef}>
       <RootStack isReady={isReady} />
+      <ForceUpdate isVisibale={isLowerThanMinimumVersion} />
     </NavigationContainer>
   )
 }

@@ -7,3 +7,4 @@ export const MAX_DISTANCE = 1000
 export const SPLASH_TIMEOUT = 3000
 export const ONE_HOUR_IN_MS = 1000 * 60 * 60
 export const BACKGROUND_NOTIFICATION_TASK = 'BACKGROUND-NOTIFICATION-TASK'
+export const PRODUCTION_PACKAGE_OR_BUNDLE_ID = 'com.bauhauslabs.koin'
