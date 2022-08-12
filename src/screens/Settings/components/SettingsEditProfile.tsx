@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState } from 'react'
-import { SafeAreaView } from 'react-native'
-import { ScrollView } from 'react-native-gesture-handler'
+import { SafeAreaView, ScrollView } from 'react-native'
 import styled from 'styled-components/native'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 

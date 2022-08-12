@@ -21,7 +21,9 @@ const AboutMe = () => {
     }
   )
 
-  const updateAboutMe = async (value: string) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const updateAboutMe = async (e: any) => {
+    const value = e.nativeEvent.text
     if (value && value !== '') {
       await mutateUpdateUserProfile({
         about: value,
@@ -37,13 +39,11 @@ const AboutMe = () => {
         placeholder="Enter your about me..."
         textAlignVertical="top"
         textAlign="left"
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        onEndEditing={async (e: any) => {
-          const value = e.nativeEvent.text
-          await updateAboutMe(value)
-        }}
+        onEndEditing={updateAboutMe}
+        onBlur={updateAboutMe}
         style={styles.textInputStyle}
         selectionColor={theme.colors.primary}
+        returnKeyType="done"
       />
     </AboutMeContainer>
   )
