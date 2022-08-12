@@ -18,7 +18,7 @@ import XIcon from '../../assets/icons/x-icon.png'
 import ProfileAnswersModal from './ProfileAnswersModal'
 
 type Props = {
-  onRemoveAnswer: (answer: TProfileAnswersQuote) => void
+  onRemoveAnswer?: (answer: TProfileAnswersQuote) => void
   onAddOrUpdateAnswer: (answer: TProfileAnswersQuote) => void
   answer: TProfileAnswersQuote
   isSignUp?: boolean

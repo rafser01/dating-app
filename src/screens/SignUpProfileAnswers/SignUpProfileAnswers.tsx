@@ -80,7 +80,6 @@ const SignUpProfileAnswersScreen = ({
         onNextPress={handleNext}>
         <SignUpProfileAnswersContainer>
           <ProfileAnswers
-            isSignUp={true}
             answers={userQuotes}
             onUserQuotesChange={async (quote: TUpsertUserQuoteRequest) => {
               await mutateUpsertUserQuote(quote)

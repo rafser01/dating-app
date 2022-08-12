@@ -228,6 +228,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         params,
         async (message: UserMessage, error) => {
           if (error) {
+            console.error(error)
             captureException(
               error as Error,
               SENTRY_LOG.SENDBIRD,
