@@ -8,6 +8,7 @@ export type TUserImage = {
   user_id: string
   visible: boolean
   s3_url: string
+  cloudinary_url: string
 }
 
 export type TGenerateUploadPresignedURLRequest = {

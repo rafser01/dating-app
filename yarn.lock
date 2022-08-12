@@ -9573,14 +9573,7 @@ send@0.18.0:
     range-parser "~1.2.1"
     statuses "2.0.1"
 
-sendbird-syncmanager@^1.1.30:
-  version "1.1.30"
-  resolved "https://registry.yarnpkg.com/sendbird-syncmanager/-/sendbird-syncmanager-1.1.30.tgz#81670ca6e80328bc7e2f5d111c09b469cc594897"
-  integrity sha512-YFGJkvdi161myv6R28tfxZfTWb3QTc26EvnVF2xhWGFxnfDwMEEQotKFXYUptxXmaYdgiDdLHOkIlhsoxVJhcg==
-  dependencies:
-    sendbird ">=3.1.8"
-
-sendbird@>=3.1.8, sendbird@^3.1.8:
+sendbird@^3.1.8:
   version "3.1.16"
   resolved "https://registry.yarnpkg.com/sendbird/-/sendbird-3.1.16.tgz#1c76732a58ed369c506b8d24376d4dfc8c4205bc"
   integrity sha512-jl93YlyKmLqlQVoxL039v+RRZ4hGxSHyK/UfHkWZqmZDuffEh2DtcQFyGKKAtd4M4HcgJhzAPpGMh7ng2BvIvA==
