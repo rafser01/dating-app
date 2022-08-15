@@ -15,6 +15,7 @@ import SelectMode from '../../components/SelectMode'
 import { AuthParamList } from '../../navigation/Auth.navigator'
 import ProgressBar from '../../components/ProgressBar'
 import { AMPLITUDE_PICK_MODE } from '../../constants/amplitude'
+import { translate } from '../../i18n'
 
 export interface SignUpGoToMassProps {
   navigation: NativeStackNavigationProp<AuthParamList>
@@ -58,7 +59,7 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
   return (
     <>
       <SignUpTemplate
-        title="Pick a mode"
+        title={translate('common.pickMode')}
         loading={loadingUpdateUserProfile}
         disabled={option === undefined}
         onNextPress={handleNext}>

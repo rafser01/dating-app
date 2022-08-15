@@ -18,6 +18,7 @@ import {
 } from './SignUpGender.styled'
 import { AMPLITUDE_PICK_GENDER } from '../../constants/amplitude'
 import { testAutomationIds } from '../../constants/testConfig'
+import { translate } from '../../i18n'
 
 const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const [disabled] = useState(false)
@@ -58,7 +59,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   return (
     <>
       <SignUpTemplate
-        title="What’s your gender?"
+        title={translate('signupGender.whatIsYourGender')}
         disabled={disabled || !selectedGender}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
@@ -74,7 +75,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
             }}
             touched={selectedGender === 'MALE'}>
             <UserGenderStepButtonText touched={selectedGender === 'MALE'}>
-              Man
+              {translate('signupGender.man')}
             </UserGenderStepButtonText>
           </UserGenderStepButton>
 
@@ -88,13 +89,13 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
             }}
             touched={selectedGender === 'FEMALE'}>
             <UserGenderStepButtonText touched={selectedGender === 'FEMALE'}>
-              Woman
+              {translate('signupGender.women')}
             </UserGenderStepButtonText>
           </UserGenderStepButton>
         </UserGenderStepContainerButtons>
 
         <UserGenderStepText color="paragraph" size={16}>
-          {"This can't be changed later"}
+          {translate('signupGender.cantBeChangedLater')}
         </UserGenderStepText>
       </SignUpTemplate>
 

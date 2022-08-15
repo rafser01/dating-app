@@ -52,6 +52,7 @@ import {
 } from '../../store/user'
 import { RestorePurchase } from './RestorePurchase'
 import { Url } from '../../constants'
+import { translate } from '../../i18n'
 
 const AccountModal = ({
   visible,
@@ -182,7 +183,9 @@ const AccountModal = ({
         <ScrollView>
           <AccountModalContainer style={{ marginTop: SCREEN_HEIGHT * 0.05 }}>
             <AccountModalHeader>
-              <AccountModalTitle>Account</AccountModalTitle>
+              <AccountModalTitle>
+                {translate('accountModal.account')}
+              </AccountModalTitle>
               <AccountModalCloseIcon onPress={onRequestClose} />
             </AccountModalHeader>
             <AccountModalBody>
@@ -205,17 +208,17 @@ const AccountModal = ({
               )}
 
               <AccountModalSubHeader tall={true}>
-                Notifications
+                {translate('accountModal.notifications')}
               </AccountModalSubHeader>
               <Divider />
               <List.Section style={styles.marginLeft}>
                 <List.Accordion
-                  title="Push Notifications"
+                  title={translate('accountModal.pushNotification')}
                   expanded={expandedPush}
                   onPress={() => setExpandedPush(!expandedPush)}
                   style={styles.accordianContainer}>
                   <List.Item
-                    title="New messages"
+                    title={translate('accountModal.newMessage')}
                     right={() => (
                       <Switch
                         thumbColor={
@@ -236,7 +239,7 @@ const AccountModal = ({
                     )}
                   />
                   <List.Item
-                    title="New matches"
+                    title={translate('accountModal.newMatches')}
                     right={() => (
                       <Switch
                         thumbColor={
@@ -255,7 +258,7 @@ const AccountModal = ({
                     )}
                   />
                   <List.Item
-                    title="New likes"
+                    title={translate('accountModal.newLikes')}
                     right={() => (
                       <Switch
                         thumbColor={
@@ -274,7 +277,7 @@ const AccountModal = ({
                     )}
                   />
                   <List.Item
-                    title="Likes refresh"
+                    title={translate('accountModal.likesRefresh')}
                     right={() => (
                       <Switch
                         thumbColor={
@@ -298,12 +301,12 @@ const AccountModal = ({
 
                 {user?.email && (
                   <List.Accordion
-                    title="Email"
+                    title={translate('accountModal.email')}
                     expanded={expandedMail}
                     onPress={() => setExpandedMail(!expandedMail)}
                     style={styles.accordianContainer}>
                     <List.Item
-                      title="New messages"
+                      title={translate('accountModal.newMessage')}
                       right={() => (
                         <Switch
                           thumbColor={
@@ -324,7 +327,7 @@ const AccountModal = ({
                       )}
                     />
                     <List.Item
-                      title="New matches"
+                      title={translate('accountModal.newMatches')}
                       right={() => (
                         <Switch
                           thumbColor={
@@ -345,7 +348,7 @@ const AccountModal = ({
                       )}
                     />
                     <List.Item
-                      title="New likes"
+                      title={translate('accountModal.newLikes')}
                       right={() => (
                         <Switch
                           thumbColor={
@@ -366,7 +369,7 @@ const AccountModal = ({
                       )}
                     />
                     <List.Item
-                      title="Likes refresh"
+                      title={translate('accountModal.likesRefresh')}
                       right={() => (
                         <Switch
                           thumbColor={
@@ -404,12 +407,14 @@ const AccountModal = ({
                       )
                     }
                   }}>
-                  <AccountModalSubHeader>Membership</AccountModalSubHeader>
+                  <AccountModalSubHeader>
+                    {translate('accountModal.membership')}
+                  </AccountModalSubHeader>
                   <Divider />
                   <View style={styles.membershipBlockContainer}>
                     <View>
                       <MembershipDetailText>
-                        Manage my subscription
+                        {translate('accountModal.manageMySubscription')}
                       </MembershipDetailText>
 
                       <MembershipText>
@@ -429,13 +434,15 @@ const AccountModal = ({
               ) : (
                 <RestorePurchase />
               )}
-              <AccountModalSubHeader tall={true}>Legal</AccountModalSubHeader>
+              <AccountModalSubHeader tall={true}>
+                {translate('accountModal.legal')}
+              </AccountModalSubHeader>
               <Divider />
               <LegalItem
                 onPress={() => {
                   Linking.openURL(Url.PRIVACY_POLICY)
                 }}>
-                <LegalText>Privacy Policy</LegalText>
+                <LegalText>{translate('accountModal.privacyPolicy')}</LegalText>
                 <SettingsContainerItemIcon
                   source={ArrowRightIcon}
                   style={styles.arrowIcon}
@@ -445,7 +452,9 @@ const AccountModal = ({
                 onPress={() => {
                   Linking.openURL(Url.TERMS_OF_SERVICE)
                 }}>
-                <LegalText>Terms of Service</LegalText>
+                <LegalText>
+                  {translate('accountModal.termsOfService')}
+                </LegalText>
                 <SettingsContainerItemIcon
                   source={ArrowRightIcon}
                   style={styles.arrowIcon}
@@ -456,7 +465,9 @@ const AccountModal = ({
             <AccountModalLogOut style={{ marginTop: SCREEN_HEIGHT * 0.1 }}>
               <Divider />
               <AccountModalAction center={true} onPress={logoutHandler}>
-                <AccountModalText>Log out</AccountModalText>
+                <AccountModalText>
+                  {translate('accountModal.logout')}
+                </AccountModalText>
               </AccountModalAction>
               <Divider />
               <AccountModalRemoveContainer>
@@ -464,7 +475,9 @@ const AccountModal = ({
                 <AccountModalAction
                   center={true}
                   onPress={() => setShowDeleteModal(true)}>
-                  <AccountModalText>Delete account</AccountModalText>
+                  <AccountModalText>
+                    {translate('accountModal.deleteAccount')}
+                  </AccountModalText>
                 </AccountModalAction>
                 <Divider />
               </AccountModalRemoveContainer>

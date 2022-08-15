@@ -14,6 +14,7 @@ import {
   ProfileAnswersModalHeaderButton,
   ProfileAnswersModalHeaderRow,
 } from './ProfileAnswers.styled'
+import { translate } from '../../i18n'
 
 type Props = {
   visible: boolean
@@ -35,7 +36,7 @@ const ProfilePromptsModal = ({ visible, onClose, onSuccess }: Props) => {
           ListHeaderComponent={
             <ProfilePromptModalHeader>
               <Text align="center" size={20} weight="bold">
-                Select a Prompt
+                {translate('profileAnswers.selectAPrompt')}
               </Text>
               <ProfileAnswersModalHeaderButton style={styles.closeIconStyle}>
                 <IconButton icon="close-thick" size={18} onPress={onClose} />

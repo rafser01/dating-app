@@ -21,6 +21,7 @@ import ProfilePromptsModal from './ProfilePromptsModal'
 import { TPrompt } from '../../fetchers/prompts.types'
 import { IS_IOS } from '../../constants/breakpoint'
 import { theme } from '../../theme'
+import { translate } from '../../i18n'
 
 type Props = {
   visible: boolean
@@ -53,7 +54,7 @@ const ProfileAnswersModal = ({
         <View style={styles.innerContainer}>
           <ProfileAnswersModalHeader>
             <Text align="center" size={20} weight="bold">
-              Write Answer
+              {translate('profileAnswers.writeAnswer')}
             </Text>
             <ProfileAnswersModalHeaderButton
               style={styles.headerButton}
@@ -62,7 +63,7 @@ const ProfileAnswersModal = ({
                 onClose()
               }}>
               <Text size={15} weight="bold">
-                Cancel
+                {translate('common.cancel')}
               </Text>
             </ProfileAnswersModalHeaderButton>
             <ProfileAnswersModalHeaderButton
@@ -73,7 +74,7 @@ const ProfileAnswersModal = ({
                 size={15}
                 weight="bold"
                 color={updatedAnswer.quote ? 'font' : 'paragraph'}>
-                Done
+                {translate('profileAnswers.done')}
               </Text>
             </ProfileAnswersModalHeaderButton>
           </ProfileAnswersModalHeader>
@@ -81,7 +82,7 @@ const ProfileAnswersModal = ({
 
           {!IS_IOS && (
             <Text style={styles.promptTextStyle}>
-              Press the pen icon to add your prefered profile prompt
+              {translate('profileAnswers.pressPenIcon')}
             </Text>
           )}
 

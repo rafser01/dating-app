@@ -26,6 +26,7 @@ import { AppDispatch, RootState } from '../../../../store'
 import { useDispatch } from 'react-redux'
 import { setSurveySkip } from '../../../../store/user'
 import { AMPLITUDE_HOW_DID_YOU_HEAR_SURVEY } from '../../../../constants/amplitude'
+import { translate } from '../../../../i18n'
 
 export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
   isVisible,
@@ -136,11 +137,11 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
                     <SurveyButton
                       disabled={isDisabled()}
                       color={isDisabled() ? Color.DISABLED_COLOR : Color.PURPLE}
-                      text="Submit"
+                      text={translate('common.submit')}
                       onPress={onSubmitHandler}
                     />
                     <Text onPress={onSkipHandler} style={styles.skipText}>
-                      Skip
+                      {translate('common.skip')}
                     </Text>
                   </SurveyButtonContainer>
                 </>

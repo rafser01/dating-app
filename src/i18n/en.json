@@ -1,3 +1,259 @@
 {
-  "welcome": "Welcome"
+  "common": {
+    "gather": "Gather",
+    "upgrade": "Upgrade",
+    "submit": "Submit",
+    "skip": "Skip",
+    "conversationNotFound": "Conversation not found",
+    "conversationUserNotFound": "Conversation user not found",
+    "continue": "Continue",
+    "pickMode": "Pick a mode",
+    "catholic": "Catholic",
+    "safe": "Safe",
+    "enterAboutMe": "Enter your about me...",
+    "membership": "Membership",
+    "deletedUser": "Deleted User",
+    "cancel": "Cancel",
+    "send": "Send",
+    "sendAMessage": "Send a message",
+    "about": "About"
+  },
+  "landing": {
+    "signupAgree": "By signing up, you agree to our ",
+    "terms": "Terms of Service",
+    "learnHowWeProcessYourData": ". Learn how we process your data in our ",
+    "privacyPolicy": "Privacy Policy",
+    "and": " and ",
+    "cookiePolicy": "Cookie Policy",
+    "createAccount": "Create account",
+    "signIn": "Sign In"
+  },
+  "deleteAccountLanding": {
+    "thanksForSpendingTime": "Thanks for spending time with us ;)",
+    "goodLuck": "Good luck out there!",
+    "tata": "ta ta for now!"
+  },
+  "discover": {
+    "discover": "Discover",
+    "noMoreLikesToday": "No more likes today. Upgrade to send 3x as many likes per day.",
+    "youAreOutOfLikes": "You’re out of likes. Come back tomorrow to send more!",
+    "notifyMe": "Notify me",
+    "pickOneThing": "If you like someone, pick one thing to like",
+    "wouldLikeToReport": "Would you like to report this account?",
+    "locationNotEnabled": " Your location is not enabled! Please grant Gather location access in your phone's Settings panel so you can discover people in your area.",
+    "checkBackForNewPeople": " You've seen everyone who fits your preferences, but check back soon for new people!",
+    "widenPreferences": "Widen Preferences",
+    "willNotifWhenLikeRefresh": "We’ll notify you when your likes refresh",
+    "thanksForHelping": "Thanks for helping grow the flock",
+    "howDidYouHearAboutUs": "How did you hear about Gather?",
+    "helpUsGrow": " Help us grow the Flock by telling us which of these was most responsible for you joining Gather."
+  },
+  "itsAMatch": {
+    "conversationError": "Conversation Error",
+    "conversationNotFound": "Conversation not found",
+    "youMatched": "You matched!",
+    "keepMatching": "Keep Matching",
+    "startTheChat": "Start the chat"
+  },
+  "likes": {
+    "upNext": "Up Next",
+    "premiumCanViewLikesAtOnce": "Premium members can view all their likes at once",
+    "youAreNewHereKeepLiking": "You're new here! No likes yet. Keep liking people to increase the odds!",
+    "youChooseWhetherToConnect": "You choose whether to connect with the people that like you",
+    "seeAndMatchByUpgrading": "See and match with who likes you by upgrading to Premium"
+  },
+  "matches": {
+    "youAreNewHere": "You’re new here! No messages yet. Keep liking people to start chatting!"
+  },
+  "settings": {
+    "upgradeToPremium": "Upgrade to premium",
+    "mode": "Mode",
+    "selectMode": "Select Mode",
+    "preferences": "Preferences",
+    "account": "Account",
+    "help": "Help",
+    "location": "Location",
+    "requiresImagesAndResponse": "Gather requires %{REQUIRED_PHOTOS_QUANTITY_TEXT} user images and %{REQUIRED_ANSWERS_QUANTITY_TEXT} responses to ensure you get the best matches possible",
+    "requiresUserImages": " Gather requires %{REQUIRED_PHOTOS_QUANTITY_TEXT} user images to ensure you get the best matches possible.",
+    "myPhotos": "My Photos",
+    "profileAnswers": "Profile Answers",
+    "aboutMe": "About Me",
+    "myWorkAndEducation": "My work & education",
+    "chooseMode": "Choose mode",
+    "whatKindOfConnection": "What kind of connection are you looking for ?",
+    "chooseModeDependingOnYourPreferences": "Choose a mode depending on what you're looking for. You can switch this at any time.",
+    "recurringBilling": "Recurring billing, cancel any time.",
+    "noPackagesAvailable": "No packages available",
+    "terms": "Terms.",
+    "mostPopular": "MOST POPULAR"
+  },
+  "signupBirthday": {
+    "whatIsYourBirthday": "What's your date of birth?",
+    "thisCantBeChangedLater": "This can't be changed later"
+  },
+  "signupEmail": {
+    "whatisYourEmail": "What's your email?",
+    "weuseToRecoverAccount": "We use this to recover your account if can't log in.",
+    "emailExample": "email@example.com",
+    "pleaseEnterValidEmail": "Please enter valid Email.",
+    "emailAlreadyInUse": "This email is already registered to another user"
+  },
+  "signupGender": {
+    "whatIsYourGender": "What’s your gender?",
+    "man": "Man",
+    "women": "Women",
+    "cantBeChangedLater": "This can't be changed later"
+  },
+  "signupGoToMass": {
+    "howOftenYouGoToMass": "How often do you go to mass?",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "mostWeeks": "Most Weeks",
+    "majorHolidays": "Major Holidays",
+    "iamNotPracticing": "I'm not practicing",
+    "iamNotCatholic": "I'm not catholic"
+  },
+  "signupLocation": {
+    "youWillNeedToEnableLocation": "You'll need to enable your location in order to use Gather",
+    "myLocation": "%{MY_LOCATION} my location",
+    "currentLocation": "Current Location: %{location}"
+  },
+  "signupName": {
+    "whatIsYourName": "What's your name?",
+    "whatShouldYourMatchesCallYou": "What should your matches call you?"
+  },
+  "signupNotfications": {
+    "neverMissAMesasge": "Never miss a message from someone great",
+    "enableNotifications": "Enable notifications",
+    "disableNotifications": "Disable notifications"
+  },
+  "signupOtp": {
+    "enterVerificationCode": "Enter your verification code",
+    "edit": "Edit",
+    "didntGetCode": "Didn't get a code?"
+  },
+  "signupPhoneNumber": {
+    "errorReported": "Error Reported",
+    "thanksForReportingError": "Thanks for reporting this error.",
+    "whatIsYourCell": "What’s your cell phone number?",
+    "willSendYouTextVerification": "We'll send you a text with a verification code to make sure you're real. Message and data rates may apply.",
+    "hmm": "Hmm..."
+  },
+  "signupPhotos": {
+    "useYourBestPhotos": "Use your best photos & show who you are!",
+    "justBeYourself": "Just be yourself & show some personality! :)"
+  },
+  "signupProfileAnswers": {
+    "writeProfileAnswer": "Write your profile answers"
+  },
+  "signupWaitList": {
+    "message": "Easily connect with Catholics like yourself and develop meaningful relationships",
+    "subject": "Join the Gather: Catholic relationships",
+    "title": "Join the Gather: Catholic relationships",
+    "weAreOnOurWay": "We are on our way!",
+    "moreSignupsToLaunch": "more signups to launch",
+    "letsGetThere": "Let's get there",
+    "tapToGetNotified": "Tap here to get notified when we launch"
+  },
+  "survey": {
+    "oneQuickQuestion": "One quick question before you go",
+    "whyDidYouDelete": "Why did you delete Gather?",
+    "selectMultiple": "You can select multiple"
+  },
+  "welcome": {
+    "welcomeToGather": "Welcome to Gather",
+    "reviewGuideLines": "Please review and follow our guidelines",
+    "meaningful": "Meaningful",
+    "description": "Real, meaningful relationships happen in real life. Meet and chat here, but don't let it stay here.",
+    "beKind": "Be kind and respectful and keep with Church teachings. Talk and listen as Christ would.",
+    "beCareful": " Be careful about sharing info. We all want to make real relationships in person but safety comes first.",
+    "iAgree": "I Agree"
+  },
+  "accountModal": {
+    "account": "Account",
+    "notifications": "Notifications",
+    "pushNotification": "Push Notifications",
+    "newLikes": "New likes",
+    "likesRefresh": "Likes refresh",
+    "email": "Email",
+    "newMessage": "New messages",
+    "newMatches": "New matches",
+    "membership": "Membership",
+    "manageMySubscription": "Manage my subscription",
+    "legal": "Legal",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "logout": "Log out",
+    "deleteAccount": "Delete account",
+    "restorePurchase": "Restore Purchase",
+    "weCouldntFind": "We couldn't find any previous purchases for you.",
+    "errorRestoringPurchase": "Error Restoring Purchase",
+    "restorePurchases": "Restore Purchases"
+  },
+  "deleteAccountModal": {
+    "areYouSure": "Are you sure?",
+    "description": "Deleting your account will permanently erase convos with your matches.",
+    "confirmDelete": "Confirm delete"
+  },
+  "disableNotificationsModal": {
+    "areYouSure": "Are you sure?",
+    "description": "By disabling notifications, you'll miss new likes, matches and messages from other members.",
+    "enableNotifications": "Enable notifications",
+    "notNow": "Not Now"
+  },
+  "errorModal": {
+    "numberDidntWork": "That number didn’t work, either because it’s a landline or an unreachable carrier.",
+    "editNumber": "Edit number",
+    "reportError": "Report Error"
+  },
+  "imageCard": {
+    "update": "Update",
+    "cancel": "Cancel",
+    "prompt": "Prompt",
+    "wouldYouLikeToUpdatePicture": "Would you like to update your picture?"
+  },
+  "notificationAlert": {
+    "seeWhenReplies": "See when %{firstName} replies",
+    "turnOnNotifications": "Turn on notifications so you know right away when %{gender} messages you",
+    "enable": "ENABLE PUSH NOTIFICATIONS"
+  },
+  "preferenceModal": {
+    "confirmation": "Confirmation",
+    "doYouWantToSave": "Do you want to save your settings?",
+    "preferences": "Preferences",
+    "age": "Age",
+    "twoYearsEitherSide": "See people 2 years either side if I run out",
+    "distance": "Distance",
+    "upToMilesAway": "Up to %{distance} miles away",
+    "seePeopleAway": "See people slightly further away if I run out"
+  },
+  "profileAnswers": {
+    "selectAPrompt": "Select a prompt",
+    "writeYourOwnAnswer": "And write your own answer",
+    "wouldYouLikeToAddProfilePrompt": "Would you like to add your profile prompt",
+    "wouldYouLikeToUpdatePrompt": "Would you like to update your profile prompt",
+    "writeAnswer": "Write Answer",
+    "done": "Done",
+    "pressPenIcon": "Press the pen icon to add your prefered profile prompt"
+  },
+  "selectMode": {
+    "switchModeLater": "You'll be able to switch modes later",
+    "date": "Date",
+    "spark": "Spark something special",
+    "friends": "Friends",
+    "makeNewFriends": "Make new friends at every stage of life"
+  },
+  "workEducationModal": {
+    "addEducation": "Add education",
+    "updateEducation": "Would you like to update your education?",
+    "wouldYouAddEducation": "Would you like to add your education?",
+    "institution": "Institution",
+    "graduationYear": "Graduation Year",
+    "add": "Add",
+    "wouldYouUpdateJobTitle": "Would you like to update your job title?",
+    "wouldYouAddJobTitle": "Would you like to add your job title?",
+    "addJob": "Add job",
+    "yourTitle": "Your title",
+    "companyPlaceholder": "Company (or just industry)"
+  }
 }

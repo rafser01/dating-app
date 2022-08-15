@@ -23,6 +23,7 @@ import ProgressBar from '../../components/ProgressBar'
 import { AMPLITUDE_FILL_DATE_OF_BIRTH } from '../../constants/amplitude'
 import { subtractYears } from '../../utils/helper'
 import { DEFAULT_AGE } from '../../constants/appConstants'
+import { translate } from '../../i18n'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false)
@@ -96,7 +97,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   return (
     <>
       <SignUpTemplate
-        title="What's your date of birth?"
+        title={translate('signupBirthday.whatIsYourBirthday')}
         disabled={age < 18}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}>
@@ -113,7 +114,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
               <SignUpBirthdayAgeContainer />
               <SignUpBirthdayAgeText>Age {age}</SignUpBirthdayAgeText>
               <SignUpBirthdayCantChangeText>
-                {`This can't be changed later`}
+                {translate('signupBirthday.thisCantBeChangedLater')}
               </SignUpBirthdayCantChangeText>
             </View>
           </>
@@ -140,7 +141,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
               <SignUpBirthdayAgeContainer />
               <SignUpBirthdayAgeText>Age {age}</SignUpBirthdayAgeText>
               <SignUpBirthdayCantChangeText>
-                {`This can't be changed later`}
+                {translate('signupBirthday.thisCantBeChangedLater')}
               </SignUpBirthdayCantChangeText>
             </View>
           </View>

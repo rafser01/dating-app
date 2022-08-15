@@ -19,6 +19,7 @@ import { getMe, getUserProfile } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
+import { translate } from '../../i18n'
 
 const ProfileScreen = ({ navigation, route }: ProfileProps) => {
   const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
@@ -42,7 +43,7 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
 
   const handleSend = (message: string) => {
     if (!conversation) {
-      Alert.alert('Conversation not found')
+      Alert.alert(translate('common.conversationNotFound'))
       captureException(
         new Error('conversation not found'),
         SENTRY_LOG.CONVERSATION_NOT_FOUND,
@@ -51,7 +52,7 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
       return
     }
     if (!conversationUser) {
-      Alert.alert('Conversation user not found')
+      Alert.alert(translate('common.conversationUserNotFound'))
       captureException(
         new Error('conversationUser not found'),
         SENTRY_LOG.CONVERSATION_USER_NOT_FOUND,

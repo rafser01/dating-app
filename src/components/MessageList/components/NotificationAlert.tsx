@@ -12,6 +12,7 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import XIcon from '../../../assets/icons/x-icon.png'
 import { Color } from '../../../theme/color'
 import { theme } from '../../../theme'
+import { translate } from '../../../i18n'
 
 type Props = {
   onClose: () => void
@@ -54,21 +55,24 @@ const NotificationAlert = ({ onClose, conversationUser }: Props) => {
         <Img source={XIcon} style={styles.imageStyle} />
       </TouchableOpacity>
       <Text weight="bold" size={16}>
-        See when {conversationUser?.first_name} replies
+        {translate('notificationAlert.seeWhenReplies', {
+          firstName: conversationUser?.first_name,
+        })}
       </Text>
       <Text
         weight="bold"
         color="gray"
         align="center"
         style={styles.notificationText}>
-        Turn on notifications so you know right away when{' '}
-        {conversationUser?.gender === 'FEMALE' ? 'she' : 'he'} messages you
+        {translate('notificationAlert.turnOnNotifications', {
+          gender: conversationUser?.gender === 'FEMALE' ? 'she' : 'he',
+        })}
       </Text>
       <TouchableOpacity
         onPress={onActivateNotifications}
         style={styles.enableContainer}>
         <Text size={16} color="white" font="nats">
-          ENABLE PUSH NOTIFICATIONS
+          {translate('notificationAlert.enable')}
         </Text>
       </TouchableOpacity>
     </View>

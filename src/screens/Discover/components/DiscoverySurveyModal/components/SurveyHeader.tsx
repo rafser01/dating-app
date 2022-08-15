@@ -1,6 +1,7 @@
 import React from 'react'
 import { View, Image } from 'react-native'
 import { Text } from '../../../../../components'
+import { translate } from '../../../../../i18n'
 import {
   styles,
   SurveyHeader,
@@ -15,7 +16,7 @@ export const SurveyHeaderContainer: React.FC<Props> = ({ isThankYou }) => {
     return (
       <View style={styles.surveryHeaderContainer}>
         <Text style={styles.thankyouText}>
-          Thanks for helping grow the flock
+          {translate('discover.thanksForHelping')}
         </Text>
         <Image
           style={styles.logoStyle}
@@ -27,11 +28,10 @@ export const SurveyHeaderContainer: React.FC<Props> = ({ isThankYou }) => {
   return (
     <SurveyHeader>
       <SurveyHeaderMainText>
-        How did you hear about Gather?
+        {translate('discover.howDidYouHearAboutUs')}
       </SurveyHeaderMainText>
       <Text style={styles.headerSubtext}>
-        Help us grow the Flock by telling us which of these was most responsible
-        for you joining Gather.
+        {translate('discover.helpUsGrow')}
       </Text>
     </SurveyHeader>
   )

@@ -30,6 +30,7 @@ import Margin from '../Margin'
 import { RootState } from '../../store'
 import { IS_IOS } from '../../constants/breakpoint'
 import { MAX_DISTANCE } from '../../constants'
+import { translate } from '../../i18n'
 
 const MILES_INCREMENT = 10
 
@@ -149,8 +150,8 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
 
   const modifyPreferenceConfirmation = () =>
     Alert.alert(
-      'Confirmation',
-      'Do you want to save your settings?',
+      translate('preferenceModal.confirmation'),
+      translate('preferenceModal.doYouWantToSave'),
       [
         {
           text: 'Cancel',
@@ -197,7 +198,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
         <ModalPreferenceHeader>
           <ModalPreferenceCloseIcon onPress={handleCloseModal} />
           <Text size={20} style={styles.preferenceText}>
-            Preferences
+            {translate('preferenceModal.preferences')}
           </Text>
         </ModalPreferenceHeader>
         <Divider />
@@ -205,7 +206,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
         <ModalPreferenceContainerSubtitle
           style={{ backgroundColor: theme.colors.white }}>
           <Text size={16} color="gray" style={styles.ageStyle}>
-            Age
+            {translate('preferenceModal.age')}
           </Text>
           <SliderSectionGroup>
             <Text size={16} style={styles.betweenText}>
@@ -240,7 +241,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 ...styles.switchContainerStyle,
               }}>
               <Text size={14} style={styles.textAlign}>
-                See people 2 years either side if I run out
+                {translate('preferenceModal.twoYearsEitherSide')}
               </Text>
               <Switch
                 thumbColor={selectAge ? 'white' : '#B4B4B4'}
@@ -259,11 +260,13 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
 
         <ModalPreferenceContainerSubtitle>
           <Text size={16} color="gray" style={styles.distanceText}>
-            Distance
+            {translate('preferenceModal.distance')}
           </Text>
           <SliderSectionGroup>
             <Text size={16} style={styles.milesText}>
-              Up to {Math.floor(distance)} miles away
+              {translate('preferenceModal.upToMilesAway', {
+                distance: Math.floor(distance),
+              })}
             </Text>
             <Slider
               thumbTintColor={theme.colors.primary}
@@ -285,7 +288,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 backgroundColor: theme.colors.white,
               }}>
               <Text size={14} style={styles.textAlignLeft}>
-                See people slightly further away if I run out
+                {translate('preferenceModal.seePeopleAway')}
               </Text>
               <Switch
                 thumbColor={selectDistance ? 'white' : '#B4B4B4'}

@@ -17,6 +17,7 @@ import DisableNotificationsModal from '../../components/DisableNotificationsModa
 import { testAutomationIds } from '../../constants/testConfig'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
+import { translate } from '../../i18n'
 import { registerForPushNotificationsAsync } from '../../utils'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
@@ -69,7 +70,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
 
   return (
     <SignUpTemplate
-      title="Never miss a message from someone great"
+      title={translate('signupNotfications.neverMissAMesasge')}
       disabled={isEnabled === null}
       loading={loadingUser || loadingUpdateUserProfile}
       onNextPress={handleNextPress}
@@ -109,7 +110,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
                     ? theme.colors.black
                     : theme.colors.white,
               }}>
-              Enable notifications
+              {translate('signupNotfications.enableNotifications')}
             </SignUpNotificationText>
           </SignUpNotificationButton>
           <SignUpNotificationButton
@@ -130,7 +131,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
                     ? theme.colors.black
                     : theme.colors.white,
               }}>
-              Disable notifications
+              {translate('signupNotfications.disableNotifications')}
             </SignUpNotificationText>
           </SignUpNotificationButton>
         </SignUpNotificationContainer>

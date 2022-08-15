@@ -50,6 +50,7 @@ import { FlatList } from 'react-native-gesture-handler'
 import { Url } from '../../../constants'
 import { AMPLITUDE_SUBSCRIPTION } from '../../../constants/amplitude'
 import { SENTRY_LOG } from '../../../constants/sentryLog'
+import { translate } from '../../../i18n'
 
 let currentSlideIndex = 0
 let timer: undefined | ReturnType<typeof setInterval> | number
@@ -181,7 +182,9 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
                 size={30}
               />
             </CarouselCloseView>
-            <ModalheaderText>Upgrade to Premium</ModalheaderText>
+            <ModalheaderText>
+              {translate('settings.upgradeToPremium')}
+            </ModalheaderText>
             <CarouselCloseView></CarouselCloseView>
           </CarouselHeader>
 
@@ -251,7 +254,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           </PackageItemContainer>
           <TermsGroup>
             <PressableText>
-              <TermsText>Recurring billing, cancel any time.</TermsText>
+              <TermsText>{translate('settings.recurringBilling')}</TermsText>
               <TermsText>
                 {`By tapping the Continue, your payment will be charged to your ${
                   Platform.OS == 'android' ? 'Google Play' : 'App Store'
@@ -263,7 +266,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
                   // eslint-disable-next-line react-native/no-inline-styles
                   style={{ textDecorationLine: 'underline' }}>
                   {' '}
-                  Terms.
+                  {translate('settings.terms')}
                 </TermsText>
               </TermsText>
             </PressableText>
@@ -276,7 +279,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
                 }
                 requestPurchase(packages[selectedProductIndex].product_id)
               } else {
-                Alert.alert('No packages available')
+                Alert.alert(translate('settings.noPackagesAvailable'))
               }
             }}
             disabled={
@@ -286,7 +289,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
               <Loader color="white" size={24} />
             ) : (
               <Text color="white" font="nats" weight="600" size={22}>
-                Continue
+                {translate('common.continue')}
               </Text>
             )}
           </PressableContinue>

@@ -17,6 +17,7 @@ import { useDispatch } from 'react-redux'
 import { getUserThunk } from '../../store/user'
 
 import { useTheme } from 'styled-components'
+import { translate } from '../../i18n'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { conversations, isConversationsLoading, loading } = useSelector(
@@ -50,7 +51,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
       {!conversations || conversations?.data?.length == 0 ? (
         <MatchesEmptyContainer>
           <EmptySection
-            message="You’re new here! No messages yet. Keep liking people to start chatting!"
+            message={translate('matches.youAreNewHere')}
             image={MessageIcon}
             size={80}
           />

@@ -47,6 +47,7 @@ import { getMatch } from '../../fetchers/matches'
 import { TUserQuote } from '../../fetchers/user_quotes.types'
 import { getUserQuotes } from '../../fetchers/user_quotes'
 import { LikedComponent } from './components/Liked.component'
+import { translate } from '../../i18n'
 
 type Props = {
   authUser: TUser
@@ -249,7 +250,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
           scrollToBottom
           isTyping
           infiniteScroll
-          placeholder={'Send a message'}
+          placeholder={translate('common.sendAMessage')}
           alwaysShowSend
           bottomOffset={
             Platform.OS === 'ios' ? giftedKeyboardOffset() - 20 : undefined

@@ -38,6 +38,6 @@ export const SignUpEmailText = styled.Text`
   color: ${theme.colors.grey3};
   font-size: 28px;
   align-content: center;
-  padding-left: 10;
+  padding-left: 10px;
   padding-bottom: 0;
 `

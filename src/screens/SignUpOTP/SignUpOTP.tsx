@@ -37,6 +37,7 @@ import {
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { testAutomationIds } from '../../constants/testConfig'
 import useNotificationBadge from '../../hooks/use-notification-badge'
+import { translate } from '../../i18n'
 
 const CELL_COUNT = 6
 
@@ -209,7 +210,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     <>
       <SignUpTemplate
         icon={ShieldIcon}
-        title="Enter your verification code"
+        title={translate('signupOtp.enterVerificationCode')}
         disabled={code.length < 6}
         loading={loadingConfirmOTP || loadingCreateOTP}
         onNextPress={handleConfirmOTP}>
@@ -217,7 +218,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           Sent to {phone.replace(/\(|\)/g, '').replace('-', ' ')}
           <Text color="primary" onPress={() => navigation.goBack()}>
             {' '}
-            Edit
+            {translate('signupOtp.edit')}
           </Text>
         </Text>
         <CodeField
@@ -250,7 +251,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           )}
         />
         <TouchableOpacity onPress={handleShowActionSheetWithOptions}>
-          <Text color="primary">Didn&#39;t get a code?</Text>
+          <Text color="primary">{translate('signupOtp.didntGetCode')}</Text>
         </TouchableOpacity>
       </SignUpTemplate>
       <View style={styles.view}></View>

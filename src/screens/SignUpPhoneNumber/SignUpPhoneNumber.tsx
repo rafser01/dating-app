@@ -23,6 +23,7 @@ import ErrorModal from '../../components/ErroModal'
 import { AMPLITUDE_FILL_PHONE_NUMBER } from '../../constants/amplitude'
 import { testAutomationIds } from '../../constants/testConfig'
 import { theme } from '../../theme'
+import { translate } from '../../i18n'
 const SignUpPhoneNumberScreen = ({
   navigation,
   route,
@@ -53,13 +54,17 @@ const SignUpPhoneNumberScreen = ({
   )
 
   const reportError = () => {
-    Alert.alert('Error Reported', 'Thanks for reporting this error.', [
-      {
-        text: 'Ok',
-        onPress: () => navigation.goBack(),
-        style: 'cancel',
-      },
-    ])
+    Alert.alert(
+      translate('signupPhoneNumber.errorReported'),
+      translate('signupPhoneNumber.thanksForReportingError'),
+      [
+        {
+          text: 'Ok',
+          onPress: () => navigation.goBack(),
+          style: 'cancel',
+        },
+      ]
+    )
   }
 
   const closeModal = () => {
@@ -81,8 +86,8 @@ const SignUpPhoneNumberScreen = ({
     <>
       <SignUpTemplate
         icon={PhoneIcon}
-        title="What’s your cell phone number?"
-        subtext="We'll send you a text with a verification code to make sure you're real. Message and data rates may apply."
+        title={translate('signupPhoneNumber.whatIsYourCell')}
+        subtext={translate('signupPhoneNumber.willSendYouTextVerification')}
         disabled={phone.length < 12}
         loading={loadingCreateOTP}
         onNextPress={handleNextPress}>
@@ -113,7 +118,7 @@ const SignUpPhoneNumberScreen = ({
           visible={showError}
           onClose={closeModal}
           onOk={reportError}
-          tutorial="Hmm..."
+          tutorial={translate('signupPhoneNumber.hmm')}
           islikedPage={false}
         />
       )}

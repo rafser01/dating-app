@@ -26,6 +26,7 @@ import { UploadImageType } from '../../types/upload-image'
 
 import UploadImage from '../../components/UploadImage/UploadImage'
 import { AMPLITUDE_UPLOAD_PHOTOS } from '../../constants/amplitude'
+import { translate } from '../../i18n'
 
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const queryClient = useQueryClient()
@@ -97,7 +98,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   return (
     <>
       <SignUpTemplate
-        title="Use your best photos & show who you are!"
+        title={translate('signupPhotos.useYourBestPhotos')}
         disabled={
           (userImagesData || []).length < REQUIRED_PHOTOS_QUANTITY ||
           loadingUploadImages ||
@@ -106,7 +107,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleImagesUpload}>
         <SignUpPhotosTemplateSubtitle>
-          Just be yourself & show some personality! :)
+          {translate('signupPhotos.justBeYourself')}
         </SignUpPhotosTemplateSubtitle>
         <SignUpPhotosContainer>
           <UploadImage

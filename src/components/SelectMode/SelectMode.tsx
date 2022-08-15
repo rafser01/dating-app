@@ -16,6 +16,7 @@ import { theme } from '../../theme'
 import { MatchOption } from '../../types/api/match-option'
 import { useEffect } from 'react'
 import CheckIcon from '../../assets/icons/check-icon.png'
+import { translate } from '../../i18n'
 
 const SelectMode = ({
   showSubTitle = true,
@@ -39,7 +40,7 @@ const SelectMode = ({
       <SelectModeContainer>
         {showSubTitle && (
           <SelectModeSubtitle color="paragraph" size={16}>
-            {"You'll be able to switch modes later"}
+            {translate('selectMode.switchModeLater')}
           </SelectModeSubtitle>
         )}
 
@@ -47,10 +48,10 @@ const SelectMode = ({
           <SelectModeOption checked={isDate} onPress={() => setMode('DATE')}>
             <SelectModeOptionTexts>
               <SelectModeOptionTitle testID="testIDDate" checked={isDate}>
-                Date
+                {translate('selectMode.date')}
               </SelectModeOptionTitle>
               <SelectModeOptionText checked={isDate}>
-                Spark something special
+                {translate('selectMode.spark')}
               </SelectModeOptionText>
             </SelectModeOptionTexts>
             <SelectModeOptionCheck checked={isDate}>
@@ -72,10 +73,10 @@ const SelectMode = ({
                 size={20}
                 testID={'testIDFriends'}
                 checked={isFriends}>
-                Friends
+                {translate('selectMode.friends')}
               </SelectModeOptionTitle>
               <SelectModeOptionText checked={isFriends}>
-                Make new friends at every stage of life
+                {translate('selectMode.makeNewFriends')}
               </SelectModeOptionText>
             </SelectModeOptionTexts>
             <SelectModeOptionCheck checked={isFriends}>

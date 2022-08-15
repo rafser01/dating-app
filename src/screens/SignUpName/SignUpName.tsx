@@ -13,6 +13,7 @@ import ProgressBar from '../../components/ProgressBar'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { AMPLITUDE_FILL_NAME } from '../../constants/amplitude'
 import { testAutomationIds } from '../../constants/testConfig'
+import { translate } from '../../i18n'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const [name, setName] = useState('')
@@ -56,11 +57,11 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   return (
     <>
       <SignUpTemplate
-        title="What's your name?"
+        title={translate('signupName.whatIsYourName')}
         disabled={name.trim().length < 3}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNextPress}
-        subtext="What should your matches call you?">
+        subtext={translate('signupName.whatShouldYourMatchesCallYou')}>
         <SignUpPhoneNameContainer>
           <Input
             testID={testAutomationIds.testNameField}
