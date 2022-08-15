@@ -37,7 +37,7 @@ export const linkingConfig = ({
         return url
       }
       const response = await Notifications.getLastNotificationResponseAsync()
-      url = response?.notification.request.content.data.url as string
+      url = response?.notification?.request?.content?.data?.url as string
 
       return url
     },
@@ -47,7 +47,8 @@ export const linkingConfig = ({
 
       const subscription =
         Notifications.addNotificationResponseReceivedListener((response) => {
-          const url = response.notification.request.content.data.url as string
+          const url = response?.notification?.request?.content?.data
+            ?.url as string
           if (!navigationRef.isReady()) {
             setPendingNotification(true)
           } else {

@@ -11,3 +11,6 @@ export const PRODUCTION_PACKAGE_OR_BUNDLE_ID = 'com.bauhauslabs.koin'
 export const APP_STORE_LINK =
   'itms-apps://apps.apple.com/id/app/gather-catholic-relationships/id1489387099?l=id'
 export const PLAY_STORE_LINK = `market://details?id=${PRODUCTION_PACKAGE_OR_BUNDLE_ID}`
+
+export const NOTIFICATION_CHANNEL_ID_ANDROID = 'SENDBIRD_NOTIFICATION_CHANNEL'
+export const NOTIFICATION_CHANNEL_NAME = 'Gather'

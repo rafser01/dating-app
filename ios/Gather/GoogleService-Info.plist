@@ -3,21 +3,23 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>937468661481-dehtbltremtudf3sseeqg6412navo2vp.apps.googleusercontent.com</string>
+	<string>$(FIREBASE_CLIENT_ID)</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.937468661481-dehtbltremtudf3sseeqg6412navo2vp</string>
+	<string>$(FIREBASE_REVERSED_CLIENT_ID)</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>$(FIREBASE_ANDROID_CLIENT_ID)</string>
 	<key>API_KEY</key>
-	<string>AIzaSyA7x6Tz62THv0UnViLlDngau8UQ5Ha1an8</string>
+	<string>AIzaSyBNyKPMr3YWAG958OSfhkml0QLDF-YMTv4</string>
 	<key>GCM_SENDER_ID</key>
-	<string>937468661481</string>
+	<string>62939683153</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.bauhauslabs.koin</string>
+	<string>$(BUNDLE_ID)</string>
 	<key>PROJECT_ID</key>
-	<string>gather-70fd6</string>
+	<string>come-gather</string>
 	<key>STORAGE_BUCKET</key>
-	<string>gather-70fd6.appspot.com</string>
+	<string>come-gather.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:937468661481:ios:0674c47565f96df8bc6a78</string>
+	<string>1:62939683153:ios:b30c6c5126210477719b70</string>
 </dict>
 </plist>

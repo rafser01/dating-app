@@ -7,18 +7,6 @@ import { SENTRY_LOG } from '../../constants/sentryLog'
 
 const useNotificationBadge = () => {
   const updateBadge = async (queryClient: null | QueryClient) => {
-    const { status: existingStatus } = await Notifications.getPermissionsAsync()
-    if (existingStatus !== 'granted') {
-      const { status } = await Notifications.requestPermissionsAsync()
-      if (status !== 'granted') {
-        captureException(
-          new Error('Notification permission denied by user'),
-          SENTRY_LOG.NOTIFICATION_PERMISSION_DENIED,
-          ''
-        )
-        return
-      }
-    }
     let countersData
     try {
       countersData = await getCounters()

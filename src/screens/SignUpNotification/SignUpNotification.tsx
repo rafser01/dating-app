@@ -17,6 +17,7 @@ import DisableNotificationsModal from '../../components/DisableNotificationsModa
 import { testAutomationIds } from '../../constants/testConfig'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
+import { registerForPushNotificationsAsync } from '../../utils'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
@@ -75,9 +76,10 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       closeIcon={!showConfirmModal}>
       <DisableNotificationsModal
         visible={showConfirmModal}
-        onOk={() => {
+        onOk={async () => {
           setIsEnabled(true)
           setShowConfirmModal(false)
+          await registerForPushNotificationsAsync()
         }}
         onClose={() => {
           setShowConfirmModal(false)
@@ -96,8 +98,9 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
                   ? theme.colors.white4
                   : Color.PURPLE,
             }}
-            onPress={() => {
+            onPress={async () => {
               setIsEnabled(true)
+              await registerForPushNotificationsAsync()
             }}>
             <SignUpNotificationText
               style={{

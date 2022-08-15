@@ -2,12 +2,10 @@ import React, { useState, useEffect } from 'react'
 import SendBird, { UserMessage } from 'sendbird'
 
 import { useQueryClient } from 'react-query'
-import { useMutation } from 'react-query'
+
 import * as Amplitude from 'expo-analytics-amplitude'
 import { AppEventsLogger } from 'react-native-fbsdk-next'
 
-import { pushNotificationNewMessage } from '../../fetchers/users'
-import { TPushNotificationNewMessageRequest } from '../../fetchers/users.types'
 import { TUser } from '../../fetchers/users.types'
 import { createGenericContext } from '../../utils/create-generic-context'
 import {
@@ -31,6 +29,7 @@ import {
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG, SENTRY_LOG_SENDBIRD } from '../../constants/sentryLog'
 import store from '../../store'
+import { registerFCMToken } from '../../utils/register-fcm-token'
 
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
@@ -45,11 +44,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   // TODO: Rakin, set conversations are not using now. On next refactor or related task will cleanup this setter.
   const [conversations, setConversations] =
     useState<TConversationResponse | null>()
-
-  const { mutate: mutatePushNotificationNewMessage } = useMutation(
-    (body: TPushNotificationNewMessageRequest) =>
-      pushNotificationNewMessage(body)
-  )
 
   useEffect(() => {
     if (!sendbird) {
@@ -169,6 +163,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
             return reject(error)
           }
           if (user) {
+            await registerFCMToken()
             store?.dispatch(setSendBirdConnection(true))
             return resolve(true)
           }
@@ -237,9 +232,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
             return false
           }
 
-          mutatePushNotificationNewMessage({
-            user_id: user?.id,
-          })
           if (user) await sendMessageAnalytics(user)
 
           fetchMessagesByChannelUrl(channelUrl).then(
