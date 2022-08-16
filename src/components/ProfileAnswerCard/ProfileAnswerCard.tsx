@@ -4,7 +4,6 @@ import Loader from '../Loader'
 import { ProfileAnswerCardProps } from './ProfileAnswerCard.props'
 import {
   ProfileAnswerCardContainer,
-  ProfileAnswerCardQuestion,
   ProfileAnswerCardLoader,
   styles,
 } from './ProfileAnswerCard.styles'
@@ -17,9 +16,7 @@ function ProfileAnswerCard({
   return (
     <ProfileAnswerCardContainer
       style={Platform.OS === 'ios' ? styles.shadow : styles.elevation}>
-      <ProfileAnswerCardQuestion weight={answer ? 'bold' : 'normal'}>
-        {question}
-      </ProfileAnswerCardQuestion>
+      <Text style={styles.question}>{question}</Text>
       <Text style={styles.answer}>{answer}</Text>
       {loading && (
         <ProfileAnswerCardLoader>
