@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Modal, View, StyleSheet } from 'react-native'
+import { Modal, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
@@ -15,12 +15,12 @@ import {
   ProfileAnswersModalButtonEdit,
   ProfileAnswersModalButtonEditIcon,
   ProfileAnswersModalBodyTextArea,
+  styles,
 } from './ProfileAnswers.styled'
 import EditPenIcon from '../../assets/icons/editPen.png'
 import ProfilePromptsModal from './ProfilePromptsModal'
 import { TPrompt } from '../../fetchers/prompts.types'
 import { IS_IOS } from '../../constants/breakpoint'
-import { theme } from '../../theme'
 import { translate } from '../../i18n'
 
 type Props = {
@@ -47,6 +47,8 @@ const ProfileAnswersModal = ({
       isSignUp && setShowModal(!showModal)
     }
   }, [isSignUp])
+
+  const numCharsRemaining = ANSWER_MAX_LENGTH - updatedAnswer.quote.length
 
   return (
     <Modal animationType="slide" transparent={false} visible={visible}>
@@ -110,11 +112,16 @@ const ProfileAnswersModal = ({
                   quote: text,
                 })
               }}
-              maxLength={160}
+              maxLength={ANSWER_MAX_LENGTH}
               defaultValue={updatedAnswer.quote}
             />
-            <Text style={styles.answerLengthStyle}>
-              {ANSWER_MAX_LENGTH - updatedAnswer.quote.length}
+            <Text
+              style={
+                numCharsRemaining > 0
+                  ? styles.answerLengthStyle
+                  : { ...styles.answerLengthStyle, ...styles.red }
+              }>
+              {numCharsRemaining}
             </Text>
           </ProfileAnswersModalBody>
         </View>
@@ -132,18 +139,3 @@ const ProfileAnswersModal = ({
 }
 
 export default ProfileAnswersModal
-
-const styles = StyleSheet.create({
-  safeView: { flex: 1 },
-  innerContainer: { marginTop: 40 },
-  headerButton: { position: 'absolute', top: 15, left: 20 },
-  doneButtonStyle: { position: 'absolute', top: 15, right: 20 },
-  promptTextStyle: {
-    textAlign: 'center',
-    alignSelf: 'center',
-    color: theme.colors.grey3,
-    marginTop: 10,
-  },
-  bodyTextArea: { minHeight: 150 },
-  answerLengthStyle: { position: 'absolute', bottom: 30, right: 25 },
-})

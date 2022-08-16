@@ -1,5 +1,5 @@
 import styled from 'styled-components/native'
-import { Image, View } from 'react-native'
+import { Image, View, StyleSheet } from 'react-native'
 import Text from '../../components/Text'
 import { theme } from '../../theme'
 import { IconButton } from 'react-native-paper'
@@ -130,3 +130,19 @@ export const ProfileAnswersButton = styled(IconButton)`
 export const ProfileAnswersQuote = styled(Text)`
   margin-left: 5px;
 `
+
+export const styles = StyleSheet.create({
+  safeView: { flex: 1 },
+  innerContainer: { marginTop: 40 },
+  headerButton: { position: 'absolute', top: 15, left: 20 },
+  doneButtonStyle: { position: 'absolute', top: 15, right: 20 },
+  promptTextStyle: {
+    textAlign: 'center',
+    alignSelf: 'center',
+    color: theme.colors.grey3,
+    marginTop: 10,
+  },
+  bodyTextArea: { minHeight: 150 },
+  answerLengthStyle: { position: 'absolute', bottom: 30, right: 25 },
+  red: { color: 'red' },
+})
