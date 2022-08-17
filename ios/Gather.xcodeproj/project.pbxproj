@@ -13,7 +13,6 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		18ED8C2C2FDF4804AF160546 /* NATS-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0BCB027E25D040B0970A9326 /* NATS-Regular.ttf */; };
-		198626AA32B949D0B1AB917F /* Merriweather-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 94109DFDCFAD47678F4DA765 /* Merriweather-Bold.ttf */; };
 		2C547475FF9F607B50D63F59 /* Pods_Gather.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73C1C8715C692AC47A9A80CD /* Pods_Gather.framework */; };
 		36D14F89BF0C410B9463A018 /* Aclonica-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A04201A734094B0498687746 /* Aclonica-Regular.ttf */; };
 		3CDD8CE3451C4FE2ABB4AE1E /* Times-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C2C9B5E6850C4AFF8378C9BB /* Times-Bold.ttf */; };
@@ -58,7 +57,6 @@
 		8A0261892874C9DD00171842 /* Staging_DebugUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Staging_DebugUITests.swift; sourceTree = "<group>"; };
 		8A02618B2874C9DD00171842 /* Staging_DebugUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Staging_DebugUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		92B3E6B61098413FB03110CD /* HelveticaNeue-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "HelveticaNeue-Italic.ttf"; path = "../src/assets/fonts/HelveticaNeue-Italic.ttf"; sourceTree = "<group>"; };
-		94109DFDCFAD47678F4DA765 /* Merriweather-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Merriweather-Bold.ttf"; path = "../src/assets/fonts/Merriweather-Bold.ttf"; sourceTree = "<group>"; };
 		97B8CD3F546648068002DBEC /* noop-file.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = "noop-file.swift"; path = "Gather/noop-file.swift"; sourceTree = "<group>"; };
 		A04201A734094B0498687746 /* Aclonica-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Aclonica-Regular.ttf"; path = "../src/assets/fonts/Aclonica-Regular.ttf"; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = Gather/SplashScreen.storyboard; sourceTree = "<group>"; };
@@ -109,7 +107,6 @@
 				D108DB156E964AA18675A274 /* HelveticaNeue-Bold.ttf */,
 				92B3E6B61098413FB03110CD /* HelveticaNeue-Italic.ttf */,
 				7C884901752A4883A8543243 /* HelveticaNeue-Regular.ttf */,
-				94109DFDCFAD47678F4DA765 /* Merriweather-Bold.ttf */,
 				0BCB027E25D040B0970A9326 /* NATS-Regular.ttf */,
 				C2C9B5E6850C4AFF8378C9BB /* Times-Bold.ttf */,
 				41608E456BB347E9908C33F8 /* Times-Regular.ttf */,
@@ -312,7 +309,6 @@
 				BC309E5E1E46478A8F37E21C /* HelveticaNeue-Bold.ttf in Resources */,
 				002A2C1758A442A39E19441A /* HelveticaNeue-Italic.ttf in Resources */,
 				AF2538093C8E4106B02342B8 /* HelveticaNeue-Regular.ttf in Resources */,
-				198626AA32B949D0B1AB917F /* Merriweather-Bold.ttf in Resources */,
 				18ED8C2C2FDF4804AF160546 /* NATS-Regular.ttf in Resources */,
 				3CDD8CE3451C4FE2ABB4AE1E /* Times-Bold.ttf in Resources */,
 				091087F601654F51BDE8A65A /* Times-Regular.ttf in Resources */,
