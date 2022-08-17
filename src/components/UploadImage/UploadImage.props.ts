@@ -1,6 +1,5 @@
 import { Dispatch, SetStateAction } from 'react'
 import { TUserImage } from '../../fetchers/user_images.types'
-import { UploadImageType } from '../../types/upload-image'
 
 export interface UploadImageProps {
   userImages?: TUserImage[]
@@ -9,8 +8,8 @@ export interface UploadImageProps {
   loadingCompleted?: boolean
   qty: number
   required?: number
-  onLoaded: (images: UploadImageType[]) => void
-  onRemove?: (images: UploadImageType[]) => void
+  onLoaded: (images: TUserImage[]) => void
+  onRemove?: (images: TUserImage[]) => void
   showMessage?: (show: boolean) => void
   setAlertImagesRequirement?: Dispatch<SetStateAction<boolean>>
   loading?: boolean

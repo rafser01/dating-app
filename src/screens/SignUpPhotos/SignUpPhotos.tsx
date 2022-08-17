@@ -73,9 +73,9 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
 
   const { mutate: mutateUploadImages, isLoading: loadingUploadImages } =
     useMutation((body: TUploadImageType[]) => uploadImages(body), {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['UserImages', user?.id])
-        queryClient.invalidateQueries(['Me'])
+      onSuccess: async () => {
+        await queryClient.invalidateQueries(['UserImages', user?.id])
+        await queryClient.invalidateQueries(['Me'])
         setLoadingCompleted(true)
       },
       onError: () => {
@@ -85,9 +85,9 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
 
   const { mutate: mutateDeleteUserImage, isLoading: loadingDeleteImage } =
     useMutation((id: string) => deleteUserImage(id), {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['UserImages', user?.id])
-        queryClient.invalidateQueries(['Me'])
+      onSuccess: async () => {
+        await queryClient.invalidateQueries(['UserImages', user?.id])
+        await queryClient.invalidateQueries(['Me'])
       },
     })
 
@@ -129,9 +129,9 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
                 })
               )
             }}
-            onRemove={async (images: UploadImageType[]) => {
-              for await (const image of images) {
-                await mutateDeleteUserImage(image.id)
+            onRemove={async (imagesToRemove: UploadImageType[]) => {
+              for await (const imageToRemove of imagesToRemove) {
+                await mutateDeleteUserImage(imageToRemove.id)
               }
             }}
             userImages={userImagesData}

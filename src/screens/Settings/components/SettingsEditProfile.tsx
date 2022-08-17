@@ -54,6 +54,13 @@ const SettingsEditProfile = (Props: any) => {
   const queryClient = useQueryClient()
   const [loadingCompleted, setLoadingCompleted] = useState<boolean>(true)
 
+  const initialLoadingState = []
+  for (let i = 0; i < PHOTOS_QUANTITY; i++) {
+    initialLoadingState.push(false)
+  }
+
+  const [isLoadingArray, setLoadingArray] =
+    useState<boolean[]>(initialLoadingState)
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
   const { data: userImagesData } = useQuery<TUserImage[], Error>(
@@ -63,6 +70,8 @@ const SettingsEditProfile = (Props: any) => {
 
   const userImages =
     userImagesData?.filter((imageData) => !imageData.deleted) || []
+
+  console.log({ userImagesInSettingsEditProfile: userImages })
 
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
     ['UserQuotes', user?.id],
@@ -78,26 +87,24 @@ const SettingsEditProfile = (Props: any) => {
     }
   )
 
-  const { mutate: mutateUploadImages } = useMutation(
-    (body: TUploadImageType[]) => uploadImages(body),
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['UserImages', user?.id])
-        queryClient.invalidateQueries(['Me'])
-        setLoadingCompleted(true)
-      },
-      onError: () => {
-        setLoadingCompleted(true)
-      },
-    }
-  )
+  // const { mutate: mutateUploadImages } = useMutation(
+  //   (body: TUploadImageType[]) => uploadImages(body),
+  //   {
+  //     onSuccess: async () => {
+  //       await queryClient.invalidateQueries(['UserImages', user?.id])
+  //       setLoadingCompleted(true)
+  //     },
+  //     onError: () => {
+  //       setLoadingCompleted(true)
+  //     },
+  //   }
+  // )
 
   const { mutate: mutateDeleteUserImage } = useMutation(
     (id: string) => deleteUserImage(id),
     {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['UserImages', user?.id])
-        queryClient.invalidateQueries(['Me'])
+      onSuccess: async () => {
+        await queryClient.invalidateQueries(['UserImages', user?.id])
         setLoadingCompleted(true)
       },
       onError: () => {
@@ -137,21 +144,11 @@ const SettingsEditProfile = (Props: any) => {
               showRequired={false}
               qty={PHOTOS_QUANTITY}
               required={REQUIRED_PHOTOS_QUANTITY}
-              onLoaded={async (images: UploadImageType[]) => {
-                setLoadingCompleted(false)
-                await mutateUploadImages(
-                  images.map((image: UploadImageType) => {
-                    return {
-                      id: image.id,
-                      uri: image.uri,
-                      orderIndex: image.orderIndex,
-                      visible: image.visible,
-                      remote: image.remote,
-                    }
-                  })
-                )
+              onLoaded={async () => {
+                await queryClient.invalidateQueries(['UserImages', user?.id])
+                await queryClient.invalidateQueries(['Me'])
               }}
-              onRemove={async (images: UploadImageType[]) => {
+              onRemove={async (images: TUserImage[]) => {
                 for await (const image of images) {
                   await mutateDeleteUserImage(image.id)
                 }

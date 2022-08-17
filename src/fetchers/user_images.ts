@@ -90,13 +90,52 @@ export const uploadImages = async (
         presignedURL: data.presigned_upload_url,
         file: image.uri,
       })
-      await updateUserImage({ ...body, visible: true })
+      const image: TUserImage = await updateUserImage({
+        ...body,
+        visible: true,
+      })
     } catch (err) {
       captureException(err as Error, '', '')
       console.error(`Image-${image.orderIndex}`, 'failed to upload: ', err)
     }
   })
   await Promise.all(promises)
+}
+
+export const uploadImage = async (
+  image: TUploadImageType
+): Promise<TUserImage> => {
+  const contentType = `image/${image.uri.substr(
+    image.uri.lastIndexOf('.') + 1
+  )}`
+  try {
+    const body = {
+      order_index: String(image.orderIndex),
+      content_type: contentType,
+    }
+    const data = await generateUploadPresignedURL(body)
+    const { signature, public_id, timestamp } = data
+
+    // Cloudinary image upload
+    await uploadIntoCloudinary({ signature, public_id, timestamp }, image.uri)
+
+    // s3 Image upload
+    await s3PresignedUpload({
+      contentType,
+      presignedURL: data.presigned_upload_url,
+      file: image.uri,
+    })
+    const imageReturned: TUserImage = await updateUserImage({
+      ...body,
+      visible: true,
+    })
+
+    return imageReturned
+  } catch (err) {
+    captureException(err as Error, '', '')
+    console.error(`Image-${image.orderIndex}`, 'failed to upload: ', err)
+    throw new Error('Error uploading image: ' + err)
+  }
 }
 
 export const getUserImages = async (id?: string): Promise<TUserImage[]> => {

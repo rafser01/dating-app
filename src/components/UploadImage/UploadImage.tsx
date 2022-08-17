@@ -7,13 +7,13 @@ import {
 import { useEffect } from 'react'
 import { View } from 'react-native'
 import { useMemo } from 'react'
-import { UploadImageType } from '../../types/upload-image'
 import ImageCard from '../ImageCard/ImageCard'
 import {
   PHOTOS_QUANTITY,
   REQUIRED_PHOTOS_QUANTITY,
 } from '../../constants/photo'
 import { requestMediaLibraryPermission } from '.'
+import { TUserImage } from '../../fetchers/user_images.types'
 
 const UploadImage = ({
   qty = PHOTOS_QUANTITY,
@@ -32,13 +32,24 @@ const UploadImage = ({
     requestMediaLibraryPermission()
   }, [])
 
-  const handlePickImage = (image: UploadImageType) => {
+  const handlePickImage = (image: TUserImage) => {
     onLoaded([image])
   }
 
-  const handleRemove = (photo: UploadImageType) => {
+  const handleRemove = (photo: TUserImage) => {
+    // TODO
+    // if (image) {
+    //   if (userImages.length < 4) {
+    //     setAlertImagesRequirement && setAlertImagesRequirement(true)
+    //     showActionSheet()
+    //   } else {
+    //     onImageRemove && image && onImageRemove(image)
+    //   }
+    // }
     if (onRemove) onRemove([photo])
   }
+
+  console.log({ userImagesInUploadImage: userImages })
 
   return (
     <View>
@@ -49,23 +60,12 @@ const UploadImage = ({
             key={i}
             order={i}
             prompt={showPrompt && i === userImages.length - 1 ? 'Prompt' : null}
-            image={userImages
-              .map((image) => {
-                return {
-                  id: image.id,
-                  uri: image.url || image.s3_url,
-                  orderIndex: image.order_index,
-                  visible: image.visible,
-                  remote: true,
-                }
-              })
-              .find((image) =>
-                image.orderIndex === i && image.visible ? image : null
-              )}
+            image={userImages.find((image) =>
+              image.order_index === i && image.visible ? image : null
+            )}
             onImagePick={handlePickImage}
             onImageRemove={handleRemove}
             setAlertImagesRequirement={setAlertImagesRequirement}
-            userImages={userImages}
             loadingCompleted={loadingCompleted}
           />
         ))}
