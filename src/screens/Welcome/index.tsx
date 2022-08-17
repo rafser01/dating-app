@@ -3,11 +3,12 @@ import {
   View,
   Text,
   SafeAreaView,
-  Image,
   StyleSheet,
   TouchableOpacity,
   ScrollView,
 } from 'react-native'
+import FastImage from 'react-native-fast-image'
+
 import { useMutation, useQueryClient } from 'react-query'
 import { useDispatch } from 'react-redux'
 
@@ -56,7 +57,7 @@ const WelcomeScreen = () => {
         showsVerticalScrollIndicator={false}
         style={styles.scrollViewStyle}>
         <View style={styles.landingLogoContainer}>
-          <Image
+          <FastImage
             source={LandingLogo}
             resizeMode="contain"
             style={styles.logoStyle}
@@ -72,7 +73,7 @@ const WelcomeScreen = () => {
         </View>
         <View>
           <View style={styles.rules}>
-            <Image
+            <FastImage
               source={CheckIcon}
               resizeMode="contain"
               style={styles.checkIconStyle}
@@ -85,7 +86,7 @@ const WelcomeScreen = () => {
         </View>
         <View>
           <View style={styles.rules}>
-            <Image
+            <FastImage
               source={CheckIcon}
               resizeMode="contain"
               style={styles.checkIconStyle}
@@ -96,7 +97,7 @@ const WelcomeScreen = () => {
         </View>
         <View>
           <View style={styles.rules}>
-            <Image
+            <FastImage
               source={CheckIcon}
               resizeMode="contain"
               style={styles.checkIconStyle}

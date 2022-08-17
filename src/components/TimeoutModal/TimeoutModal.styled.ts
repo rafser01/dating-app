@@ -1,7 +1,8 @@
 import styled from 'styled-components'
 import { Modal } from 'react-native-paper'
-import { View, Image } from 'react-native'
+import { View } from 'react-native'
 import { SCREEN_WIDTH } from '../../constants/layout'
+import FastImage from 'react-native-fast-image'
 
 const TIMEOUT_MODAL_MARGIN = SCREEN_WIDTH * 0.35
 
@@ -15,7 +16,7 @@ export const TimeoutModalIconContainer = styled(View)`
   margin-top: ${TIMEOUT_MODAL_MARGIN}px;
 `
 
-export const TimeoutModalIcon = styled(Image)<{
+export const TimeoutModalIcon = styled(FastImage)<{
   width: number
   height: number
 }>`
