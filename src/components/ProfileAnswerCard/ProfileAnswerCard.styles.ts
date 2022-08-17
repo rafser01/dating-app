@@ -1,7 +1,6 @@
 import styled from 'styled-components/native'
 import { typography } from '../../theme/typography'
 import { SCREEN_WIDTH } from '../../constants/layout'
-import Text from '../Text'
 import { theme } from '../../theme'
 import { StyleSheet } from 'react-native'
 
@@ -19,13 +18,6 @@ export const ProfileAnswerCardContainer = styled.View`
   padding-horizontal: ${PADDING_CONTAINER}px;
   padding-vertical: ${PADDING_CONTAINER * 2}px;
 `
-export const ProfileAnswerCardQuestion = styled(Text).attrs(() => ({
-  size: QUESTION_FONT_SIZE,
-}))`
-  line-height: ${QUESTION_FONT_SIZE}px;
-  font-family: ${typography.alata};
-  margin-bottom: ${SCREEN_WIDTH * 0.05}px;
-`
 
 export const ProfileAnswerCardLoader = styled.View`
   position: absolute;
@@ -33,9 +25,14 @@ export const ProfileAnswerCardLoader = styled.View`
 
 export const styles = StyleSheet.create({
   answer: {
-    fontFamily: typography.times,
+    fontFamily: typography.timesBold,
     fontSize: ANSWER_FONT_SIZE,
     lineHeight: ANSWER_FONT_SIZE * 1.3,
+  },
+  question: {
+    fontFamily: typography.timesBold,
+    lineHeight: QUESTION_FONT_SIZE,
+    marginBottom: SCREEN_WIDTH * 0.05,
   },
   shadow: {
     shadowColor: theme.colors.black,
