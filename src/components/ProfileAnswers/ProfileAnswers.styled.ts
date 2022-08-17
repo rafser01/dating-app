@@ -144,5 +144,5 @@ export const styles = StyleSheet.create({
   },
   bodyTextArea: { minHeight: 150 },
   answerLengthStyle: { position: 'absolute', bottom: 30, right: 25 },
-  red: { color: 'red' },
+  red: { color: theme.colors.error },
 })

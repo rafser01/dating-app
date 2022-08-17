@@ -101,7 +101,7 @@
   "signupGender": {
     "whatIsYourGender": "What’s your gender?",
     "man": "Man",
-    "women": "Women",
+    "women": "Woman",
     "cantBeChangedLater": "This can't be changed later"
   },
   "signupGoToMass": {
