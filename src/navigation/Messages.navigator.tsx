@@ -1,11 +1,13 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useTheme } from 'styled-components'
+import { useIsFocused } from '@react-navigation/native'
 
 import ChatScreen from '../screens/Chat'
 import ProfileScreen from '../screens/Profile'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { SCREEN_WIDTH } from '../constants/layout'
 import { TConversation } from '../fetchers/conversations.types'
+import { useRouteContext } from '../contexts/route'
 
 export type MessagesParamList = {
   CHATS_SCREEN: {
@@ -21,6 +23,16 @@ const Tab = createMaterialTopTabNavigator()
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function MessagesNavigator({ route }: any) {
   const theme = useTheme()
+  const isFocused = useIsFocused()
+  const { setCurrentUserRoute } = useRouteContext()
+
+  useEffect(() => {
+    if (isFocused) {
+      setCurrentUserRoute('CHATS_SCREEN')
+    } else {
+      setCurrentUserRoute('HOME')
+    }
+  }, [isFocused])
 
   return (
     <Tab.Navigator

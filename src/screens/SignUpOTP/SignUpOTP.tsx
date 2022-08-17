@@ -76,87 +76,83 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     }
   )
 
-  const {
-    mutate: mutateConfirmOTP,
-    isLoading: loadingConfirmOTP,
-    error,
-  } = useMutation(
-    (body: TRegisterUserOrLoginRequest) => registerUserOrLogin(body),
-    {
-      onSuccess: async (response: TRegisterUserOrLoginResponse) => {
-        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_VERIFY_PHONE_NUMBER, {
-          phone,
-        })
-
-        Amplitude.setUserIdAsync(phone)
-
-        if (pushToken)
-          await mutateUpsertUserPushToken({ expo_push_token: pushToken })
-
-        if (response.profile_completed) {
-          // TODO: Ali - What is the difference between having state profile_completed=true & pending_signup_step:SIGN_UP_WELCOME_SCREEN ?
-          const userData: TUser = response
-          const milesAway = calculateMilesAwayToDC(userData)
-          const isWithin25MilesToDC = milesAway && milesAway <= 25
-          const userProperties: { [key: string]: unknown } = {
-            isWithin25MilesDC: isWithin25MilesToDC,
-            is_profile_completed: response.profile_completed,
-            dob: response.birth_date,
-            email: response.email,
-            gender: response.gender,
-            mass_attendance: response.go_to_mass,
-            location: response.location,
-            mode: response.match_mode,
-            name: response.first_name,
-            notifications:
-              response.email_enabled_new_likes ||
-              response.email_enabled_new_matches ||
-              response.email_enabled_new_messages ||
-              response.push_enabled_new_likes ||
-              response.push_enabled_new_matches ||
-              response.push_enabled_new_messages,
-          }
-          if (response.subscription) {
-            userProperties['is_subscriber'] = true
-            userProperties['subscription_product_id'] =
-              response.subscription?.product_id
-            userProperties['subscription_price'] = response?.subscription?.price
-            userProperties['subscription_duration'] =
-              response?.subscription?.duration
-          }
-          Amplitude.setUserPropertiesAsync(userProperties)
-          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LOGIN, {
-            phone: phone,
-          })
-          queryClient.invalidateQueries(['Me'])
-          // User will be navigated to Primary Navigator as condition in Root will be met
-          await updateBadge(queryClient)
-        } else {
-          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_ACCOUNT_CREATED, {
+  const { mutate: mutateConfirmOTP, isLoading: loadingConfirmOTP } =
+    useMutation(
+      (body: TRegisterUserOrLoginRequest) => registerUserOrLogin(body),
+      {
+        onSuccess: async (response: TRegisterUserOrLoginResponse) => {
+          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_VERIFY_PHONE_NUMBER, {
             phone,
           })
 
-          // Log FB events
-          AppEventsLogger.logEvent(
-            AppEventsLogger.AppEvents.CompletedRegistration,
-            {
-              [AppEventsLogger.AppEventParams.RegistrationMethod]: 'OTP',
-            }
-          )
-          AppEventsLogger.logEvent('Start Signup')
+          Amplitude.setUserIdAsync(phone)
 
-          navigation.navigate(
-            response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'
-          )
-        }
-      },
-      onError: () => {
-        if (error) {
+          if (pushToken)
+            await mutateUpsertUserPushToken({ expo_push_token: pushToken })
+
+          if (response.profile_completed) {
+            // TODO: Ali - What is the difference between having state profile_completed=true & pending_signup_step:SIGN_UP_WELCOME_SCREEN ?
+            const userData: TUser = response
+            const milesAway = calculateMilesAwayToDC(userData)
+            const isWithin25MilesToDC = milesAway && milesAway <= 25
+            const userProperties: { [key: string]: unknown } = {
+              isWithin25MilesDC: isWithin25MilesToDC,
+              is_profile_completed: response.profile_completed,
+              dob: response.birth_date,
+              email: response.email,
+              gender: response.gender,
+              mass_attendance: response.go_to_mass,
+              location: response.location,
+              mode: response.match_mode,
+              name: response.first_name,
+              notifications:
+                response.email_enabled_new_likes ||
+                response.email_enabled_new_matches ||
+                response.email_enabled_new_messages ||
+                response.push_enabled_new_likes ||
+                response.push_enabled_new_matches ||
+                response.push_enabled_new_messages,
+            }
+            if (response.subscription) {
+              userProperties['is_subscriber'] = true
+              userProperties['subscription_product_id'] =
+                response.subscription?.product_id
+              userProperties['subscription_price'] =
+                response?.subscription?.price
+              userProperties['subscription_duration'] =
+                response?.subscription?.duration
+            }
+            Amplitude.setUserPropertiesAsync(userProperties)
+            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LOGIN, {
+              phone: phone,
+            })
+            queryClient.invalidateQueries(['Me'])
+            // User will be navigated to Primary Navigator as condition in Root will be met
+            await updateBadge(queryClient)
+          } else {
+            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_ACCOUNT_CREATED, {
+              phone,
+            })
+
+            // Log FB events
+            AppEventsLogger.logEvent(
+              AppEventsLogger.AppEvents.CompletedRegistration,
+              {
+                [AppEventsLogger.AppEventParams.RegistrationMethod]: 'OTP',
+              }
+            )
+            AppEventsLogger.logEvent('Start Signup')
+
+            navigation.navigate(
+              response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'
+            )
+          }
+        },
+        onError: () => {
           messageHandler.danger('Invalid OTP', false)
-        }
-      },
-    }
-  )
+        },
+      }
+    )
 
   const handleGetCode = async () => {
     await mutateCreateOTP(

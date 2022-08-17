@@ -82,6 +82,7 @@ export const PrimaryNavigator = () => {
   const { data: countersData } = useQuery<TCounters, Error>(['Counters'], () =>
     getCounters()
   )
+
   const { isSendBirdConnected } = useSelector(
     (state: RootState) => state.matches
   )
@@ -130,9 +131,22 @@ export const PrimaryNavigator = () => {
     }
   }, [isSendBirdConnected])
 
+  const getValue = () => {
+    switch (currentRoute) {
+      case 'CHATS_SCREEN':
+        setShowTab(false)
+        return 0
+      default:
+        if (showTab) {
+          return 1
+        } else {
+          return 0
+        }
+    }
+  }
   useEffect(() => {
     Animated.timing(transform, {
-      toValue: showTab ? 1 : 0,
+      toValue: getValue(),
       duration: 1000,
       useNativeDriver: true,
     }).start()

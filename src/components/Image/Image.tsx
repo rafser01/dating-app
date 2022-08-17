@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react'
-import { Image as ReactImage } from 'react-native'
+import FastImage from 'react-native-fast-image'
 
 import Loader from '../Loader'
 import { ImageLoader } from './Image.styled'
@@ -9,8 +9,8 @@ const Image = ({ url, style, loaderStyle }: ImageProps) => {
   const [loading, setLoading] = useState(false)
   const imageWidget = useMemo(() => {
     return (
-      <ReactImage
-        source={{ uri: url }}
+      <FastImage
+        source={{ uri: url, priority: FastImage.priority.normal }}
         style={style}
         onLoadStart={() => setLoading(true)}
         onLoadEnd={() => setLoading(false)}

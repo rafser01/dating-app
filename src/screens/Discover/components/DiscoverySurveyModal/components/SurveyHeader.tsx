@@ -1,5 +1,7 @@
 import React from 'react'
-import { View, Image } from 'react-native'
+import { View } from 'react-native'
+import FastImage from 'react-native-fast-image'
+
 import { Text } from '../../../../../components'
 import { translate } from '../../../../../i18n'
 import {
@@ -18,7 +20,7 @@ export const SurveyHeaderContainer: React.FC<Props> = ({ isThankYou }) => {
         <Text style={styles.thankyouText}>
           {translate('discover.thanksForHelping')}
         </Text>
-        <Image
+        <FastImage
           style={styles.logoStyle}
           source={require('../../../../../assets/icons/new-logo.png')}
         />

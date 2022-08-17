@@ -1,12 +1,10 @@
 import styled from 'styled-components/native'
 import { typography } from '../../theme/typography'
 import { SCREEN_WIDTH } from '../../constants/layout'
-import Text from '../Text'
 import { StyleSheet } from 'react-native'
 import { theme } from '../../theme'
 
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
-const ABOUT_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.57
 const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.69
 const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
 
@@ -31,14 +29,10 @@ export const ProfileAboutIcon = styled.Image`
   margin-right: 10px;
 `
 
-export const ProfileAboutCardTitle = styled(Text).attrs(() => ({
-  size: ABOUT_FONT_SIZE,
-}))``
-
 export const styles = StyleSheet.create({
   body: {
     fontSize: ANSWER_FONT_SIZE,
-    fontFamily: typography.times,
+    fontFamily: typography.timesBold,
     marginTop: 10,
     lineHeight: ANSWER_FONT_SIZE * 1.5,
   },
@@ -49,4 +43,7 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.16,
   },
   elevation: { elevation: 8 },
+  title: {
+    fontFamily: typography.timesBold,
+  },
 })

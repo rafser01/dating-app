@@ -1,9 +1,10 @@
 import styled from 'styled-components/native'
-import { View, Image } from 'react-native'
+import { View } from 'react-native'
 import { Divider } from 'react-native-paper'
 import { Text } from '../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { scale } from '../../utils/media'
+import FastImage from 'react-native-fast-image'
 
 const DISCOVER_MARGIN = SCREEN_WIDTH * 0.1
 
@@ -26,13 +27,13 @@ export const DiscoverPreference = styled.TouchableOpacity`
   margin-right: 15px;
 `
 
-export const DiscoverPreferenceIcon = styled(Image)`
+export const DiscoverPreferenceIcon = styled(FastImage)`
   width: 25px;
   height: 25px;
   top: -10px;
 `
 
-export const ReportIcon = styled(Image)`
+export const ReportIcon = styled(FastImage)`
   width: 25px;
   height: 25px;
   resize-mode: contain;

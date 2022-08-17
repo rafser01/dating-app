@@ -33,6 +33,12 @@ So here’s the hierarchy:
 - Chat: Helvetica Neue
 - Everything else: Alata
 
+### Adding a new font
+
+1. Find .ttf on Google Fonts
+2. Add to `src/assets/fonts`
+3. Run `npx react-native-asset`
+
 ## Setup & Run Locally:
 
 ### Clone repository

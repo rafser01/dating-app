@@ -2,7 +2,8 @@ import React from 'react'
 import * as Amplitude from 'expo-analytics-amplitude'
 
 import { useQueryClient, useMutation } from 'react-query'
-import { TouchableOpacity, View, Image as Img, StyleSheet } from 'react-native'
+import { TouchableOpacity, View, StyleSheet } from 'react-native'
+import FastImage from 'react-native-fast-image'
 
 import { updateUserProfile } from '../../../fetchers/users'
 import { TUser, TUserUpdateRequest } from '../../../fetchers/users.types'
@@ -52,7 +53,7 @@ const NotificationAlert = ({ onClose, conversationUser }: Props) => {
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={onClose} style={styles.onCloseContainer}>
-        <Img source={XIcon} style={styles.imageStyle} />
+        <FastImage source={XIcon} style={styles.imageStyle} />
       </TouchableOpacity>
       <Text weight="bold" size={16}>
         {translate('notificationAlert.seeWhenReplies', {

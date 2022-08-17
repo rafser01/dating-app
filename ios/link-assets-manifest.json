@@ -1,0 +1,37 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "src/assets/fonts/Aclonica-Regular.ttf",
+      "sha1": "b928675a5e0d95097f80810091b20b61be2a36b4"
+    },
+    {
+      "path": "src/assets/fonts/Alata-Regular.ttf",
+      "sha1": "ae96cb157bdf185ebf72934557dd5a62d0734a90"
+    },
+    {
+      "path": "src/assets/fonts/HelveticaNeue-Bold.ttf",
+      "sha1": "16aad27a7baa301b1da34bfd2525ec937139331d"
+    },
+    {
+      "path": "src/assets/fonts/HelveticaNeue-Italic.ttf",
+      "sha1": "347ea83b9c0a9d21c23ffff94ea06dd49eb35095"
+    },
+    {
+      "path": "src/assets/fonts/HelveticaNeue-Regular.ttf",
+      "sha1": "7ee5c573e3d3c1a8101befa7d89224c462c33554"
+    },
+    {
+      "path": "src/assets/fonts/NATS-Regular.ttf",
+      "sha1": "095391a4b15e141773963345dadea270460c00df"
+    },
+    {
+      "path": "src/assets/fonts/Times-Bold.ttf",
+      "sha1": "c7b20d7aa2cf3235a596211acb6294999d81f36b"
+    },
+    {
+      "path": "src/assets/fonts/Times-Regular.ttf",
+      "sha1": "b2e16b63f0047f4096ed5bbc3b691c44be7b3fc7"
+    }
+  ]
+}

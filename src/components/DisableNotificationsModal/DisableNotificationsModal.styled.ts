@@ -1,6 +1,7 @@
-import { Image, View } from 'react-native'
+import { View } from 'react-native'
 import { Modal } from 'react-native-paper'
 import styled from 'styled-components'
+import FastImage from 'react-native-fast-image'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { Text } from '../../components'
 import { typography } from '../../theme/typography'
@@ -25,7 +26,7 @@ export const DisableNotificationsImageContainer = styled(View)`
   align-items: center;
 `
 
-export const DisableNotificationsImage = styled(Image)`
+export const DisableNotificationsImage = styled(FastImage)`
   width: ${IMAGE_SIZE + 100}px;
   height: ${IMAGE_SIZE}px;
 `
