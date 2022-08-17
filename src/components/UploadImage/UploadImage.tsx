@@ -39,6 +39,7 @@ const UploadImage = ({
   const handleRemove = (photo: UploadImageType) => {
     if (onRemove) onRemove([photo])
   }
+
   return (
     <View>
       <UploadImageContainer>
