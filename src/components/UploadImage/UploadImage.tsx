@@ -6,8 +6,12 @@ import {
 } from './UploadImage.styled'
 import { useEffect } from 'react'
 import { View } from 'react-native'
+import { useMemo } from 'react'
 import ImageCard from '../ImageCard/ImageCard'
-import { REQUIRED_PHOTOS_QUANTITY } from '../../constants/photo'
+import {
+  PHOTOS_QUANTITY,
+  REQUIRED_PHOTOS_QUANTITY,
+} from '../../constants/photo'
 import { requestMediaLibraryPermission } from '.'
 import { TUserImage } from '../../fetchers/user_images.types'
 
@@ -21,6 +25,11 @@ const UploadImage = ({
   setAlertImagesRequirement,
   loadingCompleted,
 }: UploadImageProps) => {
+  const imagesRender = useMemo(
+    () => [...Array(PHOTOS_QUANTITY).keys()],
+    [PHOTOS_QUANTITY]
+  )
+
   useEffect(() => {
     requestMediaLibraryPermission()
   }, [])
@@ -43,19 +52,18 @@ const UploadImage = ({
   }
 
   console.log({ userImagesInUploadImage: userImages })
-
-  const images = userImages.filter((image) => image.visible)
+  console.log({ imagesRender })
 
   return (
     <View>
       <UploadImageContainer>
-        {images.map((image, i) => (
+        {imagesRender.map((i) => (
           <ImageCard
             testID={`testImageUpload${i}`}
             key={i}
             order={i}
             prompt={showPrompt && i === userImages.length - 1 ? 'Prompt' : null}
-            image={images.find((image) =>
+            image={userImages.find((image) =>
               image.order_index === i && image.visible ? image : null
             )}
             onImagePick={handlePickImage}
