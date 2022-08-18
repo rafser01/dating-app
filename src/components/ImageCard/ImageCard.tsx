@@ -104,7 +104,7 @@ const ImageCard = ({
   //   actionSheet?.current.show()
   // }
 
-  console.log({ order, isLoading })
+  console.log({ order, isLoading, image })
 
   return (
     <ImageCardContainer
@@ -115,7 +115,7 @@ const ImageCard = ({
       {image ? (
         <>
           <Image
-            url={image.url || image.cloudinary_url}
+            url={image.url || image.cloudinary_url || image.s3_url}
             style={customActionSheetStyles.imageStyle}
           />
           <ImageCardRemoveIcon>

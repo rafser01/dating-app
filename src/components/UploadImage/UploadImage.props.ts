@@ -6,7 +6,6 @@ export interface UploadImageProps {
   showRequired?: boolean
   showPrompt?: boolean
   loadingCompleted?: boolean
-  qty: number
   required?: number
   onLoaded: (images: TUserImage[]) => void
   onRemove?: (images: TUserImage[]) => void
