@@ -88,8 +88,15 @@ export type TUser = {
   apple_purchase_receipt?: AppleReceipt
   subscription?: UserSubscription
   images?: TUserImage[]
+  metro?: Metro | null
 }
 
+export interface Metro {
+  name: string
+  state: string
+  latitude: number
+  longitude: number
+}
 export interface AppleReceipt {
   productId?: string
   transactionDate?: string
