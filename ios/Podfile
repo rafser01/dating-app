@@ -19,7 +19,7 @@ target 'Gather' do
   use_expo_modules!
   config = use_native_modules!
 
-  use_frameworks! :linkage => podfile_properties['ios.useFrameworks'].to_sym if podfile_properties['ios.useFrameworks']
+  use_frameworks! :linkage => :static
 
   # Flags change depending on the env values.
   flags = get_default_flags()
@@ -43,6 +43,17 @@ target 'Gather' do
 
   post_install do |installer|
     react_native_post_install(installer)
+    # ccache to speed up build on development mode
+    # ref: https://reactnative.dev/docs/build-speed
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        # Using the un-qualified names means you can swap in different implementations, for example ccache
+        config.build_settings["CC"] = "clang"
+        config.build_settings["LD"] = "clang"
+        config.build_settings["CXX"] = "clang++"
+        config.build_settings["LDPLUSPLUS"] = "clang++"
+      end
+    end
     __apply_Xcode_12_5_M1_post_install_workaround(installer)
   end
 

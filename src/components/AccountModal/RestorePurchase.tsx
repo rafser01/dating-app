@@ -24,6 +24,7 @@ import { useDispatch } from 'react-redux'
 import { AppDispatch } from '../../store'
 import { getUserThunk, setUser } from '../../store/user'
 import { TouchableOpacity } from 'react-native-gesture-handler'
+import { translate } from '../../i18n'
 
 let timeOutId: undefined | ReturnType<typeof setInterval>
 
@@ -56,14 +57,19 @@ export const RestorePurchase: React.FC = () => {
           )
         )
         setLoading(false)
-        Alert.alert('Failed', e?.response?.data?.msg || 'Restore Purchase')
+        Alert.alert(
+          'Failed',
+          e?.response?.data?.msg || translate('accountModal.restorePurchase')
+        )
       },
     }
   )
 
   return (
     <>
-      <AccountModalSubHeader>Membership</AccountModalSubHeader>
+      <AccountModalSubHeader>
+        {translate('common.membership')}
+      </AccountModalSubHeader>
       <Divider />
       {isLoading ? (
         <ActivityIndicator color={Color.PURPLE} size={'small'} />
@@ -89,20 +95,25 @@ export const RestorePurchase: React.FC = () => {
                 } else {
                   setLoading(false)
                   Alert.alert(
-                    'Restore Purchase',
-                    "We couldn't find any previous purchases for you."
+                    translate('accountModal.restorePurchase'),
+                    translate('accountModal.weCouldntFind')
                   )
                 }
               } catch (error) {
                 setLoading(false)
-                Alert.alert('Error Restoring Purchase', error?.message)
+                Alert.alert(
+                  translate('accountModal.errorRestoringPurchase'),
+                  error?.message
+                )
               }
             } else {
               setLoading(false)
             }
           }}>
           <View>
-            <MembershipDetailText>Restore Purchases</MembershipDetailText>
+            <MembershipDetailText>
+              {translate('accountModal.restorePurchases')}
+            </MembershipDetailText>
           </View>
           <SettingsContainerItemIcon
             source={ArrowRightIcon}

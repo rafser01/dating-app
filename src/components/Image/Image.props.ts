@@ -1,7 +1,7 @@
-import { StyleProp } from 'react-native'
+import { StyleProp, ImageStyle, ViewStyle } from 'react-native'
 
 export type ImageProps = {
   url: string | undefined | null
-  style: StyleProp<ImageProps>
-  loaderStyle?: StyleProp<ImageProps>
+  style: StyleProp<ImageStyle>
+  loaderStyle?: StyleProp<ViewStyle>
 }

@@ -1,5 +1,6 @@
 import React from 'react'
-import { Animated, Image } from 'react-native'
+import { Animated } from 'react-native'
+import FastImage from 'react-native-fast-image'
 
 import { DislikeAnimationProps } from './DislikeAnimation.props'
 import { dislikeStyles } from './DislikeAnimation.styles'
@@ -42,7 +43,7 @@ export const DislikeProfileAnimation: React.FC<DislikeAnimationProps> = ({
             ],
           },
         ]}>
-        <Image
+        <FastImage
           source={DislikeIcon}
           style={dislikeStyles.dislikeImage}
           resizeMode="contain"

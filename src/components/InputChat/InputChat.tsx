@@ -1,5 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
+import { translate } from '../../i18n'
 
 import { InputChatProps } from './InputChat.props'
 import {
@@ -22,7 +23,7 @@ const InputChat = ({ onSend, isSendVisible }: InputChatProps) => {
     <InputChatContainer>
       <InputChatFieldContainer>
         <InputChatField
-          placeholder="Send a message"
+          placeholder={translate('common.sendAMessage')}
           value={message}
           multiline
           onChangeText={(msg: string) => setMessage(msg)}
@@ -33,7 +34,7 @@ const InputChat = ({ onSend, isSendVisible }: InputChatProps) => {
           disabled={message === '' ? true : false}
           onPress={handleSend}>
           <InputChatButtonTitle disabled={message === '' ? true : false}>
-            Send
+            {translate('common.send')}
           </InputChatButtonTitle>
         </InputChatButton>
       )}

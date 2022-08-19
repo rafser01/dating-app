@@ -1,7 +1,7 @@
 import styled from 'styled-components/native'
-import { Image } from 'react-native'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import Text from '../Text'
+import FastImage from 'react-native-fast-image'
 
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
 const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
@@ -47,7 +47,7 @@ export const ProfileDetailsHorizontalDivider = styled.View`
   background-color: ${({ theme }) => theme.colors.divider};
 `
 
-export const ProfileDetailsIcon = styled(Image)`
+export const ProfileDetailsIcon = styled(FastImage)`
   width: 20px;
   height: 20px;
 `

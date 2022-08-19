@@ -20,6 +20,7 @@ import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { AMPLITUDE_FILL_EMAIL_ADDRESS } from '../../constants/amplitude'
 import { testAutomationIds } from '../../constants/testConfig'
 import { theme } from '../../theme'
+import { translate } from '../../i18n'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
@@ -48,7 +49,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: (err: any) => {
         console.log('eamil', err)
-        return Alert.alert('This email is already registered to another user')
+        return Alert.alert(translate('signupEmail.emailAlreadyInUse'))
       },
     }
   )
@@ -64,7 +65,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
 
   const handleNextPress = async () => {
     if (!email || email === '' || !email.match(mailformat)) {
-      return Alert.alert('Please enter valid Email.')
+      return Alert.alert(translate('signupEmail.pleaseEnterValidEmail'))
     }
     await mutateUpdateUserProfile({ email })
   }
@@ -75,16 +76,18 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
 
   return (
     <SignUpTemplate
-      title="What's your email?"
+      title={translate('signupEmail.whatisYourEmail')}
       disabled={email.trim().length < 3}
       loading={loadingUpdateUserProfile}
       onNextPress={handleNextPress}>
       <SignUpTemplateSubText>
-        {`We use this to recover your account if can't log in.`}
+        {translate('signupEmail.weuseToRecoverAccount')}
       </SignUpTemplateSubText>
       <SignUpEmailContainer>
         {(!email || email === '') && (
-          <SignUpEmailText>email@example.com</SignUpEmailText>
+          <SignUpEmailText>
+            {translate('signupEmail.emailExample')}
+          </SignUpEmailText>
         )}
         <Input
           mt={24}
@@ -108,7 +111,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
             color:
               email && email !== '' ? theme.colors.black : theme.colors.grey3,
           }}>
-          Skip
+          {translate('common.skip')}
         </SignUpSkipText>
       </SignUpSkipContainer>
     </SignUpTemplate>

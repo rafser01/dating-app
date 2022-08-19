@@ -5,6 +5,7 @@ import { ErrorModalProps } from './ErrorModal.props'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { theme, typography } from '../../theme'
 import { Color } from '../../theme/color'
+import { translate } from '../../i18n'
 
 const ErrorModal = ({
   visible,
@@ -34,18 +35,21 @@ const ErrorModal = ({
             ]}>
             <Text style={styles.tutorialText}>{tutorial}</Text>
             <Text style={styles.numberTextStyle}>
-              That number didn’t work, either because it’s a landline or an
-              unreachable carrier.
+              {translate('errorModal.numberDidntWork')}
             </Text>
             <View style={styles.closeContainer}>
               <View style={styles.row}>
                 <TouchableOpacity
                   onPress={onClose}
                   style={styles.editNumberContainer}>
-                  <Text style={styles.editNumberText}>Edit Number</Text>
+                  <Text style={styles.editNumberText}>
+                    {translate('errorModal.editNumber')}
+                  </Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={onOk} style={styles.errorContainer}>
-                  <Text style={styles.reportErrorText}>Report Error</Text>
+                  <Text style={styles.reportErrorText}>
+                    {translate('errorModal.reportError')}
+                  </Text>
                 </TouchableOpacity>
               </View>
             </View>

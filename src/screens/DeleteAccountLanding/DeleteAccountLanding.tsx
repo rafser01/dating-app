@@ -18,6 +18,7 @@ import {
   ButtonContainer,
 } from './DeleteAccountLanding.styled'
 import GroupImage from '../../assets/images/groupImg.png'
+import { translate } from '../../i18n'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const DeleteAccountLandingScreen = ({ route }: any) => {
@@ -47,16 +48,16 @@ const DeleteAccountLandingScreen = ({ route }: any) => {
   return (
     <DeleteAccountLandingContainer>
       <DeleteAccountLandingTitle align="center">
-        Thanks for spending time with us :)
+        {translate('deleteAccountLanding.thanksForSpendingTime')}
       </DeleteAccountLandingTitle>
       <DeleteAccountLandingSubtitle align="center">
-        Good luck out there!
+        {translate('deleteAccountLanding.goodLuck')}
       </DeleteAccountLandingSubtitle>
       <ButtonContainer>
         <DeleteAccountLandingImage source={GroupImage} />
         <DeleteAccountLandingButton onPress={onPressDelete}>
           <DeleteAccountLandingButtonTitle>
-            ta ta for now!
+            {translate('deleteAccountLanding.tata')}
           </DeleteAccountLandingButtonTitle>
         </DeleteAccountLandingButton>
       </ButtonContainer>

@@ -19,6 +19,7 @@ import Image from '../Image'
 import { ActionSheetCustom } from 'react-native-actionsheet'
 import { View } from 'react-native'
 import { requestMediaLibraryPermission } from '../UploadImage'
+import { translate } from '../../i18n'
 
 const ImageCard = ({
   order,
@@ -91,10 +92,10 @@ const ImageCard = ({
   const actionSheet: any = useRef()
   const optionArray = [
     <View key={1}>
-      <OptionLabelText>Update</OptionLabelText>
+      <OptionLabelText>{translate('imageCard.update')}</OptionLabelText>
     </View>,
     <View key={2}>
-      <OptionLabelText>Cancel</OptionLabelText>
+      <OptionLabelText>{translate('imageCard.cancel')}</OptionLabelText>
     </View>,
   ]
 
@@ -129,7 +130,7 @@ const ImageCard = ({
                 style={customActionSheetStyles.iconButton}
               />
               <Text size={13} color={theme.colors.white}>
-                Prompt
+                {translate('imageCard.prompt')}
               </Text>
             </ImageCardPrompt>
           )}
@@ -140,7 +141,9 @@ const ImageCard = ({
             ref={actionSheet}
             title={
               <View>
-                <Text>Would you like to update your picture?</Text>
+                <Text>
+                  {translate('imageCard.wouldYouLikeToUpdatePicture')}
+                </Text>
               </View>
             }
             styles={customActionSheetStyles}

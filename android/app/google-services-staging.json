@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "62939683153",
+    "project_id": "come-gather",
+    "storage_bucket": "come-gather.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:62939683153:android:77838fa7ee490da4719b70",
+        "android_client_info": {
+          "package_name": "com.bauhauslabs.koin"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "62939683153-54okmrdassng7p8868lmjkgm72v1e4pl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bauhauslabs.koin",
+            "certificate_hash": "9329841fb4956b85a69d91168ddd0e5738bc6d8b"
+          }
+        },
+        {
+          "client_id": "62939683153-ecm5hvg39c0jnomdp2fvj6b4jt5ttpb5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCu_-qszYS_kqonBFHxAqQXEbnqHv9L4_o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "62939683153-ecm5hvg39c0jnomdp2fvj6b4jt5ttpb5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "62939683153-e743454mt41iegkovdnm9qa2be8uglvm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.bauhauslabs.koin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:62939683153:android:35c7e435a7c15f0e719b70",
+        "android_client_info": {
+          "package_name": "com.bauhauslabs.koin.staging"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "62939683153-ecm5hvg39c0jnomdp2fvj6b4jt5ttpb5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCu_-qszYS_kqonBFHxAqQXEbnqHv9L4_o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "62939683153-ecm5hvg39c0jnomdp2fvj6b4jt5ttpb5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "62939683153-e743454mt41iegkovdnm9qa2be8uglvm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.bauhauslabs.koin"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

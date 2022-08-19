@@ -14,6 +14,9 @@ import { NavigationContainerRef } from '@react-navigation/native'
 import { Provider } from 'react-redux'
 import { PersistGate } from 'redux-persist/integration/react'
 import * as TaskManager from 'expo-task-manager'
+import messaging, {
+  FirebaseMessagingTypes,
+} from '@react-native-firebase/messaging'
 
 import {
   canExit,
@@ -34,6 +37,7 @@ import { initializeSendbird } from './src/utils/initSendBird'
 import { BACKGROUND_NOTIFICATION_TASK } from './src/constants'
 import useNotificationBadge from './src/hooks/use-notification-badge'
 import { getConversationsThunk } from './src/store/matches'
+import { showMessage } from './src/utils/register-fcm-token'
 
 setup()
 export const sendbird = initializeSendbird()
@@ -74,6 +78,17 @@ const App = () => {
 
   useEffect(() => {
     checkAppUpdates()
+    const unsubscribe = messaging().onMessage(
+      async (remoteMessage: FirebaseMessagingTypes.RemoteMessage) => {
+        await showMessage(remoteMessage)
+      }
+    )
+    // Register background handler
+    messaging().setBackgroundMessageHandler(async (remoteMessage) => {
+      showMessage(remoteMessage)
+    })
+
+    return unsubscribe
   }, [])
 
   useEffect(() => {

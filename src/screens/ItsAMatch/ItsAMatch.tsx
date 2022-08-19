@@ -17,6 +17,7 @@ import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 import Loader from '../../components/Loader'
 import { Alert } from 'react-native'
+import { translate } from '../../i18n'
 
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { conversationUser, channelUrl, from } = route.params
@@ -55,13 +56,16 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
     if (conversation) {
       navigation.push('MESSAGES_NAVIGATOR', { conversation })
     } else {
-      Alert.alert(`Conversation Error`, 'Conversation not found')
+      Alert.alert(
+        translate('itsAMatch.conversationError'),
+        translate('itsAMatch.conversationNotFound')
+      )
     }
   }
 
   return (
     <ItsAMatchContainer>
-      <ItsAMatchTitle>You matched!</ItsAMatchTitle>
+      <ItsAMatchTitle>{translate('itsAMatch.youMatched')}</ItsAMatchTitle>
       <ItsAMatchOverlappingImageContent>
         {user?.avatar_url && conversationUser.avatar_url && (
           <OverlappingImages
@@ -78,7 +82,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
             navigation.goBack()
           }
         }}>
-        Keep Matching
+        {translate('itsAMatch.keepMatching')}
       </ItsAMatchButton>
       {isConversationsLoading ||
       isMatchedConversationLoading ||
@@ -89,7 +93,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
         </LoaderContainer>
       ) : (
         <ItsAMatchButtonStart onPress={goToChat}>
-          Start the chat
+          {translate('itsAMatch.startTheChat')}
         </ItsAMatchButtonStart>
       )}
     </ItsAMatchContainer>

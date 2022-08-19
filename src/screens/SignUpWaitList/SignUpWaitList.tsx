@@ -20,6 +20,7 @@ import {
 import countdownImage from '../../assets/images/countdown.png'
 import messageHandler from '../../utils/message-handler'
 import { theme } from '../../theme'
+import { translate } from '../../i18n'
 
 const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
   const [locationUsers, setLocationUsers] = useState(0)
@@ -28,9 +29,8 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
     Platform.OS === 'ios'
       ? 'https://apps.apple.com/us/app/koin-catholic-groups-event/id1489387099'
       : 'https://play.google.com/store/apps/details?id=com.bauhauslabs.koin&hl=en_SG'
-  const message =
-    'Easily connect with Catholics like yourself and develop meaningful relationships'
-  const subject = 'Join the Gather: Catholic relationships'
+  const message = translate('signupWaitList.message')
+  const subject = translate('signupWaitList.subject')
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
   const location = user?.location
@@ -54,7 +54,7 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
       const result = await Share.share(
         {
           message: messageAndUrl,
-          title: 'Join the Gather: Catholic relationships',
+          title: translate('signupWaitList.title'),
           url: 'https://photos.angel.co/startups/i/8337561-4e6557acde8d2bee9bb554fe56e04f38-medium_jpg.jpg?buster=1638848564',
         },
         {
@@ -83,7 +83,9 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
   return (
     <SignUpTemplateContainer>
       <SignUpTemplateContent>
-        <SignUpTemplateTitle>We are on our way!</SignUpTemplateTitle>
+        <SignUpTemplateTitle>
+          {translate('signupWaitList.weAreOnOurWay')}
+        </SignUpTemplateTitle>
       </SignUpTemplateContent>
       <SignUpWaitListContainer>
         <SignUpWaitListImage source={countdownImage} />
@@ -91,17 +93,19 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
         <SignUpWaitListNumber>
           {`${requiredNoOfUsers - locationUsers}`}
         </SignUpWaitListNumber>
-        <SignUpWaitListTitle>more signups to launch</SignUpWaitListTitle>
+        <SignUpWaitListTitle>
+          {translate('signupWaitList.moreSignupsToLaunch')}
+        </SignUpWaitListTitle>
         <SignUpWaitListButton onPress={handleShareApp}>
           <SignUpNotificationText style={{ color: theme.colors.white }}>
-            Let&apos;s get there
+            {translate('signupWaitList.letsGetThere')}
           </SignUpNotificationText>
         </SignUpWaitListButton>
         <SignUpWaitListButton2
           style={{ backgroundColor: theme.colors.white }}
           onPress={handleNotification}>
           <SignUpWaitListNotification>
-            Tap here to get notified when we launch
+            {translate('signupWaitList.tapToGetNotified')}
           </SignUpWaitListNotification>
         </SignUpWaitListButton2>
       </SignUpWaitListContainer>

@@ -20,6 +20,7 @@ import { theme } from '../../../theme'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
 import { AMPLITUDE_CHANGE_MODE } from '../../../constants/amplitude'
+import { translate } from '../../../i18n'
 
 const SettingsModeHeader = styled.View`
   position: relative;
@@ -126,7 +127,7 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
               }}
             />
             <Text align="center" color="bold" font="system" size={22}>
-              Choose mode
+              {translate('settings.chooseMode')}
             </Text>
           </TouchableOpacity>
         </SettingsModeHeader>
@@ -141,13 +142,11 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
               color="primary"
               weight="bold"
               numberOfLines={2}>
-              What kind of connection are you looking for ?
+              {translate('settings.whatKindOfConnection')}
             </SettingsModeConnectText>
 
             <SettingsModeModeText size={16} align="center" color="bold">
-              {
-                "Choose a mode depending on what you're looking for. You can switch this at any time."
-              }
+              {translate('settings.chooseModeDependingOnYourPreferences')}
             </SettingsModeModeText>
             <SelectMode
               value={selectedMode}

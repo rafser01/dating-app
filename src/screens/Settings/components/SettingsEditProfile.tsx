@@ -38,6 +38,7 @@ import WorkModal from '../../../components/WorkEducationModal/WorkModal'
 
 import { SettingTitleText } from '../Settings.styled'
 import { UploadImageType } from '../../../types/upload-image'
+import { translate } from '../../../i18n'
 
 const Content = styled.View`
   padding: 0px 20px;
@@ -116,18 +117,20 @@ const SettingsEditProfile = (Props: any) => {
             (userQuotesData &&
               userQuotesData.length < REQUIRED_ANSWERS_QUANTITY)) && (
             <StyledText size={12} align="center" color="font">
-              Gather requires {REQUIRED_PHOTOS_QUANTITY_TEXT} user images and{' '}
-              {REQUIRED_ANSWERS_QUANTITY_TEXT} responses to ensure you get the
-              best matches possible
+              {translate('settings.requiresImagesAndResponse', {
+                REQUIRED_PHOTOS_QUANTITY_TEXT,
+                REQUIRED_ANSWERS_QUANTITY_TEXT,
+              })}
             </StyledText>
           )}
           {alertImagesRequirement && (
             <StyledText size={12} align="center" color="font">
-              Gather requires {REQUIRED_PHOTOS_QUANTITY_TEXT} user images to
-              ensure you get the best matches possible.
+              {translate('settings.requiresUserImages', {
+                REQUIRED_PHOTOS_QUANTITY_TEXT,
+              })}
             </StyledText>
           )}
-          <SettingTitleText>My Photos</SettingTitleText>
+          <SettingTitleText>{translate('settings.myPhotos')}</SettingTitleText>
           {userImages && (
             <UploadImage
               showPrompt={false}
@@ -161,7 +164,9 @@ const SettingsEditProfile = (Props: any) => {
               setAlertImagesRequirement={setAlertImagesRequirement}
             />
           )}
-          <SettingTitleText>Profile Answers</SettingTitleText>
+          <SettingTitleText>
+            {translate('settings.profileAnswers')}
+          </SettingTitleText>
           {userQuotesData && userQuotesData.length > 0 && (
             <ProfileAnswers
               showRequired={false}
@@ -174,9 +179,11 @@ const SettingsEditProfile = (Props: any) => {
               }}
             />
           )}
-          <SettingTitleText>About Me</SettingTitleText>
+          <SettingTitleText>{translate('settings.aboutMe')}</SettingTitleText>
           <AboutMe />
-          <SettingTitleText>My work & education</SettingTitleText>
+          <SettingTitleText>
+            {translate('settings.myWorkAndEducation')}
+          </SettingTitleText>
           <WorkModal />
           <EducationModal />
         </Content>

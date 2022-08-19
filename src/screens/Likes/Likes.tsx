@@ -32,6 +32,7 @@ import { UpgradePrompt } from '../../components/UpgradePrompt'
 import { ActivityIndicator } from '../../components/AccountModal/AccountModal.styled'
 import { Color } from '../../theme/color'
 import useSubscription from '../../hooks/use-subscription'
+import { translate } from '../../i18n'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const dispatch = useDispatch<AppDispatch>()
@@ -108,9 +109,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       interestedUsersData &&
       interestedUsersData.length >= 2 ? (
         <LikeCardTextContainer>
-          <UpCardText>Up Next</UpCardText>
+          <UpCardText>{translate('likes.upNext')}</UpCardText>
           <UpCardSubText>
-            Premium members can view all their likes at once
+            {translate('likes.premiumCanViewLikesAtOnce')}
           </UpCardSubText>
         </LikeCardTextContainer>
       ) : null}
@@ -121,7 +122,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       {interestedUsersData?.length === 0 ? (
         <LikesEmptyContainer>
           <EmptySection
-            message="You&#x2019;re new here! No likes yet. Keep liking people to increase the odds!"
+            message={translate('likes.youAreNewHereKeepLiking')}
             image={HeartIcon}
             size={120}
           />
@@ -136,7 +137,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
               })
             }}
             ms={5000}
-            tutorial="You choose whether to connect with the people that like you"
+            tutorial={translate('likes.youChooseWhetherToConnect')}
           />
         </LikesEmptyContainer>
       ) : (
@@ -167,7 +168,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       {interestedUsersData?.length && rniapInitialized && !subscription ? (
         <UpgradeModalContainer>
           <UpgradePrompt
-            promptText="See and match with who likes you by upgrading to Premium"
+            promptText={translate('likes.seeAndMatchByUpgrading')}
             onPressUpgrade={() =>
               setIsSubscriptionVisible(!isSubscriptionVisible)
             }

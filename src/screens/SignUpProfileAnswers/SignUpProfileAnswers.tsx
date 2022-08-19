@@ -19,6 +19,7 @@ import { REQUIRED_ANSWERS_QUANTITY } from '../../constants/answer'
 import ProgressBar from '../../components/ProgressBar'
 import { AMPLITUDE_FILL_ALL_PROMPTS } from '../../constants/amplitude'
 import { AppEventsLogger } from 'react-native-fbsdk-next'
+import { translate } from '../../i18n'
 
 const SignUpProfileAnswersScreen = ({
   navigation,
@@ -74,7 +75,7 @@ const SignUpProfileAnswersScreen = ({
   return (
     <>
       <SignUpTemplate
-        title="Write your profile answers"
+        title={translate('signupProfileAnswers.writeProfileAnswer')}
         disabled={userQuotes.length < REQUIRED_ANSWERS_QUANTITY}
         loading={loadingUpsertUserQuote || loadingUpdateUserProfile}
         onNextPress={handleNext}>

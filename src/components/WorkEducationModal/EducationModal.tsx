@@ -23,6 +23,7 @@ import PickerItem from '../PickerItem'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
 import { getUserThunk } from '../../store/user'
+import { translate } from '../../i18n'
 
 const EducationModal = () => {
   const queryClient = useQueryClient()
@@ -114,7 +115,9 @@ const EducationModal = () => {
               onPress={onRequestClose}
             />
           </TouchableOpacity>
-          <Text style={styles.addEducation}>Add education</Text>
+          <Text style={styles.addEducation}>
+            {translate('workEducationModal.addEducation')}
+          </Text>
           <Pressable
             onPress={updateEducation}
             disabled={!institution || !gradYear}
@@ -129,7 +132,7 @@ const EducationModal = () => {
                 },
                 styles.addText,
               ]}>
-              Add
+              {translate('workEducationModal.add')}
             </Text>
           </Pressable>
         </View>
@@ -137,7 +140,7 @@ const EducationModal = () => {
           <View>
             <View style={styles.educationGroup}>
               <TextInput
-                placeholder="Institution"
+                placeholder={translate('workEducationModal.institution')}
                 placeholderTextColor={theme.colors.grey3}
                 value={institution}
                 onChangeText={setInstitution}
@@ -154,7 +157,7 @@ const EducationModal = () => {
                   },
                   styles.gradYearText,
                 ]}>
-                {gradYear || 'Graduation year'}
+                {gradYear || translate('workEducationModal.graduationYear')}
               </Text>
             </Pressable>
           </View>

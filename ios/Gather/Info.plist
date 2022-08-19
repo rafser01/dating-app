@@ -45,6 +45,10 @@
 	<string>4f7225c8fc4683c65a30fa441e223221</string>
 	<key>FacebookDisplayName</key>
 	<string>Gather</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>itms-apps</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
@@ -74,6 +78,17 @@
 	<string>Gather needs to access your camera roll so that you can upload images to your groups, events, and profile. Your images will not be shared without your permission</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Gather needs to access your camera roll so that you can upload images to your groups, events, and profile. Your images will not be shared without your permission</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Aclonica-Regular.ttf</string>
+		<string>Alata-Regular.ttf</string>
+		<string>HelveticaNeue-Bold.ttf</string>
+		<string>HelveticaNeue-Italic.ttf</string>
+		<string>HelveticaNeue-Regular.ttf</string>
+		<string>NATS-Regular.ttf</string>
+		<string>Times-Bold.ttf</string>
+		<string>Times-Regular.ttf</string>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
@@ -115,6 +130,8 @@
 	<array>
 		<string>comegather.app.link</string>
 		<string>comegather-alternate.app.link</string>
+		<string>comegather.test-app.link</string>
+		<string>comegather-alternate.test-app.link</string>
 	</array>
 </dict>
 </plist>

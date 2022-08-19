@@ -28,6 +28,8 @@ import { theme } from '../theme'
 import { sendbird } from '../../App'
 import useNotificationBadge from '../hooks/use-notification-badge'
 import { useSelector } from 'react-redux'
+import { useAuthContext } from '../contexts/auth'
+import { registerForPushNotificationsAsync } from '../utils'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -76,12 +78,15 @@ export const PrimaryNavigator = () => {
   const [transform] = useState(new Animated.Value(0))
   const { updateBadge } = useNotificationBadge()
   const queryClient = useQueryClient()
+  const { setPushToken } = useAuthContext()
   const { data: countersData } = useQuery<TCounters, Error>(['Counters'], () =>
     getCounters()
   )
+
   const { isSendBirdConnected } = useSelector(
     (state: RootState) => state.matches
   )
+  const { user } = useSelector((state: RootState) => state.auth)
 
   useEffect(() => {
     if (!countersData) return
@@ -126,9 +131,22 @@ export const PrimaryNavigator = () => {
     }
   }, [isSendBirdConnected])
 
+  const getValue = () => {
+    switch (currentRoute) {
+      case 'CHATS_SCREEN':
+        setShowTab(false)
+        return 0
+      default:
+        if (showTab) {
+          return 1
+        } else {
+          return 0
+        }
+    }
+  }
   useEffect(() => {
     Animated.timing(transform, {
-      toValue: showTab ? 1 : 0,
+      toValue: getValue(),
       duration: 1000,
       useNativeDriver: true,
     }).start()
@@ -138,6 +156,18 @@ export const PrimaryNavigator = () => {
     // TODO: ALI-> Why is this needed here when its already present in Discovery screen
     // Rakin - In Discovery screen, it's conditional call. So only call once meet the condition.
     dispatch(getConversationsThunk())
+    if (
+      user?.push_enabled_likes_refresh ||
+      user?.push_enabled_new_likes ||
+      user?.push_enabled_new_matches ||
+      user?.push_enabled_new_messages
+    ) {
+      const initializeToken = async () => {
+        const token = await registerForPushNotificationsAsync()
+        if (token) setPushToken(token)
+      }
+      initializeToken()
+    }
   }, [])
 
   return (

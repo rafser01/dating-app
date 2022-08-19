@@ -1,4 +1,5 @@
-import { View, Image } from 'react-native'
+import { View } from 'react-native'
+import FastImage from 'react-native-fast-image'
 import { Title, Text } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import styled from 'styled-components/native'
@@ -53,7 +54,7 @@ export const LandingPolicy = styled(Text)<{ underline?: boolean }>`
   textDecorationLine: ${({ underline }) => (underline ? 'underline' : 'none')};
 `
 
-export const LandingImage = styled(Image)`
+export const LandingImage = styled(FastImage)`
   width: 90px;
   height: 90px;
   resize-mode: contain;

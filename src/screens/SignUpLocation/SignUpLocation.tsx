@@ -28,6 +28,7 @@ import { AMPLITUDE_ENABLE_LOCATION } from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { IS_IOS } from '../../constants/breakpoint'
 import { testAutomationIds } from '../../constants/testConfig'
+import { translate } from '../../i18n'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -49,6 +50,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       const milesAway = calculateMilesAwayToDC(user)
       const isWithin25MilesToDC = milesAway && milesAway <= 25
       isWithin25MilesToDC && setIsWithin25MilesDC(isWithin25MilesToDC)
+      Amplitude.setUserPropertiesAsync({ metro: user?.metro?.name })
     }
   }, [user])
 
@@ -141,7 +143,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
         <SignUpLocationContainer>
           {(!enabledLocation || from === 'auth') && (
             <SignUpLocationError>
-              You&apos;ll need to enable your location in order to use Gather
+              {translate('signupLocation.youWillNeedToEnableLocation')}
             </SignUpLocationError>
           )}
 
@@ -165,7 +167,9 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
 
           {enabledLocation && location && (
             <SignUpLocationText testID={testAutomationIds.testLocationName}>
-              Current Location: {location.location}
+              {translate('signupLocation.currentLocation', {
+                location: location.location,
+              })}
             </SignUpLocationText>
           )}
         </SignUpLocationContainer>

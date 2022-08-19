@@ -35,6 +35,8 @@ export type Fonts =
   | 'helveticaBold'
   | 'helveticaItalic'
   | 'times'
+  | 'timesBold'
+
 export type Palette = Record<Colors, string>
 
 export type ColorTheme = {

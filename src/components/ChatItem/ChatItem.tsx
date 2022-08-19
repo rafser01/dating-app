@@ -13,6 +13,7 @@ import { ChatItemProps } from './ChatItem.props'
 import ChatItemAvatar from './components/ChatItemAvatar'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
+import { translate } from '../../i18n'
 
 const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
@@ -36,7 +37,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
         {otherUser && <ChatItemAvatar conversationsUser={otherUser} />}
         <ChatItemTextContainer>
           <ChatItemTitle read={currentConversation.unread_message_count === 0}>
-            {isDeleted ? 'Deleted User' : otherUser?.nickname}
+            {isDeleted ? translate('common.deletedUser') : otherUser?.nickname}
           </ChatItemTitle>
           {lastMessage && (
             <ChatItemMessage

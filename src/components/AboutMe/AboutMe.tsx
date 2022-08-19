@@ -7,6 +7,7 @@ import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 
 import { AboutMeContainer } from './AboutMe.styled'
 import { theme } from '../../theme'
+import { translate } from '../../i18n'
 
 const AboutMe = () => {
   const queryClient = useQueryClient()
@@ -36,7 +37,7 @@ const AboutMe = () => {
       <TextInput
         defaultValue={user?.about || ''}
         multiline={true}
-        placeholder="Enter your about me..."
+        placeholder={translate('common.enterAboutMe')}
         textAlignVertical="top"
         textAlign="left"
         onEndEditing={updateAboutMe}

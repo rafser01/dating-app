@@ -22,6 +22,7 @@ import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
 import { getUserThunk } from '../../store/user'
+import { translate } from '../../i18n'
 
 const WorkModal = () => {
   const queryClient = useQueryClient()
@@ -99,7 +100,9 @@ const WorkModal = () => {
               onPress={onRequestClose}
             />
           </TouchableOpacity>
-          <Text style={styles.addJobStyle}>Add job</Text>
+          <Text style={styles.addJobStyle}>
+            {translate('workEducationModal.addJob')}
+          </Text>
           <Pressable
             onPress={updateWork}
             disabled={!jobTitle || !company}
@@ -114,13 +117,13 @@ const WorkModal = () => {
                 },
                 styles.addText,
               ]}>
-              Add
+              {translate('workEducationModal.add')}
             </Text>
           </Pressable>
         </View>
         <View style={styles.yourTitleContainer}>
           <TextInput
-            placeholder="Your title"
+            placeholder={translate('workEducationModal.yourTitle')}
             placeholderTextColor={theme.colors.grey3}
             value={jobTitle || ''}
             textAlign="left"
@@ -128,7 +131,7 @@ const WorkModal = () => {
             style={styles.yourTitleTextInput}
           />
           <TextInput
-            placeholder="Company (or just industry)"
+            placeholder={translate('workEducationModal.companyPlaceholder')}
             placeholderTextColor={theme.colors.grey3}
             value={company || ''}
             onChangeText={setCompany}

@@ -14,6 +14,7 @@ import {
 import RemoveAccount from '../../assets/images/delete-account-image.png'
 import Button from '../Button'
 import { theme } from '../../theme'
+import { translate } from '../../i18n'
 
 const DeleteAccountModal = ({
   visible,
@@ -31,16 +32,22 @@ const DeleteAccountModal = ({
         <DeleteAccountImage source={RemoveAccount} />
       </DeleteAccountImageContainer>
       <DeleteAccountModalContentContainer>
-        <DeleteAccountTitle>Are you sure?</DeleteAccountTitle>
+        <DeleteAccountTitle>
+          {translate('deleteAccountModal.areYouSure')}
+        </DeleteAccountTitle>
         <DeleteAccountParagraph>
-          Deleting your account will permanently erase convos with your matches.
+          {translate('deleteAccountModal.description')}
         </DeleteAccountParagraph>
         <DeleteAccountModalButtonContainer>
-          <Button onPress={() => onDelete()}>Confirm delete</Button>
+          <Button onPress={() => onDelete()}>
+            {translate('deleteAccountModal.confirmDelete')}
+          </Button>
         </DeleteAccountModalButtonContainer>
       </DeleteAccountModalContentContainer>
       <DeleteAccountModalCloseModal onPress={() => onCloseModal()}>
-        <DeleteAccountModalCloseText>Cancel</DeleteAccountModalCloseText>
+        <DeleteAccountModalCloseText>
+          {translate('common.cancel')}
+        </DeleteAccountModalCloseText>
       </DeleteAccountModalCloseModal>
     </DeleteAccountModalContent>
   )

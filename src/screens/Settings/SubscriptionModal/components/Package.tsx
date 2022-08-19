@@ -1,5 +1,6 @@
 import React from 'react'
 import { Text } from '../../../../components'
+import { translate } from '../../../../i18n'
 import { PackageProps } from '../Subscription.props'
 import {
   MostPopularView,
@@ -67,7 +68,7 @@ export const Package: React.FC<PackageProps> = ({
       {index == 0 ? (
         <MostPopularView>
           <Text color="white" weight="600" size={12} align="center">
-            {`MOST POPULAR`}
+            {translate('settings.mostPopular')}
           </Text>
         </MostPopularView>
       ) : null}

@@ -3,8 +3,10 @@ import { initSentry, setNotificationHandler } from '../utils'
 import { Settings } from 'react-native-fbsdk-next'
 import { enableScreens } from 'react-native-screens'
 import { LogBox } from 'react-native'
+import { requestUserPermissionForFCMNotification } from './register-fcm-token'
 
-export const setup = () => {
+export const setup = async () => {
+  await requestUserPermissionForFCMNotification()
   initAxiosInterceptor()
   initSentry()
 

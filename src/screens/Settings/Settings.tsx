@@ -42,6 +42,7 @@ import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 import useSubscription from '../../hooks/use-subscription'
 import Config from 'react-native-config'
+import { translate } from '../../i18n'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { to, openEmailSettings } = props.params
@@ -80,7 +81,6 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   }, [openEmailSettings])
 
   const { rniapInitialized } = useSubscription({})
-
   return (
     <ScrollView showsVerticalScrollIndicator={false}>
       <SettingsContainer>
@@ -108,19 +108,21 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
         {rniapInitialized && !user?.subscription ? (
           <SubscribeContainer
             onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
-            <SubscribeText>Upgrade to premium</SubscribeText>
+            <SubscribeText>
+              {translate('settings.upgradeToPremium')}
+            </SubscribeText>
           </SubscribeContainer>
         ) : null}
 
         <SettingsContainerItem onPress={() => setShowModeModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
-            Mode
+            {translate('settings.mode')}
           </Text>
           <View style={styles.rowCenter}>
             <Text size={18} style={styles.modeTextStyle}>
               {user?.match_mode
                 ? toCapitalizeFirstLetter(user?.match_mode)
-                : 'Select Mode'}
+                : translate('settings.selectMode')}
             </Text>
             <SettingsContainerItemIcon
               source={ArrowRightIcon}
@@ -130,19 +132,19 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
         </SettingsContainerItem>
         <SettingsContainerItem onPress={() => setShowPreferencesModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
-            Preferences
+            {translate('settings.preferences')}
           </Text>
           <SettingsContainerItemIcon source={PreferenceIcon} />
         </SettingsContainerItem>
         <SettingsContainerItem onPress={() => setShowAccountModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
-            Account
+            {translate('settings.account')}
           </Text>
           <SettingsContainerItemIcon source={SettingIcon} />
         </SettingsContainerItem>
         <SettingsContainerItem onPress={() => setShowHelpModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
-            Help
+            {translate('settings.help')}
           </Text>
           <SettingsContainerItemIcon
             source={HandIcon}
@@ -154,7 +156,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'settings' })
           }>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
-            Location
+            {translate('settings.location')}
           </Text>
           <View style={styles.rowCenter}>
             <Text size={18} style={styles.locationText}>
@@ -184,7 +186,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                 weight="bold"
                 font="alata"
                 color={Color.PURPLE}>
-                Gather
+                {translate('common.gather')}
               </Text>
               <HeaderButton onPress={() => setShowProfileModal(false)}>
                 <IconButton source={LeftIcon} />

@@ -1,8 +1,9 @@
-import { View, Image } from 'react-native'
+import { View } from 'react-native'
 import styled from 'styled-components/native'
 import { SCREEN_HEIGHT } from '../../constants/layout'
 import Text from '../Text'
 import { BlurView } from 'expo-blur'
+import FastImage from 'react-native-fast-image'
 
 export const LikeCardContainer = styled.TouchableOpacity`
   width: 48%;
@@ -38,7 +39,7 @@ export const LikeCardImageContainer = styled(View)<{ haveImage: boolean }>`
   align-items: center;
 `
 
-export const LikeCardImage = styled(Image)`
+export const LikeCardImage = styled(FastImage)`
   resize - mode: cover;
 
 `

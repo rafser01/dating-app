@@ -1,9 +1,10 @@
 import styled from 'styled-components/native'
-import { Image, View } from 'react-native'
+import { View, StyleSheet } from 'react-native'
 import Text from '../../components/Text'
 import { theme } from '../../theme'
 import { IconButton } from 'react-native-paper'
 import { scale } from '../../utils/media'
+import FastImage from 'react-native-fast-image'
 
 export const ProfileAnswersRow = styled.View<{ valid: boolean }>`
   position: relative;
@@ -34,7 +35,7 @@ export const ProfileAnswersRowTextPrompt = styled(Text)<{
   font-size: ${({ valid }) => (valid ? '16px' : '14px')};
   padding-top: ${({ valid }) => (valid ? '10px' : '0px')};
 `
-export const EditButton = styled.Image`
+export const EditButton = styled(FastImage)`
   width: 15px;
   height: 15px;
   resize-mode: contain;
@@ -74,7 +75,7 @@ export const ProfileAnswersModalButtonEdit = styled.TouchableOpacity`
   border-left-width: 1px;
 `
 
-export const ProfileAnswersModalButtonEditIcon = styled(Image)`
+export const ProfileAnswersModalButtonEditIcon = styled(FastImage)`
   width: 25px;
   height: 25px;
 `
@@ -130,3 +131,19 @@ export const ProfileAnswersButton = styled(IconButton)`
 export const ProfileAnswersQuote = styled(Text)`
   margin-left: 5px;
 `
+
+export const styles = StyleSheet.create({
+  safeView: { flex: 1 },
+  innerContainer: { marginTop: 40 },
+  headerButton: { position: 'absolute', top: 15, left: 20 },
+  doneButtonStyle: { position: 'absolute', top: 15, right: 20 },
+  promptTextStyle: {
+    textAlign: 'center',
+    alignSelf: 'center',
+    color: theme.colors.grey3,
+    marginTop: 10,
+  },
+  bodyTextArea: { minHeight: 150 },
+  answerLengthStyle: { position: 'absolute', bottom: 30, right: 25 },
+  red: { color: theme.colors.error },
+})

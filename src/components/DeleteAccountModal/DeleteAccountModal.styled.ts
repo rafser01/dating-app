@@ -1,10 +1,11 @@
-import { Image, TouchableOpacity, View, Text as RNText } from 'react-native'
+import { TouchableOpacity, View, Text as RNText } from 'react-native'
 import { Modal } from 'react-native-paper'
 import styled from 'styled-components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { Text } from '../../components'
 import { typography } from '../../theme/typography'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import FastImage from 'react-native-fast-image'
 
 const MARGIN_X_MODAL = SCREEN_WIDTH * 0.05
 const MARGIN_Y_MODAL = SCREEN_HEIGHT * (IS_BIG_SCREEN ? 0.23 : 0.15)
@@ -24,7 +25,7 @@ export const DeleteAccountImageContainer = styled(View)`
   align-items: center;
 `
 
-export const DeleteAccountImage = styled(Image)`
+export const DeleteAccountImage = styled(FastImage)`
   width: ${IMAGE_SIZE}px;
   height: ${IMAGE_SIZE}px;
 `

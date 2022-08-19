@@ -91,6 +91,7 @@ import * as Sentry from '@sentry/react-native'
 import { useTheme } from 'styled-components'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
+import { translate } from '../../i18n'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -136,6 +137,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     // init data after refresh token
     setUserInSendBird(user)
     dispatch(setUser(user))
+    Amplitude.setUserPropertiesAsync({ metro: user?.metro?.name })
   }, [user])
 
   useEffect(() => {
@@ -542,7 +544,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         <RefreshNotification />
       ) : (
         <DiscoverHeader
-          title="Discover"
+          title={translate('discover.discover')}
           remove={!!recommendedUser}
           scrolled={scrolled}
           name={recommendedUser?.first_name}
@@ -561,7 +563,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       {!subscription?.is_subscribed && isOutOfLikes && (
         <UpgradeModalContainer>
           <UpgradePrompt
-            promptText="No more likes today. Upgrade to send 3x as many likes per day."
+            promptText={translate('discover.noMoreLikesToday')}
             onPressUpgrade={() =>
               setIsSubscriptionVisible(!isSubscriptionVisible)
             }
@@ -572,8 +574,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       {isNotificationVisible() == 'notify' && (
         <UpgradeModalContainer>
           <UpgradePrompt
-            promptText="You’re out of likes. Come back tomorrow to send more!"
-            buttonText="Notify me"
+            promptText={translate('discover.youAreOutOfLikes')}
+            buttonText={translate('discover.notifyMe')}
             onPressUpgrade={() =>
               navigation.navigate('USER_NAVIGATOR', {
                 to: `account_modal_${new Date().getTime()}`,
@@ -605,7 +607,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               })
             }}
             ms={5000}
-            tutorial="If you like someone, pick one thing to like"
+            tutorial={translate('discover.pickOneThing')}
           />
 
           {!loadingUserRecomendations && !recommendedUser && (
@@ -730,7 +732,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
       <ActionSheet
         ref={actionSheet}
-        title="Would you like to report this account?"
+        title={translate('discover.wouldLikeToReport')}
         options={optionArray}
         cancelButtonIndex={1}
         destructiveButtonIndex={1}

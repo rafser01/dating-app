@@ -16,6 +16,7 @@ import WebViewModal from '../../components/WebViewModal'
 import { Color } from '../../theme/color'
 import { testAutomationIds, Url } from '../../constants'
 import { theme } from '../../theme'
+import { translate } from '../../i18n'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
@@ -48,27 +49,27 @@ const LandingScreen = ({ navigation }: LandingProps) => {
       <LandingSafeArea>
         <LandingLogoContainer>
           <LandingImage source={LandingLogo} />
-          <LandingTitle>Gather</LandingTitle>
+          <LandingTitle>{translate('common.gather')}</LandingTitle>
         </LandingLogoContainer>
         <LandingActions>
           <LandingPolicy style={styles.landingPolicyTextContainer}>
-            By signing up for Gather, you agree to our{' '}
+            {translate('landing.signupAgree')}
             <LandingPolicy
               underline
               onPress={() => setTermsOfServiceVisible(true)}>
-              Terms of Service
+              {translate('landing.terms')}
             </LandingPolicy>
-            . Learn how we process your data in our{' '}
+            {translate('landing.learnHowWeProcessYourData')}
             <LandingPolicy
               underline
               onPress={() => setPrivacyPolicyVisible(true)}>
-              Privacy Policy
-            </LandingPolicy>{' '}
-            and{' '}
+              {translate('landing.privacyPolicy')}
+            </LandingPolicy>
+            {translate('landing.and')}
             <LandingPolicy
               underline
               onPress={() => setCookiePolicyVisible(true)}>
-              Cookie Policy
+              {translate('landing.cookiePolicy')}
             </LandingPolicy>
             .
           </LandingPolicy>
@@ -81,9 +82,10 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             onPress={async () => {
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN')
             }}
-            mt={20}>
-            Create account
-          </Button>
+            mt={20}
+            tx="landing.createAccount"
+          />
+
           <Button
             variant="text"
             testID={testAutomationIds.testSignIn}
@@ -91,9 +93,9 @@ const LandingScreen = ({ navigation }: LandingProps) => {
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN', { login: true })
             }
             style={styles.buttonStyle}
-            mt={10}>
-            Sign in
-          </Button>
+            mt={10}
+            tx="landing.signIn"
+          />
         </LandingActions>
       </LandingSafeArea>
     </LandingContainer>

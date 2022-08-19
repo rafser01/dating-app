@@ -15,6 +15,7 @@ import {
 } from './SignUpGoToMass.styled'
 import { AMPLITUDE_MASS_ATTENDANCE } from '../../constants/amplitude'
 import { testAutomationIds } from '../../constants/testConfig'
+import { translate } from '../../i18n'
 
 const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
   const [disabled] = useState(false)
@@ -62,7 +63,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
   return (
     <>
       <SignUpTemplate
-        title="How often do you go to mass?"
+        title={translate('signupGoToMass.howOftenYouGoToMass')}
         disabled={disabled || !selectedGoToMass}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
@@ -78,7 +79,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
             }}
             touched={selectedGoToMass === 'DAILY'}>
             <UserGoToMassStepButtonText touched={selectedGoToMass === 'DAILY'}>
-              Daily
+              {translate('signupGoToMass.daily')}
             </UserGoToMassStepButtonText>
           </UserGoToMassStepButton>
 
@@ -92,7 +93,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
             }}
             touched={selectedGoToMass === 'WEEKLY'}>
             <UserGoToMassStepButtonText touched={selectedGoToMass === 'WEEKLY'}>
-              Weekly
+              {translate('signupGoToMass.weekly')}
             </UserGoToMassStepButtonText>
           </UserGoToMassStepButton>
 
@@ -107,7 +108,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
             touched={selectedGoToMass === 'MOST WEEKS'}>
             <UserGoToMassStepButtonText
               touched={selectedGoToMass === 'MOST WEEKS'}>
-              Most Weeks
+              {translate('signupGoToMass.mostWeeks')}
             </UserGoToMassStepButtonText>
           </UserGoToMassStepButton>
 
@@ -122,7 +123,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
             touched={selectedGoToMass === 'MAJOR HOLIDAYS'}>
             <UserGoToMassStepButtonText
               touched={selectedGoToMass === 'MAJOR HOLIDAYS'}>
-              Major Holidays
+              {translate('signupGoToMass.majorHolidays')}
             </UserGoToMassStepButtonText>
           </UserGoToMassStepButton>
 
@@ -137,7 +138,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
             touched={selectedGoToMass === `I'M NOT PRACTICING`}>
             <UserGoToMassStepButtonText
               touched={selectedGoToMass === `I'M NOT PRACTICING`}>
-              I&apos;m not practicing
+              {translate('signupGoToMass.iamNotPracticing')}
             </UserGoToMassStepButtonText>
           </UserGoToMassStepButton>
 
@@ -152,7 +153,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
             touched={selectedGoToMass === `I'M NOT CATHOLIC`}>
             <UserGoToMassStepButtonText
               touched={selectedGoToMass === `I'M NOT CATHOLIC`}>
-              I&apos;m not catholic
+              {translate('signupGoToMass.iamNotCatholic')}
             </UserGoToMassStepButtonText>
           </UserGoToMassStepButton>
         </UserGoToMassStepContainerButtons>

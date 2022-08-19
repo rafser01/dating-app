@@ -11,6 +11,7 @@ import {
 } from './DiscoverEmptyState.styled'
 
 import DiscoverEmptyStateImage from '../../../../assets/icons/thee-dots.png'
+import { translate } from '../../../../i18n'
 
 const DiscoverEmptyState = ({
   isLocationEnabled,
@@ -22,21 +23,18 @@ const DiscoverEmptyState = ({
       <DiscoverEmptyStateTexts>
         {!isLocationEnabled ? (
           <DiscoverEmptyStateText>
-            Your location is not enabled! Please grant Gather location access in
-            your phone&apos;s Settings panel so you can discover people in your
-            area.
+            {translate('discover.locationNotEnabled')}
           </DiscoverEmptyStateText>
         ) : (
           <DiscoverEmptyStateText>
-            You&apos;ve seen everyone who fits your preferences, but check back
-            soon for new people!
+            {translate('discover.checkBackForNewPeople')}
           </DiscoverEmptyStateText>
         )}
       </DiscoverEmptyStateTexts>
 
       <DiscoverEmptyStateButton onPress={onPreferencePopup}>
         <DiscoverEmptyStateButtonText>
-          Widen Preferences
+          {translate('discover.widenPreferences')}
         </DiscoverEmptyStateButtonText>
       </DiscoverEmptyStateButton>
     </DiscoverEmptyStateConatainer>

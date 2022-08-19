@@ -1,5 +1,10 @@
 import { ReactNode } from 'react'
-import { AdminMessage, FileMessage, UserMessage } from 'sendbird'
+import {
+  AdminMessage,
+  FileMessage,
+  PreviousMessageListQuery,
+  UserMessage,
+} from 'sendbird'
 import { TConversationResponse } from '../../fetchers/conversations.types'
 import { TUser } from '../../fetchers/users.types'
 
@@ -26,6 +31,7 @@ export type SendBirdContextType = {
   ) => void
   initSendBird: () => Promise<boolean>
   saveMessages: (channelUrl: string, newMsgs: SendbirdIncomingMessage[]) => void
+  listQuery?: PreviousMessageListQuery
 }
 
 export type SendBirdProviderProps = {

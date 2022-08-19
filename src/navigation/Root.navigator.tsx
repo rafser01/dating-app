@@ -13,7 +13,6 @@ import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { AppDispatch, RootState } from '../store'
-import { registerForPushNotificationsAsync } from '../utils/push-notifications'
 import { getConversationsThunk } from '../store/matches'
 import { useSendbirdContext } from '../contexts/senbird'
 import Splash from '../screens/Splash'
@@ -42,7 +41,7 @@ type Props = {
 }
 
 const RootStack = ({ isReady }: Props) => {
-  const { user, setPushToken } = useAuthContext()
+  const { user } = useAuthContext()
   const { updateBadge } = useNotificationBadge()
   const dispatch = useDispatch<AppDispatch>()
   const { user: reduxUser, token } = useSelector(
@@ -63,9 +62,6 @@ const RootStack = ({ isReady }: Props) => {
 
   useEffect(() => {
     const init = async () => {
-      const token = await registerForPushNotificationsAsync()
-      if (token) setPushToken(token)
-
       notificationListener.current =
         Notifications.addNotificationReceivedListener(async () => {
           dispatch(getConversationsThunk())
@@ -134,7 +130,7 @@ export const RootNavigator = () => {
   useEffect(() => {
     if (conversations?.sb_user_access_token && !sendbird.currentUser) {
       const initialize = async () => {
-        await initSendBird()
+        return await initSendBird()
       }
       initialize()
     }

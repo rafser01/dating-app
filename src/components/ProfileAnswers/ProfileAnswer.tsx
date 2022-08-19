@@ -16,6 +16,7 @@ import { theme } from '../../theme'
 import XIcon from '../../assets/icons/x-icon.png'
 
 import ProfileAnswersModal from './ProfileAnswersModal'
+import { translate } from '../../i18n'
 
 type Props = {
   onRemoveAnswer?: (answer: TProfileAnswersQuote) => void
@@ -71,7 +72,7 @@ const ProfileAnswer = ({
             valid={!!answer.prompt && answer.prompt.text !== ''}>
             {answer && answer.prompt && answer.prompt.text !== ''
               ? answer.prompt && answer.prompt.text + '...'
-              : 'Select a Prompt'}
+              : translate('profileAnswers.selectAPrompt')}
           </ProfileAnswersRowText>
           <ProfileAnswersRowTextPrompt
             font="system"
@@ -83,7 +84,7 @@ const ProfileAnswer = ({
             }>
             {answer && answer.quote !== ''
               ? answer.quote
-              : 'And write your own answer'}
+              : translate('profileAnswers.writeYourOwnAnswer')}
           </ProfileAnswersRowTextPrompt>
           <ProfileAnswersRowButtonRound
             valid={!!answer.prompt && answer.prompt.text !== ''}>
@@ -109,8 +110,8 @@ const ProfileAnswer = ({
             ref={actionSheet}
             title={
               !isValid
-                ? 'Would you like to add your profile prompt'
-                : 'Would you like to update your profile prompt'
+                ? translate('profileAnswers.wouldYouLikeToAddProfilePrompt')
+                : translate('profileAnswers.wouldYouLikeToUpdatePrompt')
             }
             options={!isValid ? optionArray1 : optionArray2}
             cancelButtonIndex={1}

@@ -3,11 +3,12 @@ import {
   View,
   Text,
   SafeAreaView,
-  Image,
   StyleSheet,
   TouchableOpacity,
   ScrollView,
 } from 'react-native'
+import FastImage from 'react-native-fast-image'
+
 import { useMutation, useQueryClient } from 'react-query'
 import { useDispatch } from 'react-redux'
 
@@ -23,6 +24,7 @@ import { getUserThunk } from '../../store/user/User.slice'
 import { AppDispatch } from '../../store'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
+import { translate } from '../../i18n'
 
 const WelcomeScreen = () => {
   const queryClient = useQueryClient()
@@ -55,66 +57,61 @@ const WelcomeScreen = () => {
         showsVerticalScrollIndicator={false}
         style={styles.scrollViewStyle}>
         <View style={styles.landingLogoContainer}>
-          <Image
+          <FastImage
             source={LandingLogo}
             resizeMode="contain"
             style={styles.logoStyle}
           />
         </View>
         <View style={styles.welcomeContainer}>
-          <Text style={styles.welcomeText}>Welcome to Gather</Text>
+          <Text style={styles.welcomeText}>
+            {translate('welcome.welcomeToGather')}
+          </Text>
           <Text style={styles.reviewText}>
-            Please review and follow our guidelines
+            {translate('welcome.reviewGuideLines')}
           </Text>
         </View>
         <View>
           <View style={styles.rules}>
-            <Image
+            <FastImage
               source={CheckIcon}
               resizeMode="contain"
               style={styles.checkIconStyle}
             />
-            <Text style={styles.title}>Meaningful</Text>
+            <Text style={styles.title}>{translate('welcome.meaningful')}</Text>
           </View>
           <Text style={styles.subTitle}>
-            Real, meaningful relationships happen in real life. Meet and chat
-            here, but don&apos;t let it stay here.
+            {translate('welcome.description')}
           </Text>
         </View>
         <View>
           <View style={styles.rules}>
-            <Image
+            <FastImage
               source={CheckIcon}
               resizeMode="contain"
               style={styles.checkIconStyle}
             />
-            <Text style={styles.title}>Catholic</Text>
+            <Text style={styles.title}>{translate('common.catholic')}</Text>
           </View>
-          <Text style={styles.subTitle}>
-            Be kind and respectful and keep with Church teachings. Talk and
-            listen as Christ would.
-          </Text>
+          <Text style={styles.subTitle}>{translate('welcome.beKind')}</Text>
         </View>
         <View>
           <View style={styles.rules}>
-            <Image
+            <FastImage
               source={CheckIcon}
               resizeMode="contain"
               style={styles.checkIconStyle}
             />
-            <Text style={styles.title}>Safe</Text>
+            <Text style={styles.title}>{translate('common.safe')}</Text>
           </View>
-          <Text style={styles.subTitle}>
-            Be careful about sharing info. We all want to make real
-            relationships in person but safety comes first.
-          </Text>
+          <Text style={styles.subTitle}>{translate('welcome.beCareful')}</Text>
         </View>
 
         <TouchableOpacity
           testID="testIAgree"
           onPress={handleLogin}
           style={styles.button}>
-          <Text style={styles.buttonText}>I Agree</Text>
+          <Text style={styles.buttonText}>{translate('welcome.iAgree')}</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>

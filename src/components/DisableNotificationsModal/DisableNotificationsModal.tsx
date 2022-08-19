@@ -13,6 +13,7 @@ import {
 } from './DisableNotificationsModal.styled'
 import DisableNotifications from '../../assets/images/disable-notifications-image.png'
 import { theme } from '../../theme'
+import { translate } from '../../i18n'
 
 const DisableNotificationsModal = ({
   visible,
@@ -36,18 +37,19 @@ const DisableNotificationsModal = ({
         <DisableNotificationsImage source={DisableNotifications} />
       </DisableNotificationsImageContainer>
       <DisableNotificationsModalContentContainer>
-        <DisableNotificationsTitle>Are you sure?</DisableNotificationsTitle>
+        <DisableNotificationsTitle>
+          {translate('disableNotificationsModal.areYouSure')}
+        </DisableNotificationsTitle>
         <DisableNotificationsParagraph>
-          By disabling notifications, you{"'"}ll miss new likes, matches and
-          messages from other members.
+          {translate('disableNotificationsModal.description')}
         </DisableNotificationsParagraph>
       </DisableNotificationsModalContentContainer>
       <DisableNotificationsModalButtonContainer>
         <ButtonWrapper onPress={() => onOk()}>
-          Enable notifications
+          {translate('disableNotificationsModal.enableNotifications')}
         </ButtonWrapper>
         <ButtonCancelWrapper onPress={onNotNowPressHandle}>
-          Not Now
+          {translate('disableNotificationsModal.notNow')}
         </ButtonCancelWrapper>
       </DisableNotificationsModalButtonContainer>
     </DisableNotificationsModalContent>

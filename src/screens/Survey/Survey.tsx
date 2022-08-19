@@ -19,6 +19,7 @@ import {
   SurveyTextInput,
 } from './Survey.styled'
 import { theme } from '../../theme'
+import { translate } from '../../i18n'
 
 const SurveyScreen = ({ navigation }: SurveyProps) => {
   const [surveyList, setSurveyList] = useState<SurveyCheckbox[]>(SURVEY_LIST)
@@ -56,13 +57,15 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
           ListHeaderComponent={
             <View>
               <SurveyTitle align="center">
-                One quick question before you go
+                {translate('survey.oneQuickQuestion')}
               </SurveyTitle>
               <SurveyCenterContainer>
                 <SurveyDivider />
               </SurveyCenterContainer>
-              <SurveySubtitle>Why did you delete Gather?</SurveySubtitle>
-              <SurveyText>You can select multiple</SurveyText>
+              <SurveySubtitle>
+                {translate('survey.whyDidYouDelete')}
+              </SurveySubtitle>
+              <SurveyText>{translate('survey.selectMultiple')}</SurveyText>
             </View>
           }
           data={surveyList}
