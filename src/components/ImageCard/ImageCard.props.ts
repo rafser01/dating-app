@@ -1,4 +1,3 @@
-import { Dispatch, SetStateAction } from 'react'
 import { TUserImage } from '../../fetchers/user_images.types'
 
 export type ImageCardProps = {
@@ -7,7 +6,7 @@ export type ImageCardProps = {
   onImagePick: (image: TUserImage) => void
   onImageRemove: (image: TUserImage) => void
   prompt?: string | null
-  setAlertImagesRequirement?: Dispatch<SetStateAction<boolean>>
   loadingCompleted?: boolean
   testID: string
+  shouldOpenImagePicker: boolean
 }

@@ -1,24 +1,19 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { IconButton } from 'react-native-paper'
 import { useTheme } from 'styled-components'
 import * as ImagePicker from 'expo-image-picker'
 
-import Text from '../Text'
 import { ImageCardProps } from './ImageCard.props'
 import {
   ImageCardContainer,
   ImageCardRemoveIcon,
   ImageLoader,
-  OptionLabelText,
   customActionSheetStyles,
 } from './ImageCard.styled'
 import Loader from '../Loader'
 
 import Image from '../Image'
-import { ActionSheetCustom } from 'react-native-actionsheet'
-import { View } from 'react-native'
 import { requestMediaLibraryPermission } from '../UploadImage'
-import { translate } from '../../i18n'
 import { useMutation } from 'react-query'
 import { TUploadImageType, TUserImage } from '../../fetchers/user_images.types'
 import { uploadImage } from '../../fetchers/user_images'
@@ -28,7 +23,6 @@ const ImageCard = ({
   image: initialImage,
   onImagePick,
   onImageRemove,
-  setAlertImagesRequirement,
   testID,
 }: ImageCardProps) => {
   const theme = useTheme()
@@ -53,7 +47,7 @@ const ImageCard = ({
   )
 
   const handlePickImage = async () => {
-    console.log('handlePickImage -> ' + order)
+    // console.log('handlePickImage -> ' + order)
     const areMediaLibraryPermissionsGranted =
       await requestMediaLibraryPermission()
 
@@ -88,23 +82,7 @@ const ImageCard = ({
     }
   }, [shouldOpenImagePicker])
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const actionSheet: any = useRef()
-  const optionArray = [
-    <View key={1}>
-      <OptionLabelText>{translate('imageCard.update')}</OptionLabelText>
-    </View>,
-    <View key={2}>
-      <OptionLabelText>{translate('imageCard.cancel')}</OptionLabelText>
-    </View>,
-  ]
-
-  // TODO
-  // const showActionSheet = () => {
-  //   actionSheet?.current.show()
-  // }
-
-  console.log({ order, isLoading, image })
+  // console.log({ order, isLoading, image })
 
   return (
     <ImageCardContainer
@@ -128,30 +106,6 @@ const ImageCard = ({
               }}
             />
           </ImageCardRemoveIcon>
-          {/**
-           * action sheet custom styles to avoid default styles
-           */}
-          <ActionSheetCustom
-            ref={actionSheet}
-            title={
-              <View>
-                <Text>
-                  {translate('imageCard.wouldYouLikeToUpdatePicture')}
-                </Text>
-              </View>
-            }
-            styles={customActionSheetStyles}
-            options={optionArray}
-            cancelButtonIndex={1}
-            tintColor="#000"
-            onPress={(index) => {
-              setAlertImagesRequirement && setAlertImagesRequirement(false)
-              // If update ...
-              if (index === 0) {
-                setShouldOpenImagePicker(true)
-              }
-            }}
-          />
         </>
       ) : (
         <>

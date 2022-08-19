@@ -6,15 +6,8 @@ import { useMutation, useQuery, useQueryClient } from 'react-query'
 
 import { getMe } from '../../../fetchers/users'
 import { TUser } from '../../../fetchers/users.types'
-import {
-  getUserImages,
-  uploadImages,
-  deleteUserImage,
-} from '../../../fetchers/user_images'
-import {
-  TUserImage,
-  TUploadImageType,
-} from '../../../fetchers/user_images.types'
+import { getUserImages, deleteUserImage } from '../../../fetchers/user_images'
+import { TUserImage } from '../../../fetchers/user_images.types'
 import { getUserQuotes, upsertUserQuote } from '../../../fetchers/user_quotes'
 import {
   TUserQuote,
@@ -37,7 +30,6 @@ import EducationModal from '../../../components/WorkEducationModal/EducationModa
 import WorkModal from '../../../components/WorkEducationModal/WorkModal'
 
 import { SettingTitleText } from '../Settings.styled'
-import { UploadImageType } from '../../../types/upload-image'
 import { translate } from '../../../i18n'
 
 const Content = styled.View`
@@ -71,7 +63,7 @@ const SettingsEditProfile = (Props: any) => {
   const userImages =
     userImagesData?.filter((imageData) => !imageData.deleted) || []
 
-  console.log({ userImagesInSettingsEditProfile: userImages })
+  // console.log({ userImagesInSettingsEditProfile: userImages })
 
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
     ['UserQuotes', user?.id],
@@ -142,7 +134,6 @@ const SettingsEditProfile = (Props: any) => {
             <UploadImage
               showPrompt={false}
               showRequired={false}
-              qty={PHOTOS_QUANTITY}
               required={REQUIRED_PHOTOS_QUANTITY}
               onLoaded={async () => {
                 await queryClient.invalidateQueries(['UserImages', user?.id])
