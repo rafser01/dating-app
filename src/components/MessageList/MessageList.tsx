@@ -7,8 +7,10 @@ import {
   DayProps,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
-import { Alert, Platform } from 'react-native'
+import { Alert, Platform, View } from 'react-native'
 import { useTheme } from 'styled-components'
+import { IconButton } from 'react-native-paper'
+import { useDispatch } from 'react-redux'
 
 import { MessageListShimmer } from './Shimmer'
 import { format, isToday, isYesterday } from 'date-fns'
@@ -40,14 +42,19 @@ import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { sendbird } from '../../../App'
 import { useSelector } from 'react-redux'
-import { RootState } from '../../store'
-import { GRADE_MESSAGE_ID, ONE_HOUR_IN_MS } from '../../constants'
+import { AppDispatch, RootState } from '../../store'
+import {
+  GRADE_MESSAGE_ID,
+  MESSAGE_QUERY_LIMIT,
+  ONE_HOUR_IN_MS,
+} from '../../constants'
 import { Matches } from '../../fetchers/matches/Maches.props'
 import { getMatch } from '../../fetchers/matches'
 import { TUserQuote } from '../../fetchers/user_quotes.types'
 import { getUserQuotes } from '../../fetchers/user_quotes'
 import { LikedComponent } from './components/Liked.component'
 import { translate } from '../../i18n'
+import { setMessages } from '../../store/matches'
 
 type Props = {
   authUser: TUser
@@ -58,6 +65,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const theme = useTheme()
   const pushToken = registerForPushNotificationsAsync()
   const [showNotifation, setShowNotification] = useState<boolean>(false)
+  const [isLoadingEarlierMessage, setLoadingEarlierMessage] =
+    useState<boolean>(false)
+  const [hasMoreMessages, setNoMoreMessages] = useState<boolean>(true)
   const netInfo = useNetInfo()
 
   const conversationUserChat = conversation.members.find(
@@ -100,11 +110,13 @@ const MessageList = ({ authUser, conversation }: Props) => {
     saveMessages,
     fetchMessagesByChannelUrl,
     markAsRead,
+    listQuery,
   } = useSendbirdContext()
 
   const { messages: messagesList, isSendBirdConnected } = useSelector(
     (state: RootState) => state.matches
   )
+  const dispatch = useDispatch<AppDispatch>()
 
   const [messages, setConversationMessages] = useState<
     IMessage[] | SendbirdIncomingMessage[]
@@ -233,6 +245,40 @@ const MessageList = ({ authUser, conversation }: Props) => {
     isSendBirdConnected,
   ])
 
+  const refetchEarlierMessage = async () => {
+    const channelUrl = conversation?.channel_url
+    if (!channelUrl) {
+      captureException(new Error('Channel not found'), '', '')
+    }
+    if (listQuery?.hasMore) {
+      setLoadingEarlierMessage(true)
+      listQuery.limit = MESSAGE_QUERY_LIMIT
+      listQuery.reverse = true
+
+      listQuery.load((listMessages, error) => {
+        setLoadingEarlierMessage(false)
+        if (error) {
+          captureException(
+            error,
+            SENTRY_LOG.SENDBIRD,
+            'Error during fetch messages'
+          )
+          return
+        }
+        const channelMessages = messagesList[channelUrl]
+        const allMessages = [...channelMessages, ...listMessages]
+        dispatch(
+          setMessages({
+            ...messagesList,
+            [channelUrl]: allMessages,
+          })
+        )
+      })
+    } else {
+      setNoMoreMessages(false)
+    }
+  }
+
   return (
     <MessageListContainer>
       {showNotifation && conversationUser && !pushToken ? (
@@ -333,6 +379,27 @@ const MessageList = ({ authUser, conversation }: Props) => {
             }
             return null
           }}
+          onLoadEarlier={refetchEarlierMessage}
+          renderLoadEarlier={({ onLoadEarlier, isLoadingEarlier }) => {
+            if (
+              messagesList &&
+              messagesList[conversation?.channel_url]?.length >
+                MESSAGE_QUERY_LIMIT - 1
+            ) {
+              return (
+                <View style={styles.renderEarlierMessageLoader}>
+                  <IconButton
+                    disabled={isLoadingEarlier}
+                    onPress={onLoadEarlier}
+                    icon={isLoadingEarlier ? 'loading' : 'reload'}></IconButton>
+                </View>
+              )
+            } else {
+              return null
+            }
+          }}
+          loadEarlier={hasMoreMessages}
+          isLoadingEarlier={isLoadingEarlierMessage}
           renderBubble={(props: never) => <MessageBubble {...props} />}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           renderSend={(props: any) =>

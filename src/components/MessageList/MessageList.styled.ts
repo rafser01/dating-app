@@ -40,4 +40,8 @@ export const styles = StyleSheet.create({
     fontWeight: 'normal',
     fontFamily: typography.helvetica,
   },
+  renderEarlierMessageLoader: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 })

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import SendBird, { UserMessage } from 'sendbird'
+import SendBird, { PreviousMessageListQuery, UserMessage } from 'sendbird'
 
 import { useQueryClient } from 'react-query'
 
@@ -30,12 +30,14 @@ import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG, SENTRY_LOG_SENDBIRD } from '../../constants/sentryLog'
 import store from '../../store'
 import { registerFCMToken } from '../../utils/register-fcm-token'
+import { MESSAGE_QUERY_LIMIT } from '../../constants'
 
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
 
 const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   const queryClient = useQueryClient()
+  const [listQuery, setListQuery] = useState<PreviousMessageListQuery>()
 
   const [user, setUser] = useState<TUser | null>(
     store?.getState().auth.user || null
@@ -70,11 +72,12 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
               )
               return reject(error)
             }
-
             const listQuery = groupChannel.createPreviousMessageListQuery()
+            setListQuery(listQuery)
             const messages = store?.getState().matches.messages
             listQuery.limit =
-              (messages[channelUrl] && messages[channelUrl].length + 1) || 20
+              (messages[channelUrl] && messages[channelUrl].length + 1) ||
+              MESSAGE_QUERY_LIMIT
             listQuery.reverse = true
 
             await listQuery.load((listMessages, error) => {
@@ -315,6 +318,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         sendMessageByChannel,
         saveMessages,
         initSendBird,
+        listQuery,
       }}>
       {children}
     </SendBirdContextProvider>
