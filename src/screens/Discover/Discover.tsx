@@ -7,6 +7,7 @@ import {
   StatusBar,
   SafeAreaView,
   StyleSheet,
+  Alert,
 } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import ActionSheet from 'react-native-actionsheet'
@@ -339,6 +340,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: async () => {
         dispatch(getConversationsThunk())
+        Alert.alert('Submitted', 'Account successfully reported')
         await queryClient.invalidateQueries(['UserRecommendations'])
       },
     }
