@@ -1,40 +1,26 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
 
-import { getMe, updateUserProfile } from '../../fetchers/users'
-import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
-import {
-  getUserImages,
-  uploadImages,
-  deleteUserImage,
-} from '../../fetchers/user_images'
-import { TUserImage, TUploadImageType } from '../../fetchers/user_images.types'
+import { getMe } from '../../fetchers/users'
+import { TUser } from '../../fetchers/users.types'
+import { getUserImages, deleteUserImage } from '../../fetchers/user_images'
+import { TUserImage } from '../../fetchers/user_images.types'
 import ProgressBar from '../../components/ProgressBar'
-import {
-  PHOTOS_QUANTITY,
-  REQUIRED_PHOTOS_QUANTITY,
-} from '../../constants/photo'
+import { REQUIRED_PHOTOS_QUANTITY } from '../../constants/photo'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import { SignUpPhotosProps } from './SignUpPhotos.props'
 import {
   SignUpPhotosContainer,
   SignUpPhotosTemplateSubtitle,
 } from './SignUpPhotos.styled'
-import { UploadImageType } from '../../types/upload-image'
 
 import UploadImage from '../../components/UploadImage/UploadImage'
-import { AMPLITUDE_UPLOAD_PHOTOS } from '../../constants/amplitude'
 import { translate } from '../../i18n'
 
-const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
+const SignUpPhotosScreen = () => {
   const queryClient = useQueryClient()
   const [progress, setProgress] = useState(5)
   const [loadingCompleted, setLoadingCompleted] = useState<boolean>(true)
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [alertImagesRequirement, setAlertImagesRequirement] =
-    useState<boolean>(false)
 
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
@@ -49,51 +35,18 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
     }
   }, [userImagesData])
 
-  const {
-    mutate: mutateUpdateUserProfile,
-    isLoading: loadingUpdateUserProfile,
-  } = useMutation(
-    (body: TUserUpdateRequest) =>
-      updateUserProfile({
-        ...body,
-        pending_signup_step: 'SIGN_UP_PROFILE_ANSWERS_SCREEN',
-      }),
-    {
-      onSuccess: (response: TUser) => {
-        Amplitude.logEventAsync(AMPLITUDE_UPLOAD_PHOTOS)
-        navigation.navigate(
-          response.pending_signup_step || 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
-        )
-      },
-      onError: () => {
-        setLoadingCompleted(true)
-      },
-    }
-  )
-
-  const { mutate: mutateUploadImages, isLoading: loadingUploadImages } =
-    useMutation((body: TUploadImageType[]) => uploadImages(body), {
-      onSuccess: async () => {
-        await queryClient.invalidateQueries(['UserImages', user?.id])
-        await queryClient.invalidateQueries(['Me'])
-        setLoadingCompleted(true)
-      },
-      onError: () => {
-        setLoadingCompleted(true)
-      },
-    })
-
   const { mutate: mutateDeleteUserImage, isLoading: loadingDeleteImage } =
-    useMutation((id: string) => deleteUserImage(id), {
-      onSuccess: async () => {
+    useMutation(async (id: string) => await deleteUserImage(id), {
+      onSuccess: async (response) => {
+        console.log({ response })
         await queryClient.invalidateQueries(['UserImages', user?.id])
         await queryClient.invalidateQueries(['Me'])
       },
+      onError: (error) => {
+        console.error(error)
+        setLoadingCompleted(true)
+      },
     })
-
-  const handleImagesUpload = async () => {
-    await mutateUpdateUserProfile({})
-  }
 
   return (
     <>
@@ -101,11 +54,8 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
         title={translate('signupPhotos.useYourBestPhotos')}
         disabled={
           (userImagesData || []).length < REQUIRED_PHOTOS_QUANTITY ||
-          loadingUploadImages ||
           loadingDeleteImage
-        }
-        loading={loadingUpdateUserProfile}
-        onNextPress={handleImagesUpload}>
+        }>
         <SignUpPhotosTemplateSubtitle>
           {translate('signupPhotos.justBeYourself')}
         </SignUpPhotosTemplateSubtitle>
@@ -113,30 +63,20 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
           <UploadImage
             showPrompt={false}
             showRequired={true}
-            qty={PHOTOS_QUANTITY}
             required={REQUIRED_PHOTOS_QUANTITY}
-            onLoaded={async (images: UploadImageType[]) => {
-              setLoadingCompleted(false)
-              mutateUploadImages(
-                images.map((image: UploadImageType) => {
-                  return {
-                    id: image.id,
-                    uri: image.uri,
-                    orderIndex: image.orderIndex,
-                    visible: image.visible,
-                    remote: image.remote,
-                  }
-                })
-              )
+            onLoaded={async () => {
+              await queryClient.invalidateQueries(['UserImages', user?.id])
+              await queryClient.invalidateQueries(['Me'])
             }}
-            onRemove={async (imagesToRemove: UploadImageType[]) => {
-              for await (const imageToRemove of imagesToRemove) {
-                await mutateDeleteUserImage(imageToRemove.id)
+            onRemove={async (images: TUserImage[]) => {
+              console.log({ onRemove: images })
+              setLoadingCompleted(false)
+              for (const image of images) {
+                await mutateDeleteUserImage(image.id)
               }
             }}
             userImages={userImagesData}
             loadingCompleted={loadingCompleted}
-            setAlertImagesRequirement={setAlertImagesRequirement}
           />
         </SignUpPhotosContainer>
       </SignUpTemplate>

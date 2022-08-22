@@ -53,6 +53,8 @@ const UploadImage = ({
   const handleRemove = (photo: TUserImage) => {
     setImageToRemove(photo)
 
+    console.log({ handleRemove: `${userImages.length} images` })
+
     if (userImages.length < 4) {
       setAlertImagesRequirement && setAlertImagesRequirement(true)
       showActionSheet()

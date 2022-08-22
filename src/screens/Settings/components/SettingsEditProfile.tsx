@@ -51,8 +51,6 @@ const SettingsEditProfile = (Props: any) => {
     initialLoadingState.push(false)
   }
 
-  const [isLoadingArray, setLoadingArray] =
-    useState<boolean[]>(initialLoadingState)
   const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
 
   const { data: userImagesData } = useQuery<TUserImage[], Error>(
@@ -62,8 +60,6 @@ const SettingsEditProfile = (Props: any) => {
 
   const userImages =
     userImagesData?.filter((imageData) => !imageData.deleted) || []
-
-  // console.log({ userImagesInSettingsEditProfile: userImages })
 
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
     ['UserQuotes', user?.id],
@@ -79,22 +75,8 @@ const SettingsEditProfile = (Props: any) => {
     }
   )
 
-  // const { mutate: mutateUploadImages } = useMutation(
-  //   (body: TUploadImageType[]) => uploadImages(body),
-  //   {
-  //     onSuccess: async () => {
-  //       await queryClient.invalidateQueries(['UserImages', user?.id])
-  //       setLoadingCompleted(true)
-  //     },
-  //     onError: () => {
-  //       setLoadingCompleted(true)
-  //     },
-  //   }
-  // )
-
-  const { mutate: mutateDeleteUserImage } = useMutation(
-    (id: string) => deleteUserImage(id),
-    {
+  const { mutate: mutateDeleteUserImage, isLoading: loadingDeleteImage } =
+    useMutation(async (id: string) => await deleteUserImage(id), {
       onSuccess: async () => {
         await queryClient.invalidateQueries(['UserImages', user?.id])
         setLoadingCompleted(true)
@@ -102,8 +84,7 @@ const SettingsEditProfile = (Props: any) => {
       onError: () => {
         setLoadingCompleted(true)
       },
-    }
-  )
+    })
 
   const [alertImagesRequirement, setAlertImagesRequirement] =
     useState<boolean>(false)
@@ -140,7 +121,7 @@ const SettingsEditProfile = (Props: any) => {
                 await queryClient.invalidateQueries(['Me'])
               }}
               onRemove={async (images: TUserImage[]) => {
-                for await (const image of images) {
+                for (const image of images) {
                   await mutateDeleteUserImage(image.id)
                 }
               }}
