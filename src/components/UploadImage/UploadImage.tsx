@@ -31,7 +31,7 @@ const UploadImage = ({
   loadingCompleted,
 }: UploadImageProps) => {
   const [openImagePickerIndex, setOpenImagePickerIndex] = useState(-1)
-  const [imageToRemove, setImageToRemove] = useState<TUserImage>()
+  // const [imageToRemove, setImageToRemove] = useState<TUserImage>()
 
   const imagesRender = useMemo(
     () => [...Array(PHOTOS_QUANTITY).keys()],
