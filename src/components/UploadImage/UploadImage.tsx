@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { UploadImageProps } from './UploadImage.props'
 import {
   UploadImageContainer,
@@ -17,7 +17,10 @@ import { Text } from '../../components'
 import { requestMediaLibraryPermission } from '.'
 import { TUserImage } from '../../fetchers/user_images.types'
 import { ActionSheetCustom } from 'react-native-actionsheet'
-import { customActionSheetStyles } from '../ImageCard/ImageCard.styled'
+import {
+  customActionSheetStyles,
+  OptionLabelText,
+} from '../ImageCard/ImageCard.styled'
 import { translate } from '../../i18n'
 
 const UploadImage = ({
@@ -31,7 +34,7 @@ const UploadImage = ({
   loadingCompleted,
 }: UploadImageProps) => {
   const [openImagePickerIndex, setOpenImagePickerIndex] = useState(-1)
-  // const [imageToRemove, setImageToRemove] = useState<TUserImage>()
+  const [imageToRemove, setImageToRemove] = useState<TUserImage>()
 
   const imagesRender = useMemo(
     () => [...Array(PHOTOS_QUANTITY).keys()],
@@ -46,16 +49,48 @@ const UploadImage = ({
     onLoaded([image])
   }
 
-  const handleRemove = (photo: UploadImageType) => {
-    if (onRemove) onRemove([photo])
+  const handleRemove = (photo: TUserImage) => {
+    setImageToRemove(photo)
+
+    if (userImages.length < 4) {
+      setAlertImagesRequirement && setAlertImagesRequirement(true)
+      showActionSheet()
+    } else {
+      if (onRemove) onRemove([photo])
+    }
   }
+
+  const UPDATE = 0
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const actionSheet: any = useRef()
+  const optionArray = [
+    <View key={1}>
+      <OptionLabelText>{translate('imageCard.update')}</OptionLabelText>
+    </View>,
+    <View key={2}>
+      <OptionLabelText>{translate('imageCard.cancel')}</OptionLabelText>
+    </View>,
+  ]
+
+  const showActionSheet = () => {
+    actionSheet?.current.show()
+  }
+
+  console.log({ openImagePickerIndex })
+  console.log({ imagesRender })
+  console.log({ userImages })
+
   return (
     <View>
       <UploadImageContainer>
         {imagesRender.map((i) => (
           <ImageCard
             testID={`testImageUpload${i}`}
-            key={i}
+            key={
+              userImages.find((image) =>
+                image.order_index === i && image.visible ? image : null
+              )?.id || i
+            }
             order={i}
             prompt={showPrompt && i === userImages.length - 1 ? 'Prompt' : null}
             image={userImages.find((image) =>
@@ -87,7 +122,7 @@ const UploadImage = ({
         onPress={(index) => {
           setAlertImagesRequirement && setAlertImagesRequirement(false)
           // If update ...
-          if (index === 0 && imageToRemove) {
+          if (index === UPDATE && imageToRemove) {
             setOpenImagePickerIndex(imageToRemove?.order_index)
           }
         }}

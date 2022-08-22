@@ -23,11 +23,14 @@ const ImageCard = ({
   image: initialImage,
   onImagePick,
   onImageRemove,
+  shouldOpenImagePicker: initialShouldOpenImagePicker = false,
   testID,
 }: ImageCardProps) => {
   const theme = useTheme()
   const [isLoading, setLoading] = useState<boolean>()
-  const [shouldOpenImagePicker, setShouldOpenImagePicker] = useState<boolean>()
+  const [shouldOpenImagePicker, setShouldOpenImagePicker] = useState<boolean>(
+    initialShouldOpenImagePicker
+  )
   const [image, setImage] = useState<TUserImage | undefined>(initialImage)
 
   const { mutate: mutateUploadImage } = useMutation(
