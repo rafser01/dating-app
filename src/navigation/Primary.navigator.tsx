@@ -219,13 +219,11 @@ export const PrimaryNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={HeartIcon} focused={focused} size={22} />
-              {!focused &&
-                !!countersData?.number_likes &&
-                countersData?.number_likes > 0 && (
-                  <ItemCountContainer>
-                    <ItemCountText>{countersData?.number_likes}</ItemCountText>
-                  </ItemCountContainer>
-                )}
+              {!!countersData?.number_likes && countersData?.number_likes > 0 && (
+                <ItemCountContainer>
+                  <ItemCountText>{countersData?.number_likes}</ItemCountText>
+                </ItemCountContainer>
+              )}
             </Item>
           ),
         }}
@@ -238,8 +236,7 @@ export const PrimaryNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={MessagesIcon} focused={focused} size={22} />
-              {!focused &&
-                !!countersData?.number_matches &&
+              {!!countersData?.number_matches &&
                 countersData?.number_matches > 0 && (
                   <ItemCountContainer>
                     <ItemCountText>
