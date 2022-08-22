@@ -79,8 +79,6 @@ const UploadImage = ({
     actionSheet?.current.show()
   }
 
-  console.log({ openImagePickerIndex })
-
   return (
     <View>
       <UploadImageContainer>

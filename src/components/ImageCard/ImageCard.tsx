@@ -34,7 +34,6 @@ const ImageCard = ({
   const [image, setImage] = useState<TUserImage | undefined>(initialImage)
 
   useEffect(() => {
-    console.log({ inUseEffect: true, initialShouldOpenImagePicker })
     setShouldOpenImagePicker(initialShouldOpenImagePicker)
   }, [initialShouldOpenImagePicker])
 
@@ -96,8 +95,6 @@ const ImageCard = ({
     }
     // })
   }, [shouldOpenImagePicker])
-
-  console.log({ order, isLoading, shouldOpenImagePicker })
 
   return (
     <ImageCardContainer

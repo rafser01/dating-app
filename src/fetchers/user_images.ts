@@ -150,5 +150,6 @@ export const getUserImages = async (id?: string): Promise<TUserImage[]> => {
 }
 
 export const deleteUserImage = async (id: string): Promise<void> => {
-  await axios.delete(URL_USER_IMAGES_DELETE.path({ id }))
+  const response = await axios.delete(URL_USER_IMAGES_DELETE.path({ id }))
+  console.log({ response })
 }
