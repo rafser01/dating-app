@@ -340,7 +340,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: async () => {
         dispatch(getConversationsThunk())
-        Alert.alert('Submitted', 'Account successfully reported')
+        Alert.alert(
+          translate('common.Submitted'),
+          translate('discover.successMessageOnReport')
+        )
         await queryClient.invalidateQueries(['UserRecommendations'])
       },
     }
