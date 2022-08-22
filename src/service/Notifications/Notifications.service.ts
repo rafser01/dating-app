@@ -1,13 +1,14 @@
 import * as Notifications from 'expo-notifications'
-import { getConversationsThunk } from '../store/matches'
+import { getConversationsThunk } from '../../store/matches'
 import { QueryClient } from 'react-query'
-import { navigationRef } from '../navigation'
-import { captureException } from '../utils/sentry'
-import { SENTRY_LOG } from '../constants/sentryLog'
-import { navigateToChatScreen } from './helper'
+import { navigationRef } from '../../navigation'
+import { captureException } from '../../utils/sentry'
+import { SENTRY_LOG } from '../../constants/sentryLog'
+import { navigateToChatScreen } from '../helper'
+import { TSendBirdNotificationPayload } from './Notifications.type'
 
 export type ActionType = 'notification' | 'deepLink'
-export type TResponseHandler = {
+export interface TResponseHandler {
   dispatch: (action: unknown) => void
   event: Notifications.NotificationResponse
   updateBadge: (queryClient: QueryClient | null) => void
@@ -25,6 +26,8 @@ export const responseHandler = async ({
   await updateBadge(queryClient)
   try {
     const payload = event?.notification?.request?.content?.data
+    const sendBirdPayload = event?.notification?.request?.trigger
+      ?.payload as TSendBirdNotificationPayload
     const message: string | null = event?.notification?.request?.content?.body
     const navigate = navigationRef.current?.navigate
     if (!navigate) {
@@ -46,6 +49,13 @@ export const responseHandler = async ({
           )
           return
         case message?.includes('a new message'):
+          if (sendBirdPayload && sendBirdPayload?.sendbird) {
+            await navigateToChatScreen(
+              sendBirdPayload?.sendbird?.channel?.channel_url as string,
+              initSendBird
+            )
+            return
+          }
           await navigateToChatScreen(payload?.channelId as string, initSendBird)
           return
       }
