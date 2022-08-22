@@ -54,7 +54,6 @@ const ImageCard = ({
   )
 
   const handlePickImage = async () => {
-    console.log('handlePickImage -> ' + order)
     const areMediaLibraryPermissionsGranted =
       await requestMediaLibraryPermission()
 
@@ -84,16 +83,9 @@ const ImageCard = ({
   }
 
   useEffect(() => {
-    console.log({
-      order,
-      otherUseEffect: true,
-      shouldOpenImagePicker,
-      initialShouldOpenImagePicker,
-    })
     if (shouldOpenImagePicker) {
       handlePickImage()
     }
-    // })
   }, [shouldOpenImagePicker])
 
   return (

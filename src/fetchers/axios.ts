@@ -24,8 +24,6 @@ export const initAxiosInterceptor = () => {
       const customConfig = config ? { ...config } : {}
       const accessToken = store?.getState()?.auth?.token
 
-      console.log({ accessToken })
-
       if (accessToken) {
         customConfig.headers['Authorization'] = `Bearer ${accessToken}`
       } else if (!PUBLIC_URLS.some((el) => customConfig.url.includes(el))) {

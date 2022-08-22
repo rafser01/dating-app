@@ -41,8 +41,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
 
   const { mutate: mutateDeleteUserImage, isLoading: loadingDeleteImage } =
     useMutation(async (id: string) => await deleteUserImage(id), {
-      onSuccess: async (response) => {
-        console.log({ response })
+      onSuccess: async () => {
         await queryClient.invalidateQueries(['UserImages', user?.id])
         await queryClient.invalidateQueries(['Me'])
         setLoadingCompleted(true)
@@ -102,7 +101,6 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
               await queryClient.invalidateQueries(['Me'])
             }}
             onRemove={async (images: TUserImage[]) => {
-              console.log({ onRemove: images })
               setLoadingCompleted(false)
               for (const image of images) {
                 await mutateDeleteUserImage(image.id)
