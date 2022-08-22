@@ -81,7 +81,6 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   }, [openEmailSettings])
 
   const { rniapInitialized } = useSubscription({})
-
   return (
     <ScrollView showsVerticalScrollIndicator={false}>
       <SettingsContainer>

@@ -4,7 +4,7 @@
     "owner": "comegather",
     "slug": "gather",
     "scheme": "gather",
-    "version": "3.6.0",
+    "version": "3.7.0",
     "platforms": ["ios", "android"],
     "orientation": "portrait",
     "icon": "./src/assets/icons/logo.png",
@@ -38,7 +38,7 @@
     },
     "android": {
       "package": "com.bauhauslabs.koin",
-      "versionCode": 197,
+      "versionCode": 199,
       "googleServicesFile": "./google-services.json",
       "config": {
         "branch": {

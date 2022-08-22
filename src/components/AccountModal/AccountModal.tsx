@@ -42,7 +42,6 @@ import { SCREEN_HEIGHT } from '../../constants/layout'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { SubscriptionProduct } from '../../screens/Settings/SubscriptionModal/Subscription.props'
-import useSubscription from '../../hooks/use-subscription'
 import { SettingsContainerItemIcon } from '../../screens/Settings/Settings.styled'
 import { storage } from '../../utils/storage'
 import { useDispatch } from 'react-redux'
@@ -51,8 +50,14 @@ import {
   setNumberOfLikesSentIncrementThunk,
 } from '../../store/user'
 import { RestorePurchase } from './RestorePurchase'
-import { Url } from '../../constants'
+import {
+  ANDROID_MANAGE_SUBSCRIPTION_LINK,
+  IOS_MANAGE_SUBSCRIPTION_LINK,
+  Url,
+} from '../../constants'
 import { translate } from '../../i18n'
+import { getSubscriptionPackages } from '../../screens/Settings/SubscriptionModal/Subscription.api'
+import { captureException } from '../../utils/sentry'
 
 const AccountModal = ({
   visible,
@@ -97,7 +102,7 @@ const AccountModal = ({
       },
     }
   )
-  const { packages } = useSubscription({})
+
   useEffect(() => {
     if (!conversations) return
     setConversations(conversations)
@@ -118,16 +123,22 @@ const AccountModal = ({
   }, [user])
 
   useEffect(() => {
-    if (user?.subscription?.is_subscribed && packages?.length > 0) {
-      setProduct(
-        packages?.find(
-          (item) =>
-            item.product_id?.toLowerCase() ==
-            user?.subscription?.product_id?.toLowerCase()
-        )
-      )
+    if (user?.subscription?.is_subscribed) {
+      getSubscriptionPackages(user?.subscription?.platform).then((packages) => {
+        if (packages?.length > 0) {
+          setProduct(
+            packages?.find(
+              (item) =>
+                item.product_id?.toLowerCase() ==
+                user?.subscription?.product_id?.toLowerCase()
+            )
+          )
+        } else {
+          captureException(new Error('Package data not found'), '', '')
+        }
+      })
     }
-  }, [packages, user?.subscription])
+  }, [user?.subscription])
 
   const logoutHandler = async () => {
     setShowLoader(!showLoader)
@@ -170,6 +181,7 @@ const AccountModal = ({
     }
     return title
   }
+
   return (
     <SafeAreaView>
       <AccountModalContent
@@ -395,15 +407,13 @@ const AccountModal = ({
 
               {isSubscribed ? (
                 <TouchableOpacity
+                  disabled={Platform.OS != user?.subscription?.platform}
                   onPress={() => {
                     if (Platform.OS == 'ios') {
-                      Linking.openURL(
-                        'https://apps.apple.com/account/subscriptions'
-                      )
+                      Linking.openURL(IOS_MANAGE_SUBSCRIPTION_LINK)
                     } else {
-                      // TODO: for android
                       Linking.openURL(
-                        `https://play.google.com/store/account/subscriptions?package=com.bauhauslabs.koin&sku=${product?.product_id}`
+                        `${ANDROID_MANAGE_SUBSCRIPTION_LINK}=${isSubscribed?.product_id}`
                       )
                     }
                   }}>

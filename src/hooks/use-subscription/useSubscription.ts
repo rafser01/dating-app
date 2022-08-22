@@ -18,6 +18,7 @@ import {
   SubscriptionProduct,
 } from '../../screens/Settings/SubscriptionModal/Subscription.props'
 import { SENTRY_LOG } from '../../constants/sentryLog'
+import { captureException } from '../../utils/sentry'
 
 type Props = {
   setLoading?: (v: boolean) => void
@@ -41,6 +42,9 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
     () => getSubscriptionPackages(Platform.OS as 'ios' | 'android'),
     {
       initialData: [],
+      onError: (err) => {
+        captureException(err, '', '')
+      },
     }
   )
   const requestPurchase = async (sku: string) => {
@@ -56,7 +60,6 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
         setLoading(false)
       }
     } catch (error) {
-      console.log('error ', error)
       if (error?.message == 'Cannot connect to iTunes Store') {
         Alert.alert('Simulator not allowed to subscribe')
       }
@@ -98,12 +101,12 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
             )
             setAppStoreproducts(products as unknown as AppStoreProduct[])
           } catch (error) {
-            console.warn('Error in products fetch ', error)
+            captureException(error as Error, '', '')
           }
         }
       })
       .catch((error) => {
-        console.warn('Error in iap connection ', error)
+        captureException(error, '', '')
       })
   }
   useEffect(() => {

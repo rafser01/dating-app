@@ -50,6 +50,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       const milesAway = calculateMilesAwayToDC(user)
       const isWithin25MilesToDC = milesAway && milesAway <= 25
       isWithin25MilesToDC && setIsWithin25MilesDC(isWithin25MilesToDC)
+      Amplitude.setUserPropertiesAsync({ metro: user?.metro?.name })
     }
   }, [user])
 

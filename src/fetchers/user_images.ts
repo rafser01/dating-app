@@ -38,10 +38,14 @@ export const s3PresignedUpload = async ({
   contentType,
   file,
 }: TS3PresignedUploadRequest): Promise<void> => {
-  await FileSystem.uploadAsync(presignedURL, file, {
-    httpMethod: 'PUT',
-    headers: { 'Content-Type': contentType },
-  })
+  try {
+    await FileSystem.uploadAsync(presignedURL, file, {
+      httpMethod: 'PUT',
+      headers: { 'Content-Type': contentType },
+    })
+  } catch (error) {
+    captureException(error as Error, '', '')
+  }
 }
 
 export const uploadIntoCloudinary = async (

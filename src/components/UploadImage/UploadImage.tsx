@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import { UploadImageProps } from './UploadImage.props'
 import {
   UploadImageContainer,
@@ -17,12 +17,7 @@ import { Text } from '../../components'
 import { requestMediaLibraryPermission } from '.'
 import { TUserImage } from '../../fetchers/user_images.types'
 import { ActionSheetCustom } from 'react-native-actionsheet'
-import {
-  customActionSheetStyles,
-  OptionLabelText,
-} from '../ImageCard/ImageCard.styled'
-import { useMutation } from 'react-query'
-import { deleteUserImage } from '../../fetchers/user_images'
+import { customActionSheetStyles } from '../ImageCard/ImageCard.styled'
 import { translate } from '../../i18n'
 
 const UploadImage = ({
@@ -51,65 +46,9 @@ const UploadImage = ({
     onLoaded([image])
   }
 
-  const { mutate: mutateDeleteUserImage } = useMutation(async (id: string) => {
-    console.log({ mutateDeleteUserImageToRemove: imageToRemove })
-
-    await deleteUserImage(id),
-      {
-        onSuccess: async () => {
-          console.log('Remove image success')
-          console.log({ imageToRemove })
-          // await queryClient.invalidateQueries(['UserImages', user?.id])
-          // setLoadingCompleted(true)
-          // Remove image
-          if (imageToRemove) {
-            userImages = userImages.filter(
-              (image) => image.id !== imageToRemove.id
-            )
-
-            if (onRemove) onRemove([imageToRemove])
-          }
-        },
-        onError: (error) => {
-          console.error('Error removing image: ' + error)
-          // setLoadingCompleted(true)
-        },
-      }
-  })
-
-  const handleRemove = async (image: TUserImage) => {
-    console.log({ quantity: userImages.length, handleRemoveImage: image })
-
-    setImageToRemove(image)
-    if (image && userImages.length < 4) {
-      setAlertImagesRequirement && setAlertImagesRequirement(true)
-      showActionSheet()
-    } else {
-      await mutateDeleteUserImage(image.id)
-    }
+  const handleRemove = (photo: UploadImageType) => {
+    if (onRemove) onRemove([photo])
   }
-
-  const actionSheet = useRef()
-  const optionArray = [
-    <View key={1}>
-      <OptionLabelText>{translate('imageCard.update')}</OptionLabelText>
-    </View>,
-    <View key={2}>
-      <OptionLabelText>{translate('imageCard.cancel')}</OptionLabelText>
-    </View>,
-  ]
-
-  const showActionSheet = () => {
-    actionSheet?.current.show()
-  }
-
-  console.log({
-    quantity: userImages.length,
-    userImagesInUploadImage: userImages.map((image) => {
-      return { id: image.id, order: image.order_index }
-    }),
-  })
-
   return (
     <View>
       <UploadImageContainer>

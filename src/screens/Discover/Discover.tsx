@@ -137,6 +137,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     // init data after refresh token
     setUserInSendBird(user)
     dispatch(setUser(user))
+    Amplitude.setUserPropertiesAsync({ metro: user?.metro?.name })
   }, [user])
 
   useEffect(() => {
