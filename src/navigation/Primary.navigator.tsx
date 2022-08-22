@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from 'react-query'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import { Animated } from 'react-native'
+import { Animated, Linking } from 'react-native'
 import * as Notifications from 'expo-notifications'
 import { useDispatch } from 'react-redux'
 
@@ -30,6 +30,8 @@ import useNotificationBadge from '../hooks/use-notification-badge'
 import { useSelector } from 'react-redux'
 import { useAuthContext } from '../contexts/auth'
 import { registerForPushNotificationsAsync } from '../utils'
+import { handleDeepLinkAction } from '../service/DeepLink.service'
+import { useSendbirdContext } from '../contexts/senbird'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -69,6 +71,8 @@ export type PrimaryParamList = {
   USER_NAVIGATOR: undefined
 }
 
+let deeplinkEvent
+
 const Tab = createBottomTabNavigator()
 
 export const PrimaryNavigator = () => {
@@ -79,6 +83,7 @@ export const PrimaryNavigator = () => {
   const { updateBadge } = useNotificationBadge()
   const queryClient = useQueryClient()
   const { setPushToken } = useAuthContext()
+  const { initSendBird } = useSendbirdContext()
   const { data: countersData } = useQuery<TCounters, Error>(['Counters'], () =>
     getCounters()
   )
@@ -98,6 +103,15 @@ export const PrimaryNavigator = () => {
     }
   }, [countersData?.number_likes, countersData?.number_matches])
 
+  useEffect(() => {
+    if (!deeplinkEvent) {
+      deeplinkEvent = Linking.addEventListener('url', handleDeepLink)
+    }
+  }, [])
+
+  const handleDeepLink = ({ url }: { url: string }) => {
+    handleDeepLinkAction({ initSendBird, path: url })
+  }
   useEffect(() => {
     if (currentRoute) {
       if (
@@ -137,11 +151,7 @@ export const PrimaryNavigator = () => {
         setShowTab(false)
         return 0
       default:
-        if (showTab) {
-          return 1
-        } else {
-          return 0
-        }
+        return showTab ? 1 : 0
     }
   }
   useEffect(() => {

@@ -4,11 +4,13 @@ import { navigateToChatScreen } from './helper'
 
 export type TDeelLinkHandler = {
   initSendBird: () => void
+  path?: string
 }
 export const handleDeepLinkAction = async ({
   initSendBird,
+  path,
 }: TDeelLinkHandler) => {
-  const url: string | null = await Linking.getInitialURL()
+  const url: string | null = path ? path : await Linking.getInitialURL()
   // matches/:matchId
   if (url && url.includes('matches')) {
     const splittedUrl = url.split('/')
