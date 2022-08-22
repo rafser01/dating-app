@@ -21,7 +21,7 @@ import { uploadImage } from '../../fetchers/user_images'
 const ImageCard = ({
   order,
   image: initialImage,
-  onImagePick,
+  onImagePicked,
   onImageRemove,
   shouldOpenImagePicker: initialShouldOpenImagePicker = false,
   testID,
@@ -33,6 +33,11 @@ const ImageCard = ({
   )
   const [image, setImage] = useState<TUserImage | undefined>(initialImage)
 
+  useEffect(() => {
+    console.log({ inUseEffect: true, initialShouldOpenImagePicker })
+    setShouldOpenImagePicker(initialShouldOpenImagePicker)
+  }, [initialShouldOpenImagePicker])
+
   const { mutate: mutateUploadImage } = useMutation(
     (body: TUploadImageType) => uploadImage(body),
     {
@@ -40,7 +45,7 @@ const ImageCard = ({
         console.log({ image })
         setImage(image)
         setLoading(false)
-        onImagePick(image)
+        onImagePicked(image)
       },
       onError: () => {
         setImage(undefined)
@@ -50,7 +55,7 @@ const ImageCard = ({
   )
 
   const handlePickImage = async () => {
-    // console.log('handlePickImage -> ' + order)
+    console.log('handlePickImage -> ' + order)
     const areMediaLibraryPermissionsGranted =
       await requestMediaLibraryPermission()
 
@@ -80,12 +85,19 @@ const ImageCard = ({
   }
 
   useEffect(() => {
+    console.log({
+      order,
+      otherUseEffect: true,
+      shouldOpenImagePicker,
+      initialShouldOpenImagePicker,
+    })
     if (shouldOpenImagePicker) {
       handlePickImage()
     }
+    // })
   }, [shouldOpenImagePicker])
 
-  // console.log({ order, isLoading, image })
+  console.log({ order, isLoading, shouldOpenImagePicker })
 
   return (
     <ImageCardContainer

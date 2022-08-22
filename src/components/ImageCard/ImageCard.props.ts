@@ -3,7 +3,7 @@ import { TUserImage } from '../../fetchers/user_images.types'
 export type ImageCardProps = {
   order: number
   image?: TUserImage
-  onImagePick: (image: TUserImage) => void
+  onImagePicked: (image: TUserImage) => void
   onImageRemove: (image: TUserImage) => void
   prompt?: string | null
   loadingCompleted?: boolean

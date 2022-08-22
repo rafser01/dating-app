@@ -45,7 +45,8 @@ const UploadImage = ({
     requestMediaLibraryPermission()
   }, [])
 
-  const handlePickImage = (image: TUserImage) => {
+  const handlePickedImage = (image: TUserImage) => {
+    setOpenImagePickerIndex(-1)
     onLoaded([image])
   }
 
@@ -77,8 +78,6 @@ const UploadImage = ({
   }
 
   console.log({ openImagePickerIndex })
-  console.log({ imagesRender })
-  console.log({ userImages })
 
   return (
     <View>
@@ -96,7 +95,7 @@ const UploadImage = ({
             image={userImages.find((image) =>
               image.order_index === i && image.visible ? image : null
             )}
-            onImagePick={handlePickImage}
+            onImagePicked={handlePickedImage}
             onImageRemove={handleRemove}
             loadingCompleted={loadingCompleted}
             shouldOpenImagePicker={openImagePickerIndex === i}
