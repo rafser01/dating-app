@@ -108,3 +108,4 @@ export const URL_CLOUDINARY = url(
   `https://api.cloudinary.com/v1_1/${Config.CLOUD_NAME}/image/upload`
 )
 export const URL_MINIMUM_VERSION = url('/minimum-version')
+export const URL_REPORT_REASONS = url('/report-reasons')

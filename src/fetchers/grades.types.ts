@@ -24,9 +24,20 @@ export type TReportOrUnmatchUserRequest = {
   user_id: string
   unmatched?: boolean
   reported?: boolean
+  report_reason_id: string
+  report_text?: string
 }
 
 export type TReportOrUnmatchUserResponse = {
   unmatched?: boolean
   reported?: boolean
+}
+
+export interface TReportReasons {
+  data: [
+    {
+      id: string
+      text: string
+    }
+  ]
 }
