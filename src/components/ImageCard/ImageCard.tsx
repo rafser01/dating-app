@@ -41,7 +41,6 @@ const ImageCard = ({
     (body: TUploadImageType) => uploadImage(body),
     {
       onSuccess: async (image) => {
-        console.log({ image })
         setImage(image)
         setLoading(false)
         onImagePicked(image)
@@ -68,7 +67,6 @@ const ImageCard = ({
 
       if (!result.cancelled) {
         setLoading(true)
-        console.log({ result })
         await mutateUploadImage({
           id: String(order),
           uri: result.uri,
