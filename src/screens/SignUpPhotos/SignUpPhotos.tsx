@@ -33,6 +33,9 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
     () => getUserImages(user?.id)
   )
 
+  const userImages =
+    userImagesData?.filter((imageData) => !imageData.deleted) || []
+
   useEffect(() => {
     if (userImagesData && userImagesData.length > 0 && progress < 6) {
       setProgress(progress + 1)
@@ -83,7 +86,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
       <SignUpTemplate
         title={translate('signupPhotos.useYourBestPhotos')}
         disabled={
-          (userImagesData || []).length < REQUIRED_PHOTOS_QUANTITY ||
+          (userImages || []).length < REQUIRED_PHOTOS_QUANTITY ||
           loadingDeleteImage
         }
         loading={loadingUpdateUserProfile}
@@ -106,7 +109,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
                 await mutateDeleteUserImage(image.id)
               }
             }}
-            userImages={userImagesData}
+            userImages={userImages}
             loadingCompleted={loadingCompleted}
           />
         </SignUpPhotosContainer>
