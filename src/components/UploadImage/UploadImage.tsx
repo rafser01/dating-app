@@ -22,6 +22,7 @@ import {
   OptionLabelText,
 } from '../ImageCard/ImageCard.styled'
 import { translate } from '../../i18n'
+import { palette } from '../../theme'
 
 const UploadImage = ({
   required = REQUIRED_PHOTOS_QUANTITY,
@@ -115,7 +116,7 @@ const UploadImage = ({
         styles={customActionSheetStyles}
         options={optionArray}
         cancelButtonIndex={1}
-        tintColor="#000"
+        tintColor={palette.black}
         onPress={(index) => {
           setAlertImagesRequirement && setAlertImagesRequirement(false)
           // If update ...
