@@ -37,7 +37,9 @@ export const showMessage = async (
   message: FirebaseMessagingTypes.RemoteMessage
 ) => {
   try {
-    const payload = message?.data?.sendbird ? JSON.parse(message?.data?.sendbird) : "";
+    const payload = message?.data?.sendbird
+      ? JSON.parse(message?.data?.sendbird)
+      : ''
     const text = message.data?.message
     const channelId = await notifee.createChannel({
       id: NOTIFICATION_CHANNEL_ID_ANDROID,
