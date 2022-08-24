@@ -1,5 +1,5 @@
 import styled from 'styled-components/native'
-import { View } from 'react-native'
+import { Image, View } from 'react-native'
 import { Divider } from 'react-native-paper'
 import { Text } from '../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
@@ -33,7 +33,7 @@ export const DiscoverPreferenceIcon = styled(FastImage)`
   top: -10px;
 `
 
-export const ReportIcon = styled(FastImage)`
+export const ReportIcon = styled(Image)`
   width: 25px;
   height: 25px;
   resize-mode: contain;
