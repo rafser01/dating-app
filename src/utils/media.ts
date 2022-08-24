@@ -17,6 +17,7 @@
  */
 import { Dimensions, PixelRatio } from 'react-native'
 import { MEDIA_VALUE } from '../constants/breakpoint'
+import { TUserImage } from '../fetchers/user_images.types'
 
 export const { width: screenWidth, height: screenHeight } =
   Dimensions.get('window')
@@ -48,3 +49,25 @@ export const iphone11Scale = (
 }
 
 export const scale = iphone11Scale
+
+/**
+ * Returns the best image url
+ * @param image
+ * @param widthInPixels Defaults to screen width
+ */
+export const getImageUrl = (
+  image: TUserImage,
+  widthInPixels: number = PixelRatio.getPixelSizeForLayoutSize(screenWidth)
+): string => {
+  let url = image.cloudinary_url || image.url || image.s3_url
+
+  if (image.cloudinary_url) {
+    const indexToInsertWidth = url.indexOf('v1')
+    url =
+      url.substring(0, indexToInsertWidth) +
+      `w_${Math.round(widthInPixels)}/` +
+      url.substring(indexToInsertWidth, url.length)
+  }
+
+  return url
+}

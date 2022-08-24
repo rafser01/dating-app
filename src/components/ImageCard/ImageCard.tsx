@@ -9,6 +9,7 @@ import {
   ImageCardRemoveIcon,
   ImageLoader,
   customActionSheetStyles,
+  IMAGE_SIZE,
 } from './ImageCard.styled'
 import Loader from '../Loader'
 
@@ -17,6 +18,8 @@ import { requestMediaLibraryPermission } from '../UploadImage'
 import { useMutation } from 'react-query'
 import { TUploadImageType, TUserImage } from '../../fetchers/user_images.types'
 import { uploadImage } from '../../fetchers/user_images'
+import { getImageUrl } from '../../utils/media'
+import { PixelRatio } from 'react-native'
 
 const ImageCard = ({
   order,
@@ -95,7 +98,10 @@ const ImageCard = ({
       {image ? (
         <>
           <Image
-            url={image.url || image.cloudinary_url || image.s3_url}
+            url={getImageUrl(
+              image,
+              PixelRatio.getPixelSizeForLayoutSize(IMAGE_SIZE)
+            )}
             style={customActionSheetStyles.imageStyle}
           />
           <ImageCardRemoveIcon>
