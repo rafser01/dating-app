@@ -3,6 +3,9 @@ import Text from '../../components/Text'
 import { Color } from '../../theme/color'
 import { scale } from '../../utils/media'
 
+import { StyleSheet } from 'react-native'
+import { theme, typography } from '../../theme'
+
 export const SettingsContainer = styled.View`
   padding: 30px 30px;
   flex-direction: column;
@@ -25,14 +28,6 @@ export const SettingsContainerUserItem = styled.TouchableOpacity`
   border-color: ${({ theme }) => theme.colors.divider};
   padding: 10px 0px;
   align-items: center;
-`
-export const SettingsUserContainer = styled.View`
-  background-color: ${Color.PURPLE};
-  width: 180px;
-  height: 180px;
-  border-radius: 90px;
-  justify-content: center;
-  align-content: center;
 `
 export const SettingsUserNameContainer = styled.TouchableOpacity`
   width: 100px;
@@ -95,3 +90,61 @@ export const SubscribeText = styled(Text)`
   font-size: 16px;
   color: ${({ theme }) => theme.colors.white};
 `
+
+export const AVATAR_WIDTH = 170
+const AVATAR_BORDER_WIDTH = AVATAR_WIDTH + 10
+
+export const styles = StyleSheet.create({
+  imageStyle: {
+    borderWidth: 5,
+    borderColor: theme.colors.white,
+    width: AVATAR_WIDTH,
+    height: AVATAR_WIDTH,
+    alignSelf: 'center',
+    borderRadius: AVATAR_WIDTH / 2,
+    zIndex: 2,
+    position: 'absolute',
+  },
+  imageLoaderStyle: {
+    marginLeft: 80,
+    color: theme.colors.white,
+  },
+  iconStyle: {
+    width: 30,
+    height: 30,
+  },
+  rowCenter: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  locationText: {
+    color: theme.colors.silverChalice,
+    fontWeight: 'bold',
+    fontFamily: typography.nats,
+  },
+  arrowRightIcon: {
+    width: 16,
+    height: 16,
+    tintColor: theme.colors.silverChalice,
+  },
+  firstName: {
+    fontFamily: typography.nats,
+    width: '100%',
+    lineHeight: 32,
+    marginBottom: 16,
+  },
+  modeTextStyle: {
+    color: theme.colors.silverChalice,
+    fontWeight: 'bold',
+    fontFamily: `${typography.nats}`,
+  },
+  userContainer: {
+    backgroundColor: Color.PURPLE,
+    width: AVATAR_BORDER_WIDTH,
+    height: AVATAR_BORDER_WIDTH,
+    borderRadius: AVATAR_BORDER_WIDTH / 2,
+    justifyContent: 'center',
+    alignContent: 'center',
+  },
+})

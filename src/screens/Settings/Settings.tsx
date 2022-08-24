@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react'
-import { Modal, View, Platform, StyleSheet } from 'react-native'
+import { Modal, View, Platform } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 
 import {
@@ -7,7 +7,6 @@ import {
   SettingsContainerItem,
   SettingsContainerUserItem,
   SettingsContainerItemIcon,
-  SettingsUserContainer,
   SettingsUserNameContainer,
   Header,
   HeaderButton,
@@ -15,6 +14,8 @@ import {
   VersionText,
   SubscribeContainer,
   SubscribeText,
+  styles,
+  AVATAR_WIDTH,
 } from './Settings.styled'
 import Text from '../../components/Text'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
@@ -27,7 +28,7 @@ import SettingsMode from './components/SettingsMode'
 import { SettingsProps } from '.'
 import WebViewModal from '../../components/WebViewModal'
 import { Url } from '../../constants/urls'
-import { theme, typography } from '../../theme'
+import { typography } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
 import app from '../../../app.json'
 
@@ -43,6 +44,7 @@ import { RootState } from '../../store'
 import useSubscription from '../../hooks/use-subscription'
 import Config from 'react-native-config'
 import { translate } from '../../i18n'
+import { getAvatarImage, getAvatarUrl } from '../../utils/media'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { to, openEmailSettings } = props.params
@@ -81,19 +83,22 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   }, [openEmailSettings])
 
   const { rniapInitialized } = useSubscription({})
+
+  const avatarImage = getAvatarImage(user)
+
   return (
     <ScrollView showsVerticalScrollIndicator={false}>
       <SettingsContainer>
         <SettingsContainerUserItem onPress={() => setShowProfileModal(true)}>
-          <SettingsUserContainer>
-            {user?.avatar_url && (
+          <View style={styles.userContainer}>
+            {avatarImage && (
               <Image
-                url={user?.avatar_url}
+                url={getAvatarUrl(avatarImage, AVATAR_WIDTH)}
                 style={styles.imageStyle}
                 loaderStyle={styles.imageLoaderStyle}
               />
             )}
-          </SettingsUserContainer>
+          </View>
           <SettingsUserNameContainer onPress={() => setShowProfileModal(true)}>
             <SettingsContainerItemIcon
               source={PenIcon}
@@ -239,48 +244,3 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
 }
 
 export default SettingsScreen
-
-const styles = StyleSheet.create({
-  imageStyle: {
-    borderWidth: 5,
-    borderColor: theme.colors.white,
-    width: 170,
-    height: 170,
-    borderRadius: 85,
-    alignSelf: 'center',
-  },
-  imageLoaderStyle: {
-    marginLeft: 80,
-    color: theme.colors.white,
-  },
-  iconStyle: {
-    width: 30,
-    height: 30,
-  },
-  rowCenter: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  locationText: {
-    color: theme.colors.silverChalice,
-    fontWeight: 'bold',
-    fontFamily: typography.nats,
-  },
-  arrowRightIcon: {
-    width: 16,
-    height: 16,
-    tintColor: theme.colors.silverChalice,
-  },
-  firstName: {
-    fontFamily: typography.nats,
-    width: '100%',
-    lineHeight: 32,
-    marginBottom: 16,
-  },
-  modeTextStyle: {
-    color: theme.colors.silverChalice,
-    fontWeight: 'bold',
-    fontFamily: `${typography.nats}`,
-  },
-})
