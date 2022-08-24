@@ -15,6 +15,7 @@ export interface TResponseHandler {
   queryClient: QueryClient
   initSendBird: () => void
 }
+
 export const responseHandler = async ({
   dispatch,
   event,

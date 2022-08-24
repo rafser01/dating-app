@@ -1,42 +1,56 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { IconButton } from 'react-native-paper'
 import { useTheme } from 'styled-components'
 import * as ImagePicker from 'expo-image-picker'
 
-import Text from '../Text'
 import { ImageCardProps } from './ImageCard.props'
 import {
   ImageCardContainer,
   ImageCardRemoveIcon,
-  ImageCardPrompt,
   ImageLoader,
-  OptionLabelText,
   customActionSheetStyles,
 } from './ImageCard.styled'
 import Loader from '../Loader'
 
 import Image from '../Image'
-import { ActionSheetCustom } from 'react-native-actionsheet'
-import { View } from 'react-native'
 import { requestMediaLibraryPermission } from '../UploadImage'
-import { translate } from '../../i18n'
+import { useMutation } from 'react-query'
+import { TUploadImageType, TUserImage } from '../../fetchers/user_images.types'
+import { uploadImage } from '../../fetchers/user_images'
 
 const ImageCard = ({
   order,
-  image,
-  onImagePick,
+  image: initialImage,
+  onImagePicked,
   onImageRemove,
-  prompt,
-  setAlertImagesRequirement,
-  userImages = [],
-  loadingCompleted,
+  shouldOpenImagePicker: initialShouldOpenImagePicker = false,
   testID,
 }: ImageCardProps) => {
   const theme = useTheme()
-  const exists = !!image
-  const [loadingPickImage, setLoadingPickImage] = useState<boolean>(false)
-  const [shouldOpenImagePicker, setShouldOpenImagePicker] =
-    useState<boolean>(false)
+  const [isLoading, setLoading] = useState<boolean>()
+  const [shouldOpenImagePicker, setShouldOpenImagePicker] = useState<boolean>(
+    initialShouldOpenImagePicker
+  )
+  const [image, setImage] = useState<TUserImage | undefined>(initialImage)
+
+  useEffect(() => {
+    setShouldOpenImagePicker(initialShouldOpenImagePicker)
+  }, [initialShouldOpenImagePicker])
+
+  const { mutate: mutateUploadImage } = useMutation(
+    (body: TUploadImageType) => uploadImage(body),
+    {
+      onSuccess: async (image) => {
+        setImage(image)
+        setLoading(false)
+        onImagePicked(image)
+      },
+      onError: () => {
+        setImage(undefined)
+        setLoading(false)
+      },
+    }
+  )
 
   const handlePickImage = async () => {
     const areMediaLibraryPermissionsGranted =
@@ -51,13 +65,14 @@ const ImageCard = ({
         quality: 0.2,
       })
 
-      if (!result.cancelled && onImagePick) {
-        setLoadingPickImage(true)
-        await onImagePick({
+      if (!result.cancelled) {
+        setLoading(true)
+        await mutateUploadImage({
           id: String(order),
           uri: result.uri,
           orderIndex: order,
           visible: true,
+          remote: true,
         })
       }
     } else {
@@ -71,97 +86,32 @@ const ImageCard = ({
     }
   }, [shouldOpenImagePicker])
 
-  useEffect(() => {
-    if (loadingCompleted || exists) {
-      setLoadingPickImage(false)
-    }
-  }, [loadingCompleted, exists])
-
-  const handleRemoveImage = async () => {
-    if (image) {
-      if (userImages.length < 4) {
-        setAlertImagesRequirement && setAlertImagesRequirement(true)
-        showActionSheet()
-      } else {
-        onImageRemove && image && onImageRemove(image)
-      }
-    }
-  }
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const actionSheet: any = useRef()
-  const optionArray = [
-    <View key={1}>
-      <OptionLabelText>{translate('imageCard.update')}</OptionLabelText>
-    </View>,
-    <View key={2}>
-      <OptionLabelText>{translate('imageCard.cancel')}</OptionLabelText>
-    </View>,
-  ]
-
-  const showActionSheet = () => {
-    actionSheet?.current.show()
-  }
-
   return (
     <ImageCardContainer
       testID={testID}
       key={order}
-      onPress={!loadingPickImage ? handlePickImage : undefined}
-      loaded={exists}
-      disabled={exists}>
+      onPress={!isLoading ? handlePickImage : undefined}
+      loaded={!isLoading}>
       {image ? (
         <>
-          <Image url={image.uri} style={customActionSheetStyles.imageStyle} />
+          <Image
+            url={image.url || image.cloudinary_url || image.s3_url}
+            style={customActionSheetStyles.imageStyle}
+          />
           <ImageCardRemoveIcon>
             <IconButton
               icon="close-thick"
               color={theme.colors.font}
               size={16}
-              onPress={handleRemoveImage}
+              onPress={() => {
+                onImageRemove(image)
+              }}
             />
           </ImageCardRemoveIcon>
-          {prompt && (
-            <ImageCardPrompt>
-              <IconButton
-                icon="check"
-                color="#ffffff"
-                size={16}
-                style={customActionSheetStyles.iconButton}
-              />
-              <Text size={13} color={theme.colors.white}>
-                {translate('imageCard.prompt')}
-              </Text>
-            </ImageCardPrompt>
-          )}
-          {/**
-           * action sheet custom styles to avoid default styles
-           */}
-          <ActionSheetCustom
-            ref={actionSheet}
-            title={
-              <View>
-                <Text>
-                  {translate('imageCard.wouldYouLikeToUpdatePicture')}
-                </Text>
-              </View>
-            }
-            styles={customActionSheetStyles}
-            options={optionArray}
-            cancelButtonIndex={1}
-            tintColor="#000"
-            onPress={(index) => {
-              setAlertImagesRequirement && setAlertImagesRequirement(false)
-              // If update ...
-              if (index === 0) {
-                setShouldOpenImagePicker(true)
-              }
-            }}
-          />
         </>
       ) : (
         <>
-          {loadingPickImage ? (
+          {isLoading ? (
             <ImageLoader>
               <Loader />
             </ImageLoader>
