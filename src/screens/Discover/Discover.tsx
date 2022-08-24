@@ -8,6 +8,7 @@ import {
   SafeAreaView,
   StyleSheet,
   Alert,
+  RefreshControl,
 } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import ActionSheet from 'react-native-actionsheet'
@@ -555,6 +556,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     </View>
   )
 
+  const onRefresh = async () => {
+    await refetchUserRecommendations()
+  }
+
   const { white, gradientGray1, gradientGray2, gradientGray3 } = theme.colors
   return (
     <LinearGradient
@@ -621,7 +626,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={20}
         onScroll={onScroll}
-        ref={topRef}>
+        ref={topRef}
+        refreshControl={
+          <RefreshControl
+            refreshing={loadingUserRecomendations}
+            onRefresh={onRefresh}
+          />
+        }>
         {loadingUserRecomendations && (
           <DiscoverLoader>
             <Loader size={128} />
