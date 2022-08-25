@@ -1,5 +1,7 @@
 import * as FileSystem from 'expo-file-system'
+import { FileSystemUploadResult } from 'expo-file-system'
 import Config from 'react-native-config'
+import { UploadImageType } from '../types/upload-image'
 import { captureException } from '../utils/sentry'
 
 import { axios } from './axios'
@@ -15,7 +17,6 @@ import {
   TS3PresignedUploadRequest,
   TUpdateUserImageRequest,
   TUserImage,
-  TUploadImageType,
   TCloudinaryImageUploadRequest,
 } from './user_images.types'
 
@@ -37,12 +38,13 @@ export const s3PresignedUpload = async ({
   presignedURL,
   contentType,
   file,
-}: TS3PresignedUploadRequest): Promise<void> => {
+}: TS3PresignedUploadRequest): Promise<FileSystemUploadResult> => {
   try {
-    await FileSystem.uploadAsync(presignedURL, file, {
+    const res = await FileSystem.uploadAsync(presignedURL, file.uri, {
       httpMethod: 'PUT',
       headers: { 'Content-Type': contentType },
     })
+    return res
   } catch (error) {
     captureException(error as Error, '', '')
   }
@@ -57,61 +59,20 @@ export const uploadIntoCloudinary = async (
       api_key: Config.CLOUDINARY_API_KEY,
     },
   })
-  const rawString = await FileSystem.readAsStringAsync(uri, {
-    encoding: 'base64',
-  })
-  const base64String = `data:image/jpg;base64,${rawString}`
+  const base64String = `data:image/jpg;base64,${uri}`
 
   const data = {
     file: base64String,
     ...reqData,
   }
-  const response = axios.post(signedUrl, data)
+  const response = await axios.post(signedUrl, data)
   return response
 }
 
-export const uploadImages = async (
-  images: TUploadImageType[]
-): Promise<void> => {
-  const promises = images.map(async (image) => {
-    const contentType = `image/${image.uri.substr(
-      image.uri.lastIndexOf('.') + 1
-    )}`
-    try {
-      const body = {
-        order_index: String(image.orderIndex),
-        content_type: contentType,
-      }
-      const data = await generateUploadPresignedURL(body)
-      const { signature, public_id, timestamp } = data
-
-      // Cloudinary image upload
-      await uploadIntoCloudinary({ signature, public_id, timestamp }, image.uri)
-
-      // s3 Image upload
-      await s3PresignedUpload({
-        contentType,
-        presignedURL: data.presigned_upload_url,
-        file: image.uri,
-      })
-      const image: TUserImage = await updateUserImage({
-        ...body,
-        visible: true,
-      })
-    } catch (err) {
-      captureException(err as Error, '', '')
-      console.error(`Image-${image.orderIndex}`, 'failed to upload: ', err)
-    }
-  })
-  await Promise.all(promises)
-}
-
 export const uploadImage = async (
-  image: TUploadImageType
+  image: UploadImageType
 ): Promise<TUserImage> => {
-  const contentType = `image/${image.uri.substr(
-    image.uri.lastIndexOf('.') + 1
-  )}`
+  const contentType = image?.type
   try {
     const body = {
       order_index: String(image.orderIndex),
@@ -119,21 +80,25 @@ export const uploadImage = async (
     }
     const data = await generateUploadPresignedURL(body)
     const { signature, public_id, timestamp } = data
-
-    // Cloudinary image upload
-    await uploadIntoCloudinary({ signature, public_id, timestamp }, image.uri)
-
-    // s3 Image upload
-    await s3PresignedUpload({
-      contentType,
-      presignedURL: data.presigned_upload_url,
-      file: image.uri,
+    const cloudinaryUpload = new Promise((resolve, reject) => {
+      uploadIntoCloudinary({ signature, public_id, timestamp }, image?.base64)
+        .then((r) => resolve(r))
+        .catch((e) => reject(e))
     })
+    const s3Upload = new Promise((resolve, reject) => {
+      s3PresignedUpload({
+        contentType,
+        presignedURL: data.presigned_upload_url,
+        file: image,
+      })
+        .then((r) => resolve(r))
+        .catch((e) => reject(e))
+    })
+    await Promise.all([cloudinaryUpload, s3Upload])
     const imageReturned: TUserImage = await updateUserImage({
       ...body,
       visible: true,
     })
-
     return imageReturned
   } catch (err) {
     captureException(err as Error, '', '')

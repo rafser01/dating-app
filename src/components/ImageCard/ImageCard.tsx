@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { IconButton } from 'react-native-paper'
 import { useTheme } from 'styled-components'
-import * as ImagePicker from 'expo-image-picker'
+import ImagePicker from 'react-native-image-crop-picker'
+import * as FileSystem from 'expo-file-system'
+import bytes from 'bytes'
+import ImageResizer from 'react-native-image-resizer'
 
 import { ImageCardProps } from './ImageCard.props'
 import {
@@ -14,12 +17,12 @@ import {
 import Loader from '../Loader'
 
 import Image from '../Image'
-import { requestMediaLibraryPermission } from '../UploadImage'
 import { useMutation } from 'react-query'
 import { TUploadImageType, TUserImage } from '../../fetchers/user_images.types'
 import { uploadImage } from '../../fetchers/user_images'
 import { getImageUrl } from '../../utils/media'
 import { PixelRatio } from 'react-native'
+import { captureException } from '../../utils/sentry'
 
 const ImageCard = ({
   order,
@@ -48,39 +51,77 @@ const ImageCard = ({
         setLoading(false)
         onImagePicked(image)
       },
-      onError: () => {
+      onError: (error) => {
         setImage(undefined)
         setLoading(false)
+        captureException(error as Error, '', '')
       },
     }
   )
 
   const handlePickImage = async () => {
-    const areMediaLibraryPermissionsGranted =
-      await requestMediaLibraryPermission()
-
     setShouldOpenImagePicker(false)
-
-    if (areMediaLibraryPermissionsGranted) {
-      const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
-        allowsEditing: true,
-        quality: 0.2,
+    try {
+      const result = await ImagePicker.openPicker({
+        cropping: true,
+        includeBase64: true,
+        compressImageQuality: 0.6,
+        mediaType: 'photo',
       })
-
-      if (!result.cancelled) {
-        setLoading(true)
-        await mutateUploadImage({
-          id: String(order),
-          uri: result.uri,
-          orderIndex: order,
-          visible: true,
-          remote: true,
+      const { mime, data, path, size } = result
+      let uri, base64, type
+      const sizeAsMB = bytes(size, { unit: 'mb', unitSeparator: '-' }).split(
+        '-'
+      )[0]
+      if (parseFloat(sizeAsMB) > 20) {
+        const response = await ImageResizer.createResizedImage(
+          result?.sourceURL || path,
+          600,
+          600,
+          'JPEG',
+          60,
+          0
+        )
+        uri = response.uri
+        const base64WithoutDataTag = await FileSystem.readAsStringAsync(uri, {
+          encoding: 'base64',
         })
+        base64 = base64WithoutDataTag
+        type = `image/${response?.uri?.substr(
+          response?.uri?.lastIndexOf('.') + 1
+        )}`
+        if (type && base64 && uri) {
+          mutateUploadImage({
+            id: String(order),
+            uri: uri,
+            orderIndex: order,
+            visible: true,
+            base64: base64,
+            type: type,
+          })
+        }
+      } else {
+        uri = path.includes('file://') ? path : `file://${path}`
+        base64 = data
+        type = mime
+        if (type && base64 && uri) {
+          mutateUploadImage({
+            id: String(order),
+            uri: uri,
+            orderIndex: order,
+            visible: true,
+            base64: base64,
+            type: type,
+          })
+        }
       }
-    } else {
-      console.warn('Image permissions not granted')
+    } catch (error) {
+      if (!error?.message?.includes('User cancelled image selection')) {
+        captureException(error as Error, '', '')
+      }
     }
+
+    return
   }
 
   useEffect(() => {

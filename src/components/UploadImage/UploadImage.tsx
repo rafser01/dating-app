@@ -4,7 +4,6 @@ import {
   UploadImageContainer,
   UploadImageRequiredMessage,
 } from './UploadImage.styled'
-import { useEffect } from 'react'
 import { View } from 'react-native'
 import { useMemo } from 'react'
 import ImageCard from '../ImageCard/ImageCard'
@@ -14,7 +13,6 @@ import {
 } from '../../constants/photo'
 
 import { Text } from '../../components'
-import { requestMediaLibraryPermission } from '.'
 import { TUserImage } from '../../fetchers/user_images.types'
 import { ActionSheetCustom } from 'react-native-actionsheet'
 import {
@@ -41,10 +39,6 @@ const UploadImage = ({
     () => [...Array(PHOTOS_QUANTITY).keys()],
     [PHOTOS_QUANTITY]
   )
-
-  useEffect(() => {
-    requestMediaLibraryPermission()
-  }, [])
 
   const handlePickedImage = (image: TUserImage) => {
     setOpenImagePickerIndex(-1)
