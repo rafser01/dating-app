@@ -43,7 +43,6 @@ import {
   DiscoverPreferenceIcon,
   DiscoverProfileContainer,
   ReportIcon,
-  DiscoverLoader,
   UpgradeModalContainer,
   DiscoverPreferenceContainer,
   DiscoverImage,
@@ -63,7 +62,6 @@ import DotIcon from '../../assets/icons/elipses.png'
 import { DiscoverProps } from '.'
 import TutorialModal from '../../components/TutorialModal'
 import { Subscription } from '../Settings/SubscriptionModal'
-import Loader from '../../components/Loader'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
@@ -633,11 +631,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             onRefresh={onRefresh}
           />
         }>
-        {loadingUserRecomendations && (
-          <DiscoverLoader>
-            <Loader size={128} />
-          </DiscoverLoader>
-        )}
         <DiscoverContent>
           <TutorialModal
             visible={showTutorialModal}
