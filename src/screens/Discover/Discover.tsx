@@ -95,6 +95,8 @@ import { useTheme } from 'styled-components'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { translate } from '../../i18n'
+import { getUserRemainingLikes } from '../../fetchers/likes'
+import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -131,13 +133,28 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const theme = useTheme()
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
 
-  const getOutOfLikes = async () => {
-    const isOutOfLikes = await storage.getObject<boolean>(IS_OUT_OF_LIKES)
-    setOutOfLikes(isOutOfLikes ? true : false)
-  }
+  const { data: remainingLikesData } = useQuery(
+    [QUERY_USER_REMAINING_LIKES, user?.id],
+    () => getUserRemainingLikes(),
+    {
+      onError: (error) => {
+        captureException(error as Error, '', '')
+      },
+    }
+  )
+  useEffect(() => {
+    if (!remainingLikesData) {
+      return
+    }
+    const { likes_remaining } = remainingLikesData
+    if (likes_remaining <= 0) {
+      setOutOfLikes(true)
+    } else {
+      setOutOfLikes(false)
+    }
+  }, [remainingLikesData?.likes_remaining])
 
   useEffect(() => {
-    getOutOfLikes()
     if (!user) return
     // init data after refresh token
     setUserInSendBird(user)
@@ -297,7 +314,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk())
-
+        await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
           setTimeout(async () => {
@@ -316,6 +333,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: async (err: any) => {
+        await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
         if (err?.response?.data?.msg === 'Out of likes') {
           await storage.setObject(IS_OUT_OF_LIKES, true)
           setOutOfLikes(true)

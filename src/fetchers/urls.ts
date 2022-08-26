@@ -109,3 +109,4 @@ export const URL_CLOUDINARY = url(
 )
 export const URL_MINIMUM_VERSION = url('/minimum-version')
 export const URL_REPORT_REASONS = url('/report-reasons')
+export const URL_USER_REMAINING_LIKES = url('/users/likes_remaining')
