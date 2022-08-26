@@ -1,5 +1,5 @@
 import styled from 'styled-components/native'
-import { View, Image } from 'react-native'
+import { Image, View } from 'react-native'
 import { Divider } from 'react-native-paper'
 import { Text } from '../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
