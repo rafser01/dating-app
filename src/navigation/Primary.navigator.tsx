@@ -32,6 +32,7 @@ import { useAuthContext } from '../contexts/auth'
 import { registerForPushNotificationsAsync } from '../utils'
 import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useSendbirdContext } from '../contexts/senbird'
+import { getSubsCriptionProductThunk } from '../store/common'
 import { requestUserPermissionForFCMNotification } from '../utils/register-fcm-token'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
@@ -167,6 +168,7 @@ export const PrimaryNavigator = () => {
     // TODO: ALI-> Why is this needed here when its already present in Discovery screen
     // Rakin - In Discovery screen, it's conditional call. So only call once meet the condition.
     dispatch(getConversationsThunk())
+    dispatch(getSubsCriptionProductThunk())
     if (
       user?.push_enabled_likes_refresh ||
       user?.push_enabled_new_likes ||
