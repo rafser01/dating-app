@@ -188,8 +188,8 @@
     "logout": "Log out",
     "deleteAccount": "Delete account",
     "restorePurchase": "Restore Purchase",
-    "weCouldntFind": "We couldn't find any previous purchases for you.",
-    "errorRestoringPurchase": "Error Restoring Purchase",
+    "weCouldntFind": "There are no purchases to restore.",
+    "errorRestoringPurchase": "Error",
     "restorePurchases": "Restore Purchases"
   },
   "deleteAccountModal": {
