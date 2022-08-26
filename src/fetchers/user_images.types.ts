@@ -1,3 +1,5 @@
+import { UploadImageType } from '../types/upload-image'
+
 export type TUserImage = {
   content_type?: string
   created_at?: string
@@ -37,7 +39,7 @@ export type TUpdateUserImageRequest = TGenerateUploadPresignedURLRequest & {
 export type TS3PresignedUploadRequest = {
   presignedURL: string
   contentType: string
-  file: string
+  file: UploadImageType
 }
 
 export interface TUploadImageType {

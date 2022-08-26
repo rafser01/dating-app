@@ -143,27 +143,40 @@ const MessageList = ({ authUser, conversation }: Props) => {
     !conversationUserChat || (conversationUser && conversationUser.deleted)
 
   useEffect(() => {
+    const formatMsgs = getFormattedMessages()
+    if (messages?.length != formatMsgs?.length) {
+      formatMsgs && setConversationMessages(formatMsgs)
+    }
+  }, [
+    messagesList[conversation.channel_url],
+    messagesList[conversation?.channel_url]?.length,
+    matches?.id,
+  ])
+  const getFormattedMessages = () => {
     if (messagesList[conversation.channel_url]) {
-      const formatMsgs = formatMessages(messagesList[conversation.channel_url])
+      const formatMsgs =
+        formatMessages(messagesList[conversation.channel_url]) || []
 
       const conversationUserGrades =
         matches &&
         matches.grades?.filter((item) => item.user_id != authUser.id)[0]
-      if (conversationUserGrades) {
+      const isInitialMessage = messages?.filter((item) =>
+        item?.text.includes('to start the chat')
+      )
+      if (conversationUserGrades && isInitialMessage?.length > 0) {
         const payload: IMessage = {
           _id: GRADE_MESSAGE_ID,
           user: {
             _id: conversationUser?.id,
             name: conversationUser?.first_name,
           },
-          createdAt: messages && messages[messages.length - 1]?.createdAt,
         }
         if (conversationUserGrades?.image_id) {
           payload.text = `Liked your photo.`
           payload.image = authUser?.images?.filter(
             (item) => item.id == conversationUserGrades.image_id
           )[0].url
-          formatMsgs.splice(messages.length - 1, 0, payload)
+          formatMsgs?.splice(formatMsgs?.length - 1, 0, payload)
         } else if (conversationUserGrades?.quote_id) {
           payload.text = `Liked your answer.`
           const quote =
@@ -173,18 +186,12 @@ const MessageList = ({ authUser, conversation }: Props) => {
             )
           payload.question = quote && quote[0].prompt.text
           payload.answer = quote && quote[0].quote
-          formatMsgs.splice(messages.length, 0, payload)
+          formatMsgs?.splice(formatMsgs?.length - 1, 0, payload)
         }
       }
-      if (messages?.length != formatMsgs?.length) {
-        setConversationMessages(formatMsgs)
-      }
+      return formatMsgs
     }
-  }, [
-    messagesList[conversation.channel_url],
-    messagesList[conversation?.channel_url]?.length,
-    matches?.id,
-  ])
+  }
 
   const handleSend = (message: string) => {
     if (!conversation) {
@@ -321,9 +328,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
                     },
                     createdAt: Date.now(),
                   },
-                  ...messages,
+                  ...(getFormattedMessages() || []),
                 ]
-              : messages
+              : getFormattedMessages() || []
           }
           user={{
             _id: authUser.id,

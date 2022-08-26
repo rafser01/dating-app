@@ -3,7 +3,7 @@ import styled from 'styled-components/native'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import { theme } from '../../theme'
 
-const IMAGE_SIZE = SCREEN_WIDTH * 0.27
+export const IMAGE_SIZE = SCREEN_WIDTH * 0.27
 
 export const ImageCardContainer = styled(TouchableOpacity)<{
   loaded: boolean

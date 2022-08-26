@@ -1,1 +1,1 @@
-export * from './Notifications.service'
+export * from './Notifications/Notifications.service'

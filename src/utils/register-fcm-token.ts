@@ -37,8 +37,10 @@ export const showMessage = async (
   message: FirebaseMessagingTypes.RemoteMessage
 ) => {
   try {
-    const payload = JSON.parse(message?.data?.sendbird)
-    const text = message.data.message
+    const payload = message?.data?.sendbird
+      ? JSON.parse(message?.data?.sendbird)
+      : ''
+    const text = message.data?.message
     const channelId = await notifee.createChannel({
       id: NOTIFICATION_CHANNEL_ID_ANDROID,
       name: NOTIFICATION_CHANNEL_NAME,
@@ -76,10 +78,6 @@ export const requestUserPermissionForFCMNotification = async () => {
     authStatus === messaging.AuthorizationStatus.PROVISIONAL
 
   if (!enabled) {
-    captureException(
-      new Error('Notification Permission denied by user'),
-      '',
-      ''
-    )
+    new Error('Notification Permission denied by user')
   }
 }

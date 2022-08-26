@@ -26,6 +26,7 @@ import { NotificationResponse } from 'expo-notifications'
 import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useInitApp } from '../hooks/use-init-app/use-init-app'
 import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
+import { QUERY_USER_REMAINING_LIKES } from '../constants/queries'
 
 export const navigationRef = createNavigationContainerRef()
 export type RootParamList = {
@@ -65,6 +66,7 @@ const RootStack = ({ isReady }: Props) => {
       notificationListener.current =
         Notifications.addNotificationReceivedListener(async () => {
           dispatch(getConversationsThunk())
+          await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
           await updateBadge(queryClient)
         })
     }

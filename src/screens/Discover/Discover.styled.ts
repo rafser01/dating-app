@@ -65,13 +65,6 @@ export const DiscoverHeaderContainer = styled(View)`
 `
 
 export const DiscoverProfileContainer = styled(View)``
-
-export const DiscoverLoader = styled.View`
-  position: absolute;
-  margin-top: 50%;
-  margin-left: 28%;
-`
-
 export const UpgradeModalContainer = styled.View`
   background-color: #cecece90;
   height: ${scale(80)}px;

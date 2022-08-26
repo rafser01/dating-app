@@ -53,11 +53,11 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
   },
   surveryHeaderContainer: {
-    height: '45%',
+    height: '60%',
     backgroundColor: Color.PURPLE,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 20,
   },
-  logoStyle: { aspectRatio: 1 / 1, width: 60, height: 60 },
+  logoStyle: { aspectRatio: 1 / 1, width: 80, height: 80 },
 })

@@ -17,6 +17,8 @@
  */
 import { Dimensions, PixelRatio } from 'react-native'
 import { MEDIA_VALUE } from '../constants/breakpoint'
+import { TUser } from '../fetchers/users.types'
+import { TUserImage } from '../fetchers/user_images.types'
 
 export const { width: screenWidth, height: screenHeight } =
   Dimensions.get('window')
@@ -48,3 +50,62 @@ export const iphone11Scale = (
 }
 
 export const scale = iphone11Scale
+
+export interface IImageOptions {
+  widthInPixels?: number
+  isCircle?: boolean
+}
+
+/**
+ * Returns the best image url
+ * @param image
+ * @param widthInPixels Defaults to screen width
+ * @param isCircle Should image be cropped to circle
+ */
+export const getImageUrl = (
+  image: TUserImage,
+  options: IImageOptions
+): string => {
+  let url = image.cloudinary_url || image.url || image.s3_url
+
+  if (image.cloudinary_url) {
+    const width = Math.round(
+      options?.widthInPixels ||
+        PixelRatio.getPixelSizeForLayoutSize(screenWidth)
+    )
+
+    const indexToInsertWidth = url.indexOf('v1')
+    url =
+      url.substring(0, indexToInsertWidth) +
+      `w_${width}${
+        options?.isCircle ? `,h_${width},c_fill,g_face,r_max` : ''
+      }/` +
+      url.substring(indexToInsertWidth, url.length)
+  }
+
+  return url
+}
+
+export const getAvatarImage = (
+  user: TUser | undefined | null
+): TUserImage | undefined => {
+  const avatarImage = user?.images
+    ? user.images.find((image) => image.visible && image.order_index === 0)
+    : undefined
+
+  return avatarImage
+}
+
+export const getAvatarUrl = (
+  image: TUserImage | undefined,
+  width: number
+): string | undefined => {
+  const imageUrl = image
+    ? getImageUrl(image, {
+        widthInPixels: PixelRatio.getPixelSizeForLayoutSize(width),
+        isCircle: true,
+      })
+    : undefined
+
+  return imageUrl
+}

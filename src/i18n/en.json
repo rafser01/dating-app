@@ -16,7 +16,8 @@
     "cancel": "Cancel",
     "send": "Send",
     "sendAMessage": "Send a message",
-    "about": "About"
+    "about": "About",
+    "Submitted": "Submitted"
   },
   "landing": {
     "signupAgree": "By signing up, you agree to our ",
@@ -46,7 +47,8 @@
     "willNotifWhenLikeRefresh": "We’ll notify you when your likes refresh",
     "thanksForHelping": "Thanks for helping grow the flock",
     "howDidYouHearAboutUs": "How did you hear about Gather?",
-    "helpUsGrow": " Help us grow the Flock by telling us which of these was most responsible for you joining Gather."
+    "helpUsGrow": " Help us grow the Flock by telling us which of these was most responsible for you joining Gather.",
+    "successMessageOnReport": "Account successfully reported"
   },
   "itsAMatch": {
     "conversationError": "Conversation Error",
@@ -186,8 +188,8 @@
     "logout": "Log out",
     "deleteAccount": "Delete account",
     "restorePurchase": "Restore Purchase",
-    "weCouldntFind": "We couldn't find any previous purchases for you.",
-    "errorRestoringPurchase": "Error Restoring Purchase",
+    "weCouldntFind": "There are no purchases to restore.",
+    "errorRestoringPurchase": "Error",
     "restorePurchases": "Restore Purchases"
   },
   "deleteAccountModal": {

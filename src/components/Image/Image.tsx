@@ -7,6 +7,7 @@ import { ImageProps } from './Image.props'
 
 const Image = ({ url, style, loaderStyle }: ImageProps) => {
   const [loading, setLoading] = useState(false)
+
   const imageWidget = useMemo(() => {
     return (
       <FastImage
@@ -17,6 +18,7 @@ const Image = ({ url, style, loaderStyle }: ImageProps) => {
       />
     )
   }, [url, style])
+
   return (
     <>
       {imageWidget}

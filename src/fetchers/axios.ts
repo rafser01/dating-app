@@ -10,19 +10,6 @@ export const axios = Axios.create({
 })
 axios.defaults.headers.common['Accept-Language'] = 'en'
 
-export const axiosParams = async () => {
-  const access_token = store?.getState()?.auth?.token
-  if (!access_token) {
-    return {}
-  }
-
-  return {
-    headers: {
-      Authorization: `Bearer ${access_token}`,
-    },
-  }
-}
-
 /**
  * @description  This interceptor will do following
  *  1. Add access token to header
@@ -36,7 +23,6 @@ export const initAxiosInterceptor = () => {
     (config: AxiosRequestConfig) => {
       const customConfig = config ? { ...config } : {}
       const accessToken = store?.getState()?.auth?.token
-
       if (accessToken) {
         customConfig.headers['Authorization'] = `Bearer ${accessToken}`
       } else if (!PUBLIC_URLS.some((el) => customConfig.url.includes(el))) {

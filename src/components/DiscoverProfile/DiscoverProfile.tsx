@@ -22,6 +22,7 @@ import {
   DiscoverProfileBottomView,
 } from './DiscoverProfile.styled'
 import { TUserImage } from '../../fetchers/user_images.types'
+import { getImageUrl } from '../../utils/media'
 
 const DiscoverProfile = ({
   user,
@@ -64,10 +65,11 @@ const DiscoverProfile = ({
     }
   }
 
+  // TODO: If Cloudinary URL available, then request exact size we need from Cloudinary
   const imageUrls =
     user?.images
       ?.filter((image: TUserImage) => !image.deleted)
-      .map((image) => image.url) || []
+      .map((image) => getImageUrl(image)) || []
 
   return (
     <>

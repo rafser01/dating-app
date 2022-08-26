@@ -43,11 +43,13 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { loading } = useSelector((state: RootState) => state.matches)
-  const { data: interestedUsersData } = useQuery<TUser[], Error>(
-    ['UserInterested'],
-    () => getUserInterested(),
-    { initialData: [] }
-  )
+  const {
+    data: interestedUsersData,
+    refetch: refetchUserInterested,
+    isLoading: isLoadingUserInterested,
+  } = useQuery<TUser[], Error>(['UserInterested'], () => getUserInterested(), {
+    initialData: [],
+  })
   const { rniapInitialized } = useSubscription({})
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
@@ -162,6 +164,8 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 }
               />
             )}
+            onRefresh={() => refetchUserInterested()}
+            refreshing={isLoadingUserInterested}
           />
         )
       )}

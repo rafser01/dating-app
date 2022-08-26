@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
 import {
-  Alert,
   Animated,
   NativeScrollEvent,
   NativeSyntheticEvent,
@@ -8,6 +7,8 @@ import {
   StatusBar,
   SafeAreaView,
   StyleSheet,
+  Alert,
+  RefreshControl,
 } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import ActionSheet from 'react-native-actionsheet'
@@ -18,14 +19,18 @@ import LinearGradient from 'react-native-linear-gradient'
 import { storage } from '../../utils/storage'
 import { calculateMilesAway } from '../../utils/miles-away'
 import { getUserRecommendations, updateUserProfile } from '../../fetchers/users'
-import { upsertGrade, reportOrUnmatchUser } from '../../fetchers/grades'
+import {
+  upsertGrade,
+  reportOrUnmatchUser,
+  getReportReasons,
+} from '../../fetchers/grades'
 import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import {
   TUpsertGradeRequest,
   TUpsertGradeResponse,
   TReportOrUnmatchUserRequest,
-  TReportOrUnmatchUserResponse,
+  TReportReasons,
 } from '../../fetchers/grades.types'
 
 import PreferenceModal from '../../components/PreferenceModal'
@@ -38,7 +43,6 @@ import {
   DiscoverPreferenceIcon,
   DiscoverProfileContainer,
   ReportIcon,
-  DiscoverLoader,
   UpgradeModalContainer,
   DiscoverPreferenceContainer,
   DiscoverImage,
@@ -58,7 +62,6 @@ import DotIcon from '../../assets/icons/elipses.png'
 import { DiscoverProps } from '.'
 import TutorialModal from '../../components/TutorialModal'
 import { Subscription } from '../Settings/SubscriptionModal'
-import Loader from '../../components/Loader'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
@@ -92,6 +95,8 @@ import { useTheme } from 'styled-components'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { translate } from '../../i18n'
+import { getUserRemainingLikes } from '../../fetchers/likes'
+import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -112,7 +117,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [recommendations, setRecommendations] = useState<TUser[]>([])
   const [currentRecommendationIndex, setCurrentRecommendationIndex] =
     useState<number>(0)
-
+  const [isVisibleReasons, setVisibleReasons] = useState<boolean>(false)
+  const optionArray = ['Report', 'Cancel']
+  const [actionSheetsData, setActionSheetsData] = useState(optionArray)
   const dispatch = useDispatch<AppDispatch>()
   const {
     isRefreshTokenLoading,
@@ -126,13 +133,28 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const theme = useTheme()
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
 
-  const getOutOfLikes = async () => {
-    const isOutOfLikes = await storage.getObject<boolean>(IS_OUT_OF_LIKES)
-    setOutOfLikes(isOutOfLikes ? true : false)
-  }
+  const { data: remainingLikesData } = useQuery(
+    [QUERY_USER_REMAINING_LIKES, user?.id],
+    () => getUserRemainingLikes(),
+    {
+      onError: (error) => {
+        captureException(error as Error, '', '')
+      },
+    }
+  )
+  useEffect(() => {
+    if (!remainingLikesData) {
+      return
+    }
+    const { likes_remaining } = remainingLikesData
+    if (likes_remaining <= 0) {
+      setOutOfLikes(true)
+    } else {
+      setOutOfLikes(false)
+    }
+  }, [remainingLikesData?.likes_remaining])
 
   useEffect(() => {
-    getOutOfLikes()
     if (!user) return
     // init data after refresh token
     setUserInSendBird(user)
@@ -227,6 +249,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   )
 
+  const { data: reportReasonData } = useQuery<TReportReasons>(
+    [`ReportReasons`],
+    () => getReportReasons()
+  )
+
   const recommendedUser =
     recommendations?.length > 0
       ? recommendations[currentRecommendationIndex]
@@ -287,7 +314,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk())
-
+        await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
           setTimeout(async () => {
@@ -306,6 +333,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: async (err: any) => {
+        await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
         if (err?.response?.data?.msg === 'Out of likes') {
           await storage.setObject(IS_OUT_OF_LIKES, true)
           setOutOfLikes(true)
@@ -327,12 +355,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { mutate: mutateReportOrUnmatchGrade } = useMutation(
     (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
     {
-      onSuccess: async (response: TReportOrUnmatchUserResponse) => {
+      onSuccess: async () => {
         dispatch(getConversationsThunk())
-        if (!response?.unmatched && response?.reported) {
-          queryClient.invalidateQueries(['Conversations'])
-          Alert.alert('Submitted', 'Account successfully reported')
-        }
+        Alert.alert(
+          translate('common.Submitted'),
+          translate('discover.successMessageOnReport')
+        )
+        await queryClient.invalidateQueries(['UserRecommendations'])
       },
     }
   )
@@ -468,18 +497,34 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, !!user)
 
-  const optionArray = ['Report', 'Cancel']
-
-  const handleReportUser = async () => {
+  const showReasons = async () => {
     if (!recommendedUser) {
       return
     }
-    if (user && recommendedUser) {
-      await mutateReportOrUnmatchGrade({
-        reported: true,
-        user_id: recommendedUser.id,
-      })
+    if (user && recommendedUser && reportReasonData?.data) {
+      setVisibleReasons(true)
+      setActionSheetsData([
+        ...(reportReasonData?.data?.map((i) => i.text) || []),
+        'Cancel',
+      ])
+      setTimeout(() => {
+        actionSheet.current.show()
+      }, 200)
     }
+  }
+
+  const handleReportActions = (index: number) => {
+    const report = reportReasonData?.data[index]
+    if (!report)
+      return captureException(new Error('Report index out of bound'), '', '')
+    if (!recommendedUser)
+      return captureException(new Error('Recommended user not found'), '', '')
+    mutateReportOrUnmatchGrade({
+      reported: true,
+      user_id: recommendedUser?.id,
+      report_reason_id: report?.id,
+    })
+    resetActionSheet()
   }
 
   const showActionSheet = async () => {
@@ -514,6 +559,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       return false
     }
   }
+  const resetActionSheet = () => {
+    setVisibleReasons(false)
+    setActionSheetsData(optionArray)
+  }
 
   const MyStatusBar = ({ backgroundColor, height, ...props }) => (
     <View style={[{ height: height }, { backgroundColor }]}>
@@ -522,6 +571,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       </SafeAreaView>
     </View>
   )
+
+  const onRefresh = async () => {
+    await refetchUserRecommendations()
+  }
 
   const { white, gradientGray1, gradientGray2, gradientGray3 } = theme.colors
   return (
@@ -589,12 +642,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={20}
         onScroll={onScroll}
-        ref={topRef}>
-        {loadingUserRecomendations && (
-          <DiscoverLoader>
-            <Loader size={128} />
-          </DiscoverLoader>
-        )}
+        ref={topRef}
+        refreshControl={
+          <RefreshControl
+            refreshing={loadingUserRecomendations}
+            onRefresh={onRefresh}
+          />
+        }>
         <DiscoverContent>
           <TutorialModal
             visible={showTutorialModal}
@@ -733,12 +787,19 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       <ActionSheet
         ref={actionSheet}
         title={translate('discover.wouldLikeToReport')}
-        options={optionArray}
-        cancelButtonIndex={1}
-        destructiveButtonIndex={1}
+        options={actionSheetsData}
+        cancelButtonIndex={actionSheetsData.length - 1}
+        destructiveButtonIndex={actionSheetsData.length - 1}
         onPress={(index) => {
+          if (index == actionSheetsData.length - 1) {
+            return resetActionSheet()
+          }
+          if (isVisibleReasons) {
+            handleReportActions(index)
+            return
+          }
           if (index === 0) {
-            handleReportUser()
+            showReasons()
           }
         }}
       />

@@ -8,17 +8,16 @@ import {
   getSubscriptions,
   flushFailedPurchasesCachedAsPendingAndroid,
 } from 'react-native-iap'
-import { useQuery } from 'react-query'
 import * as Sentry from '@sentry/react-native'
 
-import { getSubscriptionPackages } from '../../screens/Settings/SubscriptionModal/Subscription.api'
 import {
   AppStoreProduct,
   ReceiptPostRequest,
-  SubscriptionProduct,
 } from '../../screens/Settings/SubscriptionModal/Subscription.props'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { captureException } from '../../utils/sentry'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
 
 type Props = {
   setLoading?: (v: boolean) => void
@@ -34,18 +33,8 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
   const [storeSubscriptionProducts, setStoreSubscriptionProducts] = useState<
     AppStoreProduct[]
   >([])
-  const { data: packages, isLoading: areProductsLoading } = useQuery<
-    SubscriptionProduct[],
-    Error
-  >(
-    ['SubscriptionPackages'],
-    () => getSubscriptionPackages(Platform.OS as 'ios' | 'android'),
-    {
-      initialData: [],
-      onError: (err) => {
-        captureException(err, '', '')
-      },
-    }
+  const { subscriptionProducts, areProductsLoading } = useSelector(
+    (state: RootState) => state.commonStore
   )
   const requestPurchase = async (sku: string) => {
     try {
@@ -82,7 +71,9 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
             if (Platform.OS == 'android') {
               await flushFailedPurchasesCachedAsPendingAndroid()
             }
-            const productIds = packages?.map((item) => item.product_id)
+            const productIds = subscriptionProducts?.map(
+              (item) => item.product_id
+            )
             const products = await getProducts(
               Platform.select({
                 ios: productIds,
@@ -110,19 +101,23 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
       })
   }
   useEffect(() => {
-    if (!rniapInitialized && packages && packages.length > 0) {
+    if (
+      !rniapInitialized &&
+      subscriptionProducts &&
+      subscriptionProducts.length > 0
+    ) {
       __init__()
     }
 
     return () => {
       endConnection()
     }
-  }, [packages])
+  }, [subscriptionProducts])
 
   return {
     requestPurchase,
     rniapInitialized,
-    packages,
+    packages: subscriptionProducts,
     areProductsLoading,
     appStoreProducts,
     storeSubscriptionProducts,

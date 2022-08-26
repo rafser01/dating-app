@@ -3,6 +3,7 @@ import { Platform } from 'react-native'
 
 import * as Notifications from 'expo-notifications'
 import { Url } from '../constants/urls'
+import Config from 'react-native-config'
 
 export async function registerForPushNotificationsAsync() {
   let token
@@ -17,7 +18,11 @@ export async function registerForPushNotificationsAsync() {
       console.warn('Failed to get push token for push notification!')
       return
     }
-    token = (await Notifications.getExpoPushTokenAsync()).data
+    token = (
+      await Notifications.getExpoPushTokenAsync({
+        experienceId: Config.EXPERIENCE_ID,
+      })
+    ).data
   } else {
     console.warn('Must use physical device for Push Notifications')
   }

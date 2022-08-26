@@ -25,6 +25,7 @@ import { AppDispatch } from '../../store'
 import { getUserThunk, setUser } from '../../store/user'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { translate } from '../../i18n'
+import { captureException } from '../../utils/sentry'
 
 let timeOutId: undefined | ReturnType<typeof setInterval>
 
@@ -105,6 +106,7 @@ export const RestorePurchase: React.FC = () => {
                   translate('accountModal.errorRestoringPurchase'),
                   error?.message
                 )
+                captureException(error as Error, '', '')
               }
             } else {
               setLoading(false)

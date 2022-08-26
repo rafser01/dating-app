@@ -4,4 +4,8 @@ export interface UploadImageType {
   orderIndex: number
   visible: boolean
   remote?: boolean
+  sourceURL?: string
+  base64?: string
+  type: string
+  path?: string
 }

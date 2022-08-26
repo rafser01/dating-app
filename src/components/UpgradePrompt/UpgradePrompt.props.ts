@@ -1,5 +1,5 @@
 export interface UpgradePromptProps {
   promptText: string
-  buttonText: string
+  buttonText?: string
   onPressUpgrade?: () => void
 }

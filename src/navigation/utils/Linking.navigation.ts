@@ -4,6 +4,7 @@ import * as Notifications from 'expo-notifications'
 import {
   BRANCH_CUSTOM_DOMAIN_ROOT,
   BRANCH_SUBDOMAIN_ROOT,
+  BRANCH_TEST_SUBDOMAIN_ROOT,
   DEEP_LINK_ROOT,
 } from '../constants'
 import { navigationRef } from '../Root.navigator'
@@ -25,6 +26,7 @@ export const linkingConfig = ({
       DEEP_LINK_ROOT,
       BRANCH_CUSTOM_DOMAIN_ROOT,
       BRANCH_SUBDOMAIN_ROOT,
+      BRANCH_TEST_SUBDOMAIN_ROOT,
     ],
     async getInitialURL() {
       let url: string | null = await Linking.getInitialURL()

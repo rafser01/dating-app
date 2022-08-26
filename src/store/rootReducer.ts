@@ -1,9 +1,11 @@
 import { combineReducers } from '@reduxjs/toolkit'
 import user from './user'
 import matches from './matches'
+import common from './common'
 const rootReducer = combineReducers({
   auth: user,
   matches: matches,
+  commonStore: common,
 })
 
 export type ReduxState = ReturnType<typeof rootReducer>

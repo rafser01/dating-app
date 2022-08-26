@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from 'react-query'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import { Animated } from 'react-native'
+import { Animated, Linking } from 'react-native'
 import * as Notifications from 'expo-notifications'
 import { useDispatch } from 'react-redux'
 
@@ -30,6 +30,10 @@ import useNotificationBadge from '../hooks/use-notification-badge'
 import { useSelector } from 'react-redux'
 import { useAuthContext } from '../contexts/auth'
 import { registerForPushNotificationsAsync } from '../utils'
+import { handleDeepLinkAction } from '../service/DeepLink.service'
+import { useSendbirdContext } from '../contexts/senbird'
+import { getSubsCriptionProductThunk } from '../store/common'
+import { requestUserPermissionForFCMNotification } from '../utils/register-fcm-token'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -69,6 +73,8 @@ export type PrimaryParamList = {
   USER_NAVIGATOR: undefined
 }
 
+let deeplinkEvent
+
 const Tab = createBottomTabNavigator()
 
 export const PrimaryNavigator = () => {
@@ -79,6 +85,7 @@ export const PrimaryNavigator = () => {
   const { updateBadge } = useNotificationBadge()
   const queryClient = useQueryClient()
   const { setPushToken } = useAuthContext()
+  const { initSendBird } = useSendbirdContext()
   const { data: countersData } = useQuery<TCounters, Error>(['Counters'], () =>
     getCounters()
   )
@@ -98,6 +105,15 @@ export const PrimaryNavigator = () => {
     }
   }, [countersData?.number_likes, countersData?.number_matches])
 
+  useEffect(() => {
+    if (!deeplinkEvent) {
+      deeplinkEvent = Linking.addEventListener('url', handleDeepLink)
+    }
+  }, [])
+
+  const handleDeepLink = ({ url }: { url: string }) => {
+    handleDeepLinkAction({ initSendBird, path: url })
+  }
   useEffect(() => {
     if (currentRoute) {
       if (
@@ -137,11 +153,7 @@ export const PrimaryNavigator = () => {
         setShowTab(false)
         return 0
       default:
-        if (showTab) {
-          return 1
-        } else {
-          return 0
-        }
+        return showTab ? 1 : 0
     }
   }
   useEffect(() => {
@@ -156,17 +168,25 @@ export const PrimaryNavigator = () => {
     // TODO: ALI-> Why is this needed here when its already present in Discovery screen
     // Rakin - In Discovery screen, it's conditional call. So only call once meet the condition.
     dispatch(getConversationsThunk())
+    dispatch(getSubsCriptionProductThunk())
     if (
       user?.push_enabled_likes_refresh ||
       user?.push_enabled_new_likes ||
       user?.push_enabled_new_matches ||
       user?.push_enabled_new_messages
     ) {
-      const initializeToken = async () => {
+      const initializeExpoToken = async () => {
         const token = await registerForPushNotificationsAsync()
         if (token) setPushToken(token)
       }
-      initializeToken()
+      const initializeFCMToken = async () => {
+        await requestUserPermissionForFCMNotification()
+      }
+
+      // Note: While we added permission two times from two packages, but permission will be asked one time
+
+      initializeExpoToken()
+      initializeFCMToken()
     }
   }, [])
 
@@ -219,13 +239,11 @@ export const PrimaryNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={HeartIcon} focused={focused} size={22} />
-              {!focused &&
-                !!countersData?.number_likes &&
-                countersData?.number_likes > 0 && (
-                  <ItemCountContainer>
-                    <ItemCountText>{countersData?.number_likes}</ItemCountText>
-                  </ItemCountContainer>
-                )}
+              {!!countersData?.number_likes && countersData?.number_likes > 0 && (
+                <ItemCountContainer>
+                  <ItemCountText>{countersData?.number_likes}</ItemCountText>
+                </ItemCountContainer>
+              )}
             </Item>
           ),
         }}
@@ -238,8 +256,7 @@ export const PrimaryNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <Item>
               <Image source={MessagesIcon} focused={focused} size={22} />
-              {!focused &&
-                !!countersData?.number_matches &&
+              {!!countersData?.number_matches &&
                 countersData?.number_matches > 0 && (
                   <ItemCountContainer>
                     <ItemCountText>
