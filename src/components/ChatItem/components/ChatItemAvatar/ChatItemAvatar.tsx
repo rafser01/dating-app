@@ -7,10 +7,8 @@ import Image from '../../../Image'
 import { ChatItemAvatarProps } from './ChatItemAvatar.props'
 import { ChatName } from '../../ChatItem.styled'
 import { getAvatarImage, getAvatarUrl } from '../../../../utils/media'
-import { styles } from './ChatItemAvatar.styled'
+import { CHAT_AVATAR_WIDTH, styles } from './ChatItemAvatar.styled'
 import { View } from 'react-native'
-
-export const CHAT_AVATAR_WIDTH = 60
 
 const ChatItemAvatar = ({ conversationsUser }: ChatItemAvatarProps) => {
   const { data: conversationUser, isLoading } = useQuery<TUser, Error>(
