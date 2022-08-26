@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native'
-import { CHAT_AVATAR_WIDTH } from './ChatItemAvatar'
 
+export const CHAT_AVATAR_WIDTH = 60
 const EMPTY_CHAT_AVATAR_WIDTH = CHAT_AVATAR_WIDTH + 4
 
 export const styles = StyleSheet.create({
