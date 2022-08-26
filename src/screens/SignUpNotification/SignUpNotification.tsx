@@ -19,6 +19,7 @@ import { Color } from '../../theme/color'
 import { theme } from '../../theme'
 import { translate } from '../../i18n'
 import { registerForPushNotificationsAsync } from '../../utils'
+import { requestUserPermissionForFCMNotification } from '../../utils/register-fcm-token'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
@@ -102,6 +103,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
             onPress={async () => {
               setIsEnabled(true)
               await registerForPushNotificationsAsync()
+              await requestUserPermissionForFCMNotification()
             }}>
             <SignUpNotificationText
               style={{

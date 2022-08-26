@@ -32,6 +32,7 @@ import { useAuthContext } from '../contexts/auth'
 import { registerForPushNotificationsAsync } from '../utils'
 import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useSendbirdContext } from '../contexts/senbird'
+import { requestUserPermissionForFCMNotification } from '../utils/register-fcm-token'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -172,11 +173,18 @@ export const PrimaryNavigator = () => {
       user?.push_enabled_new_matches ||
       user?.push_enabled_new_messages
     ) {
-      const initializeToken = async () => {
+      const initializeExpoToken = async () => {
         const token = await registerForPushNotificationsAsync()
         if (token) setPushToken(token)
       }
-      initializeToken()
+      const initializeFCMToken = async () => {
+        await requestUserPermissionForFCMNotification()
+      }
+
+      // Note: While we added permission two times from two packages, but permission will be asked one time
+
+      initializeExpoToken()
+      initializeFCMToken()
     }
   }, [])
 
