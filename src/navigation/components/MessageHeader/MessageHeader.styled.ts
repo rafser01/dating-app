@@ -1,3 +1,4 @@
+import { Image } from 'react-native'
 import styled from 'styled-components/native'
 import { Text } from '../../../components'
 import { scale } from '../../../utils/media'
@@ -30,8 +31,8 @@ export const MessageHeaderIcon = styled.Image`
   width: ${scale(18)}px;
 `
 
-export const MessageReportIcon = styled.Image`
-  height: ${scale(18)}px;
-  width: ${scale(18)}px;
+export const MessageReportIcon = styled(Image)`
+  height: ${scale(25)}px;
+  width: ${scale(25)}px;
   resize-mode: center;
 `
