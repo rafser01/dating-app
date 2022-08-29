@@ -1,5 +1,5 @@
 import styled from 'styled-components/native'
-import { View, StyleSheet } from 'react-native'
+import { View, StyleSheet, Platform } from 'react-native'
 import Text from '../../components/Text'
 import { theme } from '../../theme'
 import { IconButton } from 'react-native-paper'
@@ -105,7 +105,7 @@ export const ProfileAnswersModalBodyTextInput = styled.TextInput`
   border-color: ${({ theme }) => theme.colors.divider};
   margin-bottom: 12px;
   text-align-vertical: center;
-  padding-right: 60px;
+  padding-right: ${Platform.OS == 'android' ? 70 : 60}px;
   color: #000000;
 `
 
