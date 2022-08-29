@@ -65,7 +65,9 @@ const ImageCard = ({
       const result = await ImagePicker.openPicker({
         cropping: true,
         includeBase64: true,
-        compressImageQuality: 0.6,
+        width: 600,
+        height: 600,
+        compressImageQuality: 1,
         mediaType: 'photo',
       })
       const { mime, data, path, size } = result
