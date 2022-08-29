@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import Image from '../../components/Image'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import { BlurView } from '@react-native-community/blur'
-import { Platform } from 'react-native'
+import { Platform, RefreshControl } from 'react-native'
 
 import { updateUserProfile, getUserInterested } from '../../fetchers/users'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
@@ -122,7 +122,15 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   return (
     <LikesContainer>
       {interestedUsersData?.length === 0 ? (
-        <LikesEmptyContainer>
+        <LikesEmptyContainer
+          contentContainerStyle={styles.emptyContainerStyle}
+          refreshControl={
+            <RefreshControl
+              refreshing={isLoadingUserInterested}
+              onRefresh={() => refetchUserInterested()}
+            />
+          }
+          showsVerticalScrollIndicator={false}>
           <EmptySection
             message={translate('likes.youAreNewHereKeepLiking')}
             image={HeartIcon}

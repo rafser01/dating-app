@@ -12,12 +12,9 @@ export const LikesContainer = styled.View`
   padding-top: 20px;
 `
 
-export const LikesEmptyContainer = styled.View`
-  height: 94%;
+export const LikesEmptyContainer = styled.ScrollView`
   border: 1px dashed ${({ theme }) => theme.colors.divider};
   border-radius: 10px;
-  justify-content: center;
-  align-items: center;
 `
 
 export const LikesCardsContainer = styled.View`
@@ -118,5 +115,10 @@ export const styles = StyleSheet.create({
     width: IMAGE_SIZE - 30,
     height: IMAGE_SIZE - 30,
     borderRadius: 8,
+  },
+  emptyContainerStyle: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 })
