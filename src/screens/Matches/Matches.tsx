@@ -5,10 +5,10 @@ import { useSelector } from 'react-redux'
 import ChatList from '../../components/ChatList'
 import { MessageListShimmer } from '../../components/MessageList/Shimmer'
 import EmptySection from '../../components/EmptySection'
+import EmptySvgIcon from '../../assets/svgs/Message.svg'
 
 import { MatchesProps } from './Matches.props'
 import { MatchesContainer, MatchesEmptyContainer } from './Matches.styled'
-import MessageIcon from '../../assets/icons/message.png'
 import { TConversation } from '../../fetchers/conversations.types'
 
 import { AppDispatch, RootState } from '../../store'
@@ -52,8 +52,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
         <MatchesEmptyContainer>
           <EmptySection
             message={translate('matches.youAreNewHere')}
-            image={MessageIcon}
-            size={80}
+            Svg={EmptySvgIcon}
           />
         </MatchesEmptyContainer>
       ) : (

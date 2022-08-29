@@ -7,7 +7,7 @@ import { Platform, RefreshControl } from 'react-native'
 import { updateUserProfile, getUserInterested } from '../../fetchers/users'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
-import HeartIcon from '../../assets/icons/heart_primary.png'
+import HeartIcon from '../../assets/svgs/Heart.svg'
 import EmptySection from '../../components/EmptySection'
 import LikeCard from '../../components/LikeCard'
 import { LikesProps } from './Likes.props'
@@ -133,8 +133,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           showsVerticalScrollIndicator={false}>
           <EmptySection
             message={translate('likes.youAreNewHereKeepLiking')}
-            image={HeartIcon}
-            size={120}
+            Svg={HeartIcon}
           />
           <TutorialModal
             visible={showTutorialModal}
