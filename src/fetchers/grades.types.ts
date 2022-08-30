@@ -6,7 +6,7 @@ export type TUpsertGradeRequest = {
   reported?: boolean
   quote_id?: string
   image_id?: string
-  source: string
+  source: 'discover' | 'likes'
 }
 
 export type TUpsertGradeResponse = {
