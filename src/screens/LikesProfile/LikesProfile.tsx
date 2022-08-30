@@ -155,6 +155,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       mutateUpsertGrade({
         recipient_user_id: user.id,
         liked: isLike,
+        source: 'likes',
       })
       return
     }
@@ -164,12 +165,14 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
         recipient_user_id: user.id,
         liked: true,
         image_id: id,
+        source: 'likes',
       })
     } else {
       mutateUpsertGrade({
         recipient_user_id: user.id,
         liked: true,
         quote_id: id,
+        source: 'likes',
       })
     }
   }

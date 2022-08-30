@@ -398,12 +398,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         recipient_user_id: recommendedUser.id,
         liked: true,
         image_id: id,
+        source: 'discover',
       })
     } else {
       mutateUpsertGrade({
         recipient_user_id: recommendedUser.id,
         liked: true,
         quote_id: id,
+        source: 'discover',
       })
     }
   }
@@ -417,6 +419,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       await mutateUpsertGrade({
         recipient_user_id: recommendedUser.id,
         liked: false,
+        source: 'discover',
       })
     }
   }
