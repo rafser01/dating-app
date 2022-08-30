@@ -6,6 +6,7 @@ export type TUpsertGradeRequest = {
   reported?: boolean
   quote_id?: string
   image_id?: string
+  source: string
 }
 
 export type TUpsertGradeResponse = {
