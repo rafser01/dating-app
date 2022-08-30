@@ -2,17 +2,16 @@ import React from 'react'
 import { EmptySectionProps } from './EmptySection.props'
 import {
   EmptySectionContainer,
-  EmptySectionImage,
   EmptySectionImageContainer,
   EmptySectionMessage,
   EmptySectionMessageContainer,
 } from './EmptySection.styled'
 
-const EmptySection = ({ message, image, size }: EmptySectionProps) => {
+const EmptySection = ({ message, Svg }: EmptySectionProps) => {
   return (
     <EmptySectionContainer>
       <EmptySectionImageContainer>
-        <EmptySectionImage source={image} size={size} resizeMode={'contain'} />
+        <Svg width={100} height={100} />
       </EmptySectionImageContainer>
       <EmptySectionMessageContainer>
         <EmptySectionMessage align={'center'}>{message}</EmptySectionMessage>

@@ -1,7 +1,6 @@
-import { ImageSourcePropType } from 'react-native'
+import React from 'react'
 
 export type EmptySectionProps = {
-  image: ImageSourcePropType
   message: string
-  size: number
+  Svg?: React.Component
 }
