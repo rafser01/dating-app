@@ -42,16 +42,13 @@ const MatchSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(getConversationsThunk.pending, (state) => {
-      state.isConversationsLoading = true
-    }),
-      builder.addCase(
-        getConversationsThunk.fulfilled,
-        (state, { payload }: PayloadAction<TConversationResponse>) => {
-          state.isConversationsLoading = false
-          state.conversations = payload
-        }
-      ),
+    builder.addCase(
+      getConversationsThunk.fulfilled,
+      (state, { payload }: PayloadAction<TConversationResponse>) => {
+        state.isConversationsLoading = false
+        state.conversations = payload
+      }
+    ),
       builder.addCase(getConversationsThunk.rejected, (_state, { error }) => {
         _state.isConversationsLoading = false
         captureException(
