@@ -70,6 +70,8 @@ const ImageCard = ({
         compressImageQuality: 1,
         mediaType: 'photo',
       })
+      setImage(undefined)
+      setLoading(true)
       const { mime, data, path, size } = result
       let uri, base64, type
       const sizeAsMB = bytes(size, { unit: 'mb', unitSeparator: '-' }).split(
@@ -121,6 +123,7 @@ const ImageCard = ({
       if (!error?.message?.includes('User cancelled image selection')) {
         captureException(error as Error, '', '')
       }
+      setLoading(false)
     }
 
     return

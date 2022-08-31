@@ -90,7 +90,9 @@ export const getAvatarImage = (
   user: TUser | undefined | null
 ): TUserImage | undefined => {
   const avatarImage = user?.images
-    ? user.images.find((image) => image.visible && image.order_index === 0)
+    ? user.images.find(
+        (image) => image.visible && !image.deleted && image.order_index === 0
+      )
     : undefined
 
   return avatarImage
