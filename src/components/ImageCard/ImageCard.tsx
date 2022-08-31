@@ -144,10 +144,9 @@ const ImageCard = ({
       {image ? (
         <>
           <Image
-            url={getImageUrl(
-              image,
-              PixelRatio.getPixelSizeForLayoutSize(IMAGE_SIZE)
-            )}
+            url={getImageUrl(image, {
+              widthInPixels: PixelRatio.getPixelSizeForLayoutSize(IMAGE_SIZE),
+            })}
             style={customActionSheetStyles.imageStyle}
           />
           <ImageCardRemoveIcon>

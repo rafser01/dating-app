@@ -1,13 +1,14 @@
 import React, { useMemo } from 'react'
+import { Text } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Divider, Margin } from '../../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import { TabHeaderProps } from './TabHeader.props'
 import {
+  styles,
   TabHeaderContainer,
   TabHeaderIconContainer,
-  TabHeaderTitle,
 } from './TabHeader.styled'
 
 const TabHeader = ({
@@ -33,7 +34,7 @@ const TabHeader = ({
       )}
       <Margin mt={SCREEN_HEIGHT * 0.055} />
 
-      <TabHeaderTitle>{title}</TabHeaderTitle>
+      <Text style={styles.title}>{title}</Text>
 
       {divider && <Divider mt={7.5} style={{ width: SCREEN_WIDTH }} />}
     </TabHeaderContainer>

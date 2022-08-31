@@ -64,7 +64,7 @@ export interface IImageOptions {
  */
 export const getImageUrl = (
   image: TUserImage,
-  options: IImageOptions
+  options?: IImageOptions
 ): string => {
   let url = image.cloudinary_url || image.url || image.s3_url
 

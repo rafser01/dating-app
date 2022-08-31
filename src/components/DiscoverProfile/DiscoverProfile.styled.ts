@@ -1,5 +1,6 @@
 import { View } from 'react-native'
 import styled from 'styled-components/native'
+import { StyleSheet } from 'react-native'
 import { Text } from '../../components'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import { typography } from '../../theme/typography'
@@ -46,3 +47,10 @@ export const UpgradeModalContainer = styled.View`
 export const DiscoverProfileBottomView = styled(View)`
   margin-bottom: 100px;
 `
+
+export const styles = StyleSheet.create({
+  name: {
+    fontSize: 30,
+    fontFamily: typography.timesBold,
+  },
+})

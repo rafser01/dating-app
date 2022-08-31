@@ -1,6 +1,8 @@
 import styled from 'styled-components/native'
-import { Text } from '../../../components'
 import { SCREEN_WIDTH } from '../../../constants/layout'
+
+import { StyleSheet } from 'react-native'
+import { typography } from '../../../theme'
 
 export const DiscoverHeaderContainer = styled.View<{ scrolled: boolean }>`
   background-color: ${({ theme }) => theme.colors.background};
@@ -20,16 +22,20 @@ export const DiscoverHeaderIconContainer = styled.View<{ top: number }>`
   top: ${({ top }) => top * 1}px;
 `
 
-export const DiscoverHeaderTitle = styled(Text)`
-  font-size: 30px;
-  margin-left: 20px;
-`
-
 export const DiscoverHeaderTitleContainer = styled.View`
   width: 100%;
   justify-content: center;
   align-items: center;
 `
-export const DiscoverHeaderTitleName = styled(Text)`
-  font-size: 20px;
-`
+
+export const styles = StyleSheet.create({
+  title: {
+    fontSize: 30,
+    fontFamily: typography.timesBold,
+    marginLeft: 20,
+  },
+  titleScrolled: {
+    fontSize: 20,
+    fontFamily: typography.timesBold,
+  },
+})
