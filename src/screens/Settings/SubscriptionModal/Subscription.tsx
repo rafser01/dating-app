@@ -127,8 +127,6 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
         $productId: user.subscription.product_id,
         duration: user.subscription.duration,
       })
-    } else {
-      console.warn('No user?.subsciption - not firing analytics events')
     }
   }
 

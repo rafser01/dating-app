@@ -72,7 +72,6 @@ const App = () => {
       }
     } catch (error) {
       // handle or log error
-      console.log('Please try again', error)
     }
   }
 

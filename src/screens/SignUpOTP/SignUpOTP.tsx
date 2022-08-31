@@ -65,6 +65,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     {
       onSuccess: (response: TCreateOTPResponse) => {
         if (process.env.NODE_ENV !== 'production') {
+          // eslint-disable-next-line no-console
           console.log('OTP', response.otp)
         }
         navigation.navigate('SIGN_UP_OTP_SCREEN', {

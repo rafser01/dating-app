@@ -49,7 +49,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
 
   useEffect(() => {
     if (!sendbird) {
-      console.warn('No sendbird')
       return
     }
   }, [sendbird?.currentUser])
@@ -129,8 +128,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         eventParams
       )
       AppEventsLogger.logEvent(AMPLITUDE_SEND_MESSAGE, eventParams)
-    } else {
-      console.warn(`Couldn't fire analytics for send message`)
     }
   }
   const initSendBird = async () => {
@@ -157,7 +154,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         sendbird.addConnectionHandler(`${user.id}_handlerId`, handler)
         sendbird.connect(user.id, token.toString(), async (user, error) => {
           if (error) {
-            console.error('Sendbird connection error', error.message)
             captureException(
               error,
               SENTRY_LOG.SENDBIRD,
@@ -226,7 +222,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         params,
         async (message: UserMessage, error) => {
           if (error) {
-            console.error(error)
             captureException(
               error as Error,
               SENTRY_LOG.SENDBIRD,

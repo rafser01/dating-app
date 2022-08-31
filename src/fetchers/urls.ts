@@ -14,7 +14,7 @@ const validateParams = (params: any) => {
         !String(params[key]).match(UUID_REGEXP) &&
         !String(params[key]).match(INT_REGEXP)
       ) {
-        console.warn(`${key} param is not uuid/int (${params[key]})`)
+        // So something
       }
     }
   })
@@ -42,13 +42,12 @@ class Url {
     try {
       validateParams(params)
     } catch (err) {
-      console.error(err, { extra: { route: this.route, props } })
+      // Handle error
     }
     const search = queryString.stringify(queryParams)
     try {
       return search ? `${this.reverse(params)}?${search}` : this.reverse(params)
     } catch (err) {
-      console.error(err)
       return '#'
     }
   }

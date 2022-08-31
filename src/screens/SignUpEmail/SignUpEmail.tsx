@@ -46,9 +46,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
           { from: 'auth' }
         )
       },
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err: any) => {
-        console.log('eamil', err)
+      onError: () => {
         return Alert.alert(translate('signupEmail.emailAlreadyInUse'))
       },
     }

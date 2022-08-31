@@ -412,7 +412,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const handleDislike = async () => {
     if (!recommendedUser) {
-      console.error('No recommended user to dislike!')
       Sentry.captureException(new Error('No recommended user to dislike'))
       await advanceToNextRecommendation()
     } else {

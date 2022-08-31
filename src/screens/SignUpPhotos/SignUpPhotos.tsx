@@ -49,8 +49,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
         await queryClient.invalidateQueries(['Me'])
         setLoadingCompleted(true)
       },
-      onError: (error) => {
-        console.error(error)
+      onError: () => {
         setLoadingCompleted(true)
       },
     })

@@ -52,7 +52,7 @@ const AppWrapper = ({ children }: Props) => {
       try {
         await new Promise((resolve) => setTimeout(resolve, 2000))
       } catch (err) {
-        console.warn('SetAppReady', err)
+        // Handle error
       } finally {
         setAppIsReady(true)
       }

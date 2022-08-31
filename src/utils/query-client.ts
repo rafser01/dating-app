@@ -15,11 +15,6 @@ export const queryClient = new QueryClient({
     onError: async (error: any, query: Query) => {
       switch (error?.response?.status) {
         case 500:
-          console.info(
-            'Server error: ',
-            error?.response?.status,
-            error?.response?.data
-          )
           messageHandler.danger(
             JSON.stringify(error?.response?.data || {}),
             false
@@ -27,11 +22,6 @@ export const queryClient = new QueryClient({
           break
         case 403:
         case 401: {
-          console.info(
-            'Server error: ',
-            error?.response?.status,
-            error?.response?.data
-          )
           const numberOfRefreshTokenTry = store.getState()?.auth.refreshTokenTry
           if (numberOfRefreshTokenTry > 1) {
             reset()
@@ -51,11 +41,6 @@ export const queryClient = new QueryClient({
                   _e,
                   SENTRY_LOG.REFRESH_TOKEN_ERROR,
                   `Error in refreshAccessToken method`
-                )
-                console.info(
-                  "Couldn't refresh token: ",
-                  _e?.response?.status,
-                  _e?.response?.data
                 )
               })
           } else {
