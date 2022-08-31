@@ -3,6 +3,7 @@ import messaging, {
 } from '@react-native-firebase/messaging'
 import { Platform } from 'react-native'
 import notifee, { AndroidImportance } from '@notifee/react-native'
+import { isEmulator } from 'react-native-device-info'
 
 import { sendbird } from '../../App'
 import { captureException } from './sentry'
@@ -12,24 +13,28 @@ import {
 } from '../constants'
 
 export const registerFCMToken = async () => {
-  try {
-    if (Platform.OS == 'ios') {
-      const token = await messaging().getAPNSToken()
-      if (!token) {
-        captureException(new Error('APNS token not available'), '', '')
-        return
+  const isVirtualDevice = await isEmulator()
+  if (!isVirtualDevice) {
+    try {
+      if (Platform.OS == 'ios') {
+        const token = await messaging().getAPNSToken()
+
+        if (!token) {
+          captureException(new Error('APNS token not available'), '', '')
+          return
+        }
+        await sendbird.registerAPNSPushTokenForCurrentUser(token)
+      } else {
+        const token = await messaging().getToken()
+        if (!token) {
+          captureException(new Error('FCM token not available'), '', '')
+          return
+        }
+        await sendbird.registerGCMPushTokenForCurrentUser(token)
       }
-      await sendbird.registerAPNSPushTokenForCurrentUser(token)
-    } else {
-      const token = await messaging().getToken()
-      if (!token) {
-        captureException(new Error('FCM token not available'), '', '')
-        return
-      }
-      await sendbird.registerGCMPushTokenForCurrentUser(token)
+    } catch (error) {
+      captureException(error as Error, '', '')
     }
-  } catch (error) {
-    captureException(error as Error, '', '')
   }
 }
 
