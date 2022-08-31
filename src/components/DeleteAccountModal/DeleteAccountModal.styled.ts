@@ -16,7 +16,7 @@ export const DeleteAccountModalContent = styled(Modal)`
   background: white;
   border-radius: 15px;
   min-height: 480px;
-  max-height: 500;
+  max-height: 500px;
   margin: ${MARGIN_Y_MODAL}px ${MARGIN_X_MODAL}px;
 `
 

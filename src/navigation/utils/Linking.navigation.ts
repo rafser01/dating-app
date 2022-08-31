@@ -45,7 +45,7 @@ export const linkingConfig = ({
     },
     subscribe(listener) {
       const onReceiveURL = ({ url }: { url: string }) => listener(url)
-      Linking.addEventListener('url', onReceiveURL)
+      const listenerLink = Linking.addEventListener('url', onReceiveURL)
 
       const subscription =
         Notifications.addNotificationResponseReceivedListener((response) => {
@@ -60,7 +60,7 @@ export const linkingConfig = ({
         })
 
       return () => {
-        Linking.removeEventListener('url', onReceiveURL)
+        listenerLink.remove()
         subscription.remove()
       }
     },
