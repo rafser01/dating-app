@@ -1,13 +1,13 @@
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
 import { Alert } from 'react-native'
 import ActionSheet from 'react-native-actionsheet'
-import { useQueryClient, useMutation, useQuery } from 'react-query'
 import { useNavigation } from '@react-navigation/native'
 
-import { reportOrUnmatchUser } from '../../../fetchers/grades'
+import { getReportReasons, reportOrUnmatchUser } from '../../../fetchers/grades'
 import {
   TReportOrUnmatchUserResponse,
   TReportOrUnmatchUserRequest,
+  TReportReasons,
 } from '../../../fetchers/grades.types'
 import {
   MessageHeaderContainer,
@@ -19,9 +19,13 @@ import {
 } from './MessageHeader.styled'
 import BackIcon from '../../../assets/icons/back.png'
 import DotIcon from '../../../assets/icons/elipses.png'
-import { TUser } from '../../../fetchers/users.types'
 import { TConversation } from '../../../fetchers/conversations.types'
-import { getMe } from '../../../fetchers/users'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, RootState } from '../../../store'
+import { getConversationsThunk } from '../../../store/matches'
+import { captureException } from '../../../utils/sentry'
+import { useMutation, useQuery } from 'react-query'
+import { useSelector } from 'react-redux'
 
 export interface MessageHeaderProps {
   onBack: () => void
@@ -32,9 +36,55 @@ export interface MessageHeaderProps {
 
 const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const navigation = useNavigation()
-  const queryClient = useQueryClient()
+  const dispatch = useDispatch<AppDispatch>()
 
-  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { data: reportReasonData } = useQuery<TReportReasons>(
+    [`ReportReasons`],
+    () => getReportReasons()
+  )
+
+  const [isVisibleReasons, setVisibleReasons] = useState<boolean>(false)
+  const optionArray = ['Unmatch Only', 'Unmatch & Report', 'Report', 'Cancel']
+  const [actionSheetData, setActionSheetData] = useState(optionArray)
+  const [shouldUnmatch, setIsUnmatch] = useState<boolean>(false)
+  const actionSheet = useRef<ActionSheet>(null)
+  const resetActionSheet = () => {
+    setIsUnmatch(false)
+    setVisibleReasons(false)
+    setActionSheetData(optionArray)
+  }
+  const showReasons = async () => {
+    if (reportReasonData?.data) {
+      setVisibleReasons(true)
+      setActionSheetData([
+        ...(reportReasonData?.data?.map((i) => i.text) || []),
+        'Cancel',
+      ])
+      setTimeout(() => {
+        actionSheet.current.show()
+      }, 200)
+    }
+  }
+  const handleReportActions = (index: number) => {
+    const report = reportReasonData?.data[index]
+    if (!report)
+      return captureException(new Error('Report index out of bound'), '', '')
+    if (!conversationUserChat) {
+      return captureException(new Error('Conversation not found'), '', '')
+    }
+    const payload: TReportOrUnmatchUserRequest = {
+      reported: true,
+      user_id: conversationUserChat?.user_id,
+      report_reason_id: report?.id,
+    }
+    if (shouldUnmatch) {
+      payload.unmatched = true
+    }
+    mutateReportOrUnmatchGrade(payload)
+    resetActionSheet()
+  }
+
+  const { user: authUser } = useSelector((state: RootState) => state.auth)
   const conversationUserChat = params.conversation.members.find(
     (member) => member.user_id !== authUser?.id
   )
@@ -47,9 +97,10 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
     (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
     {
       onSuccess: async (response: TReportOrUnmatchUserResponse) => {
+        dispatch(getConversationsThunk())
         if (response?.unmatched && !response?.reported) {
           Alert.alert('Submitted', 'Account successfully unmatched')
-          queryClient.invalidateQueries(['Conversations'])
+
           navigation.navigate('MATCHES_SCREEN' as never)
         }
         if (response?.unmatched && response?.reported) {
@@ -57,19 +108,17 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
             'Submitted',
             'Account successfully reported and unmatched'
           )
-          queryClient.invalidateQueries(['Conversations'])
           navigation.navigate('MATCHES_SCREEN' as never)
         }
         if (!response?.unmatched && response?.reported) {
           Alert.alert('Submitted', 'Account successfully reported')
         }
       },
+      onError: (error: Error) => {
+        captureException(error, '', '')
+      },
     }
   )
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const actionSheet: any = useRef<ActionSheet>(null)
-  const optionArray = ['Unmatch Only', 'Unmatch & Report', 'Report', 'Cancel']
 
   const handleReportOrUnmatchUser = async (
     reported: boolean | undefined,
@@ -106,58 +155,51 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
 
       <ActionSheet
         ref={actionSheet}
-        title={'Actions'}
-        options={optionArray}
-        cancelButtonIndex={3}
-        destructiveButtonIndex={3}
+        title={'Report'}
+        options={actionSheetData}
+        cancelButtonIndex={actionSheetData.length - 1}
+        destructiveButtonIndex={actionSheetData.length - 1}
         onPress={(index: number) => {
+          const reportAction = () => {
+            if (isVisibleReasons) {
+              return handleReportActions(index)
+            } else {
+              if (index == 1) {
+                setIsUnmatch(true)
+              }
+              return showReasons()
+            }
+          }
+          if (index == actionSheetData.length - 1) {
+            return resetActionSheet()
+          }
           switch (index) {
             case 0:
               // Unmatch
-              Alert.alert(
-                'Are you sure?',
-                'Are you sure you want to unmatch user?',
-                [
-                  {
-                    text: 'Cancel',
-                    style: 'cancel',
-                  },
-                  {
-                    text: 'OK',
-                    onPress: () => {
-                      handleReportOrUnmatchUser(undefined, true)
+              if (!isVisibleReasons) {
+                Alert.alert(
+                  'Are you sure?',
+                  'Are you sure you want to unmatch user?',
+                  [
+                    {
+                      text: 'Cancel',
+                      style: 'cancel',
                     },
-                  },
-                ]
-              )
-              break
-            case 1:
-              // Unmatch & Report
-              Alert.alert(
-                'Are you sure?',
-                'Are you sure you want to report and unmatch user?',
-                [
-                  {
-                    text: 'Cancel',
-                    style: 'cancel',
-                  },
-                  {
-                    text: 'OK',
-                    onPress: () => {
-                      handleReportOrUnmatchUser(true, true)
+                    {
+                      text: 'OK',
+                      onPress: () => {
+                        handleReportOrUnmatchUser(undefined, true)
+                      },
                     },
-                  },
-                ]
-              )
-              break
-            case 2:
-              // Report
-              handleReportOrUnmatchUser(true, undefined)
-              break
-            case 3:
-              // Cancel
+                  ]
+                )
+              } else {
+                reportAction()
+              }
+
               break
             default:
+              reportAction()
               break
           }
         }}
