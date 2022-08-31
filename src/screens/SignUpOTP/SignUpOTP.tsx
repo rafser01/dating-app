@@ -228,10 +228,10 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           keyboardType="number-pad"
           textContentType="oneTimeCode"
           onEndEditing={handleConfirmOTP}
+          testID={`${testAutomationIds.testInput}`}
           renderCell={({ index, symbol, isFocused }) => (
             <View
               key={index}
-              testID={`${testAutomationIds.testInput}${index}`}
               style={[
                 styles.inputCell,
                 isFocused && styles.inputCellHighLighted,

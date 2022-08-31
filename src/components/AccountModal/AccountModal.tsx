@@ -53,6 +53,7 @@ import { RestorePurchase } from './RestorePurchase'
 import {
   ANDROID_MANAGE_SUBSCRIPTION_LINK,
   IOS_MANAGE_SUBSCRIPTION_LINK,
+  testAutomationIds,
   Url,
 } from '../../constants'
 import { translate } from '../../i18n'
@@ -192,7 +193,7 @@ const AccountModal = ({
         {showLoader ? (
           <ActivityIndicator size="large" color={theme.colors.primary} />
         ) : null}
-        <ScrollView>
+        <ScrollView testID={testAutomationIds.testAccountModalScrollBarID}>
           <AccountModalContainer style={{ marginTop: SCREEN_HEIGHT * 0.05 }}>
             <AccountModalHeader>
               <AccountModalTitle>

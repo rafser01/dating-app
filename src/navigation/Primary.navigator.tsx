@@ -34,6 +34,7 @@ import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useSendbirdContext } from '../contexts/senbird'
 import { getSubsCriptionProductThunk } from '../store/common'
 import { requestUserPermissionForFCMNotification } from '../utils/register-fcm-token'
+import { testAutomationIds } from '../constants'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -277,6 +278,7 @@ export const PrimaryNavigator = () => {
               <Image source={UserIcon} focused={focused} />
             </Item>
           ),
+          tabBarTestID: testAutomationIds.tabBarAccountTestID,
         }}
       />
     </Tab.Navigator>
