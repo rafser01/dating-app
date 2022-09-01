@@ -825,7 +825,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     position: 'absolute',
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.transparent,
   },
   innerAnimatedContainer: {
     height: 100,
