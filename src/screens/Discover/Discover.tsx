@@ -9,6 +9,7 @@ import {
   StyleSheet,
   Alert,
   RefreshControl,
+  NativeModules,
 } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import ActionSheet from 'react-native-actionsheet'
@@ -99,6 +100,7 @@ import { getUserRemainingLikes } from '../../fetchers/likes'
 import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
+  const { StatusBarManager } = NativeModules
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   const queryClient = useQueryClient()
@@ -585,7 +587,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       colors={[white, gradientGray1, gradientGray2, gradientGray3]}
       locations={[0.2, 0.4, 0.5, 1]}>
       <MyStatusBar
-        height={isNotificationVisible() ? StatusBar.currentHeight : 0}
+        height={isNotificationVisible() ? StatusBarManager.HEIGHT : 0}
         backgroundColor={
           isNotificationVisible() === true ? Color.PURPLE : Color.WHITE
         }></MyStatusBar>
