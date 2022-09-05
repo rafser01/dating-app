@@ -22,7 +22,7 @@ import DotIcon from '../../../assets/icons/elipses.png'
 import { TConversation } from '../../../fetchers/conversations.types'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, RootState } from '../../../store'
-import { getConversationsThunk } from '../../../store/matches'
+import { removeConversation } from '../../../store/matches'
 import { captureException } from '../../../utils/sentry'
 import { useMutation, useQuery } from 'react-query'
 import { useSelector } from 'react-redux'
@@ -88,6 +88,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const conversationUserChat = params.conversation.members.find(
     (member) => member.user_id !== authUser?.id
   )
+  const { conversation } = params
 
   const handleBack = async () => {
     onBack()
@@ -97,13 +98,14 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
     (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
     {
       onSuccess: async (response: TReportOrUnmatchUserResponse) => {
-        dispatch(getConversationsThunk())
         if (response?.unmatched && !response?.reported) {
+          dispatch(removeConversation(conversation?.channel_url))
           Alert.alert('Submitted', 'Account successfully unmatched')
 
           navigation.navigate('MATCHES_SCREEN' as never)
         }
         if (response?.unmatched && response?.reported) {
+          dispatch(removeConversation(conversation?.channel_url))
           Alert.alert(
             'Submitted',
             'Account successfully reported and unmatched'

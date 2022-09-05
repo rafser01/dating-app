@@ -45,6 +45,11 @@ const MatchSlice = createSlice({
     ) => {
       state.conversations = payload
     },
+    removeConversation: (state, { payload }: PayloadAction<string>) => {
+      state.conversations.data = state?.conversations?.data.filter(
+        (item) => item.channel_url !== payload
+      )
+    },
     setChannelIds: (state, { payload }: PayloadAction<string[]>) => {
       state.channelIds = payload
     },
@@ -83,5 +88,6 @@ export const {
   setLoader,
   setMessages,
   setSendBirdConnection,
+  removeConversation,
 } = MatchSlice.actions
 export default MatchSlice.reducer
