@@ -1,4 +1,4 @@
-import { TouchableOpacity } from 'react-native'
+import { ImageResizeMode, TouchableOpacity } from 'react-native'
 import styled from 'styled-components/native'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import { theme } from '../../theme'
@@ -84,7 +84,7 @@ export const customActionSheetStyles = {
     borderBottomRightRadius: 12,
   },
   imageStyle: {
-    resizeMode: 'cover',
+    resizeMode: 'cover' as ImageResizeMode,
     borderRadius: 10,
     width: '100%',
     height: '100%',

@@ -14,7 +14,7 @@ const validateParams = (params: any) => {
         !String(params[key]).match(UUID_REGEXP) &&
         !String(params[key]).match(INT_REGEXP)
       ) {
-        console.warn(`${key} param is not uuid/int (${params[key]})`)
+        // So something
       }
     }
   })
@@ -42,13 +42,12 @@ class Url {
     try {
       validateParams(params)
     } catch (err) {
-      console.error(err, { extra: { route: this.route, props } })
+      // Handle error
     }
     const search = queryString.stringify(queryParams)
     try {
       return search ? `${this.reverse(params)}?${search}` : this.reverse(params)
     } catch (err) {
-      console.error(err)
       return '#'
     }
   }
@@ -102,7 +101,7 @@ export const URL_MATCHES = url('/matches/:id')
 
 // Add new Public URL here , if you didn't add axios request interceptor will reject the api call without access token
 
-export const PUBLIC_URLS = ['/otp', '/users', '/refresh_token']
+export const PUBLIC_URLS = ['/otps', '/users', '/refresh_token']
 
 export const URL_CLOUDINARY = url(
   `https://api.cloudinary.com/v1_1/${Config.CLOUD_NAME}/image/upload`

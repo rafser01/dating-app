@@ -56,11 +56,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
           />
         </MatchesEmptyContainer>
       ) : (
-        <ChatList
-          authUser={user}
-          conversations={conversations.data}
-          onChatPress={handleChatPress}
-        />
+        <ChatList authUser={user} onChatPress={handleChatPress} />
       )}
     </MatchesContainer>
   )

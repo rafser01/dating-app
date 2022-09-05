@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useEffect } from 'react'
 import { Keyboard } from 'react-native'
 import { ActivityIndicator, IconButton } from 'react-native-paper'
+import { testAutomationIds } from '../../constants'
 
 import { palette } from '../../theme/palette'
 
@@ -69,7 +70,12 @@ const SignUpTemplate = ({
           {loading ? (
             <ActivityIndicator color={palette.background} />
           ) : (
-            <IconButton icon="chevron-right" color="white" size={38} />
+            <IconButton
+              testID={testAutomationIds.testBtnNext}
+              icon="chevron-right"
+              color="white"
+              size={38}
+            />
           )}
         </SignUpTemplateIcon>
       </SignUpTemplateKeyboard>

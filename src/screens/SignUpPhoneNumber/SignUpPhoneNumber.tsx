@@ -36,6 +36,7 @@ const SignUpPhoneNumberScreen = ({
     (phone: string) => createOTP(phone),
     {
       onSuccess: (response: TCreateOTPResponse) => {
+        // eslint-disable-next-line no-console
         console.log('OTP', response.otp)
         Amplitude.setUserIdAsync(phone)
         Amplitude.logEventWithPropertiesAsync(AMPLITUDE_FILL_PHONE_NUMBER, {

@@ -1,5 +1,6 @@
 import styled from 'styled-components/native'
-import { Text } from '../../../components'
+import { typography } from '../../../theme'
+import { StyleSheet } from 'react-native'
 
 export const TabHeaderContainer = styled.View`
   background-color: ${({ theme }) => theme.colors.background};
@@ -13,7 +14,10 @@ export const TabHeaderIconContainer = styled.View<{ top: number }>`
   top: ${({ top }) => top * 1}px;
 `
 
-export const TabHeaderTitle = styled(Text)`
-  font-size: 30px;
-  margin-left: 20px;
-`
+export const styles = StyleSheet.create({
+  title: {
+    fontSize: 30,
+    fontFamily: typography.timesBold,
+    marginLeft: 20,
+  },
+})

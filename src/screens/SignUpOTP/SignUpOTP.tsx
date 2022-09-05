@@ -65,6 +65,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     {
       onSuccess: (response: TCreateOTPResponse) => {
         if (process.env.NODE_ENV !== 'production') {
+          // eslint-disable-next-line no-console
           console.log('OTP', response.otp)
         }
         navigation.navigate('SIGN_UP_OTP_SCREEN', {
@@ -228,10 +229,10 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           keyboardType="number-pad"
           textContentType="oneTimeCode"
           onEndEditing={handleConfirmOTP}
+          testID={`${testAutomationIds.testInput}`}
           renderCell={({ index, symbol, isFocused }) => (
             <View
               key={index}
-              testID={`${testAutomationIds.testInput}${index}`}
               style={[
                 styles.inputCell,
                 isFocused && styles.inputCellHighLighted,

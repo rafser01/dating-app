@@ -3,7 +3,6 @@ import { View, StyleSheet, Platform } from 'react-native'
 import Text from '../../components/Text'
 import { theme } from '../../theme'
 import { IconButton } from 'react-native-paper'
-import { scale } from '../../utils/media'
 import FastImage from 'react-native-fast-image'
 
 export const ProfileAnswersRow = styled.View<{ valid: boolean }>`
@@ -53,10 +52,6 @@ export const ProfileAnswersRowButtonRound = styled.TouchableOpacity<{
 export const ProfileAnswersModalHeader = styled.View`
   position: relative;
   padding: 10px 10px 5px 10px;
-  background-color: white;
-`
-export const ProfilePromptModalHeader = styled.View`
-  margin-top: ${scale(60)}px;
   background-color: white;
 `
 

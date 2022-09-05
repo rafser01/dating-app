@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'
+import { Text } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Divider, Margin } from '../../../components'
@@ -8,9 +9,8 @@ import { DiscoverHeaderProps } from './DiscoverHeader.props'
 import {
   DiscoverHeaderContainer,
   DiscoverHeaderIconContainer,
-  DiscoverHeaderTitle,
   DiscoverHeaderTitleContainer,
-  DiscoverHeaderTitleName,
+  styles,
 } from './DiscoverHeader.styled'
 
 const DiscoverHeader = ({
@@ -32,7 +32,7 @@ const DiscoverHeader = ({
     <DiscoverHeaderContainer scrolled={scrolled}>
       {scrolled && (
         <DiscoverHeaderTitleContainer>
-          <DiscoverHeaderTitleName>{name}</DiscoverHeaderTitleName>
+          <Text style={styles.titleScrolled}>{name}</Text>
         </DiscoverHeaderTitleContainer>
       )}
       {shouldRenderIcon && (
@@ -42,7 +42,7 @@ const DiscoverHeader = ({
         </DiscoverHeaderIconContainer>
       )}
       <Margin mt={SCREEN_HEIGHT * 0.055} />
-      {!remove && <DiscoverHeaderTitle>{title}</DiscoverHeaderTitle>}
+      {!remove && <Text style={styles.title}>{title}</Text>}
       {!remove && <Divider mt={7.5} style={{ width: SCREEN_WIDTH }} />}
     </DiscoverHeaderContainer>
   )

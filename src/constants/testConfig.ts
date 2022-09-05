@@ -18,4 +18,7 @@ export const testAutomationIds = {
   testMassMajorHolidays: 'testMassMajorHolidays',
   testMassIamNot: 'testMassIamNot',
   testMassIam: 'testMassIam',
+  testBtnNext: 'testBtnNext',
+  tabBarAccountTestID: 'tabBarAccountTestID',
+  testAccountModalScrollBarID: 'testAccountModalScrollBarID',
 }

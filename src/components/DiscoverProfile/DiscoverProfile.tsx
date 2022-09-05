@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useEffect } from 'react'
-import { View } from 'react-native'
+import { View, Text } from 'react-native'
 import { useQuery } from 'react-query'
 
 import { getMe } from '../../fetchers/users'
@@ -18,8 +18,8 @@ import { DiscoverProfileProps } from './DiscoverProfile.props'
 import {
   DiscoverProfileLikeCard,
   DiscoverProfileLikeContainer,
-  DiscoverProfileUserName,
   DiscoverProfileBottomView,
+  styles,
 } from './DiscoverProfile.styled'
 import { TUserImage } from '../../fetchers/user_images.types'
 import { getImageUrl } from '../../utils/media'
@@ -65,7 +65,6 @@ const DiscoverProfile = ({
     }
   }
 
-  // TODO: If Cloudinary URL available, then request exact size we need from Cloudinary
   const imageUrls =
     user?.images
       ?.filter((image: TUserImage) => !image.deleted)
@@ -74,7 +73,7 @@ const DiscoverProfile = ({
   return (
     <>
       {!hideUserTitle && user && (
-        <DiscoverProfileUserName>{user.first_name}</DiscoverProfileUserName>
+        <Text style={styles.name}>{user.first_name}</Text>
       )}
       {/* pic 1 */}
       {imageUrls[0] && (

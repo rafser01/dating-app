@@ -15,7 +15,6 @@ export async function registerForPushNotificationsAsync() {
       finalStatus = status
     }
     if (finalStatus !== 'granted') {
-      console.warn('Failed to get push token for push notification!')
       return
     }
     token = (
@@ -23,8 +22,6 @@ export async function registerForPushNotificationsAsync() {
         experienceId: Config.EXPERIENCE_ID,
       })
     ).data
-  } else {
-    console.warn('Must use physical device for Push Notifications')
   }
 
   if (Platform.OS === 'android') {

@@ -199,3 +199,30 @@ Changes required in following files:
 - Update slug url in Expo.plist
 
 Note: Updates will take effect once we publish changes through build and `expo publish` command (one time only). On next time build, we should only update bundle id through Xcode no other changes required. We have pointed same certificate for production and staging.
+
+# E2E Test (With Detox)
+
+**Configuration File** -> .detoxrc.json
+
+Update Simulator name for iOS and emulator name for android.
+
+`iOS: devices.simulator.device.type`
+
+`Android: devices.emulator.device.avdName`
+
+Troubleshot:
+`applesimutils command not found`
+Solution: Install applesimutils (https://github.com/wix/AppleSimulatorUtils)
+
+**Test run command**
+
+iOS
+
+- `yarn e2e:ios-build` Once build cmd successfully completed, we can run as many as test.
+
+- `yarn e2e:ios`
+
+Android: (Not yet tested)
+
+- `yarn e2e:ios-build`
+- `yarn e2e:android`

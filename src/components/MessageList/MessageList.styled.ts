@@ -5,7 +5,7 @@ import { typography } from '../../theme'
 
 export const MessageListContainer = styled.View`
   flex: 1;
-  padding-bottom: 45px;
+  padding-bottom: 15px;
 `
 
 export const DateView = styled.View`
@@ -16,13 +16,13 @@ export const DateView = styled.View`
 export const DayText = styled.Text`
   font-weight: bold;
   color: ${Color.DISABLED_COLOR};
-  font-size: 10;
+  font-size: 10px;
 `
 
 export const TimeText = styled.Text`
   font-weight: bold;
   color: ${Color.DISABLED_COLOR};
-  font-size: 10;
+  font-size: 10px;
 `
 
 export const styles = StyleSheet.create({

@@ -31,4 +31,7 @@ export type TConversationResponse = {
   data: TConversation[]
   sb_app_id: string
   sb_user_access_token: string
+  limit: number
+  offset: number
+  total_count: number
 }

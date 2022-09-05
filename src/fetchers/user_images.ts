@@ -102,7 +102,6 @@ export const uploadImage = async (
     return imageReturned
   } catch (err) {
     captureException(err as Error, '', '')
-    console.error(`Image-${image.orderIndex}`, 'failed to upload: ', err)
     throw new Error('Error uploading image: ' + err)
   }
 }
