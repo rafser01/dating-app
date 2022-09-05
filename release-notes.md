@@ -113,7 +113,7 @@ V3.8.1 : Android & Ios
 
 ---
 
-v3.9.2
+v3.9.4
 
 - No longer counting likes from Likes You towards like limit
 - Added reason when reporting another user
