@@ -4,6 +4,7 @@ import { getConversations } from '../../fetchers/conversations'
 import { TConversationResponse } from '../../fetchers/conversations.types'
 import { captureException } from '../../utils/sentry'
 import { SendbirdIncomingMessage } from '../../contexts/senbird/sendbird.types'
+import { differenceBy } from 'lodash'
 
 const initialState = {
   conversations: null as TConversationResponse | null,
@@ -15,8 +16,24 @@ const initialState = {
 }
 export const getConversationsThunk = createAsyncThunk(
   'matches/getConversations',
-  async () => {
-    return await getConversations()
+  async (_, { getState }) => {
+    const {
+      matches: { conversations: conv },
+    } = getState()
+
+    const response: TConversationResponse = await getConversations()
+    if (conv?.data?.length > 0) {
+      // compare new conversation and old conversation array and
+      // remove item from oldconversation that exists in new conversation
+      const newConversation = response?.data
+      const oldConversation = conv?.data
+      const diff = differenceBy(oldConversation, newConversation, 'channel_url')
+      const combinedArray = [...response.data, ...diff]
+      response.data = combinedArray
+      return response
+    } else {
+      return response
+    }
   }
 )
 const MatchSlice = createSlice({

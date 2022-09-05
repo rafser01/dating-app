@@ -2,8 +2,13 @@ import { axios } from './axios'
 import { URL_CONVERSATIONS } from './urls'
 import { TConversation, TConversationResponse } from './conversations.types'
 
-export const getConversations = async (): Promise<TConversationResponse> => {
-  const res = await axios.get(URL_CONVERSATIONS.path())
+export const getConversations = async (
+  offset = 0,
+  limit = 20
+): Promise<TConversationResponse> => {
+  const res = await axios.get(
+    URL_CONVERSATIONS.path({ queryParams: { limit, offset } })
+  )
   return res.data
 }
 
