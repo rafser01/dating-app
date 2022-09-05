@@ -1,6 +1,5 @@
 import React from 'react'
-import { Modal, StyleSheet } from 'react-native'
-import { FlatList } from 'react-native-gesture-handler'
+import { Modal, StyleSheet, FlatList, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { IconButton } from 'react-native-paper'
 import { useQuery } from 'react-query'
@@ -10,11 +9,11 @@ import { TPrompt } from '../../fetchers/prompts.types'
 import Divider from '../Divider'
 import Text from '../Text'
 import {
-  ProfilePromptModalHeader,
   ProfileAnswersModalHeaderButton,
   ProfileAnswersModalHeaderRow,
 } from './ProfileAnswers.styled'
 import { translate } from '../../i18n'
+import { theme } from '../../theme'
 
 type Props = {
   visible: boolean
@@ -32,9 +31,10 @@ const ProfilePromptsModal = ({ visible, onClose, onSuccess }: Props) => {
     <Modal animationType="slide" transparent={false} visible={visible}>
       <SafeAreaView>
         <FlatList
+          style={styles.container}
           stickyHeaderIndices={[0]}
           ListHeaderComponent={
-            <ProfilePromptModalHeader>
+            <View style={styles.headerContainer}>
               <Text align="center" size={20} weight="bold">
                 {translate('profileAnswers.selectAPrompt')}
               </Text>
@@ -42,7 +42,7 @@ const ProfilePromptsModal = ({ visible, onClose, onSuccess }: Props) => {
                 <IconButton icon="close-thick" size={18} onPress={onClose} />
               </ProfileAnswersModalHeaderButton>
               <Divider mt="15px" />
-            </ProfilePromptModalHeader>
+            </View>
           }
           data={prompts}
           keyExtractor={(item) => item.id}
@@ -61,4 +61,6 @@ export default ProfilePromptsModal
 
 const styles = StyleSheet.create({
   closeIconStyle: { right: 10, top: 0 },
+  container: { marginTop: 60 },
+  headerContainer: { backgroundColor: theme.colors.white },
 })
