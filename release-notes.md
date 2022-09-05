@@ -110,3 +110,15 @@ V3.8.0 : Android & Ios
 V3.8.1 : Android & Ios
 
 1. Fixed image quality issue
+
+---
+
+V3.9.0 : Android & Ios
+
+1. No longer counting likes from Likes You towards like limit
+2. Added reason when reporting another user
+3. Fixes for user avatar image
+4. Added pagination for matches
+5. More efficient loading of matches
+6. UI/UX polish and fixes throughout
+7. Improved loading animation
