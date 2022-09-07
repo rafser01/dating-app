@@ -2,6 +2,7 @@ import styled from 'styled-components/native'
 import { Color } from '../../theme/color'
 import { StyleSheet } from 'react-native'
 import { typography } from '../../theme'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 
 export const MessageListContainer = styled.View`
   flex: 1;
@@ -43,5 +44,9 @@ export const styles = StyleSheet.create({
   renderEarlierMessageLoader: {
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  customImageStyle: {
+    width: SCREEN_WIDTH * 0.65,
+    height: SCREEN_HEIGHT * 0.26,
   },
 })
