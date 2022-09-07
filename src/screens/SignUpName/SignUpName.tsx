@@ -46,11 +46,8 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   }, [name])
 
   const handleNextPress = async () => {
-    const fullName = name.split(' ').filter((item) => item !== '')
     await mutateUpdateUserProfile({
-      first_name: fullName[0],
-      last_name:
-        fullName.length > 1 ? fullName.slice(1, fullName.length).join(' ') : '',
+      first_name: name,
     })
   }
 
