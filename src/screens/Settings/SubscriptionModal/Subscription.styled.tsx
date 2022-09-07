@@ -2,6 +2,7 @@ import { Platform, StyleSheet } from 'react-native'
 import styled from 'styled-components/native'
 import { Text } from '../../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
+import { theme } from '../../../theme'
 import { Color } from '../../../theme/color'
 import { scale } from '../../../utils/media'
 
@@ -42,14 +43,6 @@ export const PointerContainer = styled.View`
   border-color: #d7d7d7;
   height: ${scale(30)}px;
   border-width: 1px;
-`
-export const Pointer = styled.View`
-  width: ${scale(14)}px;
-  height: ${scale(14)}px;
-  border-radius: ${scale(7)}px;
-  background-color: ${(props) =>
-    props.selectedCarousel == props.index ? Color.PURPLE : '#DADADA'};
-  align-self: center;
 `
 export const HorizontalSliderGroup = styled.View`
   justify-content: center;
@@ -143,4 +136,18 @@ export const styles = StyleSheet.create({
   modal: { marginHorizontal: 0, marginBottom: 0 },
   priceText: { paddingBottom: 20 },
   subscriptionRow: { flexDirection: 'row' },
+  selectedPointerStyle: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    backgroundColor: theme.colors.primary,
+    alignSelf: 'center',
+  },
+  pointerStyle: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    backgroundColor: theme.colors.grey2,
+    alignSelf: 'center',
+  },
 })

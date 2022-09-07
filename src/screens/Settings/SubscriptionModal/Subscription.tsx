@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react'
 import Modal from 'react-native-modal'
 import { IconButton } from 'react-native-paper'
-import { Alert, Platform, View } from 'react-native'
+import { Alert, Platform, TouchableOpacity, View } from 'react-native'
 import _ from 'lodash'
 import { useMutation } from 'react-query'
 import * as Sentry from '@sentry/react-native'
@@ -26,7 +26,6 @@ import {
   ModalheaderText,
   PackageItemContainer,
   PackagesContainer,
-  Pointer,
   PointerContainer,
   PressableContinue,
   PressableText,
@@ -55,6 +54,8 @@ import { translate } from '../../../i18n'
 let currentSlideIndex = 0
 let timer: undefined | ReturnType<typeof setInterval> | number
 
+let carouselTimer: number | undefined = 0
+
 export const Subscription: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
   close,
@@ -69,6 +70,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   const dispatch = useDispatch<AppDispatch>()
   const { user } = useSelector((state: RootState) => state.auth)
   const list = useRef()
+  const [contentOffset, setContentOffset] = useState(null)
 
   const { mutate: mutateReceipt } = useMutation(
     (body: ReceiptPostRequest) => updateReceipt(body),
@@ -129,18 +131,30 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       })
     }
   }
+  const sliderTimer = () => {
+    carouselTimer = setInterval(() => {
+      _goToNextPage()
+    }, 3500)
+  }
 
   useEffect(() => {
-    let unsubscribe
     if (isSubscriptionVisible) {
-      unsubscribe = setInterval(() => {
-        _goToNextPage()
-      }, 3500)
+      sliderTimer()
     }
-    return () => unsubscribe && clearInterval(unsubscribe)
+    return () => clearCarouselTimer()
   }, [isSubscriptionVisible])
 
-  const _goToNextPage = () => {
+  const _goToNextPage = (index?: number) => {
+    if (typeof index == 'number') {
+      setCarouselIndex(index)
+      list?.current?.scrollToIndex({
+        index: index,
+        animated: true,
+      })
+      currentSlideIndex = index
+      sliderTimer()
+      return
+    }
     if (currentSlideIndex >= SUBSCRIPTION_CAROUSEL_DATA.length - 1)
       currentSlideIndex = -1
     list?.current?.scrollToIndex({
@@ -148,6 +162,13 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       animated: true,
     })
     setCarouselIndex(currentSlideIndex)
+  }
+
+  const clearCarouselTimer = () => {
+    if (carouselTimer) {
+      clearInterval(carouselTimer)
+      carouselTimer = undefined
+    }
   }
 
   let i = 0
@@ -188,12 +209,27 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
 
           <HorizontalSliderGroup>
             <FlatList
+              onScroll={(e) => {
+                setContentOffset(e?.nativeEvent?.contentOffset)
+              }}
               ref={list}
               width={SCREEN_WIDTH}
               height={SCREEN_HEIGHT * 0.22}
               data={SUBSCRIPTION_CAROUSEL_DATA}
               horizontal={true}
-              scrollEnabled={false}
+              scrollEnabled={true}
+              scrollEventThrottle={16}
+              onTouchStart={() => {
+                clearCarouselTimer()
+              }}
+              onTouchEnd={() => {
+                if (contentOffset) {
+                  const index = Math.round(
+                    contentOffset?.x / list.current?.props?.width
+                  )
+                  _goToNextPage(index)
+                }
+              }}
               renderItem={({ item, index }) => {
                 return (
                   <CarouselItem key={index}>
@@ -219,9 +255,16 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
             )}
             {[0, 1, 2].map((item, index) => {
               return (
-                <Pointer
-                  selectedCarousel={carouselIndex}
-                  index={index}
+                <TouchableOpacity
+                  style={
+                    carouselIndex == index
+                      ? styles.selectedPointerStyle
+                      : styles.pointerStyle
+                  }
+                  onPress={() => {
+                    clearCarouselTimer()
+                    _goToNextPage(index)
+                  }}
                   key={index}
                 />
               )
