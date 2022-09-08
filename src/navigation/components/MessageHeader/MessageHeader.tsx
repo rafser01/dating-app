@@ -26,6 +26,7 @@ import { removeConversation } from '../../../store/matches'
 import { captureException } from '../../../utils/sentry'
 import { useMutation, useQuery } from 'react-query'
 import { useSelector } from 'react-redux'
+import { OtherOptionModal } from './components/OtherOptionModal'
 
 export interface MessageHeaderProps {
   onBack: () => void
@@ -44,7 +45,10 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   )
 
   const [isVisibleReasons, setVisibleReasons] = useState<boolean>(false)
+  const [optionText, setOptionText] = useState<string>('')
+  const [isVisibleOtherModal, setVisibleOtherOption] = useState<boolean>(false)
   const optionArray = ['Unmatch Only', 'Unmatch & Report', 'Report', 'Cancel']
+  const [reportType, setReportType] = useState<number>()
   const [actionSheetData, setActionSheetData] = useState(optionArray)
   const [shouldUnmatch, setIsUnmatch] = useState<boolean>(false)
   const actionSheet = useRef<ActionSheet>(null)
@@ -72,6 +76,10 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
     if (!conversationUserChat) {
       return captureException(new Error('Conversation not found'), '', '')
     }
+    if (report.text == 'Other') {
+      setVisibleOtherOption(true)
+      return
+    }
     const payload: TReportOrUnmatchUserRequest = {
       reported: true,
       user_id: conversationUserChat?.user_id,
@@ -82,6 +90,31 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
     }
     mutateReportOrUnmatchGrade(payload)
     resetActionSheet()
+  }
+
+  const handleOtherAction = () => {
+    const report = reportReasonData?.data.filter((item) =>
+      item.text.includes('Other')
+    )[0]
+    if (!conversationUserChat || !report) {
+      return captureException(
+        new Error('User id and report id required'),
+        '',
+        ''
+      )
+    }
+    const payload: TReportOrUnmatchUserRequest = {
+      reported: true,
+      user_id: conversationUserChat?.user_id,
+      report_reason_id: report?.id,
+      report_text: optionText,
+    }
+    if (reportType == 1) {
+      payload.unmatched = true
+    }
+    mutateReportOrUnmatchGrade(payload)
+    resetActionSheet()
+    setVisibleOtherOption(false)
   }
 
   const { user: authUser } = useSelector((state: RootState) => state.auth)
@@ -154,6 +187,16 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
           <MessageReportIcon source={DotIcon} />
         </ImageWrapper>
       </MessageHeaderWrapper>
+      <OtherOptionModal
+        onAction={handleOtherAction}
+        isVisible={isVisibleOtherModal}
+        setOptionText={setOptionText}
+        close={() => {
+          resetActionSheet()
+          setVisibleOtherOption(false)
+        }}
+        reason={optionText}
+      />
 
       <ActionSheet
         ref={actionSheet}
@@ -171,6 +214,9 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
               }
               return showReasons()
             }
+          }
+          if (!isVisibleReasons && (index == 1 || index == 2)) {
+            setReportType(index)
           }
           if (index == actionSheetData.length - 1) {
             return resetActionSheet()

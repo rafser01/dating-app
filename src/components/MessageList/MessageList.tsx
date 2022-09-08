@@ -5,6 +5,7 @@ import {
   Send,
   InputToolbar,
   DayProps,
+  MessageImage,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
 import { Alert, Platform, View } from 'react-native'
@@ -385,6 +386,11 @@ const MessageList = ({ authUser, conversation }: Props) => {
               )
             }
             return null
+          }}
+          renderMessageImage={(props) => {
+            return (
+              <MessageImage {...props} imageStyle={styles.customImageStyle} />
+            )
           }}
           onLoadEarlier={refetchEarlierMessage}
           renderLoadEarlier={({ onLoadEarlier, isLoadingEarlier }) => {
