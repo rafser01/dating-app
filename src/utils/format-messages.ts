@@ -24,4 +24,8 @@ function formatMessages(
   return []
 }
 
+export const sortMessageBy = (messages: [], sortBy: string) => {
+  return messages.sort((a, b) => new Date(b[sortBy]) - new Date(a[sortBy]))
+}
+
 export default formatMessages

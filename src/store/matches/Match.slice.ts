@@ -1,10 +1,14 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { getConversations } from '../../fetchers/conversations'
-import { TConversationResponse } from '../../fetchers/conversations.types'
+import {
+  TConversation,
+  TConversationResponse,
+} from '../../fetchers/conversations.types'
 import { captureException } from '../../utils/sentry'
 import { SendbirdIncomingMessage } from '../../contexts/senbird/sendbird.types'
 import { differenceBy } from 'lodash'
+import { GroupChannel } from 'sendbird'
 
 const initialState = {
   conversations: null as TConversationResponse | null,
@@ -62,6 +66,28 @@ const MatchSlice = createSlice({
     setSendBirdConnection: (state, { payload }: PayloadAction<boolean>) => {
       state.isSendBirdConnected = payload
     },
+    updateConversations: (state, { payload }: PayloadAction<GroupChannel>) => {
+      if (state?.conversations) {
+        const messages = [...(state?.conversations?.data || [])]
+        state.conversations = {
+          ...state.conversations,
+          data: [
+            ...(messages?.map((conversation: TConversation) => {
+              if (conversation.channel_url == payload.url) {
+                const updatedConversation = {
+                  ...conversation,
+                  last_message: payload.lastMessage,
+                  unread_message_count: payload.unreadMessageCount,
+                }
+                return updatedConversation
+              } else {
+                return conversation
+              }
+            }) || []),
+          ],
+        }
+      }
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(
@@ -89,5 +115,6 @@ export const {
   setMessages,
   setSendBirdConnection,
   removeConversation,
+  updateConversations,
 } = MatchSlice.actions
 export default MatchSlice.reducer

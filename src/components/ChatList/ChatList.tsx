@@ -35,24 +35,26 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
       setloading(false)
     }
   }
+
   return (
     <FlatList
       data={conversations?.data}
-      renderItem={(conversation) => (
+      renderItem={({ item }) => (
         <ChatItem
           authUser={authUser}
-          conversation={conversation.item}
-          onSelected={() => onChatPress(conversation.item)}
+          conversation={item}
+          onSelected={() => onChatPress(item)}
         />
       )}
-      keyExtractor={(conversation, i) =>
-        `${conversation && conversation.channel_url}-${i}`
+      keyExtractor={(conversation) =>
+        `${conversation.last_message?.message_id}`
       }
       onRefresh={onRefresh}
       refreshing={isConversationsLoading}
       onEndReached={handleLoadMore}
       onEndReachedThreshold={0}
       ListFooterComponent={<ActivityIndicator animating={loading} />}
+      extraData={conversations?.data}
     />
   )
 }

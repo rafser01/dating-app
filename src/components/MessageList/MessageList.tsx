@@ -26,7 +26,7 @@ import {
   SendbirdIncomingMessage,
   useSendbirdContext,
 } from '../../contexts/senbird'
-import formatMessages from '../../utils/format-messages'
+import formatMessages, { sortMessageBy } from '../../utils/format-messages'
 import Image from '../../components/Image'
 
 import {
@@ -194,7 +194,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
   }
 
-  const handleSend = (message: string) => {
+  const handleSend = async (message: string) => {
     if (!conversation) {
       captureException(
         new Error('conversation not found'),
@@ -231,7 +231,26 @@ const MessageList = ({ authUser, conversation }: Props) => {
       )
     }
 
-    sendMessageByChannel(conversation.channel_url, conversationUser, message)
+    const messageResponse = await sendMessageByChannel(
+      conversation.channel_url,
+      conversationUser,
+      message
+    )
+    const previousMessages = messagesList[conversation?.channel_url]
+    if (
+      previousMessages &&
+      !previousMessages.some(
+        (message) => message?.messageId == messageResponse?.messageId
+      )
+    ) {
+      const withLatestMessage = [messageResponse, ...previousMessages]
+      dispatch(
+        setMessages({
+          ...messagesList,
+          [conversation?.channel_url]: withLatestMessage,
+        })
+      )
+    }
   }
 
   useEffect(() => {
@@ -274,11 +293,19 @@ const MessageList = ({ authUser, conversation }: Props) => {
           return
         }
         const channelMessages = messagesList[channelUrl]
-        const allMessages = [...channelMessages, ...listMessages]
+        // Merge and Remove duplicate messages
+        const allMessages = [
+          ...new Map(
+            [...channelMessages, ...listMessages].map((message) => [
+              message['messageId'],
+              message,
+            ])
+          ).values(),
+        ]
         dispatch(
           setMessages({
             ...messagesList,
-            [channelUrl]: allMessages,
+            [channelUrl]: sortMessageBy(allMessages, 'createdAt'), // Sorted based on created date
           })
         )
       })
