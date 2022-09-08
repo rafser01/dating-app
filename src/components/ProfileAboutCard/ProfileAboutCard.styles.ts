@@ -44,6 +44,7 @@ export const styles = StyleSheet.create({
   },
   elevation: { elevation: 8 },
   title: {
-    fontFamily: typography.timesBold,
+    fontFamily: typography.nats,
+    fontSize: 18,
   },
 })

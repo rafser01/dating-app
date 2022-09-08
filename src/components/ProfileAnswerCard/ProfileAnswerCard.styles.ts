@@ -5,7 +5,6 @@ import { theme } from '../../theme'
 import { StyleSheet } from 'react-native'
 
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
-const QUESTION_FONT_SIZE = SCREEN_WIDTH * 0.0375
 const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 1.25
 const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
 
@@ -16,7 +15,7 @@ export const ProfileAnswerCardContainer = styled.View`
   margin-top: 8px;
   margin-bottom: 8px;
   padding-horizontal: ${PADDING_CONTAINER}px;
-  padding-vertical: ${PADDING_CONTAINER * 2}px;
+  padding-vertical: ${PADDING_CONTAINER}px;
 `
 
 export const ProfileAnswerCardLoader = styled.View`
@@ -30,9 +29,8 @@ export const styles = StyleSheet.create({
     lineHeight: ANSWER_FONT_SIZE * 1.3,
   },
   question: {
-    fontFamily: typography.timesBold,
-    lineHeight: QUESTION_FONT_SIZE,
-    marginBottom: SCREEN_WIDTH * 0.05,
+    fontFamily: typography.nats,
+    fontSize: 18,
   },
   shadow: {
     shadowColor: theme.colors.black,
