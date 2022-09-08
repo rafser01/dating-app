@@ -16,6 +16,7 @@
  * and a variety of other devices, we need to scale all of our styles.
  */
 import { Dimensions, PixelRatio } from 'react-native'
+import Config from 'react-native-config'
 import { MEDIA_VALUE } from '../constants/breakpoint'
 import { TUser } from '../fetchers/users.types'
 import { TUserImage } from '../fetchers/user_images.types'
@@ -25,6 +26,8 @@ export const { width: screenWidth, height: screenHeight } =
 
 const iphone11Wscale = screenWidth / MEDIA_VALUE.STANDARD_WIDTH
 const iphone11Hscale = screenHeight / MEDIA_VALUE.STANDARD_HEIGHT
+
+const CLOUDINARY_BASE = 'http://res.cloudinary.com/comegather/image/upload/v1/'
 
 /**
  * Use iphone11Scale() function to scale your fonts,
@@ -68,7 +71,12 @@ export const getImageUrl = (
 ): string => {
   let url = image.cloudinary_url || image.url || image.s3_url
 
-  if (image.cloudinary_url) {
+  // If url is not there, then use path
+  if (!url) {
+    url = CLOUDINARY_BASE + Config.TARGET_NAME + '/' + image.path
+  }
+
+  if (url.includes('cloudinary')) {
     const width = Math.round(
       options?.widthInPixels ||
         PixelRatio.getPixelSizeForLayoutSize(screenWidth)

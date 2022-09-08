@@ -1,33 +1,21 @@
 import React from 'react'
-import { useQuery } from 'react-query'
-
-import { TUser } from '../../../../fetchers/users.types'
-import { getUserProfile } from '../../../../fetchers/users'
 import Image from '../../../Image'
 import { ChatItemAvatarProps } from './ChatItemAvatar.props'
 import { ChatName } from '../../ChatItem.styled'
-import { getAvatarImage, getAvatarUrl } from '../../../../utils/media'
+import { getAvatarUrl } from '../../../../utils/media'
 import { CHAT_AVATAR_WIDTH, styles } from './ChatItemAvatar.styled'
 import { View } from 'react-native'
 
-const ChatItemAvatar = ({ conversationsUser }: ChatItemAvatarProps) => {
-  const { data: conversationUser, isLoading } = useQuery<TUser, Error>(
-    ['UserProfile', conversationsUser.user_id],
-    () => getUserProfile(conversationsUser.user_id)
-  )
+const ChatItemAvatar = ({ conversationMember }: ChatItemAvatarProps) => {
+  const avatarUrl = getAvatarUrl(conversationMember.avatar, CHAT_AVATAR_WIDTH)
 
-  const avatarUrl = getAvatarUrl(
-    getAvatarImage(conversationUser),
-    CHAT_AVATAR_WIDTH
-  )
-
-  return !avatarUrl && conversationUser && !isLoading ? (
+  return !avatarUrl ? (
     <View style={styles.emptyAvatarContainer}>
-      <ChatName>{`${conversationUser?.first_name?.charAt(0)}`}</ChatName>
+      <ChatName>{`${conversationMember.nickname.charAt(0)}`}</ChatName>
     </View>
   ) : (
     <Image
-      url={avatarUrl}
+      url={getAvatarUrl(conversationMember.avatar, CHAT_AVATAR_WIDTH)}
       style={styles.imageStyle}
       loaderStyle={styles.loaderStyle}
     />

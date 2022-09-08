@@ -6,11 +6,12 @@ export type TUserImage = {
   deleted: boolean
   id: string
   order_index: number
-  url: string
+  url?: string
   user_id: string
   visible: boolean
-  s3_url: string
-  cloudinary_url: string
+  s3_url?: string
+  cloudinary_url?: string
+  path?: string
 }
 
 export type TGenerateUploadPresignedURLRequest = {
