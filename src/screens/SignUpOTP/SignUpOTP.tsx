@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
-import { TouchableOpacity, StyleSheet, View, Platform } from 'react-native'
+import { TouchableOpacity, StyleSheet, View } from 'react-native'
 import { useActionSheet } from '@expo/react-native-action-sheet'
 import {
   CodeField,
@@ -20,7 +20,6 @@ import {
 } from '../../fetchers/auth.types'
 import { TUser, TUserUpsertPushTokenRequest } from '../../fetchers/users.types'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
-import { SCREEN_HEIGHT } from '../../constants/layout'
 import Text from '../../components/Text'
 import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
@@ -251,7 +250,6 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           <Text color="primary">{translate('signupOtp.didntGetCode')}</Text>
         </TouchableOpacity>
       </SignUpTemplate>
-      <View style={styles.view}></View>
     </>
   )
 }
@@ -270,16 +268,6 @@ const styles = StyleSheet.create({
   },
   inputCellHighLighted: {
     borderBottomColor: palette.primary,
-  },
-  view: {
-    width: 8,
-    height: 8,
-    borderRadius: 8,
-    backgroundColor: theme.colors.black,
-    position: 'absolute',
-    marginTop:
-      Platform.OS === 'ios' ? SCREEN_HEIGHT * 0.16 : SCREEN_HEIGHT * 0.135,
-    marginLeft: 20,
   },
 })
 
