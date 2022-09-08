@@ -160,12 +160,16 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           onPress={() =>
             navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'settings' })
           }>
-          <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
+          <Text size={22} style={styles.locationLabel}>
             {translate('settings.location')}
           </Text>
           <View style={styles.rowCenter}>
-            <Text size={18} style={styles.locationText}>
-              {user?.location || ''}
+            <Text
+              size={18}
+              style={styles.locationText}
+              numberOfLines={1}
+              ellipsizeMode="tail">
+              {user?.location}
             </Text>
             <SettingsContainerItemIcon
               source={ArrowRightIcon}
