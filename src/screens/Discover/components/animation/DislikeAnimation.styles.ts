@@ -21,10 +21,9 @@ export const dislikeStyles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: SCREEN_WIDTH * 0.2,
   },
-  dislikeImage: {
-    height: scale(50),
-    width: scale(50),
-    borderRadius: scale(50),
+  image: {
+    height: 50,
+    width: 50,
     alignSelf: 'center',
   },
 })
