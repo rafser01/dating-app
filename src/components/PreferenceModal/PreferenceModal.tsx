@@ -233,7 +233,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 ...styles.selectedStyle,
                 borderColor: theme.colors.primary,
               }}
-              sliderLength={SCREEN_WIDTH * 0.8}
+              sliderLength={SCREEN_WIDTH * 0.73}
             />
             <View
               style={{
