@@ -43,11 +43,6 @@ export const LikeCardContainer = styled.TouchableOpacity`
   border-radius: 10px;
   padding: 10px;
 `
-export const LikeCardTextContainer = styled.View`
-  height: 5%;
-  width: 100%;
-  margin-top: 30px;
-`
 
 export const UpCardText = styled(Text)`
   font-size: 20px;
@@ -120,5 +115,10 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  upNextGroup: {
+    height: '7%',
+    width: '100%',
+    marginTop: 30,
   },
 })
