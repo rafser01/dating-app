@@ -125,7 +125,7 @@ V3.9.0 : Android & Ios
 
 ---
 
-V3.10.4: Android & iOS
+V3.10.5: Android & iOS
 
 1. Lowered initial like limit back to 8
 2. Fix for ensuring we’re not recommending deleted users
