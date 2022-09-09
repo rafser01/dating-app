@@ -21,11 +21,7 @@ import {
 } from '../../constants/amplitude'
 
 import { sendbird } from '../../../App'
-import {
-  getConversationsThunk,
-  setMessages,
-  setSendBirdConnection,
-} from '../../store/matches'
+import { setMessages, setSendBirdConnection } from '../../store/matches'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG, SENTRY_LOG_SENDBIRD } from '../../constants/sentryLog'
 import store from '../../store'
@@ -78,7 +74,6 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
               (messages[channelUrl] && messages[channelUrl].length + 1) ||
               MESSAGE_QUERY_LIMIT
             listQuery.reverse = true
-
             await listQuery.load((listMessages, error) => {
               if (error) {
                 captureException(
@@ -204,83 +199,87 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     user: TUser,
     message: string
   ) => {
-    if (!check(channelUrl)) {
-      return false
-    }
-    sendbird.GroupChannel.getChannel(channelUrl, async (openChannel, error) => {
-      if (error) {
-        captureException(
-          error as Error,
-          SENTRY_LOG_SENDBIRD.OPEN_CHANNEL_ISSUE,
-          'Open channel issue'
-        )
-        return false
+    return new Promise((resolve, reject) => {
+      if (!check(channelUrl)) {
+        return reject(false)
       }
-      const params = new sendbird.UserMessageParams()
-      params.message = message
-      openChannel.sendUserMessage(
-        params,
-        async (message: UserMessage, error) => {
+      sendbird.GroupChannel.getChannel(
+        channelUrl,
+        async (openChannel, error) => {
           if (error) {
             captureException(
               error as Error,
-              SENTRY_LOG.SENDBIRD,
-              'Sending message error'
+              SENTRY_LOG_SENDBIRD.OPEN_CHANNEL_ISSUE,
+              'Open channel issue'
             )
             return false
           }
-
-          if (user) await sendMessageAnalytics(user)
-
-          fetchMessagesByChannelUrl(channelUrl).then(
-            async (messagesForChannel) => {
-              const messsagesWithUserIds = messagesForChannel?.map(
-                (message) => {
-                  return {
-                    // eslint-disable-next-line
-                    senderId: (message as any)['_sender']?.userId,
-                    // eslint-disable-next-line
-                    message: (message as any)['message'],
-                  }
-                }
-              )
-              // 2 since first message is system generated
-              if (messsagesWithUserIds?.length == 2) {
-                await Amplitude.logEventWithPropertiesAsync(
-                  AMPLITUDE_INITIATE_NEW_CONVO,
-                  {
-                    mode: user?.match_mode,
-                    location: user?.location,
-                  }
+          const params = new sendbird.UserMessageParams()
+          params.message = message
+          openChannel.sendUserMessage(
+            params,
+            async (message: UserMessage, error) => {
+              if (error) {
+                captureException(
+                  error as Error,
+                  SENTRY_LOG.SENDBIRD,
+                  'Sending message error'
                 )
-              } // Calculate number of exchanges
-              else if (messsagesWithUserIds?.length > 4) {
-                let numExchanges = 0
-                let currentUserId = messsagesWithUserIds[0].senderId
+                return false
+              }
 
-                for (const message of messsagesWithUserIds) {
-                  if (message.senderId !== currentUserId) {
-                    numExchanges += 1
-                    currentUserId = message.senderId
+              if (user) await sendMessageAnalytics(user)
 
-                    if (numExchanges === 4) {
-                      await Amplitude.logEventWithPropertiesAsync(
-                        AMPLITUDE_CONVERSATION,
-                        {
-                          mode: user?.match_mode,
-                          location: user?.location,
+              fetchMessagesByChannelUrl(channelUrl).then(
+                async (messagesForChannel) => {
+                  const messsagesWithUserIds = messagesForChannel?.map(
+                    (message) => {
+                      return {
+                        // eslint-disable-next-line
+                        senderId: (message as any)['_sender']?.userId,
+                        // eslint-disable-next-line
+                        message: (message as any)['message'],
+                      }
+                    }
+                  )
+                  // 2 since first message is system generated
+                  if (messsagesWithUserIds?.length == 2) {
+                    await Amplitude.logEventWithPropertiesAsync(
+                      AMPLITUDE_INITIATE_NEW_CONVO,
+                      {
+                        mode: user?.match_mode,
+                        location: user?.location,
+                      }
+                    )
+                  } // Calculate number of exchanges
+                  else if (messsagesWithUserIds?.length > 4) {
+                    let numExchanges = 0
+                    let currentUserId = messsagesWithUserIds[0].senderId
+
+                    for (const message of messsagesWithUserIds) {
+                      if (message.senderId !== currentUserId) {
+                        numExchanges += 1
+                        currentUserId = message.senderId
+
+                        if (numExchanges === 4) {
+                          await Amplitude.logEventWithPropertiesAsync(
+                            AMPLITUDE_CONVERSATION,
+                            {
+                              mode: user?.match_mode,
+                              location: user?.location,
+                            }
+                          )
+
+                          break
                         }
-                      )
-
-                      break
+                      }
                     }
                   }
                 }
-              }
+              )
+              return resolve(message)
             }
           )
-
-          store.dispatch(getConversationsThunk())
         }
       )
     })

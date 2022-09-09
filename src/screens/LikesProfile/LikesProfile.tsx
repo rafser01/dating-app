@@ -1,7 +1,7 @@
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
 import { Alert, Animated } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
-import { IconButton } from 'react-native-paper'
+import { ActivityIndicator, IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useMutation, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
@@ -33,14 +33,17 @@ import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
 import { getConversationsThunk, setLoader } from '../../store/matches'
-import { DislikeProfileAnimation } from '../Discover/components/animation/DislikeAnimation'
+import { ProfileAnimation } from '../Discover/components/animation/DislikeAnimation'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
+import { theme } from '../../theme'
 
 const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
   const { user } = route.params
   const queryClient = useQueryClient()
   const { user: authUser } = useSelector((state: RootState) => state.auth)
+  const { loading } = useSelector((state: RootState) => state.matches)
+  const [actionType, setActionType] = useState<'like' | 'dislike'>('dislike')
 
   const dispatch = useDispatch<AppDispatch>()
   const tabBarHeight = useBottomTabBarHeight()
@@ -104,18 +107,20 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
               preference_age_range_high: user.preferences?.max_age,
               preference_distance: user.preferences?.max_distance,
             })
-
-            navigation.navigate('ITS_A_MATCH_SCREEN', {
-              channelUrl: response.channel_id,
-              conversationUser: response.matched_user,
-              from: 'LIKES_SCREEN',
-            })
+            await animate()
+            setTimeout(() => {
+              navigation.navigate('ITS_A_MATCH_SCREEN', {
+                channelUrl: response.channel_id,
+                conversationUser: response.matched_user,
+                from: 'LIKES_SCREEN',
+              })
+            }, 3000)
           }
         } else {
           await animate()
           setTimeout(() => {
             navigation.goBack()
-          }, 2600)
+          }, 3000)
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -152,6 +157,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     type?: LikeType
   ) => {
     if (!isLike) {
+      setActionType('dislike')
       mutateUpsertGrade({
         recipient_user_id: user.id,
         liked: isLike,
@@ -159,6 +165,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
       })
       return
     }
+    setActionType('like')
     if (!id || !type) return
     if (type == 'image') {
       mutateUpsertGrade({
@@ -220,7 +227,8 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
                   }
                 />
               </Animated.View>
-              <DislikeProfileAnimation
+              <ProfileAnimation
+                type={actionType}
                 secondValue={secondValue}
                 thirdValue={thirdValue}
               />
@@ -229,15 +237,19 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
         </ScrollView>
       </LikesProfileContainer>
       <DiscoverDislikeContainer style={{ bottom: bottomIconHeight }}>
-        <RoundButton
-          image={DislikeIcon}
-          size={25}
-          imageSize={25}
-          shadowBackground
-          onPress={() => {
-            handleAction(false)
-          }}
-        />
+        {loading ? (
+          <ActivityIndicator size={'small'} color={theme.colors.primary} />
+        ) : (
+          <RoundButton
+            image={DislikeIcon}
+            size={25}
+            imageSize={25}
+            shadowBackground
+            onPress={() => {
+              handleAction(false)
+            }}
+          />
+        )}
       </DiscoverDislikeContainer>
     </SafeAreaView>
   )

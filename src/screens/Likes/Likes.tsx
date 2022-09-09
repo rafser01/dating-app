@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import Image from '../../components/Image'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import { BlurView } from '@react-native-community/blur'
-import { Platform, RefreshControl } from 'react-native'
+import { Platform, RefreshControl, View } from 'react-native'
 
 import { updateUserProfile, getUserInterested } from '../../fetchers/users'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
@@ -19,7 +19,6 @@ import {
   PhotoCardContainer,
   LikeCardName,
   LikeCardContainer,
-  LikeCardTextContainer,
   UpCardText,
   LikesListContainer,
   UpCardSubText,
@@ -110,12 +109,12 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       {!subscription &&
       interestedUsersData &&
       interestedUsersData.length >= 2 ? (
-        <LikeCardTextContainer>
+        <View style={styles.upNextGroup}>
           <UpCardText>{translate('likes.upNext')}</UpCardText>
           <UpCardSubText>
             {translate('likes.premiumCanViewLikesAtOnce')}
           </UpCardSubText>
-        </LikeCardTextContainer>
+        </View>
       ) : null}
     </>
   )

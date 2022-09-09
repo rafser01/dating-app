@@ -17,8 +17,12 @@ import { MatchesNavigator } from './Matches.navigator'
 import { LikesNavigator } from './Likes.navigator'
 import { useRouteContext } from '../contexts/route'
 import { SCREEN_HEIGHT } from '../constants/layout'
-import { getConversationsThunk } from '../store/matches'
-import { AppDispatch, RootState } from '../store'
+import {
+  getConversationsThunk,
+  setMessages,
+  updateConversations,
+} from '../store/matches'
+import store, { AppDispatch, RootState } from '../store'
 
 import { TCounters } from '../fetchers/users.types'
 import { getCounters } from '../fetchers/users'
@@ -35,6 +39,7 @@ import { useSendbirdContext } from '../contexts/senbird'
 import { getSubsCriptionProductThunk } from '../store/common'
 import { requestUserPermissionForFCMNotification } from '../utils/register-fcm-token'
 import { testAutomationIds } from '../constants'
+import { sortMessageBy } from '../utils/format-messages'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -133,8 +138,29 @@ export const PrimaryNavigator = () => {
   }, [currentRoute])
 
   const channelHandler = new sendbird.ChannelHandler()
-  channelHandler.onMessageReceived = async () => {
-    dispatch(getConversationsThunk())
+  channelHandler.onMessageReceived = async (channel, message) => {
+    dispatch(updateConversations(channel))
+    const messages = store?.getState().matches?.messages
+    const previousMessage = messages[channel?.url]
+    if (previousMessage) {
+      const allMessages = [
+        ...new Map(
+          [...previousMessage, message].map((message) => [
+            message['messageId'],
+            message,
+          ])
+        ).values(),
+      ]
+      dispatch(
+        setMessages({
+          ...messages,
+          [channel.url]: sortMessageBy(allMessages, 'createdAt'),
+        })
+      )
+    } else {
+      // New conversation.
+      dispatch(getConversationsThunk())
+    }
     await updateBadge(queryClient)
   }
 

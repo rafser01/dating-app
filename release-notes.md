@@ -122,3 +122,15 @@ V3.9.0 : Android & Ios
 5. More efficient loading of matches
 6. UI/UX polish and fixes throughout
 7. Improved loading animation
+
+---
+
+V3.10.0: Android & iOS
+
+1. Lowered initial like limit back to 8
+2. Fix for ensuring we’re not recommending deleted users
+3. Fix for ensuring we don’t get empty quotes
+4. Made API call flow more efficient
+5. Fixed issues getting chat messages with pagination
+6. Fixed UI issues and UI polish throughout
+7. Added animation when liking from Likes You

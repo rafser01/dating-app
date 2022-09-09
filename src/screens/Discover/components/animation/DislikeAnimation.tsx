@@ -5,10 +5,11 @@ import FastImage from 'react-native-fast-image'
 import { DislikeAnimationProps } from './DislikeAnimation.props'
 import { dislikeStyles } from './DislikeAnimation.styles'
 import DislikeIcon from '../../../../assets/icons/dislike.png'
-
-export const DislikeProfileAnimation: React.FC<DislikeAnimationProps> = ({
+import HeartIcon from '../../../../assets/icons/heart_primary.png'
+export const ProfileAnimation: React.FC<DislikeAnimationProps> = ({
   secondValue,
   thirdValue,
+  type,
 }) => {
   return (
     <Animated.View
@@ -44,8 +45,8 @@ export const DislikeProfileAnimation: React.FC<DislikeAnimationProps> = ({
           },
         ]}>
         <FastImage
-          source={DislikeIcon}
-          style={dislikeStyles.dislikeImage}
+          source={type == 'dislike' ? DislikeIcon : HeartIcon}
+          style={dislikeStyles.image}
           resizeMode="contain"
         />
       </Animated.View>

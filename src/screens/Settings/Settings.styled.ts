@@ -115,8 +115,13 @@ export const styles = StyleSheet.create({
   },
   rowCenter: {
     flexDirection: 'row',
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     alignItems: 'center',
+    flex: 1,
+    marginLeft: 25,
+  },
+  locationLabel: {
+    fontFamily: typography.nats,
   },
   locationText: {
     color: theme.colors.silverChalice,

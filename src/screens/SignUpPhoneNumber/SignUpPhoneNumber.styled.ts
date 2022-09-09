@@ -1,6 +1,7 @@
 import styled from 'styled-components/native'
 import Input from '../../components/Input'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import { StyleSheet } from 'react-native'
 
 export const SignUpPhoneNumberContainer = styled.View`
   flex-direction: row;
@@ -23,3 +24,11 @@ export const SignUpPhoneNumberCountryCode = styled(Input).attrs({
     font-size: 34px;
   `}
 `
+
+export const styles = StyleSheet.create({
+  inputStyle: {
+    width: '80%',
+    fontSize: IS_BIG_SCREEN ? 38 : 34,
+    paddingBottom: 0,
+  },
+})

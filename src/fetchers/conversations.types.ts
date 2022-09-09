@@ -1,3 +1,5 @@
+import { TUserImage } from './user_images.types'
+
 export type TMessage = {
   message: string
   message_id: string
@@ -9,6 +11,7 @@ export type TMessage = {
 }
 
 export type TConversationMember = {
+  avatar: TUserImage
   is_blocked_by_me: boolean
   is_blocking_me: boolean
   nickname: string

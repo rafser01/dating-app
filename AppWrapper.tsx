@@ -37,6 +37,20 @@ const AppWrapper = ({ children }: Props) => {
           return
         }
       })
+      const latestParams = await branch.getLatestReferringParams() // params from last open
+      const installParams = await branch.getFirstReferringParams() // params from original install
+      // Note: The following sentry log is not an Error. Log
+      captureException(
+        new Error('Ignore!. Its just a log'),
+        'BRANCH_INSTALL_REFERRAL',
+        JSON.stringify(installParams)
+      )
+      captureException(
+        new Error('Ignore!. Its just a log'),
+        'BRANCH_LATEST_PARAMS',
+        JSON.stringify(latestParams)
+      )
+
       if (!Config.AMPLITUDE_API_KEY) {
         return
       }

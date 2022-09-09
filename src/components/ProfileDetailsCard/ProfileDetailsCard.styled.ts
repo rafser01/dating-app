@@ -1,7 +1,9 @@
 import styled from 'styled-components/native'
 import { SCREEN_WIDTH } from '../../constants/layout'
-import Text from '../Text'
 import FastImage from 'react-native-fast-image'
+import { StyleSheet } from 'react-native'
+import { theme } from '../../theme'
+import { spacing } from '../../theme/spacing'
 
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
 const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
@@ -22,11 +24,6 @@ export const ProfileDetailsContentContainer = styled.View`
   flex-direction: row;
   width: ${ITEM_WIDTH}px;
 `
-export const ProfileDetailsContent = styled.View`
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-`
 export const ProfileDetailsWorkContent = styled.View`
   flex-direction: row;
   justify-content: flex-start;
@@ -37,8 +34,9 @@ export const ProfileDetailsWorkContent = styled.View`
 export const ProfileDetailsVerticalDivider = styled.View`
   height: 38px;
   width: 1.2px;
-  margin-horizontal: 10px;
   background-color: ${({ theme }) => theme.colors.divider};
+  margin-left: 15px;
+  margin-right: 5px;
 `
 export const ProfileDetailsHorizontalDivider = styled.View`
   height: 1.2px;
@@ -52,10 +50,36 @@ export const ProfileDetailsIcon = styled(FastImage)`
   height: 20px;
 `
 
-export const ProfileDetailsText = styled(Text).attrs(() => ({
-  size: INFO_FONT_SIZE,
-}))``
-
-export const ProfileDetailsWorkText = styled(Text).attrs(() => ({
-  size: INFO_FONT_SIZE,
-}))``
+export const styles = StyleSheet.create({
+  ageContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+  },
+  detail: {
+    fontSize: INFO_FONT_SIZE,
+  },
+  locationContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    flex: 7,
+    paddingRight: spacing[4],
+  },
+  shadowStyle: {
+    shadowColor: theme.colors.black,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.16,
+  },
+  elevationStyle: { elevation: 8 },
+  profileDetailsIcon: { width: 20, height: 20, marginHorizontal: 5 },
+  profileLocationIcon: {
+    marginRight: 5,
+    width: 18,
+    height: 18,
+  },
+  workIconStyle: { marginRight: 10, width: 18, height: 18 },
+  educationIconStyle: { marginLeft: -7, width: 28, height: 28, marginRight: 5 },
+})
