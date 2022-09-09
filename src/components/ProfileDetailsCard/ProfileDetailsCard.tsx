@@ -1,22 +1,19 @@
 import React from 'react'
-import { Platform, StyleSheet } from 'react-native'
+import { Platform, Text, View } from 'react-native'
 import { ProfileDetailsCardProps } from '.'
 import {
   ProfileDetailsCardContainer,
-  ProfileDetailsContent,
   ProfileDetailsContentContainer,
   ProfileDetailsIcon,
-  ProfileDetailsText,
   ProfileDetailsVerticalDivider,
   ProfileDetailsHorizontalDivider,
   ProfileDetailsWorkContent,
-  ProfileDetailsWorkText,
+  styles,
 } from './ProfileDetailsCard.styled'
 import LocationIcon from '../../assets/icons/location.png'
 import AgeIcon from '../../assets/icons/birthday.png'
 import EducationIcon from '../../assets/icons/education.png'
 import WorkIcon from '../../assets/icons/work.png'
-import { theme } from '../../theme'
 
 function ProfileDetailsCard({
   age,
@@ -24,7 +21,6 @@ function ProfileDetailsCard({
   company,
   occupation,
   education,
-  isMe,
 }: ProfileDetailsCardProps) {
   return (
     <ProfileDetailsCardContainer
@@ -33,30 +29,28 @@ function ProfileDetailsCard({
       }>
       <ProfileDetailsContentContainer>
         {age && (
-          <ProfileDetailsContent>
+          <View style={styles.ageContainer}>
             <ProfileDetailsIcon
               source={AgeIcon}
               resizeMode="cover"
               style={styles.profileDetailsIcon}
             />
-            <ProfileDetailsText style={styles.profileAgeText}>
-              {age}
-            </ProfileDetailsText>
-          </ProfileDetailsContent>
+            <Text style={styles.detail}>{age}</Text>
+          </View>
         )}
         <ProfileDetailsVerticalDivider />
 
         {location && (
-          <ProfileDetailsContent>
+          <View style={styles.locationContainer}>
             <ProfileDetailsIcon
               source={LocationIcon}
               resizeMode="contain"
               style={styles.profileLocationIcon}
             />
-            <ProfileDetailsText numberOfLines={1}>
+            <Text style={styles.detail} numberOfLines={1} ellipsizeMode="tail">
               {location}
-            </ProfileDetailsText>
-          </ProfileDetailsContent>
+            </Text>
+          </View>
         )}
       </ProfileDetailsContentContainer>
 
@@ -70,17 +64,10 @@ function ProfileDetailsCard({
               resizeMode="contain"
               style={styles.workIconStyle}
             />
-            {isMe ? (
-              <ProfileDetailsText
-                numberOfLines={
-                  1
-                }>{`${occupation} at ${company}`}</ProfileDetailsText>
-            ) : (
-              <ProfileDetailsWorkText
-                numberOfLines={
-                  1
-                }>{`${occupation} at ${company}`}</ProfileDetailsWorkText>
-            )}
+            <Text
+              style={styles.detail}
+              numberOfLines={1}
+              ellipsizeMode="tail">{`${occupation} at ${company}`}</Text>
           </ProfileDetailsWorkContent>
         ) : null}
       </ProfileDetailsContentContainer>
@@ -95,11 +82,9 @@ function ProfileDetailsCard({
               resizeMode="contain"
               style={styles.educationIconStyle}
             />
-            {isMe ? (
-              <ProfileDetailsText>{education}</ProfileDetailsText>
-            ) : (
-              <ProfileDetailsWorkText>{education}</ProfileDetailsWorkText>
-            )}
+            <Text style={styles.detail} numberOfLines={1} ellipsizeMode="tail">
+              {education}
+            </Text>
           </ProfileDetailsWorkContent>
         )}
       </ProfileDetailsContentContainer>
@@ -108,23 +93,3 @@ function ProfileDetailsCard({
 }
 
 export default ProfileDetailsCard
-
-const styles = StyleSheet.create({
-  shadowStyle: {
-    shadowColor: theme.colors.black,
-    shadowRadius: 2,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.16,
-  },
-  elevationStyle: { elevation: 8 },
-  profileDetailsIcon: { width: 20, height: 20 },
-  profileLocationIcon: {
-    marginLeft: 10,
-    marginRight: 5,
-    width: 18,
-    height: 18,
-  },
-  profileAgeText: { marginLeft: 5, marginRight: 10 },
-  workIconStyle: { marginRight: 10, width: 18, height: 18 },
-  educationIconStyle: { marginLeft: -7, width: 28, height: 28, marginRight: 5 },
-})
