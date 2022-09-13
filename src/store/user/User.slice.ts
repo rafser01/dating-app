@@ -15,6 +15,7 @@ const initialState = {
   numberOfLikesSent: 0 as number,
   refreshTokenTry: 0 as number,
   isForceSignIn: false as boolean,
+  shouldRefreshLikesPromptShow: false,
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -74,6 +75,12 @@ const UserSlice = createSlice({
       state.refreshTokenTry = 0
       state.isForceSignIn = false
     },
+    updateRefreshNotificationVisibility: (
+      state,
+      { payload }: PayloadAction<boolean>
+    ) => {
+      state.shouldRefreshLikesPromptShow = payload
+    },
   },
   name: 'authSlice',
   extraReducers: (builder) => {
@@ -111,5 +118,6 @@ export const {
   setReFreshTokenTry,
   setForceSignin,
   onLogout,
+  updateRefreshNotificationVisibility,
 } = UserSlice.actions
 export default UserSlice.reducer

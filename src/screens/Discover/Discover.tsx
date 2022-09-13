@@ -70,6 +70,7 @@ import {
   getUserThunk,
   setNumberOfLikesSentIncrementThunk,
   setUser,
+  updateRefreshNotificationVisibility,
 } from '../../store/user'
 import { getConversationsThunk } from '../../store/matches'
 import { useSendbirdContext } from '../../contexts/senbird'
@@ -95,6 +96,7 @@ import { SENTRY_LOG } from '../../constants/sentryLog'
 import { translate } from '../../i18n'
 import { getUserRemainingLikes } from '../../fetchers/likes'
 import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
+import { NotifyMe } from './components/NotifyMe.prompt'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -120,9 +122,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const optionArray = ['Report', 'Cancel']
   const [actionSheetsData, setActionSheetsData] = useState(optionArray)
   const dispatch = useDispatch<AppDispatch>()
-  const { isRefreshTokenLoading, user, numberOfLikesSent, token } = useSelector(
-    (state: RootState) => state.auth
-  )
+
+  const {
+    isRefreshTokenLoading,
+    user,
+    numberOfLikesSent,
+    token,
+    shouldRefreshLikesPromptShow,
+  } = useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
   const theme = useTheme()
@@ -504,6 +511,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }, 200)
     }
   }
+  useEffect(() => {
+    if (isOutOfLikes && !shouldRefreshLikesPromptShow) {
+      dispatch(updateRefreshNotificationVisibility(true))
+    }
+  }, [isOutOfLikes])
 
   const handleReportActions = (index: number) => {
     const report = reportReasonData?.data[index]
@@ -575,9 +587,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       colors={[white, gradientGray1, gradientGray2, gradientGray3]}
       locations={[0.2, 0.4, 0.5, 1]}>
       <MyStatusBar
-        height={isNotificationVisible() ? StatusBarManager.HEIGHT : 0}
+        height={
+          isNotificationVisible() && shouldRefreshLikesPromptShow
+            ? StatusBarManager.HEIGHT
+            : 0
+        }
         backgroundColor={
-          isNotificationVisible() === true ? Color.PURPLE : Color.WHITE
+          isNotificationVisible() === true && shouldRefreshLikesPromptShow
+            ? Color.PURPLE
+            : Color.WHITE
         }></MyStatusBar>
       <HowToReachSurveyModal
         setIsThankYou={setIsThankYou}
@@ -585,7 +603,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         isVisible={isSurveyVisible}
         isThankYou={isThankYou}
       />
-      {isNotificationVisible() === true ? (
+      {isNotificationVisible() === true && shouldRefreshLikesPromptShow ? (
         <RefreshNotification />
       ) : (
         <DiscoverHeader
@@ -604,6 +622,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             </DiscoverPreferenceContainer>
           }
         />
+      )}
+      {isNotificationVisible() == true && !shouldRefreshLikesPromptShow && (
+        <NotifyMe />
       )}
       {!subscription?.is_subscribed && isOutOfLikes && (
         <UpgradeModalContainer>
