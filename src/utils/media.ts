@@ -73,7 +73,9 @@ export const getImageUrl = (
 
   // If url is not there, then use path
   if (!url) {
-    url = CLOUDINARY_BASE + Config.TARGET_NAME + '/' + image.path
+    url = `${CLOUDINARY_BASE}${
+      Config.TARGET_NAME === 'production' ? 'prod' : Config.TARGET_NAME
+    }/${image.path}`
   }
 
   if (url.includes('cloudinary')) {
