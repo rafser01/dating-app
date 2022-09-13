@@ -89,6 +89,7 @@ export type TUser = {
   subscription?: UserSubscription
   images?: TUserImage[]
   metro?: Metro | null
+  has_seen_survey?: boolean
 }
 
 export interface Metro {

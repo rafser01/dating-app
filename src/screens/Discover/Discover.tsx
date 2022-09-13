@@ -83,10 +83,7 @@ import {
   IS_OUT_OF_LIKES,
 } from '../../constants'
 import { HowToReachSurveyModal } from './components/DiscoverySurveyModal/SurveyModal'
-import {
-  IS_SURVEY_SUBMITTED,
-  KEY_NUMBER_OF_LIKES,
-} from './components/DiscoverySurveyModal/Survey.constant'
+import { KEY_NUMBER_OF_LIKES } from './components/DiscoverySurveyModal/Survey.constant'
 import { RefreshNotification } from './components/RefreshNotification'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
@@ -123,13 +120,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const optionArray = ['Report', 'Cancel']
   const [actionSheetsData, setActionSheetsData] = useState(optionArray)
   const dispatch = useDispatch<AppDispatch>()
-  const {
-    isRefreshTokenLoading,
-    user,
-    numberOfLikesSent,
-    wasSurveySkipped,
-    token,
-  } = useSelector((state: RootState) => state.auth)
+  const { isRefreshTokenLoading, user, numberOfLikesSent, token } = useSelector(
+    (state: RootState) => state.auth
+  )
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
   const theme = useTheme()
@@ -316,6 +309,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk())
+        dispatch(getUserThunk()) // should open survey modal or not based on updated user data
         await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
@@ -476,19 +470,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [])
 
   useEffect(() => {
-    surveyProcessing()
-  }, [numberOfLikesSent])
+    if (!user?.has_seen_survey) {
+      surveyProcessing()
+    }
+  }, [user?.has_seen_survey, numberOfLikesSent])
 
   const surveyProcessing = async () => {
-    const wasSurveySubmitted = await storage.getString(
-      IS_SURVEY_SUBMITTED(user?.mobile_number)
-    )
-    if (
-      numberOfLikesSent &&
-      numberOfLikesSent > 2 &&
-      wasSurveySubmitted != 'true' &&
-      !wasSurveySkipped
-    ) {
+    if (numberOfLikesSent && numberOfLikesSent > 2) {
       setTimeout(() => {
         setSurveyVisible(true)
       }, 3000)

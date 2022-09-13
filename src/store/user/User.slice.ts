@@ -13,7 +13,6 @@ const initialState = {
   isRefreshTokenLoading: false as boolean,
   isUserFetchLoading: false as boolean,
   numberOfLikesSent: 0 as number,
-  wasSurveySkipped: false as boolean,
   refreshTokenTry: 0 as number,
   isForceSignIn: false as boolean,
 }
@@ -56,9 +55,6 @@ const UserSlice = createSlice({
     setRefreshLoading: (state, { payload }: PayloadAction<boolean>) => {
       state.isRefreshTokenLoading = payload
     },
-    setSurveySkip: (state, { payload }: PayloadAction<boolean>) => {
-      state.wasSurveySkipped = payload
-    },
     setReFreshTokenTry: (state) => {
       state.refreshTokenTry = state.refreshTokenTry + 1
     },
@@ -75,7 +71,6 @@ const UserSlice = createSlice({
       state.isRefreshTokenLoading = false
       state.isUserFetchLoading = false
       state.numberOfLikesSent = 0
-      state.wasSurveySkipped = false
       state.refreshTokenTry = 0
       state.isForceSignIn = false
     },
@@ -113,7 +108,6 @@ export const {
   setRefreshToken,
   setUser,
   setRefreshLoading,
-  setSurveySkip,
   setReFreshTokenTry,
   setForceSignin,
   onLogout,

@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
+import { Platform } from 'react-native'
 
 class StorageHandler {
   /**
@@ -79,7 +80,16 @@ class StorageHandler {
    */
   async clear(): Promise<boolean> {
     try {
-      await AsyncStorage.clear()
+      const asyncStorageKeys = await AsyncStorage.getAllKeys()
+      if (asyncStorageKeys.length > 0) {
+        if (Platform.OS === 'android') {
+          await AsyncStorage.clear()
+        }
+        if (Platform.OS === 'ios') {
+          // on iOS, async storage.clear sometimes does not works
+          await AsyncStorage.multiRemove(asyncStorageKeys)
+        }
+      }
       return true
     } catch {
       return false
