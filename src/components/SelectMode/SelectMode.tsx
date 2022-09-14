@@ -17,6 +17,7 @@ import { MatchOption } from '../../types/api/match-option'
 import { useEffect } from 'react'
 import CheckIcon from '../../assets/icons/check-icon.png'
 import { translate } from '../../i18n'
+import { testAutomationIds } from '../../constants'
 
 const SelectMode = ({
   showSubTitle = true,
@@ -45,7 +46,10 @@ const SelectMode = ({
         )}
 
         <SelectModeOptionContainer>
-          <SelectModeOption checked={isDate} onPress={() => setMode('DATE')}>
+          <SelectModeOption
+            testID={testAutomationIds.testModeDateTestId}
+            checked={isDate}
+            onPress={() => setMode('DATE')}>
             <SelectModeOptionTexts>
               <SelectModeOptionTitle testID="testIDDate" checked={isDate}>
                 {translate('selectMode.date')}

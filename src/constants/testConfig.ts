@@ -21,4 +21,11 @@ export const testAutomationIds = {
   testBtnNext: 'testBtnNext',
   tabBarAccountTestID: 'tabBarAccountTestID',
   testAccountModalScrollBarID: 'testAccountModalScrollBarID',
+  testModeDateTestId: 'testModeDateTestId',
+  testProfileAnswer: 'testProfileAnswer',
+  testProfileAnswerActionSheet: 'testProfileAnswerActionSheet',
+  testProfileAnswerModalEditButton: 'testProfileAnswerModalEditButton',
+  testProfilePromtModalFlatList: 'testProfilePromtModalFlatList',
+  testProfileAnswerModalTextArea: 'testProfileAnswerModalTextArea',
+  testProfileAnswersModalSaveButton: 'testProfileAnswersModalSaveButton',
 }

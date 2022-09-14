@@ -22,6 +22,7 @@ import ProfilePromptsModal from './ProfilePromptsModal'
 import { TPrompt } from '../../fetchers/prompts.types'
 import { IS_IOS } from '../../constants/breakpoint'
 import { translate } from '../../i18n'
+import { testAutomationIds } from '../../constants'
 
 type Props = {
   visible: boolean
@@ -69,6 +70,7 @@ const ProfileAnswersModal = ({
               </Text>
             </ProfileAnswersModalHeaderButton>
             <ProfileAnswersModalHeaderButton
+              testID={testAutomationIds.testProfileAnswersModalSaveButton}
               disabled={!updatedAnswer.quote}
               style={styles.doneButtonStyle}
               onPress={() => onSuccess(updatedAnswer)}>
@@ -98,11 +100,14 @@ const ProfileAnswersModal = ({
                   updatedAnswer.prompt ? updatedAnswer.prompt.text : ''
                 }
               />
-              <ProfileAnswersModalButtonEdit onPress={() => setShowModal(true)}>
+              <ProfileAnswersModalButtonEdit
+                testID={testAutomationIds.testProfileAnswerModalEditButton}
+                onPress={() => setShowModal(true)}>
                 <ProfileAnswersModalButtonEditIcon source={EditPenIcon} />
               </ProfileAnswersModalButtonEdit>
             </ProfileAnswersModalBodyGroupInput>
             <ProfileAnswersModalBodyTextArea
+              testID={testAutomationIds.testProfileAnswerModalTextArea}
               style={styles.bodyTextArea}
               multiline
               numberOfLines={4}

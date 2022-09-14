@@ -79,7 +79,7 @@ const SignUpProfileAnswersScreen = ({
         disabled={userQuotes.length < REQUIRED_ANSWERS_QUANTITY}
         loading={loadingUpsertUserQuote || loadingUpdateUserProfile}
         onNextPress={handleNext}>
-        <SignUpProfileAnswersContainer>
+        <SignUpProfileAnswersContainer testID="testSignupProfileAnswersContainer">
           <ProfileAnswers
             answers={userQuotes}
             onUserQuotesChange={async (quote: TUpsertUserQuoteRequest) => {
