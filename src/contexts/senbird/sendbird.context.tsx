@@ -21,18 +21,24 @@ import {
 } from '../../constants/amplitude'
 
 import { sendbird } from '../../../App'
-import { setMessages, setSendBirdConnection } from '../../store/matches'
+import {
+  setMessages,
+  setSendBirdConnection,
+  updateConversation,
+} from '../../store/matches'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG, SENTRY_LOG_SENDBIRD } from '../../constants/sentryLog'
 import store from '../../store'
 import { registerFCMToken } from '../../utils/register-fcm-token'
 import { MESSAGE_QUERY_LIMIT } from '../../constants'
+import useNotificationBadge from '../../hooks/use-notification-badge'
 
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
 
 const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   const queryClient = useQueryClient()
+  const { updateBadge } = useNotificationBadge()
   const [listQuery, setListQuery] = useState<PreviousMessageListQuery>()
 
   const [user, setUser] = useState<TUser | null>(
@@ -189,7 +195,15 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         return false
       }
       channel.markAsRead().then(async () => {
-        await queryClient.invalidateQueries(['Counters'])
+        const conversation = store
+          .getState()
+          .matches.conversations?.data.filter(
+            (conversation) => conversation.channel_url == channelUrl
+          )[0]
+        store.dispatch(
+          updateConversation({ ...conversation, unread_message_count: 0 })
+        )
+        await updateBadge(queryClient)
       })
     })
   }

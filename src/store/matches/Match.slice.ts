@@ -88,6 +88,17 @@ const MatchSlice = createSlice({
         }
       }
     },
+    updateConversation: (state, { payload }: PayloadAction<TConversation>) => {
+      state.conversations = {
+        ...state.conversations,
+        data: state.conversations?.data.map((item) => {
+          if (item.channel_url == payload.channel_url) {
+            return payload
+          }
+          return item
+        }),
+      }
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(
@@ -116,5 +127,6 @@ export const {
   setSendBirdConnection,
   removeConversation,
   updateConversations,
+  updateConversation,
 } = MatchSlice.actions
 export default MatchSlice.reducer
