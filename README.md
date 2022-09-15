@@ -4,6 +4,10 @@ Meet new Catholics on Gather! Whether you want to make new friends or date someo
 
 ## API Docs
 
+## iOS Xcode version:
+
+Xcode version: 12.5xx +. This may ask you to upgrade MacOS as well.
+
 API Documentation: https://gatherapp-staging.herokuapp.com/docs
 
 ## Styles Guide
