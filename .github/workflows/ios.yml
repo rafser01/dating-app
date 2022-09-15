@@ -44,7 +44,7 @@ jobs:
       - name: Update Pods
         run: |
           gem update cocoapods xcodeproj
-          xcode-select --switch /Applications/Xcode.app
+          sudo xcode-select --switch /Applications/Xcode.app
           cd ios && pod install && cd ..
       - run: brew tap wix/brew
       - run: brew install applesimutils
