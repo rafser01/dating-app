@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native'
+import { View } from 'react-native'
 import styled from 'styled-components'
 
 export const LikesProfileContainer = styled(View)`
@@ -12,13 +12,7 @@ export const LikesProfileBackContainer = styled(View)`
   justify-content: center;
 `
 
-export const LikesProfileDiscoverContainer = styled(View)`
-  margin-top: -10%;
-`
 export const DiscoverDislikeContainer = styled(View)`
   position: absolute;
   left: 5%;
 `
-export const styles = StyleSheet.create({
-  profileContainer: { paddingTop: '5%' },
-})
