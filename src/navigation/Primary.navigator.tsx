@@ -5,6 +5,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { Animated, Linking } from 'react-native'
 import * as Notifications from 'expo-notifications'
 import { useDispatch } from 'react-redux'
+import crashlytics from '@react-native-firebase/crashlytics'
 
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
@@ -205,8 +206,6 @@ export const PrimaryNavigator = () => {
   }, [showTab])
 
   useEffect(() => {
-    // TODO: ALI-> Why is this needed here when its already present in Discovery screen
-    // Rakin - In Discovery screen, it's conditional call. So only call once meet the condition.
     dispatch(getConversationsThunk())
     dispatch(getSubsCriptionProductThunk())
     if (
@@ -237,7 +236,13 @@ export const PrimaryNavigator = () => {
       }
       registerPN()
     }
+
+    setUserDataInCrashReport()
   }, [])
+
+  const setUserDataInCrashReport = async () => {
+    await crashlytics().setUserId(user.id)
+  }
 
   return (
     <Tab.Navigator
