@@ -134,3 +134,10 @@ V3.10.6: Android & iOS
 5. Fixed issues getting chat messages with pagination
 6. Fixed UI issues and UI polish throughout
 7. Added animation when liking from Likes You
+
+v3.11.0
+
+1. Improved performance by cleaning up API call pattern flow
+2. Various UI fixes
+3. Updated out of likes drop down for subscribed users
+4. Fixed bug with read messages
