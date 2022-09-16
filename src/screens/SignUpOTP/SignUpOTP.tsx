@@ -12,16 +12,14 @@ import { useMutation, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { AppEventsLogger } from 'react-native-fbsdk-next'
 import { createOTP, registerUserOrLogin } from '../../fetchers/auth'
-import { upsertUserPushToken } from '../../fetchers/users'
 import {
   TCreateOTPResponse,
   TRegisterUserOrLoginRequest,
   TRegisterUserOrLoginResponse,
 } from '../../fetchers/auth.types'
-import { TUser, TUserUpsertPushTokenRequest } from '../../fetchers/users.types'
+import { TUser } from '../../fetchers/users.types'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import Text from '../../components/Text'
-import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { palette, theme } from '../../theme'
 import ShieldIcon from '../../assets/icons/ShieldIcon.png'
@@ -53,11 +51,6 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     value: code,
     setValue: setCode,
   })
-  const { pushToken } = useAuthContext()
-
-  const { mutate: mutateUpsertUserPushToken } = useMutation(
-    (body: TUserUpsertPushTokenRequest) => upsertUserPushToken(body)
-  )
 
   const { mutate: mutateCreateOTP, isLoading: loadingCreateOTP } = useMutation(
     (phone: string) => createOTP(phone),
@@ -86,9 +79,6 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           })
 
           Amplitude.setUserIdAsync(phone)
-
-          if (pushToken)
-            await mutateUpsertUserPushToken({ expo_push_token: pushToken })
 
           if (response.profile_completed) {
             // TODO: Ali - What is the difference between having state profile_completed=true & pending_signup_step:SIGN_UP_WELCOME_SCREEN ?

@@ -12,12 +12,13 @@ import {
   NOTIFICATION_CHANNEL_NAME,
 } from '../constants'
 
-export const registerFCMToken = async () => {
+export const registerFCMToken = async (): Promise<string | undefined> => {
   const isVirtualDevice = await isEmulator()
   if (!isVirtualDevice) {
+    let token
     try {
       if (Platform.OS == 'ios') {
-        const token = await messaging().getAPNSToken()
+        token = await messaging().getAPNSToken()
 
         if (!token) {
           captureException(new Error('APNS token not available'), '', '')
@@ -25,13 +26,14 @@ export const registerFCMToken = async () => {
         }
         await sendbird.registerAPNSPushTokenForCurrentUser(token)
       } else {
-        const token = await messaging().getToken()
+        token = await messaging().getToken()
         if (!token) {
           captureException(new Error('FCM token not available'), '', '')
           return
         }
         await sendbird.registerGCMPushTokenForCurrentUser(token)
       }
+      return token
     } catch (error) {
       captureException(error as Error, '', '')
     }

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useQuery, useQueryClient } from 'react-query'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { Animated, Linking } from 'react-native'
@@ -24,8 +24,8 @@ import {
 } from '../store/matches'
 import store, { AppDispatch, RootState } from '../store'
 
-import { TCounters } from '../fetchers/users.types'
-import { getCounters } from '../fetchers/users'
+import { TCounters, TUserUpsertPushTokenRequest } from '../fetchers/users.types'
+import { getCounters, upsertUserPushToken } from '../fetchers/users'
 import { isIOS } from '../utils/helper'
 import { Color } from '../theme/color'
 import { theme } from '../theme'
@@ -37,9 +37,13 @@ import { registerForPushNotificationsAsync } from '../utils'
 import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useSendbirdContext } from '../contexts/senbird'
 import { getSubsCriptionProductThunk } from '../store/common'
-import { requestUserPermissionForFCMNotification } from '../utils/register-fcm-token'
+import {
+  registerFCMToken,
+  requestUserPermissionForFCMNotification,
+} from '../utils/register-fcm-token'
 import { testAutomationIds } from '../constants'
 import { sortMessageBy } from '../utils/format-messages'
+import { captureException } from '../utils/sentry'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -100,6 +104,15 @@ export const PrimaryNavigator = () => {
     (state: RootState) => state.matches
   )
   const { user } = useSelector((state: RootState) => state.auth)
+
+  const { mutate: mutateUpsertUserPushToken } = useMutation(
+    (body: TUserUpsertPushTokenRequest) => upsertUserPushToken(body),
+    {
+      onError: (error) => {
+        captureException(error as Error, '', '')
+      },
+    }
+  )
 
   useEffect(() => {
     if (!countersData) return
@@ -205,15 +218,24 @@ export const PrimaryNavigator = () => {
       const initializeExpoToken = async () => {
         const token = await registerForPushNotificationsAsync()
         if (token) setPushToken(token)
+        return token
       }
       const initializeFCMToken = async () => {
         await requestUserPermissionForFCMNotification()
+        return await registerFCMToken()
       }
 
       // Note: While we added permission two times from two packages, but permission will be asked one time
 
-      initializeExpoToken()
-      initializeFCMToken()
+      const registerPN = async () => {
+        const expoToken = await initializeExpoToken()
+        const fcmToken = await initializeFCMToken()
+        mutateUpsertUserPushToken({
+          expo_push_token: expoToken || '',
+          fcm_push_token: fcmToken || '',
+        })
+      }
+      registerPN()
     }
   }, [])
 

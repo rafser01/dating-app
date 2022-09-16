@@ -142,6 +142,7 @@ export type TUserPreference = {
 
 export type TUserUpsertPushTokenRequest = {
   expo_push_token: string
+  fcm_push_token: string
 }
 
 export type TPushNotificationNewMessageRequest = {
