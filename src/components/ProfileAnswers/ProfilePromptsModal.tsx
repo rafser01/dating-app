@@ -14,6 +14,7 @@ import {
 } from './ProfileAnswers.styled'
 import { translate } from '../../i18n'
 import { theme } from '../../theme'
+import { testAutomationIds } from '../../constants/testConfig'
 
 type Props = {
   visible: boolean
@@ -31,6 +32,7 @@ const ProfilePromptsModal = ({ visible, onClose, onSuccess }: Props) => {
     <Modal animationType="slide" transparent={false} visible={visible}>
       <SafeAreaView>
         <FlatList
+          testID={testAutomationIds.testProfilePromtModalFlatList}
           style={styles.container}
           stickyHeaderIndices={[0]}
           ListHeaderComponent={

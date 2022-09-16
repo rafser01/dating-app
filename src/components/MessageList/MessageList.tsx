@@ -41,7 +41,7 @@ import { TConversation } from '../../fetchers/conversations.types'
 import NotificationAlert from './components/NotificationAlert'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
-import { sendbird } from '../../../App'
+import { sendbird } from '../../../AppWrapper'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import {

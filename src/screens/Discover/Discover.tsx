@@ -70,6 +70,7 @@ import {
   getUserThunk,
   setNumberOfLikesSentIncrementThunk,
   setUser,
+  updateRefreshNotificationVisibility,
 } from '../../store/user'
 import { getConversationsThunk } from '../../store/matches'
 import { useSendbirdContext } from '../../contexts/senbird'
@@ -83,10 +84,7 @@ import {
   IS_OUT_OF_LIKES,
 } from '../../constants'
 import { HowToReachSurveyModal } from './components/DiscoverySurveyModal/SurveyModal'
-import {
-  IS_SURVEY_SUBMITTED,
-  KEY_NUMBER_OF_LIKES,
-} from './components/DiscoverySurveyModal/Survey.constant'
+import { KEY_NUMBER_OF_LIKES } from './components/DiscoverySurveyModal/Survey.constant'
 import { RefreshNotification } from './components/RefreshNotification'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
@@ -98,6 +96,7 @@ import { SENTRY_LOG } from '../../constants/sentryLog'
 import { translate } from '../../i18n'
 import { getUserRemainingLikes } from '../../fetchers/likes'
 import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
+import { NotifyMe } from './components/NotifyMe.prompt'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -123,12 +122,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const optionArray = ['Report', 'Cancel']
   const [actionSheetsData, setActionSheetsData] = useState(optionArray)
   const dispatch = useDispatch<AppDispatch>()
+
   const {
     isRefreshTokenLoading,
     user,
     numberOfLikesSent,
-    wasSurveySkipped,
     token,
+    shouldRefreshLikesPromptShow,
   } = useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
@@ -316,6 +316,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk())
+        dispatch(getUserThunk()) // should open survey modal or not based on updated user data
         await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
@@ -476,19 +477,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [])
 
   useEffect(() => {
-    surveyProcessing()
-  }, [numberOfLikesSent])
+    if (!user?.has_seen_survey) {
+      surveyProcessing()
+    }
+  }, [user?.has_seen_survey, numberOfLikesSent])
 
   const surveyProcessing = async () => {
-    const wasSurveySubmitted = await storage.getString(
-      IS_SURVEY_SUBMITTED(user?.mobile_number)
-    )
-    if (
-      numberOfLikesSent &&
-      numberOfLikesSent > 2 &&
-      wasSurveySubmitted != 'true' &&
-      !wasSurveySkipped
-    ) {
+    if (numberOfLikesSent && numberOfLikesSent > 2) {
       setTimeout(() => {
         setSurveyVisible(true)
       }, 3000)
@@ -516,6 +511,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }, 200)
     }
   }
+  useEffect(() => {
+    if (isOutOfLikes && !shouldRefreshLikesPromptShow) {
+      dispatch(updateRefreshNotificationVisibility(true))
+    }
+  }, [isOutOfLikes])
 
   const handleReportActions = (index: number) => {
     const report = reportReasonData?.data[index]
@@ -587,9 +587,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       colors={[white, gradientGray1, gradientGray2, gradientGray3]}
       locations={[0.2, 0.4, 0.5, 1]}>
       <MyStatusBar
-        height={isNotificationVisible() ? StatusBarManager.HEIGHT : 0}
+        height={
+          isNotificationVisible() && shouldRefreshLikesPromptShow
+            ? StatusBarManager.HEIGHT
+            : 0
+        }
         backgroundColor={
-          isNotificationVisible() === true ? Color.PURPLE : Color.WHITE
+          isNotificationVisible() === true && shouldRefreshLikesPromptShow
+            ? Color.PURPLE
+            : Color.WHITE
         }></MyStatusBar>
       <HowToReachSurveyModal
         setIsThankYou={setIsThankYou}
@@ -597,7 +603,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         isVisible={isSurveyVisible}
         isThankYou={isThankYou}
       />
-      {isNotificationVisible() === true ? (
+      {isNotificationVisible() === true && shouldRefreshLikesPromptShow ? (
         <RefreshNotification />
       ) : (
         <DiscoverHeader
@@ -616,6 +622,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             </DiscoverPreferenceContainer>
           }
         />
+      )}
+      {isNotificationVisible() == true && !shouldRefreshLikesPromptShow && (
+        <NotifyMe />
       )}
       {!subscription?.is_subscribed && isOutOfLikes && (
         <UpgradeModalContainer>

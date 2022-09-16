@@ -17,6 +17,7 @@ import XIcon from '../../assets/icons/x-icon.png'
 
 import ProfileAnswersModal from './ProfileAnswersModal'
 import { translate } from '../../i18n'
+import { testAutomationIds } from '../../constants'
 
 type Props = {
   onRemoveAnswer?: (answer: TProfileAnswersQuote) => void
@@ -61,7 +62,9 @@ const ProfileAnswer = ({
 
   return (
     <>
-      <Pressable onPress={showActionSheet}>
+      <Pressable
+        testID={testAutomationIds.testProfileAnswer}
+        onPress={showActionSheet}>
         <ProfileAnswersRow
           valid={
             !!answer.prompt && answer.prompt.text !== '' && answer.quote !== ''

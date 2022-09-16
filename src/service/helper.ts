@@ -1,9 +1,9 @@
-import { sendbird } from '../../App'
 import { getConversation, getConversations } from '../fetchers/conversations'
-import { navigationRef } from '../navigation'
+import { navigationRef } from '../navigation/utils/Linking.navigation'
 import store from '../store'
 import { setConversations } from '../store/matches'
 import { captureException } from '../utils/sentry'
+import { sendbird } from '../../AppWrapper'
 
 export const navigateToChatScreen = async (
   channelId: string | null,

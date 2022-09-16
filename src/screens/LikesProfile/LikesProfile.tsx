@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { Alert, Animated } from 'react-native'
+import { Alert, Animated, View } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { ActivityIndicator, IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -22,9 +22,7 @@ import DislikeIcon from '../../assets/icons/dislike.png'
 import {
   LikesProfileBackContainer,
   LikesProfileContainer,
-  LikesProfileDiscoverContainer,
   DiscoverDislikeContainer,
-  styles,
 } from './LikesProfile.styled'
 import { storage } from '../../utils/storage'
 import { IS_OUT_OF_LIKES } from '../../constants/storage'
@@ -196,7 +194,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
         </LikesProfileBackContainer>
         <ScrollView>
           {user && (
-            <LikesProfileDiscoverContainer style={styles.profileContainer}>
+            <View>
               <Animated.View
                 style={[
                   {
@@ -232,7 +230,7 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
                 secondValue={secondValue}
                 thirdValue={thirdValue}
               />
-            </LikesProfileDiscoverContainer>
+            </View>
           )}
         </ScrollView>
       </LikesProfileContainer>

@@ -89,6 +89,7 @@ export type TUser = {
   subscription?: UserSubscription
   images?: TUserImage[]
   metro?: Metro | null
+  has_seen_survey?: boolean
 }
 
 export interface Metro {
@@ -141,6 +142,7 @@ export type TUserPreference = {
 
 export type TUserUpsertPushTokenRequest = {
   expo_push_token: string
+  fcm_push_token: string
 }
 
 export type TPushNotificationNewMessageRequest = {

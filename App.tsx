@@ -20,9 +20,10 @@ import messaging, {
 
 import {
   canExit,
-  RootNavigator,
   setRootNavigation,
-} from './src/navigation/index'
+} from './src/navigation/utils/navigation-service'
+import { RootNavigator } from './src/navigation/Root.navigator'
+
 import { ThemeProvider, paperTheme } from './src/theme'
 import { AuthProvider } from './src/contexts/auth/auth.context'
 import { ActionSheetProvider } from '@expo/react-native-action-sheet'
@@ -32,22 +33,20 @@ import AppWrapper from './AppWrapper'
 import { SendbirdProvider } from './src/contexts/senbird'
 import { RouteProvider } from './src/contexts/route'
 import store, { persistor } from './src/store'
-import { queryClient, setup } from './src/utils'
-import { initializeSendbird } from './src/utils/initSendBird'
+import { setup } from './src/utils/setup'
+import { queryClient } from './src/utils/query-client'
 import { BACKGROUND_NOTIFICATION_TASK } from './src/constants'
 import useNotificationBadge from './src/hooks/use-notification-badge'
 import { getConversationsThunk } from './src/store/matches'
 import { showMessage } from './src/utils/register-fcm-token'
 
 setup()
-export const sendbird = initializeSendbird()
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
   PRIMARY_NAVIGATOR: undefined
 }
 
 const App = () => {
-  const [initialNavigationState] = useState()
   const navigationRef = useRef<NavigationContainerRef<RootParamList>>(null)
   const { updateBadge } = useNotificationBadge()
   const appState = useRef(AppState.currentState)
@@ -144,10 +143,7 @@ const App = () => {
                     <AppWrapper>
                       <ThemeProvider>
                         <PaperProvider theme={paperTheme}>
-                          <RootNavigator
-                            ref={navigationRef}
-                            initialState={initialNavigationState}
-                          />
+                          <RootNavigator />
                           <StatusBar style="auto" />
                         </PaperProvider>
                       </ThemeProvider>

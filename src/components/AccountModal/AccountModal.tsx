@@ -59,7 +59,7 @@ import {
 import { translate } from '../../i18n'
 import { getSubscriptionPackages } from '../../screens/Settings/SubscriptionModal/Subscription.api'
 import { captureException } from '../../utils/sentry'
-import { sendbird } from '../../../App'
+import { sendbird } from '../../../AppWrapper'
 
 const AccountModal = ({
   visible,

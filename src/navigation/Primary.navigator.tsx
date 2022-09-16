@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import { useQuery, useQueryClient } from 'react-query'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { Animated, Linking } from 'react-native'
 import * as Notifications from 'expo-notifications'
 import { useDispatch } from 'react-redux'
+import crashlytics from '@react-native-firebase/crashlytics'
 
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
@@ -24,12 +25,12 @@ import {
 } from '../store/matches'
 import store, { AppDispatch, RootState } from '../store'
 
-import { TCounters } from '../fetchers/users.types'
-import { getCounters } from '../fetchers/users'
+import { TCounters, TUserUpsertPushTokenRequest } from '../fetchers/users.types'
+import { getCounters, upsertUserPushToken } from '../fetchers/users'
 import { isIOS } from '../utils/helper'
 import { Color } from '../theme/color'
 import { theme } from '../theme'
-import { sendbird } from '../../App'
+import { sendbird } from '../../AppWrapper'
 import useNotificationBadge from '../hooks/use-notification-badge'
 import { useSelector } from 'react-redux'
 import { useAuthContext } from '../contexts/auth'
@@ -37,9 +38,13 @@ import { registerForPushNotificationsAsync } from '../utils'
 import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useSendbirdContext } from '../contexts/senbird'
 import { getSubsCriptionProductThunk } from '../store/common'
-import { requestUserPermissionForFCMNotification } from '../utils/register-fcm-token'
+import {
+  registerFCMToken,
+  requestUserPermissionForFCMNotification,
+} from '../utils/register-fcm-token'
 import { testAutomationIds } from '../constants'
 import { sortMessageBy } from '../utils/format-messages'
+import { captureException } from '../utils/sentry'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -100,6 +105,15 @@ export const PrimaryNavigator = () => {
     (state: RootState) => state.matches
   )
   const { user } = useSelector((state: RootState) => state.auth)
+
+  const { mutate: mutateUpsertUserPushToken } = useMutation(
+    (body: TUserUpsertPushTokenRequest) => upsertUserPushToken(body),
+    {
+      onError: (error) => {
+        captureException(error as Error, '', '')
+      },
+    }
+  )
 
   useEffect(() => {
     if (!countersData) return
@@ -192,8 +206,6 @@ export const PrimaryNavigator = () => {
   }, [showTab])
 
   useEffect(() => {
-    // TODO: ALI-> Why is this needed here when its already present in Discovery screen
-    // Rakin - In Discovery screen, it's conditional call. So only call once meet the condition.
     dispatch(getConversationsThunk())
     dispatch(getSubsCriptionProductThunk())
     if (
@@ -205,17 +217,32 @@ export const PrimaryNavigator = () => {
       const initializeExpoToken = async () => {
         const token = await registerForPushNotificationsAsync()
         if (token) setPushToken(token)
+        return token
       }
       const initializeFCMToken = async () => {
         await requestUserPermissionForFCMNotification()
+        return await registerFCMToken()
       }
 
       // Note: While we added permission two times from two packages, but permission will be asked one time
 
-      initializeExpoToken()
-      initializeFCMToken()
+      const registerPN = async () => {
+        const expoToken = await initializeExpoToken()
+        const fcmToken = await initializeFCMToken()
+        mutateUpsertUserPushToken({
+          expo_push_token: expoToken || '',
+          fcm_push_token: fcmToken || '',
+        })
+      }
+      registerPN()
     }
+
+    setUserDataInCrashReport()
   }, [])
+
+  const setUserDataInCrashReport = async () => {
+    await crashlytics().setUserId(user.id)
+  }
 
   return (
     <Tab.Navigator

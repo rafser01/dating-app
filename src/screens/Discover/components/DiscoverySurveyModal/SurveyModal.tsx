@@ -14,19 +14,18 @@ import {
 import { FlatList } from 'react-native-gesture-handler'
 import { SurveyCheckbox } from '../../../../types/survey-checkbox'
 import { SurveyElement } from './components/SurveyElement'
-import {
-  HOW_TO_REACH_SURVEY_LIST,
-  IS_SURVEY_SUBMITTED,
-} from './Survey.constant'
+import { HOW_TO_REACH_SURVEY_LIST } from './Survey.constant'
 import { Color } from '../../../../theme/color'
 import { Text } from '../../../../components'
-import { storage } from '../../../../utils/storage'
-import { useSelector } from 'react-redux'
-import { AppDispatch, RootState } from '../../../../store'
+import { AppDispatch } from '../../../../store'
 import { useDispatch } from 'react-redux'
-import { setSurveySkip } from '../../../../store/user'
+import { getUserThunk } from '../../../../store/user'
 import { AMPLITUDE_HOW_DID_YOU_HEAR_SURVEY } from '../../../../constants/amplitude'
 import { translate } from '../../../../i18n'
+import { useMutation } from 'react-query'
+import { updateUserProfile } from '../../../../fetchers/users'
+import { TUserUpdateRequest } from '../../../../fetchers/users.types'
+import { captureException } from '../../../../utils/sentry'
 
 export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
   isVisible,
@@ -36,8 +35,22 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
 }) => {
   const [surveyList, setSurveyList] = useState(HOW_TO_REACH_SURVEY_LIST)
   const [otherValue, setOtherValue] = useState<string | null>(null)
-  const { user } = useSelector((state: RootState) => state.auth)
   const dispatch = useDispatch<AppDispatch>()
+
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: async () => {
+        dispatch(getUserThunk()) // update user in redux store;
+        setTimeout(() => {
+          setSurveyVisible(false)
+        }, 3500)
+      },
+      onError: (error) => {
+        captureException(error as Error, '', '')
+      },
+    }
+  )
 
   const handleCheck = (checkbox: SurveyCheckbox) => {
     const list = [...surveyList]
@@ -54,9 +67,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
   const onSubmitHandler = async () => {
     setIsThankYou(true)
     await logAmplitude(surveyList.filter((item) => item.checked)[0].title)
-    setTimeout(() => {
-      setSurveyVisible(false)
-    }, 3500)
+    mutateUpdateUserProfile({ has_seen_survey: true })
   }
   const getValue = (title: string) => {
     switch (title) {
@@ -81,13 +92,12 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
     await logEventWithPropertiesAsync(AMPLITUDE_HOW_DID_YOU_HEAR_SURVEY, {
       media: getValue(value),
     })
-    await storage.setString(IS_SURVEY_SUBMITTED(user?.mobile_number), 'true')
   }
 
   const onSkipHandler = async () => {
-    dispatch(setSurveySkip(true))
-    setSurveyVisible(false)
     await logAmplitude('skip')
+    mutateUpdateUserProfile({ has_seen_survey: true })
+    setSurveyVisible(false)
   }
 
   const isDisabled = () => {

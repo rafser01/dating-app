@@ -33,7 +33,5 @@ export const HOW_TO_REACH_SURVEY_LIST = [
 
 export const KEY_NUMBER_OF_LIKES = (phoneNumber: string) =>
   `${phoneNumber}_NUMBER_OF_LIKES_SENT`
-export const IS_SURVEY_SUBMITTED = (phoneNumber: string) =>
-  `${phoneNumber}_IS_SURVEY_SUBMITTED`
 export const IS_SURVEY_SKIPPED = (phoneNumber: string) =>
   `${phoneNumber}_IS_SURVEY_SKIPPED`

@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
-import { RootState } from '..'
+import { RootState } from '../index'
 import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import { KEY_NUMBER_OF_LIKES } from '../../screens/Discover/components/DiscoverySurveyModal/Survey.constant'
@@ -13,9 +13,9 @@ const initialState = {
   isRefreshTokenLoading: false as boolean,
   isUserFetchLoading: false as boolean,
   numberOfLikesSent: 0 as number,
-  wasSurveySkipped: false as boolean,
   refreshTokenTry: 0 as number,
   isForceSignIn: false as boolean,
+  shouldRefreshLikesPromptShow: false,
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -56,9 +56,6 @@ const UserSlice = createSlice({
     setRefreshLoading: (state, { payload }: PayloadAction<boolean>) => {
       state.isRefreshTokenLoading = payload
     },
-    setSurveySkip: (state, { payload }: PayloadAction<boolean>) => {
-      state.wasSurveySkipped = payload
-    },
     setReFreshTokenTry: (state) => {
       state.refreshTokenTry = state.refreshTokenTry + 1
     },
@@ -75,9 +72,14 @@ const UserSlice = createSlice({
       state.isRefreshTokenLoading = false
       state.isUserFetchLoading = false
       state.numberOfLikesSent = 0
-      state.wasSurveySkipped = false
       state.refreshTokenTry = 0
       state.isForceSignIn = false
+    },
+    updateRefreshNotificationVisibility: (
+      state,
+      { payload }: PayloadAction<boolean>
+    ) => {
+      state.shouldRefreshLikesPromptShow = payload
     },
   },
   name: 'authSlice',
@@ -113,9 +115,9 @@ export const {
   setRefreshToken,
   setUser,
   setRefreshLoading,
-  setSurveySkip,
   setReFreshTokenTry,
   setForceSignin,
   onLogout,
+  updateRefreshNotificationVisibility,
 } = UserSlice.actions
 export default UserSlice.reducer
