@@ -10,10 +10,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import branch from 'react-native-branch'
 import Config from 'react-native-config'
 import { captureException } from './src/utils/sentry'
+import { initializeSendbird } from './src/utils/initSendBird'
 
 type Props = {
   children: ReactNode
 }
+export const sendbird = initializeSendbird()
 
 const AppWrapper = ({ children }: Props) => {
   const { top } = useSafeAreaInsets()

@@ -19,7 +19,7 @@ PODS:
     - ExpoModulesCore
   - EXDevice (4.2.0):
     - ExpoModulesCore
-  - EXErrorRecovery (3.2.0):
+  - EXErrorRecovery (3.1.0):
     - ExpoModulesCore
   - EXFileSystem (14.0.0):
     - ExpoModulesCore
@@ -34,19 +34,19 @@ PODS:
     - EXJSONUtils
   - EXNotifications (0.15.2):
     - ExpoModulesCore
-  - Expo (46.0.10):
+  - Expo (45.0.0):
     - ExpoModulesCore
   - ExpoAdapterFBSDKNext (10.0.0):
     - ExpoModulesCore
     - FBSDKCoreKit
     - React-Core
-  - ExpoKeepAwake (10.2.0):
+  - ExpoKeepAwake (10.1.1):
     - ExpoModulesCore
   - ExpoLinearGradient (11.4.0):
     - ExpoModulesCore
   - ExpoLocalization (13.0.0):
     - ExpoModulesCore
-  - ExpoModulesCore (0.11.5):
+  - ExpoModulesCore (0.9.1):
     - React-Core
     - ReactCommon/turbomodule/core
   - EXSplashScreen (0.15.1):
@@ -580,7 +580,7 @@ DEPENDENCIES:
   - EXLocation (from `../node_modules/expo-location/ios`)
   - EXManifests (from `../node_modules/expo-manifests/ios`)
   - EXNotifications (from `../node_modules/expo-notifications/ios`)
-  - Expo (from `../node_modules/expo`)
+  - Expo (from `../node_modules/expo/ios`)
   - ExpoAdapterFBSDKNext (from `../node_modules/react-native-fbsdk-next/ios`)
   - ExpoKeepAwake (from `../node_modules/expo-keep-awake/ios`)
   - ExpoLinearGradient (from `../node_modules/expo-linear-gradient/ios`)
@@ -717,7 +717,7 @@ EXTERNAL SOURCES:
   EXNotifications:
     :path: "../node_modules/expo-notifications/ios"
   Expo:
-    :path: "../node_modules/expo"
+    :path: "../node_modules/expo/ios"
   ExpoAdapterFBSDKNext:
     :path: "../node_modules/react-native-fbsdk-next/ios"
   ExpoKeepAwake:
@@ -868,7 +868,7 @@ SPEC CHECKSUMS:
   EXBlur: f594bc6b57fc241e906a29e00fb8e54b20c374a8
   EXConstants: fdbe52259365b6a6faaa5e99a3b82cfa6bc2eb61
   EXDevice: 0115b360059ccd32c1701744e374e3259ffbdd3c
-  EXErrorRecovery: 74d71ee59f6814315457b09d68e86aa95cc7d05d
+  EXErrorRecovery: 3ce46e5d42e53c0371ff048a7f0cbc959968ef4a
   EXFileSystem: 2aa2d9289f84bca9532b9ccbd81504fa31eb1ded
   EXFont: 04235cc22e6fef86028feb67db452978dc6f240f
   EXInAppPurchases: 09c6d7114577590c9d010bf6e8cdaca3e7bae261
@@ -876,12 +876,12 @@ SPEC CHECKSUMS:
   EXLocation: f9811c5a78e07894429e7e0620b30f2395564fc0
   EXManifests: 0c6134b7b6f3236a93a778c3f44ba1cfb3f9fa3d
   EXNotifications: ea9fc56d27d1fee229489c5d8f452c7f367c237e
-  Expo: fcdb32274e2ca9c7638d3b21b30fb665c6869219
+  Expo: c9946016d7453c44b71ed0c8282089b22aefd3ad
   ExpoAdapterFBSDKNext: 35ac6dcd18b23ad7c6703de8c846c7bd6006a151
-  ExpoKeepAwake: 0e8f18142e71bbf2c7f6aa66ebed249ba1420320
+  ExpoKeepAwake: c0c494b442ecd8122974c13b93ccfb57bd408e88
   ExpoLinearGradient: 1a3af07c6dab3c612967a294836df9ae717431df
   ExpoLocalization: 8f619bb6eec64575cd5220bfabbd7b4e2d6f33f8
-  ExpoModulesCore: 5a973701f4400d70254bc836305228731c829010
+  ExpoModulesCore: 5597629698cc026bd3dff1ef182fe2cc67c31084
   EXSplashScreen: 34f460788db8d682883871708dddbfac72095bb7
   EXStructuredHeaders: 5d86829469399370a9fc7cb1e4391b09de87681d
   EXTaskManager: 80829d015808bbac6a292f9a3b7adf801c72cce6

@@ -5,7 +5,7 @@ import { Platform } from 'react-native'
 import notifee, { AndroidImportance } from '@notifee/react-native'
 import { isEmulator } from 'react-native-device-info'
 
-import { sendbird } from '../../App'
+import { sendbird } from '../../AppWrapper'
 import { captureException } from './sentry'
 import {
   NOTIFICATION_CHANNEL_ID_ANDROID,

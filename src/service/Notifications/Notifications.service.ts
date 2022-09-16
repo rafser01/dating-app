@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications'
 import { getConversationsThunk } from '../../store/matches'
 import { QueryClient } from 'react-query'
-import { navigationRef } from '../../navigation'
+import { navigationRef } from '../../navigation/utils/Linking.navigation'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { navigateToChatScreen } from '../helper'

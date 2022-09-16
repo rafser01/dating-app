@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
-import { RootState } from '..'
+import { RootState } from '../index'
 import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import { KEY_NUMBER_OF_LIKES } from '../../screens/Discover/components/DiscoverySurveyModal/Survey.constant'

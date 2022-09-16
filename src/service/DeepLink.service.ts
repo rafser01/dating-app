@@ -1,6 +1,6 @@
 import { Linking } from 'react-native'
-import { navigationRef } from '../navigation'
 import { navigateToChatScreen } from './helper'
+import { navigationRef } from '../navigation/utils/Linking.navigation'
 
 export type TDeelLinkHandler = {
   initSendBird: () => void
