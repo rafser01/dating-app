@@ -1,13 +1,13 @@
 import { Platform } from 'react-native'
-import app from '../../app.json'
+import DeviceInfo from 'react-native-device-info'
 
 export const getVersion = () => {
-  let version = app.expo.version
-
+  const nativeVersion = DeviceInfo.getVersion()
+  let version = nativeVersion
   if (Platform.OS === 'ios') {
     return version
   } else if (Platform.OS === 'android') {
-    version += ` (${app.expo.android.versionCode})`
+    version += ` (${DeviceInfo.getBuildNumber()})`
   }
   return version
 }
