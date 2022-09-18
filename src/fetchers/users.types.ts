@@ -90,6 +90,7 @@ export type TUser = {
   images?: TUserImage[]
   metro?: Metro | null
   has_seen_survey?: boolean
+  referral_link?: string
 }
 
 export interface Metro {
