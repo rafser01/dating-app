@@ -62,14 +62,22 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
       )
     }
   }
-
+  const matchedUserAvatar = conversationUser?.images?.filter(
+    (item) => !item.deleted && item.visible
+  )[0]?.url
+  const avatarMe = user?.images?.filter(
+    (item) => !item.deleted && item.visible
+  )[0]?.url
   return (
     <ItsAMatchContainer>
       <ItsAMatchTitle>{translate('itsAMatch.youMatched')}</ItsAMatchTitle>
       <ItsAMatchOverlappingImageContent>
         {user?.avatar_url && conversationUser.avatar_url && (
           <OverlappingImages
-            sources={[user?.avatar_url, conversationUser.avatar_url]}
+            sources={[
+              avatarMe || user?.avatar_url,
+              matchedUserAvatar || conversationUser?.avatar_url,
+            ]}
             size={120}
           />
         )}
