@@ -45,7 +45,7 @@ import { getUserThunk } from '../../../store/user'
 import useSubscription from '../../../hooks/use-subscription'
 import { useSelector } from 'react-redux'
 import { updateReceipt } from './Subscription.api'
-import { FlatList } from 'react-native-gesture-handler'
+import { FlatList, ScrollView } from 'react-native-gesture-handler'
 import { Url } from '../../../constants'
 import { AMPLITUDE_SUBSCRIPTION } from '../../../constants/amplitude'
 import { SENTRY_LOG } from '../../../constants/sentryLog'
@@ -175,7 +175,6 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
   return (
     <Modal
       style={styles.modal}
-      onBackdropPress={close}
       isVisible={isSubscriptionVisible}
       animationIn={'slideInUp'}
       animationOut={'slideOutDown'}>
@@ -187,154 +186,156 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
             setTermsOfServiceVisible(false)
           }}
         />
-        {/** Section  carousel **/}
-        <CarouselContainer>
-          <CarouselHeader>
-            <CarouselCloseView>
-              <IconButton
-                onPress={() => {
-                  if (isLoading) return
-                  close()
-                }}
-                color="white"
-                icon={'close'}
-                size={30}
-              />
-            </CarouselCloseView>
-            <ModalheaderText>
-              {translate('settings.upgradeToPremium')}
-            </ModalheaderText>
-            <CarouselCloseView></CarouselCloseView>
-          </CarouselHeader>
-
-          <HorizontalSliderGroup>
-            <FlatList
-              onScroll={(e) => {
-                setContentOffset(e?.nativeEvent?.contentOffset)
-              }}
-              ref={list}
-              width={SCREEN_WIDTH}
-              height={SCREEN_HEIGHT * 0.22}
-              data={SUBSCRIPTION_CAROUSEL_DATA}
-              horizontal={true}
-              scrollEnabled={true}
-              scrollEventThrottle={16}
-              onTouchStart={() => {
-                clearCarouselTimer()
-              }}
-              onTouchEnd={() => {
-                if (contentOffset) {
-                  const index = Math.round(
-                    contentOffset?.x / list.current?.props?.width
-                  )
-                  _goToNextPage(index)
-                }
-              }}
-              renderItem={({ item, index }) => {
-                return (
-                  <CarouselItem key={index}>
-                    <CarouselItemGroup>
-                      <CarouselImage source={item.icon} />
-                    </CarouselItemGroup>
-                    <CarouselItemGroup>
-                      <CarouselItemDescription>
-                        {item.description}
-                      </CarouselItemDescription>
-                    </CarouselItemGroup>
-                  </CarouselItem>
-                )
-              }}
-            />
-          </HorizontalSliderGroup>
-        </CarouselContainer>
-        {/** packages */}
-        <PackagesContainer>
-          <PointerContainer>
-            {areProductsLoading && (
-              <ActivityIndicator size={'large'} color="#842BD7" />
-            )}
-            {[0, 1, 2].map((item, index) => {
-              return (
-                <TouchableOpacity
-                  style={
-                    carouselIndex == index
-                      ? styles.selectedPointerStyle
-                      : styles.pointerStyle
-                  }
+        <ScrollView>
+          {/** Section  carousel **/}
+          <CarouselContainer>
+            <CarouselHeader>
+              <CarouselCloseView>
+                <IconButton
                   onPress={() => {
-                    clearCarouselTimer()
-                    _goToNextPage(index)
+                    if (isLoading) return
+                    close()
                   }}
-                  key={index}
+                  color="white"
+                  icon={'close'}
+                  size={30}
                 />
-              )
-            })}
-          </PointerContainer>
-          <PackageItemContainer>
-            {_.chunk(packages, 2).map((rowArray, index) => {
-              {
-                /** package row */
-              }
-              return (
-                <View key={index} style={styles.subscriptionRow}>
-                  {rowArray.map((item) => {
-                    i++
-                    return (
-                      <Package
-                        key={i}
-                        item={item}
-                        index={i - 1}
-                        selected={selectedProductIndex}
-                        setSelected={setSelectedProductIndex}
-                      />
+              </CarouselCloseView>
+              <ModalheaderText>
+                {translate('settings.upgradeToPremium')}
+              </ModalheaderText>
+              <CarouselCloseView></CarouselCloseView>
+            </CarouselHeader>
+
+            <HorizontalSliderGroup>
+              <FlatList
+                onScroll={(e) => {
+                  setContentOffset(e?.nativeEvent?.contentOffset)
+                }}
+                ref={list}
+                width={SCREEN_WIDTH}
+                height={SCREEN_HEIGHT * 0.22}
+                data={SUBSCRIPTION_CAROUSEL_DATA}
+                horizontal={true}
+                scrollEnabled={true}
+                scrollEventThrottle={16}
+                onTouchStart={() => {
+                  clearCarouselTimer()
+                }}
+                onTouchEnd={() => {
+                  if (contentOffset) {
+                    const index = Math.round(
+                      contentOffset?.x / list.current?.props?.width
                     )
-                  })}
-                </View>
-              )
-            })}
-          </PackageItemContainer>
-          <TermsGroup>
-            <PressableText>
-              <TermsText>{translate('settings.recurringBilling')}</TermsText>
-              <TermsText>
-                {`By tapping the Continue, your payment will be charged to your ${
-                  Platform.OS == 'android' ? 'Google Play' : 'App Store'
-                } account, and your subscription will automatically renew for the same package length at the same price until you cancel in settings in the ${
-                  Platform.OS == 'android' ? 'Google Play store' : 'App Store'
-                }. By tapping continue, you agree to our`}
-                <TermsText
-                  onPress={() => setTermsOfServiceVisible(true)}
-                  // eslint-disable-next-line react-native/no-inline-styles
-                  style={{ textDecorationLine: 'underline' }}>
-                  {' '}
-                  {translate('settings.terms')}
-                </TermsText>
-              </TermsText>
-            </PressableText>
-          </TermsGroup>
-          <PressableContinue
-            onPress={() => {
-              if (packages) {
-                if (timer && timer == -1) {
-                  timer = 0
+                    _goToNextPage(index)
+                  }
+                }}
+                renderItem={({ item, index }) => {
+                  return (
+                    <CarouselItem key={index}>
+                      <CarouselItemGroup>
+                        <CarouselImage source={item.icon} />
+                      </CarouselItemGroup>
+                      <CarouselItemGroup>
+                        <CarouselItemDescription>
+                          {item.description}
+                        </CarouselItemDescription>
+                      </CarouselItemGroup>
+                    </CarouselItem>
+                  )
+                }}
+              />
+            </HorizontalSliderGroup>
+          </CarouselContainer>
+          {/** packages */}
+          <PackagesContainer>
+            <PointerContainer>
+              {areProductsLoading && (
+                <ActivityIndicator size={'large'} color="#842BD7" />
+              )}
+              {[0, 1, 2].map((item, index) => {
+                return (
+                  <TouchableOpacity
+                    style={
+                      carouselIndex == index
+                        ? styles.selectedPointerStyle
+                        : styles.pointerStyle
+                    }
+                    onPress={() => {
+                      clearCarouselTimer()
+                      _goToNextPage(index)
+                    }}
+                    key={index}
+                  />
+                )
+              })}
+            </PointerContainer>
+            <PackageItemContainer>
+              {_.chunk(packages, 2).map((rowArray, index) => {
+                {
+                  /** package row */
                 }
-                requestPurchase(packages[selectedProductIndex].product_id)
-              } else {
-                Alert.alert(translate('settings.noPackagesAvailable'))
-              }
-            }}
-            disabled={
-              isLoading ? true : selectedProductIndex == -1 ? true : false
-            }>
-            {isLoading ? (
-              <Loader color="white" size={24} />
-            ) : (
-              <Text color="white" font="nats" weight="600" size={22}>
-                {translate('common.continue')}
-              </Text>
-            )}
-          </PressableContinue>
-        </PackagesContainer>
+                return (
+                  <View key={index} style={styles.subscriptionRow}>
+                    {rowArray.map((item) => {
+                      i++
+                      return (
+                        <Package
+                          key={i}
+                          item={item}
+                          index={i - 1}
+                          selected={selectedProductIndex}
+                          setSelected={setSelectedProductIndex}
+                        />
+                      )
+                    })}
+                  </View>
+                )
+              })}
+            </PackageItemContainer>
+            <TermsGroup>
+              <PressableText>
+                <TermsText>{translate('settings.recurringBilling')}</TermsText>
+                <TermsText>
+                  {`By tapping the Continue, your payment will be charged to your ${
+                    Platform.OS == 'android' ? 'Google Play' : 'App Store'
+                  } account, and your subscription will automatically renew for the same package length at the same price until you cancel in settings in the ${
+                    Platform.OS == 'android' ? 'Google Play store' : 'App Store'
+                  }. By tapping continue, you agree to our`}
+                  <TermsText
+                    onPress={() => setTermsOfServiceVisible(true)}
+                    // eslint-disable-next-line react-native/no-inline-styles
+                    style={{ textDecorationLine: 'underline' }}>
+                    {' '}
+                    {translate('settings.terms')}
+                  </TermsText>
+                </TermsText>
+              </PressableText>
+            </TermsGroup>
+            <PressableContinue
+              onPress={() => {
+                if (packages) {
+                  if (timer && timer == -1) {
+                    timer = 0
+                  }
+                  requestPurchase(packages[selectedProductIndex].product_id)
+                } else {
+                  Alert.alert(translate('settings.noPackagesAvailable'))
+                }
+              }}
+              disabled={
+                isLoading ? true : selectedProductIndex == -1 ? true : false
+              }>
+              {isLoading ? (
+                <Loader color="white" size={24} />
+              ) : (
+                <Text color="white" font="nats" weight="600" size={22}>
+                  {translate('common.continue')}
+                </Text>
+              )}
+            </PressableContinue>
+          </PackagesContainer>
+        </ScrollView>
       </View>
     </Modal>
   )
