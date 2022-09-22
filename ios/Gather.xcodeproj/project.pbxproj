@@ -513,7 +513,7 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
-				PRODUCT_BUNDLE_IDENTIFIER = com.bauhauslabs.koin;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bauhauslabs.koin.staging;
 				PRODUCT_NAME = Gather;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -544,7 +544,7 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE -D EXPO_CONFIGURATION_DEBUG";
-				PRODUCT_BUNDLE_IDENTIFIER = com.bauhauslabs.koin;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bauhauslabs.koin.staging;
 				PRODUCT_NAME = Gather;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
@@ -828,7 +828,7 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE -D EXPO_CONFIGURATION_DEBUG";
-				PRODUCT_BUNDLE_IDENTIFIER = com.bauhauslabs.koin.staging;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bauhauslabs.koin;
 				PRODUCT_NAME = "Gather - Staging";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
