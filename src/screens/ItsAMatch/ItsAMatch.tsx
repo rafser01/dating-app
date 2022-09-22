@@ -18,6 +18,7 @@ import { RootState } from '../../store'
 import Loader from '../../components/Loader'
 import { Alert } from 'react-native'
 import { translate } from '../../i18n'
+import { getImageUrl } from '../../utils/media'
 
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { conversationUser, channelUrl, from } = route.params
@@ -64,10 +65,8 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   }
   const matchedUserAvatar = conversationUser?.images?.filter(
     (item) => !item.deleted && item.visible
-  )[0]?.url
-  const avatarMe = user?.images?.filter(
-    (item) => !item.deleted && item.visible
-  )[0]?.url
+  )
+  const avatarMe = user?.images?.filter((item) => !item.deleted && item.visible)
   return (
     <ItsAMatchContainer>
       <ItsAMatchTitle>{translate('itsAMatch.youMatched')}</ItsAMatchTitle>
@@ -75,8 +74,11 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
         {user?.avatar_url && conversationUser.avatar_url && (
           <OverlappingImages
             sources={[
-              avatarMe || user?.avatar_url,
-              matchedUserAvatar || conversationUser?.avatar_url,
+              (avatarMe && getImageUrl(avatarMe[0], { isCircle: true })) ||
+                user?.avatar_url,
+              (matchedUserAvatar &&
+                getImageUrl(matchedUserAvatar[0], { isCircle: true })) ||
+                conversationUser?.avatar_url,
             ]}
             size={120}
           />
