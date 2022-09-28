@@ -25,8 +25,6 @@ PODS:
     - ExpoModulesCore
   - EXFont (10.1.0):
     - ExpoModulesCore
-  - EXInAppPurchases (13.1.0):
-    - ExpoModulesCore
   - EXJSONUtils (0.3.0)
   - EXLocation (14.2.2):
     - ExpoModulesCore
@@ -34,7 +32,7 @@ PODS:
     - EXJSONUtils
   - EXNotifications (0.15.4):
     - ExpoModulesCore
-  - Expo (45.0.0):
+  - Expo (45.0.5):
     - ExpoModulesCore
   - ExpoAdapterFBSDKNext (10.1.0):
     - ExpoModulesCore
@@ -46,7 +44,7 @@ PODS:
     - ExpoModulesCore
   - ExpoLocalization (13.0.0):
     - ExpoModulesCore
-  - ExpoModulesCore (0.9.1):
+  - ExpoModulesCore (0.9.2):
     - React-Core
     - ReactCommon/turbomodule/core
   - EXSplashScreen (0.15.1):
@@ -56,7 +54,7 @@ PODS:
   - EXTaskManager (10.2.1):
     - ExpoModulesCore
     - UMAppLoader
-  - EXUpdates (0.14.5):
+  - EXUpdates (0.14.6):
     - ASN1Decoder (~> 1.8)
     - EASClient
     - EXManifests
@@ -405,15 +403,15 @@ PODS:
     - React-Core
   - react-native-image-resizer (1.4.5):
     - React-Core
-  - react-native-netinfo (9.3.1):
+  - react-native-netinfo (9.3.2):
     - React-Core
   - react-native-pager-view (5.4.15):
     - React-Core
-  - react-native-safe-area-context (4.3.1):
+  - react-native-safe-area-context (4.3.4):
     - RCT-Folly
     - RCTRequired
     - RCTTypeSafety
-    - React
+    - React-Core
     - ReactCommon/turbomodule/core
   - react-native-slider (4.2.1):
     - React-Core
@@ -513,7 +511,7 @@ PODS:
     - RNFBApp
   - RNGestureHandler (2.2.1):
     - React-Core
-  - RNIap (8.6.7):
+  - RNIap (8.0.10):
     - React-Core
   - RNImageCropPicker (0.38.0):
     - React-Core
@@ -592,7 +590,6 @@ DEPENDENCIES:
   - EXErrorRecovery (from `../node_modules/expo-error-recovery/ios`)
   - EXFileSystem (from `../node_modules/expo-file-system/ios`)
   - EXFont (from `../node_modules/expo-font/ios`)
-  - EXInAppPurchases (from `../node_modules/expo-in-app-purchases/ios`)
   - EXJSONUtils (from `../node_modules/expo-json-utils/ios`)
   - EXLocation (from `../node_modules/expo-location/ios`)
   - EXManifests (from `../node_modules/expo-manifests/ios`)
@@ -726,8 +723,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-file-system/ios"
   EXFont:
     :path: "../node_modules/expo-font/ios"
-  EXInAppPurchases:
-    :path: "../node_modules/expo-in-app-purchases/ios"
   EXJSONUtils:
     :path: "../node_modules/expo-json-utils/ios"
   EXLocation:
@@ -895,21 +890,20 @@ SPEC CHECKSUMS:
   EXErrorRecovery: 3ce46e5d42e53c0371ff048a7f0cbc959968ef4a
   EXFileSystem: 2aa2d9289f84bca9532b9ccbd81504fa31eb1ded
   EXFont: 04235cc22e6fef86028feb67db452978dc6f240f
-  EXInAppPurchases: 4eacf3e5acf1f160ca0f99310f08124620314121
   EXJSONUtils: 2a74b8f40f1523cc3f92af99c91aa78201737a77
   EXLocation: f9811c5a78e07894429e7e0620b30f2395564fc0
   EXManifests: b38dc61303f5eede990b4c8ecbfac32f82160e65
   EXNotifications: 297bb555bbd26fd7aa8ff3bf7e724d4d65f7e895
-  Expo: c9946016d7453c44b71ed0c8282089b22aefd3ad
+  Expo: b9fff0a1eac0f424fc68ea49b4347fb308e52e17
   ExpoAdapterFBSDKNext: c1a7c66d65b9ce9fa17438eec523a5ec2444ff5d
   ExpoKeepAwake: c0c494b442ecd8122974c13b93ccfb57bd408e88
   ExpoLinearGradient: 1a3af07c6dab3c612967a294836df9ae717431df
   ExpoLocalization: 8f619bb6eec64575cd5220bfabbd7b4e2d6f33f8
-  ExpoModulesCore: 5597629698cc026bd3dff1ef182fe2cc67c31084
+  ExpoModulesCore: e4278a668e8c13c0269ed8b8a4200989deea2973
   EXSplashScreen: 34f460788db8d682883871708dddbfac72095bb7
   EXStructuredHeaders: 5d86829469399370a9fc7cb1e4391b09de87681d
   EXTaskManager: 80829d015808bbac6a292f9a3b7adf801c72cce6
-  EXUpdates: 664f999db423f90f3fb3d91edcda9bc28cb5a5b4
+  EXUpdates: 8afd5cff44d3936e08be0e1688f0ed118134433f
   EXUpdatesInterface: 2bbc11815dfa2ec3fc02e5534c7592c6b42b5327
   FBAEMKit: a899515e45476027f73aef377b5cffadcd56ca3a
   FBLazyVector: a7a655862f6b09625d11c772296b01cd5164b648
@@ -954,9 +948,9 @@ SPEC CHECKSUMS:
   react-native-config: 7cd105e71d903104e8919261480858940a6b9c0e
   react-native-fbsdk-next: d6e1c6ad1693c891add104ab529d96906784ba9c
   react-native-image-resizer: d9fb629a867335bdc13230ac2a58702bb8c8828f
-  react-native-netinfo: c8d02a805706024f8de3a339a028f7e64f63b4b6
+  react-native-netinfo: 687904c63baa828543bb6e94c265977e0ac70f14
   react-native-pager-view: b1914469643f40042e65d78cbf3d3dfebd6fb0d9
-  react-native-safe-area-context: 6c12e3859b6f27b25de4fee8201cfb858432d8de
+  react-native-safe-area-context: dfe5aa13bee37a0c7e8059d14f72ffc076d120e9
   react-native-slider: 241935e3ea8e47599c317f512f96ee8de607d4cb
   react-native-webview: 0b7bd2bffced115aefd393e1841babd9b9a557b1
   React-perflogger: a18b4f0bd933b8b24ecf9f3c54f9bf65180f3fe6
@@ -981,16 +975,13 @@ SPEC CHECKSUMS:
   RNFBCrashlytics: c3c2e0f279b407b1bd32fbfbc94c5fc6992f1418
   RNFBMessaging: 303404c507295755d6f7432d9dccc999e84b8073
   RNGestureHandler: 1dc1ea9d4b64f999042afafbaccf5b143f0b2fa2
-  RNIap: 9bc008662cc46865ca0919267fb2f54afb99ebd1
+  RNIap: be86c840f0d2c668fc97c2e85fb310e807b13049
   RNImageCropPicker: ffbba608264885c241cbf3a8f78eb7aeeb978241
   RNNotifee: 5155e0a5e0a97d0c839030d8192783cd63053999
   RNReanimated: 64573e25e078ae6bec03b891586d50b9ec284393
   RNScreens: 4d83613b50b74ed277026375dc0810893b0c347f
   RNSentry: 85f6525b5fe8d2ada065858026b338605b3c09da
-<<<<<<< HEAD
-=======
   RNShare: be91a5c149585affb02c25b351bd07ba927c7006
->>>>>>> develop
   RNSVG: 07037623c36f12e41312730622d5f6b3656227ca
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
