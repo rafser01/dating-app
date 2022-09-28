@@ -42,22 +42,16 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
       await initConnection()
       setIapInitialized(true)
       const productIds = subscriptionProducts?.map((item) => item.product_id)
+      const SKUs = Platform.select({
+        ios: productIds,
+        android: productIds,
+      }) as string[]
       let response
       // In latest of react-native-iap package, params of getProducts and getSubscriptions has changed
       if (typeof sku == 'string' && sku.toLowerCase().includes('lifetime')) {
-        response = await getProducts(
-          Platform.select({
-            ios: productIds,
-            android: productIds,
-          }) as string[]
-        )
+        response = await getProducts(SKUs)
       } else {
-        response = await getSubscriptions(
-          Platform.select({
-            ios: productIds,
-            android: productIds,
-          }) as string[]
-        )
+        response = await getSubscriptions(SKUs)
       }
 
       if (response?.length) {
@@ -105,19 +99,13 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
             const productIds = subscriptionProducts?.map(
               (item) => item.product_id
             )
+            const SKUs = Platform.select({
+              ios: productIds,
+              android: productIds,
+            }) as string[]
             await initConnection()
-            const products = await getProducts(
-              Platform.select({
-                ios: productIds,
-                android: productIds,
-              }) as string[]
-            )
-            const productsInSubscriptionMethod = await getSubscriptions(
-              Platform.select({
-                ios: productIds,
-                android: productIds,
-              }) as string[]
-            )
+            const products = await getProducts(SKUs)
+            const productsInSubscriptionMethod = await getSubscriptions(SKUs)
             setIapInitialized(true)
             setStoreSubscriptionProducts(
               productsInSubscriptionMethod as unknown
