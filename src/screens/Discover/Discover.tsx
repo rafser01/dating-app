@@ -97,6 +97,7 @@ import { translate } from '../../i18n'
 import { getUserRemainingLikes } from '../../fetchers/likes'
 import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
 import { NotifyMe } from './components/NotifyMe.prompt'
+import { Feedback } from '../../components/Feedback/Feedback'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -122,7 +123,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const optionArray = ['Report', 'Cancel']
   const [actionSheetsData, setActionSheetsData] = useState(optionArray)
   const dispatch = useDispatch<AppDispatch>()
-
+  const [isVisibleRating, setVisibleRating] = useState<boolean>(false)
   const {
     isRefreshTokenLoading,
     user,
@@ -822,6 +823,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           isSubscriptionVisible={isSubscriptionVisible}
         />
       )}
+      <Feedback
+        isVisible={isVisibleRating}
+        setVisibleRating={setVisibleRating}
+      />
     </LinearGradient>
   )
 }
