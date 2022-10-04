@@ -55,7 +55,7 @@ import { TUserQuote } from '../../fetchers/user_quotes.types'
 import { getUserQuotes } from '../../fetchers/user_quotes'
 import { LikedComponent } from './components/Liked.component'
 import { translate } from '../../i18n'
-import { setMessages } from '../../store/matches'
+import { setMessages, updateConversations } from '../../store/matches'
 
 type Props = {
   authUser: TUser
@@ -235,6 +235,14 @@ const MessageList = ({ authUser, conversation }: Props) => {
       conversation.channel_url,
       conversationUser,
       message
+    )
+    dispatch(
+      updateConversations({
+        url: messageResponse?.channelUrl,
+        lastMessage: messageResponse,
+        unreadMessageCount: 0,
+        sort: true,
+      })
     )
     const previousMessages = messagesList[conversation?.channel_url]
     if (
