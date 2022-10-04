@@ -97,6 +97,7 @@ import { translate } from '../../i18n'
 import { getUserRemainingLikes } from '../../fetchers/likes'
 import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
 import { NotifyMe } from './components/NotifyMe.prompt'
+import { Feedback } from '../../components/Feedback/Feedback'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -122,7 +123,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const optionArray = ['Report', 'Cancel']
   const [actionSheetsData, setActionSheetsData] = useState(optionArray)
   const dispatch = useDispatch<AppDispatch>()
-
+  const [isVisibleRating, setVisibleRating] = useState<boolean>(false)
+  const [ratingVisibleType, setRatingVisibleType] = useState<
+    'initial' | 'twoWeeks' | 'fourWeeks' | null
+  >(null)
   const {
     isRefreshTokenLoading,
     user,
@@ -144,6 +148,38 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
     }
   )
+
+  useEffect(() => {
+    if (!user?.has_responded_rating_prompt) {
+      const userAccountAge = Math.floor(
+        (new Date().getTime() - new Date(user?.created_at).getTime()) /
+          (24 * 60 * 60 * 1000)
+      )
+      const numberOfWeeks =
+        typeof userAccountAge === 'number' ? userAccountAge / 7 : 0
+      let visible = false
+      if (numberOfWeeks > 3 && !user?.has_seen_rating_prompt_4_weeks) {
+        visible = true
+        setRatingVisibleType('fourWeeks')
+      } else if (
+        numberOfWeeks > 1 &&
+        numberOfWeeks < 3 &&
+        !user?.has_seen_rating_prompt_2_weeks
+      ) {
+        visible = true
+        setRatingVisibleType('twoWeeks')
+      } else if (numberOfWeeks < 1 && !user?.has_seen_rating_prompt_initial) {
+        visible = true
+        setRatingVisibleType('initial')
+      }
+      if (visible) {
+        setTimeout(() => {
+          setVisibleRating(true)
+        }, 2000)
+      }
+    }
+  }, [])
+
   useEffect(() => {
     if (!remainingLikesData) {
       return
@@ -820,6 +856,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         <Subscription
           close={() => setIsSubscriptionVisible(false)}
           isSubscriptionVisible={isSubscriptionVisible}
+        />
+      )}
+      {isVisibleRating && (
+        <Feedback
+          ratingVisibleType={ratingVisibleType}
+          isVisible={isVisibleRating}
+          setVisibleRating={setVisibleRating}
         />
       )}
     </LinearGradient>

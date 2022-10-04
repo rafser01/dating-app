@@ -69,22 +69,32 @@ const MatchSlice = createSlice({
     updateConversations: (state, { payload }: PayloadAction<GroupChannel>) => {
       if (state?.conversations) {
         const messages = [...(state?.conversations?.data || [])]
+        let data = [
+          ...(messages?.map((conversation: TConversation) => {
+            if (conversation.channel_url == payload.url) {
+              const updatedConversation = {
+                ...conversation,
+                last_message: payload.lastMessage,
+                unread_message_count: payload.unreadMessageCount,
+              }
+              return updatedConversation
+            } else {
+              return conversation
+            }
+          }) || []),
+        ]
+        if (payload?.sort) {
+          const updatedConversation = data.filter(
+            (item) => item['channel_url'] == payload?.url
+          )[0]
+          data = [
+            updatedConversation,
+            ...data.filter((item) => item.channel_url != payload.url),
+          ]
+        }
         state.conversations = {
           ...state.conversations,
-          data: [
-            ...(messages?.map((conversation: TConversation) => {
-              if (conversation.channel_url == payload.url) {
-                const updatedConversation = {
-                  ...conversation,
-                  last_message: payload.lastMessage,
-                  unread_message_count: payload.unreadMessageCount,
-                }
-                return updatedConversation
-              } else {
-                return conversation
-              }
-            }) || []),
-          ],
+          data: data,
         }
       }
     },
