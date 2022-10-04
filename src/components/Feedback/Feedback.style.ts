@@ -1,11 +1,11 @@
-import { StyleSheet } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { palette } from '../../theme'
 
 export const styles = StyleSheet.create({
   modal: { alignItems: 'center', flex: 1 },
   container: {
-    height: SCREEN_HEIGHT * 0.28,
+    height: Platform.OS == 'ios' ? SCREEN_HEIGHT * 0.28 : SCREEN_HEIGHT * 0.35,
     width: SCREEN_WIDTH * 0.8,
     backgroundColor: palette.gradientGray2,
     borderRadius: 10,

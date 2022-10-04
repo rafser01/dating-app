@@ -91,6 +91,10 @@ export type TUser = {
   metro?: Metro | null
   has_seen_survey?: boolean
   referral_link?: string
+  has_seen_rating_prompt_initial?: boolean
+  has_seen_rating_prompt_2_weeks?: boolean
+  has_seen_rating_prompt_4_weeks?: boolean
+  has_responded_rating_prompt?: boolean
 }
 
 export interface Metro {
