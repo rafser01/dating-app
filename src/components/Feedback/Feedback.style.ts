@@ -5,7 +5,7 @@ import { palette } from '../../theme'
 export const styles = StyleSheet.create({
   modal: { alignItems: 'center', flex: 1 },
   container: {
-    height: Platform.OS == 'ios' ? SCREEN_HEIGHT * 0.28 : SCREEN_HEIGHT * 0.35,
+    height: Platform.OS == 'ios' ? SCREEN_HEIGHT * 0.28 : SCREEN_HEIGHT * 0.4,
     width: SCREEN_WIDTH * 0.8,
     backgroundColor: palette.gradientGray2,
     borderRadius: 10,

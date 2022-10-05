@@ -150,7 +150,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   )
 
   useEffect(() => {
-    if (!user?.has_responded_rating_prompt) {
+    if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
       const userAccountAge = Math.floor(
         (new Date().getTime() - new Date(user?.created_at).getTime()) /
           (24 * 60 * 60 * 1000)
@@ -178,7 +178,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         }, 2000)
       }
     }
-  }, [])
+  }, [conversations?.data?.length])
 
   useEffect(() => {
     if (!remainingLikesData) {
