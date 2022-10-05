@@ -71,7 +71,7 @@ const MatchSlice = createSlice({
         const messages = [...(state?.conversations?.data || [])]
         let data = [
           ...(messages?.map((conversation: TConversation) => {
-            if (conversation.channel_url == payload.url) {
+            if (conversation?.channel_url == payload.url) {
               const updatedConversation = {
                 ...conversation,
                 last_message: payload.lastMessage,
