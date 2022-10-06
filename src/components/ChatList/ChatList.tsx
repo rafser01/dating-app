@@ -47,7 +47,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
         />
       )}
       keyExtractor={(conversation) =>
-        `${conversation.last_message?.message_id}`
+        `${conversation?.last_message?.message_id}`
       }
       onRefresh={onRefresh}
       refreshing={isConversationsLoading}

@@ -91,7 +91,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
     isError: isMatchError,
     error: getMatchError,
   } = useQuery<Matches, Error>(
-    ['Matches', conversation.channel_url],
+    ['Matches', conversation?.channel_url],
     () => getMatch(conversation?.channel_url),
     {
       enabled: !!conversation?.channel_url,
@@ -149,14 +149,14 @@ const MessageList = ({ authUser, conversation }: Props) => {
       formatMsgs && setConversationMessages(formatMsgs)
     }
   }, [
-    messagesList[conversation.channel_url],
+    messagesList[conversation?.channel_url],
     messagesList[conversation?.channel_url]?.length,
     matches?.id,
   ])
   const getFormattedMessages = () => {
-    if (messagesList[conversation.channel_url]) {
+    if (messagesList[conversation?.channel_url]) {
       const formatMsgs =
-        formatMessages(messagesList[conversation.channel_url]) || []
+        formatMessages(messagesList[conversation?.channel_url]) || []
 
       const conversationUserGrades =
         matches &&
@@ -232,7 +232,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
 
     const messageResponse = await sendMessageByChannel(
-      conversation.channel_url,
+      conversation?.channel_url,
       conversationUser,
       message
     )
