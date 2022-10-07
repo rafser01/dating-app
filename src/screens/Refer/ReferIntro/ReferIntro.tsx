@@ -7,13 +7,21 @@ import { Text } from '../../../components'
 import { translate } from '../../../i18n'
 import Button from '../../../components/Button'
 import { TouchableOpacity } from 'react-native-gesture-handler'
+import { styles } from '../Refer.styles'
 
 const ReferBackground = Image.resolveAssetSource(ReferBG).uri
 export const ReferInro: React.FC<TReferIntro> = () => {
   const [bannerLayout, setBannerLayout] = useState<LayoutRectangle | null>(null)
+  const {
+    introContainer,
+    bannerContainer,
+    bannerInnerGroup,
+    actionContainer,
+    sloganGroup,
+  } = styles
   return (
     <ImageBackground
-      style={{ flex: 1 }}
+      style={introContainer}
       resizeMode="cover"
       source={{ uri: ReferBackground }}>
       <View
@@ -22,31 +30,31 @@ export const ReferInro: React.FC<TReferIntro> = () => {
             setBannerLayout(event.nativeEvent.layout)
           }
         }}
-        style={{ justifyContent: 'center', alignItems: 'center', flex: 1 }}>
-        <View style={{ paddingTop: '10%' }}>
+        style={bannerContainer}>
+        <View style={bannerInnerGroup}>
           <ReferBanner width={bannerLayout?.width * 0.55 || 220} />
         </View>
       </View>
-      <View style={{ alignItems: 'center', flex: 1, paddingHorizontal: 40 }}>
-        <View style={{ paddingVertical: 20 }}>
-          <Text weight="bold" style={{ fontSize: 20 }}>
+      <View style={actionContainer}>
+        <View style={sloganGroup}>
+          <Text weight="bold" style={styles.sloganTextStyle}>
             {translate('refer.slogan')}
           </Text>
         </View>
-        <View>
-          <Text weight="400" style={{ fontSize: 14, fontWeight: '400' }}>
+        <View style={styles.referExplanationGroup}>
+          <Text align="center" weight="400" style={styles.referExplanationText}>
             {translate('refer.refer_explanation')}
           </Text>
         </View>
-        <View style={{ paddingVertical: 20 }}>
+        <View style={styles.referButtonGroup}>
           <View>
             <Button
-              style={{ paddingHorizontal: 40 }}
+              style={styles.referButton}
               text={translate('refer.get_rewards')}
             />
           </View>
 
-          <TouchableOpacity>
+          <TouchableOpacity style={styles.mayBeLetterLink}>
             <Text>{translate('refer.maybe_later')}</Text>
           </TouchableOpacity>
         </View>
