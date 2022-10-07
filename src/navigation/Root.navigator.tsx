@@ -24,12 +24,14 @@ import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useInitApp } from '../hooks/use-init-app/use-init-app'
 import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
 import { QUERY_USER_REMAINING_LIKES } from '../constants/queries'
+import { ReferNavigation } from './Refer.navigation'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
   PRIMARY_NAVIGATOR: undefined
   DELETE_ACCOUNT_LANDING_SCREEN: undefined
   Splash: undefined
+  REFER: undefined
 }
 
 const Stack = createStackNavigator<RootParamList>()
@@ -87,7 +89,7 @@ const RootStack = ({ isReady }: Props) => {
 
   return (
     <Stack.Navigator
-      initialRouteName="Splash"
+      initialRouteName="REFER"
       screenOptions={{
         gestureEnabled: true,
         cardStyle: styles.cardStyle,
@@ -106,6 +108,7 @@ const RootStack = ({ isReady }: Props) => {
           />
         </>
       )}
+      <Stack.Screen name="REFER" component={ReferNavigation} />
     </Stack.Navigator>
   )
 }

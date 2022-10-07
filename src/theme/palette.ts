@@ -14,7 +14,8 @@ export const palette: Palette = {
   bold: '#545454',
   disabled: '#B4B4B4',
   white: '#ffffff',
-
+  secondary: '#B99AFF',
+  primaryGradient: '#D3C6FF',
   // colors from inside of the app codebase
   tintBlack: '#191919',
   transparent: 'transparent',
