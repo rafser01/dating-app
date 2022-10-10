@@ -1,6 +1,4 @@
-import { Palette } from './types'
-
-export const palette: Palette = {
+export const palette = {
   primary: '#6A41ED',
   accent: '#6A41ED',
   activeLink: '#6A41ED',
@@ -26,6 +24,7 @@ export const palette: Palette = {
   grey4: '#999',
   grey5: '#D8D8D8',
   grey6: '#EEEEEE',
+  grey7: '#696969',
   snuffWhite: '#e7e4f2',
   white2: '#ddd',
   white3: '#e5e5e5',

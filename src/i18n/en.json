@@ -272,6 +272,18 @@
     "slogan": "It pays to have friends here.",
     "refer_explanation": "Refer someone to Gather and once they get started, you can both get 10 free Super Likes.",
     "get_rewards": "GET REWARDS",
-    "maybe_later": "Maybe Later"
+    "maybe_later": "Maybe Later",
+    "do_not_qualify": "You do not qualify for this promotion",
+    "you_are_not_eligible": "You aren't eligible for this promotion because you already created an account",
+    "close_send_likes": "CLOSE & SEND LIKES",
+    "get_super_likes": "GET SUPER LIKES",
+    "t_referral_reward": "REFERRAL REWARD",
+    "t_get_10_free": "Get 10 free Super Likes when your friends sign up for Gather!",
+    "t_invite_friends": "Invite friends to Gather and once they start using the app, you’ll both get 10 free Super Likes. Limits apply. Learn More.",
+    "link_copied": "Link Copied",
+    "invite_contacts": "INVITE CONTACTS",
+    "copy": "COPY",
+    "refer_message": "I'm referring you to Gather, the Catholic friending & dating app. If you sign up we'll both unlock in-app rewards!",
+    "subject": "Get 10 Free Super Likes"
   }
 }

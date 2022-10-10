@@ -106,9 +106,9 @@ const RootStack = ({ isReady }: Props) => {
             name="DELETE_ACCOUNT_LANDING_SCREEN"
             component={DeleteAccountLandingScreen}
           />
+          <Stack.Screen name="REFER" component={ReferNavigation} />
         </>
       )}
-      <Stack.Screen name="REFER" component={ReferNavigation} />
     </Stack.Navigator>
   )
 }

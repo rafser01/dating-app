@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     flex: 7,
-    paddingRight: spacing[4],
+    paddingRight: spacing['tiny'],
   },
   shadowStyle: {
     shadowColor: theme.colors.black,

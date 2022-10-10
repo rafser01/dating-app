@@ -2,15 +2,17 @@ import React, { useState } from 'react'
 import { Image, ImageBackground, LayoutRectangle, View } from 'react-native'
 import { TReferIntro } from './ReferIntro.props'
 import ReferBG from '../../../assets/refer/ReferBg.png'
-import ReferBanner from '../../../assets/refer/refer_banner.svg'
+import ReferBanner from '../../../assets/refer/refer_banner.png'
 import { Text } from '../../../components'
 import { translate } from '../../../i18n'
 import Button from '../../../components/Button'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { styles } from '../Refer.styles'
+import { useNavigation } from '@react-navigation/native'
 
 const ReferBackground = Image.resolveAssetSource(ReferBG).uri
 export const ReferInro: React.FC<TReferIntro> = () => {
+  const navigation = useNavigation()
   const [bannerLayout, setBannerLayout] = useState<LayoutRectangle | null>(null)
   const {
     introContainer,
@@ -19,6 +21,14 @@ export const ReferInro: React.FC<TReferIntro> = () => {
     actionContainer,
     sloganGroup,
   } = styles
+
+  const navigateToPrimaryNav = () => {
+    navigation.navigate('PRIMARY_NAVIGATOR')
+  }
+
+  const navigateToRewardInstructionsPage = () => {
+    navigation.navigate('Invite')
+  }
   return (
     <ImageBackground
       style={introContainer}
@@ -32,7 +42,7 @@ export const ReferInro: React.FC<TReferIntro> = () => {
         }}
         style={bannerContainer}>
         <View style={bannerInnerGroup}>
-          <ReferBanner width={bannerLayout?.width * 0.55 || 220} />
+          <Image source={ReferBanner} style={styles.intro_banner} />
         </View>
       </View>
       <View style={actionContainer}>
@@ -49,12 +59,15 @@ export const ReferInro: React.FC<TReferIntro> = () => {
         <View style={styles.referButtonGroup}>
           <View>
             <Button
+              onPress={navigateToRewardInstructionsPage}
               style={styles.referButton}
               text={translate('refer.get_rewards')}
             />
           </View>
 
-          <TouchableOpacity style={styles.mayBeLetterLink}>
+          <TouchableOpacity
+            onPress={navigateToPrimaryNav}
+            style={styles.mayBeLetterLink}>
             <Text>{translate('refer.maybe_later')}</Text>
           </TouchableOpacity>
         </View>
