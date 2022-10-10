@@ -1,5 +1,6 @@
 import pathToRegexp from 'path-to-regexp-es6'
 import queryString from 'query-string'
+import { Platform } from 'react-native'
 import Config from 'react-native-config'
 
 const UUID_REGEXP =
@@ -106,7 +107,9 @@ export const PUBLIC_URLS = ['/otps', '/users', '/refresh_token']
 export const URL_CLOUDINARY = url(
   `https://api.cloudinary.com/v1_1/${Config.CLOUD_NAME}/image/upload`
 )
-export const URL_MINIMUM_VERSION = url('/minimum-version')
+export const URL_MINIMUM_VERSION = url(
+  `/minimum-version?platform=${Platform.OS}`
+)
 export const URL_REPORT_REASONS = url('/report-reasons')
 export const URL_USER_REMAINING_LIKES = url('/users/likes_remaining')
 export const URL_FEEDBACK_POST = url('/feedbacks')

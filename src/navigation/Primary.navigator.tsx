@@ -6,6 +6,8 @@ import { Animated, Linking } from 'react-native'
 import * as Notifications from 'expo-notifications'
 import { useDispatch } from 'react-redux'
 import crashlytics from '@react-native-firebase/crashlytics'
+import * as Sentry from '@sentry/react-native'
+import DeviceInfo from 'react-native-device-info'
 
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
@@ -126,6 +128,12 @@ export const PrimaryNavigator = () => {
   }, [countersData?.number_likes, countersData?.number_matches])
 
   useEffect(() => {
+    if (user) {
+      Sentry.setExtra('userMobile', user?.mobile_number)
+      Sentry.setExtra('userId', user?.id)
+    }
+    DeviceInfo.getUniqueId().then((id) => Sentry.setExtra('deviceId', id))
+
     if (!deeplinkEvent) {
       deeplinkEvent = Linking.addEventListener('url', handleDeepLink)
     }
@@ -241,7 +249,8 @@ export const PrimaryNavigator = () => {
   }, [])
 
   const setUserDataInCrashReport = async () => {
-    await crashlytics().setUserId(user.id)
+    await crashlytics().setUserId(user?.id || '')
+    await crashlytics().setAttribute('mobile', user?.mobile_number || '')
   }
 
   return (

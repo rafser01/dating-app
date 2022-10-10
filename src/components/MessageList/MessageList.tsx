@@ -71,7 +71,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const [hasMoreMessages, setNoMoreMessages] = useState<boolean>(true)
   const netInfo = useNetInfo()
 
-  const conversationUserChat = conversation.members.find(
+  const conversationUserChat = conversation?.members?.find(
     (member) => member.user_id !== authUser?.id
   )
   const { data: conversationUser, isLoading } = useQuery<TUser, Error>(

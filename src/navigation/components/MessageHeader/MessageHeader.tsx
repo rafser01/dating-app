@@ -118,7 +118,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   }
 
   const { user: authUser } = useSelector((state: RootState) => state.auth)
-  const conversationUserChat = params.conversation.members.find(
+  const conversationUserChat = params?.conversation?.members?.find(
     (member) => member.user_id !== authUser?.id
   )
   const { conversation } = params
@@ -166,7 +166,7 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
       await mutateReportOrUnmatchGrade({
         reported: reported,
         unmatched: unmatched,
-        user_id: conversationUserChat.user_id,
+        user_id: conversationUserChat?.user_id,
       })
     }
   }
