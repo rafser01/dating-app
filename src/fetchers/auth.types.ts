@@ -8,6 +8,7 @@ export type TCreateOTPResponse = {
 export type TRegisterUserOrLoginRequest = {
   requestId: string
   otp: string
+  referrer?: string
 }
 
 export type TRegisterUserOrLoginResponse = TUser & {
