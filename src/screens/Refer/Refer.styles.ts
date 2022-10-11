@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     flex: 0.9,
   },
   bannerInnerGroup: { paddingTop: '20%' },
-  actionContainer: { alignItems: 'center', flex: 1.1, paddingHorizontal: 40 },
+  actionContainer: { alignItems: 'center', flex: 1, paddingHorizontal: 40 },
   sloganGroup: { paddingBottom: 20 },
   sloganTextStyle: { fontSize: 20 },
   referExplanationGroup: { paddingHorizontal: 10 },

@@ -89,7 +89,7 @@ const RootStack = ({ isReady }: Props) => {
 
   return (
     <Stack.Navigator
-      initialRouteName="Splash"
+      initialRouteName="REFER"
       screenOptions={{
         gestureEnabled: true,
         cardStyle: styles.cardStyle,
