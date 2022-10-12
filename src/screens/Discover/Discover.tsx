@@ -353,6 +353,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk())
         dispatch(getUserThunk()) // should open survey modal or not based on updated user data
+
         await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
@@ -360,13 +361,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             topRef.current?.scrollTo({ y: 0, animated: false })
           }, 1000)
 
-          if (response.matched_user) {
-            await queryClient.invalidateQueries(['Matches'])
+          if (
+            numberOfLikesSent % 10 == 0 ||
+            (remainingLikesData && remainingLikesData?.likes_remaining == 2)
+          ) {
+            navigation.navigate('REFER', { screen: 'ReferIntro' })
+          } else {
+            if (response.matched_user) {
+              await queryClient.invalidateQueries(['Matches'])
 
-            navigation.navigate('ITS_A_MATCH_SCREEN', {
-              channelUrl: response.channel_id,
-              conversationUser: response.matched_user,
-            })
+              navigation.navigate('ITS_A_MATCH_SCREEN', {
+                channelUrl: response.channel_id,
+                conversationUser: response.matched_user,
+              })
+            }
           }
         }
       },

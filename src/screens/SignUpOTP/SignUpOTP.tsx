@@ -78,6 +78,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       {
         onSuccess: async (response: TRegisterUserOrLoginResponse) => {
           if (referrer) {
+            navigation.navigate('REFER', { screen: 'NotQualifyForRefer' })
             await storage.remove(REFERRAL_LINK)
           }
 
@@ -123,6 +124,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LOGIN, {
               phone: phone,
             })
+
             queryClient.invalidateQueries(['Me'])
             // User will be navigated to Primary Navigator as condition in Root will be met
             await updateBadge(queryClient)
