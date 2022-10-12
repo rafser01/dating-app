@@ -1,2 +1,3 @@
 export const IS_OUT_OF_LIKES = 'IS_OUT_OF_LIKES'
 export const SUBSCRIBED_USER = 'SUBSCRIBED_USER'
+export const REFERRAL_LINK = 'REFERRAL_LINK'

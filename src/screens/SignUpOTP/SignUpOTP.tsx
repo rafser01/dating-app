@@ -35,6 +35,8 @@ import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { testAutomationIds } from '../../constants/testConfig'
 import useNotificationBadge from '../../hooks/use-notification-badge'
 import { translate } from '../../i18n'
+import { storage } from '../../utils'
+import { REFERRAL_LINK } from '../../constants'
 
 const CELL_COUNT = 6
 
@@ -47,6 +49,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const [code, setCode] = useState('')
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
   const ref = useBlurOnFulfill({ value: code, cellCount: CELL_COUNT })
+  const [referrer, setReferrer] = useState<string | null>(null)
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     value: code,
     setValue: setCode,
@@ -74,6 +77,10 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       (body: TRegisterUserOrLoginRequest) => registerUserOrLogin(body),
       {
         onSuccess: async (response: TRegisterUserOrLoginResponse) => {
+          if (referrer) {
+            await storage.remove(REFERRAL_LINK)
+          }
+
           Amplitude.logEventWithPropertiesAsync(AMPLITUDE_VERIFY_PHONE_NUMBER, {
             phone,
           })
@@ -154,10 +161,20 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     if (!code) {
       return
     }
-    await mutateConfirmOTP({
-      requestId: requestIdCode,
-      otp: code,
-    })
+    const referrerUserName = await storage.getString(REFERRAL_LINK)
+    if (referrerUserName) {
+      setReferrer(referrerUserName)
+      await mutateConfirmOTP({
+        requestId: requestIdCode,
+        otp: code,
+        referrer: referrerUserName,
+      })
+    } else {
+      await mutateConfirmOTP({
+        requestId: requestIdCode,
+        otp: code,
+      })
+    }
   }
 
   const handleNavigateEditNumber = () => {
