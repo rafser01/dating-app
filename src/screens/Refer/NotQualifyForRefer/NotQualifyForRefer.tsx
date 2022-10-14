@@ -7,8 +7,13 @@ import { Text } from '../../../components'
 import { translate } from '../../../i18n'
 import Button from '../../../components/Button'
 import { styles } from '../Refer.styles'
+import { useNavigation } from '@react-navigation/native'
 
 export const NotQualifyForRefer = () => {
+  const navigation = useNavigation()
+  const navigateToPrimaryNav = () => {
+    navigation.navigate('PRIMARY_NAVIGATOR')
+  }
   return (
     <View style={styles.notQualifyContainer}>
       <View>
@@ -19,6 +24,7 @@ export const NotQualifyForRefer = () => {
             name="close-o"
             color={palette.grey3}
             size={28}
+            onPress={navigateToPrimaryNav}
           />
         </TouchableOpacity>
         <View style={styles.notQualifyHeader}>
@@ -40,8 +46,11 @@ export const NotQualifyForRefer = () => {
       </View>
       <View style={styles.notQualifyAction}>
         {/** actions */}
-        <Button text={translate('refer.close_send_likes')} />
-        <Button color="#55ADFF" text={translate('refer.get_rewards')} />
+        <Button
+          onPress={navigateToPrimaryNav}
+          text={translate('refer.close_send_likes')}
+        />
+        {/* <Button color="#55ADFF" text={translate('refer.get_super_likes')} /> */}
       </View>
     </View>
   )
