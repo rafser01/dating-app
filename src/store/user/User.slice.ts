@@ -4,6 +4,7 @@ import { getMe } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import { KEY_NUMBER_OF_LIKES } from '../../screens/Discover/components/DiscoverySurveyModal/Survey.constant'
 import { storage } from '../../utils/storage'
+import { referrer_msg } from '../../fetchers/auth.types'
 
 const initialState = {
   user: {} as TUser | null,
@@ -16,6 +17,9 @@ const initialState = {
   refreshTokenTry: 0 as number,
   isForceSignIn: false as boolean,
   shouldRefreshLikesPromptShow: false,
+  isAwardedAsReferee: false,
+  isAwardedAsReferrer: false,
+  isAwardFailed: false,
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -81,6 +85,31 @@ const UserSlice = createSlice({
     ) => {
       state.shouldRefreshLikesPromptShow = payload
     },
+    updateReferAward: (
+      state,
+      {
+        payload,
+      }: PayloadAction<'referrer' | 'referee' | referrer_msg | 'reset'>
+    ) => {
+      switch (payload) {
+        case 'referee':
+          state.isAwardedAsReferee = true
+          break
+        case 'referrer':
+          state.isAwardedAsReferrer = true
+          break
+        case 'No referrer found':
+          state.isAwardFailed = true
+          break
+        case 'Not valid':
+          state.isAwardFailed = true
+          break
+        default:
+          state.isAwardFailed = false
+          state.isAwardedAsReferee = false
+          state.isAwardedAsReferrer = false
+      }
+    },
   },
   name: 'authSlice',
   extraReducers: (builder) => {
@@ -119,5 +148,6 @@ export const {
   setForceSignin,
   onLogout,
   updateRefreshNotificationVisibility,
+  updateReferAward,
 } = UserSlice.actions
 export default UserSlice.reducer

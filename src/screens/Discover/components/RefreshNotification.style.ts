@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
   },
   image: { width: 40, height: 40 },
   text: {
-    fontSize: 24,
+    fontSize: 20,
     paddingLeft: 40,
     paddingRight: 40,
     color: Color.WHITE,

@@ -54,7 +54,7 @@
     "locationNotEnabled": " Your location is not enabled! Please grant Gather location access in your phone's Settings panel so you can discover people in your area.",
     "checkBackForNewPeople": " You've seen everyone who fits your preferences, but check back soon for new people!",
     "widenPreferences": "Widen Preferences",
-    "willNotifWhenLikeRefresh": "We’ll notify you when your likes refresh",
+    "willNotifyWhenLikeRefresh": "We’ll notify you when your likes refresh",
     "thanksForHelping": "Thanks for helping grow the flock",
     "howDidYouHearAboutUs": "How did you hear about Gather?",
     "helpUsGrow": " Help us grow the Flock by telling us which of these was most responsible for you joining Gather.",
@@ -284,6 +284,7 @@
     "invite_contacts": "INVITE CONTACTS",
     "copy": "COPY",
     "refer_message": "I'm referring you to Gather, the Catholic friending & dating app. If you sign up we'll both unlock in-app rewards!",
-    "subject": "Get 10 Free Super Likes"
+    "subject": "Get 10 Free Super Likes",
+    "congrats_as_referee": "Congrats! You and your friend just earned 10 Super Likes — use them well!"
   }
 }

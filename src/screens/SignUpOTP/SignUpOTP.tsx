@@ -37,6 +37,8 @@ import useNotificationBadge from '../../hooks/use-notification-badge'
 import { translate } from '../../i18n'
 import { storage } from '../../utils'
 import { REFERRAL_LINK } from '../../constants'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, updateReferAward } from '../../store'
 
 const CELL_COUNT = 6
 
@@ -50,6 +52,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
   const ref = useBlurOnFulfill({ value: code, cellCount: CELL_COUNT })
   const [referrer, setReferrer] = useState<string | null>(null)
+  const dispatch = useDispatch<AppDispatch>()
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     value: code,
     setValue: setCode,
@@ -78,7 +81,14 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       {
         onSuccess: async (response: TRegisterUserOrLoginResponse) => {
           if (referrer) {
-            navigation.navigate('REFER', { screen: 'NotQualifyForRefer' })
+            if (
+              response?.referrer_msg == 'No referrer found' ||
+              response?.referrer_msg == 'Not valid'
+            ) {
+              dispatch(updateReferAward(response.referrer_msg))
+            } else if (response.referrer_msg == 'Awarded') {
+              dispatch(updateReferAward('referee'))
+            }
             await storage.remove(REFERRAL_LINK)
           }
 
