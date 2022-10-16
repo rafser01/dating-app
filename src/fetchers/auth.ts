@@ -29,6 +29,7 @@ export const registerUserOrLogin = async (
   const res = await axios.post(URL_AUTH.path(), {
     otp: body.otp,
     request_id: body.requestId,
+    referrer: body?.referrer || null,
   })
   const data = res?.data?.data
   if (data) {

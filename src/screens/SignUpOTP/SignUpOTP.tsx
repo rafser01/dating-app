@@ -176,11 +176,12 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     const referrerUserName = await storage.getString(REFERRAL_LINK)
     if (referrerUserName) {
       setReferrer(referrerUserName)
-      await mutateConfirmOTP({
+      const requestData = {
         requestId: requestIdCode,
         otp: code,
         referrer: referrerUserName,
-      })
+      }
+      await mutateConfirmOTP(requestData)
     } else {
       await mutateConfirmOTP({
         requestId: requestIdCode,

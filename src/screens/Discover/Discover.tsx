@@ -532,7 +532,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     if (isAwardedAsReferee) {
       setTimeout(() => {
         dispatch(updateReferAward('reset'))
-      }, 5000)
+      }, 7000)
     }
   }, [isAwardedAsReferee])
 
