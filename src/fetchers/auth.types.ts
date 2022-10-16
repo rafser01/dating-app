@@ -14,8 +14,11 @@ export type TRegisterUserOrLoginRequest = {
 export type TRegisterUserOrLoginResponse = TUser & {
   access_token: string
   refresh_token: string
+  referrer_msg: referrer_msg
 }
 
 export type TRefreshTokenResponse = TUser & {
   access_token: string
 }
+
+export type referrer_msg = 'Not valid' | null | 'No referrer found' | 'Awarded'

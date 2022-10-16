@@ -25,7 +25,7 @@ import {
   setMessages,
   updateConversations,
 } from '../store/matches'
-import store, { AppDispatch, RootState } from '../store'
+import store, { AppDispatch, RootState, updateReferAward } from '../store'
 
 import { TCounters, TUserUpsertPushTokenRequest } from '../fetchers/users.types'
 import { getCounters, upsertUserPushToken } from '../fetchers/users'
@@ -47,6 +47,7 @@ import {
 import { testAutomationIds } from '../constants'
 import { sortMessageBy } from '../utils/format-messages'
 import { captureException } from '../utils/sentry'
+import { useNavigation } from '@react-navigation/native'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -99,6 +100,7 @@ export const PrimaryNavigator = () => {
   const queryClient = useQueryClient()
   const { setPushToken } = useAuthContext()
   const { initSendBird } = useSendbirdContext()
+  const navigation = useNavigation()
   const { data: countersData } = useQuery<TCounters, Error>(['Counters'], () =>
     getCounters()
   )
@@ -106,7 +108,7 @@ export const PrimaryNavigator = () => {
   const { isSendBirdConnected } = useSelector(
     (state: RootState) => state.matches
   )
-  const { user } = useSelector((state: RootState) => state.auth)
+  const { user, isAwardFailed } = useSelector((state: RootState) => state.auth)
 
   const { mutate: mutateUpsertUserPushToken } = useMutation(
     (body: TUserUpsertPushTokenRequest) => upsertUserPushToken(body),
@@ -136,6 +138,10 @@ export const PrimaryNavigator = () => {
 
     if (!deeplinkEvent) {
       deeplinkEvent = Linking.addEventListener('url', handleDeepLink)
+    }
+    if (isAwardFailed) {
+      navigation.navigate('REFER', { screen: 'NotQualifyForRefer' })
+      dispatch(updateReferAward('reset'))
     }
   }, [])
 
