@@ -18,8 +18,8 @@ import { spacing } from 'theme/spacing'
 
 const styles = StyleSheet.create({
  styleName : {
-     margin: spacing[1],
-     padding: spacing[2],
+     margin: spacing.small,
+     padding: spacing['xl'],
  }
 }
 
