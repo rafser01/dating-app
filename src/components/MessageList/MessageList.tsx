@@ -335,6 +335,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
         <MessageListShimmer />
       ) : (
         <GiftedChat
+          messagesContainerStyle={styles.messageContainer}
           dateFormat="llll"
           scrollToBottom
           isTyping
