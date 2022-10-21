@@ -85,6 +85,7 @@ export const requestUserPermissionForFCMNotification = async () => {
     authStatus === messaging.AuthorizationStatus.PROVISIONAL
 
   if (!enabled) {
-    new Error('Notification Permission denied by user')
+    return false
   }
+  return true
 }
