@@ -8,6 +8,7 @@ import { useDispatch } from 'react-redux'
 import crashlytics from '@react-native-firebase/crashlytics'
 import * as Sentry from '@sentry/react-native'
 import DeviceInfo from 'react-native-device-info'
+import { isEmulator } from 'react-native-device-info'
 
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
@@ -25,10 +26,23 @@ import {
   setMessages,
   updateConversations,
 } from '../store/matches'
-import store, { AppDispatch, RootState, updateReferAward } from '../store'
+import store, {
+  AppDispatch,
+  getUserThunk,
+  RootState,
+  updateReferAward,
+} from '../store'
 
-import { TCounters, TUserUpsertPushTokenRequest } from '../fetchers/users.types'
-import { getCounters, upsertUserPushToken } from '../fetchers/users'
+import {
+  TCounters,
+  TUserUpdateRequest,
+  TUserUpsertPushTokenRequest,
+} from '../fetchers/users.types'
+import {
+  getCounters,
+  updateUserProfile,
+  upsertUserPushToken,
+} from '../fetchers/users'
 import { isIOS } from '../utils/helper'
 import { Color } from '../theme/color'
 import { theme } from '../theme'
@@ -116,6 +130,16 @@ export const PrimaryNavigator = () => {
       onError: (error) => {
         captureException(error as Error, '', '')
       },
+    }
+  )
+
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: () => {
+        dispatch(getUserThunk())
+      },
+      onError: (e) => captureException(e as Error, '', ''),
     }
   )
 
@@ -219,34 +243,54 @@ export const PrimaryNavigator = () => {
     }).start()
   }, [showTab])
 
-  useEffect(() => {
-    dispatch(getConversationsThunk())
-    dispatch(getSubsCriptionProductThunk())
+  const isRequireToken = () => {
     if (
       user?.push_enabled_likes_refresh ||
       user?.push_enabled_new_likes ||
       user?.push_enabled_new_matches ||
       user?.push_enabled_new_messages
     ) {
+      return true
+    }
+  }
+
+  useEffect(() => {
+    dispatch(getConversationsThunk())
+    dispatch(getSubsCriptionProductThunk())
+    if (isRequireToken()) {
       const initializeExpoToken = async () => {
         const token = await registerForPushNotificationsAsync()
         if (token) setPushToken(token)
         return token
       }
       const initializeFCMToken = async () => {
-        await requestUserPermissionForFCMNotification()
-        return await registerFCMToken()
+        const response = await requestUserPermissionForFCMNotification()
+
+        const fcmToken = await registerFCMToken()
+        return { permission: response, fcmToken }
       }
 
       // Note: While we added permission two times from two packages, but permission will be asked one time
 
       const registerPN = async () => {
-        const expoToken = await initializeExpoToken()
-        const fcmToken = await initializeFCMToken()
-        mutateUpsertUserPushToken({
-          expo_push_token: expoToken || '',
-          fcm_push_token: fcmToken || '',
-        })
+        const isVirtualDevice = await isEmulator()
+        if (!isVirtualDevice) {
+          const expoToken = await initializeExpoToken()
+          const { permission, fcmToken } = await initializeFCMToken()
+          // Note: We will remove expo push in near future. That's why did not considered expo token here
+          if (!permission) {
+            mutateUpdateUserProfile({
+              push_enabled_likes_refresh: false,
+              push_enabled_new_likes: false,
+              push_enabled_new_matches: false,
+              push_enabled_new_messages: false,
+            })
+          }
+          mutateUpsertUserPushToken({
+            expo_push_token: expoToken || '',
+            fcm_push_token: fcmToken || '',
+          })
+        }
       }
       registerPN()
     }

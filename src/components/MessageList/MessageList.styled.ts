@@ -1,6 +1,6 @@
 import styled from 'styled-components/native'
 import { Color } from '../../theme/color'
-import { StyleSheet } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 import { typography } from '../../theme'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 
@@ -49,4 +49,5 @@ export const styles = StyleSheet.create({
     width: SCREEN_WIDTH * 0.65,
     height: SCREEN_HEIGHT * 0.26,
   },
+  messageContainer: { marginTop: Platform.OS == 'ios' ? -40 : -20 },
 })
