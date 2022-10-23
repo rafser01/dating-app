@@ -19,8 +19,8 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
   const { setUser } = useSendbirdContext()
   const currentConversation = conversation
-  const lastMessage = currentConversation.last_message
-  const otherUser = currentConversation.members.find(
+  const lastMessage = currentConversation?.last_message
+  const otherUser = currentConversation?.members.find(
     (member) => member.user_id !== authUser.id
   )
   const isDeleted = !otherUser
@@ -36,12 +36,12 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
       <ChatItemContainer onPress={onSelected}>
         {otherUser && <ChatItemAvatar conversationMember={otherUser} />}
         <ChatItemTextContainer>
-          <ChatItemTitle read={currentConversation.unread_message_count === 0}>
+          <ChatItemTitle read={currentConversation?.unread_message_count === 0}>
             {isDeleted ? translate('common.deletedUser') : otherUser?.nickname}
           </ChatItemTitle>
           {lastMessage && (
             <ChatItemMessage
-              read={currentConversation.unread_message_count === 0}
+              read={currentConversation?.unread_message_count === 0}
               numberOfLines={1}>
               {lastMessage?.message}
             </ChatItemMessage>

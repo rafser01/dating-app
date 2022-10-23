@@ -10,10 +10,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import branch from 'react-native-branch'
 import Config from 'react-native-config'
 import { captureException } from './src/utils/sentry'
+import { initializeSendbird } from './src/utils/initSendBird'
+import { REFERRAL_LINK } from './src/constants'
+import { storage } from './src/utils'
 
 type Props = {
   children: ReactNode
 }
+export const sendbird = initializeSendbird()
 
 const AppWrapper = ({ children }: Props) => {
   const { top } = useSafeAreaInsets()
@@ -37,20 +41,24 @@ const AppWrapper = ({ children }: Props) => {
           return
         }
       })
-      const latestParams = await branch.getLatestReferringParams() // params from last open
+      // Following variables will be used in api in referral
+      // const latestParams = await branch.getLatestReferringParams() // params from last open
       const installParams = await branch.getFirstReferringParams() // params from original install
-      // Note: The following sentry log is not an Error. Log
-      captureException(
-        new Error('Ignore!. Its just a log'),
-        'BRANCH_INSTALL_REFERRAL',
-        JSON.stringify(installParams)
-      )
-      captureException(
-        new Error('Ignore!. Its just a log'),
-        'BRANCH_LATEST_PARAMS',
-        JSON.stringify(latestParams)
-      )
-
+      try {
+        if (installParams && installParams['~referring_link']) {
+          const raw = installParams['~referring_link']
+            ?.split('?')[0]
+            ?.split('/')
+          const referral_link = raw[raw.length - 1]
+          await storage.setString(REFERRAL_LINK, referral_link)
+        }
+      } catch (error) {
+        captureException(
+          error as Error,
+          'Error in branch referral link parse',
+          'File - AppWrapper'
+        )
+      }
       if (!Config.AMPLITUDE_API_KEY) {
         return
       }

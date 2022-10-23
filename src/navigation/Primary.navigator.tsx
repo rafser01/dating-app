@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react'
-import { useQuery, useQueryClient } from 'react-query'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { Animated, Linking } from 'react-native'
 import * as Notifications from 'expo-notifications'
 import { useDispatch } from 'react-redux'
+import crashlytics from '@react-native-firebase/crashlytics'
+import * as Sentry from '@sentry/react-native'
+import DeviceInfo from 'react-native-device-info'
+import { isEmulator } from 'react-native-device-info'
 
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
@@ -22,14 +26,27 @@ import {
   setMessages,
   updateConversations,
 } from '../store/matches'
-import store, { AppDispatch, RootState } from '../store'
+import store, {
+  AppDispatch,
+  getUserThunk,
+  RootState,
+  updateReferAward,
+} from '../store'
 
-import { TCounters } from '../fetchers/users.types'
-import { getCounters } from '../fetchers/users'
+import {
+  TCounters,
+  TUserUpdateRequest,
+  TUserUpsertPushTokenRequest,
+} from '../fetchers/users.types'
+import {
+  getCounters,
+  updateUserProfile,
+  upsertUserPushToken,
+} from '../fetchers/users'
 import { isIOS } from '../utils/helper'
 import { Color } from '../theme/color'
 import { theme } from '../theme'
-import { sendbird } from '../../App'
+import { sendbird } from '../../AppWrapper'
 import useNotificationBadge from '../hooks/use-notification-badge'
 import { useSelector } from 'react-redux'
 import { useAuthContext } from '../contexts/auth'
@@ -37,9 +54,14 @@ import { registerForPushNotificationsAsync } from '../utils'
 import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useSendbirdContext } from '../contexts/senbird'
 import { getSubsCriptionProductThunk } from '../store/common'
-import { requestUserPermissionForFCMNotification } from '../utils/register-fcm-token'
+import {
+  registerFCMToken,
+  requestUserPermissionForFCMNotification,
+} from '../utils/register-fcm-token'
 import { testAutomationIds } from '../constants'
 import { sortMessageBy } from '../utils/format-messages'
+import { captureException } from '../utils/sentry'
+import { useNavigation } from '@react-navigation/native'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -92,6 +114,7 @@ export const PrimaryNavigator = () => {
   const queryClient = useQueryClient()
   const { setPushToken } = useAuthContext()
   const { initSendBird } = useSendbirdContext()
+  const navigation = useNavigation()
   const { data: countersData } = useQuery<TCounters, Error>(['Counters'], () =>
     getCounters()
   )
@@ -99,7 +122,26 @@ export const PrimaryNavigator = () => {
   const { isSendBirdConnected } = useSelector(
     (state: RootState) => state.matches
   )
-  const { user } = useSelector((state: RootState) => state.auth)
+  const { user, isAwardFailed } = useSelector((state: RootState) => state.auth)
+
+  const { mutate: mutateUpsertUserPushToken } = useMutation(
+    (body: TUserUpsertPushTokenRequest) => upsertUserPushToken(body),
+    {
+      onError: (error) => {
+        captureException(error as Error, '', '')
+      },
+    }
+  )
+
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: () => {
+        dispatch(getUserThunk())
+      },
+      onError: (e) => captureException(e as Error, '', ''),
+    }
+  )
 
   useEffect(() => {
     if (!countersData) return
@@ -112,8 +154,18 @@ export const PrimaryNavigator = () => {
   }, [countersData?.number_likes, countersData?.number_matches])
 
   useEffect(() => {
+    if (user) {
+      Sentry.setExtra('userMobile', user?.mobile_number)
+      Sentry.setExtra('userId', user?.id)
+    }
+    DeviceInfo.getUniqueId().then((id) => Sentry.setExtra('deviceId', id))
+
     if (!deeplinkEvent) {
       deeplinkEvent = Linking.addEventListener('url', handleDeepLink)
+    }
+    if (isAwardFailed) {
+      navigation.navigate('REFER', { screen: 'NotQualifyForRefer' })
+      dispatch(updateReferAward('reset'))
     }
   }, [])
 
@@ -139,7 +191,7 @@ export const PrimaryNavigator = () => {
 
   const channelHandler = new sendbird.ChannelHandler()
   channelHandler.onMessageReceived = async (channel, message) => {
-    dispatch(updateConversations(channel))
+    dispatch(updateConversations({ ...channel, sort: true }))
     const messages = store?.getState().matches?.messages
     const previousMessage = messages[channel?.url]
     if (previousMessage) {
@@ -191,31 +243,65 @@ export const PrimaryNavigator = () => {
     }).start()
   }, [showTab])
 
-  useEffect(() => {
-    // TODO: ALI-> Why is this needed here when its already present in Discovery screen
-    // Rakin - In Discovery screen, it's conditional call. So only call once meet the condition.
-    dispatch(getConversationsThunk())
-    dispatch(getSubsCriptionProductThunk())
+  const isRequireToken = () => {
     if (
       user?.push_enabled_likes_refresh ||
       user?.push_enabled_new_likes ||
       user?.push_enabled_new_matches ||
       user?.push_enabled_new_messages
     ) {
+      return true
+    }
+  }
+
+  useEffect(() => {
+    dispatch(getConversationsThunk())
+    dispatch(getSubsCriptionProductThunk())
+    if (isRequireToken()) {
       const initializeExpoToken = async () => {
         const token = await registerForPushNotificationsAsync()
         if (token) setPushToken(token)
+        return token
       }
       const initializeFCMToken = async () => {
-        await requestUserPermissionForFCMNotification()
+        const response = await requestUserPermissionForFCMNotification()
+
+        const fcmToken = await registerFCMToken()
+        return { permission: response, fcmToken }
       }
 
       // Note: While we added permission two times from two packages, but permission will be asked one time
 
-      initializeExpoToken()
-      initializeFCMToken()
+      const registerPN = async () => {
+        const isVirtualDevice = await isEmulator()
+        if (!isVirtualDevice) {
+          const expoToken = await initializeExpoToken()
+          const { permission, fcmToken } = await initializeFCMToken()
+          // Note: We will remove expo push in near future. That's why did not considered expo token here
+          if (!permission) {
+            mutateUpdateUserProfile({
+              push_enabled_likes_refresh: false,
+              push_enabled_new_likes: false,
+              push_enabled_new_matches: false,
+              push_enabled_new_messages: false,
+            })
+          }
+          mutateUpsertUserPushToken({
+            expo_push_token: expoToken || '',
+            fcm_push_token: fcmToken || '',
+          })
+        }
+      }
+      registerPN()
     }
+
+    setUserDataInCrashReport()
   }, [])
+
+  const setUserDataInCrashReport = async () => {
+    await crashlytics().setUserId(user?.id || '')
+    await crashlytics().setAttribute('mobile', user?.mobile_number || '')
+  }
 
   return (
     <Tab.Navigator

@@ -24,7 +24,7 @@ import { translate } from '../../i18n'
 const ProfileScreen = ({ navigation, route }: ProfileProps) => {
   const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
   const conversation: TConversation = route.params.conversation
-  const conversationUserChat = conversation.members.find(
+  const conversationUserChat = conversation?.members?.find(
     (member) => member.user_id !== authUser?.id
   )
 

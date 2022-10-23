@@ -4,6 +4,8 @@ export const LABLES = {
   SIGN_UP_WELCOME_SCREEN: 'SIGN_UP_WELCOME_SCREEN',
   SIGN_UP_EMAIL_SCREEN: 'SIGN_UP_EMAIL_SCREEN',
 }
+const APPLE_STORE_ID = 'id1489387099'
+
 export const DEFAULT_AGE = 18
 export const MAX_DISTANCE = 1000
 export const SPLASH_TIMEOUT = 3000
@@ -21,3 +23,5 @@ export const ANDROID_MANAGE_SUBSCRIPTION_LINK = `https://play.google.com/store/a
 export const MESSAGE_QUERY_LIMIT = 30
 export const PRODUCTION_PACKAGE_OR_BUNDLE_ID = 'com.bauhauslabs.koin'
 export const PLAY_STORE_LINK = `market://details?id=${PRODUCTION_PACKAGE_OR_BUNDLE_ID}`
+export const IOS_FEEDBACK_LINK = `https://itunes.apple.com/us/app/appName/${APPLE_STORE_ID}?mt=8&action=write-review`
+export const ANDROID_FEEDBACK_LINK = `https://play.google.com/store/apps/details?id=com.bauhauslabs.koin`

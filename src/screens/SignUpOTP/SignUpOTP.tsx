@@ -12,16 +12,14 @@ import { useMutation, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 import { AppEventsLogger } from 'react-native-fbsdk-next'
 import { createOTP, registerUserOrLogin } from '../../fetchers/auth'
-import { upsertUserPushToken } from '../../fetchers/users'
 import {
   TCreateOTPResponse,
   TRegisterUserOrLoginRequest,
   TRegisterUserOrLoginResponse,
 } from '../../fetchers/auth.types'
-import { TUser, TUserUpsertPushTokenRequest } from '../../fetchers/users.types'
+import { TUser } from '../../fetchers/users.types'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import Text from '../../components/Text'
-import { useAuthContext } from '../../contexts/auth/auth.context'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { palette, theme } from '../../theme'
 import ShieldIcon from '../../assets/icons/ShieldIcon.png'
@@ -37,6 +35,10 @@ import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { testAutomationIds } from '../../constants/testConfig'
 import useNotificationBadge from '../../hooks/use-notification-badge'
 import { translate } from '../../i18n'
+import { storage } from '../../utils'
+import { REFERRAL_LINK } from '../../constants'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, updateReferAward } from '../../store'
 
 const CELL_COUNT = 6
 
@@ -49,15 +51,12 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const [code, setCode] = useState('')
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
   const ref = useBlurOnFulfill({ value: code, cellCount: CELL_COUNT })
+  const [referrer, setReferrer] = useState<string | null>(null)
+  const dispatch = useDispatch<AppDispatch>()
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     value: code,
     setValue: setCode,
   })
-  const { pushToken } = useAuthContext()
-
-  const { mutate: mutateUpsertUserPushToken } = useMutation(
-    (body: TUserUpsertPushTokenRequest) => upsertUserPushToken(body)
-  )
 
   const { mutate: mutateCreateOTP, isLoading: loadingCreateOTP } = useMutation(
     (phone: string) => createOTP(phone),
@@ -81,14 +80,23 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       (body: TRegisterUserOrLoginRequest) => registerUserOrLogin(body),
       {
         onSuccess: async (response: TRegisterUserOrLoginResponse) => {
+          if (referrer) {
+            if (
+              response?.referrer_msg == 'No referrer found' ||
+              response?.referrer_msg == 'Not valid'
+            ) {
+              dispatch(updateReferAward(response.referrer_msg))
+            } else if (response.referrer_msg == 'Awarded') {
+              dispatch(updateReferAward('referee'))
+            }
+            await storage.remove(REFERRAL_LINK)
+          }
+
           Amplitude.logEventWithPropertiesAsync(AMPLITUDE_VERIFY_PHONE_NUMBER, {
             phone,
           })
 
           Amplitude.setUserIdAsync(phone)
-
-          if (pushToken)
-            await mutateUpsertUserPushToken({ expo_push_token: pushToken })
 
           if (response.profile_completed) {
             // TODO: Ali - What is the difference between having state profile_completed=true & pending_signup_step:SIGN_UP_WELCOME_SCREEN ?
@@ -126,6 +134,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LOGIN, {
               phone: phone,
             })
+
             queryClient.invalidateQueries(['Me'])
             // User will be navigated to Primary Navigator as condition in Root will be met
             await updateBadge(queryClient)
@@ -164,10 +173,21 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     if (!code) {
       return
     }
-    await mutateConfirmOTP({
-      requestId: requestIdCode,
-      otp: code,
-    })
+    const referrerUserName = await storage.getString(REFERRAL_LINK)
+    if (referrerUserName) {
+      setReferrer(referrerUserName)
+      const requestData = {
+        requestId: requestIdCode,
+        otp: code,
+        referrer: referrerUserName,
+      }
+      await mutateConfirmOTP(requestData)
+    } else {
+      await mutateConfirmOTP({
+        requestId: requestIdCode,
+        otp: code,
+      })
+    }
   }
 
   const handleNavigateEditNumber = () => {

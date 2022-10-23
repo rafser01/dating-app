@@ -1,8 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {
-  createNavigationContainerRef,
-  NavigationContainer,
-} from '@react-navigation/native'
+import { NavigationContainer } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import * as Notifications from 'expo-notifications'
 import { useDispatch, useSelector } from 'react-redux'
@@ -20,20 +17,21 @@ import { theme } from '../theme'
 import { BACKGROUND_NOTIFICATION_TASK } from '../constants'
 import useNotificationBadge from '../hooks/use-notification-badge'
 import { ActionType, responseHandler } from '../service'
-import { sendbird } from '../../App'
-import { linkingConfig } from './utils/Linking.navigation'
+import { sendbird } from '../../AppWrapper'
+import { linkingConfig, navigationRef } from './utils/Linking.navigation'
 import { NotificationResponse } from 'expo-notifications'
 import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useInitApp } from '../hooks/use-init-app/use-init-app'
 import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
 import { QUERY_USER_REMAINING_LIKES } from '../constants/queries'
+import { ReferNavigation } from './Refer.navigation'
 
-export const navigationRef = createNavigationContainerRef()
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
   PRIMARY_NAVIGATOR: undefined
   DELETE_ACCOUNT_LANDING_SCREEN: undefined
   Splash: undefined
+  REFER: undefined
 }
 
 const Stack = createStackNavigator<RootParamList>()
@@ -108,6 +106,7 @@ const RootStack = ({ isReady }: Props) => {
             name="DELETE_ACCOUNT_LANDING_SCREEN"
             component={DeleteAccountLandingScreen}
           />
+          <Stack.Screen name="REFER" component={ReferNavigation} />
         </>
       )}
     </Stack.Navigator>

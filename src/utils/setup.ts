@@ -1,5 +1,6 @@
 import { initAxiosInterceptor } from '../fetchers/axios'
-import { initSentry, setNotificationHandler } from '../utils'
+import { setNotificationHandler } from '../utils/push-notifications'
+import { initSentry } from '../utils/sentry'
 import { Settings } from 'react-native-fbsdk-next'
 import { enableScreens } from 'react-native-screens'
 import { LogBox } from 'react-native'

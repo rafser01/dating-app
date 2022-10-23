@@ -1,4 +1,8 @@
-import { LinkingOptions, ParamListBase } from '@react-navigation/native'
+import {
+  createNavigationContainerRef,
+  LinkingOptions,
+  ParamListBase,
+} from '@react-navigation/native'
 import { Linking } from 'react-native'
 import * as Notifications from 'expo-notifications'
 import {
@@ -7,8 +11,9 @@ import {
   BRANCH_TEST_SUBDOMAIN_ROOT,
   DEEP_LINK_ROOT,
 } from '../constants'
-import { navigationRef } from '../Root.navigator'
 import { ActionType } from '../../service'
+
+export const navigationRef = createNavigationContainerRef()
 
 type Props = {
   setPendingNotification: (v: boolean) => void

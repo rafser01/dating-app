@@ -70,6 +70,7 @@ import {
   getUserThunk,
   setNumberOfLikesSentIncrementThunk,
   setUser,
+  updateReferAward,
   updateRefreshNotificationVisibility,
 } from '../../store/user'
 import { getConversationsThunk } from '../../store/matches'
@@ -97,6 +98,7 @@ import { translate } from '../../i18n'
 import { getUserRemainingLikes } from '../../fetchers/likes'
 import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
 import { NotifyMe } from './components/NotifyMe.prompt'
+import { Feedback } from '../../components/Feedback/Feedback'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -122,13 +124,17 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const optionArray = ['Report', 'Cancel']
   const [actionSheetsData, setActionSheetsData] = useState(optionArray)
   const dispatch = useDispatch<AppDispatch>()
-
+  const [isVisibleRating, setVisibleRating] = useState<boolean>(false)
+  const [ratingVisibleType, setRatingVisibleType] = useState<
+    'initial' | 'twoWeeks' | 'fourWeeks' | null
+  >(null)
   const {
     isRefreshTokenLoading,
     user,
     numberOfLikesSent,
     token,
     shouldRefreshLikesPromptShow,
+    isAwardedAsReferee,
   } = useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
@@ -144,6 +150,38 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
     }
   )
+
+  useEffect(() => {
+    if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
+      const userAccountAge = Math.floor(
+        (new Date().getTime() - new Date(user?.created_at).getTime()) /
+          (24 * 60 * 60 * 1000)
+      )
+      const numberOfWeeks =
+        typeof userAccountAge === 'number' ? userAccountAge / 7 : 0
+      let visible = false
+      if (numberOfWeeks > 3 && !user?.has_seen_rating_prompt_4_weeks) {
+        visible = true
+        setRatingVisibleType('fourWeeks')
+      } else if (
+        numberOfWeeks > 1 &&
+        numberOfWeeks < 3 &&
+        !user?.has_seen_rating_prompt_2_weeks
+      ) {
+        visible = true
+        setRatingVisibleType('twoWeeks')
+      } else if (numberOfWeeks < 1 && !user?.has_seen_rating_prompt_initial) {
+        visible = true
+        setRatingVisibleType('initial')
+      }
+      if (visible) {
+        setTimeout(() => {
+          setVisibleRating(true)
+        }, 2000)
+      }
+    }
+  }, [conversations?.data?.length])
+
   useEffect(() => {
     if (!remainingLikesData) {
       return
@@ -317,6 +355,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk())
         dispatch(getUserThunk()) // should open survey modal or not based on updated user data
+
         await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
@@ -324,13 +363,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             topRef.current?.scrollTo({ y: 0, animated: false })
           }, 1000)
 
-          if (response.matched_user) {
-            await queryClient.invalidateQueries(['Matches'])
+          if (
+            numberOfLikesSent % 10 == 0 ||
+            (remainingLikesData && remainingLikesData?.likes_remaining == 2)
+          ) {
+            navigation.navigate('REFER', { screen: 'ReferIntro' })
+          } else {
+            if (response.matched_user) {
+              await queryClient.invalidateQueries(['Matches'])
 
-            navigation.navigate('ITS_A_MATCH_SCREEN', {
-              channelUrl: response.channel_id,
-              conversationUser: response.matched_user,
-            })
+              navigation.navigate('ITS_A_MATCH_SCREEN', {
+                channelUrl: response.channel_id,
+                conversationUser: response.matched_user,
+              })
+            }
           }
         }
       },
@@ -482,6 +528,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [user?.has_seen_survey, numberOfLikesSent])
 
+  useEffect(() => {
+    if (isAwardedAsReferee) {
+      setTimeout(() => {
+        dispatch(updateReferAward('reset'))
+      }, 7000)
+    }
+  }, [isAwardedAsReferee])
+
   const surveyProcessing = async () => {
     if (numberOfLikesSent && numberOfLikesSent > 2) {
       setTimeout(() => {
@@ -588,12 +642,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       locations={[0.2, 0.4, 0.5, 1]}>
       <MyStatusBar
         height={
-          isNotificationVisible() && shouldRefreshLikesPromptShow
+          (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
+          isAwardedAsReferee
             ? StatusBarManager.HEIGHT
             : 0
         }
         backgroundColor={
-          isNotificationVisible() === true && shouldRefreshLikesPromptShow
+          (isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
+          isAwardedAsReferee
             ? Color.PURPLE
             : Color.WHITE
         }></MyStatusBar>
@@ -603,8 +659,16 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         isVisible={isSurveyVisible}
         isThankYou={isThankYou}
       />
-      {isNotificationVisible() === true && shouldRefreshLikesPromptShow ? (
-        <RefreshNotification />
+      {(isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
+      isAwardedAsReferee ? ( // test the congrats design first
+        <RefreshNotification
+          hasIcon={isAwardedAsReferee ? false : true}
+          message={
+            isAwardedAsReferee
+              ? translate('refer.congrats_as_referee')
+              : translate('discover.willNotifyWhenLikeRefresh')
+          }
+        />
       ) : (
         <DiscoverHeader
           title={translate('discover.discover')}
@@ -820,6 +884,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         <Subscription
           close={() => setIsSubscriptionVisible(false)}
           isSubscriptionVisible={isSubscriptionVisible}
+        />
+      )}
+      {isVisibleRating && (
+        <Feedback
+          ratingVisibleType={ratingVisibleType}
+          isVisible={isVisibleRating}
+          setVisibleRating={setVisibleRating}
         />
       )}
     </LinearGradient>

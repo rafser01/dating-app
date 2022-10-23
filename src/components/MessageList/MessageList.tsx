@@ -41,7 +41,7 @@ import { TConversation } from '../../fetchers/conversations.types'
 import NotificationAlert from './components/NotificationAlert'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
-import { sendbird } from '../../../App'
+import { sendbird } from '../../../AppWrapper'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import {
@@ -55,7 +55,7 @@ import { TUserQuote } from '../../fetchers/user_quotes.types'
 import { getUserQuotes } from '../../fetchers/user_quotes'
 import { LikedComponent } from './components/Liked.component'
 import { translate } from '../../i18n'
-import { setMessages } from '../../store/matches'
+import { setMessages, updateConversations } from '../../store/matches'
 
 type Props = {
   authUser: TUser
@@ -71,7 +71,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const [hasMoreMessages, setNoMoreMessages] = useState<boolean>(true)
   const netInfo = useNetInfo()
 
-  const conversationUserChat = conversation.members.find(
+  const conversationUserChat = conversation?.members?.find(
     (member) => member.user_id !== authUser?.id
   )
   const { data: conversationUser, isLoading } = useQuery<TUser, Error>(
@@ -91,7 +91,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
     isError: isMatchError,
     error: getMatchError,
   } = useQuery<Matches, Error>(
-    ['Matches', conversation.channel_url],
+    ['Matches', conversation?.channel_url],
     () => getMatch(conversation?.channel_url),
     {
       enabled: !!conversation?.channel_url,
@@ -149,14 +149,14 @@ const MessageList = ({ authUser, conversation }: Props) => {
       formatMsgs && setConversationMessages(formatMsgs)
     }
   }, [
-    messagesList[conversation.channel_url],
+    messagesList[conversation?.channel_url],
     messagesList[conversation?.channel_url]?.length,
     matches?.id,
   ])
   const getFormattedMessages = () => {
-    if (messagesList[conversation.channel_url]) {
+    if (messagesList[conversation?.channel_url]) {
       const formatMsgs =
-        formatMessages(messagesList[conversation.channel_url]) || []
+        formatMessages(messagesList[conversation?.channel_url]) || []
 
       const conversationUserGrades =
         matches &&
@@ -232,9 +232,17 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
 
     const messageResponse = await sendMessageByChannel(
-      conversation.channel_url,
+      conversation?.channel_url,
       conversationUser,
       message
+    )
+    dispatch(
+      updateConversations({
+        url: messageResponse?.channelUrl,
+        lastMessage: messageResponse,
+        unreadMessageCount: 0,
+        sort: true,
+      })
     )
     const previousMessages = messagesList[conversation?.channel_url]
     if (
@@ -327,6 +335,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
         <MessageListShimmer />
       ) : (
         <GiftedChat
+          messagesContainerStyle={styles.messageContainer}
           dateFormat="llll"
           scrollToBottom
           isTyping

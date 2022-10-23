@@ -39,14 +39,39 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
   const requestPurchase = async (sku: string) => {
     try {
       setLoading(true)
-      const result = await requestSubscription(sku)
-      if (result?.transactionId) {
-        mutateReceipt({
-          receipt: JSON.stringify(result),
-          platform: Platform.OS,
-        })
+      await initConnection()
+      setIapInitialized(true)
+      const productIds = subscriptionProducts?.map((item) => item.product_id)
+      const SKUs = Platform.select({
+        ios: productIds,
+        android: productIds,
+      }) as string[]
+      let response
+      // In latest of react-native-iap package, params of getProducts and getSubscriptions has changed
+      if (typeof sku == 'string' && sku.toLowerCase().includes('lifetime')) {
+        response = await getProducts(SKUs)
+      } else {
+        response = await getSubscriptions(SKUs)
+      }
+
+      if (response?.length) {
+        const result = await requestSubscription(sku)
+        if (result?.transactionId) {
+          mutateReceipt({
+            receipt: JSON.stringify(result),
+            platform: Platform.OS,
+          })
+        } else {
+          setLoading(false)
+        }
       } else {
         setLoading(false)
+        captureException(
+          new Error(`SKU/Product id not found in getProducts api ${sku}`),
+          '',
+          ''
+        )
+        Alert.alert('No product found')
       }
     } catch (error) {
       if (error?.message == 'Cannot connect to iTunes Store') {
@@ -74,18 +99,13 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
             const productIds = subscriptionProducts?.map(
               (item) => item.product_id
             )
-            const products = await getProducts(
-              Platform.select({
-                ios: productIds,
-                android: productIds,
-              }) as string[]
-            )
-            const productsInSubscriptionMethod = await getSubscriptions(
-              Platform.select({
-                ios: productIds,
-                android: productIds,
-              }) as string[]
-            )
+            const SKUs = Platform.select({
+              ios: productIds,
+              android: productIds,
+            }) as string[]
+            await initConnection()
+            const products = await getProducts(SKUs)
+            const productsInSubscriptionMethod = await getSubscriptions(SKUs)
             setIapInitialized(true)
             setStoreSubscriptionProducts(
               productsInSubscriptionMethod as unknown

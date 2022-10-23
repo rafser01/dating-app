@@ -78,8 +78,8 @@ android {
         applicationId 'com.bauhauslabs.koin'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 213
-        versionName "3.10.0"
+        versionCode 229
+        versionName "3.11.9"
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
         missingDimensionStrategy 'store', 'play'
         vectorDrawables.useSupportLibrary = true //Added for react native crop image picker
@@ -171,6 +171,7 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+
     }
     buildTypes {
         debug {
@@ -317,3 +318,4 @@ def isNewArchitectureEnabled() {
 }
 
 apply plugin: 'com.google.gms.google-services'
+apply plugin: 'com.google.firebase.crashlytics' // Crashlytics

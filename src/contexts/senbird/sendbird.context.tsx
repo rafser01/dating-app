@@ -20,7 +20,7 @@ import {
   AMPLITUDE_SEND_MESSAGE,
 } from '../../constants/amplitude'
 
-import { sendbird } from '../../../App'
+import { sendbird } from '../../../AppWrapper'
 import {
   setMessages,
   setSendBirdConnection,

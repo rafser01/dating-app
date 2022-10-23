@@ -59,7 +59,7 @@ import {
 import { translate } from '../../i18n'
 import { getSubscriptionPackages } from '../../screens/Settings/SubscriptionModal/Subscription.api'
 import { captureException } from '../../utils/sentry'
-import { sendbird } from '../../../App'
+import { sendbird } from '../../../AppWrapper'
 
 const AccountModal = ({
   visible,
@@ -122,7 +122,13 @@ const AccountModal = ({
       setEnableEmailLikesRefresh(user.email_enabled_likes_refresh || false)
       setUser(user)
     }
-  }, [user])
+  }, [
+    user,
+    user?.push_enabled_likes_refresh,
+    user?.push_enabled_new_matches,
+    user?.push_enabled_new_likes,
+    user?.push_enabled_new_messages,
+  ])
 
   useEffect(() => {
     if (user?.subscription?.is_subscribed) {

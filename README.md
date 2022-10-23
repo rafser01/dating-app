@@ -22,8 +22,8 @@ import { spacing } from 'theme/spacing'
 
 const styles = StyleSheet.create({
  styleName : {
-     margin: spacing[1],
-     padding: spacing[2],
+     margin: spacing.small,
+     padding: spacing['xl'],
  }
 }
 
@@ -230,3 +230,15 @@ Android: (Not yet tested)
 
 - `yarn e2e:ios-build`
 - `yarn e2e:android`
+
+Troubleshot
+
+iOS
+`node: command not found`
+`react-native: command not found`
+
+Solution: Add .xcode.env or .xcode.env.local in ios directory and set node binary path
+
+`export NODE_BINARY=$(which node)`
+
+`ln -s $(which node) /usr/local/bin/node`

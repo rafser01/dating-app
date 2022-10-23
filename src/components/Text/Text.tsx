@@ -21,11 +21,11 @@ const Text = ({
       font={font}
       italic={italic}
       style={[
-        style,
         {
           fontWeight: weight,
           textAlign: align,
         },
+        style,
       ]}>
       {children}
     </TextStyled>
