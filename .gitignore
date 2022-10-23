@@ -170,3 +170,10 @@ ios/tmp.xcconfig
 # NODE_BINARY path should be system and user specific. So ignore the following file to make sure not having issue on build/archive 
 ios/.xcode.env.local
 ios/.xcode.env
+
+
+#detox
+ios/detox/Index/*
+ios/detox/Logs/*
+ios/detox/ModuleCache.noindex/*
+ios/detox/info.plist

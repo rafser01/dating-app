@@ -3,9 +3,26 @@
 <plist version="1.0">
 <dict>
 	<key>files</key>
-	<dict/>
+	<dict>
+		<key>app.config</key>
+		<data>
+		PZjWOJtZHn2A1xbiKNqm5xE1kj0=
+		</data>
+	</dict>
 	<key>files2</key>
-	<dict/>
+	<dict>
+		<key>app.config</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			PZjWOJtZHn2A1xbiKNqm5xE1kj0=
+			</data>
+			<key>hash2</key>
+			<data>
+			Bpqsdua77G1tF/EzFIEvJuMvBLMpgUgYfShkDArSVEc=
+			</data>
+		</dict>
+	</dict>
 	<key>rules</key>
 	<dict>
 		<key>^.*</key>
