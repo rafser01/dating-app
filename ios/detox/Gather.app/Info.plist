@@ -7,9 +7,9 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Gather - Staging</string>
+	<string>Gather</string>
 	<key>CFBundleExecutable</key>
-	<string>Gather - Staging</string>
+	<string>Gather</string>
 	<key>CFBundleIcons</key>
 	<dict>
 		<key>CFBundlePrimaryIcon</key>
@@ -36,7 +36,7 @@
 		</dict>
 	</dict>
 	<key>CFBundleIdentifier</key>
-	<string>com.bauhauslabs.koin.staging</string>
+	<string>com.bauhauslabs.koin</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundlePackageType</key>
@@ -112,13 +112,13 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Gather requires access to your camera to let you add pictures to your groups, events, and profile</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Allow Gather - Staging to access your location</string>
+	<string>Allow Gather to access your location</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>Allow Gather - Staging to access your location</string>
+	<string>Allow Gather to access your location</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>The Gather - Staging  app needs your location to find Catholics near you!</string>
+	<string>The Gather  app needs your location to find Catholics near you!</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Allow Gather - Staging to access your microphone</string>
+	<string>Allow Gather to access your microphone</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Gather needs to access your camera roll so that you can upload images to your groups, events, and profile. Your images will not be shared without your permission</string>
 	<key>NSPhotoLibraryUsageDescription</key>

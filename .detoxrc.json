@@ -5,8 +5,8 @@
   "apps": {
     "ios": {
       "type": "ios.app",
-      "binaryPath": "./ios/detox/Gather - Staging.app",
-      "build": "xcodebuild -workspace ios/Gather.xcworkspace -scheme 'Gather (Staging)' -sdk iphonesimulator -derivedDataPath ios/detox"
+      "binaryPath": "./ios/detox/Gather.app",
+      "build": "xcodebuild -workspace ios/Gather.xcworkspace -configuration Release -scheme 'Gather' -sdk iphonesimulator -derivedDataPath ios/build"
     },
     "android": {
       "type": "android.apk",

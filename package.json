@@ -22,7 +22,7 @@
     "xcode": "xed ios",
     "staging:publish": "mv app.json temp.json; cp app-staging.json app.json; yarn expo:publish; mv temp.json app.json",
     "expo:publish": "expo publish",
-    "e2e:ios-build": "detox build --configuration ios && cp -r './ios/detox/Build/Products/Staging.Debug-iphonesimulator/Gather - Staging.app' ./ios/detox/",
+    "e2e:ios-build": "detox build --configuration ios && cp -r './ios/build/Build/Products/Release-iphonesimulator/Gather.app' ./ios/detox/",
     "e2e:ios": "detox test --configuration ios",
     "e2e:android": "detox test --configuration android",
     "e2e:android-build": "detox build --configuration android",
