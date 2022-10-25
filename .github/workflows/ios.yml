@@ -30,9 +30,9 @@ jobs:
           path: node_modules
           key: node-modules-${{ hashFiles('**/yarn.lock') }}
 
-      - name: Rebuild detox
-        if: steps.cache.outputs.cache-hit == 'true'
-        run: yarn e2e:ios-build
+      # - name: Rebuild detox
+      #   if: steps.cache.outputs.cache-hit == 'true'
+      #   run: yarn e2e:ios-build
 
       - name: Install Dependencies
         if: steps.cache.outputs.cache-hit != 'true'
@@ -45,12 +45,12 @@ jobs:
           path: ios/Pods
           key: pods-${{ hashFiles('**/Podfile.lock') }}
 
-      - name: Update Pods
-        run: |
-          gem update cocoapods xcodeproj
-          sudo xcode-select --switch /Applications/Xcode.app
-          cd ios && pod install && cd ..
+      # - name: Update Pods
+      #   run: |
+      #     gem update cocoapods xcodeproj
+      #     sudo xcode-select --switch /Applications/Xcode.app
+      #     cd ios && pod install && cd ..
       - run: brew tap wix/brew
       - run: brew install applesimutils
-      - run: yarn e2e:ios-build
+      # - run: yarn e2e:ios-build
       - run: yarn detox test --configuration ios --cleanup --debug-synchronization 200
