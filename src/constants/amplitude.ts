@@ -168,3 +168,12 @@ export const AMPLITUDE_HOW_DID_YOU_HEAR_SURVEY = 'Survey Response'
  * Subscription: product id, duration and amount/price
  */
 export const AMPLITUDE_SUBSCRIPTION = 'Subscription'
+
+/**
+ * Referral
+ */
+export const REFERRAL_AWARDED_AS_REFEREE = 'REFERRAL_AWARDED_AS_REFEREE'
+export const REFERRAL_AWARDED_AS_REFERRER = 'REFERRAL_AWARDED_AS_REFERRER'
+export const REFERRAL_FAILED_NOT_VALID = 'REFERRAL_FAILED_NOT_VALID'
+export const REFERRAL_FAILED_NO_REFERRER_FOUND =
+  'REFERRAL_FAILED_NO_REFERRER_FOUND'
