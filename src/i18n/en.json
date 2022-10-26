@@ -285,6 +285,7 @@
     "copy": "COPY",
     "refer_message": "I'm referring you to Gather, the Catholic friending & dating app. If you sign up we'll both unlock in-app rewards!",
     "subject": "Get 10 Free Super Likes",
-    "congrats_as_referee": "Congrats! You and your friend just earned 10 Super Likes — use them well!"
+    "congrats_as_referee": "Congrats! You and your friend just earned 10 Super Likes — use them well!",
+    "congrats_as_referrer": "Congrats! You and your friend just earned 10 Super Likes — use them well!"
   }
 }
