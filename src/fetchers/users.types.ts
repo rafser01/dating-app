@@ -158,3 +158,13 @@ export type TCounters = {
   number_matches: number
   number_likes: number
 }
+
+export type TUserHistoryRequest = {
+  event: string
+  platform: 'ios' | 'android'
+  country?: string
+}
+export type TUserHistoryResponse = {
+  id: string
+  event: string
+}
