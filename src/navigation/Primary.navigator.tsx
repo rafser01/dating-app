@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import { Animated, Linking } from 'react-native'
+import { Animated, Linking, Platform } from 'react-native'
 import * as Notifications from 'expo-notifications'
 import { useDispatch } from 'react-redux'
 import crashlytics from '@react-native-firebase/crashlytics'
@@ -35,10 +35,12 @@ import store, {
 
 import {
   TCounters,
+  TUserHistoryRequest,
   TUserUpdateRequest,
   TUserUpsertPushTokenRequest,
 } from '../fetchers/users.types'
 import {
+  createUserHistory,
   getCounters,
   updateUserProfile,
   upsertUserPushToken,
@@ -58,7 +60,7 @@ import {
   registerFCMToken,
   requestUserPermissionForFCMNotification,
 } from '../utils/register-fcm-token'
-import { testAutomationIds } from '../constants'
+import { AMPLITUDE_PROFILE_SHOWN, testAutomationIds } from '../constants'
 import { sortMessageBy } from '../utils/format-messages'
 import { captureException } from '../utils/sentry'
 import { useNavigation } from '@react-navigation/native'
@@ -133,6 +135,15 @@ export const PrimaryNavigator = () => {
     }
   )
 
+  const { mutate: mutateUserProfileShown } = useMutation(
+    (body: TUserHistoryRequest) => createUserHistory(body),
+    {
+      onError: (e) => {
+        captureException(e as Error, '', '')
+      },
+    }
+  )
+
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
@@ -157,6 +168,10 @@ export const PrimaryNavigator = () => {
     if (user) {
       Sentry.setExtra('userMobile', user?.mobile_number)
       Sentry.setExtra('userId', user?.id)
+      mutateUserProfileShown({
+        event: AMPLITUDE_PROFILE_SHOWN,
+        platform: Platform.OS as 'ios' | 'android',
+      })
     }
     DeviceInfo.getUniqueId().then((id) => Sentry.setExtra('deviceId', id))
 

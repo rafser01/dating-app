@@ -135,6 +135,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     token,
     shouldRefreshLikesPromptShow,
     isAwardedAsReferee,
+    isAwardedAsReferrer,
   } = useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
@@ -529,12 +530,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [user?.has_seen_survey, numberOfLikesSent])
 
   useEffect(() => {
-    if (isAwardedAsReferee) {
+    if (isAwardedAsReferee || isAwardedAsReferrer) {
       setTimeout(() => {
         dispatch(updateReferAward('reset'))
       }, 7000)
     }
-  }, [isAwardedAsReferee])
+  }, [isAwardedAsReferee, isAwardedAsReferrer])
 
   const surveyProcessing = async () => {
     if (numberOfLikesSent && numberOfLikesSent > 2) {
@@ -635,6 +636,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   const { white, gradientGray1, gradientGray2, gradientGray3 } = theme.colors
+  const refreshNotificationMessage = isAwardedAsReferee
+    ? translate('refer.congrats_as_referee')
+    : isAwardedAsReferrer
+    ? translate('refer.congrats_as_referrer')
+    : translate('discover.willNotifyWhenLikeRefresh')
   return (
     <LinearGradient
       style={styles.container}
@@ -643,13 +649,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
-          isAwardedAsReferee
+          isAwardedAsReferee ||
+          isAwardedAsReferrer
             ? StatusBarManager.HEIGHT
             : 0
         }
         backgroundColor={
           (isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
-          isAwardedAsReferee
+          isAwardedAsReferee ||
+          isAwardedAsReferrer
             ? Color.PURPLE
             : Color.WHITE
         }></MyStatusBar>
@@ -660,14 +668,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         isThankYou={isThankYou}
       />
       {(isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
-      isAwardedAsReferee ? ( // test the congrats design first
+      isAwardedAsReferee ||
+      isAwardedAsReferrer ? ( // test the congrats design first
         <RefreshNotification
-          hasIcon={isAwardedAsReferee ? false : true}
-          message={
-            isAwardedAsReferee
-              ? translate('refer.congrats_as_referee')
-              : translate('discover.willNotifyWhenLikeRefresh')
-          }
+          hasIcon={isAwardedAsReferee || isAwardedAsReferrer ? false : true}
+          message={refreshNotificationMessage}
         />
       ) : (
         <DiscoverHeader
