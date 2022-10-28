@@ -30,6 +30,9 @@ import {
   AMPLITUDE_ACCOUNT_CREATED,
   AMPLITUDE_LOGIN,
   AMPLITUDE_VERIFY_PHONE_NUMBER,
+  REFERRAL_AWARDED_AS_REFEREE,
+  REFERRAL_FAILED_NOT_VALID,
+  REFERRAL_FAILED_NO_REFERRER_FOUND,
 } from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { testAutomationIds } from '../../constants/testConfig'
@@ -85,8 +88,33 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
               response?.referrer_msg == 'No referrer found' ||
               response?.referrer_msg == 'Not valid'
             ) {
+              if (response?.referrer_msg == 'No referrer found') {
+                await Amplitude.logEventWithPropertiesAsync(
+                  REFERRAL_FAILED_NO_REFERRER_FOUND,
+                  {
+                    referral_link: referrer,
+                    referee_mobile_number: response?.mobile_number,
+                  }
+                )
+              } else if (response?.referrer_msg == 'Not valid') {
+                await Amplitude.logEventWithPropertiesAsync(
+                  REFERRAL_FAILED_NOT_VALID,
+                  {
+                    referral_link: referrer,
+                    referee_mobile_number: response?.mobile_number,
+                  }
+                )
+              }
               dispatch(updateReferAward(response.referrer_msg))
             } else if (response.referrer_msg == 'Awarded') {
+              // amplitude event
+              await Amplitude.logEventWithPropertiesAsync(
+                REFERRAL_AWARDED_AS_REFEREE,
+                {
+                  referral_link: referrer,
+                  referee_mobile_number: response?.mobile_number,
+                }
+              )
               dispatch(updateReferAward('referee'))
             }
             await storage.remove(REFERRAL_LINK)
