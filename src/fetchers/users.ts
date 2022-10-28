@@ -13,6 +13,7 @@ import {
   URL_USER_UPDATE_PUSH_TOKEN,
   URL_USER_PUSH_NOTIFICATION_NEW_MESSAGE,
   URL_USERS_COUNTERS,
+  URL_USER_HISTORY,
 } from './urls'
 import {
   TUserProfileCompletedResponse,
@@ -23,6 +24,8 @@ import {
   TUserUpsertPushTokenRequest,
   TPushNotificationNewMessageRequest,
   TCounters,
+  TUserHistoryResponse,
+  TUserHistoryRequest,
 } from './users.types'
 import { AMPLITUDE_DELETE_USER } from '../constants/amplitude'
 import * as Amplitude from 'expo-analytics-amplitude'
@@ -121,4 +124,11 @@ export const pushNotificationNewMessage = async (
 export const getCounters = async (): Promise<TCounters> => {
   const res = await axios.get(URL_USERS_COUNTERS.path())
   return res?.data?.data
+}
+
+export const createUserHistory = async (
+  body: TUserHistoryRequest
+): Promise<TUserHistoryResponse> => {
+  const response = await axios.post(URL_USER_HISTORY.path(), body)
+  return response?.data?.data
 }
