@@ -287,5 +287,9 @@
     "subject": "Get 10 Free Super Likes",
     "congrats_as_referee": "Congrats! You and your friend just earned 10 Super Likes — use them well!",
     "congrats_as_referrer": "Congrats! You and your friend just earned 10 Super Likes — use them well!"
+  },
+  "likesDecision": {
+    "send_like": "Send Like",
+    "add_a_comment": "Add a comment"
   }
 }

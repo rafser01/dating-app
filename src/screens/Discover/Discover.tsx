@@ -99,6 +99,7 @@ import { getUserRemainingLikes } from '../../fetchers/likes'
 import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
 import { NotifyMe } from './components/NotifyMe.prompt'
 import { Feedback } from '../../components/Feedback/Feedback'
+import { LikesDecision } from '../LikesDecision/LikesDecision'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -128,6 +129,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [ratingVisibleType, setRatingVisibleType] = useState<
     'initial' | 'twoWeeks' | 'fourWeeks' | null
   >(null)
+  const [isLikesDecisionVisible, setLikesDecisionVisible] =
+    useState<boolean>(false)
+  const [selectedMedia, setLikesMedia] = useState<{
+    id: string
+    type: 'image' | 'quote'
+  } | null>(null)
   const {
     isRefreshTokenLoading,
     user,
@@ -595,6 +602,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const onPressLikeHandler = (id: string, type: LikeType) => {
     // store likes count on async storage
+    setLikesDecisionVisible(true)
+    setLikesMedia({ id, type })
     setIsLike(true), handleLike(id, type)
   }
 
@@ -641,7 +650,16 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     : isAwardedAsReferrer
     ? translate('refer.congrats_as_referrer')
     : translate('discover.willNotifyWhenLikeRefresh')
-  return (
+  return isLikesDecisionVisible ? (
+    <LikesDecision
+      from="discover"
+      cancel={() => setLikesDecisionVisible(false)}
+      friend={recommendedUser}
+      type={selectedMedia?.type}
+      remainingSuperLikes={5}
+      id={selectedMedia?.id}
+    />
+  ) : (
     <LinearGradient
       style={styles.container}
       colors={[white, gradientGray1, gradientGray2, gradientGray3]}
@@ -831,7 +849,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         </DiscoverContent>
       </ScrollView>
 
-      {recommendedUser && (
+      {recommendedUser && !isLikesDecisionVisible && (
         <Animated.View
           style={{
             transform: [
