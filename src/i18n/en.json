@@ -27,7 +27,8 @@
     "feedback": "How would you rate Gather?",
     "feedback_placeholder": "Tap the number of stars you would give Gather on scale of 1-5!",
     "not_now": "Not Now",
-    "feedback_input_placeholder": "Leave your feedback"
+    "feedback_input_placeholder": "Leave your feedback",
+    "done": "Done"
   },
   "landing": {
     "signupAgree": "By signing up, you agree to our ",

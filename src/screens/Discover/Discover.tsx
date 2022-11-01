@@ -601,10 +601,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   const onPressLikeHandler = (id: string, type: LikeType) => {
-    // store likes count on async storage
+    setLikesDecisionVisible(false)
+    setIsLike(true), handleLike(id, type)
+  }
+
+  const openLikesDecision = (id: string, type: LikeType) => {
     setLikesDecisionVisible(true)
     setLikesMedia({ id, type })
-    setIsLike(true), handleLike(id, type)
   }
 
   const isNotificationVisible = (): boolean | 'notify' => {
@@ -658,6 +661,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       type={selectedMedia?.type}
       remainingSuperLikes={5}
       id={selectedMedia?.id}
+      onRegularLike={onPressLikeHandler}
     />
   ) : (
     <LinearGradient
@@ -800,7 +804,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 ]}>
                 <DiscoverProfile
                   user={recommendedUser}
-                  onPressLike={onPressLikeHandler}
+                  onPressLike={openLikesDecision}
                   isOutOfLikes={isOutOfLikes}
                 />
               </Animated.View>
@@ -922,7 +926,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
 export default DiscoverScreen
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   animatedContainer: {
     width: SCREEN_WIDTH,
     height: 250,

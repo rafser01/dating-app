@@ -7,4 +7,5 @@ export type TLikesDecision = {
   remainingSuperLikes: number
   from: 'discover' | 'liked'
   cancel: () => void
+  onRegularLike: (id: string, type: 'discover' | 'liked') => void
 }

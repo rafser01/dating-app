@@ -10,13 +10,15 @@ export const styles = StyleSheet.create({
   },
   comment: {
     width: '100%',
-    height: 80,
+    height: 60,
     borderWidth: 2,
     borderColor: palette.grey5,
     borderRadius: 10,
     justifyContent: 'center',
     paddingHorizontal: 10,
     marginBottom: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   actionContainer: { flexDirection: 'row' },
   superLikeBtn: {
@@ -36,4 +38,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 20,
   },
+  doneGroup: { flex: 0.2, alignItems: 'center', justifyContent: 'center' },
+  commentInput: { flex: 0.8 },
+  height: { height: 20 },
+  superLikeAnimation: { backgroundColor: palette.white },
 })

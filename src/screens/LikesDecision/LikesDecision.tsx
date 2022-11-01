@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
   TextInput,
   View,
@@ -8,6 +8,7 @@ import {
   Easing,
 } from 'react-native'
 import { useQuery } from 'react-query'
+import * as Animatable from 'react-native-animatable'
 
 import { Text } from '../../components'
 import Button from '../../components/Button'
@@ -24,6 +25,7 @@ import { getImageUrl } from '../../utils/media'
 import { TLikesDecision } from './LikesDecision.props'
 import StarIcon from '../../assets/icons/star.png'
 import { styles } from './LikesDecision.styles'
+import { SendSuperLikesAnimation } from './SendSuperLikesAnimation'
 
 export const LikesDecision: React.FC<TLikesDecision> = ({
   type,
@@ -31,9 +33,12 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
   friend,
   remainingSuperLikes,
   cancel,
+  onRegularLike,
 }) => {
   const mainViewToCenter = useRef(new Animated.Value(0)).current
-
+  const [comments, setComments] = useState<string>('')
+  const [isSendLikeAnimationVisible, setSendLikeAnimation] =
+    useState<boolean>(false)
   useEffect(() => {
     Animated.timing(mainViewToCenter, {
       toValue: 1,
@@ -90,6 +95,8 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
     )
   }
 
+  const remainingCharacterLimit = 180 - comments.length
+
   const renderComment = () => {
     return (
       <View style={styles.comment}>
@@ -98,20 +105,52 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
           multiline={true}
           placeholder={translate('likesDecision.add_a_comment')}
           placeholderTextColor={palette.grey4}
+          value={comments}
+          onChangeText={setComments}
+          style={styles.commentInput}
         />
+        <View style={styles.doneGroup}>
+          <View style={styles.height}>
+            {remainingCharacterLimit < 50 && (
+              <Animatable.Text
+                easing={'ease-in-out'}
+                useNativeDriver={true}
+                animation="fadeIn"
+                style={{
+                  color:
+                    remainingCharacterLimit < 10
+                      ? palette.error
+                      : palette.grey3,
+                }}>
+                {remainingCharacterLimit}
+              </Animatable.Text>
+            )}
+          </View>
+          <View style={styles.height}>
+            <Text>{translate('common.done')}</Text>
+          </View>
+        </View>
       </View>
     )
+  }
+
+  const sendSuperLike = () => {
+    setSendLikeAnimation(true)
+    setTimeout(() => {
+      setSendLikeAnimation(false)
+    }, 3000)
   }
 
   const renderAction = () => {
     return (
       <View>
         <View style={styles.actionContainer}>
-          <TouchableOpacity style={styles.superLikeBtn}>
+          <TouchableOpacity style={styles.superLikeBtn} onPress={sendSuperLike}>
             <Text>{remainingSuperLikes}</Text>
             <Image source={StarIcon} style={styles.superLikeIndicatorIcon} />
           </TouchableOpacity>
           <Button
+            onPress={() => onRegularLike(id, type)}
             style={styles.sendLikeBtn}
             text={translate('likesDecision.send_like')}></Button>
         </View>
@@ -131,28 +170,39 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
     )
   }
   return (
-    <Animated.View
-      style={[
-        styles.container,
-        {
-          transform: [
-            {
-              translateY: mainViewToCenter.interpolate({
-                inputRange: [0, 0.5, 1],
-                outputRange: [
-                  0,
-                  type == 'quote' ? 100 : 70,
-                  type == 'quote' ? 200 : 140,
-                ],
-              }),
-            },
-          ],
-        },
-      ]}>
-      {renderTitle()}
-      {type == 'image' ? renderImage() : renderQuote()}
-      {renderComment()}
-      {renderAction()}
-    </Animated.View>
+    <>
+      <Animated.View
+        style={[
+          styles.container,
+          {
+            transform: [
+              {
+                translateY: mainViewToCenter.interpolate({
+                  inputRange: [0, 0.5, 1],
+                  outputRange: [
+                    0,
+                    type == 'quote' ? 100 : 70,
+                    type == 'quote' ? 200 : 140,
+                  ],
+                }),
+              },
+            ],
+            opacity: mainViewToCenter.interpolate({
+              inputRange: [0, 0.2, 0.5, 1],
+              outputRange: [0, 0.2, 0.5, 1],
+            }),
+          },
+        ]}>
+        {renderTitle()}
+        {type == 'image' ? renderImage() : renderQuote()}
+        {renderComment()}
+        {renderAction()}
+      </Animated.View>
+      {isSendLikeAnimationVisible && (
+        <SendSuperLikesAnimation
+          stopAnimation={() => setSendLikeAnimation(false)}
+        />
+      )}
+    </>
   )
 }
