@@ -100,6 +100,7 @@ import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
 import { NotifyMe } from './components/NotifyMe.prompt'
 import { Feedback } from '../../components/Feedback/Feedback'
 import { LikesDecision } from '../LikesDecision/LikesDecision'
+import { LikesReceive } from '../LikesDecision/LikesReceive'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -135,6 +136,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     id: string
     type: 'image' | 'quote'
   } | null>(null)
+  const [likeDecisionMode] = useState<'receive' | 'send'>('send')
   const {
     isRefreshTokenLoading,
     user,
@@ -654,15 +656,29 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     ? translate('refer.congrats_as_referrer')
     : translate('discover.willNotifyWhenLikeRefresh')
   return isLikesDecisionVisible ? (
-    <LikesDecision
-      from="discover"
-      cancel={() => setLikesDecisionVisible(false)}
-      friend={recommendedUser}
-      type={selectedMedia?.type}
-      remainingSuperLikes={5}
-      id={selectedMedia?.id}
-      onRegularLike={onPressLikeHandler}
-    />
+    likeDecisionMode == 'send' ? (
+      <LikesDecision
+        from="discover"
+        cancel={() => setLikesDecisionVisible(false)}
+        friend={recommendedUser}
+        type={selectedMedia?.type}
+        remainingSuperLikes={5}
+        id={selectedMedia?.id}
+        onRegularLike={onPressLikeHandler}
+        setShowTab={setShowTab}
+      />
+    ) : (
+      <LikesReceive
+        from="discover"
+        cancel={() => setLikesDecisionVisible(false)}
+        friend={recommendedUser}
+        type={selectedMedia?.type}
+        remainingSuperLikes={5}
+        id={selectedMedia?.id}
+        onRegularLike={onPressLikeHandler}
+        setShowTab={setShowTab}
+      />
+    )
   ) : (
     <LinearGradient
       style={styles.container}

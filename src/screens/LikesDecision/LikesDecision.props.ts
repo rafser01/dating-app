@@ -8,4 +8,5 @@ export type TLikesDecision = {
   from: 'discover' | 'liked'
   cancel: () => void
   onRegularLike: (id: string, type: 'discover' | 'liked') => void
+  setShowTab: (v: boolean) => void
 }

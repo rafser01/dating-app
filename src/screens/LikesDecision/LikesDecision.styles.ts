@@ -40,6 +40,40 @@ export const styles = StyleSheet.create({
   },
   doneGroup: { flex: 0.2, alignItems: 'center', justifyContent: 'center' },
   commentInput: { flex: 0.8 },
+  messageInput: { flex: 1 },
   height: { height: 20 },
   superLikeAnimation: { backgroundColor: palette.white },
+  reLikeButton: { width: '100%', height: 50 },
+  reLikeOfSuperLikes: {
+    width: '100%',
+    height: 50,
+    backgroundColor: palette.darkYellow,
+  },
+  leftArrow: {
+    position: 'absolute',
+
+    bottom: -10,
+
+    borderLeftWidth: 15,
+    borderRightWidth: 15,
+    borderBottomWidth: 30,
+    borderLeftColor: palette.transparent,
+    borderRightColor: palette.transparent,
+    borderBottomColor: palette.lightYellow,
+    transform: [
+      {
+        rotate: '90deg',
+      },
+    ],
+  },
+  photoComment: {
+    borderRadius: 10,
+    maxWidth: '80%',
+    padding: 20,
+    marginTop: -40,
+    marginBottom: 15,
+    alignSelf: 'flex-start',
+  },
+  titleGroup: { flexDirection: 'row', alignItems: 'center' },
+  titleWithIcon: { width: 30, height: 30, marginRight: 5 },
 })

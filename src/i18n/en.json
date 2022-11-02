@@ -291,6 +291,8 @@
   },
   "likesDecision": {
     "send_like": "Send Like",
-    "add_a_comment": "Add a comment"
+    "add_a_comment": "Add a comment",
+    "matchWith": "Match with",
+    "writeAMessage": "Write a message"
   }
 }
