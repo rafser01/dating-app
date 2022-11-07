@@ -4,9 +4,12 @@ import { ChatItemAvatarProps } from './ChatItemAvatar.props'
 import { ChatName } from '../../ChatItem.styled'
 import { getAvatarUrl } from '../../../../utils/media'
 import { CHAT_AVATAR_WIDTH, styles } from './ChatItemAvatar.styled'
-import { View } from 'react-native'
+import { View, Image as RNImage } from 'react-native'
 
-const ChatItemAvatar = ({ conversationMember }: ChatItemAvatarProps) => {
+const ChatItemAvatar: React.FC<ChatItemAvatarProps> = ({
+  conversationMember,
+  hasStarIcon,
+}) => {
   const avatarUrl = getAvatarUrl(conversationMember.avatar, CHAT_AVATAR_WIDTH)
 
   return !avatarUrl ? (
@@ -14,11 +17,21 @@ const ChatItemAvatar = ({ conversationMember }: ChatItemAvatarProps) => {
       <ChatName>{`${conversationMember.nickname.charAt(0)}`}</ChatName>
     </View>
   ) : (
-    <Image
-      url={getAvatarUrl(conversationMember.avatar, CHAT_AVATAR_WIDTH)}
-      style={styles.imageStyle}
-      loaderStyle={styles.loaderStyle}
-    />
+    <View>
+      <Image
+        url={getAvatarUrl(conversationMember.avatar, CHAT_AVATAR_WIDTH)}
+        style={styles.imageStyle}
+        loaderStyle={styles.loaderStyle}
+      />
+      {hasStarIcon && (
+        <View style={styles.starIconGroup}>
+          <RNImage
+            style={styles.starIcon}
+            source={require('../../../../assets/icons/star-tiny.png')}
+          />
+        </View>
+      )}
+    </View>
   )
 }
 

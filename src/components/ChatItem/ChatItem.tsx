@@ -34,7 +34,12 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
   return (
     <View>
       <ChatItemContainer onPress={onSelected}>
-        {otherUser && <ChatItemAvatar conversationMember={otherUser} />}
+        {otherUser && (
+          <ChatItemAvatar
+            hasStarIcon={conversation?.isSuperLike}
+            conversationMember={otherUser}
+          />
+        )}
         <ChatItemTextContainer>
           <ChatItemTitle read={currentConversation?.unread_message_count === 0}>
             {isDeleted ? translate('common.deletedUser') : otherUser?.nickname}
