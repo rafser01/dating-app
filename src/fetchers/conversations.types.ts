@@ -25,9 +25,8 @@ export type TConversation = {
   members: TConversationMember[]
   unread_mention_count: number
   unread_message_count: number
-  sb_app_id: string
-  sb_user_access_token: string
   channel: object
+  isSuperLike: boolean
 }
 
 export type TConversationResponse = {
