@@ -97,6 +97,14 @@ export type TUser = {
   has_responded_rating_prompt?: boolean
 }
 
+export type RecommendedUser = TUser & {
+  interested: boolean // for recommendations api
+  comment: string | null
+  liked_image_id: string | null
+  liked_quote_id: string | null
+  super_like: boolean
+}
+
 export interface Metro {
   name: string
   state: string

@@ -69,13 +69,13 @@ export const getImageUrl = (
   image: TUserImage,
   options?: IImageOptions
 ): string => {
-  let url = image.cloudinary_url || image.url || image.s3_url
+  let url = image?.cloudinary_url || image?.url || image?.s3_url
 
   // If url is not there, then use path
   if (!url) {
     url = `${CLOUDINARY_BASE}${
       Config.TARGET_NAME === 'production' ? 'prod' : Config.TARGET_NAME
-    }/${image.path}`
+    }/${image?.path}`
   }
 
   if (url.includes('cloudinary')) {

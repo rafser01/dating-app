@@ -10,7 +10,7 @@ import { palette } from '../../../theme'
 type Props = {
   remainingSuperLikes?: number
   sendSuperLike?: () => void
-  onRegularLike?: () => void
+  sendLike?: () => void
   likesText: string
   cancelText: string
   close?: () => void
@@ -21,7 +21,7 @@ export const Action: React.FC<Props> = ({
   likesText,
   remainingSuperLikes,
   sendSuperLike,
-  onRegularLike,
+  sendLike,
   close,
   cancelText,
   hasSuperLikeFunc,
@@ -37,7 +37,7 @@ export const Action: React.FC<Props> = ({
           </TouchableOpacity>
         )}
         <Button
-          onPress={onRegularLike}
+          onPress={sendLike}
           style={
             hasSuperLikeFunc
               ? styles.sendLikeBtn

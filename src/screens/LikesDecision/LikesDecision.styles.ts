@@ -69,8 +69,9 @@ export const styles = StyleSheet.create({
   photoComment: {
     borderRadius: 10,
     maxWidth: '80%',
-    padding: 20,
-    marginTop: -40,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    marginTop: -30,
     marginBottom: 15,
     alignSelf: 'flex-start',
   },

@@ -5,7 +5,7 @@ import LikesProfileScreen from '../screens/LikesProfile/LikesProfile'
 import { palette } from '../theme/palette'
 import TabHeader from './components/TabHeader'
 import ItsAMatchScreen from '../screens/ItsAMatch'
-import { TUser } from '../fetchers/users.types'
+import { RecommendedUser, TUser } from '../fetchers/users.types'
 import { MessagesNavigator } from './Messages.navigator'
 import MessageHeader from './components/MessageHeader'
 import {
@@ -15,7 +15,7 @@ import {
 
 export type LikesParamList = {
   LIKES_SCREEN: undefined
-  LIKES_PROFILE_SCREEN: { user: TUser; avatar: string | false | null }
+  LIKES_PROFILE_SCREEN: { user: RecommendedUser; avatar: string | false | null }
   ITS_A_MATCH_SCREEN: {
     channelUrl: string
     conversationUser: TUser
@@ -62,7 +62,13 @@ export function LikesNavigator({ setShowTab }: Props) {
       />
       <Stack.Screen
         name="LIKES_PROFILE_SCREEN"
-        component={LikesProfileScreen}
+        children={({ navigation, route }) => (
+          <LikesProfileScreen
+            route={route}
+            navigation={navigation}
+            setShowTab={setShowTab}
+          />
+        )}
         options={{ headerShown: false }}
       />
       <Stack.Screen

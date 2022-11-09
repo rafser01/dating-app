@@ -1,7 +1,7 @@
-import { TUser } from '../../fetchers/users.types'
+import { RecommendedUser, TUser } from '../../fetchers/users.types'
 
 export type Props = {
-  friend: TUser
+  friend: RecommendedUser | TUser
   id?: string
   setQuoteViewHeight: (v: number) => void
 }

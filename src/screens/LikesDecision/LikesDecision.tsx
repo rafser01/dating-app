@@ -7,7 +7,7 @@ import { TLikesDecision } from './LikesDecision.props'
 import { styles } from './LikesDecision.styles'
 import { SendSuperLikesAnimation } from './SendSuperLikesAnimation'
 import { Title } from './component/Title'
-import { Photo } from './component/Photo'
+import { Photo } from '../../components/ProfilePhoto/Photo'
 import { Quote } from './component/Quote'
 import { AnimateToCenter } from '../../components/Animate/AnimateToCenter/AnimateToCenter'
 import { Action } from './component/Action'
@@ -19,13 +19,16 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
   friend,
   remainingSuperLikes,
   cancel,
-  onRegularLike,
+  sendLike,
   setShowTab,
+  mutateUpsertGrade,
+  from,
 }) => {
   let mainViewToCenter: Animated.Value
 
   const [isSendLikeAnimationVisible, setSendLikeAnimation] =
     useState<boolean>(false)
+  const [inputText, setInputText] = useState<string>('')
 
   if (!id) {
     return null
@@ -35,6 +38,27 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
 
   const [quoteHeight, setQuoteViewHeight] = useState<number>()
   const sendSuperLike = () => {
+    sendLike()
+    if (type == 'image') {
+      mutateUpsertGrade({
+        recipient_user_id: friend.id,
+        liked: true,
+        image_id: id,
+        source: from,
+        comment: inputText,
+        super_like: true,
+      })
+    } else {
+      mutateUpsertGrade({
+        recipient_user_id: friend.id,
+        liked: true,
+        quote_id: id,
+        source: from,
+        comment: inputText,
+        super_like: true,
+      })
+    }
+
     setSendLikeAnimation(true)
     setTimeout(() => {
       setSendLikeAnimation(false)
@@ -83,7 +107,12 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
             id={id}
           />
         )}
-        <TextBox setBottomMargin={setBottomMargin} type="comment" />
+        <TextBox
+          inputText={inputText}
+          setInputText={setInputText}
+          setBottomMargin={setBottomMargin}
+          type="comment"
+        />
         <Action
           sendSuperLike={sendSuperLike}
           remainingSuperLikes={remainingSuperLikes}
@@ -91,7 +120,26 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
           cancelText={translate('common.cancel')}
           hasSuperLikeFunc={true}
           likesText={`${translate('likesDecision.send_like')}`}
-          onRegularLike={() => onRegularLike(id, type)}
+          sendLike={() => {
+            sendLike()
+            if (type == 'image') {
+              mutateUpsertGrade({
+                recipient_user_id: friend.id,
+                liked: true,
+                image_id: id,
+                source: from,
+                comment: inputText,
+              })
+            } else {
+              mutateUpsertGrade({
+                recipient_user_id: friend.id,
+                liked: true,
+                quote_id: id,
+                source: from,
+                comment: inputText,
+              })
+            }
+          }}
         />
       </AnimateToCenter>
       {isSendLikeAnimationVisible && (
