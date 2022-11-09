@@ -38,6 +38,7 @@ import { theme } from '../../theme'
 import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
 import { RecommendedUser } from '../../fetchers/users.types'
 import { LikesReceive } from '../LikesDecision/LikesReceive'
+import { translate } from '../../i18n'
 
 const LikesProfileScreen = ({
   route,
@@ -255,7 +256,12 @@ const LikesProfileScreen = ({
                 {user.comment && user.liked_image_id && (
                   <CommentedPicture
                     paddingHorizontal={0}
-                    comment={user.comment}
+                    comment={
+                      user.comment ||
+                      (user.liked_image_id &&
+                        translate('likesDecision.liked_your_photo')) ||
+                      ''
+                    }
                     liked_image_id={user.liked_image_id}
                     me={authUser as RecommendedUser}
                   />

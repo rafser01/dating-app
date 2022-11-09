@@ -816,7 +816,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                       paddingHorizontal={0}
                       me={user as RecommendedUser}
                       liked_image_id={recommendedUser?.liked_image_id}
-                      comment={recommendedUser.comment}
+                      comment={
+                        recommendedUser.comment ||
+                        (recommendedUser.liked_image_id &&
+                          translate('likesDecision.liked_your_photo')) ||
+                        ''
+                      }
                     />
                   )}
                 <DiscoverProfile
