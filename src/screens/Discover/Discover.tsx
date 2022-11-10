@@ -650,7 +650,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     !recommendedUser?.interested ? (
       <LikesDecision
         from="discover"
-        cancel={() => setLikesDecisionVisible(false)}
+        cancel={() => {
+          setLikesDecisionVisible(false)
+          setShowTab(true)
+        }}
         friend={recommendedUser as RecommendedUser}
         type={selectedMedia?.type as 'image' | 'quote'}
         remainingSuperLikes={remainingLikesData?.super as number}
@@ -662,7 +665,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     ) : (
       <LikesReceive
         from="discover"
-        cancel={() => setLikesDecisionVisible(false)}
+        cancel={() => {
+          setLikesDecisionVisible(false)
+          setShowTab(true)
+        }}
         friend={recommendedUser}
         type={selectedMedia?.type as 'image' | 'quote'}
         id={selectedMedia?.id as string}
@@ -907,8 +913,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     : MessageIconRegular
                 }
                 size={25}
-                imageSize={25}
+                imageSize={30}
                 shadowBackground
+                padding={14}
                 onPress={() => {
                   recommendedUser?.images?.length &&
                     openLikesDecision(recommendedUser.images[0].id, 'image')
