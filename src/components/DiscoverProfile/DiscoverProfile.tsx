@@ -29,6 +29,7 @@ const DiscoverProfile = ({
   onPressLike,
   hideUserTitle,
   isOutOfLikes,
+  hideLikeButton,
 }: DiscoverProfileProps) => {
   const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
 
@@ -82,6 +83,7 @@ const DiscoverProfile = ({
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               <HeartButton
+                hide={hideLikeButton}
                 userId={user.id}
                 onPressed={() => {
                   onImageLikePress(0)
@@ -107,6 +109,7 @@ const DiscoverProfile = ({
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               <HeartButton
+                hide={hideLikeButton}
                 userId={user.id}
                 onPressed={() => {
                   onImageLikePress(1)
@@ -146,6 +149,7 @@ const DiscoverProfile = ({
           {!hideUserTitle && (
             <DiscoverProfileLikeCard>
               <HeartButton
+                hide={hideLikeButton}
                 userId={user.id}
                 onPressed={() => {
                   onQuoteLike(0)
@@ -164,6 +168,7 @@ const DiscoverProfile = ({
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               <HeartButton
+                hide={hideLikeButton}
                 userId={user.id}
                 onPressed={() => {
                   onImageLikePress(2)
@@ -182,6 +187,7 @@ const DiscoverProfile = ({
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               <HeartButton
+                hide={hideLikeButton}
                 userId={user.id}
                 onPressed={() => {
                   onImageLikePress(3)
@@ -203,6 +209,7 @@ const DiscoverProfile = ({
           {!hideUserTitle && (
             <DiscoverProfileLikeCard>
               <HeartButton
+                hide={hideLikeButton}
                 userId={user.id}
                 onPressed={() => {
                   onQuoteLike(1)
@@ -221,6 +228,7 @@ const DiscoverProfile = ({
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               <HeartButton
+                hide={hideLikeButton}
                 userId={user.id}
                 onPressed={() => {
                   onImageLikePress(4)
@@ -242,6 +250,7 @@ const DiscoverProfile = ({
           {!hideUserTitle && (
             <DiscoverProfileLikeCard>
               <HeartButton
+                hide={hideLikeButton}
                 userId={user.id}
                 onPressed={() => {
                   onQuoteLike(2)
@@ -260,6 +269,7 @@ const DiscoverProfile = ({
           {!hideUserTitle && (
             <DiscoverProfileLikeContainer>
               <HeartButton
+                hide={hideLikeButton}
                 userId={user.id}
                 onPressed={() => {
                   onImageLikePress(5)

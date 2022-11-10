@@ -253,13 +253,13 @@ const LikesProfileScreen = ({
                     ],
                   },
                 ]}>
-                {user.comment && user.liked_image_id && (
+                {user.liked_image_id && (
                   <CommentedPicture
+                    isSuperLike={user?.super_like}
                     paddingHorizontal={0}
                     comment={
                       user.comment ||
-                      (user.liked_image_id &&
-                        translate('likesDecision.liked_your_photo')) ||
+                      translate('likesDecision.liked_your_photo') ||
                       ''
                     }
                     liked_image_id={user.liked_image_id}

@@ -42,7 +42,6 @@ import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
 import {
-  DiscoverDislikeContainer,
   DiscoverEmptyContainer,
   DiscoverPreference,
   DiscoverPreferenceIcon,
@@ -58,6 +57,8 @@ import { DiscoverContent } from './Discover.styled'
 
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
+import MessageIconRegular from '../../assets/icons/message-regular.png'
+import MessageIconSuperLike from '../../assets/icons/message-superlike.png'
 import HeartIcon from '../../assets/icons/heart_primary.png'
 import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 
@@ -810,24 +811,24 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     ],
                   },
                 ]}>
-                {recommendedUser?.comment &&
-                  recommendedUser?.liked_image_id && (
-                    <CommentedPicture
-                      paddingHorizontal={0}
-                      me={user as RecommendedUser}
-                      liked_image_id={recommendedUser?.liked_image_id}
-                      comment={
-                        recommendedUser.comment ||
-                        (recommendedUser.liked_image_id &&
-                          translate('likesDecision.liked_your_photo')) ||
-                        ''
-                      }
-                    />
-                  )}
+                {recommendedUser?.liked_image_id && (
+                  <CommentedPicture
+                    paddingHorizontal={0}
+                    me={user as RecommendedUser}
+                    liked_image_id={recommendedUser?.liked_image_id}
+                    isSuperLike={recommendedUser?.super_like}
+                    comment={
+                      recommendedUser.comment ||
+                      translate('likesDecision.liked_your_photo') ||
+                      ''
+                    }
+                  />
+                )}
                 <DiscoverProfile
                   user={recommendedUser}
                   onPressLike={openLikesDecision}
                   isOutOfLikes={isOutOfLikes}
+                  hideLikeButton={recommendedUser.interested}
                 />
               </Animated.View>
               <Animated.View
@@ -887,7 +888,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               },
             ],
           }}>
-          <DiscoverDislikeContainer>
+          <View style={styles.dislikeContainer}>
             <RoundButton
               image={DislikeIcon}
               size={25}
@@ -898,7 +899,23 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 handleDislike()
               }}
             />
-          </DiscoverDislikeContainer>
+            {recommendedUser.interested && (
+              <RoundButton
+                image={
+                  recommendedUser.super_like
+                    ? MessageIconSuperLike
+                    : MessageIconRegular
+                }
+                size={25}
+                imageSize={25}
+                shadowBackground
+                onPress={() => {
+                  recommendedUser?.images?.length &&
+                    openLikesDecision(recommendedUser.images[0].id, 'image')
+                }}
+              />
+            )}
+          </View>
         </Animated.View>
       )}
 
@@ -966,4 +983,12 @@ export const styles = StyleSheet.create({
     marginTop: SCREEN_WIDTH * 0.2,
   },
   container: { flex: 1 },
+  dislikeContainer: {
+    bottom: 80,
+    position: 'absolute',
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    width: '100%',
+    paddingHorizontal: 20,
+  },
 })

@@ -9,12 +9,14 @@ type Props = {
   comment: string
   liked_image_id: string
   paddingHorizontal: number
+  isSuperLike: boolean
 }
 export const CommentedPicture: React.FC<Props> = ({
   me,
   liked_image_id,
   comment,
   paddingHorizontal,
+  isSuperLike,
 }) => {
   return (
     <View style={{ paddingHorizontal: paddingHorizontal }}>
@@ -23,6 +25,7 @@ export const CommentedPicture: React.FC<Props> = ({
         friend={me as RecommendedUser}
         id={liked_image_id as string}
         comment={comment as string}
+        isSuperLike={isSuperLike}
       />
     </View>
   )
