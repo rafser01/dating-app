@@ -35,8 +35,16 @@ import { ProfileAnimation } from '../Discover/components/animation/DislikeAnimat
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { theme } from '../../theme'
+import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
+import { RecommendedUser } from '../../fetchers/users.types'
+import { LikesReceive } from '../LikesDecision/LikesReceive'
+import { translate } from '../../i18n'
 
-const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
+const LikesProfileScreen = ({
+  route,
+  navigation,
+  setShowTab,
+}: LikesProfileProps) => {
   const { user } = route.params
   const queryClient = useQueryClient()
   const { user: authUser } = useSelector((state: RootState) => state.auth)
@@ -149,6 +157,11 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     dispatch(setLoader(false))
   }
 
+  const onPressLikeHandler = () => {
+    setLikesDecisionVisible(false)
+    setActionType('like')
+  }
+
   const handleAction = async (
     isLike: boolean,
     id?: string,
@@ -182,7 +195,29 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     }
   }
 
-  return (
+  const openLikesDecision = (id: string, type: LikeType) => {
+    setLikesDecisionVisible(true)
+    setLikesMedia({ id, type })
+  }
+  const [isLikesDecisionVisible, setLikesDecisionVisible] =
+    useState<boolean>(false)
+  const [selectedMedia, setLikesMedia] = useState<{
+    id: string
+    type: 'image' | 'quote'
+  } | null>(null)
+
+  return isLikesDecisionVisible ? (
+    <LikesReceive
+      from="likes"
+      cancel={() => setLikesDecisionVisible(false)}
+      friend={user}
+      type={selectedMedia?.type as 'image' | 'quote'}
+      id={selectedMedia?.id as string}
+      sendLike={onPressLikeHandler}
+      setShowTab={setShowTab}
+      mutateUpsertGrade={mutateUpsertGrade}
+    />
+  ) : (
     <SafeAreaView>
       <LikesProfileContainer>
         <LikesProfileBackContainer>
@@ -218,10 +253,23 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
                     ],
                   },
                 ]}>
+                {user.comment && user.liked_image_id && (
+                  <CommentedPicture
+                    paddingHorizontal={0}
+                    comment={
+                      user.comment ||
+                      (user.liked_image_id &&
+                        translate('likesDecision.liked_your_photo')) ||
+                      ''
+                    }
+                    liked_image_id={user.liked_image_id}
+                    me={authUser as RecommendedUser}
+                  />
+                )}
                 <DiscoverProfile
                   user={user}
                   onPressLike={(id: string, type: LikeType) =>
-                    handleAction(true, id, type)
+                    openLikesDecision(id, type)
                   }
                 />
               </Animated.View>

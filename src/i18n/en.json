@@ -293,6 +293,7 @@
     "send_like": "Send Like",
     "add_a_comment": "Add a comment",
     "matchWith": "Match with",
-    "writeAMessage": "Write a message"
+    "writeAMessage": "Write a message",
+    "liked_your_photo": "Liked your photo"
   }
 }

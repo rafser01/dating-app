@@ -1,12 +1,14 @@
-import { TUser } from '../../fetchers/users.types'
+import { TUpsertGradeRequest } from '../../fetchers/grades.types'
+import { RecommendedUser } from '../../fetchers/users.types'
 
 export type TLikesDecision = {
   type: 'image' | 'quote'
-  id?: string
-  friend: TUser
-  remainingSuperLikes: number
-  from: 'discover' | 'liked'
+  id: string
+  friend: RecommendedUser
+  remainingSuperLikes?: number
+  from: 'discover' | 'likes'
   cancel: () => void
-  onRegularLike: (id: string, type: 'discover' | 'liked') => void
+  sendLike: () => void
   setShowTab: (v: boolean) => void
+  mutateUpsertGrade: (v: TUpsertGradeRequest) => void
 }

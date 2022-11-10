@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { Animated, Easing } from 'react-native'
+import { useSelector } from 'react-redux'
 import { AnimateToCenter } from '../../components/Animate/AnimateToCenter/AnimateToCenter'
+import { RecommendedUser } from '../../fetchers/users.types'
 import { translate } from '../../i18n'
+import { RootState } from '../../store'
 import { Action } from './component/Action'
-import { Photo } from './component/Photo'
+import { Photo } from '../../components/ProfilePhoto/Photo'
 import { Quote } from './component/Quote'
 import { TextBox } from './component/TextBox'
 import { Title } from './component/Title'
@@ -15,13 +18,17 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
   id,
   type,
   cancel,
-  onRegularLike,
+  sendLike,
   setShowTab,
+  mutateUpsertGrade,
+  from,
 }) => {
   let mainViewToCenter: Animated.Value
-  const [isSuperLike] = useState<boolean>(false)
+
   const [bottomMargin, setBottomMargin] = useState<number>(0)
   const [quoteHeight, setQuoteViewHeight] = useState<number>()
+  const [inputText, setInputText] = useState<string>('')
+  const { user } = useSelector((state: RootState) => state.auth)
   const close = () => {
     Animated.timing(mainViewToCenter, {
       toValue: 0,
@@ -38,37 +45,65 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
   useEffect(() => {
     setShowTab(false)
   }, [])
+
   return (
     <AnimateToCenter
       quoteHeight={quoteHeight}
       type={type}
       setViewToCenter={(v) => (mainViewToCenter = v)}
       style={[styles.container, { bottom: bottomMargin }]}>
-      <Title hasStar={isSuperLike} friend={friend} />
+      <Title hasStar={!friend?.super_like} friend={friend} />
       {type == 'image' ? (
         <Photo
-          comment="Someone liked you"
-          isSuperLike={isSuperLike}
-          friend={friend}
-          id={id}
+          comment={friend.comment as string}
+          isSuperLike={!friend.super_like}
+          friend={user as RecommendedUser}
+          id={
+            (friend.liked_image_id as string) ||
+            (user?.images?.length && (user?.images[0].id as string))
+          }
         />
       ) : (
         <Quote
           setQuoteViewHeight={setQuoteViewHeight}
-          friend={friend}
-          id={id}
+          friend={user as RecommendedUser}
+          id={friend.liked_quote_id as string}
         />
       )}
-      <TextBox setBottomMargin={setBottomMargin} type="message" />
+      <TextBox
+        inputText={inputText}
+        setInputText={setInputText}
+        setBottomMargin={setBottomMargin}
+        type="message"
+      />
       <Action
-        isSuperLike={isSuperLike}
+        isSuperLike={!friend?.super_like}
         close={close}
         cancelText={translate('common.cancel')}
         hasSuperLikeFunc={false}
         likesText={`${translate('likesDecision.matchWith')} ${
           friend.first_name
         }`}
-        onRegularLike={() => onRegularLike(id, type)}
+        sendLike={() => {
+          sendLike()
+          if (type == 'image') {
+            mutateUpsertGrade({
+              recipient_user_id: friend.id,
+              liked: true,
+              image_id: id,
+              source: from,
+              message: inputText,
+            })
+          } else {
+            mutateUpsertGrade({
+              recipient_user_id: friend.id,
+              liked: true,
+              quote_id: id,
+              source: from,
+              message: inputText,
+            })
+          }
+        }}
       />
     </AnimateToCenter>
   )

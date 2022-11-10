@@ -16,7 +16,9 @@ export const Quote: React.FC<Props> = ({ friend, id, setQuoteViewHeight }) => {
     <View onLayout={(e) => setQuoteViewHeight(e.nativeEvent.layout.height)}>
       <ProfileAnswerCard
         question={
-          userQuotesData?.filter((item) => item.id == id)[0]?.prompt?.text || ''
+          userQuotesData?.filter(
+            (item) => item.id == (id || userQuotesData[0].id)
+          )[0]?.prompt?.text || ''
         }
         answer={userQuotesData?.filter((item) => item.id == id)[0]?.quote || ''}
       />

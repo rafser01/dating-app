@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { Keyboard, TouchableOpacity, View } from 'react-native'
 import { TextInput } from 'react-native-gesture-handler'
 import * as Animatable from 'react-native-animatable'
@@ -10,9 +10,15 @@ import { translate } from '../../../i18n'
 type Props = {
   type: 'comment' | 'message'
   setBottomMargin: (v: number) => void
+  inputText: string
+  setInputText: (v: string) => void
 }
-export const TextBox: React.FC<Props> = ({ type, setBottomMargin }) => {
-  const [inputText, setInputText] = useState<string>('')
+export const TextBox: React.FC<Props> = ({
+  type,
+  setBottomMargin,
+  inputText,
+  setInputText,
+}) => {
   const remainingCharacterLimit = 180 - inputText.length
   useEffect(() => {
     Keyboard.addListener('keyboardWillShow', (evt) => {

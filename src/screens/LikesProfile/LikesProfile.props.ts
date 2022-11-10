@@ -5,4 +5,5 @@ import { LikesParamList } from '../../navigation/Likes.navigator'
 export interface LikesProfileProps {
   navigation: NativeStackNavigationProp<LikesParamList>
   route: RouteProp<LikesParamList, 'LIKES_PROFILE_SCREEN'>
+  setShowTab: () => void
 }
