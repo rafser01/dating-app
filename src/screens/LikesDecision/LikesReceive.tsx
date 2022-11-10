@@ -52,11 +52,11 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
       type={type}
       setViewToCenter={(v) => (mainViewToCenter = v)}
       style={[styles.container, { bottom: bottomMargin }]}>
-      <Title hasStar={!friend?.super_like} friend={friend} />
+      <Title hasStar={friend?.super_like} friend={friend} />
       {type == 'image' ? (
         <Photo
           comment={friend.comment as string}
-          isSuperLike={!friend.super_like}
+          isSuperLike={friend.super_like}
           friend={user as RecommendedUser}
           id={
             (friend.liked_image_id as string) ||
@@ -77,7 +77,7 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
         type="message"
       />
       <Action
-        isSuperLike={!friend?.super_like}
+        isSuperLike={friend?.super_like}
         close={close}
         cancelText={translate('common.cancel')}
         hasSuperLikeFunc={false}
