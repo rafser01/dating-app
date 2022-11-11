@@ -27,7 +27,7 @@ const ChatItemAvatar: React.FC<ChatItemAvatarProps> = ({
         <View style={styles.starIconGroup}>
           <RNImage
             style={styles.starIcon}
-            source={require('../../../../assets/icons/star-tiny.png')}
+            source={require('../../../../assets/icons/star.png')}
           />
         </View>
       )}

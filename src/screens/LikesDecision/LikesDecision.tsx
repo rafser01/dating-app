@@ -38,7 +38,6 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
 
   const [quoteHeight, setQuoteViewHeight] = useState<number>()
   const sendSuperLike = () => {
-    sendLike()
     if (type == 'image') {
       mutateUpsertGrade({
         recipient_user_id: friend.id,

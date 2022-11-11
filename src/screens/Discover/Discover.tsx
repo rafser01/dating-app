@@ -385,6 +385,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             navigation.navigate('REFER', { screen: 'ReferIntro' })
           } else {
             if (response.matched_user) {
+              dispatch(getConversationsThunk())
+
               await queryClient.invalidateQueries(['Matches'])
 
               navigation.navigate('ITS_A_MATCH_SCREEN', {
@@ -899,6 +901,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               image={DislikeIcon}
               size={25}
               imageSize={25}
+              disabled={isOutOfLikes}
               shadowBackground
               onPress={() => {
                 setIsLike(false)
@@ -913,6 +916,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     : MessageIconRegular
                 }
                 size={25}
+                disabled={isOutOfLikes}
                 imageSize={30}
                 shadowBackground
                 padding={14}
