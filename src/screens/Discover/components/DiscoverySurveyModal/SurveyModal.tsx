@@ -48,6 +48,9 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
       },
       onError: (error) => {
         captureException(error as Error, '', '')
+        setTimeout(() => {
+          setSurveyVisible(false)
+        }, 3500)
       },
     }
   )
@@ -66,6 +69,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
 
   const onSubmitHandler = async () => {
     setIsThankYou(true)
+
     await logAmplitude(surveyList.filter((item) => item.checked)[0].title)
     mutateUpdateUserProfile({ has_seen_survey: true })
   }
@@ -118,6 +122,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
       isVisible={isVisible}
       style={styles.container}
       animationIn={'slideInUp'}
+      onBackdropPress={() => isThankYou && setSurveyVisible(false)}
       animationOut={'slideOutDown'}>
       <KeyboardAvoidingView behavior="position" enabled>
         {/** Header */}

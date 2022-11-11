@@ -56,7 +56,6 @@ export const Photo: React.FC<Props> = ({
       </>
     )
   }
-
   return (
     <View>
       <PhotoCard
