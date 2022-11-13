@@ -11,8 +11,7 @@ import branch from 'react-native-branch'
 import Config from 'react-native-config'
 import { captureException } from './src/utils/sentry'
 import { initializeSendbird } from './src/utils/initSendBird'
-import { REFERRAL_LINK } from './src/constants'
-import { storage } from './src/utils'
+import { getInitialAttributeFromBranch } from './src/utils/branch-sdk'
 
 type Props = {
   children: ReactNode
@@ -36,6 +35,7 @@ const AppWrapper = ({ children }: Props) => {
     /** Initialize branch */
     const init = async () => {
       branch.subscribe(async ({ error }) => {
+        await getInitialAttributeFromBranch()
         if (error) {
           captureException(new Error(error), '', '')
           return
@@ -43,22 +43,7 @@ const AppWrapper = ({ children }: Props) => {
       })
       // Following variables will be used in api in referral
       // const latestParams = await branch.getLatestReferringParams() // params from last open
-      const installParams = await branch.getFirstReferringParams() // params from original install
-      try {
-        if (installParams && installParams['~referring_link']) {
-          const raw = installParams['~referring_link']
-            ?.split('?')[0]
-            ?.split('/')
-          const referral_link = raw[raw.length - 1]
-          await storage.setString(REFERRAL_LINK, referral_link)
-        }
-      } catch (error) {
-        captureException(
-          error as Error,
-          'Error in branch referral link parse',
-          'File - AppWrapper'
-        )
-      }
+      await getInitialAttributeFromBranch()
       if (!Config.AMPLITUDE_API_KEY) {
         return
       }

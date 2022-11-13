@@ -5,5 +5,6 @@ export interface DiscoverProfileProps {
   onPressLike: (id: string, type: LikeType) => void
   hideUserTitle?: boolean
   isOutOfLikes: boolean
+  hideLikeButton: boolean
 }
 export type LikeType = 'image' | 'quote'

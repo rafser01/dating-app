@@ -26,6 +26,7 @@ import {
   TCounters,
   TUserHistoryResponse,
   TUserHistoryRequest,
+  RecommendedUser,
 } from './users.types'
 import { AMPLITUDE_DELETE_USER } from '../constants/amplitude'
 import * as Amplitude from 'expo-analytics-amplitude'
@@ -99,7 +100,7 @@ export const getUserInterested = async (): Promise<TUser[]> => {
   return res?.data?.data
 }
 
-export const getUserRecommendations = async (): Promise<TUser[]> => {
+export const getUserRecommendations = async (): Promise<RecommendedUser[]> => {
   const res = await axios.get(URL_USERS_RECOMMENDATIONS.path())
   return res.data.data
 }

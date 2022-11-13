@@ -19,6 +19,6 @@ export const getConversation = async (
     URL_CONVERSATIONS.path({ queryParams: { id: channelUrl } })
   )
   return res.data.data.find(
-    (item: TConversation) => item.channel_url === channelUrl
+    (item: TConversation) => item?.channel_url === channelUrl
   )
 }

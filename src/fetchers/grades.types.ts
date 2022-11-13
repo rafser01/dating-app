@@ -7,6 +7,9 @@ export type TUpsertGradeRequest = {
   quote_id?: string
   image_id?: string
   source: 'discover' | 'likes'
+  comment?: string
+  super_like?: boolean
+  message?: string
 }
 
 export type TUpsertGradeResponse = {
