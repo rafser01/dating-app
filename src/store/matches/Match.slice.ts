@@ -51,7 +51,7 @@ const MatchSlice = createSlice({
     },
     removeConversation: (state, { payload }: PayloadAction<string>) => {
       state.conversations.data = state?.conversations?.data.filter(
-        (item) => item.channel_url !== payload
+        (item) => item?.channel_url !== payload
       )
     },
     setChannelIds: (state, { payload }: PayloadAction<string[]>) => {
@@ -89,7 +89,7 @@ const MatchSlice = createSlice({
           )[0]
           data = [
             updatedConversation,
-            ...data.filter((item) => item.channel_url != payload.url),
+            ...data.filter((item) => item?.channel_url != payload.url),
           ]
         }
         state.conversations = {
@@ -102,7 +102,7 @@ const MatchSlice = createSlice({
       state.conversations = {
         ...state.conversations,
         data: state.conversations?.data.map((item) => {
-          if (item.channel_url == payload.channel_url) {
+          if (item.channel_url == payload?.channel_url) {
             return payload
           }
           return item
