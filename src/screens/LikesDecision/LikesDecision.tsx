@@ -12,6 +12,7 @@ import { Quote } from './component/Quote'
 import { AnimateToCenter } from '../../components/Animate/AnimateToCenter/AnimateToCenter'
 import { Action } from './component/Action'
 import { TextBox } from './component/TextBox'
+import { useNavigation } from '@react-navigation/native'
 
 export const LikesDecision: React.FC<TLikesDecision> = ({
   type,
@@ -30,6 +31,7 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
     useState<boolean>(false)
   const [inputText, setInputText] = useState<string>('')
 
+  const navigation = useNavigation()
   if (!id) {
     return null
   }
@@ -38,6 +40,10 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
 
   const [quoteHeight, setQuoteViewHeight] = useState<number>()
   const sendSuperLike = () => {
+    if (remainingSuperLikes <= 0) {
+      navigation.navigate('REFER')
+      return
+    }
     if (type == 'image') {
       mutateUpsertGrade({
         recipient_user_id: friend.id,
