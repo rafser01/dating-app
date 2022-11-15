@@ -78,8 +78,8 @@ android {
         applicationId 'com.bauhauslabs.koin'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 230
-        versionName "3.12.1"
+        versionCode 232
+        versionName "3.13.1"
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
         missingDimensionStrategy 'store', 'play'
         vectorDrawables.useSupportLibrary = true //Added for react native crop image picker

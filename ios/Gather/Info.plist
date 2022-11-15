@@ -129,7 +129,5 @@
 		<string>comegather.test-app.link</string>
 		<string>comegather-alternate.test-app.link</string>
 	</array>
-	<key>firebase_crashlytics_collection_enabled</key>
-	<string>false</string>
 </dict>
 </plist>
