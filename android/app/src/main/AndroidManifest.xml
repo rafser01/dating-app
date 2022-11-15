@@ -24,9 +24,6 @@
     <meta-data android:name="expo.modules.updates.EXPO_UPDATES_LAUNCH_WAIT_MS" android:value="0"/>
     <meta-data android:name="expo.modules.updates.EXPO_UPDATE_URL" android:value="https://exp.host/@comegather/gather"/>
 
-    <meta-data
-    android:name="firebase_crashlytics_collection_enabled"
-    android:value="false" />
 
     <!-- Branch init -->
         <meta-data android:name="io.branch.sdk.BranchKey" android:value="key_live_pm7VVH9u6uWZ4liPKkNSigolCFkx4DR3" />
