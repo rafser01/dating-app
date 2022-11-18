@@ -56,8 +56,11 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
       {type == 'image' ? (
         <Photo
           comment={
-            (friend?.comment as string) ||
-            translate('likesDecision.liked_your_photo')
+            friend?.comment
+              ? friend.comment
+              : friend.super_like
+              ? translate('likesDecision.sent_You_A_superlike')
+              : translate('likesDecision.liked_your_photo')
           }
           isSuperLike={friend?.super_like}
           friend={user as RecommendedUser}
