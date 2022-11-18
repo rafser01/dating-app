@@ -40,6 +40,7 @@ export const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: 'normal',
     fontFamily: typography.helvetica,
+    // maxHeight: 100
   },
   renderEarlierMessageLoader: {
     justifyContent: 'center',
