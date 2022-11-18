@@ -6,6 +6,7 @@ import {
   InputToolbar,
   DayProps,
   MessageImage,
+  Composer,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
 import { Alert, Platform, View } from 'react-native'
@@ -70,7 +71,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
     useState<boolean>(false)
   const [hasMoreMessages, setNoMoreMessages] = useState<boolean>(true)
   const netInfo = useNetInfo()
-
+  const [composerMinHeight, setComposerMinHeight] = useState(undefined)
   const conversationUserChat = conversation?.members?.find(
     (member) => member.user_id !== authUser?.id
   )
@@ -474,7 +475,21 @@ const MessageList = ({ authUser, conversation }: Props) => {
             }
             return <InputToolbar {...props} />
           }}
-          minComposerHeight={isDeleted ? 0 : undefined}
+          renderComposer={(props) => (
+            <Composer
+              {...props}
+              onTextChanged={(text) => {
+                if (text && text.length % 35 == 0 && text.length / 35 <= 10) {
+                  setComposerMinHeight(30 + 10 * (text.length / 35))
+                }
+                if (text.length == 0) {
+                  setComposerMinHeight(undefined)
+                }
+                props.onTextChanged(text)
+              }}
+            />
+          )}
+          minComposerHeight={isDeleted ? 0 : composerMinHeight}
           maxComposerHeight={isDeleted ? 0 : undefined}
           minInputToolbarHeight={isDeleted ? 0 : undefined}
         />
