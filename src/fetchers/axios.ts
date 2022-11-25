@@ -1,7 +1,10 @@
-import Axios, { AxiosRequestConfig } from 'axios'
+import { captureException, Severity } from '@sentry/react-native'
+import Axios, { AxiosRequestConfig, AxiosResponse } from 'axios'
 
 import Config from 'react-native-config'
+import { MAX_RESPONSE_TIME } from '../constants'
 import store from '../store'
+
 import { PUBLIC_URLS } from './urls'
 
 export const axios = Axios.create({
@@ -23,6 +26,10 @@ export const initAxiosInterceptor = () => {
     (config: AxiosRequestConfig) => {
       const customConfig = config ? { ...config } : {}
       const accessToken = store?.getState()?.auth?.token
+      if (config?.headers) {
+        config.headers['request-startTime'] = new Date().getTime()
+      }
+
       if (accessToken) {
         customConfig.headers['Authorization'] = `Bearer ${accessToken}`
       } else if (!PUBLIC_URLS.some((el) => customConfig.url === el)) {
@@ -34,4 +41,23 @@ export const initAxiosInterceptor = () => {
       Promise.reject(error)
     }
   )
+
+  axios.interceptors.response.use((response: AxiosResponse) => {
+    const start = response?.config?.headers['request-startTime'] as number
+    if (start && typeof parseInt(start) == 'number') {
+      const response_time = new Date().getTime() - start
+
+      if (response_time >= MAX_RESPONSE_TIME) {
+        captureException(
+          new Error(
+            `API response time. Response time ${response_time}. Endpoint: ${
+              response?.config?.url || ''
+            }`
+          ),
+          { level: Severity.Log }
+        )
+      }
+    }
+    return response
+  })
 }

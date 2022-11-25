@@ -25,3 +25,5 @@ export const PRODUCTION_PACKAGE_OR_BUNDLE_ID = 'com.bauhauslabs.koin'
 export const PLAY_STORE_LINK = `market://details?id=${PRODUCTION_PACKAGE_OR_BUNDLE_ID}`
 export const IOS_FEEDBACK_LINK = `https://itunes.apple.com/us/app/appName/${APPLE_STORE_ID}?mt=8&action=write-review`
 export const ANDROID_FEEDBACK_LINK = `https://play.google.com/store/apps/details?id=com.bauhauslabs.koin`
+
+export const MAX_RESPONSE_TIME = 12000
