@@ -92,13 +92,15 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
         }`}
         sendLike={() => {
           sendLike()
+          const trimmedMessage =
+            inputText && inputText.trim() ? inputText.trim() : null
           if (type == 'image') {
             mutateUpsertGrade({
               recipient_user_id: friend.id,
               liked: true,
               image_id: id,
               source: from,
-              message: inputText,
+              message: trimmedMessage,
             })
           } else {
             mutateUpsertGrade({
@@ -106,7 +108,7 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
               liked: true,
               quote_id: id,
               source: from,
-              message: inputText,
+              message: trimmedMessage,
             })
           }
         }}
