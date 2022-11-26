@@ -4,7 +4,11 @@ import { SCREEN_WIDTH } from '../../constants/layout'
 import { typography, palette } from '../../theme'
 import { MessageListBubbleContainer } from './MessageBubble.styled'
 
-const MessageBubble = (props: BubbleProps<IMessage>) => {
+type Props = {
+  isSuperLike?: boolean
+}
+
+const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
   const isLikedAnswer = props.currentMessage?._id == 1000
   return (
     <MessageListBubbleContainer>
@@ -25,7 +29,9 @@ const MessageBubble = (props: BubbleProps<IMessage>) => {
         wrapperStyle={{
           left: {
             backgroundColor: isLikedAnswer
-              ? palette.orangeLight
+              ? props?.isSuperLike
+                ? palette.lightYellow
+                : palette.orangeLight
               : palette.white4,
             paddingHorizontal: 3,
             paddingVertical: 3,

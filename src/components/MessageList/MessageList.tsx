@@ -174,7 +174,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
           },
         }
         if (conversationUserGrades?.image_id) {
-          payload.text = `Liked your photo.`
+          payload.text = conversationUserGrades?.comment || `Liked your photo.`
           payload.image = authUser?.images?.filter(
             (item) => item.id == conversationUserGrades.image_id
           )[0].url
@@ -450,7 +450,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
           }}
           loadEarlier={hasMoreMessages}
           isLoadingEarlier={isLoadingEarlierMessage}
-          renderBubble={(props: never) => <MessageBubble {...props} />}
+          renderBubble={(props: never) => (
+            <MessageBubble isSuperLike={conversation?.isSuperLike} {...props} />
+          )}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           renderSend={(props: any) =>
             isLoading ? null : (
