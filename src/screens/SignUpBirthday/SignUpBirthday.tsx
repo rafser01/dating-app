@@ -124,7 +124,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
             <DateTimePicker
               testID="dateTimePicker"
               value={birthdate}
-              display="default"
+              display="spinner"
               onChange={handleBirthdayChange}
               maximumDate={new Date()}
             />
