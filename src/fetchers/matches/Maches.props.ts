@@ -12,4 +12,5 @@ export interface Grade {
   liked: boolean
   quote_id?: string
   image_id?: string
+  comment?: string
 }

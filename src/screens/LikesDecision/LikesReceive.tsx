@@ -56,8 +56,11 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
       {type == 'image' ? (
         <Photo
           comment={
-            (friend?.comment as string) ||
-            translate('likesDecision.liked_your_photo')
+            friend?.comment
+              ? friend.comment
+              : friend.super_like
+              ? translate('likesDecision.sent_You_A_superlike')
+              : translate('likesDecision.liked_your_photo')
           }
           isSuperLike={friend?.super_like}
           friend={user as RecommendedUser}
@@ -89,13 +92,15 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
         }`}
         sendLike={() => {
           sendLike()
+          const trimmedMessage =
+            inputText && inputText.trim() ? inputText.trim() : null
           if (type == 'image') {
             mutateUpsertGrade({
               recipient_user_id: friend.id,
               liked: true,
               image_id: id,
               source: from,
-              message: inputText,
+              message: trimmedMessage,
             })
           } else {
             mutateUpsertGrade({
@@ -103,7 +108,7 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
               liked: true,
               quote_id: id,
               source: from,
-              message: inputText,
+              message: trimmedMessage,
             })
           }
         }}

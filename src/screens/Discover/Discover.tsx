@@ -827,7 +827,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     isSuperLike={recommendedUser?.super_like}
                     comment={
                       recommendedUser.comment ||
-                      translate('likesDecision.liked_your_photo') ||
+                      (recommendedUser?.super_like
+                        ? translate('likesDecision.sent_You_A_superlike')
+                        : translate('likesDecision.liked_your_photo')) ||
                       ''
                     }
                   />

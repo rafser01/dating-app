@@ -22,7 +22,6 @@ import DislikeIcon from '../../assets/icons/dislike.png'
 import {
   LikesProfileBackContainer,
   LikesProfileContainer,
-  DiscoverDislikeContainer,
 } from './LikesProfile.styled'
 import { storage } from '../../utils/storage'
 import { IS_OUT_OF_LIKES } from '../../constants/storage'
@@ -39,6 +38,8 @@ import { CommentedPicture } from '../../components/CommentedPicture/CommentedPic
 import { RecommendedUser } from '../../fetchers/users.types'
 import { LikesReceive } from '../LikesDecision/LikesReceive'
 import { translate } from '../../i18n'
+import { styles } from '../Discover/Discover'
+import MessageIconRegular from '../../assets/icons/message-regular.png'
 
 const LikesProfileScreen = ({
   route,
@@ -209,7 +210,10 @@ const LikesProfileScreen = ({
   return isLikesDecisionVisible ? (
     <LikesReceive
       from="likes"
-      cancel={() => setLikesDecisionVisible(false)}
+      cancel={() => {
+        setLikesDecisionVisible(false)
+        setShowTab(true)
+      }}
       friend={user}
       type={selectedMedia?.type as 'image' | 'quote'}
       id={selectedMedia?.id as string}
@@ -259,7 +263,9 @@ const LikesProfileScreen = ({
                     paddingHorizontal={0}
                     comment={
                       user.comment ||
-                      translate('likesDecision.liked_your_photo') ||
+                      (user?.super_like
+                        ? translate('likesDecision.sent_You_A_superlike')
+                        : translate('likesDecision.liked_your_photo')) ||
                       ''
                     }
                     liked_image_id={user.liked_image_id}
@@ -271,6 +277,7 @@ const LikesProfileScreen = ({
                   onPressLike={(id: string, type: LikeType) =>
                     openLikesDecision(id, type)
                   }
+                  hideLikeButton={true}
                 />
               </Animated.View>
               <ProfileAnimation
@@ -282,21 +289,34 @@ const LikesProfileScreen = ({
           )}
         </ScrollView>
       </LikesProfileContainer>
-      <DiscoverDislikeContainer style={{ bottom: bottomIconHeight }}>
+      <View style={[styles.dislikeContainer, { bottom: bottomIconHeight }]}>
         {loading ? (
           <ActivityIndicator size={'small'} color={theme.colors.primary} />
         ) : (
-          <RoundButton
-            image={DislikeIcon}
-            size={25}
-            imageSize={25}
-            shadowBackground
-            onPress={() => {
-              handleAction(false)
-            }}
-          />
+          <>
+            <RoundButton
+              image={DislikeIcon}
+              size={25}
+              imageSize={25}
+              shadowBackground
+              onPress={() => {
+                handleAction(false)
+              }}
+            />
+            <RoundButton
+              image={MessageIconRegular}
+              size={25}
+              imageSize={30}
+              shadowBackground
+              padding={14}
+              onPress={() => {
+                user?.images?.length &&
+                  openLikesDecision(user.images[0].id, 'image')
+              }}
+            />
+          </>
         )}
-      </DiscoverDislikeContainer>
+      </View>
     </SafeAreaView>
   )
 }
