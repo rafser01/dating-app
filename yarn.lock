@@ -2385,6 +2385,11 @@
     component-type "^1.2.1"
     join-component "^1.1.0"
 
+"@sendbird/chat@^4.1.5":
+  version "4.1.5"
+  resolved "https://registry.yarnpkg.com/@sendbird/chat/-/chat-4.1.5.tgz#5ad2e26d73f2f676775fa8eaf4a34ae0f40d5025"
+  integrity sha512-bipwVMuRxMIu6qhmFLXdMoMdtgAMvvxMFtX29jB3q/uks5aCpgsiioSnMVfNx5c8ed2oKM/WtReZg0lGdB1GqQ==
+
 "@sentry/browser@6.19.2":
   version "6.19.2"
   resolved "https://registry.yarnpkg.com/@sentry/browser/-/browser-6.19.2.tgz#c0f6df07584f3b36fa037067aea20b2c8c2095a3"

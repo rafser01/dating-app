@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import SendBird, { PreviousMessageListQuery, UserMessage } from 'sendbird'
+// import SendBird, { PreviousMessageListQuery, UserMessage } from 'sendbird'
 
 import { useQueryClient } from 'react-query'
 
@@ -32,6 +32,13 @@ import store from '../../store'
 import { registerFCMToken } from '../../utils/register-fcm-token'
 import { MESSAGE_QUERY_LIMIT } from '../../constants'
 import useNotificationBadge from '../../hooks/use-notification-badge'
+import { ConnectionHandler, LogLevel } from '@sendbird/chat'
+import { GroupChannel } from '@sendbird/chat/groupChannel'
+import {
+  BaseMessage,
+  UserMessage,
+  UserMessageCreateParams,
+} from '@sendbird/chat/message'
 
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
@@ -62,9 +69,40 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
           return false
         }
         // messages
-        sendbird.GroupChannel.getChannel(
-          channelUrl,
-          async (groupChannel, error) => {
+        sendbird.groupChannel
+          .getChannel(channelUrl)
+          .then(async (groupChannel) => {
+            const messages = store?.getState().matches.messages
+            const listQuery = groupChannel.createPreviousMessageListQuery({
+              limit:
+                (messages[channelUrl] && messages[channelUrl].length + 1) ||
+                MESSAGE_QUERY_LIMIT,
+              reverse: true,
+            })
+            setListQuery(listQuery)
+
+            // listQuery.limit =
+            //   (messages[channelUrl] && messages[channelUrl].length + 1) ||
+            //   MESSAGE_QUERY_LIMIT
+            // listQuery.reverse = true
+            listQuery
+              .load()
+              .then((listMessages) => {
+                saveMessages(channelUrl, listMessages)
+                return resolve(listMessages)
+              })
+              .catch((error) => {
+                if (error) {
+                  captureException(
+                    error,
+                    SENTRY_LOG.SENDBIRD,
+                    'Error during fetch messages'
+                  )
+                  return reject(error)
+                }
+              })
+          })
+          .catch((error) => {
             if (error) {
               captureException(
                 error,
@@ -73,28 +111,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
               )
               return reject(error)
             }
-            const listQuery = groupChannel.createPreviousMessageListQuery()
-            setListQuery(listQuery)
-            const messages = store?.getState().matches.messages
-            listQuery.limit =
-              (messages[channelUrl] && messages[channelUrl].length + 1) ||
-              MESSAGE_QUERY_LIMIT
-            listQuery.reverse = true
-            await listQuery.load((listMessages, error) => {
-              if (error) {
-                captureException(
-                  error,
-                  SENTRY_LOG.SENDBIRD,
-                  'Error during fetch messages'
-                )
-                return reject(error)
-              } else {
-                saveMessages(channelUrl, listMessages)
-                return resolve(listMessages)
-              }
-            })
-          }
-        )
+          })
       } catch (error) {
         captureException(
           error as Error,
@@ -108,7 +125,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
 
   const saveMessages = (
     channelUrl: string,
-    newMsgs: SendbirdIncomingMessage[]
+    newMsgs: SendbirdIncomingMessage[] | BaseMessage[]
   ) => {
     const messages = store?.getState().matches.messages
     store?.dispatch(
@@ -143,31 +160,40 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       }
 
       try {
-        SendBird.setLogLevel(SendBird.LogLevel.NONE)
-        const handler = new sendbird.ConnectionHandler()
-
-        handler.onReconnectSucceeded = () => {
-          store?.dispatch(setSendBirdConnection(true))
-        }
-        handler.onReconnectFailed = () => {
-          store?.dispatch(setSendBirdConnection(false))
-        }
-        sendbird.addConnectionHandler(`${user.id}_handlerId`, handler)
-        sendbird.connect(user.id, token.toString(), async (user, error) => {
-          if (error) {
-            captureException(
-              error,
-              SENTRY_LOG.SENDBIRD,
-              'Sendbird connection error'
-            )
-            return reject(error)
-          }
-          if (user) {
-            await registerFCMToken()
+        const handler = new ConnectionHandler({
+          onReconnectSucceeded: () => {
             store?.dispatch(setSendBirdConnection(true))
-            return resolve(true)
-          }
+          },
+          onReconnectFailed: () => {
+            store?.dispatch(setSendBirdConnection(false))
+          },
         })
+        // handler.onReconnectSucceeded = () => {
+        //   store?.dispatch(setSendBirdConnection(true))
+        // }
+        // handler.onReconnectFailed = () => {
+        //   store?.dispatch(setSendBirdConnection(false))
+        // }
+        sendbird.addConnectionHandler(`${user.id}_handlerId`, handler)
+        sendbird
+          .connect(user.id, token.toString())
+          .then(async (user) => {
+            if (user) {
+              await registerFCMToken()
+              store?.dispatch(setSendBirdConnection(true))
+              return resolve(true)
+            }
+          })
+          .catch((error) => {
+            if (error) {
+              captureException(
+                error,
+                SENTRY_LOG.SENDBIRD,
+                'Sendbird connection error'
+              )
+              return reject(error)
+            }
+          })
       } catch (error) {
         captureException(
           error as Error,
@@ -189,23 +215,44 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     if (!check(channelUrl)) {
       return false
     }
-    sendbird.GroupChannel.getChannel(channelUrl, async (channel, error) => {
-      if (error) {
-        captureException(error, SENTRY_LOG_SENDBIRD.MARK_AS_READ_ERROR, '')
-        return false
-      }
-      channel.markAsRead().then(async () => {
-        const conversation = store
-          .getState()
-          .matches.conversations?.data.filter(
-            (conversation) => conversation.channel_url == channelUrl
-          )[0]
-        store.dispatch(
-          updateConversation({ ...conversation, unread_message_count: 0 })
-        )
-        await updateBadge(queryClient)
+    sendbird.groupChannel
+      .getChannel(channelUrl)
+      .then((channel) => {
+        channel.markAsRead().then(async () => {
+          const conversation = store
+            .getState()
+            .matches.conversations?.data.filter(
+              (conversation) => conversation.channel_url == channelUrl
+            )[0]
+          store.dispatch(
+            updateConversation({ ...conversation, unread_message_count: 0 })
+          )
+          await updateBadge(queryClient)
+        })
       })
-    })
+      .catch((error) => {
+        if (error) {
+          captureException(error, SENTRY_LOG_SENDBIRD.MARK_AS_READ_ERROR, '')
+          return false
+        }
+      })
+    // sendbird.GroupChannel.getChannel(channelUrl, async (channel, error) => {
+    //   if (error) {
+    //     captureException(error, SENTRY_LOG_SENDBIRD.MARK_AS_READ_ERROR, '')
+    //     return false
+    //   }
+    //   channel.markAsRead().then(async () => {
+    //     const conversation = store
+    //       .getState()
+    //       .matches.conversations?.data.filter(
+    //         (conversation) => conversation.channel_url == channelUrl
+    //       )[0]
+    //     store.dispatch(
+    //       updateConversation({ ...conversation, unread_message_count: 0 })
+    //     )
+    //     await updateBadge(queryClient)
+    //   })
+    // })
   }
 
   const sendMessageByChannel = async (
@@ -217,22 +264,15 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
       if (!check(channelUrl)) {
         return reject(false)
       }
-      sendbird.GroupChannel.getChannel(
-        channelUrl,
-        async (openChannel, error) => {
-          if (error) {
-            captureException(
-              error as Error,
-              SENTRY_LOG_SENDBIRD.OPEN_CHANNEL_ISSUE,
-              'Open channel issue'
-            )
-            return false
-          }
-          const params = new sendbird.UserMessageParams()
+      sendbird.groupChannel
+        .getChannel(channelUrl)
+        .then(async (openChannel) => {
+          const params = {} as UserMessageCreateParams
           params.message = message
-          openChannel.sendUserMessage(
-            params,
-            async (message: UserMessage, error) => {
+
+          openChannel
+            .sendUserMessage(params)
+            .onFailed((error) => {
               if (error) {
                 captureException(
                   error as Error,
@@ -241,7 +281,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                 )
                 return false
               }
-
+            })
+            .onSucceeded(async (message) => {
               if (user) await sendMessageAnalytics(user)
 
               fetchMessagesByChannelUrl(channelUrl).then(
@@ -292,10 +333,97 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                 }
               )
               return resolve(message)
-            }
-          )
-        }
-      )
+            })
+        })
+        .catch((error) => {
+          if (error) {
+            captureException(
+              error as Error,
+              SENTRY_LOG_SENDBIRD.OPEN_CHANNEL_ISSUE,
+              'Open channel issue'
+            )
+            return false
+          }
+        })
+      // sendbird.GroupChannel.getChannel(
+      //   channelUrl,
+      //   async (openChannel, error) => {
+      //     if (error) {
+      //       captureException(
+      //         error as Error,
+      //         SENTRY_LOG_SENDBIRD.OPEN_CHANNEL_ISSUE,
+      //         'Open channel issue'
+      //       )
+      //       return false
+      //     }
+      //     const params = new sendbird.UserMessageParams()
+      //     params.message = message
+      //     openChannel.sendUserMessage(
+      //       params,
+      //       async (message: UserMessage, error) => {
+      //         if (error) {
+      //           captureException(
+      //             error as Error,
+      //             SENTRY_LOG.SENDBIRD,
+      //             'Sending message error'
+      //           )
+      //           return false
+      //         }
+
+      //         if (user) await sendMessageAnalytics(user)
+
+      //         fetchMessagesByChannelUrl(channelUrl).then(
+      //           async (messagesForChannel) => {
+      //             const messsagesWithUserIds = messagesForChannel?.map(
+      //               (message) => {
+      //                 return {
+      //                   // eslint-disable-next-line
+      //                   senderId: (message as any)['_sender']?.userId,
+      //                   // eslint-disable-next-line
+      //                   message: (message as any)['message'],
+      //                 }
+      //               }
+      //             )
+      //             // 2 since first message is system generated
+      //             if (messsagesWithUserIds?.length == 2) {
+      //               await Amplitude.logEventWithPropertiesAsync(
+      //                 AMPLITUDE_INITIATE_NEW_CONVO,
+      //                 {
+      //                   mode: user?.match_mode,
+      //                   location: user?.location,
+      //                 }
+      //               )
+      //             } // Calculate number of exchanges
+      //             else if (messsagesWithUserIds?.length > 4) {
+      //               let numExchanges = 0
+      //               let currentUserId = messsagesWithUserIds[0].senderId
+
+      //               for (const message of messsagesWithUserIds) {
+      //                 if (message.senderId !== currentUserId) {
+      //                   numExchanges += 1
+      //                   currentUserId = message.senderId
+
+      //                   if (numExchanges === 4) {
+      //                     await Amplitude.logEventWithPropertiesAsync(
+      //                       AMPLITUDE_CONVERSATION,
+      //                       {
+      //                         mode: user?.match_mode,
+      //                         location: user?.location,
+      //                       }
+      //                     )
+
+      //                     break
+      //                   }
+      //                 }
+      //               }
+      //             }
+      //           }
+      //         )
+      //         return resolve(message)
+      //       }
+      //     )
+      //   }
+      // )
     })
   }
   const clearMessagesFromRedux = () => {

@@ -49,6 +49,7 @@ import { isIOS } from '../utils/helper'
 import { Color } from '../theme/color'
 import { theme } from '../theme'
 import { sendbird } from '../../AppWrapper'
+import { GroupChannelHandler } from '@sendbird/chat/groupChannel'
 import useNotificationBadge from '../hooks/use-notification-badge'
 import { useSelector } from 'react-redux'
 import { useAuthContext } from '../contexts/auth'
@@ -204,40 +205,45 @@ export const PrimaryNavigator = () => {
     }
   }, [currentRoute])
 
-  const channelHandler = new sendbird.ChannelHandler()
-  channelHandler.onMessageReceived = async (channel, message) => {
-    dispatch(updateConversations({ ...channel, sort: true }))
-    const messages = store?.getState().matches?.messages
-    const previousMessage = messages[channel?.url]
-    if (previousMessage) {
-      const allMessages = [
-        ...new Map(
-          [...previousMessage, message].map((message) => [
-            message['messageId'],
-            message,
-          ])
-        ).values(),
-      ]
-      dispatch(
-        setMessages({
-          ...messages,
-          [channel.url]: sortMessageBy(allMessages, 'createdAt'),
-        })
-      )
-    } else {
-      // New conversation.
-      dispatch(getConversationsThunk())
-    }
-    await updateBadge(queryClient)
-  }
+  const channelHandler = new GroupChannelHandler({
+    onMessageReceived: async (channel, message) => {
+      dispatch(updateConversations({ ...channel, sort: true }))
+      const messages = store?.getState().matches?.messages
+      const previousMessage = messages[channel?.url]
+      if (previousMessage) {
+        const allMessages = [
+          ...new Map(
+            [...previousMessage, message].map((message) => [
+              message['messageId'],
+              message,
+            ])
+          ).values(),
+        ]
+        dispatch(
+          setMessages({
+            ...messages,
+            [channel.url]: sortMessageBy(allMessages, 'createdAt'),
+          })
+        )
+      } else {
+        // New conversation.
+        dispatch(getConversationsThunk())
+      }
+      await updateBadge(queryClient)
+    },
+  })
+  //new sendbird.ChannelHandler()
+  // channelHandler.onMessageReceived =
 
   useEffect(() => {
     if (sendbird.currentUser) {
-      sendbird.removeAllChannelHandlers()
-      sendbird.addChannelHandler('channel', channelHandler)
+      sendbird.removeAllConnectionHandler()
+      // sendbird.addConnectionHandler('')
+      // sendbird.addConnectionHandler('channel', channelHandler)
+      sendbird.groupChannel.addGroupChannelHandler('channel', channelHandler)
     }
     return () => {
-      sendbird.removeChannelHandler('channel')
+      sendbird.groupChannel.removeGroupChannelHandler('channel')
     }
   }, [isSendBirdConnected])
 

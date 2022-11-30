@@ -57,6 +57,7 @@ import { getUserQuotes } from '../../fetchers/user_quotes'
 import { LikedComponent } from './components/Liked.component'
 import { translate } from '../../i18n'
 import { setMessages, updateConversations } from '../../store/matches'
+import { GroupChannelHandler } from '@sendbird/chat/groupChannel'
 
 type Props = {
   authUser: TUser
@@ -125,19 +126,31 @@ const MessageList = ({ authUser, conversation }: Props) => {
   >(formatMessages(messagesList[conversation?.channel_url]) || [])
   useEffect(() => {
     if (conversation?.channel_url) {
-      const channelHandler = new sendbird.ChannelHandler()
-      /**
-       * channel {Channel}
-       * message {SendbirdIncomingMessage}
-       * @description onMessageReceived event provide those above arguments.
-       */
-      channelHandler.onMessageReceived = async () => {
-        const listMessages = await fetchMessagesByChannelUrl(
-          conversation?.channel_url
-        )
-        saveMessages(conversation?.channel_url, listMessages)
-      }
-      sendbird.addChannelHandler(conversation?.channel_url, channelHandler)
+      const channelHandler = new GroupChannelHandler({
+        onMessageDeleted: async () => {
+          const listMessages = await fetchMessagesByChannelUrl(
+            conversation?.channel_url
+          )
+          saveMessages(conversation?.channel_url, listMessages)
+        },
+      })
+      // const channelHandler = new sendbird.ChannelHandler()
+      // /**
+      //  * channel {Channel}
+      //  * message {SendbirdIncomingMessage}
+      //  * @description onMessageReceived event provide those above arguments.
+      //  */
+      // channelHandler.onMessageReceived = async () => {
+      //   const listMessages = await fetchMessagesByChannelUrl(
+      //     conversation?.channel_url
+      //   )
+      //   saveMessages(conversation?.channel_url, listMessages)
+      // }
+      // sendbird.addChannelHandler(conversation?.channel_url, channelHandler)
+      sendbird.groupChannel.addGroupChannelHandler(
+        conversation?.channel_url,
+        channelHandler
+      )
     }
   }, [conversation?.channel_url])
 

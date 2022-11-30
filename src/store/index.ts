@@ -10,7 +10,7 @@ const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
   // Add Redux reducers to be whitelisted here
-  whitelist: ['auth'], // only auth will be persisted
+  whitelist: ['auth', 'matches'], // only auth will be persisted
 }
 const persistedReducer = persistReducer(persistConfig, rootReducer)
 
