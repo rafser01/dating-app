@@ -333,7 +333,6 @@ const MessageList = ({ authUser, conversation }: Props) => {
       setNoMoreMessages(false)
     }
   }
-
   return (
     <MessageListContainer>
       {showNotifation && conversationUser && !pushToken ? (
@@ -343,7 +342,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
         />
       ) : null}
 
-      {isLoading ? (
+      {isLoading && !messagesList[conversation?.channel_url] ? (
         <MessageListShimmer />
       ) : (
         <GiftedChat
