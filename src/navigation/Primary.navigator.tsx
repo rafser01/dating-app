@@ -235,6 +235,8 @@ export const PrimaryNavigator = () => {
     if (sendbird.currentUser) {
       sendbird.removeAllChannelHandlers()
       sendbird.addChannelHandler('channel', channelHandler)
+    } else {
+      initSendBird()
     }
     return () => {
       sendbird.removeChannelHandler('channel')
