@@ -35,7 +35,7 @@ import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { theme } from '../../theme'
 import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
-import { RecommendedUser } from '../../fetchers/users.types'
+import { RecommendedUser, TUser } from '../../fetchers/users.types'
 import { LikesReceive } from '../LikesDecision/LikesReceive'
 import { translate } from '../../i18n'
 import { styles } from '../Discover/Discover'
@@ -46,7 +46,8 @@ const LikesProfileScreen = ({
   navigation,
   setShowTab,
 }: LikesProfileProps) => {
-  const { user } = route.params
+  const [user, setUser] = useState<TUser | null>(route.params?.user)
+
   const queryClient = useQueryClient()
   const { user: authUser } = useSelector((state: RootState) => state.auth)
   const { loading } = useSelector((state: RootState) => state.matches)
@@ -92,6 +93,9 @@ const LikesProfileScreen = ({
         useNativeDriver: true,
       }),
     ]).start()
+    setTimeout(() => {
+      setUser(null)
+    }, 2300)
   }
 
   const { mutate: mutateUpsertGrade } = useMutation(

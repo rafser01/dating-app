@@ -173,21 +173,32 @@ const MessageList = ({ authUser, conversation }: Props) => {
             name: conversationUser?.first_name,
           },
         }
-        if (conversationUserGrades?.image_id) {
-          payload.text = `Liked your photo.`
-          payload.image = authUser?.images?.filter(
+        if (
+          conversationUserGrades?.image_id &&
+          authUser?.images &&
+          Array.isArray(authUser?.images)
+        ) {
+          payload.text = conversationUserGrades?.comment || `Liked your photo.`
+          const images = authUser?.images?.filter(
             (item) => item.id == conversationUserGrades.image_id
-          )[0].url
-          formatMsgs?.splice(formatMsgs?.length - 1, 0, payload)
-        } else if (conversationUserGrades?.quote_id) {
+          )
+          if (images && images.length && images[0].url) {
+            payload.image = images[0].url
+            formatMsgs?.splice(formatMsgs?.length - 1, 0, payload)
+          }
+        } else if (
+          conversationUserGrades?.quote_id &&
+          userQuotesData &&
+          Array.isArray(userQuotesData)
+        ) {
           payload.text = `Liked your answer.`
           const quote =
             userQuotesData &&
             userQuotesData.filter(
               (item) => item.id == conversationUserGrades.quote_id
             )
-          payload.question = quote && quote[0].prompt.text
-          payload.answer = quote && quote[0].quote
+          payload.question = quote && quote.length && quote[0].prompt.text
+          payload.answer = quote && quote.length && quote[0].quote
           formatMsgs?.splice(formatMsgs?.length - 1, 0, payload)
         }
       }
@@ -322,7 +333,6 @@ const MessageList = ({ authUser, conversation }: Props) => {
       setNoMoreMessages(false)
     }
   }
-
   return (
     <MessageListContainer>
       {showNotifation && conversationUser && !pushToken ? (
@@ -332,7 +342,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
         />
       ) : null}
 
-      {isLoading ? (
+      {isLoading && !messagesList[conversation?.channel_url] ? (
         <MessageListShimmer />
       ) : (
         <GiftedChat
@@ -450,7 +460,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
           }}
           loadEarlier={hasMoreMessages}
           isLoadingEarlier={isLoadingEarlierMessage}
-          renderBubble={(props: never) => <MessageBubble {...props} />}
+          renderBubble={(props: never) => (
+            <MessageBubble isSuperLike={conversation?.isSuperLike} {...props} />
+          )}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           renderSend={(props: any) =>
             isLoading ? null : (

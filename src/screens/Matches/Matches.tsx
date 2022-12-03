@@ -41,10 +41,11 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     dispatch(getUserThunk())
     return <ActivityIndicator color={theme.colors['primary']} size={'large'} />
   }
-  if (isUserFetchLoading) {
+  if (isUserFetchLoading && !conversations?.data?.length) {
     return <ActivityIndicator color={theme.colors['primary']} size={'large'} />
   }
-  if (isConversationsLoading || loading) return <MessageListShimmer />
+  if ((isConversationsLoading || loading) && !conversations?.data?.length)
+    return <MessageListShimmer />
 
   return (
     <MatchesContainer>
