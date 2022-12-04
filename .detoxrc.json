@@ -10,7 +10,7 @@
     },
     "android": {
       "type": "android.apk",
-      "binaryPath": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "binaryPath": "android/app/build/outputs/apk/staging/debug/app-staging-debug.apk",
       "build": "cd android && ./gradlew assembleDebug assembleAndroidTest -DtestBuildType=debug && cd .."
     }
   },
@@ -18,13 +18,13 @@
     "simulator": {
       "type": "ios.simulator",
       "device": {
-        "type": "iPhone 12"
+        "type": "iPhone 14"
       }
     },
     "emulator": {
       "type": "android.emulator",
       "device": {
-        "avdName": "Pixel_2_API_29v10"
+        "avdName": "Pixel_3a_API_33_arm64-v8a"
       }
     }
   },
