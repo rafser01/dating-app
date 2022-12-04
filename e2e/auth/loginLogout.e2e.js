@@ -1,5 +1,5 @@
-import { User } from '../constant/user'
-
+// import { User } from '../constant/user'
+const User = require('../constant/user').User
 describe('Login & Logout test', () => {
   beforeAll(async () => {
     await device.launchApp({

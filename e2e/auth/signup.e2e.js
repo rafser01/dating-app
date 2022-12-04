@@ -1,11 +1,31 @@
-import { User } from '../constant/user'
-const phone = '000000' + Math.round(Math.random() * 9999)
+// import { User } from '../constant/user'
+const User = require('../constant/user').User
+function generate() {
+  return Math.round(Math.random() * 9999)
+}
+let generated = generate()
+while (String(generated).length < 4) {
+  generated = generate()
+}
+const phone = '000000' + generated
 const email = phone + '@comegather.app'
+const { device, waitFor } = require('detox')
+async function initDetox() {
+  const instance = await this.detox.init(undefined, { launchApp: false })
+  await instance.device.launchApp({ permissions: { notifications: 'YES' } })
+  return instance
+}
+
+// Note: Location permission automatically does not works
+// User upload image part left.
 describe('Signup test', () => {
   beforeAll(async () => {
+    // await detox.init({}, {launchApp: false})
+
     await device.launchApp({
-      permissions: { location: 'inuse', notifications: 'YES' },
+      permissions: { notifications: 'YES' },
     })
+    // await initDetox()
   })
 
   it('Signup Phone Number', async () => {
@@ -24,18 +44,22 @@ describe('Signup test', () => {
     await element(by.id('testBtnNext')).tap()
     await expect(element(by.text('Enable location'))).toBeVisible()
   })
-  it('Enable location', async () => {
-    await element(by.id('testLocationButton')).tap() // issue
-    // await waitFor(element(by.id('testLocationButton'))).withTimeout(10000)
-    // await waitFor(element(by.id('testLocationName'))).toBeVisible().withTimeout(8000)
-    await new Promise((r) => setTimeout(r, 4000))
+  // it('Enable location', async () => {
+  //   // await device.setLocation("37.785834", "-122.406417")
+  //   await element(by.id('testLocationButton')).tap()
 
-    // element(by.id('testLocationName')).toBeVisible()
-    // await element(by.id('testBtnNext')).tap()
-    // await expect(
-    //   element(by.text('Never miss a message from someone great'))
-    // ).toBeVisible()
-  })
+  //   // await waitFor(element(by.id('testLocationButton'))).withTimeout(10000)
+  //   await waitFor(element(by.id('testLocationName')))
+  //     .toBeVisible()
+  //     .withTimeout(20000)
+  //   // await new Promise((r) => setTimeout(r, 4000))
+
+  //   // element(by.id('testLocationName')).toBeVisible()
+  //   await element(by.id('testBtnNext')).tap()
+  //   await expect(
+  //     element(by.text('Never miss a message from someone great'))
+  //   ).toBeVisible()
+  // })
   // it('Enable notification', async () => {
   //   await element(by.id('testEnableNotification')).tap()
   //   await element(by.id('testBtnNext')).tap()
