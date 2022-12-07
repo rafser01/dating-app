@@ -17,7 +17,6 @@ import * as TaskManager from 'expo-task-manager'
 import messaging, {
   FirebaseMessagingTypes,
 } from '@react-native-firebase/messaging'
-
 import {
   canExit,
   setRootNavigation,
@@ -75,6 +74,9 @@ const App = () => {
   }
 
   useEffect(() => {
+    if (__DEV__) {
+      // For dev
+    }
     checkAppUpdates()
     const unsubscribe = messaging().onMessage(
       async (remoteMessage: FirebaseMessagingTypes.RemoteMessage) => {

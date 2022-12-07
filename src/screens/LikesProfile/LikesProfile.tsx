@@ -22,7 +22,6 @@ import DislikeIcon from '../../assets/icons/dislike.png'
 import {
   LikesProfileBackContainer,
   LikesProfileContainer,
-  DiscoverDislikeContainer,
 } from './LikesProfile.styled'
 import { storage } from '../../utils/storage'
 import { IS_OUT_OF_LIKES } from '../../constants/storage'
@@ -35,9 +34,20 @@ import { ProfileAnimation } from '../Discover/components/animation/DislikeAnimat
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { theme } from '../../theme'
+import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
+import { RecommendedUser, TUser } from '../../fetchers/users.types'
+import { LikesReceive } from '../LikesDecision/LikesReceive'
+import { translate } from '../../i18n'
+import { styles } from '../Discover/Discover'
+import MessageIconRegular from '../../assets/icons/message-regular.png'
 
-const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
-  const { user } = route.params
+const LikesProfileScreen = ({
+  route,
+  navigation,
+  setShowTab,
+}: LikesProfileProps) => {
+  const [user, setUser] = useState<TUser | null>(route.params?.user)
+
   const queryClient = useQueryClient()
   const { user: authUser } = useSelector((state: RootState) => state.auth)
   const { loading } = useSelector((state: RootState) => state.matches)
@@ -83,6 +93,9 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
         useNativeDriver: true,
       }),
     ]).start()
+    setTimeout(() => {
+      setUser(null)
+    }, 2300)
   }
 
   const { mutate: mutateUpsertGrade } = useMutation(
@@ -149,6 +162,11 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     dispatch(setLoader(false))
   }
 
+  const onPressLikeHandler = () => {
+    setLikesDecisionVisible(false)
+    setActionType('like')
+  }
+
   const handleAction = async (
     isLike: boolean,
     id?: string,
@@ -182,7 +200,32 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
     }
   }
 
-  return (
+  const openLikesDecision = (id: string, type: LikeType) => {
+    setLikesDecisionVisible(true)
+    setLikesMedia({ id, type })
+  }
+  const [isLikesDecisionVisible, setLikesDecisionVisible] =
+    useState<boolean>(false)
+  const [selectedMedia, setLikesMedia] = useState<{
+    id: string
+    type: 'image' | 'quote'
+  } | null>(null)
+
+  return isLikesDecisionVisible ? (
+    <LikesReceive
+      from="likes"
+      cancel={() => {
+        setLikesDecisionVisible(false)
+        setShowTab(true)
+      }}
+      friend={user}
+      type={selectedMedia?.type as 'image' | 'quote'}
+      id={selectedMedia?.id as string}
+      sendLike={onPressLikeHandler}
+      setShowTab={setShowTab}
+      mutateUpsertGrade={mutateUpsertGrade}
+    />
+  ) : (
     <SafeAreaView>
       <LikesProfileContainer>
         <LikesProfileBackContainer>
@@ -218,11 +261,27 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
                     ],
                   },
                 ]}>
+                {user.liked_image_id && (
+                  <CommentedPicture
+                    isSuperLike={user?.super_like}
+                    paddingHorizontal={0}
+                    comment={
+                      user.comment ||
+                      (user?.super_like
+                        ? translate('likesDecision.sent_You_A_superlike')
+                        : translate('likesDecision.liked_your_photo')) ||
+                      ''
+                    }
+                    liked_image_id={user.liked_image_id}
+                    me={authUser as RecommendedUser}
+                  />
+                )}
                 <DiscoverProfile
                   user={user}
                   onPressLike={(id: string, type: LikeType) =>
-                    handleAction(true, id, type)
+                    openLikesDecision(id, type)
                   }
+                  hideLikeButton={true}
                 />
               </Animated.View>
               <ProfileAnimation
@@ -234,21 +293,34 @@ const LikesProfileScreen = ({ route, navigation }: LikesProfileProps) => {
           )}
         </ScrollView>
       </LikesProfileContainer>
-      <DiscoverDislikeContainer style={{ bottom: bottomIconHeight }}>
+      <View style={[styles.dislikeContainer, { bottom: bottomIconHeight }]}>
         {loading ? (
           <ActivityIndicator size={'small'} color={theme.colors.primary} />
         ) : (
-          <RoundButton
-            image={DislikeIcon}
-            size={25}
-            imageSize={25}
-            shadowBackground
-            onPress={() => {
-              handleAction(false)
-            }}
-          />
+          <>
+            <RoundButton
+              image={DislikeIcon}
+              size={25}
+              imageSize={25}
+              shadowBackground
+              onPress={() => {
+                handleAction(false)
+              }}
+            />
+            <RoundButton
+              image={MessageIconRegular}
+              size={25}
+              imageSize={30}
+              shadowBackground
+              padding={14}
+              onPress={() => {
+                user?.images?.length &&
+                  openLikesDecision(user.images[0].id, 'image')
+              }}
+            />
+          </>
         )}
-      </DiscoverDislikeContainer>
+      </View>
     </SafeAreaView>
   )
 }

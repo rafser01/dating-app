@@ -14,7 +14,15 @@ import { palette } from '../../theme'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 
-const HeartButton = ({ onPressed, userId, ...props }: HeartButtonProps) => {
+const HeartButton = ({
+  onPressed,
+  userId,
+  hide,
+  ...props
+}: HeartButtonProps) => {
+  if (hide) {
+    return null
+  }
   const [liked, setLiked] = useState(false)
   const [scale] = useState(new Animated.Value(0))
   const { loading } = useSelector((state: RootState) => state.matches)

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from 'react'
 import { TouchableOpacity, StyleSheet, View } from 'react-native'
 import { useActionSheet } from '@expo/react-native-action-sheet'
@@ -30,15 +30,23 @@ import {
   AMPLITUDE_ACCOUNT_CREATED,
   AMPLITUDE_LOGIN,
   AMPLITUDE_VERIFY_PHONE_NUMBER,
+  REFERRAL_AWARDED_AS_REFEREE,
+  REFERRAL_FAILED_NOT_VALID,
+  REFERRAL_FAILED_NO_REFERRER_FOUND,
 } from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { testAutomationIds } from '../../constants/testConfig'
 import useNotificationBadge from '../../hooks/use-notification-badge'
 import { translate } from '../../i18n'
 import { storage } from '../../utils'
-import { REFERRAL_LINK } from '../../constants'
+import {
+  CONSUMED,
+  REFERRAL_LINK,
+  REFERRAL_LINK_CONSUMED,
+} from '../../constants'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, updateReferAward } from '../../store'
+import { getInitialAttributeFromBranch } from '../../utils/branch-sdk'
 
 const CELL_COUNT = 6
 
@@ -75,21 +83,50 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     }
   )
 
+  useEffect(() => {
+    getInitialAttributeFromBranch().then()
+  }, [])
+
   const { mutate: mutateConfirmOTP, isLoading: loadingConfirmOTP } =
     useMutation(
       (body: TRegisterUserOrLoginRequest) => registerUserOrLogin(body),
       {
         onSuccess: async (response: TRegisterUserOrLoginResponse) => {
           if (referrer) {
+            await storage.setString(REFERRAL_LINK_CONSUMED, CONSUMED)
             if (
               response?.referrer_msg == 'No referrer found' ||
               response?.referrer_msg == 'Not valid'
             ) {
+              if (response?.referrer_msg == 'No referrer found') {
+                await Amplitude.logEventWithPropertiesAsync(
+                  REFERRAL_FAILED_NO_REFERRER_FOUND,
+                  {
+                    referral_link: referrer,
+                    referee_mobile_number: response?.mobile_number,
+                  }
+                )
+              } else if (response?.referrer_msg == 'Not valid') {
+                await Amplitude.logEventWithPropertiesAsync(
+                  REFERRAL_FAILED_NOT_VALID,
+                  {
+                    referral_link: referrer,
+                    referee_mobile_number: response?.mobile_number,
+                  }
+                )
+              }
               dispatch(updateReferAward(response.referrer_msg))
             } else if (response.referrer_msg == 'Awarded') {
+              // amplitude event
+              await Amplitude.logEventWithPropertiesAsync(
+                REFERRAL_AWARDED_AS_REFEREE,
+                {
+                  referral_link: referrer,
+                  referee_mobile_number: response?.mobile_number,
+                }
+              )
               dispatch(updateReferAward('referee'))
             }
-            await storage.remove(REFERRAL_LINK)
           }
 
           Amplitude.logEventWithPropertiesAsync(AMPLITUDE_VERIFY_PHONE_NUMBER, {
@@ -173,21 +210,24 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     if (!code) {
       return
     }
-    const referrerUserName = await storage.getString(REFERRAL_LINK)
-    if (referrerUserName) {
-      setReferrer(referrerUserName)
-      const requestData = {
-        requestId: requestIdCode,
-        otp: code,
-        referrer: referrerUserName,
+    getInitialAttributeFromBranch().then(async () => {
+      const referrerUserName = await storage.getString(REFERRAL_LINK)
+      const referral_consumed = await storage.getString(REFERRAL_LINK_CONSUMED)
+      if (referrerUserName && !referral_consumed) {
+        setReferrer(referrerUserName)
+        const requestData = {
+          requestId: requestIdCode,
+          otp: code,
+          referrer: referrerUserName,
+        }
+        mutateConfirmOTP(requestData)
+      } else {
+        mutateConfirmOTP({
+          requestId: requestIdCode,
+          otp: code,
+        })
       }
-      await mutateConfirmOTP(requestData)
-    } else {
-      await mutateConfirmOTP({
-        requestId: requestIdCode,
-        otp: code,
-      })
-    }
+    })
   }
 
   const handleNavigateEditNumber = () => {

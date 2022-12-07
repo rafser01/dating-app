@@ -40,7 +40,8 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
   const { user } = useSelector((state: RootState) => state.auth)
-  const { subscription = null } = user || {}
+  // const { subscription = null } = user || {}
+  const [subscription, setSubscription] = useState(user?.subscription)
   const { loading } = useSelector((state: RootState) => state.matches)
   const {
     data: interestedUsersData,
@@ -49,6 +50,12 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   } = useQuery<TUser[], Error>(['UserInterested'], () => getUserInterested(), {
     initialData: [],
   })
+
+  useEffect(() => {
+    if (user?.subscription) {
+      setSubscription(user?.subscription)
+    }
+  }, [user?.subscription])
   const { rniapInitialized } = useSubscription({})
 
   const { mutate: mutateUpdateUserProfile } = useMutation(

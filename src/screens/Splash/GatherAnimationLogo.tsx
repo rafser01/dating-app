@@ -19,7 +19,7 @@ export const GatherAnimationLogo = () => {
   }, [])
   return (
     <LottieView
-      source={require('../../assets/images/data.json')}
+      source={require('../../assets/lottie/data.json')}
       autoPlay
       loop
       style={styles.container}

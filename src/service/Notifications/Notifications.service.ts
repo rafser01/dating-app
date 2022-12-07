@@ -6,6 +6,7 @@ import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { navigateToChatScreen } from '../helper'
 import { TSendBirdNotificationPayload } from './Notifications.type'
+import { updateReferAward } from '../../store'
 
 export type ActionType = 'notification' | 'deepLink'
 export interface TResponseHandler {
@@ -58,6 +59,9 @@ export const responseHandler = async ({
             return
           }
           await navigateToChatScreen(payload?.channelId as string, initSendBird)
+          return
+        case message?.includes('You received 10 super likes for referring'):
+          dispatch(updateReferAward('referrer'))
           return
       }
     }

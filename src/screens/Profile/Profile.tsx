@@ -63,7 +63,7 @@ const ProfileScreen = ({ navigation, route }: ProfileProps) => {
     if (!message) {
       return
     }
-    sendMessageByChannel(conversation.channel_url, conversationUser, message)
+    sendMessageByChannel(conversation?.channel_url, conversationUser, message)
     setTimeout(() => {
       navigation.navigate('CHATS_SCREEN')
       Keyboard.dismiss()

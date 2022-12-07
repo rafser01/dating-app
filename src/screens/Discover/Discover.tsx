@@ -25,7 +25,11 @@ import {
   reportOrUnmatchUser,
   getReportReasons,
 } from '../../fetchers/grades'
-import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
+import {
+  RecommendedUser,
+  TUser,
+  TUserUpdateRequest,
+} from '../../fetchers/users.types'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import {
   TUpsertGradeRequest,
@@ -38,7 +42,6 @@ import PreferenceModal from '../../components/PreferenceModal'
 import { PermissionHandler } from '../../utils/permission-handler'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
 import {
-  DiscoverDislikeContainer,
   DiscoverEmptyContainer,
   DiscoverPreference,
   DiscoverPreferenceIcon,
@@ -54,6 +57,8 @@ import { DiscoverContent } from './Discover.styled'
 
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
+import MessageIconRegular from '../../assets/icons/message-regular.png'
+import MessageIconSuperLike from '../../assets/icons/message-superlike.png'
 import HeartIcon from '../../assets/icons/heart_primary.png'
 import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 
@@ -99,6 +104,9 @@ import { getUserRemainingLikes } from '../../fetchers/likes'
 import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
 import { NotifyMe } from './components/NotifyMe.prompt'
 import { Feedback } from '../../components/Feedback/Feedback'
+import { LikesDecision } from '../LikesDecision/LikesDecision'
+import { LikesReceive } from '../LikesDecision/LikesReceive'
+import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -117,7 +125,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const [isSurveyVisible, setSurveyVisible] = useState<boolean>(false)
   const [isThankYou, setIsThankYou] = useState<boolean>(false)
-  const [recommendations, setRecommendations] = useState<TUser[]>([])
+  const [recommendations, setRecommendations] = useState<RecommendedUser[]>([])
   const [currentRecommendationIndex, setCurrentRecommendationIndex] =
     useState<number>(0)
   const [isVisibleReasons, setVisibleReasons] = useState<boolean>(false)
@@ -128,6 +136,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [ratingVisibleType, setRatingVisibleType] = useState<
     'initial' | 'twoWeeks' | 'fourWeeks' | null
   >(null)
+  const [isLikesDecisionVisible, setLikesDecisionVisible] =
+    useState<boolean>(false)
+  const [selectedMedia, setLikesMedia] = useState<{
+    id: string
+    type: 'image' | 'quote'
+  } | null>(null)
   const {
     isRefreshTokenLoading,
     user,
@@ -135,6 +149,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     token,
     shouldRefreshLikesPromptShow,
     isAwardedAsReferee,
+    isAwardedAsReferrer,
   } = useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
@@ -154,7 +169,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   useEffect(() => {
     if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
       const userAccountAge = Math.floor(
-        (new Date().getTime() - new Date(user?.created_at).getTime()) /
+        (new Date().getTime() - new Date(user?.created_at as Date).getTime()) /
           (24 * 60 * 60 * 1000)
       )
       const numberOfWeeks =
@@ -186,13 +201,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     if (!remainingLikesData) {
       return
     }
-    const { likes_remaining } = remainingLikesData
-    if (likes_remaining <= 0) {
+    const { regular } = remainingLikesData
+    if (regular <= 0) {
       setOutOfLikes(true)
     } else {
       setOutOfLikes(false)
     }
-  }, [remainingLikesData?.likes_remaining])
+  }, [remainingLikesData?.regular, remainingLikesData?.super])
 
   useEffect(() => {
     if (!user) return
@@ -268,13 +283,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const {
     refetch: refetchUserRecommendations,
-    isLoading: loadingUserRecomendations,
-  } = useQuery<TUser[], Error>(
+    isLoading: loadingUserRecommendations,
+  } = useQuery<RecommendedUser[], Error>(
     ['UserRecommendations'],
     () => getUserRecommendations(),
     {
       enabled: !!token,
-      onSuccess: async (recommendations: TUser[]) => {
+      onSuccess: async (recommendations: RecommendedUser[]) => {
         firstValue.setValue(0)
         secondValue.setValue(0)
         thirdValue.setValue(0)
@@ -353,7 +368,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
-        dispatch(setNumberOfLikesSentIncrementThunk())
+        dispatch(setNumberOfLikesSentIncrementThunk(null))
         dispatch(getUserThunk()) // should open survey modal or not based on updated user data
 
         await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
@@ -365,11 +380,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
           if (
             numberOfLikesSent % 10 == 0 ||
-            (remainingLikesData && remainingLikesData?.likes_remaining == 2)
+            (remainingLikesData && remainingLikesData?.regular == 2)
           ) {
             navigation.navigate('REFER', { screen: 'ReferIntro' })
           } else {
             if (response.matched_user) {
+              dispatch(getConversationsThunk())
+
               await queryClient.invalidateQueries(['Matches'])
 
               navigation.navigate('ITS_A_MATCH_SCREEN', {
@@ -437,27 +454,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       })
     }
   }, [isRefreshTokenLoading])
-
-  const handleLike = async (id: string, type: LikeType) => {
-    if (!recommendedUser) {
-      return
-    }
-    if (type == 'image') {
-      mutateUpsertGrade({
-        recipient_user_id: recommendedUser.id,
-        liked: true,
-        image_id: id,
-        source: 'discover',
-      })
-    } else {
-      mutateUpsertGrade({
-        recipient_user_id: recommendedUser.id,
-        liked: true,
-        quote_id: id,
-        source: 'discover',
-      })
-    }
-  }
 
   const handleDislike = async () => {
     if (!recommendedUser) {
@@ -529,12 +525,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [user?.has_seen_survey, numberOfLikesSent])
 
   useEffect(() => {
-    if (isAwardedAsReferee) {
+    if (isAwardedAsReferee || isAwardedAsReferrer) {
       setTimeout(() => {
         dispatch(updateReferAward('reset'))
       }, 7000)
     }
-  }, [isAwardedAsReferee])
+  }, [isAwardedAsReferee, isAwardedAsReferrer])
 
   const surveyProcessing = async () => {
     if (numberOfLikesSent && numberOfLikesSent > 2) {
@@ -592,9 +588,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     actionSheet.current.show()
   }
 
-  const onPressLikeHandler = (id: string, type: LikeType) => {
-    // store likes count on async storage
-    setIsLike(true), handleLike(id, type)
+  const onPressLikeHandler = () => {
+    setLikesDecisionVisible(false)
+    setIsLike(true)
+  }
+
+  const openLikesDecision = (id: string, type: LikeType) => {
+    setLikesDecisionVisible(true)
+    setLikesMedia({ id, type })
   }
 
   const isNotificationVisible = (): boolean | 'notify' => {
@@ -622,7 +623,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     setActionSheetsData(optionArray)
   }
 
-  const MyStatusBar = ({ backgroundColor, height, ...props }) => (
+  const MyStatusBar = ({
+    backgroundColor,
+    height,
+    ...props
+  }: {
+    backgroundColor: string
+    height: string | number
+  }) => (
     <View style={[{ height: height }, { backgroundColor }]}>
       <SafeAreaView>
         <StatusBar translucent backgroundColor={backgroundColor} {...props} />
@@ -635,7 +643,43 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   const { white, gradientGray1, gradientGray2, gradientGray3 } = theme.colors
-  return (
+  const refreshNotificationMessage = isAwardedAsReferee
+    ? translate('refer.congrats_as_referee')
+    : isAwardedAsReferrer
+    ? translate('refer.congrats_as_referrer')
+    : translate('discover.willNotifyWhenLikeRefresh')
+  return isLikesDecisionVisible ? (
+    !recommendedUser?.interested ? (
+      <LikesDecision
+        from="discover"
+        cancel={() => {
+          setLikesDecisionVisible(false)
+          setShowTab(true)
+        }}
+        friend={recommendedUser as RecommendedUser}
+        type={selectedMedia?.type as 'image' | 'quote'}
+        remainingSuperLikes={remainingLikesData?.super as number}
+        id={selectedMedia?.id as string}
+        sendLike={onPressLikeHandler}
+        setShowTab={setShowTab}
+        mutateUpsertGrade={mutateUpsertGrade}
+      />
+    ) : (
+      <LikesReceive
+        from="discover"
+        cancel={() => {
+          setLikesDecisionVisible(false)
+          setShowTab(true)
+        }}
+        friend={recommendedUser}
+        type={selectedMedia?.type as 'image' | 'quote'}
+        id={selectedMedia?.id as string}
+        sendLike={onPressLikeHandler}
+        setShowTab={setShowTab}
+        mutateUpsertGrade={mutateUpsertGrade}
+      />
+    )
+  ) : (
     <LinearGradient
       style={styles.container}
       colors={[white, gradientGray1, gradientGray2, gradientGray3]}
@@ -643,13 +687,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
-          isAwardedAsReferee
+          isAwardedAsReferee ||
+          isAwardedAsReferrer
             ? StatusBarManager.HEIGHT
             : 0
         }
         backgroundColor={
           (isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
-          isAwardedAsReferee
+          isAwardedAsReferee ||
+          isAwardedAsReferrer
             ? Color.PURPLE
             : Color.WHITE
         }></MyStatusBar>
@@ -660,14 +706,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         isThankYou={isThankYou}
       />
       {(isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
-      isAwardedAsReferee ? ( // test the congrats design first
+      isAwardedAsReferee ||
+      isAwardedAsReferrer ? ( // test the congrats design first
         <RefreshNotification
-          hasIcon={isAwardedAsReferee ? false : true}
-          message={
-            isAwardedAsReferee
-              ? translate('refer.congrats_as_referee')
-              : translate('discover.willNotifyWhenLikeRefresh')
-          }
+          hasIcon={isAwardedAsReferee || isAwardedAsReferrer ? false : true}
+          message={refreshNotificationMessage}
         />
       ) : (
         <DiscoverHeader
@@ -690,6 +733,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       {isNotificationVisible() == true && !shouldRefreshLikesPromptShow && (
         <NotifyMe />
       )}
+
       {!subscription?.is_subscribed && isOutOfLikes && (
         <UpgradeModalContainer>
           <UpgradePrompt
@@ -722,7 +766,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         ref={topRef}
         refreshControl={
           <RefreshControl
-            refreshing={loadingUserRecomendations}
+            refreshing={loadingUserRecommendations}
             onRefresh={onRefresh}
           />
         }>
@@ -741,7 +785,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             tutorial={translate('discover.pickOneThing')}
           />
 
-          {!loadingUserRecomendations && !recommendedUser && (
+          {!loadingUserRecommendations && !recommendedUser && (
             <DiscoverEmptyContainer>
               <DiscoverEmptyState
                 isLocationEnabled={isLocationEnabled}
@@ -750,7 +794,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             </DiscoverEmptyContainer>
           )}
 
-          {!loadingUserRecomendations && recommendedUser && (
+          {!loadingUserRecommendations && recommendedUser && (
             <DiscoverProfileContainer>
               <Animated.View
                 style={[
@@ -775,10 +819,26 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     ],
                   },
                 ]}>
+                {recommendedUser?.liked_image_id && (
+                  <CommentedPicture
+                    paddingHorizontal={0}
+                    me={user as RecommendedUser}
+                    liked_image_id={recommendedUser?.liked_image_id}
+                    isSuperLike={recommendedUser?.super_like}
+                    comment={
+                      recommendedUser.comment ||
+                      (recommendedUser?.super_like
+                        ? translate('likesDecision.sent_You_A_superlike')
+                        : translate('likesDecision.liked_your_photo')) ||
+                      ''
+                    }
+                  />
+                )}
                 <DiscoverProfile
                   user={recommendedUser}
-                  onPressLike={onPressLikeHandler}
+                  onPressLike={openLikesDecision}
                   isOutOfLikes={isOutOfLikes}
+                  hideLikeButton={recommendedUser.interested}
                 />
               </Animated.View>
               <Animated.View
@@ -826,7 +886,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         </DiscoverContent>
       </ScrollView>
 
-      {recommendedUser && (
+      {recommendedUser && !isLikesDecisionVisible && (
         <Animated.View
           style={{
             transform: [
@@ -838,18 +898,37 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               },
             ],
           }}>
-          <DiscoverDislikeContainer>
+          <View style={styles.dislikeContainer}>
             <RoundButton
               image={DislikeIcon}
               size={25}
               imageSize={25}
+              disabled={isOutOfLikes}
               shadowBackground
               onPress={() => {
                 setIsLike(false)
                 handleDislike()
               }}
             />
-          </DiscoverDislikeContainer>
+            {recommendedUser.interested && (
+              <RoundButton
+                image={
+                  recommendedUser.super_like
+                    ? MessageIconSuperLike
+                    : MessageIconRegular
+                }
+                size={25}
+                disabled={isOutOfLikes}
+                imageSize={30}
+                shadowBackground
+                padding={14}
+                onPress={() => {
+                  recommendedUser?.images?.length &&
+                    openLikesDecision(recommendedUser.images[0].id, 'image')
+                }}
+              />
+            )}
+          </View>
         </Animated.View>
       )}
 
@@ -899,7 +978,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
 export default DiscoverScreen
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   animatedContainer: {
     width: SCREEN_WIDTH,
     height: 250,
@@ -917,4 +996,12 @@ const styles = StyleSheet.create({
     marginTop: SCREEN_WIDTH * 0.2,
   },
   container: { flex: 1 },
+  dislikeContainer: {
+    bottom: 80,
+    position: 'absolute',
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    width: '100%',
+    paddingHorizontal: 20,
+  },
 })

@@ -1,47 +1,74 @@
-import React from 'react'
-import { TextInput, StyleSheet } from 'react-native'
-import { useMutation, useQuery, useQueryClient } from 'react-query'
+import React, { useEffect, useState } from 'react'
+import {
+  TextInput,
+  StyleSheet,
+  NativeSyntheticEvent,
+  TextInputEndEditingEventData,
+} from 'react-native'
+import { useMutation } from 'react-query'
+import { useDebouncedCallback } from 'use-debounce'
 
-import { updateUserProfile, getMe } from '../../fetchers/users'
-import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
+import { updateUserProfile } from '../../fetchers/users'
+import { TUserUpdateRequest } from '../../fetchers/users.types'
 
 import { AboutMeContainer } from './AboutMe.styled'
 import { theme } from '../../theme'
 import { translate } from '../../i18n'
+import { useSelector } from 'react-redux'
+import { AppDispatch, getUserThunk, RootState } from '../../store'
+import { useDispatch } from 'react-redux'
 
 const AboutMe = () => {
-  const queryClient = useQueryClient()
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
-
+  const { user } = useSelector((state: RootState) => state.auth)
+  const dispatch = useDispatch<AppDispatch>()
+  const [about, setAbout] = useState<string | null>('')
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: () => {
-        queryClient.invalidateQueries(['UserProfile', user?.id])
+        dispatch(getUserThunk())
       },
     }
   )
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const updateAboutMe = async (e: any) => {
-    const value = e.nativeEvent.text
-    if (value && value !== '') {
-      await mutateUpdateUserProfile({
-        about: value,
-      })
+  const updateAboutMe = async (value: string) => {
+    mutateUpdateUserProfile({
+      about: value,
+    })
+  }
+  useEffect(() => {
+    if (user?.about) {
+      setAbout(user?.about)
+    }
+  }, [])
+
+  const updateState = (value: string) => {
+    if (value) {
+      setAbout(value)
     }
   }
 
+  const debounced = useDebouncedCallback((value: string) => {
+    updateState(value)
+    updateAboutMe(value)
+  }, 1000)
+
+  const handleEvent = (
+    e: NativeSyntheticEvent<TextInputEndEditingEventData>
+  ) => {
+    updateAboutMe(e?.nativeEvent?.text)
+  }
   return (
     <AboutMeContainer valid={!!user?.about && user?.about !== ''}>
       <TextInput
-        defaultValue={user?.about || ''}
+        defaultValue={about || ''}
         multiline={true}
         placeholder={translate('common.enterAboutMe')}
         textAlignVertical="top"
         textAlign="left"
-        onEndEditing={updateAboutMe}
-        onBlur={updateAboutMe}
+        onEndEditing={handleEvent}
+        onChange={(e) => debounced(e.nativeEvent.text)}
+        onBlur={handleEvent}
         style={styles.textInputStyle}
         selectionColor={theme.colors.primary}
         returnKeyType="done"
@@ -53,5 +80,5 @@ const AboutMe = () => {
 export default AboutMe
 
 const styles = StyleSheet.create({
-  textInputStyle: { fontSize: 16 },
+  textInputStyle: { fontSize: 16, minHeight: 80 },
 })

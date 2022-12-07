@@ -6,6 +6,7 @@ import {
   InputToolbar,
   DayProps,
   MessageImage,
+  Composer,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
 import { Alert, Platform, View } from 'react-native'
@@ -70,7 +71,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
     useState<boolean>(false)
   const [hasMoreMessages, setNoMoreMessages] = useState<boolean>(true)
   const netInfo = useNetInfo()
-
+  const [composerMinHeight, setComposerMinHeight] = useState(undefined)
   const conversationUserChat = conversation?.members?.find(
     (member) => member.user_id !== authUser?.id
   )
@@ -172,21 +173,32 @@ const MessageList = ({ authUser, conversation }: Props) => {
             name: conversationUser?.first_name,
           },
         }
-        if (conversationUserGrades?.image_id) {
-          payload.text = `Liked your photo.`
-          payload.image = authUser?.images?.filter(
+        if (
+          conversationUserGrades?.image_id &&
+          authUser?.images &&
+          Array.isArray(authUser?.images)
+        ) {
+          payload.text = conversationUserGrades?.comment || `Liked your photo.`
+          const images = authUser?.images?.filter(
             (item) => item.id == conversationUserGrades.image_id
-          )[0].url
-          formatMsgs?.splice(formatMsgs?.length - 1, 0, payload)
-        } else if (conversationUserGrades?.quote_id) {
+          )
+          if (images && images.length && images[0].url) {
+            payload.image = images[0].url
+            formatMsgs?.splice(formatMsgs?.length - 1, 0, payload)
+          }
+        } else if (
+          conversationUserGrades?.quote_id &&
+          userQuotesData &&
+          Array.isArray(userQuotesData)
+        ) {
           payload.text = `Liked your answer.`
           const quote =
             userQuotesData &&
             userQuotesData.filter(
               (item) => item.id == conversationUserGrades.quote_id
             )
-          payload.question = quote && quote[0].prompt.text
-          payload.answer = quote && quote[0].quote
+          payload.question = quote && quote.length && quote[0].prompt.text
+          payload.answer = quote && quote.length && quote[0].quote
           formatMsgs?.splice(formatMsgs?.length - 1, 0, payload)
         }
       }
@@ -321,7 +333,6 @@ const MessageList = ({ authUser, conversation }: Props) => {
       setNoMoreMessages(false)
     }
   }
-
   return (
     <MessageListContainer>
       {showNotifation && conversationUser && !pushToken ? (
@@ -331,7 +342,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
         />
       ) : null}
 
-      {isLoading ? (
+      {isLoading && !messagesList[conversation?.channel_url] ? (
         <MessageListShimmer />
       ) : (
         <GiftedChat
@@ -449,7 +460,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
           }}
           loadEarlier={hasMoreMessages}
           isLoadingEarlier={isLoadingEarlierMessage}
-          renderBubble={(props: never) => <MessageBubble {...props} />}
+          renderBubble={(props: never) => (
+            <MessageBubble isSuperLike={conversation?.isSuperLike} {...props} />
+          )}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           renderSend={(props: any) =>
             isLoading ? null : (
@@ -474,7 +487,21 @@ const MessageList = ({ authUser, conversation }: Props) => {
             }
             return <InputToolbar {...props} />
           }}
-          minComposerHeight={isDeleted ? 0 : undefined}
+          renderComposer={(props) => (
+            <Composer
+              {...props}
+              onTextChanged={(text) => {
+                if (text && text.length % 35 == 0 && text.length / 35 <= 10) {
+                  setComposerMinHeight(30 + 10 * (text.length / 35))
+                }
+                if (text.length == 0) {
+                  setComposerMinHeight(undefined)
+                }
+                props.onTextChanged(text)
+              }}
+            />
+          )}
+          minComposerHeight={isDeleted ? 0 : composerMinHeight}
           maxComposerHeight={isDeleted ? 0 : undefined}
           minInputToolbarHeight={isDeleted ? 0 : undefined}
         />
