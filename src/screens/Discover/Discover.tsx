@@ -12,7 +12,6 @@ import {
   NativeModules,
 } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
-import ActionSheet from 'react-native-actionsheet'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Amplitude from 'expo-analytics-amplitude'
 import LinearGradient from 'react-native-linear-gradient'
@@ -107,6 +106,7 @@ import { Feedback } from '../../components/Feedback/Feedback'
 import { LikesDecision } from '../LikesDecision/LikesDecision'
 import { LikesReceive } from '../LikesDecision/LikesReceive'
 import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
+import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -128,9 +128,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [recommendations, setRecommendations] = useState<RecommendedUser[]>([])
   const [currentRecommendationIndex, setCurrentRecommendationIndex] =
     useState<number>(0)
-  const [isVisibleReasons, setVisibleReasons] = useState<boolean>(false)
-  const optionArray = ['Report', 'Cancel']
-  const [actionSheetsData, setActionSheetsData] = useState(optionArray)
   const dispatch = useDispatch<AppDispatch>()
   const [isVisibleRating, setVisibleRating] = useState<boolean>(false)
   const [ratingVisibleType, setRatingVisibleType] = useState<
@@ -421,13 +418,22 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { mutate: mutateReportOrUnmatchGrade } = useMutation(
     (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
     {
-      onSuccess: async () => {
+      onSuccess: async (res) => {
         dispatch(getConversationsThunk())
-        Alert.alert(
-          translate('common.Submitted'),
-          translate('discover.successMessageOnReport')
-        )
+
+        if (res && !res.reported) {
+          Alert.alert(
+            translate('common.Submitted'),
+            translate('discover.successMessageOnBlock')
+          )
+        } else {
+          Alert.alert(
+            translate('common.Submitted'),
+            translate('discover.successMessageOnReport')
+          )
+        }
         await queryClient.invalidateQueries(['UserRecommendations'])
+        await queryClient.invalidateQueries(['UserInterested'])
       },
     }
   )
@@ -546,40 +552,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, !!user)
 
-  const showReasons = async () => {
-    if (!recommendedUser) {
-      return
-    }
-    if (user && recommendedUser && reportReasonData?.data) {
-      setVisibleReasons(true)
-      setActionSheetsData([
-        ...(reportReasonData?.data?.map((i) => i.text) || []),
-        'Cancel',
-      ])
-      setTimeout(() => {
-        actionSheet.current.show()
-      }, 200)
-    }
-  }
   useEffect(() => {
     if (isOutOfLikes && !shouldRefreshLikesPromptShow) {
       dispatch(updateRefreshNotificationVisibility(true))
     }
   }, [isOutOfLikes])
-
-  const handleReportActions = (index: number) => {
-    const report = reportReasonData?.data[index]
-    if (!report)
-      return captureException(new Error('Report index out of bound'), '', '')
-    if (!recommendedUser)
-      return captureException(new Error('Recommended user not found'), '', '')
-    mutateReportOrUnmatchGrade({
-      reported: true,
-      user_id: recommendedUser?.id,
-      report_reason_id: report?.id,
-    })
-    resetActionSheet()
-  }
 
   const showActionSheet = async () => {
     if (!recommendedUser) {
@@ -617,10 +594,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     } else {
       return false
     }
-  }
-  const resetActionSheet = () => {
-    setVisibleReasons(false)
-    setActionSheetsData(optionArray)
   }
 
   const MyStatusBar = ({
@@ -663,6 +636,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         sendLike={onPressLikeHandler}
         setShowTab={setShowTab}
         mutateUpsertGrade={mutateUpsertGrade}
+        mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+        reportReasonData={reportReasonData}
       />
     ) : (
       <LikesReceive
@@ -677,6 +652,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         sendLike={onPressLikeHandler}
         setShowTab={setShowTab}
         mutateUpsertGrade={mutateUpsertGrade}
+        mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+        reportReasonData={reportReasonData}
       />
     )
   ) : (
@@ -939,25 +916,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           userRecommendation={recommendedUser}
         />
       )}
-
-      <ActionSheet
-        ref={actionSheet}
-        title={translate('discover.wouldLikeToReport')}
-        options={actionSheetsData}
-        cancelButtonIndex={actionSheetsData.length - 1}
-        destructiveButtonIndex={actionSheetsData.length - 1}
-        onPress={(index) => {
-          if (index == actionSheetsData.length - 1) {
-            return resetActionSheet()
-          }
-          if (isVisibleReasons) {
-            handleReportActions(index)
-            return
-          }
-          if (index === 0) {
-            showReasons()
-          }
-        }}
+      <ActionSheetInDiscover
+        actionSheet={actionSheet}
+        mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+        recommendedUser={recommendedUser}
+        reportReasonData={reportReasonData}
+        user={user}
       />
       {isSubscriptionVisible && (
         <Subscription

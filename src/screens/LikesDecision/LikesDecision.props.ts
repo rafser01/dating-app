@@ -1,4 +1,8 @@
-import { TUpsertGradeRequest } from '../../fetchers/grades.types'
+import {
+  TReportOrUnmatchUserRequest,
+  TReportReasons,
+  TUpsertGradeRequest,
+} from '../../fetchers/grades.types'
 import { RecommendedUser } from '../../fetchers/users.types'
 
 export type TLikesDecision = {
@@ -11,4 +15,6 @@ export type TLikesDecision = {
   sendLike: () => void
   setShowTab: (v: boolean) => void
   mutateUpsertGrade: (v: TUpsertGradeRequest) => void
+  mutateReportOrUnmatchGrade: (body: TReportOrUnmatchUserRequest) => void
+  reportReasonData: TReportReasons
 }

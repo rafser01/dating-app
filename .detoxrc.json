@@ -1,41 +1,44 @@
 {
-  "testRunner": "jest",
-  "runnerConfig": "e2e/config.json",
-  "skipLegacyWorkersInjection": true,
   "apps": {
-    "ios": {
+    "ios.debug": {
       "type": "ios.app",
       "binaryPath": "ios/build/Build/Products/Staging.Debug-iphonesimulator/Gather - Staging.app",
       "build": "xcodebuild -workspace ios/Gather.xcworkspace -scheme 'Gather (Staging)' -sdk iphonesimulator -derivedDataPath ios/build"
     },
-    "android": {
+    "android.debug": {
       "type": "android.apk",
-      "binaryPath": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "binaryPath": "android/app/build/outputs/apk/staging/debug/app-staging-debug.apk",
       "build": "cd android && ./gradlew assembleDebug assembleAndroidTest -DtestBuildType=debug && cd .."
     }
   },
   "devices": {
-    "simulator": {
+    "ios.simulator": {
       "type": "ios.simulator",
       "device": {
-        "type": "iPhone 12"
+        "type": "iPhone 14"
       }
     },
-    "emulator": {
+    "android.emulator": {
       "type": "android.emulator",
       "device": {
-        "avdName": "Pixel_2_API_29v10"
+        "avdName": "Pixel_3a_API_33_arm64-v8a"
       }
     }
   },
   "configurations": {
-    "ios": {
-      "device": "simulator",
-      "app": "ios"
+    "ios.sim.debug": {
+      "device": "ios.simulator",
+      "app": "ios.debug"
     },
-    "android": {
-      "device": "emulator",
-      "app": "android"
+    "android.emu.debug": {
+      "device": "android.emulator",
+      "app": "android.debug"
+    }
+  },
+  "testRunner": {
+    "$0": "jest",
+    "args": {
+      "config": "e2e/config.json"
     }
   }
 }
