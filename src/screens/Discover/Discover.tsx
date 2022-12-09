@@ -420,6 +420,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: async (res) => {
         dispatch(getConversationsThunk())
+
         if (res && !res.reported) {
           Alert.alert(
             translate('common.Submitted'),
@@ -432,6 +433,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           )
         }
         await queryClient.invalidateQueries(['UserRecommendations'])
+        await queryClient.invalidateQueries(['UserInterested'])
       },
     }
   )
