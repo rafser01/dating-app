@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import { Animated, Easing } from 'react-native'
 import { useSelector } from 'react-redux'
 import { AnimateToCenter } from '../../components/Animate/AnimateToCenter/AnimateToCenter'
@@ -9,9 +9,10 @@ import { Action } from './component/Action'
 import { Photo } from '../../components/ProfilePhoto/Photo'
 import { Quote } from './component/Quote'
 import { TextBox } from './component/TextBox'
-import { Title } from './component/Title'
 import { TLikesDecision } from './LikesDecision.props'
 import { styles } from './LikesDecision.styles'
+import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
+import { TitleBar } from './component/TitleBar'
 
 export const LikesReceive: React.FC<TLikesDecision> = ({
   friend,
@@ -22,6 +23,8 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
   setShowTab,
   mutateUpsertGrade,
   from,
+  mutateReportOrUnmatchGrade,
+  reportReasonData,
 }) => {
   let mainViewToCenter: Animated.Value
 
@@ -29,6 +32,7 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
   const [quoteHeight, setQuoteViewHeight] = useState<number>()
   const [inputText, setInputText] = useState<string>('')
   const { user } = useSelector((state: RootState) => state.auth)
+  const actionSheet = useRef()
   const close = () => {
     Animated.timing(mainViewToCenter, {
       toValue: 0,
@@ -46,13 +50,23 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
     setShowTab(false)
   }, [])
 
+  const openActionSheet = () => {
+    if (!friend) {
+      return
+    }
+    actionSheet.current.show()
+  }
   return (
     <AnimateToCenter
       quoteHeight={quoteHeight}
       type={type}
       setViewToCenter={(v) => (mainViewToCenter = v)}
       style={[styles.container, { bottom: bottomMargin }]}>
-      <Title hasStar={friend?.super_like} friend={friend} />
+      <TitleBar
+        hasStar={friend?.super_like}
+        friend={friend}
+        openActionSheet={openActionSheet}
+      />
       {type == 'image' ? (
         <Photo
           comment={
@@ -112,6 +126,13 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
             })
           }
         }}
+      />
+      <ActionSheetInDiscover
+        closeModal={() => close()}
+        recommendedUser={friend}
+        actionSheet={actionSheet}
+        mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+        reportReasonData={reportReasonData}
       />
     </AnimateToCenter>
   )

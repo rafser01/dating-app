@@ -28,8 +28,9 @@ export type TReportOrUnmatchUserRequest = {
   user_id: string
   unmatched?: boolean
   reported?: boolean
-  report_reason_id: string
+  report_reason_id?: string
   report_text?: string
+  blocked?: boolean
 }
 
 export type TReportOrUnmatchUserResponse = {

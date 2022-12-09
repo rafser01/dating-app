@@ -47,7 +47,13 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
   const [isVisibleReasons, setVisibleReasons] = useState<boolean>(false)
   const [optionText, setOptionText] = useState<string>('')
   const [isVisibleOtherModal, setVisibleOtherOption] = useState<boolean>(false)
-  const optionArray = ['Unmatch Only', 'Unmatch & Report', 'Report', 'Cancel']
+  const optionArray = [
+    'Unmatch Only',
+    'Unmatch & Report',
+    'Report',
+    'Block',
+    'Cancel',
+  ]
   const [reportType, setReportType] = useState<number>()
   const [actionSheetData, setActionSheetData] = useState(optionArray)
   const [shouldUnmatch, setIsUnmatch] = useState<boolean>(false)
@@ -170,6 +176,16 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
       })
     }
   }
+  const handleBlockUser = async () => {
+    if (!conversationUserChat) {
+      return
+    }
+    mutateReportOrUnmatchGrade({
+      user_id: conversationUserChat?.user_id,
+      blocked: true,
+      unmatched: true,
+    })
+  }
 
   return (
     <MessageHeaderContainer>
@@ -245,6 +261,30 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
                 reportAction()
               }
 
+              break
+            case 3:
+              // Block
+              if (!isVisibleReasons) {
+                Alert.alert(
+                  'Are you sure?',
+                  'Are you sure you want to block user?',
+                  [
+                    {
+                      text: 'Cancel',
+                      style: 'cancel',
+                    },
+                    {
+                      text: 'OK',
+                      onPress: () => {
+                        // block handler
+                        handleBlockUser()
+                      },
+                    },
+                  ]
+                )
+              } else {
+                reportAction()
+              }
               break
             default:
               reportAction()

@@ -59,7 +59,9 @@
     "thanksForHelping": "Thanks for helping grow the flock",
     "howDidYouHearAboutUs": "How did you hear about Gather?",
     "helpUsGrow": " Help us grow the Flock by telling us which of these was most responsible for you joining Gather.",
-    "successMessageOnReport": "Account successfully reported"
+    "successMessageOnReport": "Account successfully reported",
+    "wouldLikeToBlock": "Would you like to block this account?",
+    "successMessageOnBlock": "Account successfully blocked"
   },
   "itsAMatch": {
     "conversationError": "Conversation Error",
