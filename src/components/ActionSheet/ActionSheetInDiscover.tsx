@@ -79,6 +79,7 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
     mutateReportOrUnmatchGrade({
       user_id: recommendedUser?.id,
       blocked: true,
+      unmatched: true,
     })
     resetActionSheet()
     closeModal && closeModal()
@@ -95,7 +96,7 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
       cancelButtonIndex={actionSheetsData.length - 1}
       destructiveButtonIndex={actionSheetsData.length - 1}
       onPress={(index) => {
-        if (isBlocking == false && index == 1) {
+        if (isBlocking == false && index == 1 && !isVisibleReasons) {
           showBlockConfirmation()
           return
         }
