@@ -197,7 +197,9 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                 color={Color.PURPLE}>
                 {translate('common.gather')}
               </Text>
-              <HeaderButton onPress={() => setShowProfileModal(false)}>
+              <HeaderButton
+                hitSlop={{ top: 15, left: 15, bottom: 15, right: 15 }}
+                onPress={() => setShowProfileModal(false)}>
                 <IconButton source={LeftIcon} />
               </HeaderButton>
             </Header>
