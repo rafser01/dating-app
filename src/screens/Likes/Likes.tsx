@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import Image from '../../components/Image'
-import { useMutation, useQuery, useQueryClient } from 'react-query'
+import { useMutation, useQueryClient } from 'react-query'
 import { BlurView } from '@react-native-community/blur'
 import { Platform, RefreshControl, View } from 'react-native'
 
-import { updateUserProfile, getUserInterested } from '../../fetchers/users'
+import { updateUserProfile } from '../../fetchers/users'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import HeartIcon from '../../assets/svgs/Heart.svg'
@@ -32,6 +32,7 @@ import { ActivityIndicator } from '../../components/AccountModal/AccountModal.st
 import { Color } from '../../theme/color'
 import useSubscription from '../../hooks/use-subscription'
 import { translate } from '../../i18n'
+import { getUserInterestedThunk } from '../../store/likes'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const dispatch = useDispatch<AppDispatch>()
@@ -40,16 +41,12 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
   const { user } = useSelector((state: RootState) => state.auth)
+  const { interestedUsersData, isLoadingUserInterested } = useSelector(
+    (state: RootState) => state.likes
+  )
   // const { subscription = null } = user || {}
   const [subscription, setSubscription] = useState(user?.subscription)
   const { loading } = useSelector((state: RootState) => state.matches)
-  const {
-    data: interestedUsersData,
-    refetch: refetchUserInterested,
-    isLoading: isLoadingUserInterested,
-  } = useQuery<TUser[], Error>(['UserInterested'], () => getUserInterested(), {
-    initialData: [],
-  })
 
   useEffect(() => {
     if (user?.subscription) {
@@ -73,6 +70,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   useEffect(() => {
     refetchCounters()
   }, [interestedUsersData?.length])
+  useEffect(() => {
+    dispatch(getUserInterestedThunk())
+  }, [navigation.isFocused])
 
   const refetchCounters = async () => {
     await queryClient.invalidateQueries(['Counters'])
@@ -83,7 +83,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       setShowTutorialModal(true)
     }
   }, !!user)
-
   const renderHeader = () => (
     <>
       {loading && <ActivityIndicator color={Color.PURPLE} size={'large'} />}
