@@ -176,7 +176,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 }
               />
             )}
-            onRefresh={() => refetchUserInterested()}
+            onRefresh={() => dispatch(getUserInterestedThunk())}
             refreshing={isLoadingUserInterested}
           />
         )
