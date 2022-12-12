@@ -132,7 +132,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           refreshControl={
             <RefreshControl
               refreshing={isLoadingUserInterested}
-              onRefresh={() => refetchUserInterested()}
+              onRefresh={() => dispatch(getUserInterestedThunk())}
             />
           }
           showsVerticalScrollIndicator={false}>
