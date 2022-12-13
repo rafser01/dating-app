@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from 'react-query'
 
 import * as Amplitude from 'expo-analytics-amplitude'
 
-import { getMe, updateUserProfile } from '../../fetchers/users'
+import { updateUserProfile } from '../../fetchers/users'
 import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
 import { getUserImages, deleteUserImage } from '../../fetchers/user_images'
 import { TUserImage } from '../../fetchers/user_images.types'
@@ -20,19 +20,22 @@ import UploadImage from '../../components/UploadImage/UploadImage'
 import { translate } from '../../i18n'
 import { AMPLITUDE_UPLOAD_PHOTOS } from '../../constants'
 import { SignUpPhotosProps } from './SignUpPhotos.props'
+import { AppDispatch, getUserThunk, RootState } from '../../store'
+import { useDispatch } from 'react-redux'
+import { useSelector } from 'react-redux'
 
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const queryClient = useQueryClient()
   const [progress, setProgress] = useState(5)
   const [loadingCompleted, setLoadingCompleted] = useState<boolean>(true)
 
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { user } = useSelector((state: RootState) => state.auth)
 
   const { data: userImagesData } = useQuery<TUserImage[], Error>(
     ['UserImages', user?.id],
     () => getUserImages(user?.id)
   )
-
+  const dispatch = useDispatch<AppDispatch>()
   const userImages =
     userImagesData?.filter((imageData) => !imageData.deleted) || []
 
@@ -46,7 +49,8 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
     useMutation(async (id: string) => await deleteUserImage(id), {
       onSuccess: async () => {
         await queryClient.invalidateQueries(['UserImages', user?.id])
-        await queryClient.invalidateQueries(['Me'])
+        dispatch(getUserThunk())
+
         setLoadingCompleted(true)
       },
       onError: () => {

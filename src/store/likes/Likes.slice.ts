@@ -29,7 +29,11 @@ export const getUserInterestedThunk = createAsyncThunk(
 )
 const LikesSlice = createSlice({
   initialState,
-  reducers: {},
+  reducers: {
+    updateLikes: (state, { payload }) => {
+      state.interestedUsersData = payload
+    },
+  },
   extraReducers: (builder) => {
     builder.addCase(getUserInterestedThunk.pending, (state) => {
       if (!state.interestedUsersData.length) {
@@ -51,5 +55,5 @@ const LikesSlice = createSlice({
   },
   name: 'likesSlice',
 })
-
+export const { updateLikes } = LikesSlice.actions
 export default LikesSlice.reducer

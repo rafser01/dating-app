@@ -182,6 +182,7 @@ export const PrimaryNavigator = () => {
       navigation.navigate('REFER', { screen: 'NotQualifyForRefer' })
       dispatch(updateReferAward('reset'))
     }
+    dispatch(getUserThunk())
   }, [])
 
   const handleDeepLink = ({ url }: { url: string }) => {

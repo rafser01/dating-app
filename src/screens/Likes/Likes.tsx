@@ -44,7 +44,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const { interestedUsersData, isLoadingUserInterested } = useSelector(
     (state: RootState) => state.likes
   )
-  // const { subscription = null } = user || {}
   const [subscription, setSubscription] = useState(user?.subscription)
   const { loading } = useSelector((state: RootState) => state.matches)
 
@@ -72,6 +71,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   }, [interestedUsersData?.length])
   useEffect(() => {
     dispatch(getUserInterestedThunk())
+    dispatch(getUserThunk())
   }, [navigation.isFocused])
 
   const refetchCounters = async () => {
