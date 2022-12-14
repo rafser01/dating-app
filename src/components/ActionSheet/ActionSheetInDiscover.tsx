@@ -16,6 +16,8 @@ type Props = {
   mutateReportOrUnmatchGrade: (body: TReportOrUnmatchUserRequest) => void
   actionSheet: typeof useRef
   closeModal?: () => void
+  options?: string[]
+  actionTitle?: string
 }
 
 export const ActionSheetInDiscover: React.FC<Props> = ({
@@ -24,9 +26,13 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
   mutateReportOrUnmatchGrade,
   actionSheet,
   closeModal,
+  options,
+  actionTitle,
 }) => {
   const optionArray = ['Report', 'Block', 'Cancel']
-  const [actionSheetsData, setActionSheetsData] = useState(optionArray)
+  const [actionSheetsData, setActionSheetsData] = useState(
+    options ? options : optionArray
+  )
   const [isVisibleReasons, setVisibleReasons] = useState<boolean>(false)
   const [isBlocking, setIsBlocking] = useState<boolean>(false)
   const { user } = useSelector((state: RootState) => state.auth)
@@ -69,7 +75,7 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
   const resetActionSheet = () => {
     setIsBlocking(false)
     setVisibleReasons(false)
-    setActionSheetsData(optionArray)
+    setActionSheetsData(options ? options : optionArray)
   }
   const handleBlockAction = () => {
     if (!recommendedUser) {
@@ -84,14 +90,20 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
     resetActionSheet()
     closeModal && closeModal()
   }
+  const getTitle = () => {
+    if (actionTitle && isBlocking) {
+      return translate('discover.wouldLikeToReportAndBlock')
+    }
+    return actionTitle
+      ? actionTitle
+      : isBlocking
+      ? translate('discover.wouldLikeToBlock')
+      : translate('discover.wouldLikeToReport')
+  }
   return (
     <ActionSheet
       ref={actionSheet}
-      title={
-        isBlocking
-          ? translate('discover.wouldLikeToBlock')
-          : translate('discover.wouldLikeToReport')
-      }
+      title={getTitle()}
       options={actionSheetsData}
       cancelButtonIndex={actionSheetsData.length - 1}
       destructiveButtonIndex={actionSheetsData.length - 1}
