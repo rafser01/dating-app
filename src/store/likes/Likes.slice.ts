@@ -1,0 +1,55 @@
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+
+import { TUser } from '../../fetchers/users.types'
+import { getUserInterested } from '../../fetchers/users'
+import { captureException } from '../../utils/sentry'
+import { RootState } from '..'
+
+const initialState = {
+  interestedUsersData: [] as TUser[],
+  isLoadingUserInterested: false,
+}
+
+export const getUserInterestedThunk = createAsyncThunk(
+  'user/getUserInterested',
+  async (_, { getState }) => {
+    const response: TUser[] = await getUserInterested()
+    const {
+      likes: { interestedUsersData = [] },
+    } = getState() as RootState
+    const updatedData = [...interestedUsersData]
+
+    response?.forEach((item) => {
+      if (!interestedUsersData?.map((item) => item.id).includes(item.id)) {
+        updatedData.push(item)
+      }
+    })
+    return updatedData
+  }
+)
+const LikesSlice = createSlice({
+  initialState,
+  reducers: {},
+  extraReducers: (builder) => {
+    builder.addCase(getUserInterestedThunk.pending, (state) => {
+      if (!state.interestedUsersData.length) {
+        state.isLoadingUserInterested = true
+      }
+    }),
+      builder.addCase(
+        getUserInterestedThunk.fulfilled,
+        (state, { payload }) => {
+          state.interestedUsersData = payload || []
+          if (state.isLoadingUserInterested) {
+            state.isLoadingUserInterested = false
+          }
+        }
+      ),
+      builder.addCase(getUserInterestedThunk.rejected, (_, { error }) => {
+        captureException(error as Error, '', '')
+      })
+  },
+  name: 'likesSlice',
+})
+
+export default LikesSlice.reducer
