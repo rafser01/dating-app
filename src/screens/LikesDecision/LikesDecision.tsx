@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react'
-import { Animated, Easing } from 'react-native'
+import { Animated, Easing, LayoutChangeEvent, View } from 'react-native'
 
 import { translate } from '../../i18n'
 import { TLikesDecision } from './LikesDecision.props'
@@ -108,61 +108,71 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
     }
     actionSheet.current.show()
   }
+  const [containerHeight, setContainerHeight] = useState<number | null>(null)
   return (
     <>
       <AnimateToCenter
         quoteHeight={quoteHeight}
         style={[styles.container, { bottom: bottomMargin }]}
         type={type}
+        containerHeight={containerHeight}
         setViewToCenter={(v) => (mainViewToCenter = v)}>
-        <TitleBar
-          friend={friend}
-          openActionSheet={openActionSheet}
-          hasStar={false}
-        />
-        {type == 'image' ? (
-          <Photo friend={friend} id={id} />
-        ) : (
-          <Quote
-            setQuoteViewHeight={setQuoteViewHeight}
+        <View
+          onLayout={(e: LayoutChangeEvent) =>
+            setContainerHeight(
+              e.nativeEvent.layout.height &&
+                Math.round(e.nativeEvent.layout.height)
+            )
+          }>
+          <TitleBar
             friend={friend}
-            id={id}
+            openActionSheet={openActionSheet}
+            hasStar={false}
           />
-        )}
-        <TextBox
-          inputText={inputText}
-          setInputText={setInputText}
-          setBottomMargin={setBottomMargin}
-          type="comment"
-        />
-        <Action
-          sendSuperLike={sendSuperLike}
-          remainingSuperLikes={remainingSuperLikes}
-          close={close}
-          cancelText={translate('common.cancel')}
-          hasSuperLikeFunc={true}
-          likesText={`${translate('likesDecision.send_like')}`}
-          sendLike={() => {
-            sendLike()
-            if (type == 'image') {
-              mutateUpsertGrade({
-                recipient_user_id: friend.id,
-                liked: true,
-                image_id: id,
-                source: from,
-                comment: inputText,
-              })
-            } else {
-              mutateUpsertGrade({
-                recipient_user_id: friend.id,
-                liked: true,
-                quote_id: id,
-                source: from,
-                comment: inputText,
-              })
-            }
-          }}
-        />
+          {type == 'image' ? (
+            <Photo friend={friend} id={id} />
+          ) : (
+            <Quote
+              setQuoteViewHeight={setQuoteViewHeight}
+              friend={friend}
+              id={id}
+            />
+          )}
+          <TextBox
+            inputText={inputText}
+            setInputText={setInputText}
+            setBottomMargin={setBottomMargin}
+            type="comment"
+          />
+          <Action
+            sendSuperLike={sendSuperLike}
+            remainingSuperLikes={remainingSuperLikes}
+            close={close}
+            cancelText={translate('common.cancel')}
+            hasSuperLikeFunc={true}
+            likesText={`${translate('likesDecision.send_like')}`}
+            sendLike={() => {
+              sendLike()
+              if (type == 'image') {
+                mutateUpsertGrade({
+                  recipient_user_id: friend.id,
+                  liked: true,
+                  image_id: id,
+                  source: from,
+                  comment: inputText,
+                })
+              } else {
+                mutateUpsertGrade({
+                  recipient_user_id: friend.id,
+                  liked: true,
+                  quote_id: id,
+                  source: from,
+                  comment: inputText,
+                })
+              }
+            }}
+          />
+        </View>
       </AnimateToCenter>
       {isSendLikeAnimationVisible && (
         <SendSuperLikesAnimation
