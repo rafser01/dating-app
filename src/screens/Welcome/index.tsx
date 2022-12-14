@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import FastImage from 'react-native-fast-image'
 
-import { useMutation, useQueryClient } from 'react-query'
+import { useMutation } from 'react-query'
 import { useDispatch } from 'react-redux'
 
 import { validateUserProfile } from '../../fetchers/users'
@@ -27,13 +27,11 @@ import { theme } from '../../theme'
 import { translate } from '../../i18n'
 
 const WelcomeScreen = () => {
-  const queryClient = useQueryClient()
   const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateValidateUserProfile } = useMutation(
     () => validateUserProfile(),
     {
       onSuccess: async (response: TUserProfileCompletedResponse) => {
-        await queryClient.invalidateQueries(['Me'])
         dispatch(getUserThunk())
         // Will automatically navigate to the primary navigator once the condition becomes true in Root Navigator
         // Based on profile_true , token.

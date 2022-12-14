@@ -4,8 +4,6 @@ import { SafeAreaView, ScrollView } from 'react-native'
 import styled from 'styled-components/native'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 
-import { getMe } from '../../../fetchers/users'
-import { TUser } from '../../../fetchers/users.types'
 import { getUserImages, deleteUserImage } from '../../../fetchers/user_images'
 import { TUserImage } from '../../../fetchers/user_images.types'
 import { getUserQuotes, upsertUserQuote } from '../../../fetchers/user_quotes'
@@ -31,6 +29,9 @@ import WorkModal from '../../../components/WorkEducationModal/WorkModal'
 
 import { SettingTitleText } from '../Settings.styled'
 import { translate } from '../../../i18n'
+import { useSelector } from 'react-redux'
+import { AppDispatch, getUserThunk, RootState } from '../../../store'
+import { useDispatch } from 'react-redux'
 
 const Content = styled.View`
   padding: 0px 20px;
@@ -51,7 +52,7 @@ const SettingsEditProfile = (Props: any) => {
     initialLoadingState.push(false)
   }
 
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { user } = useSelector((state: RootState) => state.auth)
 
   const { data: userImagesData } = useQuery<TUserImage[], Error>(
     ['UserImages', user?.id],
@@ -89,6 +90,7 @@ const SettingsEditProfile = (Props: any) => {
   const [alertImagesRequirement, setAlertImagesRequirement] =
     useState<boolean>(false)
 
+  const dispatch = useDispatch<AppDispatch>()
   return (
     <SafeAreaView>
       <ScrollView>
@@ -118,7 +120,7 @@ const SettingsEditProfile = (Props: any) => {
               required={REQUIRED_PHOTOS_QUANTITY}
               onLoaded={async () => {
                 await queryClient.invalidateQueries(['UserImages', user?.id])
-                await queryClient.invalidateQueries(['Me'])
+                dispatch(getUserThunk())
               }}
               onRemove={async (images: TUserImage[]) => {
                 for (const image of images) {

@@ -40,16 +40,17 @@ import { getVersion } from '../../utils/version'
 import { Subscription } from './SubscriptionModal'
 import { Color } from '../../theme/color'
 import { useSelector } from 'react-redux'
-import { RootState } from '../../store'
+import { AppDispatch, getUserThunk, RootState } from '../../store'
 import useSubscription from '../../hooks/use-subscription'
 import Config from 'react-native-config'
 import { translate } from '../../i18n'
 import { getAvatarImage, getAvatarUrl } from '../../utils/media'
+import { useDispatch } from 'react-redux'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { to, openEmailSettings } = props.params
   const { user } = useSelector((state: RootState) => state.auth)
-
+  const dispatch = useDispatch<AppDispatch>()
   const [showProfileModal, setShowProfileModal] = useState<boolean>(false)
   const [showModeModal, setShowModeModal] = useState<boolean>(false)
   const [showPreferencesModal, setShowPreferencesModal] =
@@ -81,6 +82,10 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
       setShowAccountModal(true)
     }
   }, [openEmailSettings])
+
+  useEffect(() => {
+    dispatch(getUserThunk())
+  }, [navigation.isFocused])
 
   const { rniapInitialized } = useSubscription({})
 
