@@ -185,6 +185,8 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
         actionSheet={actionSheet}
         mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
         reportReasonData={reportReasonData}
+        options={['Report post', 'Report Post and Block User', 'Cancel']}
+        actionTitle={translate('discover.wouldLikeToReportPost')}
       />
     </>
   )
