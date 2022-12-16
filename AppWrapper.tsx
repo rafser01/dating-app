@@ -50,7 +50,6 @@ const AppWrapper = ({ children }: Props) => {
       await Amplitude.initializeAsync(Config.AMPLITUDE_API_KEY)
       Amplitude.setTrackingOptionsAsync({ disableCarrier: true })
     }
-
     init()
   }, [])
 

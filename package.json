@@ -29,6 +29,7 @@
     "start:staging": "echo '.env.staging' > /tmp/envfile && yarn start"
   },
   "dependencies": {
+    "@amplitude/analytics-react-native": "^0.7.0",
     "@expo/react-native-action-sheet": "^3.13.0",
     "@hookform/resolvers": "^2.8.8",
     "@jest/reporters": "^29.3.1",

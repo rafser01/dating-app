@@ -1,0 +1,14 @@
+{
+  "Zone": "us",
+  "OrgId": "5620",
+  "WorkspaceId": "7da421f6-cf0c-46bd-a71e-fa5f9b2cf613",
+  "SourceId": "48534cee-1926-46d6-91b6-41a2083e16c7",
+  "Runtime": "react-native:typescript-ampli-v2",
+  "Platform": "React Native",
+  "Language": "TypeScript",
+  "SDK": "@amplitude/analytics-react-native@^1.0",
+  "Branch": "main",
+  "Version": "1.0.0",
+  "VersionId": "5764d028-7b19-4357-838f-1a5383c57537",
+  "Path": "./src/ampli"
+}
