@@ -1,9 +1,11 @@
 import { QueryClient } from 'react-query'
 import * as Notifications from 'expo-notifications'
 
-import { getCounters, getUserInterested } from '../../fetchers/users'
+import { getCounters } from '../../fetchers/users'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
+import store from '../../store'
+import { getUserInterestedThunk } from '../../store/likes'
 
 const useNotificationBadge = () => {
   const updateBadge = async (queryClient: null | QueryClient) => {
@@ -25,9 +27,7 @@ const useNotificationBadge = () => {
     }
     if (queryClient) {
       await queryClient.invalidateQueries('Counters')
-      await queryClient.prefetchQuery(['UserInterested'], () =>
-        getUserInterested()
-      )
+      store?.dispatch(getUserInterestedThunk())
     }
   }
 

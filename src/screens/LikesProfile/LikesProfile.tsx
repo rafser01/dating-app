@@ -183,7 +183,7 @@ const LikesProfileScreen = ({
           )
         }
         await queryClient.invalidateQueries(['UserRecommendations'])
-        await queryClient.invalidateQueries(['UserInterested'])
+        dispatch(getUserInterestedThunk())
       },
     }
   )
