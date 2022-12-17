@@ -17,11 +17,18 @@ export const getUserInterestedThunk = createAsyncThunk(
     const {
       likes: { interestedUsersData = [] },
     } = getState() as RootState
-    const updatedData = [...interestedUsersData]
+    let updatedData = [...interestedUsersData]
 
+    // add new item
     response?.forEach((item) => {
       if (!interestedUsersData?.map((item) => item.id).includes(item.id)) {
         updatedData.push(item)
+      }
+    })
+    // remove old item which is not in latest response
+    interestedUsersData.forEach((oldItem) => {
+      if (!response.map((item) => item.id).includes(oldItem.id)) {
+        updatedData = updatedData.filter((item) => item.id != oldItem.id)
       }
     })
     return updatedData
