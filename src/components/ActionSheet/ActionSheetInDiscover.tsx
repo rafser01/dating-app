@@ -64,6 +64,13 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
       return captureException(new Error('Report index out of bound'), '', '')
     if (!recommendedUser)
       return captureException(new Error('Recommended user not found'), '', '')
+    if (!mutateReportOrUnmatchGrade) {
+      return captureException(
+        new Error('mutateReportOrUnmatchGrade is undefined'),
+        '',
+        ''
+      )
+    }
     mutateReportOrUnmatchGrade({
       reported: true,
       user_id: recommendedUser?.id,
@@ -81,7 +88,13 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
     if (!recommendedUser) {
       return captureException(new Error('Recommended user not found'), '', '')
     }
-
+    if (!mutateReportOrUnmatchGrade) {
+      return captureException(
+        new Error('mutateReportOrUnmatchGrade is undefined'),
+        '',
+        ''
+      )
+    }
     mutateReportOrUnmatchGrade({
       user_id: recommendedUser?.id,
       blocked: true,
