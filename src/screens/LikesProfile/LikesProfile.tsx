@@ -3,14 +3,20 @@ import { Alert, Animated, View } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { ActivityIndicator, IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useMutation, useQueryClient } from 'react-query'
+import { useMutation, useQueryClient, useQuery } from 'react-query'
 
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
 
 import { calculateMilesAway } from '../../utils/miles-away'
 
-import { upsertGrade } from '../../fetchers/grades'
 import {
+  getReportReasons,
+  reportOrUnmatchUser,
+  upsertGrade,
+} from '../../fetchers/grades'
+import {
+  TReportOrUnmatchUserRequest,
+  TReportReasons,
   TUpsertGradeRequest,
   TUpsertGradeResponse,
 } from '../../fetchers/grades.types'
@@ -41,6 +47,7 @@ import { translate } from '../../i18n'
 import { styles } from '../Discover/Discover'
 import MessageIconRegular from '../../assets/icons/message-regular.png'
 import { ampli } from '../../ampli'
+import { getUserInterestedThunk } from '../../store/likes'
 
 const LikesProfileScreen = ({
   route,
@@ -151,16 +158,49 @@ const LikesProfileScreen = ({
           await storage.setObject(IS_OUT_OF_LIKES, true)
         }
       },
-      onMutate: () => {
+      onMutate: async () => {
         dispatch(setLoader(true))
+        await refetchData()
       },
     }
+  )
+
+  const { mutate: mutateReportOrUnmatchGrade } = useMutation(
+    (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
+    {
+      onSuccess: async (res) => {
+        await refetchData()
+        // await animate()
+        setTimeout(() => {
+          navigation.goBack()
+        }, 3000)
+
+        if (res && !res.reported) {
+          Alert.alert(
+            translate('common.Submitted'),
+            translate('discover.successMessageOnBlock')
+          )
+        } else {
+          Alert.alert(
+            translate('common.Submitted'),
+            translate('discover.successMessageOnReport')
+          )
+        }
+        await queryClient.invalidateQueries(['UserRecommendations'])
+        dispatch(getUserInterestedThunk())
+      },
+    }
+  )
+
+  const { data: reportReasonData } = useQuery<TReportReasons>(
+    [`ReportReasons`],
+    () => getReportReasons()
   )
 
   const refetchData = async () => {
     dispatch(setLoader(true))
     dispatch(getConversationsThunk())
-    await queryClient.invalidateQueries(['UserInterested'])
+    dispatch(getUserInterestedThunk())
     await queryClient.invalidateQueries('UserRecommendations')
     await queryClient.invalidateQueries(['Counters'])
     dispatch(setLoader(false))
@@ -228,6 +268,8 @@ const LikesProfileScreen = ({
       sendLike={onPressLikeHandler}
       setShowTab={setShowTab}
       mutateUpsertGrade={mutateUpsertGrade}
+      mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+      reportReasonData={reportReasonData}
     />
   ) : (
     <SafeAreaView>

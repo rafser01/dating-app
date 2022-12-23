@@ -107,6 +107,7 @@ import { LikesReceive } from '../LikesDecision/LikesReceive'
 import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
 import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
 import { ampli } from '../../ampli'
+import { getUserInterestedThunk } from '../../store/likes'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -434,7 +435,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           )
         }
         await queryClient.invalidateQueries(['UserRecommendations'])
-        await queryClient.invalidateQueries(['UserInterested'])
+        dispatch(getUserInterestedThunk())
       },
     }
   )
