@@ -30,5 +30,6 @@ export const styles = StyleSheet.create({
     width: '80%',
     fontSize: IS_BIG_SCREEN ? 38 : 34,
     paddingBottom: 0,
+    letterSpacing: 2,
   },
 })
