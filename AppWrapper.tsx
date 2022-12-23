@@ -48,7 +48,6 @@ const AppWrapper = ({ children }: Props) => {
         return
       }
       await ampli.load({
-        environment: 'production',
         client: { apiKey: Config.AMPLITUDE_API_KEY },
       })
     }
