@@ -4,7 +4,6 @@ import { useCallback } from 'react'
 import { useState } from 'react'
 import { View, StyleSheet } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
-import * as Amplitude from 'expo-analytics-amplitude'
 import FlashMessage from 'react-native-flash-message'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import branch from 'react-native-branch'
@@ -12,6 +11,7 @@ import Config from 'react-native-config'
 import { captureException } from './src/utils/sentry'
 import { initializeSendbird } from './src/utils/initSendBird'
 import { getInitialAttributeFromBranch } from './src/utils/branch-sdk'
+import { ampli } from './src/ampli'
 
 type Props = {
   children: ReactNode
@@ -47,8 +47,10 @@ const AppWrapper = ({ children }: Props) => {
       if (!Config.AMPLITUDE_API_KEY) {
         return
       }
-      await Amplitude.initializeAsync(Config.AMPLITUDE_API_KEY)
-      Amplitude.setTrackingOptionsAsync({ disableCarrier: true })
+      await ampli.load({
+        environment: 'production',
+        client: { apiKey: Config.AMPLITUDE_API_KEY },
+      })
     }
     init()
   }, [])

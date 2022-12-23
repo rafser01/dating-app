@@ -1,14 +1,14 @@
 {
   "Zone": "us",
   "OrgId": "5620",
-  "WorkspaceId": "7da421f6-cf0c-46bd-a71e-fa5f9b2cf613",
-  "SourceId": "48534cee-1926-46d6-91b6-41a2083e16c7",
+  "WorkspaceId": "3e113a38-2186-4121-9f3a-612229ac9afd",
+  "SourceId": "7dc6dcc4-51fb-4561-88f6-667b6a83f57d",
   "Runtime": "react-native:typescript-ampli-v2",
   "Platform": "React Native",
   "Language": "TypeScript",
   "SDK": "@amplitude/analytics-react-native@^1.0",
   "Branch": "main",
-  "Version": "1.0.0",
-  "VersionId": "5764d028-7b19-4357-838f-1a5383c57537",
+  "Version": "22.0.0",
+  "VersionId": "ff149ea7-6864-4fc9-b5c4-52d7170f3ccb",
   "Path": "./src/ampli"
 }

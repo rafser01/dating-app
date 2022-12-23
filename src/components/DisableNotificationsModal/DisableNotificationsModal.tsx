@@ -14,6 +14,7 @@ import {
 import DisableNotifications from '../../assets/images/disable-notifications-image.png'
 import { theme } from '../../theme'
 import { translate } from '../../i18n'
+import { ampli } from '../../ampli'
 
 const DisableNotificationsModal = ({
   visible,
@@ -24,6 +25,7 @@ const DisableNotificationsModal = ({
   const onNotNowPressHandle = () => {
     notNowAction()
     onClose(true)
+    ampli.clickNotNow()
   }
 
   return (
@@ -45,7 +47,11 @@ const DisableNotificationsModal = ({
         </DisableNotificationsParagraph>
       </DisableNotificationsModalContentContainer>
       <DisableNotificationsModalButtonContainer>
-        <ButtonWrapper onPress={() => onOk()}>
+        <ButtonWrapper
+          onPress={() => {
+            onOk()
+            ampli.clickEnableNotifications()
+          }}>
           {translate('disableNotificationsModal.enableNotifications')}
         </ButtonWrapper>
         <ButtonCancelWrapper onPress={onNotNowPressHandle}>

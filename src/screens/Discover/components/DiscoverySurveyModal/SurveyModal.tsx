@@ -3,7 +3,6 @@ import { HowToReachSurveyModalProps } from './SurveyModal.props'
 import Modal from 'react-native-modal'
 import { styles } from './SurveyModal.styled'
 import { SurveyHeaderContainer } from './components/SurveyHeader'
-import { logEventWithPropertiesAsync } from 'expo-analytics-amplitude'
 import { KeyboardAvoidingView } from 'react-native'
 
 import {
@@ -20,12 +19,12 @@ import { Text } from '../../../../components'
 import { AppDispatch } from '../../../../store'
 import { useDispatch } from 'react-redux'
 import { getUserThunk } from '../../../../store/user'
-import { AMPLITUDE_HOW_DID_YOU_HEAR_SURVEY } from '../../../../constants/amplitude'
 import { translate } from '../../../../i18n'
 import { useMutation } from 'react-query'
 import { updateUserProfile } from '../../../../fetchers/users'
 import { TUserUpdateRequest } from '../../../../fetchers/users.types'
 import { captureException } from '../../../../utils/sentry'
+import { ampli } from '../../../../ampli'
 
 export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
   isVisible,
@@ -93,9 +92,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
   }
 
   const logAmplitude = async (value: string) => {
-    await logEventWithPropertiesAsync(AMPLITUDE_HOW_DID_YOU_HEAR_SURVEY, {
-      media: getValue(value),
-    })
+    ampli.surveyResponse({ media: getValue(value) || '' })
   }
 
   const onSkipHandler = async () => {

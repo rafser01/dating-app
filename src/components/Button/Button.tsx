@@ -2,7 +2,6 @@ import React from 'react'
 import { translate } from '../../i18n'
 import { ButtonProps } from './Button.props'
 import { ButtonContainer, ButtonText } from './Button.styled'
-import * as Amplitude from 'expo-analytics-amplitude'
 
 const Button = ({
   text = '',
@@ -22,7 +21,6 @@ const Button = ({
       variant={variant}
       {...props}
       onPress={(event) => {
-        Amplitude.logEventAsync(`Click ${content}`)
         if (onPress) {
           onPress(event)
         }

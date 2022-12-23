@@ -2,7 +2,8 @@ import React from 'react'
 import { useState, useEffect } from 'react'
 import { Keyboard, Alert, StyleSheet } from 'react-native'
 import { useMutation } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
+
+import {} from '@amplitude/analytics-react-native'
 
 import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -17,10 +18,11 @@ import {
   SignUpEmailText,
 } from './SignUpEmail.styled'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
-import { AMPLITUDE_FILL_EMAIL_ADDRESS } from '../../constants/amplitude'
+
 import { testAutomationIds } from '../../constants/testConfig'
 import { theme } from '../../theme'
 import { translate } from '../../i18n'
+import { ampli } from '../../ampli'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
@@ -39,8 +41,8 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
-        Amplitude.setUserPropertiesAsync({ email })
-        Amplitude.logEventAsync(AMPLITUDE_FILL_EMAIL_ADDRESS)
+        ampli.identify(undefined, { email })
+        ampli.fillEmailAddress()
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_LOCATION_SCREEN',
           { from: 'auth' }

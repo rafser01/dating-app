@@ -37,7 +37,11 @@ export const Action: React.FC<Props> = ({
           </TouchableOpacity>
         )}
         <Button
-          onPress={sendLike}
+          onPress={() => {
+            if (sendLike) {
+              sendLike()
+            }
+          }}
           style={
             hasSuperLikeFunc
               ? styles.sendLikeBtn

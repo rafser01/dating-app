@@ -7,13 +7,13 @@
  * To update run 'ampli pull react-native'
  *
  * Required dependencies: @amplitude/analytics-react-native@^0.4.0 @react-native-async-storage/async-storage@^1.17.9
- * Tracking Plan Version: 1
+ * Tracking Plan Version: 22
  * Build: 1.0.0
  * Runtime: react-native:typescript-ampli-v2
  *
- * [View Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Staging/events/main/latest)
+ * [View Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest)
  *
- * [Full Setup Instructions](https://data.amplitude.com/linkedlist/Gather%20-%20Staging/implementation/react-native)
+ * [Full Setup Instructions](https://data.amplitude.com/linkedlist/Gather%20-%20Production/implementation/react-native)
  */
 
 import * as amplitude from '@amplitude/analytics-react-native'
@@ -25,11 +25,10 @@ export type EventOptions = amplitude.Types.EventOptions
 export type Result = amplitude.Types.Result
 export type ReactNativeOptions = amplitude.Types.ReactNativeOptions
 
-export type Environment = 'production' | 'development'
+export type Environment = 'production'
 
 export const ApiKey: Record<Environment, string> = {
-  production: '4299a75178a3d7b9e3607defdd3db807',
-  development: '',
+  production: 'd7f9391727fb61aa24fe2aab907bef74',
 }
 
 /**
@@ -37,10 +36,10 @@ export const ApiKey: Record<Environment, string> = {
  */
 export const DefaultConfiguration: ReactNativeOptions = {
   plan: {
-    version: '1',
+    version: '22',
     branch: 'main',
     source: 'react-native',
-    versionId: '5764d028-7b19-4357-838f-1a5383c57537',
+    versionId: 'ff149ea7-6864-4fc9-b5c4-52d7170f3ccb',
   },
   ...{
     ingestionMetadata: {
@@ -71,8 +70,12 @@ export type LoadOptions =
   | LoadOptionsWithClientInstance
 
 export interface IdentifyProperties {
+  '[Branch] campaign'?: any
+  '[Branch] channel'?: any
+  '[Branch] feature'?: any
+  '[Branch] tags'?: any
+  Age?: any
   delete_reasons?: any
-  deleted_user_info?: any
   dob?: any
   email?: any
   gender?: any
@@ -80,15 +83,952 @@ export interface IdentifyProperties {
   isWithin25MilesDC?: any
   location?: any
   mass_attendance?: any
+  metro?: any
   mode?: any
   name?: any
   notifications?: any
+  num_matches?: any
+  otpVerification?: any
+  yob?: any
+}
+
+export interface BranchInstallProperties {
+  _height?: any
+  _i?: any
+  _width?: any
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+alias'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+click_timestamp': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+device_brand_model': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+device_brand_name': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+device_os': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+device_os_version': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+domain': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+geo_country_code': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+referrer': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+touch_id': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+url': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+user_data_ip': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+user_data_user_agent': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~campaign'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~channel': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~click_browser_fingerprint_browser': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~click_browser_fingerprint_browser_version'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~click_browser_fingerprint_is_mobile': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~creation_source': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~feature': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~id': string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~link_type'?: string
+  '~marketing': boolean
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $canonical_url: string
+  $channel_id?: any
+  $deeplink_path?: any
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $desktop_url: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $marketing_title: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $matching_ttl_s: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $og_description: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $og_image_url: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $og_title: string
+  $og_type?: any
+  $one_time_use: boolean
+  $referral?: any
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  fbclid?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  nl_opt_in: string
+  nl_opt_out?: any
+}
+
+export interface BranchOpenProperties {
+  _height?: any
+  _i?: any
+  _width?: any
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+alias'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+click_timestamp'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+device_brand_model'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+device_brand_name'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+device_os'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+device_os_version'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+domain'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+geo_country_code'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+referrer'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+touch_id'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+url'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+user_data_ip'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '+user_data_user_agent'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~campaign'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~channel'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~click_browser_fingerprint_browser'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~click_browser_fingerprint_browser_version'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~click_browser_fingerprint_is_mobile'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~creation_source'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~feature'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~id'?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  '~link_type'?: string
+  '~marketing'?: boolean
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $canonical_url?: string
+  $channel_id?: any
+  $deeplink_path?: any
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $desktop_url?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $marketing_title?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $matching_ttl_s?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $og_description?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $og_image_url?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $og_title?: string
+  $og_type?: any
+  $one_time_use?: boolean
+  $referral?: any
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  fbclid?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  nl_opt_in?: string
+  nl_opt_out?: any
+}
+
+export interface AccountCreatedProperties {
+  is_profile_completed?: any
+  phone?: any
+}
+
+export interface AgreeGuidelinesProperties {
+  is_porfile_completed?: any
+  is_profile_completed?: any
+}
+
+export interface ChangeModeProperties {
+  location?: any
+  mode?: any
+}
+
+export interface ClickEnableMyLocationProperties {
+  location?: any
+}
+
+export interface ConversationProperties {
+  location?: any
+  mode?: any
+}
+
+export interface DeleteUserProperties {
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Item Type | string |
+   */
+  delete_reasons: string[]
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Type | number |
+   */
+  num_matches: number
+}
+
+export interface DislikeProperties {
+  location?: any
+  mode?: any
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  preference_age_range_high: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  preference_age_range_low: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  preference_distance: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Type | number |
+   */
+  profile_age: number
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Type | number |
+   */
+  profile_miles_away: number
+}
+
+export interface FillDateOfBirthProperties {
+  dob?: any
+  yob?: any
+}
+
+export interface FillPhoneNumberProperties {
+  phone?: any
+}
+
+export interface InitiateNewConversationProperties {
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  location: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  mode: string
+}
+
+export interface LikeProperties {
+  location?: any
+  mode?: any
+  preference_age_range_high?: any
+  preference_age_range_low?: any
+  preference_distance?: any
+  profile_age?: any
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Type | number |
+   */
+  profile_miles_away?: number
+  sourceUserId?: any
+}
+
+export interface LoginProperties {
+  phone?: any
+}
+
+export interface MassAttendanceProperties {
+  mass_attendance?: any
+}
+
+export interface MatchProperties {
+  location?: any
+  mode?: any
+  preference_age_range_high?: any
+  preference_age_range_low?: any
+  preference_distance?: any
+  profile_age?: any
+  profile_miles_away?: any
+  sourceUserId?: any
+}
+
+export interface PickGenderProperties {
+  gender?: any
+}
+
+export interface PickModeProperties {
+  mode?: any
+}
+
+export interface PickNotificationPreferenceProperties {
+  notifications?: any
+}
+
+export interface ProfileShownProperties {
+  location?: any
+  mode?: any
+  preference_age_range_high?: any
+  preference_age_range_low?: any
+  preference_distance?: any
+  profile_age?: any
+  profile_miles_away?: any
+}
+
+export interface ReferralAwardedAsRefereeProperties {
+  referee_mobile_number?: any
+  referral_link?: any
+}
+
+export interface ReferralFailedNoReferrerFoundProperties {
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  referee_mobile_number?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  referral_link?: string
+}
+
+export interface ReferralFailedNotValidProperties {
+  referee_mobile_number?: any
+  referral_link?: any
+}
+
+export interface SendMessageProperties {
+  location?: any
+  mode?: any
+}
+
+export interface SubscriptionProperties {
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Type | number |
+   */
+  $price?: number
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  $productId?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Type | number |
+   */
+  $quantity?: number
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Type | number |
+   */
+  duration?: number
+}
+
+export interface SurveyResponseProperties {
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Regex |  |
+   */
+  media: string
+}
+
+export interface VerifyPhoneNumberProperties {
+  phone?: any
+}
+
+export interface WidenPreferencesProperties {
+  location?: any
 }
 
 export class Identify implements BaseEvent {
   event_type = 'Identify'
 
   constructor(public event_properties?: IdentifyProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class BranchInstall implements BaseEvent {
+  event_type = '[Branch] INSTALL'
+
+  constructor(public event_properties: BranchInstallProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class BranchOpen implements BaseEvent {
+  event_type = '[Branch] OPEN'
+
+  constructor(public event_properties?: BranchOpenProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class AccountCreated implements BaseEvent {
+  event_type = 'Account Created'
+
+  constructor(public event_properties?: AccountCreatedProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class AgreeGuidelines implements BaseEvent {
+  event_type = 'Agree Guidelines'
+
+  constructor(public event_properties?: AgreeGuidelinesProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class ChangeMode implements BaseEvent {
+  event_type = 'Change Mode'
+
+  constructor(public event_properties?: ChangeModeProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class ClickCloseSendLikes implements BaseEvent {
+  event_type = 'Click CLOSE & SEND LIKES'
+}
+
+export class ClickConfirmDelete implements BaseEvent {
+  event_type = 'Click Confirm delete'
+}
+
+export class ClickCreateAccount implements BaseEvent {
+  event_type = 'Click Create account'
+}
+
+export class ClickEnableMyLocation implements BaseEvent {
+  event_type = 'Click Enable my location'
+
+  constructor(public event_properties?: ClickEnableMyLocationProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class ClickEnableNotifications implements BaseEvent {
+  event_type = 'Click Enable notifications'
+}
+
+export class ClickGetRewards implements BaseEvent {
+  event_type = 'Click GET REWARDS'
+}
+
+export class ClickInviteContacts implements BaseEvent {
+  event_type = 'Click INVITE CONTACTS'
+}
+
+export class ClickKeepMatching implements BaseEvent {
+  event_type = 'Click Keep Matching'
+}
+
+export class ClickNotNow implements BaseEvent {
+  event_type = 'Click Not Now'
+}
+
+export class ClickSendLike implements BaseEvent {
+  event_type = 'Click Send Like'
+}
+
+export class ClickSignIn implements BaseEvent {
+  event_type = 'Click Sign In'
+}
+
+export class ClickSubmit implements BaseEvent {
+  event_type = 'Click Submit'
+}
+
+export class ClickUpdateMyLocation implements BaseEvent {
+  event_type = 'Click Update my location'
+}
+
+export class ClickUpdateBirthdayDate implements BaseEvent {
+  event_type = 'Click Update, birthday date'
+}
+
+export class Conversation implements BaseEvent {
+  event_type = 'Conversation'
+
+  constructor(public event_properties?: ConversationProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class DeleteUser implements BaseEvent {
+  event_type = 'Delete user'
+
+  constructor(public event_properties: DeleteUserProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class Dislike implements BaseEvent {
+  event_type = 'Dislike'
+
+  constructor(public event_properties: DislikeProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class EnableLocation implements BaseEvent {
+  event_type = 'Enable Location'
+}
+
+export class FillAllPrompts implements BaseEvent {
+  event_type = 'Fill All Prompts'
+}
+
+export class FillDateOfBirth implements BaseEvent {
+  event_type = 'Fill Date of Birth'
+
+  constructor(public event_properties?: FillDateOfBirthProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class FillEmailAddress implements BaseEvent {
+  event_type = 'Fill Email Address'
+}
+
+export class FillName implements BaseEvent {
+  event_type = 'Fill Name'
+}
+
+export class FillPhoneNumber implements BaseEvent {
+  event_type = 'Fill Phone Number'
+
+  constructor(public event_properties?: FillPhoneNumberProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class InitiateNewConversation implements BaseEvent {
+  event_type = 'Initiate New Conversation'
+
+  constructor(public event_properties: InitiateNewConversationProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class Like implements BaseEvent {
+  event_type = 'Like'
+
+  constructor(public event_properties?: LikeProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class Login implements BaseEvent {
+  event_type = 'Login'
+
+  constructor(public event_properties?: LoginProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class Logout implements BaseEvent {
+  event_type = 'Logout'
+}
+
+export class MassAttendance implements BaseEvent {
+  event_type = 'Mass Attendance'
+
+  constructor(public event_properties?: MassAttendanceProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class Match implements BaseEvent {
+  event_type = 'Match'
+
+  constructor(public event_properties?: MatchProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class PickGender implements BaseEvent {
+  event_type = 'Pick Gender'
+
+  constructor(public event_properties?: PickGenderProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class PickMode implements BaseEvent {
+  event_type = 'Pick Mode'
+
+  constructor(public event_properties?: PickModeProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class PickNotificationPreference implements BaseEvent {
+  event_type = 'Pick Notification Preference'
+
+  constructor(public event_properties?: PickNotificationPreferenceProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class ProfileShown implements BaseEvent {
+  event_type = 'Profile Shown'
+
+  constructor(public event_properties?: ProfileShownProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class ReferralAwardedAsReferee implements BaseEvent {
+  event_type = 'REFERRAL_AWARDED_AS_REFEREE'
+
+  constructor(public event_properties?: ReferralAwardedAsRefereeProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class ReferralFailedNoReferrerFound implements BaseEvent {
+  event_type = 'REFERRAL_FAILED_NO_REFERRER_FOUND'
+
+  constructor(
+    public event_properties?: ReferralFailedNoReferrerFoundProperties
+  ) {
+    this.event_properties = event_properties
+  }
+}
+
+export class ReferralFailedNotValid implements BaseEvent {
+  event_type = 'REFERRAL_FAILED_NOT_VALID'
+
+  constructor(public event_properties?: ReferralFailedNotValidProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class ReferralLink implements BaseEvent {
+  event_type = 'REFERRAL_LINK'
+}
+
+export class SendMessage implements BaseEvent {
+  event_type = 'Send Message'
+
+  constructor(public event_properties?: SendMessageProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class Subscription implements BaseEvent {
+  event_type = 'Subscription'
+
+  constructor(public event_properties?: SubscriptionProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class SurveyResponse implements BaseEvent {
+  event_type = 'Survey Response'
+
+  constructor(public event_properties: SurveyResponseProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class UploadPhotos implements BaseEvent {
+  event_type = 'Upload Photos'
+}
+
+export class VerifyPhoneNumber implements BaseEvent {
+  event_type = 'Verify Phone Number'
+
+  constructor(public event_properties?: VerifyPhoneNumberProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class WidenPreferences implements BaseEvent {
+  event_type = 'Widen Preferences'
+
+  constructor(public event_properties?: WidenPreferencesProperties) {
     this.event_properties = event_properties
   }
 }
@@ -207,6 +1147,785 @@ export class Ampli {
     return this.amplitude!.flush();
   }
 
+  /**
+   * [Branch] INSTALL
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/%5BBranch%5D%20INSTALL)
+   *
+   * Owner: Brien Tate
+   *
+   * @param properties The event's properties (e.g. _height)
+   * @param options Amplitude event options.
+   */
+  branchInstall(
+    properties: BranchInstallProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new BranchInstall(properties), options);
+  }
+
+  /**
+   * [Branch] OPEN
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/%5BBranch%5D%20OPEN)
+   *
+   * Owner: Brien Tate
+   *
+   * @param properties The event's properties (e.g. _height)
+   * @param options Amplitude event options.
+   */
+  branchOpen(
+    properties?: BranchOpenProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new BranchOpen(properties), options);
+  }
+
+  /**
+   * Account Created
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Account%20Created)
+   *
+   * **When the user successfully creates their account by verifying their phone number**
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. is_profile_completed)
+   * @param options Amplitude event options.
+   */
+  accountCreated(
+    properties?: AccountCreatedProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new AccountCreated(properties), options);
+  }
+
+  /**
+   * Agree Guidelines
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Agree%20Guidelines)
+   *
+   * **When the user agrees to guidelines. Hence completing onboarding and moving to swipe**
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. is_porfile_completed)
+   * @param options Amplitude event options.
+   */
+  agreeGuidelines(
+    properties?: AgreeGuidelinesProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new AgreeGuidelines(properties), options);
+  }
+
+  /**
+   * Change Mode
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Change%20Mode)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. location)
+   * @param options Amplitude event options.
+   */
+  changeMode(
+    properties?: ChangeModeProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ChangeMode(properties), options);
+  }
+
+  /**
+   * Click CLOSE & SEND LIKES
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20CLOSE%20%26%20SEND%20LIKES)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  clickCloseSendLikes(
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickCloseSendLikes(), options);
+  }
+
+  /**
+   * Click Confirm delete
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Confirm%20delete)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  clickConfirmDelete(
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickConfirmDelete(), options);
+  }
+
+  /**
+   * Click Create account
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Create%20account)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  clickCreateAccount(
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickCreateAccount(), options);
+  }
+
+  /**
+   * Click Enable my location
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Enable%20my%20location)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param properties The event's properties (e.g. location)
+   * @param options Amplitude event options.
+   */
+  clickEnableMyLocation(
+    properties?: ClickEnableMyLocationProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickEnableMyLocation(properties), options);
+  }
+
+  /**
+   * Click Enable notifications
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Enable%20notifications)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  clickEnableNotifications(
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickEnableNotifications(), options);
+  }
+
+  /**
+   * Click GET REWARDS
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20GET%20REWARDS)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  clickGetRewards(
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickGetRewards(), options);
+  }
+
+  /**
+   * Click INVITE CONTACTS
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20INVITE%20CONTACTS)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  clickInviteContacts(
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickInviteContacts(), options);
+  }
+
+  /**
+   * Click Keep Matching
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Keep%20Matching)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  clickKeepMatching(
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickKeepMatching(), options);
+  }
+
+  /**
+   * Click Not Now
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Not%20Now)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  clickNotNow(
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickNotNow(), options);
+  }
+
+  /**
+   * Click Send Like
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Send%20Like)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  clickSendLike(
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickSendLike(), options);
+  }
+
+  /**
+   * Click Sign In
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Sign%20In)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  clickSignIn(
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickSignIn(), options);
+  }
+
+  /**
+   * Click Submit
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Submit)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  clickSubmit(
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickSubmit(), options);
+  }
+
+  /**
+   * Click Update my location
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Update%20my%20location)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  clickUpdateMyLocation(
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickUpdateMyLocation(), options);
+  }
+
+  /**
+   * Click Update, birthday date
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Update%2C%20birthday%20date)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  clickUpdateBirthdayDate(
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickUpdateBirthdayDate(), options);
+  }
+
+  /**
+   * Conversation
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Conversation)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. location)
+   * @param options Amplitude event options.
+   */
+  conversation(
+    properties?: ConversationProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new Conversation(properties), options);
+  }
+
+  /**
+   * Delete user
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Delete%20user)
+   *
+   * Owner: Brien Tate
+   *
+   * @param properties The event's properties (e.g. delete_reasons)
+   * @param options Amplitude event options.
+   */
+  deleteUser(
+    properties: DeleteUserProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new DeleteUser(properties), options);
+  }
+
+  /**
+   * Dislike
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Dislike)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. location)
+   * @param options Amplitude event options.
+   */
+  dislike(
+    properties: DislikeProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new Dislike(properties), options);
+  }
+
+  /**
+   * Enable Location
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Enable%20Location)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param options Amplitude event options.
+   */
+  enableLocation(
+    options?: EventOptions,
+  ) {
+    return this.track(new EnableLocation(), options);
+  }
+
+  /**
+   * Fill All Prompts
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20All%20Prompts)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param options Amplitude event options.
+   */
+  fillAllPrompts(
+    options?: EventOptions,
+  ) {
+    return this.track(new FillAllPrompts(), options);
+  }
+
+  /**
+   * Fill Date of Birth
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Date%20of%20Birth)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. dob)
+   * @param options Amplitude event options.
+   */
+  fillDateOfBirth(
+    properties?: FillDateOfBirthProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new FillDateOfBirth(properties), options);
+  }
+
+  /**
+   * Fill Email Address
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Email%20Address)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param options Amplitude event options.
+   */
+  fillEmailAddress(
+    options?: EventOptions,
+  ) {
+    return this.track(new FillEmailAddress(), options);
+  }
+
+  /**
+   * Fill Name
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Name)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param options Amplitude event options.
+   */
+  fillName(
+    options?: EventOptions,
+  ) {
+    return this.track(new FillName(), options);
+  }
+
+  /**
+   * Fill Phone Number
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Phone%20Number)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. phone)
+   * @param options Amplitude event options.
+   */
+  fillPhoneNumber(
+    properties?: FillPhoneNumberProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new FillPhoneNumber(properties), options);
+  }
+
+  /**
+   * Initiate New Conversation
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Initiate%20New%20Conversation)
+   *
+   * Owner: Brien Tate
+   *
+   * @param properties The event's properties (e.g. location)
+   * @param options Amplitude event options.
+   */
+  initiateNewConversation(
+    properties: InitiateNewConversationProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new InitiateNewConversation(properties), options);
+  }
+
+  /**
+   * Like
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Like)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. location)
+   * @param options Amplitude event options.
+   */
+  like(
+    properties?: LikeProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new Like(properties), options);
+  }
+
+  /**
+   * Login
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Login)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. phone)
+   * @param options Amplitude event options.
+   */
+  login(
+    properties?: LoginProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new Login(properties), options);
+  }
+
+  /**
+   * Logout
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Logout)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param options Amplitude event options.
+   */
+  logout(
+    options?: EventOptions,
+  ) {
+    return this.track(new Logout(), options);
+  }
+
+  /**
+   * Mass Attendance
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Mass%20Attendance)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. mass_attendance)
+   * @param options Amplitude event options.
+   */
+  massAttendance(
+    properties?: MassAttendanceProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new MassAttendance(properties), options);
+  }
+
+  /**
+   * Match
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Match)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. location)
+   * @param options Amplitude event options.
+   */
+  match(
+    properties?: MatchProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new Match(properties), options);
+  }
+
+  /**
+   * Pick Gender
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Pick%20Gender)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. gender)
+   * @param options Amplitude event options.
+   */
+  pickGender(
+    properties?: PickGenderProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new PickGender(properties), options);
+  }
+
+  /**
+   * Pick Mode
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Pick%20Mode)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. mode)
+   * @param options Amplitude event options.
+   */
+  pickMode(
+    properties?: PickModeProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new PickMode(properties), options);
+  }
+
+  /**
+   * Pick Notification Preference
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Pick%20Notification%20Preference)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. notifications)
+   * @param options Amplitude event options.
+   */
+  pickNotificationPreference(
+    properties?: PickNotificationPreferenceProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new PickNotificationPreference(properties), options);
+  }
+
+  /**
+   * Profile Shown
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Profile%20Shown)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. location)
+   * @param options Amplitude event options.
+   */
+  profileShown(
+    properties?: ProfileShownProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ProfileShown(properties), options);
+  }
+
+  /**
+   * REFERRAL_AWARDED_AS_REFEREE
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/REFERRAL_AWARDED_AS_REFEREE)
+   *
+   * Owner: Brien Tate
+   *
+   * @param properties The event's properties (e.g. referee_mobile_number)
+   * @param options Amplitude event options.
+   */
+  referralAwardedAsReferee(
+    properties?: ReferralAwardedAsRefereeProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ReferralAwardedAsReferee(properties), options);
+  }
+
+  /**
+   * REFERRAL_FAILED_NO_REFERRER_FOUND
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/REFERRAL_FAILED_NO_REFERRER_FOUND)
+   *
+   * Owner: Brien Tate
+   *
+   * @param properties The event's properties (e.g. referee_mobile_number)
+   * @param options Amplitude event options.
+   */
+  referralFailedNoReferrerFound(
+    properties?: ReferralFailedNoReferrerFoundProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ReferralFailedNoReferrerFound(properties), options);
+  }
+
+  /**
+   * REFERRAL_FAILED_NOT_VALID
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/REFERRAL_FAILED_NOT_VALID)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param properties The event's properties (e.g. referee_mobile_number)
+   * @param options Amplitude event options.
+   */
+  referralFailedNotValid(
+    properties?: ReferralFailedNotValidProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ReferralFailedNotValid(properties), options);
+  }
+
+  /**
+   * REFERRAL_LINK
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/REFERRAL_LINK)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param options Amplitude event options.
+   */
+  referralLink(
+    options?: EventOptions,
+  ) {
+    return this.track(new ReferralLink(), options);
+  }
+
+  /**
+   * Send Message
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Send%20Message)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. location)
+   * @param options Amplitude event options.
+   */
+  sendMessage(
+    properties?: SendMessageProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new SendMessage(properties), options);
+  }
+
+  /**
+   * Subscription
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Subscription)
+   *
+   * Owner: Brien Tate
+   *
+   * @param properties The event's properties (e.g. $price)
+   * @param options Amplitude event options.
+   */
+  subscription(
+    properties?: SubscriptionProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new Subscription(properties), options);
+  }
+
+  /**
+   * Survey Response
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Survey%20Response)
+   *
+   * Owner: Brien Tate
+   *
+   * @param properties The event's properties (e.g. media)
+   * @param options Amplitude event options.
+   */
+  surveyResponse(
+    properties: SurveyResponseProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new SurveyResponse(properties), options);
+  }
+
+  /**
+   * Upload Photos
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Upload%20Photos)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param options Amplitude event options.
+   */
+  uploadPhotos(
+    options?: EventOptions,
+  ) {
+    return this.track(new UploadPhotos(), options);
+  }
+
+  /**
+   * Verify Phone Number
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Verify%20Phone%20Number)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. phone)
+   * @param options Amplitude event options.
+   */
+  verifyPhoneNumber(
+    properties?: VerifyPhoneNumberProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new VerifyPhoneNumber(properties), options);
+  }
+
+  /**
+   * Widen Preferences
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Widen%20Preferences)
+   *
+   * Owner: Eric Niehaus
+   *
+   * @param properties The event's properties (e.g. location)
+   * @param options Amplitude event options.
+   */
+  widenPreferences(
+    properties?: WidenPreferencesProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new WidenPreferences(properties), options);
+  }
 }
 
 export const ampli = new Ampli()

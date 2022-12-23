@@ -9,7 +9,6 @@ import {
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field'
 import { useMutation, useQueryClient } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
 import { AppEventsLogger } from 'react-native-fbsdk-next'
 import { createOTP, registerUserOrLogin } from '../../fetchers/auth'
 import {
@@ -26,14 +25,6 @@ import ShieldIcon from '../../assets/icons/ShieldIcon.png'
 import messageHandler from '../../utils/message-handler'
 
 import { SignUpOTPProps } from './SignUpOTP.props'
-import {
-  AMPLITUDE_ACCOUNT_CREATED,
-  AMPLITUDE_LOGIN,
-  AMPLITUDE_VERIFY_PHONE_NUMBER,
-  REFERRAL_AWARDED_AS_REFEREE,
-  REFERRAL_FAILED_NOT_VALID,
-  REFERRAL_FAILED_NO_REFERRER_FOUND,
-} from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { testAutomationIds } from '../../constants/testConfig'
 import useNotificationBadge from '../../hooks/use-notification-badge'
@@ -47,6 +38,7 @@ import {
 import { useDispatch } from 'react-redux'
 import { AppDispatch, updateReferAward } from '../../store'
 import { getInitialAttributeFromBranch } from '../../utils/branch-sdk'
+import { ampli } from '../../ampli'
 
 const CELL_COUNT = 6
 
@@ -99,41 +91,29 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
               response?.referrer_msg == 'Not valid'
             ) {
               if (response?.referrer_msg == 'No referrer found') {
-                await Amplitude.logEventWithPropertiesAsync(
-                  REFERRAL_FAILED_NO_REFERRER_FOUND,
-                  {
-                    referral_link: referrer,
-                    referee_mobile_number: response?.mobile_number,
-                  }
-                )
+                ampli.referralFailedNoReferrerFound({
+                  referral_link: referrer,
+                  referee_mobile_number: response?.mobile_number,
+                })
               } else if (response?.referrer_msg == 'Not valid') {
-                await Amplitude.logEventWithPropertiesAsync(
-                  REFERRAL_FAILED_NOT_VALID,
-                  {
-                    referral_link: referrer,
-                    referee_mobile_number: response?.mobile_number,
-                  }
-                )
+                ampli.referralFailedNotValid({
+                  referee_mobile_number: response?.mobile_number,
+                  referral_link: referrer,
+                })
               }
               dispatch(updateReferAward(response.referrer_msg))
             } else if (response.referrer_msg == 'Awarded') {
               // amplitude event
-              await Amplitude.logEventWithPropertiesAsync(
-                REFERRAL_AWARDED_AS_REFEREE,
-                {
-                  referral_link: referrer,
-                  referee_mobile_number: response?.mobile_number,
-                }
-              )
+              ampli.referralAwardedAsReferee({
+                referral_link: referrer,
+                referee_mobile_number: response?.mobile_number,
+              })
               dispatch(updateReferAward('referee'))
             }
           }
 
-          Amplitude.logEventWithPropertiesAsync(AMPLITUDE_VERIFY_PHONE_NUMBER, {
-            phone,
-          })
-
-          Amplitude.setUserIdAsync(phone)
+          ampli.identify(phone, { otpVerification: true })
+          ampli.verifyPhoneNumber({ phone })
 
           if (response.profile_completed) {
             // TODO: Ali - What is the difference between having state profile_completed=true & pending_signup_step:SIGN_UP_WELCOME_SCREEN ?
@@ -167,17 +147,17 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
               userProperties['subscription_duration'] =
                 response?.subscription?.duration
             }
-            Amplitude.setUserPropertiesAsync(userProperties)
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LOGIN, {
-              phone: phone,
-            })
+
+            ampli.identify(phone, { ...userProperties, otpVerification: true })
 
             queryClient.invalidateQueries(['Me'])
             // User will be navigated to Primary Navigator as condition in Root will be met
             await updateBadge(queryClient)
           } else {
-            Amplitude.logEventWithPropertiesAsync(AMPLITUDE_ACCOUNT_CREATED, {
-              phone,
+            ampli.accountCreated({ phone })
+            ampli.identify(phone, {
+              otpVerification: true,
+              is_profile_completed: false,
             })
 
             // Log FB events

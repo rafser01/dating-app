@@ -1,7 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
 import { useMutation, useQuery } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
 
 import { getMe, updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -12,7 +11,6 @@ import {
   SignUpNotificationButton,
   SignUpNotificationText,
 } from './SignUpNotification.styled'
-import { AMPLITUDE_PICK_NOTIFICATION_PREFERENCE } from '../../constants/amplitude'
 import DisableNotificationsModal from '../../components/DisableNotificationsModal'
 import { testAutomationIds } from '../../constants/testConfig'
 import { Color } from '../../theme/color'
@@ -20,6 +18,7 @@ import { theme } from '../../theme'
 import { translate } from '../../i18n'
 import { registerForPushNotificationsAsync } from '../../utils'
 import { requestUserPermissionForFCMNotification } from '../../utils/register-fcm-token'
+import { ampli } from '../../ampli'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
@@ -35,13 +34,8 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
     isLoading: loadingUpdateUserProfile,
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
     onSuccess: (response: TUser) => {
-      Amplitude.setUserPropertiesAsync({ notifications: isEnabled })
-      Amplitude.logEventWithPropertiesAsync(
-        AMPLITUDE_PICK_NOTIFICATION_PREFERENCE,
-        {
-          notifications: isEnabled,
-        }
-      )
+      ampli.identify(undefined, { notifications: isEnabled })
+      ampli.pickNotificationPreference({ notifications: isEnabled })
       navigation.navigate(
         response.pending_signup_step || 'SIGN_UP_WAITLIST_SCREEN'
       )

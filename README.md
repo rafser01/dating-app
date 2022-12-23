@@ -238,3 +238,16 @@ Solution: Add .xcode.env or .xcode.env.local in ios directory and set node binar
 `export NODE_BINARY=$(which node)`
 
 `ln -s $(which node) /usr/local/bin/node`
+
+# Amplitude
+
+Install ampli-cli
+
+`
+brew tap amplitude/ampli
+brew install ampli
+npm install -g @amplitude/ampli
+
+ampli pull react-native -b main
+
+`

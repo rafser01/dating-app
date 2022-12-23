@@ -15,6 +15,7 @@ import { TextBox } from './component/TextBox'
 import { useNavigation } from '@react-navigation/native'
 import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
 import { TitleBar } from './component/TitleBar'
+import { ampli } from '../../ampli'
 
 export const LikesDecision: React.FC<TLikesDecision> = ({
   type,
@@ -153,6 +154,7 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
             likesText={`${translate('likesDecision.send_like')}`}
             sendLike={() => {
               sendLike()
+              ampli.clickSendLike()
               if (type == 'image') {
                 mutateUpsertGrade({
                   recipient_user_id: friend.id,

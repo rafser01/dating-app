@@ -5,7 +5,7 @@ import { Alert, Platform, TouchableOpacity, View } from 'react-native'
 import _ from 'lodash'
 import { useMutation } from 'react-query'
 import * as Sentry from '@sentry/react-native'
-import * as Amplitude from 'expo-analytics-amplitude'
+
 import { AppEventsLogger } from 'react-native-fbsdk-next'
 
 import { SUBSCRIPTION_CAROUSEL_DATA } from '../../../constants/subscription'
@@ -47,9 +47,10 @@ import { useSelector } from 'react-redux'
 import { updateReceipt } from './Subscription.api'
 import { FlatList, ScrollView } from 'react-native-gesture-handler'
 import { Url } from '../../../constants'
-import { AMPLITUDE_SUBSCRIPTION } from '../../../constants/amplitude'
+
 import { SENTRY_LOG } from '../../../constants/sentryLog'
 import { translate } from '../../../i18n'
+import { ampli } from '../../../ampli'
 
 let currentSlideIndex = 0
 let timer: undefined | ReturnType<typeof setInterval> | number
@@ -118,7 +119,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
 
   const logAnalytics = async () => {
     if (user?.subscription) {
-      await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_SUBSCRIPTION, {
+      ampli.subscription({
         $productId: user.subscription.product_id,
         duration: user.subscription.duration,
         $price: user.subscription.price,

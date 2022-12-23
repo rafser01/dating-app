@@ -17,6 +17,7 @@ import { Color } from '../../theme/color'
 import { testAutomationIds, Url } from '../../constants'
 import { theme } from '../../theme'
 import { translate } from '../../i18n'
+import { ampli } from '../../ampli'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
@@ -79,7 +80,8 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             textProps={{
               color: Color.PURPLE,
             }}
-            onPress={async () => {
+            onPress={() => {
+              ampli.clickCreateAccount()
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN')
             }}
             mt={20}
@@ -89,9 +91,10 @@ const LandingScreen = ({ navigation }: LandingProps) => {
           <Button
             variant="text"
             testID={testAutomationIds.testSignIn}
-            onPress={() =>
+            onPress={() => {
+              ampli.clickSignIn()
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN', { login: true })
-            }
+            }}
             style={styles.buttonStyle}
             mt={10}
             tx="landing.signIn"

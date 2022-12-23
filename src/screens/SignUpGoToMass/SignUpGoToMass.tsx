@@ -1,7 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
 
 import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -13,9 +12,9 @@ import {
   UserGoToMassStepContainerButtons,
   UserGoToMassStepButtonText,
 } from './SignUpGoToMass.styled'
-import { AMPLITUDE_MASS_ATTENDANCE } from '../../constants/amplitude'
 import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
+import { ampli } from '../../ampli'
 
 const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
   const [disabled] = useState(false)
@@ -40,7 +39,8 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
-        Amplitude.setUserPropertiesAsync({ mass_attendance: selectedGoToMass })
+        ampli.identify(undefined, { mass_attendance: selectedGoToMass })
+
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_MODE_SCREEN'
         )
@@ -73,9 +73,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
             testID={testAutomationIds.testMassDaily}
             onPress={() => {
               setSelectedGoToMass('DAILY')
-              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
-                mass_attendance: 'DAILY',
-              })
+              ampli.massAttendance({ mass_attendance: 'DAILY' })
             }}
             touched={selectedGoToMass === 'DAILY'}>
             <UserGoToMassStepButtonText touched={selectedGoToMass === 'DAILY'}>
@@ -87,9 +85,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
             testID={testAutomationIds.testMassWeekly}
             onPress={() => {
               setSelectedGoToMass('WEEKLY')
-              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
-                mass_attendance: 'WEEKLY',
-              })
+              ampli.massAttendance({ mass_attendance: 'WEEKLY' })
             }}
             touched={selectedGoToMass === 'WEEKLY'}>
             <UserGoToMassStepButtonText touched={selectedGoToMass === 'WEEKLY'}>
@@ -101,9 +97,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
             testID={testAutomationIds.testMassMostWeeks}
             onPress={() => {
               setSelectedGoToMass('MOST WEEKS')
-              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
-                mass_attendance: 'MOST WEEKS',
-              })
+              ampli.massAttendance({ mass_attendance: 'MOST WEEKS' })
             }}
             touched={selectedGoToMass === 'MOST WEEKS'}>
             <UserGoToMassStepButtonText
@@ -116,9 +110,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
             testID={testAutomationIds.testMassMajorHolidays}
             onPress={() => {
               setSelectedGoToMass('MAJOR HOLIDAYS')
-              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
-                mass_attendance: 'MAJOR HOLIDAYS',
-              })
+              ampli.massAttendance({ mass_attendance: `MAJOR HOLIDAYS` })
             }}
             touched={selectedGoToMass === 'MAJOR HOLIDAYS'}>
             <UserGoToMassStepButtonText
@@ -131,9 +123,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
             testID={testAutomationIds.testMassIamNot}
             onPress={() => {
               setSelectedGoToMass(`I'M NOT PRACTICING`)
-              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
-                mass_attendance: `I'M NOT PRACTICING`,
-              })
+              ampli.massAttendance({ mass_attendance: `I'M NOT PRACTICING` })
             }}
             touched={selectedGoToMass === `I'M NOT PRACTICING`}>
             <UserGoToMassStepButtonText
@@ -146,9 +136,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
             testID={testAutomationIds.testMassIam}
             onPress={() => {
               setSelectedGoToMass(`I'M NOT CATHOLIC`)
-              Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MASS_ATTENDANCE, {
-                mass_attendance: `I'M NOT CATHOLIC`,
-              })
+              ampli.massAttendance({ mass_attendance: "I'M NOT CATHOLIC" })
             }}
             touched={selectedGoToMass === `I'M NOT CATHOLIC`}>
             <UserGoToMassStepButtonText

@@ -2,7 +2,6 @@ import React from 'react'
 import { useState, useEffect } from 'react'
 import { Platform, View } from 'react-native'
 import { useMutation } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
 
 import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -20,10 +19,10 @@ import {
 } from './SignUpBirthday.styled'
 import ProgressBar from '../../components/ProgressBar'
 
-import { AMPLITUDE_FILL_DATE_OF_BIRTH } from '../../constants/amplitude'
 import { subtractYears } from '../../utils/helper'
 import { DEFAULT_AGE } from '../../constants/appConstants'
 import { translate } from '../../i18n'
+import { ampli } from '../../ampli'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false)
@@ -48,12 +47,9 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
         const yob = response.birth_date
           ? new Date(response.birth_date).getFullYear()
           : 'unknown'
+        ampli.identify(undefined, { dob: response.birth_date, yob })
+        ampli.fillDateOfBirth({ dob: response.birth_date, yob })
 
-        Amplitude.setUserPropertiesAsync({ dob: response.birth_date, yob })
-        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_FILL_DATE_OF_BIRTH, {
-          dob: response.birth_date,
-          yob,
-        })
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_GENDER_SCREEN'
         )
