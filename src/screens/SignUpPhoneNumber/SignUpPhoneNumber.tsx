@@ -95,6 +95,7 @@ const SignUpPhoneNumberScreen = ({
             style={styles.inputStyle}
             keyboardType="numeric"
             autoFocus
+            maxLength={12}
           />
         </SignUpPhoneNumberContainer>
       </SignUpTemplate>
