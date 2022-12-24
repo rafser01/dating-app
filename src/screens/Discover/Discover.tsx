@@ -13,7 +13,7 @@ import {
 } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
+
 import LinearGradient from 'react-native-linear-gradient'
 
 import { storage } from '../../utils/storage'
@@ -84,7 +84,6 @@ import {
   AMPLITUDE_LIKE,
   AMPLITUDE_MATCH,
   SCREEN_HEIGHT,
-  AMPLITUDE_PROFILE_SHOWN,
   SCREEN_WIDTH,
   IS_OUT_OF_LIKES,
 } from '../../constants'
@@ -107,6 +106,7 @@ import { LikesDecision } from '../LikesDecision/LikesDecision'
 import { LikesReceive } from '../LikesDecision/LikesReceive'
 import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
 import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
+import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -212,7 +212,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     // init data after refresh token
     setUserInSendBird(user)
     dispatch(setUser(user))
-    Amplitude.setUserPropertiesAsync({ metro: user?.metro?.name })
+    ampli.identify(undefined, { metro: user?.metro?.name })
   }, [user])
 
   useEffect(() => {
@@ -330,21 +330,22 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       preference_age_range_low: user.preferences?.min_age || 'unknown',
       preference_age_range_high: user.preferences?.max_age || 'unknown',
       preference_distance: user.preferences?.max_distance || 'unknown',
+      sourceUserId: recommendedUser?.mobile_number || 'unknown',
     }
 
     if (response.liked) {
-      await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_LIKE, eventParams)
+      ampli.like(eventParams)
+
       AppEventsLogger.logEvent(AMPLITUDE_LIKE, eventParams)
     } else {
-      await Amplitude.logEventWithPropertiesAsync(
-        AMPLITUDE_DISLIKE,
-        eventParams
-      )
+      ampli.dislike(eventParams)
+
       AppEventsLogger.logEvent(AMPLITUDE_DISLIKE, eventParams)
     }
 
     if (response.matched_user) {
-      await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MATCH, eventParams)
+      ampli.match(eventParams)
+
       AppEventsLogger.logEvent(AMPLITUDE_MATCH, eventParams)
     }
   }
@@ -500,7 +501,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       const milesAway = user
         ? calculateMilesAway(user, recommendedUser)
         : undefined
-      Amplitude.logEventWithPropertiesAsync(AMPLITUDE_PROFILE_SHOWN, {
+      ampli.profileShown({
         location: recommendedUser.location,
         mode: recommendedUser.match_mode,
         profile_age: recommendedUser.age,

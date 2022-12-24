@@ -15,6 +15,7 @@ import { RootState } from '../../../store'
 import { commonStyles } from '../../../theme/styles'
 
 import { useNavigation } from '@react-navigation/native'
+import { ampli } from '../../../ampli'
 
 export const Referrer = () => {
   const navigation = useNavigation()
@@ -90,7 +91,10 @@ export const Referrer = () => {
         ]}>
         {/** actions */}
         <Button
-          onPress={invite}
+          onPress={() => {
+            ampli.clickInviteContacts()
+            invite()
+          }}
           style={commonStyles('50%').height}
           textProps={{ size: 18 }}
           text={translate('refer.invite_contacts')}

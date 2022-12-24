@@ -9,6 +9,7 @@ import Button from '../../../components/Button'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { styles } from '../Refer.styles'
 import { useNavigation } from '@react-navigation/native'
+import { ampli } from '../../../ampli'
 
 const ReferBackground = Image.resolveAssetSource(ReferBG).uri
 export const ReferInro: React.FC<TReferIntro> = () => {
@@ -59,7 +60,10 @@ export const ReferInro: React.FC<TReferIntro> = () => {
         <View style={styles.referButtonGroup}>
           <View>
             <Button
-              onPress={navigateToRewardInstructionsPage}
+              onPress={() => {
+                ampli.clickGetRewards()
+                navigateToRewardInstructionsPage()
+              }}
               style={styles.referButton}
               text={translate('refer.get_rewards')}
             />

@@ -3,7 +3,6 @@ import SendBird, { PreviousMessageListQuery, UserMessage } from 'sendbird'
 
 import { useQueryClient } from 'react-query'
 
-import * as Amplitude from 'expo-analytics-amplitude'
 import { AppEventsLogger } from 'react-native-fbsdk-next'
 
 import { TUser } from '../../fetchers/users.types'
@@ -14,11 +13,7 @@ import {
   SendBirdProviderProps,
 } from './sendbird.types'
 import { TConversationResponse } from '../../fetchers/conversations.types'
-import {
-  AMPLITUDE_CONVERSATION,
-  AMPLITUDE_INITIATE_NEW_CONVO,
-  AMPLITUDE_SEND_MESSAGE,
-} from '../../constants/amplitude'
+import { AMPLITUDE_SEND_MESSAGE } from '../../constants/amplitude'
 
 import { sendbird } from '../../../AppWrapper'
 import {
@@ -32,6 +27,7 @@ import store from '../../store'
 import { registerFCMToken } from '../../utils/register-fcm-token'
 import { MESSAGE_QUERY_LIMIT } from '../../constants'
 import useNotificationBadge from '../../hooks/use-notification-badge'
+import { ampli } from '../../ampli'
 
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
@@ -124,10 +120,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         mode: user.match_mode,
         location: user.location,
       }
-      await Amplitude.logEventWithPropertiesAsync(
-        AMPLITUDE_SEND_MESSAGE,
-        eventParams
-      )
+      ampli.sendMessage(eventParams)
       AppEventsLogger.logEvent(AMPLITUDE_SEND_MESSAGE, eventParams)
     }
   }
@@ -258,13 +251,10 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                   )
                   // 2 since first message is system generated
                   if (messsagesWithUserIds?.length == 2) {
-                    await Amplitude.logEventWithPropertiesAsync(
-                      AMPLITUDE_INITIATE_NEW_CONVO,
-                      {
-                        mode: user?.match_mode,
-                        location: user?.location,
-                      }
-                    )
+                    ampli.initiateNewConversation({
+                      mode: user?.match_mode || 'unknown',
+                      location: user?.location || 'unknown',
+                    })
                   } // Calculate number of exchanges
                   else if (messsagesWithUserIds?.length > 4) {
                     let numExchanges = 0
@@ -276,14 +266,10 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                         currentUserId = message.senderId
 
                         if (numExchanges === 4) {
-                          await Amplitude.logEventWithPropertiesAsync(
-                            AMPLITUDE_CONVERSATION,
-                            {
-                              mode: user?.match_mode,
-                              location: user?.location,
-                            }
-                          )
-
+                          ampli.conversation({
+                            mode: user?.match_mode,
+                            location: user?.location,
+                          })
                           break
                         }
                       }

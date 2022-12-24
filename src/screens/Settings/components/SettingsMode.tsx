@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import { SafeAreaView, View, TouchableOpacity } from 'react-native'
 import styled from 'styled-components/native'
 import { useMutation, useQueryClient } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
 
 import useOnceCall from '../../../hooks/use-one-call/use-one-call'
 import { updateUserProfile } from '../../../fetchers/users'
@@ -15,11 +14,12 @@ import { MatchOption } from '../../../types/api/match-option'
 import { theme } from '../../../theme'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
-import { AMPLITUDE_CHANGE_MODE } from '../../../constants/amplitude'
+
 import { translate } from '../../../i18n'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../../store'
 import { useDispatch } from 'react-redux'
+import { ampli } from '../../../ampli'
 
 const SettingsModeHeader = styled.View`
   position: relative;
@@ -86,8 +86,8 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
     onSuccess: () => {
       dispatch(getUserThunk())
       queryClient.invalidateQueries(['UserRecommendations'])
-      Amplitude.setUserPropertiesAsync({ mode: selectedMode })
-      Amplitude.logEventWithPropertiesAsync(AMPLITUDE_CHANGE_MODE, {
+      ampli.identify(undefined, { mode: selectedMode })
+      ampli.changeMode({
         location: user?.location,
         mode: selectedMode,
       })

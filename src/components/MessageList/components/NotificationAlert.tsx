@@ -1,5 +1,4 @@
 import React from 'react'
-import * as Amplitude from 'expo-analytics-amplitude'
 
 import { useMutation } from 'react-query'
 import { TouchableOpacity, View, StyleSheet } from 'react-native'
@@ -7,7 +6,7 @@ import FastImage from 'react-native-fast-image'
 
 import { updateUserProfile } from '../../../fetchers/users'
 import { TUser, TUserUpdateRequest } from '../../../fetchers/users.types'
-import { AMPLITUDE_PICK_NOTIFICATION_PREFERENCE } from '../../../constants/amplitude'
+
 import Text from '../../Text'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import XIcon from '../../../assets/icons/x-icon.png'
@@ -16,6 +15,7 @@ import { theme } from '../../../theme'
 import { translate } from '../../../i18n'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, getUserThunk } from '../../../store'
+import { ampli } from '../../../ampli'
 
 type Props = {
   onClose: () => void
@@ -30,15 +30,12 @@ const NotificationAlert = ({ onClose, conversationUser }: Props) => {
       onSuccess: (response: TUser) => {
         if (response) {
           dispatch(getUserThunk())
-          Amplitude.setUserPropertiesAsync({
+          ampli.identify(undefined, {
             notifications: response.push_enabled_new_messages,
           })
-          Amplitude.logEventWithPropertiesAsync(
-            AMPLITUDE_PICK_NOTIFICATION_PREFERENCE,
-            {
-              notifications: response.push_enabled_new_messages,
-            }
-          )
+          ampli.pickNotificationPreference({
+            notifications: response.push_enabled_new_messages,
+          })
         }
       },
     }

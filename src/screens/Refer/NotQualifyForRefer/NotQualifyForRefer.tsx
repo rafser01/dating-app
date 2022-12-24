@@ -8,6 +8,7 @@ import { translate } from '../../../i18n'
 import Button from '../../../components/Button'
 import { styles } from '../Refer.styles'
 import { useNavigation } from '@react-navigation/native'
+import { ampli } from '../../../ampli'
 
 export const NotQualifyForRefer = () => {
   const navigation = useNavigation()
@@ -47,7 +48,10 @@ export const NotQualifyForRefer = () => {
       <View style={styles.notQualifyAction}>
         {/** actions */}
         <Button
-          onPress={navigateToPrimaryNav}
+          onPress={() => {
+            ampli.clickCloseSendLikes()
+            navigateToPrimaryNav()
+          }}
           text={translate('refer.close_send_likes')}
         />
         {/* <Button color="#55ADFF" text={translate('refer.get_super_likes')} /> */}

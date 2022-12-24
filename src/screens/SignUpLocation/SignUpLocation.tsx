@@ -2,7 +2,6 @@ import React, { useEffect } from 'react'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Location from 'expo-location'
-import * as Amplitude from 'expo-analytics-amplitude'
 
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { updateUserProfile, getMe } from '../../fetchers/users'
@@ -24,11 +23,11 @@ import {
 import { PermissionHandler } from '../../utils/permission-handler'
 import { ActivityIndicator, StyleProp, ViewStyle } from 'react-native'
 import { palette } from '../../theme'
-import { AMPLITUDE_ENABLE_LOCATION } from '../../constants/amplitude'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { IS_IOS } from '../../constants/breakpoint'
 import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
+import { ampli } from '../../ampli'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -50,7 +49,10 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       const milesAway = calculateMilesAwayToDC(user)
       const isWithin25MilesToDC = milesAway && milesAway <= 25
       isWithin25MilesToDC && setIsWithin25MilesDC(isWithin25MilesToDC)
-      Amplitude.setUserPropertiesAsync({ metro: user?.metro?.name })
+      ampli.identify(undefined, {
+        metro: user?.metro?.name,
+        isWithin25MilesDC: isWithin25MilesDC,
+      })
     }
   }, [user])
 
@@ -83,10 +85,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
             longitude: variables.lng,
           })
           setEnabledLocation(true)
-          Amplitude.setUserPropertiesAsync({ location: response.name })
-          Amplitude.setUserPropertiesAsync({
-            isWithin25MilesDC: isWithin25MilesDC,
-          })
+          ampli.clickEnableMyLocation({ location: response?.name })
         }
       },
     }
@@ -118,7 +117,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       })
     }
     setLoading(false)
-    Amplitude.logEventAsync(AMPLITUDE_ENABLE_LOCATION)
+    ampli.enableLocation()
   }
 
   const nextStep = async () => {

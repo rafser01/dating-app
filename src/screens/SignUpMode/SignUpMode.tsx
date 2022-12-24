@@ -2,7 +2,6 @@ import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation } from 'react-query'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
-import * as Amplitude from 'expo-analytics-amplitude'
 
 import { updateUserProfile } from '../../fetchers/users'
 import {
@@ -14,8 +13,8 @@ import SignUpTemplate from '../../templates/SignUpTemplate'
 import SelectMode from '../../components/SelectMode'
 import { AuthParamList } from '../../navigation/Auth.navigator'
 import ProgressBar from '../../components/ProgressBar'
-import { AMPLITUDE_PICK_MODE } from '../../constants/amplitude'
 import { translate } from '../../i18n'
+import { ampli } from '../../ampli'
 
 export interface SignUpGoToMassProps {
   navigation: NativeStackNavigationProp<AuthParamList>
@@ -36,7 +35,7 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
-        Amplitude.setUserPropertiesAsync({ mode: option })
+        ampli.identify(undefined, { mode: option })
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_PHOTOS_SCREEN'
         )
@@ -66,7 +65,7 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
         <SelectMode
           onChange={(option) => {
             setOption(option)
-            Amplitude.logEventAsync(AMPLITUDE_PICK_MODE)
+            ampli.pickMode({ mode: option })
           }}
         />
       </SignUpTemplate>

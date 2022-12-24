@@ -2,8 +2,6 @@ import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 
-import * as Amplitude from 'expo-analytics-amplitude'
-
 import { updateUserProfile } from '../../fetchers/users'
 import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
 import { getUserImages, deleteUserImage } from '../../fetchers/user_images'
@@ -18,11 +16,11 @@ import {
 
 import UploadImage from '../../components/UploadImage/UploadImage'
 import { translate } from '../../i18n'
-import { AMPLITUDE_UPLOAD_PHOTOS } from '../../constants'
 import { SignUpPhotosProps } from './SignUpPhotos.props'
 import { AppDispatch, getUserThunk, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
 import { useSelector } from 'react-redux'
+import { ampli } from '../../ampli'
 
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const queryClient = useQueryClient()
@@ -69,7 +67,8 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
-        Amplitude.logEventAsync(AMPLITUDE_UPLOAD_PHOTOS)
+        ampli.uploadPhotos()
+
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
         )
