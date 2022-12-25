@@ -30,7 +30,7 @@ export const useInitApp = (): TInitApp => {
     if (minimumVersion) {
       try {
         const appVersion = DeviceInfo.getVersion()
-        if (compareVersions(appVersion, minimumVersion) <= 0) {
+        if (compareVersions(appVersion, minimumVersion) < 0) {
           setIsLowerThanMinimumVersion(true)
         }
       } catch (error) {
