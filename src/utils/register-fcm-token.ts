@@ -16,15 +16,17 @@ export const registerFCMToken = async (): Promise<string | undefined> => {
   const isVirtualDevice = await isEmulator()
   if (!isVirtualDevice) {
     let token
+    let apns
     try {
       if (Platform.OS == 'ios') {
-        token = await messaging().getAPNSToken()
+        apns = await messaging().getAPNSToken()
+        token = await messaging().getToken()
 
-        if (!token) {
+        if (!apns) {
           captureException(new Error('APNS token not available'), '', '')
           return
         }
-        await sendbird.registerAPNSPushTokenForCurrentUser(token)
+        await sendbird.registerAPNSPushTokenForCurrentUser(apns)
       } else {
         token = await messaging().getToken()
         if (!token) {
@@ -44,35 +46,43 @@ export const showMessage = async (
   message: FirebaseMessagingTypes.RemoteMessage
 ) => {
   try {
-    const payload = message?.data?.sendbird
-      ? JSON.parse(message?.data?.sendbird)
-      : ''
-    const text = message.data?.message
-    const channelId = await notifee.createChannel({
-      id: NOTIFICATION_CHANNEL_ID_ANDROID,
-      name: NOTIFICATION_CHANNEL_NAME,
-    })
-    await notifee.displayNotification({
-      id: message?.messageId,
-      title: 'New message has arrived!',
-      subtitle: `Number of unread messages: ${payload.unread_message_count}`,
-      body: text,
-      data: payload,
-      android: {
-        channelId,
-        importance: AndroidImportance.HIGH,
-        pressAction: {
-          id: 'default',
+    if (message?.notification) {
+      notifee.displayNotification({
+        id: message.messageId,
+        title: message.notification.title,
+        body: message.notification.body,
+      })
+      return
+    }
+    if (message?.data?.sendbird) {
+      const payload = JSON.parse(message?.data?.sendbird)
+      const text = message.data?.message
+      const channelId = await notifee.createChannel({
+        id: NOTIFICATION_CHANNEL_ID_ANDROID,
+        name: NOTIFICATION_CHANNEL_NAME,
+      })
+      await notifee.displayNotification({
+        id: message?.messageId,
+        title: 'New message has arrived!',
+        subtitle: `Number of unread messages: ${payload.unread_message_count}`,
+        body: text,
+        data: payload,
+        android: {
+          channelId,
+          importance: AndroidImportance.HIGH,
+          pressAction: {
+            id: 'default',
+          },
         },
-      },
-      ios: {
-        foregroundPresentationOptions: {
-          alert: true,
-          badge: true,
-          sound: true,
+        ios: {
+          foregroundPresentationOptions: {
+            alert: true,
+            badge: true,
+            sound: true,
+          },
         },
-      },
-    })
+      })
+    }
   } catch (error) {
     captureException(error as Error, '', '')
   }
