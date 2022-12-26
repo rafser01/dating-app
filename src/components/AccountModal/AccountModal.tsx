@@ -60,6 +60,7 @@ import { translate } from '../../i18n'
 import { getSubscriptionPackages } from '../../screens/Settings/SubscriptionModal/Subscription.api'
 import { captureException } from '../../utils/sentry'
 import { sendbird } from '../../../AppWrapper'
+import { updateLikes } from '../../store/likes'
 
 const AccountModal = ({
   visible,
@@ -158,6 +159,7 @@ const AccountModal = ({
     dispatch(setConversationsAtStore([]))
     dispatch(setNumberOfLikesSentIncrementThunk(0))
     sendbird.disconnect()
+    dispatch(updateLikes([]))
     await storage.clear()
   }
 

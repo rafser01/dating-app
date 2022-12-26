@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import FastImage from 'react-native-fast-image'
 
-import { useMutation, useQueryClient } from 'react-query'
+import { useMutation } from 'react-query'
 import { useDispatch } from 'react-redux'
 
 import { validateUserProfile } from '../../fetchers/users'
@@ -17,30 +17,28 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import CheckIcon from '../../assets/icons/checkmark.png'
 import LandingLogo from '../../assets/icons/new-logo-purple.png'
-import * as Amplitude from 'expo-analytics-amplitude'
-import { AMPLITUDE_AGREE_GUIDELINES } from '../../constants/amplitude'
+
 import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
 import { getUserThunk } from '../../store/user/User.slice'
 import { AppDispatch } from '../../store'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
 import { translate } from '../../i18n'
+import { ampli } from '../../ampli'
 
 const WelcomeScreen = () => {
-  const queryClient = useQueryClient()
   const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateValidateUserProfile } = useMutation(
     () => validateUserProfile(),
     {
       onSuccess: async (response: TUserProfileCompletedResponse) => {
-        await queryClient.invalidateQueries(['Me'])
         dispatch(getUserThunk())
         // Will automatically navigate to the primary navigator once the condition becomes true in Root Navigator
         // Based on profile_true , token.
-        Amplitude.setUserPropertiesAsync({
+        ampli.identify(undefined, {
           is_profile_completed: response.profile_completed,
         })
-        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_AGREE_GUIDELINES, {
+        ampli.agreeGuidelines({
           is_profile_completed: response.profile_completed,
         })
       },

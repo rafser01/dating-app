@@ -7,6 +7,7 @@ type Props = {
   type: 'image' | 'quote'
   setViewToCenter?: (v: Animated.Value) => void
   quoteHeight?: number
+  containerHeight?: number
 }
 export const AnimateToCenter: React.FC<Props> = ({
   children,
@@ -14,8 +15,10 @@ export const AnimateToCenter: React.FC<Props> = ({
   type,
   setViewToCenter,
   quoteHeight = 0,
+  containerHeight,
 }) => {
   const mainViewToCenter = useRef(new Animated.Value(0)).current
+
   useEffect(() => {
     Animated.timing(mainViewToCenter, {
       toValue: 1,
@@ -38,6 +41,14 @@ export const AnimateToCenter: React.FC<Props> = ({
         return [100, 200]
     }
   }
+  const getImageTop = () => {
+    if (containerHeight) {
+      return Math.round((SCREEN_HEIGHT / containerHeight) * 80)
+    } else {
+      return 100
+    }
+  }
+
   return (
     <Animated.ScrollView
       style={[
@@ -48,8 +59,10 @@ export const AnimateToCenter: React.FC<Props> = ({
                 inputRange: [0, 0.5, 1],
                 outputRange: [
                   0,
-                  type == 'quote' ? getTop()[0] : 70,
-                  type == 'quote' ? getTop()[1] : 140,
+                  type == 'quote'
+                    ? getTop()[0]
+                    : (SCREEN_HEIGHT - containerHeight) / 3 || 30,
+                  type == 'quote' ? getTop()[1] : getImageTop(),
                 ],
               }),
             },

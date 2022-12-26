@@ -19,6 +19,7 @@ import Loader from '../../components/Loader'
 import { Alert } from 'react-native'
 import { translate } from '../../i18n'
 import { getImageUrl } from '../../utils/media'
+import { ampli } from '../../ampli'
 
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { conversationUser, channelUrl, from } = route.params
@@ -86,6 +87,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
       </ItsAMatchOverlappingImageContent>
       <ItsAMatchButton
         onPress={() => {
+          ampli.clickKeepMatching()
           if (from) {
             navigation.navigate(from)
           } else {

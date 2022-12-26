@@ -15,6 +15,7 @@ import RemoveAccount from '../../assets/images/delete-account-image.png'
 import Button from '../Button'
 import { theme } from '../../theme'
 import { translate } from '../../i18n'
+import { ampli } from '../../ampli'
 
 const DeleteAccountModal = ({
   visible,
@@ -39,7 +40,11 @@ const DeleteAccountModal = ({
           {translate('deleteAccountModal.description')}
         </DeleteAccountParagraph>
         <DeleteAccountModalButtonContainer>
-          <Button onPress={() => onDelete()}>
+          <Button
+            onPress={() => {
+              onDelete()
+              ampli.clickConfirmDelete()
+            }}>
             {translate('deleteAccountModal.confirmDelete')}
           </Button>
         </DeleteAccountModalButtonContainer>

@@ -5,7 +5,7 @@ import { Alert, View, StyleSheet } from 'react-native'
 import Slider from '@react-native-community/slider'
 import { useTheme } from 'styled-components'
 import MultiSlider, { LabelProps } from '@ptomasroos/react-native-multi-slider'
-import * as Amplitude from 'expo-analytics-amplitude'
+
 import { Switch } from 'react-native'
 import { useSelector } from 'react-redux'
 
@@ -23,7 +23,6 @@ import {
 
 import { SCREEN_WIDTH } from '../../constants/layout'
 
-import { AMPLITUDE_WIDEN_PREFERENCES } from '../../constants/amplitude'
 import Text from '../Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Margin from '../Margin'
@@ -31,6 +30,7 @@ import { RootState } from '../../store'
 import { IS_IOS } from '../../constants/breakpoint'
 import { MAX_DISTANCE } from '../../constants'
 import { translate } from '../../i18n'
+import { ampli } from '../../ampli'
 
 const MILES_INCREMENT = 10
 
@@ -97,9 +97,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
     onSuccess: () => {
       queryClient.invalidateQueries(['UserPreference'])
       queryClient.invalidateQueries(['UserRecommendations'])
-      Amplitude.logEventWithPropertiesAsync(AMPLITUDE_WIDEN_PREFERENCES, {
-        location: user?.location,
-      })
+      ampli.widenPreferences({ location: user?.location })
     },
   })
 

@@ -61,7 +61,9 @@
     "helpUsGrow": " Help us grow the Flock by telling us which of these was most responsible for you joining Gather.",
     "successMessageOnReport": "Account successfully reported",
     "wouldLikeToBlock": "Would you like to block this account?",
-    "successMessageOnBlock": "Account successfully blocked"
+    "successMessageOnBlock": "Account successfully blocked",
+    "wouldLikeToReportPost": "Would you like to report this content?",
+    "wouldLikeToReportAndBlock": "Would you like to report and block?"
   },
   "itsAMatch": {
     "conversationError": "Conversation Error",

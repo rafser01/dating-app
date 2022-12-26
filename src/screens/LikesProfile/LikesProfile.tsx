@@ -3,14 +3,20 @@ import { Alert, Animated, View } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { ActivityIndicator, IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useMutation, useQueryClient } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
+import { useMutation, useQueryClient, useQuery } from 'react-query'
+
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
 
 import { calculateMilesAway } from '../../utils/miles-away'
 
-import { upsertGrade } from '../../fetchers/grades'
 import {
+  getReportReasons,
+  reportOrUnmatchUser,
+  upsertGrade,
+} from '../../fetchers/grades'
+import {
+  TReportOrUnmatchUserRequest,
+  TReportReasons,
   TUpsertGradeRequest,
   TUpsertGradeResponse,
 } from '../../fetchers/grades.types'
@@ -25,7 +31,7 @@ import {
 } from './LikesProfile.styled'
 import { storage } from '../../utils/storage'
 import { IS_OUT_OF_LIKES } from '../../constants/storage'
-import { AMPLITUDE_MATCH } from '../../constants/amplitude'
+
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
@@ -40,6 +46,8 @@ import { LikesReceive } from '../LikesDecision/LikesReceive'
 import { translate } from '../../i18n'
 import { styles } from '../Discover/Discover'
 import MessageIconRegular from '../../assets/icons/message-regular.png'
+import { ampli } from '../../ampli'
+import { getUserInterestedThunk } from '../../store/likes'
 
 const LikesProfileScreen = ({
   route,
@@ -108,16 +116,19 @@ const LikesProfileScreen = ({
             const milesAway = authUser
               ? calculateMilesAway(authUser, user)
               : undefined
+            if (user) {
+              ampli.match({
+                location: user.location,
+                profile_age: user.age,
+                mode: user.match_mode,
+                profile_miles_away: milesAway,
+                preference_age_range_low: user.preferences?.min_age,
+                preference_age_range_high: user.preferences?.max_age,
+                preference_distance: user.preferences?.max_distance,
+                sourceUserId: user?.mobile_number,
+              })
+            }
 
-            await Amplitude.logEventWithPropertiesAsync(AMPLITUDE_MATCH, {
-              location: user.location,
-              profile_age: user.age,
-              mode: user.match_mode,
-              profile_miles_away: milesAway,
-              preference_age_range_low: user.preferences?.min_age,
-              preference_age_range_high: user.preferences?.max_age,
-              preference_distance: user.preferences?.max_distance,
-            })
             await animate()
             setTimeout(() => {
               navigation.navigate('ITS_A_MATCH_SCREEN', {
@@ -147,16 +158,49 @@ const LikesProfileScreen = ({
           await storage.setObject(IS_OUT_OF_LIKES, true)
         }
       },
-      onMutate: () => {
+      onMutate: async () => {
         dispatch(setLoader(true))
+        await refetchData()
       },
     }
+  )
+
+  const { mutate: mutateReportOrUnmatchGrade } = useMutation(
+    (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
+    {
+      onSuccess: async (res) => {
+        await refetchData()
+        // await animate()
+        setTimeout(() => {
+          navigation.goBack()
+        }, 3000)
+
+        if (res && !res.reported) {
+          Alert.alert(
+            translate('common.Submitted'),
+            translate('discover.successMessageOnBlock')
+          )
+        } else {
+          Alert.alert(
+            translate('common.Submitted'),
+            translate('discover.successMessageOnReport')
+          )
+        }
+        await queryClient.invalidateQueries(['UserRecommendations'])
+        dispatch(getUserInterestedThunk())
+      },
+    }
+  )
+
+  const { data: reportReasonData } = useQuery<TReportReasons>(
+    [`ReportReasons`],
+    () => getReportReasons()
   )
 
   const refetchData = async () => {
     dispatch(setLoader(true))
     dispatch(getConversationsThunk())
-    await queryClient.invalidateQueries(['UserInterested'])
+    dispatch(getUserInterestedThunk())
     await queryClient.invalidateQueries('UserRecommendations')
     await queryClient.invalidateQueries(['Counters'])
     dispatch(setLoader(false))
@@ -224,6 +268,8 @@ const LikesProfileScreen = ({
       sendLike={onPressLikeHandler}
       setShowTab={setShowTab}
       mutateUpsertGrade={mutateUpsertGrade}
+      mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+      reportReasonData={reportReasonData}
     />
   ) : (
     <SafeAreaView>

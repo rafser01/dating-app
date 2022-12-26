@@ -1,19 +1,21 @@
 import React from 'react'
-import * as Amplitude from 'expo-analytics-amplitude'
 
-import { useQueryClient, useMutation } from 'react-query'
+import { useMutation } from 'react-query'
 import { TouchableOpacity, View, StyleSheet } from 'react-native'
 import FastImage from 'react-native-fast-image'
 
 import { updateUserProfile } from '../../../fetchers/users'
 import { TUser, TUserUpdateRequest } from '../../../fetchers/users.types'
-import { AMPLITUDE_PICK_NOTIFICATION_PREFERENCE } from '../../../constants/amplitude'
+
 import Text from '../../Text'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import XIcon from '../../../assets/icons/x-icon.png'
 import { Color } from '../../../theme/color'
 import { theme } from '../../../theme'
 import { translate } from '../../../i18n'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, getUserThunk } from '../../../store'
+import { ampli } from '../../../ampli'
 
 type Props = {
   onClose: () => void
@@ -21,23 +23,19 @@ type Props = {
 }
 
 const NotificationAlert = ({ onClose, conversationUser }: Props) => {
-  const queryClient = useQueryClient()
-
+  const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: (response: TUser) => {
         if (response) {
-          queryClient.invalidateQueries(['Me'])
-          Amplitude.setUserPropertiesAsync({
+          dispatch(getUserThunk())
+          ampli.identify(undefined, {
             notifications: response.push_enabled_new_messages,
           })
-          Amplitude.logEventWithPropertiesAsync(
-            AMPLITUDE_PICK_NOTIFICATION_PREFERENCE,
-            {
-              notifications: response.push_enabled_new_messages,
-            }
-          )
+          ampli.pickNotificationPreference({
+            notifications: response.push_enabled_new_messages,
+          })
         }
       },
     }

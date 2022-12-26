@@ -1,16 +1,11 @@
 import React, { useState } from 'react'
 import { SafeAreaView, View, TouchableOpacity } from 'react-native'
 import styled from 'styled-components/native'
-import { useMutation, useQuery, useQueryClient } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
+import { useMutation, useQueryClient } from 'react-query'
 
 import useOnceCall from '../../../hooks/use-one-call/use-one-call'
-import { getMe, updateUserProfile } from '../../../fetchers/users'
-import {
-  TUserUpdateRequest,
-  TUser,
-  TMatchOption,
-} from '../../../fetchers/users.types'
+import { updateUserProfile } from '../../../fetchers/users'
+import { TUserUpdateRequest, TMatchOption } from '../../../fetchers/users.types'
 import Text from '../../../components/Text'
 import ArrowLeftIcon from '../../../assets/icons/arrow-left.png'
 import { Divider } from 'react-native-paper'
@@ -19,8 +14,12 @@ import { MatchOption } from '../../../types/api/match-option'
 import { theme } from '../../../theme'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
-import { AMPLITUDE_CHANGE_MODE } from '../../../constants/amplitude'
+
 import { translate } from '../../../i18n'
+import { useSelector } from 'react-redux'
+import { AppDispatch, getUserThunk, RootState } from '../../../store'
+import { useDispatch } from 'react-redux'
+import { ampli } from '../../../ampli'
 
 const SettingsModeHeader = styled.View`
   position: relative;
@@ -75,20 +74,20 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
   const queryClient = useQueryClient()
   const [selectedMode, setSelectMode] = useState<TMatchOption | null>(null)
 
-  const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
-    ['Me'],
-    () => getMe()
+  const { user, isUserFetchLoading: loadingUser } = useSelector(
+    (state: RootState) => state.auth
   )
 
+  const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
     isLoading: loadingUpdateUserProfile,
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
     onSuccess: () => {
-      queryClient.invalidateQueries(['Me'])
+      dispatch(getUserThunk())
       queryClient.invalidateQueries(['UserRecommendations'])
-      Amplitude.setUserPropertiesAsync({ mode: selectedMode })
-      Amplitude.logEventWithPropertiesAsync(AMPLITUDE_CHANGE_MODE, {
+      ampli.identify(undefined, { mode: selectedMode })
+      ampli.changeMode({
         location: user?.location,
         mode: selectedMode,
       })

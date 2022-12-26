@@ -3,8 +3,6 @@ import { useEffect } from 'react'
 import { View, Text } from 'react-native'
 import { useQuery } from 'react-query'
 
-import { getMe } from '../../fetchers/users'
-import { TUser } from '../../fetchers/users.types'
 import { getUserQuotes } from '../../fetchers/user_quotes'
 import { TUserQuote } from '../../fetchers/user_quotes.types'
 
@@ -23,6 +21,8 @@ import {
 } from './DiscoverProfile.styled'
 import { TUserImage } from '../../fetchers/user_images.types'
 import { getImageUrl } from '../../utils/media'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
 
 const DiscoverProfile = ({
   user,
@@ -31,8 +31,7 @@ const DiscoverProfile = ({
   isOutOfLikes,
   hideLikeButton,
 }: DiscoverProfileProps) => {
-  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
-
+  const { user: authUser } = useSelector((state: RootState) => state.auth)
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
     ['UserQuotes', user.id],
     () => getUserQuotes(user.id)

@@ -38,6 +38,8 @@ import { BACKGROUND_NOTIFICATION_TASK } from './src/constants'
 import useNotificationBadge from './src/hooks/use-notification-badge'
 import { getConversationsThunk } from './src/store/matches'
 import { showMessage } from './src/utils/register-fcm-token'
+import { getUserInterestedThunk } from './src/store/likes'
+import { QUERY_USER_REMAINING_LIKES } from './src/constants/queries'
 
 setup()
 export type RootParamList = {
@@ -80,7 +82,23 @@ const App = () => {
     checkAppUpdates()
     const unsubscribe = messaging().onMessage(
       async (remoteMessage: FirebaseMessagingTypes.RemoteMessage) => {
-        await showMessage(remoteMessage)
+        const likeMessage = 'You have 1 new like'
+        const matchMessage = "You've got a new match"
+
+        const referringMessage = 'likes for referring'
+        showMessage(remoteMessage)
+        switch (true) {
+          case remoteMessage?.notification?.body?.includes(likeMessage):
+            store?.dispatch(getUserInterestedThunk())
+            break
+          case remoteMessage?.notification?.body?.includes(matchMessage):
+            store?.dispatch(getConversationsThunk())
+            break
+          case remoteMessage?.notification?.body?.includes(referringMessage):
+            await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
+            break
+        }
+        await updateBadge(queryClient)
       }
     )
     // Register background handler

@@ -15,14 +15,16 @@ import {
   ProfileCenteredText,
 } from './Profile.styled'
 import { TConversation } from '../../fetchers/conversations.types'
-import { getMe, getUserProfile } from '../../fetchers/users'
+
 import { TUser } from '../../fetchers/users.types'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { translate } from '../../i18n'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
 
 const ProfileScreen = ({ navigation, route }: ProfileProps) => {
-  const { data: authUser } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { user: authUser } = useSelector((state: RootState) => state.auth)
   const conversation: TConversation = route.params.conversation
   const conversationUserChat = conversation?.members?.find(
     (member) => member.user_id !== authUser?.id

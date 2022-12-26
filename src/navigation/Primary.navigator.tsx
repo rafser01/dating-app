@@ -9,6 +9,7 @@ import crashlytics from '@react-native-firebase/crashlytics'
 import * as Sentry from '@sentry/react-native'
 import DeviceInfo from 'react-native-device-info'
 import { isEmulator } from 'react-native-device-info'
+import { phone } from 'phone'
 
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
@@ -64,6 +65,8 @@ import { AMPLITUDE_PROFILE_SHOWN, testAutomationIds } from '../constants'
 import { sortMessageBy } from '../utils/format-messages'
 import { captureException } from '../utils/sentry'
 import { useNavigation } from '@react-navigation/native'
+import { normalizePhone } from '../utils/normalize-phone'
+import { ampli } from '../ampli'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -166,6 +169,25 @@ export const PrimaryNavigator = () => {
 
   useEffect(() => {
     if (user) {
+      if (
+        phone(user?.mobile_number).isValid &&
+        phone(user.mobile_number)?.countryCode
+      ) {
+        try {
+          const user_id = normalizePhone(
+            user?.mobile_number?.split(
+              phone(user.mobile_number)?.countryCode as string
+            )[1]
+          )
+          ampli.identify(user_id)
+        } catch (error) {
+          captureException(
+            error as Error,
+            'Amplitude set user in case of existing user',
+            ''
+          )
+        }
+      }
       Sentry.setExtra('userMobile', user?.mobile_number)
       Sentry.setExtra('userId', user?.id)
       mutateUserProfileShown({
@@ -182,6 +204,7 @@ export const PrimaryNavigator = () => {
       navigation.navigate('REFER', { screen: 'NotQualifyForRefer' })
       dispatch(updateReferAward('reset'))
     }
+    dispatch(getUserThunk())
   }, [])
 
   const handleDeepLink = ({ url }: { url: string }) => {

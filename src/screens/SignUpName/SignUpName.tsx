@@ -1,7 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
 import { StyleSheet } from 'react-native'
 import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -11,9 +10,9 @@ import Input from '../../components/Input'
 import { SignUpPhoneNameContainer } from './SignUpName.styled'
 import ProgressBar from '../../components/ProgressBar'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
-import { AMPLITUDE_FILL_NAME } from '../../constants/amplitude'
 import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
+import { ampli } from '../../ampli'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const [name, setName] = useState('')
@@ -30,8 +29,8 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
-        Amplitude.setUserPropertiesAsync({ name })
-        Amplitude.logEventAsync(AMPLITUDE_FILL_NAME)
+        ampli.identify(undefined, { name })
+        ampli.fillName()
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_BIRTHDAY_SCREEN'
         )

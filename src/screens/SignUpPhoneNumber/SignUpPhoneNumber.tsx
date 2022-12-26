@@ -2,7 +2,6 @@ import React from 'react'
 import { useState } from 'react'
 
 import { useMutation } from 'react-query'
-import * as Amplitude from 'expo-analytics-amplitude'
 import { Alert } from 'react-native'
 
 import { createOTP } from '../../fetchers/auth'
@@ -19,9 +18,9 @@ import {
 } from './SignUpPhoneNumber.styled'
 import PhoneIcon from '../../assets/icons/PhoneIcon.png'
 import ErrorModal from '../../components/ErroModal'
-import { AMPLITUDE_FILL_PHONE_NUMBER } from '../../constants/amplitude'
 import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
+import { ampli } from '../../ampli'
 
 const SignUpPhoneNumberScreen = ({
   navigation,
@@ -36,10 +35,8 @@ const SignUpPhoneNumberScreen = ({
       onSuccess: (response: TCreateOTPResponse) => {
         // eslint-disable-next-line no-console
         console.log('OTP', response.otp)
-        Amplitude.setUserIdAsync(phone)
-        Amplitude.logEventWithPropertiesAsync(AMPLITUDE_FILL_PHONE_NUMBER, {
-          phone,
-        })
+        ampli.identify(phone, { otpVerification: false })
+        ampli.fillPhoneNumber({ phone })
         navigation.navigate('SIGN_UP_OTP_SCREEN', {
           phone,
           requestId: response.request_id,
@@ -98,6 +95,7 @@ const SignUpPhoneNumberScreen = ({
             style={styles.inputStyle}
             keyboardType="numeric"
             autoFocus
+            maxLength={12}
           />
         </SignUpPhoneNumberContainer>
       </SignUpTemplate>

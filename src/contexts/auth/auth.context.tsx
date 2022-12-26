@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
-import * as Amplitude from 'expo-analytics-amplitude'
+
 import { useQuery } from 'react-query'
 
 import { getMe } from '../../fetchers/users'
@@ -8,10 +8,11 @@ import { TUser } from '../../fetchers/users.types'
 
 import { AuthContextType, AuthProviderProps } from './auth.types'
 import { createGenericContext } from '../../utils/create-generic-context'
-import { AMPLITUDE_LOGOUT } from '../../constants/amplitude'
+
 import store from '../../store'
 import { setLoggedIn, setUser } from '../../store/user'
 import { reset } from '../../utils/query-client'
+import { ampli } from '../../ampli'
 
 const [useAuthContext, AuthContextProvider] =
   createGenericContext<AuthContextType>()
@@ -40,7 +41,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   }
   const logout = async () => {
     await reset()
-    Amplitude.logEventAsync(AMPLITUDE_LOGOUT)
+    ampli.logout()
   }
 
   return (
