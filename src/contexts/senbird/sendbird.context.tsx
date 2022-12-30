@@ -28,6 +28,8 @@ import { registerFCMToken } from '../../utils/register-fcm-token'
 import { MESSAGE_QUERY_LIMIT } from '../../constants'
 import useNotificationBadge from '../../hooks/use-notification-badge'
 import { ampli } from '../../ampli'
+import { normalizePhone } from '../../utils/normalize-phone'
+import phone from 'phone'
 
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
@@ -120,7 +122,25 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         mode: user.match_mode,
         location: user.location,
       }
-      ampli.sendMessage(eventParams)
+      const sourceUser = store.getState()?.auth?.user
+      const ampliParams = {
+        ...eventParams,
+        sourceUserId:
+          sourceUser?.mobile_number &&
+          normalizePhone(
+            sourceUser.mobile_number.split(
+              phone(sourceUser?.mobile_number)?.countryCode as string
+            )[1]
+          ),
+        targetUserId:
+          user?.mobile_number &&
+          normalizePhone(
+            user.mobile_number?.split(
+              phone(user.mobile_number)?.countryCode as string
+            )[1]
+          ),
+      }
+      ampli.sendMessage(ampliParams)
       AppEventsLogger.logEvent(AMPLITUDE_SEND_MESSAGE, eventParams)
     }
   }
@@ -264,11 +284,27 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                       if (message.senderId !== currentUserId) {
                         numExchanges += 1
                         currentUserId = message.senderId
-
+                        const sourceUser = store?.getState()?.auth?.user
                         if (numExchanges === 4) {
                           ampli.conversation({
                             mode: user?.match_mode,
                             location: user?.location,
+                            sourceUserId:
+                              sourceUser?.mobile_number &&
+                              normalizePhone(
+                                sourceUser.mobile_number.split(
+                                  phone(sourceUser.mobile_number)
+                                    ?.countryCode as string
+                                )[1]
+                              ),
+                            targetUserId:
+                              user?.mobile_number &&
+                              normalizePhone(
+                                user.mobile_number.split(
+                                  phone(user.mobile_number)
+                                    ?.countryCode as string
+                                )[1]
+                              ),
                           })
                           break
                         }

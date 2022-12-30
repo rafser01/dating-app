@@ -7,7 +7,7 @@
  * To update run 'ampli pull react-native'
  *
  * Required dependencies: @amplitude/analytics-react-native@^0.4.0 @react-native-async-storage/async-storage@^1.17.9
- * Tracking Plan Version: 22
+ * Tracking Plan Version: 24
  * Build: 1.0.0
  * Runtime: react-native:typescript-ampli-v2
  *
@@ -36,10 +36,10 @@ export const ApiKey: Record<Environment, string> = {
  */
 export const DefaultConfiguration: ReactNativeOptions = {
   plan: {
-    version: '22',
+    version: '24',
     branch: 'main',
     source: 'react-native',
-    versionId: 'ff149ea7-6864-4fc9-b5c4-52d7170f3ccb',
+    versionId: 'be25529f-66e6-4934-965f-4b0ba3537798',
   },
   ...{
     ingestionMetadata: {
@@ -512,6 +512,8 @@ export interface ClickEnableMyLocationProperties {
 export interface ConversationProperties {
   location?: any
   mode?: any
+  sourceUserId: any
+  targetUserId: any
 }
 
 export interface DeleteUserProperties {
@@ -620,7 +622,7 @@ export interface MatchProperties {
   preference_distance?: any
   profile_age?: any
   profile_miles_away?: any
-  sourceUserId?: any
+  sourceUserId: any
 }
 
 export interface PickGenderProperties {
@@ -673,6 +675,8 @@ export interface ReferralFailedNotValidProperties {
 export interface SendMessageProperties {
   location?: any
   mode?: any
+  sourceUserId: any
+  targetUserId: any
 }
 
 export interface SubscriptionProperties {
@@ -830,7 +834,7 @@ export class ClickUpdateBirthdayDate implements BaseEvent {
 export class Conversation implements BaseEvent {
   event_type = 'Conversation'
 
-  constructor(public event_properties?: ConversationProperties) {
+  constructor(public event_properties: ConversationProperties) {
     this.event_properties = event_properties
   }
 }
@@ -922,7 +926,7 @@ export class MassAttendance implements BaseEvent {
 export class Match implements BaseEvent {
   event_type = 'Match'
 
-  constructor(public event_properties?: MatchProperties) {
+  constructor(public event_properties: MatchProperties) {
     this.event_properties = event_properties
   }
 }
@@ -992,7 +996,7 @@ export class ReferralLink implements BaseEvent {
 export class SendMessage implements BaseEvent {
   event_type = 'Send Message'
 
-  constructor(public event_properties?: SendMessageProperties) {
+  constructor(public event_properties: SendMessageProperties) {
     this.event_properties = event_properties
   }
 }
@@ -1459,7 +1463,7 @@ export class Ampli {
    * @param options Amplitude event options.
    */
   conversation(
-    properties?: ConversationProperties,
+    properties: ConversationProperties,
     options?: EventOptions,
   ) {
     return this.track(new Conversation(properties), options);
@@ -1687,7 +1691,7 @@ export class Ampli {
    * @param options Amplitude event options.
    */
   match(
-    properties?: MatchProperties,
+    properties: MatchProperties,
     options?: EventOptions,
   ) {
     return this.track(new Match(properties), options);
@@ -1838,7 +1842,7 @@ export class Ampli {
    * @param options Amplitude event options.
    */
   sendMessage(
-    properties?: SendMessageProperties,
+    properties: SendMessageProperties,
     options?: EventOptions,
   ) {
     return this.track(new SendMessage(properties), options);
