@@ -259,6 +259,21 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
 
               fetchMessagesByChannelUrl(channelUrl).then(
                 async (messagesForChannel) => {
+                  const sourceUser = store?.getState()?.auth?.user
+                  const sourceId =
+                    sourceUser?.mobile_number &&
+                    normalizePhone(
+                      sourceUser.mobile_number.split(
+                        phone(sourceUser.mobile_number)?.countryCode as string
+                      )[1]
+                    )
+                  const targetId =
+                    user?.mobile_number &&
+                    normalizePhone(
+                      user.mobile_number.split(
+                        phone(user.mobile_number)?.countryCode as string
+                      )[1]
+                    )
                   const messsagesWithUserIds = messagesForChannel?.map(
                     (message) => {
                       return {
@@ -274,6 +289,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                     ampli.initiateNewConversation({
                       mode: user?.match_mode || 'unknown',
                       location: user?.location || 'unknown',
+                      sourceUserId: sourceId,
+                      targetUserId: targetId,
                     })
                   } // Calculate number of exchanges
                   else if (messsagesWithUserIds?.length > 4) {
@@ -284,27 +301,13 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                       if (message.senderId !== currentUserId) {
                         numExchanges += 1
                         currentUserId = message.senderId
-                        const sourceUser = store?.getState()?.auth?.user
+
                         if (numExchanges === 4) {
                           ampli.conversation({
                             mode: user?.match_mode,
                             location: user?.location,
-                            sourceUserId:
-                              sourceUser?.mobile_number &&
-                              normalizePhone(
-                                sourceUser.mobile_number.split(
-                                  phone(sourceUser.mobile_number)
-                                    ?.countryCode as string
-                                )[1]
-                              ),
-                            targetUserId:
-                              user?.mobile_number &&
-                              normalizePhone(
-                                user.mobile_number.split(
-                                  phone(user.mobile_number)
-                                    ?.countryCode as string
-                                )[1]
-                              ),
+                            sourceUserId: sourceId,
+                            targetUserId: targetId,
                           })
                           break
                         }

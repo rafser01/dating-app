@@ -7,7 +7,7 @@
  * To update run 'ampli pull react-native'
  *
  * Required dependencies: @amplitude/analytics-react-native@^0.4.0 @react-native-async-storage/async-storage@^1.17.9
- * Tracking Plan Version: 24
+ * Tracking Plan Version: 25
  * Build: 1.0.0
  * Runtime: react-native:typescript-ampli-v2
  *
@@ -36,10 +36,10 @@ export const ApiKey: Record<Environment, string> = {
  */
 export const DefaultConfiguration: ReactNativeOptions = {
   plan: {
-    version: '24',
+    version: '25',
     branch: 'main',
     source: 'react-native',
-    versionId: 'be25529f-66e6-4934-965f-4b0ba3537798',
+    versionId: 'b541c674-9c79-4d62-85be-0d1b0c9ad231',
   },
   ...{
     ingestionMetadata: {
@@ -588,6 +588,8 @@ export interface InitiateNewConversationProperties {
    * | Regex |  |
    */
   mode: string
+  sourceUserId: any
+  targetUserId: any
 }
 
 export interface LikeProperties {
