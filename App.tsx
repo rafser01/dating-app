@@ -82,22 +82,21 @@ const App = () => {
     checkAppUpdates()
     const unsubscribe = messaging().onMessage(
       async (remoteMessage: FirebaseMessagingTypes.RemoteMessage) => {
-        const likeMessage = 'You have 1 new like'
-        const matchMessage = "You've got a new match"
-
-        const referringMessage = 'likes for referring'
-        showMessage(remoteMessage)
-        switch (true) {
-          case remoteMessage?.notification?.body?.includes(likeMessage):
-            store?.dispatch(getUserInterestedThunk())
-            break
-          case remoteMessage?.notification?.body?.includes(matchMessage):
-            store?.dispatch(getConversationsThunk())
-            break
-          case remoteMessage?.notification?.body?.includes(referringMessage):
-            await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
-            break
+        if (remoteMessage?.data?.type) {
+          showMessage(remoteMessage)
+          switch (true) {
+            case remoteMessage?.data?.type == 'LIKES':
+              store?.dispatch(getUserInterestedThunk())
+              break
+            case remoteMessage?.data?.type == 'MATCH':
+              store?.dispatch(getConversationsThunk())
+              break
+            case remoteMessage?.data?.type == 'SUPER_LIKES_REWARD':
+              await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
+              break
+          }
         }
+
         await updateBadge(queryClient)
       }
     )

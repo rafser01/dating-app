@@ -5,7 +5,7 @@ import { Platform } from 'react-native'
 import notifee, { AndroidImportance } from '@notifee/react-native'
 import { isEmulator } from 'react-native-device-info'
 
-import { sendbird } from '../../AppWrapper'
+// import { sendbird } from '../../AppWrapper'
 import { captureException } from './sentry'
 import {
   NOTIFICATION_CHANNEL_ID_ANDROID,
@@ -21,19 +21,20 @@ export const registerFCMToken = async (): Promise<string | undefined> => {
       if (Platform.OS == 'ios') {
         apns = await messaging().getAPNSToken()
         token = await messaging().getToken()
-
         if (!apns) {
           captureException(new Error('APNS token not available'), '', '')
           return
         }
-        await sendbird.registerAPNSPushTokenForCurrentUser(apns)
+        // TODO: will be enabled once back to sendbird
+        // await sendbird.registerAPNSPushTokenForCurrentUser(apns)
       } else {
         token = await messaging().getToken()
         if (!token) {
           captureException(new Error('FCM token not available'), '', '')
           return
         }
-        await sendbird.registerGCMPushTokenForCurrentUser(token)
+        // TODO: will be enabled once back to sendbird
+        // await sendbird.registerGCMPushTokenForCurrentUser(token)
       }
       return token
     } catch (error) {

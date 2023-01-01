@@ -177,6 +177,7 @@ export const RootNavigator = () => {
         setPendingNotification,
         handleAction,
         setPendingDeeplinkAction,
+        initSendBird,
       })}
       ref={navigationRef}>
       <RootStack isReady={isReady} />
