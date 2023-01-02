@@ -40,6 +40,7 @@ import { getConversationsThunk } from './src/store/matches'
 import { showMessage } from './src/utils/register-fcm-token'
 import { getUserInterestedThunk } from './src/store/likes'
 import { QUERY_USER_REMAINING_LIKES } from './src/constants/queries'
+import { NotificationType } from './src/types'
 
 setup()
 export type RootParamList = {
@@ -85,13 +86,14 @@ const App = () => {
         if (remoteMessage?.data?.type) {
           showMessage(remoteMessage)
           switch (true) {
-            case remoteMessage?.data?.type == 'LIKES':
+            case remoteMessage?.data?.type == NotificationType.LIKE:
               store?.dispatch(getUserInterestedThunk())
               break
-            case remoteMessage?.data?.type == 'MATCH':
+            case remoteMessage?.data?.type == NotificationType.MATCH:
               store?.dispatch(getConversationsThunk())
               break
-            case remoteMessage?.data?.type == 'SUPER_LIKES_REWARD':
+            case remoteMessage?.data?.type ==
+              NotificationType.REFERRAL_SUPER_LIKES:
               await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
               break
           }

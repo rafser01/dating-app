@@ -3,8 +3,8 @@ export interface NotificationPayload {
 }
 
 export enum NotificationType {
-  LIKES,
-  MATCH,
-  SUPER_LIKES_REWARD,
-  NEW_MESSAGE,
+  LIKE = 'LIKE',
+  MATCH = 'MATCH',
+  NEW_MESSAGE = 'NEW_MESSAGE',
+  REFERRAL_SUPER_LIKES = 'REFERRAL_SUPER_LIKES',
 }
