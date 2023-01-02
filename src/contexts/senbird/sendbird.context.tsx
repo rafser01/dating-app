@@ -28,6 +28,8 @@ import { registerFCMToken } from '../../utils/register-fcm-token'
 import { MESSAGE_QUERY_LIMIT } from '../../constants'
 import useNotificationBadge from '../../hooks/use-notification-badge'
 import { ampli } from '../../ampli'
+import { normalizePhone } from '../../utils/normalize-phone'
+import phone from 'phone'
 import { pushNotificationNewMessage } from '../../fetchers/users'
 
 const [useSendbirdContext, SendBirdContextProvider] =
@@ -121,7 +123,25 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         mode: user.match_mode,
         location: user.location,
       }
-      ampli.sendMessage(eventParams)
+      const sourceUser = store.getState()?.auth?.user
+      const ampliParams = {
+        ...eventParams,
+        sourceUserId:
+          sourceUser?.mobile_number &&
+          normalizePhone(
+            sourceUser.mobile_number.split(
+              phone(sourceUser?.mobile_number)?.countryCode as string
+            )[1]
+          ),
+        targetUserId:
+          user?.mobile_number &&
+          normalizePhone(
+            user.mobile_number?.split(
+              phone(user.mobile_number)?.countryCode as string
+            )[1]
+          ),
+      }
+      ampli.sendMessage(ampliParams)
       AppEventsLogger.logEvent(AMPLITUDE_SEND_MESSAGE, eventParams)
     }
   }
@@ -241,6 +261,21 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
               pushNotificationNewMessage({ user_id: user?.id })
               fetchMessagesByChannelUrl(channelUrl).then(
                 async (messagesForChannel) => {
+                  const sourceUser = store?.getState()?.auth?.user
+                  const sourceId =
+                    sourceUser?.mobile_number &&
+                    normalizePhone(
+                      sourceUser.mobile_number.split(
+                        phone(sourceUser.mobile_number)?.countryCode as string
+                      )[1]
+                    )
+                  const targetId =
+                    user?.mobile_number &&
+                    normalizePhone(
+                      user.mobile_number.split(
+                        phone(user.mobile_number)?.countryCode as string
+                      )[1]
+                    )
                   const messsagesWithUserIds = messagesForChannel?.map(
                     (message) => {
                       return {
@@ -256,6 +291,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                     ampli.initiateNewConversation({
                       mode: user?.match_mode || 'unknown',
                       location: user?.location || 'unknown',
+                      sourceUserId: sourceId,
+                      targetUserId: targetId,
                     })
                   } // Calculate number of exchanges
                   else if (messsagesWithUserIds?.length > 4) {
@@ -271,6 +308,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                           ampli.conversation({
                             mode: user?.match_mode,
                             location: user?.location,
+                            sourceUserId: sourceId,
+                            targetUserId: targetId,
                           })
                           break
                         }
