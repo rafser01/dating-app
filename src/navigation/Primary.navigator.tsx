@@ -127,6 +127,9 @@ export const PrimaryNavigator = () => {
   const { isSendBirdConnected } = useSelector(
     (state: RootState) => state.matches
   )
+  const { primaryNavigationDefaultRootName } = useSelector(
+    (state: RootState) => state.navigationStore
+  )
   const { user, isAwardFailed } = useSelector((state: RootState) => state.auth)
 
   const { mutate: mutateUpsertUserPushToken } = useMutation(
@@ -345,7 +348,7 @@ export const PrimaryNavigator = () => {
 
   return (
     <Tab.Navigator
-      initialRouteName="HOME_NAVIGATOR"
+      initialRouteName={primaryNavigationDefaultRootName || 'HOME_NAVIGATOR'}
       sceneContainerStyle={{
         backgroundColor: theme.colors.white,
       }}

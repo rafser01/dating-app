@@ -1,6 +1,17 @@
 import { Linking } from 'react-native'
 import { navigateToChatScreen } from './helper'
-import { navigationRef } from '../navigation/utils/Linking.navigation'
+import store from '../store'
+import {
+  setOpenEmailSettings,
+  updateMatchesNavigationDefaultRoot,
+  updatePrimaryNavigationDefaultRoot,
+} from '../store/navigation'
+import {
+  LIKES_NAVIGATOR,
+  MATCHES_NAVIGATOR,
+  MESSAGES_NAVIGATOR,
+  USER_NAVIGATOR,
+} from '../navigation/constants/navigation.constant'
 
 export type TDeelLinkHandler = {
   initSendBird: () => void
@@ -19,20 +30,22 @@ export const handleDeepLinkAction = async ({
       splittedUrl[splittedUrl.length - 1] != 'matches'
     ) {
       const channelId = splittedUrl[splittedUrl.length - 1]
+      store?.dispatch(updatePrimaryNavigationDefaultRoot(MATCHES_NAVIGATOR))
+      store?.dispatch(updateMatchesNavigationDefaultRoot(MESSAGES_NAVIGATOR))
       await navigateToChatScreen(channelId, initSendBird)
     } else {
+      store?.dispatch(updatePrimaryNavigationDefaultRoot(MATCHES_NAVIGATOR))
       await navigateToChatScreen(null, initSendBird)
     }
   }
   // email/unsubscribe
   if (url?.includes('/email/unsubscribe')) {
-    navigationRef.current?.navigate('USER_NAVIGATOR', {
-      openEmailSettings: true,
-    })
+    store?.dispatch(updatePrimaryNavigationDefaultRoot(USER_NAVIGATOR))
+    store?.dispatch(setOpenEmailSettings(true))
   }
 
   // open/likes
   if (url?.includes('/open/likes')) {
-    navigationRef.current?.navigate('LIKES_NAVIGATOR')
+    store.dispatch(updatePrimaryNavigationDefaultRoot(LIKES_NAVIGATOR))
   }
 }

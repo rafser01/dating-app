@@ -17,6 +17,7 @@ const initialState = {
   loading: false as boolean,
   messages: {} as { [key: string]; [value: SendbirdIncomingMessage[]] },
   isSendBirdConnected: false as boolean,
+  conversation: null as TConversation | null,
 }
 export const getConversationsThunk = createAsyncThunk(
   'matches/getConversations',
@@ -109,6 +110,9 @@ const MatchSlice = createSlice({
         }),
       }
     },
+    setConversation: (state, { payload }: PayloadAction<TConversation>) => {
+      state.conversation = payload
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(
@@ -138,5 +142,6 @@ export const {
   removeConversation,
   updateConversations,
   updateConversation,
+  setConversation,
 } = MatchSlice.actions
 export default MatchSlice.reducer
