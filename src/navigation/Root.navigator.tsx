@@ -25,6 +25,7 @@ import { useInitApp } from '../hooks/use-init-app/use-init-app'
 import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
 
 import { ReferNavigation } from './Refer.navigation'
+import { NotificationType } from '../types'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -63,10 +64,10 @@ const RootStack = ({ isReady }: Props) => {
     const init = async () => {
       notificationListener.current =
         Notifications.addNotificationReceivedListener(async (response) => {
-          const newMessage = 'sent you a new message'
           if (
-            response?.request?.content?.body &&
-            response?.request?.content?.body?.includes(newMessage)
+            response?.request?.trigger?.payload?.type &&
+            response?.request?.trigger?.payload?.type ==
+              NotificationType.NEW_MESSAGE
           ) {
             dispatch(getConversationsThunk())
             await updateBadge(queryClient)
@@ -177,6 +178,7 @@ export const RootNavigator = () => {
         setPendingNotification,
         handleAction,
         setPendingDeeplinkAction,
+        initSendBird,
       })}
       ref={navigationRef}>
       <RootStack isReady={isReady} />

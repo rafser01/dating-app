@@ -46,10 +46,14 @@ import Config from 'react-native-config'
 import { translate } from '../../i18n'
 import { getAvatarImage, getAvatarUrl } from '../../utils/media'
 import { useDispatch } from 'react-redux'
+import { setOpenEmailSettings } from '../../store/navigation'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
-  const { to, openEmailSettings } = props.params
+  const { to } = props.params
   const { user } = useSelector((state: RootState) => state.auth)
+  const { openEmailSettings } = useSelector(
+    (state: RootState) => state.navigationStore
+  )
   const dispatch = useDispatch<AppDispatch>()
   const [showProfileModal, setShowProfileModal] = useState<boolean>(false)
   const [showModeModal, setShowModeModal] = useState<boolean>(false)
@@ -80,6 +84,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   useEffect(() => {
     if (openEmailSettings) {
       setShowAccountModal(true)
+      dispatch(setOpenEmailSettings(false))
     }
   }, [openEmailSettings])
 

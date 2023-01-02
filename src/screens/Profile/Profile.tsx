@@ -14,7 +14,6 @@ import {
   ProfileInputContainer,
   ProfileCenteredText,
 } from './Profile.styled'
-import { TConversation } from '../../fetchers/conversations.types'
 
 import { TUser } from '../../fetchers/users.types'
 import { captureException } from '../../utils/sentry'
@@ -23,9 +22,10 @@ import { translate } from '../../i18n'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 
-const ProfileScreen = ({ navigation, route }: ProfileProps) => {
+const ProfileScreen = ({ navigation }: ProfileProps) => {
   const { user: authUser } = useSelector((state: RootState) => state.auth)
-  const conversation: TConversation = route.params.conversation
+  const { conversation } = useSelector((state: RootState) => state.matches)
+
   const conversationUserChat = conversation?.members?.find(
     (member) => member.user_id !== authUser?.id
   )

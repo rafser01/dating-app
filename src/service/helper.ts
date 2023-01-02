@@ -1,7 +1,7 @@
 import { getConversation, getConversations } from '../fetchers/conversations'
 import { navigationRef } from '../navigation/utils/Linking.navigation'
 import store from '../store'
-import { setConversations } from '../store/matches'
+import { setConversation, setConversations } from '../store/matches'
 import { captureException } from '../utils/sentry'
 import { sendbird } from '../../AppWrapper'
 
@@ -26,13 +26,8 @@ export const navigateToChatScreen = async (
     if (channelId) {
       const conversation = await getConversation(channelId)
       if (conversation) {
-        navigate('MESSAGES_NAVIGATOR' as never, { conversation } as never)
+        store?.dispatch(setConversation(conversation))
       }
-    } else {
-      navigate(
-        'PRIMARY_NAVIGATOR' as never,
-        { screen: 'MATCHES_NAVIGATOR' } as never
-      )
     }
   } catch (error) {
     captureException(error as Error, '', '')

@@ -18,6 +18,7 @@ import { getUserThunk } from '../../store/user'
 
 import { useTheme } from 'styled-components'
 import { translate } from '../../i18n'
+import { setConversation } from '../../store/matches'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { conversations, isConversationsLoading, loading } = useSelector(
@@ -31,9 +32,8 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   const theme = useTheme()
 
   const handleChatPress = (conversation: TConversation) => {
-    navigation.push('MESSAGES_NAVIGATOR', {
-      conversation,
-    })
+    dispatch(setConversation(conversation))
+    navigation.push('MESSAGES_NAVIGATOR')
   }
 
   if (!user) {

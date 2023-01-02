@@ -9,6 +9,8 @@ import MatchesScreen from '../screens/Matches'
 import TabHeader from './components/TabHeader'
 import { MessagesNavigator } from './Messages.navigator'
 import MessageHeader from './components/MessageHeader'
+import { useSelector } from 'react-redux'
+import { RootState } from '../store'
 
 export type MatchesParamList = {
   MATCHES_SCREEN: undefined
@@ -21,6 +23,9 @@ interface Props {
 }
 
 export function MatchesNavigator({ setShowTab }: Props) {
+  const { matchesNavigationDefaultRootName } = useSelector(
+    (state: RootState) => state.navigationStore
+  )
   const route = useRoute()
   const newRoute = getFocusedRouteNameFromRoute(route)
 
@@ -39,7 +44,7 @@ export function MatchesNavigator({ setShowTab }: Props) {
 
   return (
     <Stack.Navigator
-      initialRouteName="MATCHES_SCREEN"
+      initialRouteName={matchesNavigationDefaultRootName || 'MATCHES_SCREEN'}
       screenOptions={{
         headerMode: 'screen',
       }}>

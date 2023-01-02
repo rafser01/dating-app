@@ -4,14 +4,14 @@ import { useSendbirdContext } from '../../contexts/senbird'
 import MessageList from '../../components/MessageList'
 import { ChatContainer } from './Chat.styled'
 
-import { TConversation } from '../../fetchers/conversations.types'
 import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const ChatScreen = ({ route }: any) => {
+const ChatScreen = () => {
   const { user } = useSelector((state: RootState) => state.auth)
-  const { conversations } = useSelector((state: RootState) => state.matches)
-  const conversation: TConversation = route.params.conversation
+  const { conversations, conversation } = useSelector(
+    (state: RootState) => state.matches
+  )
   const { setUser, setConversations } = useSendbirdContext()
 
   useEffect(() => {
