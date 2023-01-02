@@ -28,6 +28,7 @@ import { registerFCMToken } from '../../utils/register-fcm-token'
 import { MESSAGE_QUERY_LIMIT } from '../../constants'
 import useNotificationBadge from '../../hooks/use-notification-badge'
 import { ampli } from '../../ampli'
+import { pushNotificationNewMessage } from '../../fetchers/users'
 
 const [useSendbirdContext, SendBirdContextProvider] =
   createGenericContext<SendBirdContextType>()
@@ -236,7 +237,8 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
               }
 
               if (user) await sendMessageAnalytics(user)
-
+              // TODO: once PUSH notification resolve on android, remove this
+              pushNotificationNewMessage({ user_id: user?.id })
               fetchMessagesByChannelUrl(channelUrl).then(
                 async (messagesForChannel) => {
                   const messsagesWithUserIds = messagesForChannel?.map(
