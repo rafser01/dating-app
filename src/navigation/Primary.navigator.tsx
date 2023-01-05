@@ -211,7 +211,7 @@ export const PrimaryNavigator = () => {
   }, [])
 
   const handleDeepLink = ({ url }: { url: string }) => {
-    handleDeepLinkAction({ initSendBird, path: url })
+    handleDeepLinkAction({ path: url })
   }
   useEffect(() => {
     if (currentRoute) {
@@ -345,7 +345,6 @@ export const PrimaryNavigator = () => {
     await crashlytics().setUserId(user?.id || '')
     await crashlytics().setAttribute('mobile', user?.mobile_number || '')
   }
-
   return (
     <Tab.Navigator
       initialRouteName={primaryNavigationDefaultRootName || 'HOME_NAVIGATOR'}

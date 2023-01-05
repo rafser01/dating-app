@@ -213,7 +213,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
         SENTRY_LOG.CONVERSATION_NOT_FOUND,
         ''
       )
-      Alert.alert('Conversation not found')
+      Alert.alert('Please try again')
       return
     }
 

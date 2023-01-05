@@ -21,6 +21,7 @@ import { SENTRY_LOG } from '../../constants/sentryLog'
 import { translate } from '../../i18n'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
+import { getUserProfile } from '../../fetchers/users'
 
 const ProfileScreen = ({ navigation }: ProfileProps) => {
   const { user: authUser } = useSelector((state: RootState) => state.auth)

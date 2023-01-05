@@ -86,7 +86,10 @@ const MatchSlice = createSlice({
         ]
         if (payload?.sort) {
           const updatedConversation = data.filter(
-            (item) => item['channel_url'] == payload?.url
+            (item) =>
+              typeof item == 'object' &&
+              item['channel_url'] &&
+              item['channel_url'] == payload?.url
           )[0]
           data = [
             updatedConversation,

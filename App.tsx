@@ -42,6 +42,9 @@ import { getUserInterestedThunk } from './src/store/likes'
 import { QUERY_USER_REMAINING_LIKES } from './src/constants/queries'
 import { NotificationType } from './src/types'
 
+import { captureException } from './src/utils/sentry'
+import { handleDeepLinkAction } from './src/service/DeepLink.service'
+
 setup()
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -92,6 +95,9 @@ const App = () => {
             case remoteMessage?.data?.type == NotificationType.MATCH:
               store?.dispatch(getConversationsThunk())
               break
+            case remoteMessage?.data?.type == NotificationType.NEW_MESSAGE:
+              store?.dispatch(getConversationsThunk())
+              break
             case remoteMessage?.data?.type ==
               NotificationType.REFERRAL_SUPER_LIKES:
               await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
@@ -102,6 +108,18 @@ const App = () => {
         await updateBadge(queryClient)
       }
     )
+
+    messaging()
+      .getInitialNotification()
+      .then(async (remoteMessage) => {
+        if (remoteMessage?.data?.link) {
+          handleDeepLinkAction({ path: remoteMessage?.data?.link })
+        }
+      })
+      .catch((error) => {
+        captureException(error as Error, '', '')
+      })
+
     // Register background handler
     messaging().setBackgroundMessageHandler(async (remoteMessage) => {
       showMessage(remoteMessage)

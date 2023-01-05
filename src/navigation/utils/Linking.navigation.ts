@@ -5,7 +5,6 @@ import {
 } from '@react-navigation/native'
 import { Linking } from 'react-native'
 import * as Notifications from 'expo-notifications'
-
 import {
   BRANCH_CUSTOM_DOMAIN_ROOT,
   BRANCH_SUBDOMAIN_ROOT,
@@ -13,7 +12,6 @@ import {
   DEEP_LINK_ROOT,
 } from '../constants'
 import { ActionType } from '../../service'
-import { handleDeepLinkAction } from '../../service/DeepLink.service'
 
 export const navigationRef = createNavigationContainerRef()
 
@@ -21,14 +19,12 @@ type Props = {
   setPendingNotification: (v: boolean) => void
   handleAction: (v: ActionType) => void
   setPendingDeeplinkAction: (v: boolean) => void
-  initSendBird: () => void
 }
 
 export const linkingConfig = ({
   setPendingNotification,
   handleAction,
   setPendingDeeplinkAction,
-  initSendBird,
 }: Props): LinkingOptions<ParamListBase> => {
   return {
     prefixes: [
@@ -49,7 +45,6 @@ export const linkingConfig = ({
       }
       const response = await Notifications.getLastNotificationResponseAsync()
       url = response?.notification?.request?.content?.data?.url as string
-
       return url
     },
     subscribe(listener) {
@@ -66,7 +61,6 @@ export const linkingConfig = ({
           } else {
             handleAction('notification')
           }
-          handleDeepLinkAction({ initSendBird, path: url })
           listener(url)
         })
 
