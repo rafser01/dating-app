@@ -122,7 +122,9 @@ const App = () => {
 
     // Register background handler
     messaging().setBackgroundMessageHandler(async (remoteMessage) => {
-      showMessage(remoteMessage)
+      if (Platform.OS == 'android' && remoteMessage?.data?.link) {
+        handleDeepLinkAction({ path: remoteMessage?.data?.link })
+      }
     })
 
     return unsubscribe
