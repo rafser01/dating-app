@@ -14,12 +14,14 @@ import {
   LoaderContainer,
 } from './ItsAMatch.styled'
 import { useSelector } from 'react-redux'
-import { RootState } from '../../store'
+import { AppDispatch, RootState } from '../../store'
 import Loader from '../../components/Loader'
 import { Alert } from 'react-native'
 import { translate } from '../../i18n'
 import { getImageUrl } from '../../utils/media'
 import { ampli } from '../../ampli'
+import { useDispatch } from 'react-redux'
+import { setConversation } from '../../store/matches'
 
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { conversationUser, channelUrl, from } = route.params
@@ -28,6 +30,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   const { isConversationsLoading } = useSelector(
     (state: RootState) => state.matches
   )
+  const dispatch = useDispatch<AppDispatch>()
   const {
     data: conversation,
     isLoading: isMatchedConversationLoading,
@@ -56,7 +59,8 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
       return
     }
     if (conversation) {
-      navigation.push('MESSAGES_NAVIGATOR', { conversation })
+      dispatch(setConversation(conversation))
+      navigation.push('MESSAGES_NAVIGATOR')
     } else {
       Alert.alert(
         translate('itsAMatch.conversationError'),

@@ -1,31 +1,28 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { NavigationContainer } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import * as Notifications from 'expo-notifications'
-import { useDispatch, useSelector } from 'react-redux'
-import { useQueryClient } from 'react-query'
+import { useSelector } from 'react-redux'
+
 import { StyleSheet } from 'react-native'
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
 import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
-import { AppDispatch, RootState } from '../store'
-import { getConversationsThunk } from '../store/matches'
+import { RootState } from '../store'
 import { useSendbirdContext } from '../contexts/senbird'
 import Splash from '../screens/Splash'
 import { theme } from '../theme'
 import { BACKGROUND_NOTIFICATION_TASK } from '../constants'
-import useNotificationBadge from '../hooks/use-notification-badge'
-import { ActionType, responseHandler } from '../service'
+import { ActionType } from '../service'
 import { sendbird } from '../../AppWrapper'
 import { linkingConfig, navigationRef } from './utils/Linking.navigation'
-import { NotificationResponse } from 'expo-notifications'
+
 import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useInitApp } from '../hooks/use-init-app/use-init-app'
 import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
 
 import { ReferNavigation } from './Refer.navigation'
-import { NotificationType } from '../types'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -42,14 +39,10 @@ type Props = {
 
 const RootStack = ({ isReady }: Props) => {
   const { user } = useAuthContext()
-  const { updateBadge } = useNotificationBadge()
-  const dispatch = useDispatch<AppDispatch>()
+
   const { user: reduxUser, token } = useSelector(
     (state: RootState) => state.auth
   )
-
-  const notificationListener = useRef<unknown>()
-  const queryClient = useQueryClient()
 
   const {
     setUser: setContextUser, // TODO: ALI-> If we move the user state to redux for good then we dont even need this.
@@ -59,27 +52,6 @@ const RootStack = ({ isReady }: Props) => {
     if (!user) return
     setContextUser(user)
   }, [user])
-
-  useEffect(() => {
-    const init = async () => {
-      notificationListener.current =
-        Notifications.addNotificationReceivedListener(async (response) => {
-          if (
-            response?.request?.trigger?.payload?.type &&
-            response?.request?.trigger?.payload?.type ==
-              NotificationType.NEW_MESSAGE
-          ) {
-            dispatch(getConversationsThunk())
-            await updateBadge(queryClient)
-          }
-        })
-    }
-
-    init()
-    return () => {
-      Notifications.removeNotificationSubscription(notificationListener.current)
-    }
-  }, [])
 
   /**
    * Register background task for PN
@@ -120,9 +92,8 @@ const RootStack = ({ isReady }: Props) => {
 }
 
 export const RootNavigator = () => {
-  const dispatch = useDispatch<AppDispatch>()
   const { conversations } = useSelector((state: RootState) => state.matches)
-  const { updateBadge } = useNotificationBadge()
+
   const [isReady, setReady] = useState<boolean>(false)
   const { initSendBird } = useSendbirdContext()
   const { isLowerThanMinimumVersion } = useInitApp()
@@ -130,7 +101,6 @@ export const RootNavigator = () => {
   const [hasPendingDeepLinkAction, setPendingDeeplinkAction] =
     useState<boolean>(false)
 
-  const queryClient = useQueryClient()
   const [hasPendingNotification, setPendingNotification] =
     useState<boolean>(false)
 
@@ -156,18 +126,8 @@ export const RootNavigator = () => {
   }, [isReady, hasPendingNotification])
 
   const handleAction = async (type: ActionType) => {
-    if (type == 'notification') {
-      const event =
-        (await Notifications.getLastNotificationResponseAsync()) as NotificationResponse
-      await responseHandler({
-        event,
-        dispatch,
-        initSendBird,
-        queryClient,
-        updateBadge,
-      })
-    } else if (type == 'deepLink') {
-      await handleDeepLinkAction({ initSendBird })
+    if (type == 'deepLink') {
+      await handleDeepLinkAction({})
     }
   }
 
@@ -178,7 +138,6 @@ export const RootNavigator = () => {
         setPendingNotification,
         handleAction,
         setPendingDeeplinkAction,
-        initSendBird,
       })}
       ref={navigationRef}>
       <RootStack isReady={isReady} />
