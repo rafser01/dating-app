@@ -212,7 +212,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         const conversation = store
           .getState()
           .matches.conversations?.data.filter(
-            (conversation) => conversation.channel_url == channelUrl
+            (conversation) => conversation?.channel_url == channelUrl
           )[0]
         store.dispatch(
           updateConversation({ ...conversation, unread_message_count: 0 })
