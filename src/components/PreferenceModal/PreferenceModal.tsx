@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Divider, Portal } from 'react-native-paper'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
-import { Alert, View, StyleSheet } from 'react-native'
+import { View, StyleSheet } from 'react-native'
 import Slider from '@react-native-community/slider'
 import { useTheme } from 'styled-components'
 import MultiSlider, { LabelProps } from '@ptomasroos/react-native-multi-slider'
@@ -139,52 +139,8 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
   const handleCloseModal = async () => {
     setModalChange(false)
     onRequestClose()
-    return
-    if (modalChange) {
-      modifyPreferenceConfirmation()
-    } else {
-      setModalChange(false)
-      onRequestClose()
-    }
   }
 
-  const modifyPreferenceConfirmation = () =>
-    Alert.alert(
-      translate('preferenceModal.confirmation'),
-      translate('preferenceModal.doYouWantToSave'),
-      [
-        {
-          text: 'Cancel',
-          onPress: () => {
-            setModalChange(false)
-            onRequestClose()
-            if (userPreference) {
-              const { max_age, max_distance, min_age } = userPreference
-              if (min_age && max_age) {
-                setMultiSliderValue([min_age, max_age])
-              }
-              if (max_distance) {
-                setDistance(max_distance)
-              }
-            }
-          },
-          style: 'cancel',
-        },
-        {
-          text: 'Continue',
-          onPress: async () => {
-            mutateUpdateUserPreference({
-              max_distance: distance,
-              min_age: multiSliderValue[0],
-              max_age: multiSliderValue[1],
-            })
-            setModalChange(false)
-            onRequestClose()
-          },
-        },
-      ],
-      { cancelable: false }
-    )
   useEffect(() => {
     if (modalChange) {
       mutateUpdateUserPreference({
