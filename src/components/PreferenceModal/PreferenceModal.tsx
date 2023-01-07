@@ -28,11 +28,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Margin from '../Margin'
 import { RootState } from '../../store'
 import { IS_IOS } from '../../constants/breakpoint'
-import { MAX_DISTANCE } from '../../constants'
+
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
-
-const MILES_INCREMENT = 10
+import { useDebounce } from 'use-debounce'
 
 const CustomLabelModal = ({
   oneMarkerLeftPosition,
@@ -58,19 +57,25 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
   const { top } = useSafeAreaInsets()
 
   const [modalChange, setModalChange] = useState<boolean>(false)
-  const [multiSliderValue, setMultiSliderValue] = useState<number[]>([24, 28])
+  const defaultAgeRange = [24, 28],
+    defaultDistancePointer = 0
+  const [multiSliderValue, setMultiSliderValue] =
+    useState<number[]>(defaultAgeRange)
   const minAge = 18
   const maxAge = 100
   const [distance, setDistance] = useState(100)
+  const [distancePointer, setDistancePointer] = useState(defaultDistancePointer)
   const [userPreference, setUserPreference] = useState<TUserPreference | null>(
     null
   )
+  const [distance_value] = useDebounce(distance, 500)
+  const [multipleSliderLazyValue] = useDebounce(multiSliderValue, 500)
   const { user } = useSelector((state: RootState) => state?.auth)
 
-  const { data: preference, refetch: refetchPreference } = useQuery<
-    TUserPreference,
-    Error
-  >(['UserPreference'], () => getUserPreference())
+  const { data: preference } = useQuery<TUserPreference, Error>(
+    ['UserPreference'],
+    () => getUserPreference()
+  )
   const [selectDistance, setSelectDistance] = useState<boolean>(
     userPreference?.see_people_slightly_further_away || false
   )
@@ -79,40 +84,34 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
     userPreference?.see_people_two_years_side || false
   )
 
-  const updatePreferences = () => {
-    refetchPreference().then((response) => {
-      setUserPreference(response.data as TUserPreference)
-    })
-  }
   useEffect(() => {
     if (preference) {
+      if (preference?.max_distance) {
+        const goal = preference?.max_distance
+        const closest = steps.reduce(function (prev, curr) {
+          return Math.abs(curr - goal) < Math.abs(prev - goal) ? curr : prev
+        })
+        setDistancePointer(steps.indexOf(closest))
+        setDistance(preference?.max_distance)
+      }
       setUserPreference(preference)
     }
   }, [preference])
 
-  const {
-    mutate: mutateUpdateUserPreference,
-    isLoading: isUpdateUserPreferenceLoading,
-  } = useMutation((body: TUserPreference) => updateUserPreference(body), {
-    onSuccess: () => {
-      queryClient.invalidateQueries(['UserPreference'])
-      queryClient.invalidateQueries(['UserRecommendations'])
-      ampli.widenPreferences({ location: user?.location })
-    },
-  })
-
-  useEffect(() => {
-    if (!isUpdateUserPreferenceLoading) {
-      updatePreferences()
+  const { mutate: mutateUpdateUserPreference } = useMutation(
+    (body: TUserPreference) => updateUserPreference(body),
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries(['UserRecommendations'])
+        ampli.widenPreferences({ location: user?.location })
+        setModalChange(false)
+      },
     }
-  }, [isUpdateUserPreferenceLoading])
+  )
 
   useEffect(() => {
     if (userPreference?.min_age && userPreference?.max_age) {
       setMultiSliderValue([userPreference?.min_age, userPreference?.max_age])
-    }
-    if (userPreference?.max_distance) {
-      setDistance(userPreference?.max_distance)
     }
     if (userPreference) {
       if (userPreference?.see_people_slightly_further_away) {
@@ -138,6 +137,9 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
     setMultiSliderValue(values)
 
   const handleCloseModal = async () => {
+    setModalChange(false)
+    onRequestClose()
+    return
     if (modalChange) {
       modifyPreferenceConfirmation()
     } else {
@@ -171,7 +173,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
         {
           text: 'Continue',
           onPress: async () => {
-            await mutateUpdateUserPreference({
+            mutateUpdateUserPreference({
               max_distance: distance,
               min_age: multiSliderValue[0],
               max_age: multiSliderValue[1],
@@ -183,6 +185,16 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
       ],
       { cancelable: false }
     )
+  useEffect(() => {
+    if (modalChange) {
+      mutateUpdateUserPreference({
+        max_distance: distance_value,
+        min_age: multipleSliderLazyValue[0],
+        max_age: multipleSliderLazyValue[1],
+      })
+    }
+  }, [distance_value, multipleSliderLazyValue[0], multipleSliderLazyValue[1]])
+  const steps = [25, 50, 75, 100, 150, 200, 250, 500, 750, 1000]
 
   return (
     <Portal>
@@ -270,12 +282,12 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
               thumbTintColor={theme.colors.primary}
               onValueChange={(value: number) => {
                 setModalChange(true)
-                setDistance(value)
+                setDistance(steps[value])
               }}
-              step={MILES_INCREMENT}
-              value={distance}
-              minimumValue={MILES_INCREMENT}
-              maximumValue={MAX_DISTANCE}
+              step={1}
+              value={distancePointer}
+              minimumValue={0}
+              maximumValue={steps.length - 1}
               minimumTrackTintColor={theme.colors.primary}
               maximumTrackTintColor={theme.colors.disabled}
               style={styles.sliderStyle}
