@@ -127,6 +127,14 @@ const LikesProfileScreen = ({
                 preference_distance: user.preferences?.max_distance,
                 sourceUserId: user?.mobile_number,
               })
+              const eventProperties = {
+                location: user.location || 'unknown',
+                mode: user.match_mode || 'unknown',
+                sourceUserId: authUser?.mobile_number,
+                targetUserId: user?.mobile_number,
+              }
+              ampli.initiateNewConversation(eventProperties)
+              ampli.sendMessage(eventProperties)
             }
 
             await animate()
