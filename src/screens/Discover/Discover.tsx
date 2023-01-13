@@ -892,7 +892,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             {recommendedUser.interested && (
               <RoundButton
                 image={
-                  recommendedUser.super_like
+                  recommendedUser?.super_like
                     ? MessageIconSuperLike
                     : MessageIconRegular
                 }
