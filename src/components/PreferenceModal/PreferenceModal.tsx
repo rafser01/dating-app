@@ -111,9 +111,6 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
       })
     }
   }, [distance_value, multipleSliderLazyValue[0], multipleSliderLazyValue[1]])
-  useEffect(() => {
-    dispatch(getUserPreferenceThunk())
-  }, [])
 
   return (
     <Portal>
