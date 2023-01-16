@@ -44,6 +44,8 @@ import { NotificationType } from './src/types'
 
 import { captureException } from './src/utils/sentry'
 import { handleDeepLinkAction } from './src/service/DeepLink.service'
+import { ampli } from './src/ampli'
+import Config from 'react-native-config'
 
 setup()
 export type RootParamList = {
@@ -90,16 +92,22 @@ const App = () => {
           showMessage(remoteMessage)
           switch (true) {
             case remoteMessage?.data?.type == NotificationType.LIKE:
+              ampli.clickReceiveLikePushNotification({ platform: Platform.OS })
               store?.dispatch(getUserInterestedThunk())
               break
             case remoteMessage?.data?.type == NotificationType.MATCH:
+              ampli.clickMatchPushNotification({ platform: Platform.OS })
               store?.dispatch(getConversationsThunk())
               break
             case remoteMessage?.data?.type == NotificationType.NEW_MESSAGE:
+              ampli.clickReceiveMessagePushNotification({
+                platform: Platform.OS,
+              })
               store?.dispatch(getConversationsThunk())
               break
             case remoteMessage?.data?.type ==
               NotificationType.REFERRAL_SUPER_LIKES:
+              ampli.clickReceiveReferralSuperLike({ platform: Platform.OS })
               await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
               break
           }
@@ -113,6 +121,12 @@ const App = () => {
       .getInitialNotification()
       .then(async (remoteMessage) => {
         if (remoteMessage?.data?.link) {
+          if (!ampli.isLoaded) {
+            await ampli.load({
+              client: { apiKey: Config.AMPLITUDE_API_KEY },
+            })
+          }
+
           handleDeepLinkAction({ path: remoteMessage?.data?.link })
         }
       })

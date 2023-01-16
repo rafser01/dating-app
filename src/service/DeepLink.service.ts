@@ -1,4 +1,4 @@
-import { Linking } from 'react-native'
+import { Linking, Platform } from 'react-native'
 import { navigateToChatScreen } from './helper'
 import store from '../store'
 import {
@@ -10,6 +10,7 @@ import {
   MATCHES_NAVIGATOR,
   USER_NAVIGATOR,
 } from '../navigation/constants/navigation.constant'
+import { ampli } from '../ampli'
 
 export type TDeelLinkHandler = {
   path?: string
@@ -21,6 +22,7 @@ export const handleDeepLinkAction = async ({ path }: TDeelLinkHandler) => {
   }
   // matches/:matchId
   if (url && url.includes('matches')) {
+    ampli.clickMatchPushNotification({ platform: Platform.OS })
     const splittedUrl = url.split('/')
     if (
       splittedUrl.length > 1 &&
@@ -45,6 +47,7 @@ export const handleLikesUnsubscribeDeepLink = (url: string) => {
 
   // open/likes
   if (url?.includes('/open/likes')) {
+    ampli.clickReceiveLikePushNotification({ platform: Platform.OS })
     store.dispatch(updatePrimaryNavigationDefaultRoot(LIKES_NAVIGATOR))
   }
 }
