@@ -17,6 +17,8 @@ import * as TaskManager from 'expo-task-manager'
 import messaging, {
   FirebaseMessagingTypes,
 } from '@react-native-firebase/messaging'
+import Config from 'react-native-config'
+
 import {
   canExit,
   setRootNavigation,
@@ -45,7 +47,6 @@ import { NotificationType } from './src/types'
 import { captureException } from './src/utils/sentry'
 import { handleDeepLinkAction } from './src/service/DeepLink.service'
 import { ampli } from './src/ampli'
-import Config from 'react-native-config'
 
 setup()
 export type RootParamList = {
