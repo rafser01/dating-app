@@ -7,7 +7,7 @@
  * To update run 'ampli pull react-native'
  *
  * Required dependencies: @amplitude/analytics-react-native@^0.4.0 @react-native-async-storage/async-storage@^1.17.9
- * Tracking Plan Version: 25
+ * Tracking Plan Version: 29
  * Build: 1.0.0
  * Runtime: react-native:typescript-ampli-v2
  *
@@ -36,10 +36,10 @@ export const ApiKey: Record<Environment, string> = {
  */
 export const DefaultConfiguration: ReactNativeOptions = {
   plan: {
-    version: '25',
+    version: '29',
     branch: 'main',
     source: 'react-native',
-    versionId: 'b541c674-9c79-4d62-85be-0d1b0c9ad231',
+    versionId: '2eeab682-9447-4828-93f9-06db98a629be',
   },
   ...{
     ingestionMetadata: {
@@ -509,6 +509,22 @@ export interface ClickEnableMyLocationProperties {
   location?: any
 }
 
+export interface ClickMatchPushNotificationProperties {
+  platform: string
+}
+
+export interface ClickReceiveLikePushNotificationProperties {
+  platform: string
+}
+
+export interface ClickReceiveMessagePushNotificationProperties {
+  platform: string
+}
+
+export interface ClickReceiveReferralSuperLikeProperties {
+  platform: string
+}
+
 export interface ConversationProperties {
   location?: any
   mode?: any
@@ -809,8 +825,46 @@ export class ClickKeepMatching implements BaseEvent {
   event_type = 'Click Keep Matching'
 }
 
+export class ClickMatchPushNotification implements BaseEvent {
+  event_type = 'Click Match Push Notification'
+
+  constructor(public event_properties: ClickMatchPushNotificationProperties) {
+    this.event_properties = event_properties
+  }
+}
+
 export class ClickNotNow implements BaseEvent {
   event_type = 'Click Not Now'
+}
+
+export class ClickReceiveLikePushNotification implements BaseEvent {
+  event_type = 'Click Receive Like Push Notification'
+
+  constructor(
+    public event_properties: ClickReceiveLikePushNotificationProperties
+  ) {
+    this.event_properties = event_properties
+  }
+}
+
+export class ClickReceiveMessagePushNotification implements BaseEvent {
+  event_type = 'Click Receive Message Push Notification'
+
+  constructor(
+    public event_properties: ClickReceiveMessagePushNotificationProperties
+  ) {
+    this.event_properties = event_properties
+  }
+}
+
+export class ClickReceiveReferralSuperLike implements BaseEvent {
+  event_type = 'Click Receive Referral Super Like'
+
+  constructor(
+    public event_properties: ClickReceiveReferralSuperLikeProperties
+  ) {
+    this.event_properties = event_properties
+  }
 }
 
 export class ClickSendLike implements BaseEvent {
@@ -1365,6 +1419,23 @@ export class Ampli {
   }
 
   /**
+   * Click Match Push Notification
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Match%20Push%20Notification)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param properties The event's properties (e.g. platform)
+   * @param options Amplitude event options.
+   */
+  clickMatchPushNotification(
+    properties: ClickMatchPushNotificationProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickMatchPushNotification(properties), options);
+  }
+
+  /**
    * Click Not Now
    *
    * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Not%20Now)
@@ -1377,6 +1448,57 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new ClickNotNow(), options);
+  }
+
+  /**
+   * Click Receive Like Push Notification
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Receive%20Like%20Push%20Notification)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param properties The event's properties (e.g. platform)
+   * @param options Amplitude event options.
+   */
+  clickReceiveLikePushNotification(
+    properties: ClickReceiveLikePushNotificationProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickReceiveLikePushNotification(properties), options);
+  }
+
+  /**
+   * Click Receive Message Push Notification
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Receive%20Message%20Push%20Notification)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param properties The event's properties (e.g. platform)
+   * @param options Amplitude event options.
+   */
+  clickReceiveMessagePushNotification(
+    properties: ClickReceiveMessagePushNotificationProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickReceiveMessagePushNotification(properties), options);
+  }
+
+  /**
+   * Click Receive Referral Super Like
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Receive%20Referral%20Super%20Like)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param properties The event's properties (e.g. platform)
+   * @param options Amplitude event options.
+   */
+  clickReceiveReferralSuperLike(
+    properties: ClickReceiveReferralSuperLikeProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickReceiveReferralSuperLike(properties), options);
   }
 
   /**

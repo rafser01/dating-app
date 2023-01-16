@@ -345,7 +345,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
     if (response.matched_user) {
       ampli.match(eventParams)
-
+      const eventProperties = {
+        location: recommendedUser.location || 'unknown',
+        mode: recommendedUser.match_mode || 'unknown',
+        sourceUserId: user.mobile_number,
+        targetUserId: recommendedUser?.mobile_number,
+      }
+      ampli.initiateNewConversation(eventProperties)
+      ampli.sendMessage(eventProperties)
       AppEventsLogger.logEvent(AMPLITUDE_MATCH, eventParams)
     }
   }
@@ -892,7 +899,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             {recommendedUser.interested && (
               <RoundButton
                 image={
-                  recommendedUser.super_like
+                  recommendedUser?.super_like
                     ? MessageIconSuperLike
                     : MessageIconRegular
                 }

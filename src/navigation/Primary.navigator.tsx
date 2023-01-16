@@ -29,6 +29,7 @@ import {
 } from '../store/matches'
 import store, {
   AppDispatch,
+  getUserPreferenceThunk,
   getUserThunk,
   RootState,
   updateReferAward,
@@ -208,6 +209,7 @@ export const PrimaryNavigator = () => {
       dispatch(updateReferAward('reset'))
     }
     dispatch(getUserThunk())
+    dispatch(getUserPreferenceThunk())
   }, [])
 
   const handleDeepLink = ({ url }: { url: string }) => {

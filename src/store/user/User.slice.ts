@@ -1,10 +1,12 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../index'
-import { getMe } from '../../fetchers/users'
-import { TUser } from '../../fetchers/users.types'
+import { getMe, getUserPreference } from '../../fetchers/users'
+import { TUser, TUserPreference } from '../../fetchers/users.types'
 import { KEY_NUMBER_OF_LIKES } from '../../screens/Discover/components/DiscoverySurveyModal/Survey.constant'
 import { storage } from '../../utils/storage'
 import { referrer_msg } from '../../fetchers/auth.types'
+import { STEPS } from '../../constants/staticValue'
+import { getClosest } from '../../utils/distance'
 
 const initialState = {
   user: {} as TUser | null,
@@ -20,6 +22,9 @@ const initialState = {
   isAwardedAsReferee: false,
   isAwardedAsReferrer: false,
   isAwardFailed: false,
+  defaultAgeRange: [24, 28],
+  defaultDistancePointer: 0,
+  preference: null as TUserPreference | null,
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -39,6 +44,12 @@ export const setNumberOfLikesSentIncrementThunk = createAsyncThunk(
       likes.toString()
     )
     return likes
+  }
+)
+export const getUserPreferenceThunk = createAsyncThunk(
+  `user/UserPreference`,
+  async () => {
+    return await getUserPreference()
   }
 )
 
@@ -134,6 +145,18 @@ const UserSlice = createSlice({
         setNumberOfLikesSentIncrementThunk.fulfilled,
         (state, { payload }: PayloadAction<number>) => {
           state.numberOfLikesSent = payload
+        }
+      ),
+      builder.addCase(
+        getUserPreferenceThunk.fulfilled,
+        (state, { payload }: PayloadAction<TUserPreference>) => {
+          state.preference = payload
+          if (payload && payload.max_distance) {
+            state.defaultDistancePointer = STEPS.indexOf(
+              getClosest({ max_distance: payload.max_distance })
+            )
+            state.defaultAgeRange = [payload?.min_age, payload?.max_age]
+          }
         }
       )
   },
