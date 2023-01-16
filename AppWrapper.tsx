@@ -47,9 +47,11 @@ const AppWrapper = ({ children }: Props) => {
       if (!Config.AMPLITUDE_API_KEY) {
         return
       }
-      await ampli.load({
-        client: { apiKey: Config.AMPLITUDE_API_KEY },
-      })
+      if (!ampli.isLoaded) {
+        await ampli.load({
+          client: { apiKey: Config.AMPLITUDE_API_KEY },
+        })
+      }
     }
     init()
   }, [])
