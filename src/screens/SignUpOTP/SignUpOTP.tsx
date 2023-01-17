@@ -86,6 +86,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         onSuccess: async (response: TRegisterUserOrLoginResponse) => {
           if (referrer) {
             await storage.setString(REFERRAL_LINK_CONSUMED, CONSUMED)
+            await storage.remove(REFERRAL_LINK)
             if (
               response?.referrer_msg == 'No referrer found' ||
               response?.referrer_msg == 'Not valid'
@@ -174,7 +175,11 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             )
           }
         },
-        onError: () => {
+        onError: async () => {
+          if (referrer) {
+            await storage.setString(REFERRAL_LINK_CONSUMED, CONSUMED)
+            await storage.remove(REFERRAL_LINK)
+          }
           messageHandler.danger('Invalid OTP', false)
         },
       }

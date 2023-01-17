@@ -72,7 +72,7 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
           comment={
             friend?.comment
               ? friend.comment
-              : friend.super_like
+              : friend?.super_like
               ? translate('likesDecision.sent_You_A_superlike')
               : translate('likesDecision.liked_your_photo')
           }
