@@ -12,10 +12,6 @@ import { captureException } from './src/utils/sentry'
 import { initializeSendbird } from './src/utils/initSendBird'
 import { getInitialAttributeFromBranch } from './src/utils/branch-sdk'
 import { ampli } from './src/ampli'
-import { useDispatch } from 'react-redux'
-import { AppDispatch } from './src/store'
-import { updatePrimaryNavigationDefaultRoot } from './src/store/navigation'
-import { LIKES_NAVIGATOR } from './src/navigation/constants/navigation.constant'
 import { handleDeepLinkAction } from './src/service/DeepLink.service'
 
 type Props = {
@@ -27,7 +23,6 @@ const AppWrapper = ({ children }: Props) => {
   const { top } = useSafeAreaInsets()
 
   const [appIsReady, setAppIsReady] = useState<boolean>(false)
-  const dispatch = useDispatch<AppDispatch>()
   const [fontsLoaded] = useFonts({
     'Aclonica-Regular': require('./src/assets/fonts/Aclonica-Regular.ttf'),
     'Alata-Regular': require('./src/assets/fonts/Alata-Regular.ttf'),
@@ -42,12 +37,7 @@ const AppWrapper = ({ children }: Props) => {
     const init = async () => {
       branch.subscribe(async ({ error, uri }) => {
         if (uri) {
-          alert(uri)
           handleDeepLinkAction({ path: uri })
-        }
-        if (uri?.includes('open/likes')) {
-          dispatch(updatePrimaryNavigationDefaultRoot(LIKES_NAVIGATOR))
-          // store.dispatch(updatePrimaryNavigationDefaultRoot(LIKES_NAVIGATOR))
         }
         await getInitialAttributeFromBranch()
         if (error) {
