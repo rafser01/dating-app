@@ -12,6 +12,7 @@ import { captureException } from './src/utils/sentry'
 import { initializeSendbird } from './src/utils/initSendBird'
 import { getInitialAttributeFromBranch } from './src/utils/branch-sdk'
 import { ampli } from './src/ampli'
+import { handleDeepLinkAction } from './src/service/DeepLink.service'
 
 type Props = {
   children: ReactNode
@@ -34,7 +35,10 @@ const AppWrapper = ({ children }: Props) => {
   useEffect(() => {
     /** Initialize branch */
     const init = async () => {
-      branch.subscribe(async ({ error }) => {
+      branch.subscribe(async ({ error, uri }) => {
+        if (uri) {
+          handleDeepLinkAction({ path: uri })
+        }
         await getInitialAttributeFromBranch()
         if (error) {
           captureException(new Error(error), '', '')
