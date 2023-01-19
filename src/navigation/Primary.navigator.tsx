@@ -204,13 +204,16 @@ export const PrimaryNavigator = () => {
     if (!deeplinkEvent) {
       deeplinkEvent = Linking.addEventListener('url', handleDeepLink)
     }
+
+    dispatch(getUserThunk())
+    dispatch(getUserPreferenceThunk())
+  }, [])
+  useEffect(() => {
     if (isAwardFailed) {
       navigation.navigate('REFER', { screen: 'NotQualifyForRefer' })
       dispatch(updateReferAward('reset'))
     }
-    dispatch(getUserThunk())
-    dispatch(getUserPreferenceThunk())
-  }, [])
+  }, [isAwardFailed])
 
   const handleDeepLink = ({ url }: { url: string }) => {
     handleDeepLinkAction({ path: url })

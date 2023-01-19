@@ -9,6 +9,7 @@ import { setLoggedIn, setUser } from '../../store/user'
 import { useIsFocused } from '@react-navigation/native'
 import { GatherAnimationLogo } from './GatherAnimationLogo'
 import useNotificationBadge from '../../hooks/use-notification-badge'
+import { getInitialAttributeFromBranch } from '../../utils/branch-sdk'
 
 export const Splash = () => {
   const isFocused = useIsFocused()
@@ -36,7 +37,9 @@ export const Splash = () => {
       updateBadge(null)
     }
   }, [error])
-
+  useEffect(() => {
+    getInitialAttributeFromBranch()
+  }, [])
   return (
     <MainContainer>
       <GatherAnimationLogo />
