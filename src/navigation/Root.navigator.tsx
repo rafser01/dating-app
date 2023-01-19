@@ -12,9 +12,8 @@ import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { RootState } from '../store'
 import { useSendbirdContext } from '../contexts/senbird'
 import Splash from '../screens/Splash'
-import { theme } from '../theme'
+import { palette } from '../theme'
 import { BACKGROUND_NOTIFICATION_TASK } from '../constants'
-import { ActionType } from '../service'
 import { sendbird } from '../../AppWrapper'
 import { linkingConfig, navigationRef } from './utils/Linking.navigation'
 
@@ -40,7 +39,7 @@ type Props = {
 const RootStack = ({ isReady }: Props) => {
   const { user } = useAuthContext()
 
-  const { user: reduxUser, token } = useSelector(
+  const { user: authUser, token } = useSelector(
     (state: RootState) => state.auth
   )
 
@@ -63,7 +62,7 @@ const RootStack = ({ isReady }: Props) => {
   // 1.Check if access token exists
   // 2. Check if user object exists , if it does then check profile_completed and determine based on that logged in or not
   // 3. Base the whole logic on user ,user profile_completed and access token
-  const shouldUserLogin = token && reduxUser && reduxUser?.profile_completed
+  const shouldUserLogin = token && authUser && authUser?.profile_completed
 
   return (
     <Stack.Navigator
@@ -93,11 +92,10 @@ const RootStack = ({ isReady }: Props) => {
 
 export const RootNavigator = () => {
   const { conversations } = useSelector((state: RootState) => state.matches)
-
+  const { user } = useSelector((state: RootState) => state.auth)
   const [isReady, setReady] = useState<boolean>(false)
   const { initSendBird } = useSendbirdContext()
   const { isLowerThanMinimumVersion } = useInitApp()
-
   const [hasPendingDeepLinkAction, setPendingDeeplinkAction] =
     useState<boolean>(false)
 
@@ -125,7 +123,7 @@ export const RootNavigator = () => {
     }
   }, [isReady, hasPendingNotification])
 
-  const handleAction = async (type: ActionType) => {
+  const handleAction = async (type: 'deepLink' | 'notification') => {
     if (type == 'deepLink') {
       await handleDeepLinkAction({})
     }
@@ -133,7 +131,15 @@ export const RootNavigator = () => {
 
   return (
     <NavigationContainer
-      onReady={() => setReady(true)}
+      onReady={() => {
+        if (user) {
+          setReady(true)
+        }
+        // TODO: Due to branch referral link delay appear, set 5 seconds static delay
+        setTimeout(() => {
+          setReady(true)
+        }, 5000)
+      }}
       linking={linkingConfig({
         setPendingNotification,
         handleAction,
@@ -150,6 +156,6 @@ RootNavigator.displayName = 'RootNavigator'
 
 const styles = StyleSheet.create({
   cardStyle: {
-    backgroundColor: theme.colors.white,
+    backgroundColor: palette.primary,
   },
 })
