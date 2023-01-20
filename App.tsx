@@ -43,10 +43,11 @@ import { showMessage } from './src/utils/register-fcm-token'
 import { getUserInterestedThunk } from './src/store/likes'
 import { QUERY_USER_REMAINING_LIKES } from './src/constants/queries'
 import { NotificationType } from './src/types'
-
+import { navigationRef } from './src/navigation/utils/Linking.navigation'
 import { captureException } from './src/utils/sentry'
 import { handleDeepLinkAction } from './src/service/DeepLink.service'
 import { ampli } from './src/ampli'
+import { LIKES_NAVIGATOR } from './src/navigation/constants/navigation.constant'
 
 setup()
 export type RootParamList = {
@@ -55,16 +56,17 @@ export type RootParamList = {
 }
 
 const App = () => {
-  const navigationRef = useRef<NavigationContainerRef<RootParamList>>(null)
+  const navigationReference =
+    useRef<NavigationContainerRef<RootParamList>>(null)
   const { updateBadge } = useNotificationBadge()
   const appState = useRef(AppState.currentState)
   const [appStateVisible, setAppStateVisible] = useState(appState.current)
   setRootNavigation(
-    navigationRef as RefObject<NavigationContainerRef<RootParamList>>
+    navigationReference as RefObject<NavigationContainerRef<RootParamList>>
   )
 
   useBackButtonHandler(
-    navigationRef as RefObject<NavigationContainerRef<RootParamList>>,
+    navigationReference as RefObject<NavigationContainerRef<RootParamList>>,
     canExit
   )
 
@@ -138,6 +140,24 @@ const App = () => {
     // Register background handler
     messaging().setBackgroundMessageHandler(async (remoteMessage) => {
       if (Platform.OS == 'android' && remoteMessage?.data?.link) {
+        handleDeepLinkAction({ path: remoteMessage?.data?.link })
+      }
+    })
+
+    messaging().onNotificationOpenedApp(async (remoteMessage) => {
+      if (!ampli.isLoaded) {
+        await ampli.load({
+          client: { apiKey: Config.AMPLITUDE_API_KEY },
+        })
+      }
+      if (
+        remoteMessage?.data?.link &&
+        remoteMessage?.data?.link.includes('open/likes')
+      ) {
+        navigationRef?.current?.navigate(LIKES_NAVIGATOR)
+        return
+      }
+      if (remoteMessage?.data?.link) {
         handleDeepLinkAction({ path: remoteMessage?.data?.link })
       }
     })
