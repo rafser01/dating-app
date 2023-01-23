@@ -29,6 +29,7 @@
     "start:staging": "echo '.env.staging' > /tmp/envfile && yarn start"
   },
   "dependencies": {
+    "@alessiocancian/react-native-actionsheet": "^3.2.0",
     "@amplitude/analytics-react-native": "^0.7.0",
     "@expo/react-native-action-sheet": "^3.13.0",
     "@hookform/resolvers": "^2.8.8",
@@ -37,7 +38,7 @@
     "@ptomasroos/react-native-multi-slider": "^2.2.2",
     "@react-native-async-storage/async-storage": "~1.17.3",
     "@react-native-clipboard/clipboard": "^1.11.1",
-    "@react-native-community/blur": "^3.6.0",
+    "@react-native-community/blur": "4.3.0",
     "@react-native-community/datetimepicker": "6.1.2",
     "@react-native-community/masked-view": "^0.1.11",
     "@react-native-community/netinfo": "^9.3.0",
@@ -106,7 +107,7 @@
     "react-native-fast-image": "^8.5.11",
     "react-native-fbsdk-next": "^10.0.0",
     "react-native-flash-message": "^0.2.1",
-    "react-native-gesture-handler": "~2.2.1",
+    "react-native-gesture-handler": "^2.9.0",
     "react-native-gifted-chat": "^1.0.4",
     "react-native-iap": "^8.0.10",
     "react-native-image-crop-picker": "^0.38.0",

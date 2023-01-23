@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { Alert } from 'react-native'
-import ActionSheet from 'react-native-actionsheet'
+import ActionSheet from '@alessiocancian/react-native-actionsheet'
 import { useNavigation } from '@react-navigation/native'
 
 import { getReportReasons, reportOrUnmatchUser } from '../../../fetchers/grades'
@@ -19,7 +19,6 @@ import {
 } from './MessageHeader.styled'
 import BackIcon from '../../../assets/icons/back.png'
 import DotIcon from '../../../assets/icons/elipses.png'
-import { TConversation } from '../../../fetchers/conversations.types'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, RootState } from '../../../store'
 import { removeConversation } from '../../../store/matches'
@@ -30,12 +29,9 @@ import { OtherOptionModal } from './components/OtherOptionModal'
 
 export interface MessageHeaderProps {
   onBack: () => void
-  params: {
-    conversation: TConversation
-  }
 }
 
-const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
+const MessageHeader = ({ onBack }: MessageHeaderProps) => {
   const navigation = useNavigation()
   const dispatch = useDispatch<AppDispatch>()
 
@@ -125,10 +121,9 @@ const MessageHeader = ({ onBack, params }: MessageHeaderProps) => {
 
   const { user: authUser } = useSelector((state: RootState) => state.auth)
   const { conversation } = useSelector((state: RootState) => state.matches)
-  const conversationUserChat = params?.conversation?.members?.find(
+  const conversationUserChat = conversation?.members?.find(
     (member) => member.user_id !== authUser?.id
   )
-
   const handleBack = async () => {
     onBack()
   }

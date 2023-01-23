@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { Pressable } from 'react-native'
-import ActionSheet from 'react-native-actionsheet'
+import ActionSheet from '@alessiocancian/react-native-actionsheet'
 
 import {
   ProfileAnswersRow,
