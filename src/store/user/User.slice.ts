@@ -25,6 +25,7 @@ const initialState = {
   defaultAgeRange: [24, 28],
   defaultDistancePointer: 0,
   preference: null as TUserPreference | null,
+  users: {} as { [key: string]: TUser },
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -121,6 +122,9 @@ const UserSlice = createSlice({
           state.isAwardedAsReferrer = false
       }
     },
+    setUsers: (state, { payload }: PayloadAction<TUser>) => {
+      state.users = { ...state.users, [payload.id]: payload }
+    },
   },
   name: 'authSlice',
   extraReducers: (builder) => {
@@ -172,5 +176,6 @@ export const {
   onLogout,
   updateRefreshNotificationVisibility,
   updateReferAward,
+  setUsers,
 } = UserSlice.actions
 export default UserSlice.reducer
