@@ -14,7 +14,7 @@ import {
 
 import { Text } from '../../components'
 import { TUserImage } from '../../fetchers/user_images.types'
-import { ActionSheetCustom } from 'react-native-actionsheet'
+import { ActionSheetCustom } from '@alessiocancian/react-native-actionsheet'
 import {
   customActionSheetStyles,
   OptionLabelText,

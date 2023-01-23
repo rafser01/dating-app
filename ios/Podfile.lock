@@ -375,8 +375,8 @@ PODS:
   - React-jsinspector (0.68.5)
   - React-logger (0.68.5):
     - glog
-  - react-native-blur (0.8.0):
-    - React
+  - react-native-blur (4.3.0):
+    - React-Core
   - react-native-branch (5.5.0):
     - Branch (= 1.43.1)
     - React-Core
@@ -511,7 +511,7 @@ PODS:
     - FirebaseCoreExtension (= 9.6.0)
     - React-Core
     - RNFBApp
-  - RNGestureHandler (2.2.1):
+  - RNGestureHandler (2.9.0):
     - React-Core
   - RNIap (8.0.10):
     - React-Core
@@ -949,7 +949,7 @@ SPEC CHECKSUMS:
   React-jsiexecutor: 45c0496ca8cef6b02d9fa0274c25cf458fe91a56
   React-jsinspector: eb202e43b3879aba9a14f3f65788aec85d4e1ea9
   React-logger: 98f663b292a60967ebbc6d803ae96c1381183b6d
-  react-native-blur: cad4d93b364f91e7b7931b3fa935455487e5c33c
+  react-native-blur: 50c9feabacbc5f49b61337ebc32192c6be7ec3c3
   react-native-branch: a655936d3cb08e238ace630f7067a3a7058c06a5
   react-native-config: 7cd105e71d903104e8919261480858940a6b9c0e
   react-native-fbsdk-next: d6e1c6ad1693c891add104ab529d96906784ba9c
@@ -982,7 +982,7 @@ SPEC CHECKSUMS:
   RNFBApp: 75adb6116fa1504b370c2dcadfdafe0362c78664
   RNFBCrashlytics: c3c2e0f279b407b1bd32fbfbc94c5fc6992f1418
   RNFBMessaging: 303404c507295755d6f7432d9dccc999e84b8073
-  RNGestureHandler: 1dc1ea9d4b64f999042afafbaccf5b143f0b2fa2
+  RNGestureHandler: 071d7a9ad81e8b83fe7663b303d132406a7d8f39
   RNIap: be86c840f0d2c668fc97c2e85fb310e807b13049
   RNImageCropPicker: ffbba608264885c241cbf3a8f78eb7aeeb978241
   RNNotifee: 5155e0a5e0a97d0c839030d8192783cd63053999
