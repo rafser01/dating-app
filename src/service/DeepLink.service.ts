@@ -11,6 +11,7 @@ import {
   USER_NAVIGATOR,
 } from '../navigation/constants/navigation.constant'
 import { ampli } from '../ampli'
+import { navigationRef } from '../navigation/utils/Linking.navigation'
 
 export type TDeelLinkHandler = {
   path?: string
@@ -41,13 +42,22 @@ export const handleDeepLinkAction = async ({ path }: TDeelLinkHandler) => {
 export const handleLikesUnsubscribeDeepLink = (url: string) => {
   // email/unsubscribe
   if (url?.includes('/email/unsubscribe')) {
-    store?.dispatch(updatePrimaryNavigationDefaultRoot(USER_NAVIGATOR))
+    if (Platform.OS == 'ios') {
+      store?.dispatch(updatePrimaryNavigationDefaultRoot(USER_NAVIGATOR))
+    }
     store?.dispatch(setOpenEmailSettings(true))
+    if (Platform.OS == 'android') {
+      navigationRef?.current?.navigate(USER_NAVIGATOR as never)
+    }
   }
 
   // open/likes
   if (url?.includes('/open/likes')) {
     ampli.clickReceiveLikePushNotification({ platform: Platform.OS })
+    if (Platform.OS == 'android') {
+      navigationRef?.current?.navigate(LIKES_NAVIGATOR as never)
+      return
+    }
     store.dispatch(updatePrimaryNavigationDefaultRoot(LIKES_NAVIGATOR))
   }
 }
