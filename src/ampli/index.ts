@@ -7,7 +7,7 @@
  * To update run 'ampli pull react-native'
  *
  * Required dependencies: @amplitude/analytics-react-native@^0.4.0 @react-native-async-storage/async-storage@^1.17.9
- * Tracking Plan Version: 29
+ * Tracking Plan Version: 30
  * Build: 1.0.0
  * Runtime: react-native:typescript-ampli-v2
  *
@@ -36,10 +36,10 @@ export const ApiKey: Record<Environment, string> = {
  */
 export const DefaultConfiguration: ReactNativeOptions = {
   plan: {
-    version: '29',
+    version: '30',
     branch: 'main',
     source: 'react-native',
-    versionId: '2eeab682-9447-4828-93f9-06db98a629be',
+    versionId: '43cb4953-5252-43b0-a74a-1bd9a72ca673',
   },
   ...{
     ingestionMetadata: {
@@ -741,6 +741,11 @@ export interface WidenPreferencesProperties {
   location?: any
 }
 
+export interface YouAreOutOfUsersProperties {
+  metro: string
+  state: string
+}
+
 export class Identify implements BaseEvent {
   event_type = 'Identify'
 
@@ -1089,6 +1094,14 @@ export class WidenPreferences implements BaseEvent {
   event_type = 'Widen Preferences'
 
   constructor(public event_properties?: WidenPreferencesProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class YouAreOutOfUsers implements BaseEvent {
+  event_type = 'You Are Out Of Users'
+
+  constructor(public event_properties: YouAreOutOfUsersProperties) {
     this.event_properties = event_properties
   }
 }
@@ -2053,6 +2066,23 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new WidenPreferences(properties), options);
+  }
+
+  /**
+   * You Are Out Of Users
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/You%20Are%20Out%20Of%20Users)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param properties The event's properties (e.g. metro)
+   * @param options Amplitude event options.
+   */
+  youAreOutOfUsers(
+    properties: YouAreOutOfUsersProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new YouAreOutOfUsers(properties), options);
   }
 }
 

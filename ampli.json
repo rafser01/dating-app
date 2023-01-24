@@ -8,7 +8,7 @@
   "Language": "TypeScript",
   "SDK": "@amplitude/analytics-react-native@^1.0",
   "Branch": "main",
-  "Version": "29.0.0",
-  "VersionId": "2eeab682-9447-4828-93f9-06db98a629be",
+  "Version": "30.0.0",
+  "VersionId": "43cb4953-5252-43b0-a74a-1bd9a72ca673",
   "Path": "./src/ampli"
 }
