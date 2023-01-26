@@ -46,7 +46,7 @@ const WelcomeScreen = () => {
   )
 
   const handleLogin = async () => {
-    await mutateValidateUserProfile()
+    mutateValidateUserProfile()
   }
 
   return (

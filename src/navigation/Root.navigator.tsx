@@ -1,5 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { NavigationContainer } from '@react-navigation/native'
+import {
+  CommonActions,
+  NavigationContainer,
+  useNavigation,
+} from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import * as Notifications from 'expo-notifications'
 import { useSelector } from 'react-redux'
@@ -38,11 +42,13 @@ type Props = {
 
 const RootStack = ({ isReady }: Props) => {
   const { user } = useAuthContext()
-
+  const navigation = useNavigation()
   const { user: authUser, token } = useSelector(
     (state: RootState) => state.auth
   )
-
+  const [shouldUserLogin, setShouldUserLogin] = useState<boolean>(
+    token && user?.profile_completed ? false : true || true
+  )
   const {
     setUser: setContextUser, // TODO: ALI-> If we move the user state to redux for good then we dont even need this.
   } = useSendbirdContext()
@@ -59,10 +65,31 @@ const RootStack = ({ isReady }: Props) => {
     Notifications.registerTaskAsync(BACKGROUND_NOTIFICATION_TASK)
   }, [])
 
-  // 1.Check if access token exists
-  // 2. Check if user object exists , if it does then check profile_completed and determine based on that logged in or not
-  // 3. Base the whole logic on user ,user profile_completed and access token
-  const shouldUserLogin = token && authUser && authUser?.profile_completed
+  useEffect(() => {
+    if (token && authUser?.profile_completed) {
+      if (shouldUserLogin) {
+        setShouldUserLogin(false)
+        const resetAction = CommonActions.reset({
+          index: 0,
+          routes: [{ name: 'PRIMARY_NAVIGATOR' }],
+        })
+        navigation.dispatch(resetAction)
+      }
+    }
+  }, [authUser?.profile_completed])
+
+  useEffect(() => {
+    if (!token) {
+      const resetAction = CommonActions.reset({
+        index: 0,
+        routes: [{ name: 'AUTH_NAVIGATOR' }],
+      })
+      navigation.dispatch(resetAction)
+      if (!shouldUserLogin) {
+        setShouldUserLogin(true)
+      }
+    }
+  }, [token ? true : false])
 
   return (
     <Stack.Navigator
@@ -74,10 +101,9 @@ const RootStack = ({ isReady }: Props) => {
       }}>
       {!isReady ? (
         <Stack.Screen name="Splash" component={Splash} />
-      ) : !shouldUserLogin ? (
-        <Stack.Screen name="AUTH_NAVIGATOR" component={AuthNavigator} />
       ) : (
         <>
+          <Stack.Screen name="AUTH_NAVIGATOR" component={AuthNavigator} />
           <Stack.Screen name="PRIMARY_NAVIGATOR" component={PrimaryNavigator} />
           <Stack.Screen
             name="DELETE_ACCOUNT_LANDING_SCREEN"

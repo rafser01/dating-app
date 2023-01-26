@@ -557,7 +557,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useOnceCall(() => {
     if (!user?.tutorial_watched) {
-      setShowTutorialModal(true)
+      if (shouldRefreshLikesPromptShow) {
+        setTimeout(() => {
+          setShowTutorialModal(true)
+        }, 4000)
+      }
     }
   }, !!user)
 
