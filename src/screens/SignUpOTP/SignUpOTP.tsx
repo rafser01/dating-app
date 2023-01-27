@@ -38,6 +38,7 @@ import {
 import { useDispatch } from 'react-redux'
 import { AppDispatch, updateReferAward } from '../../store'
 import { ampli } from '../../ampli'
+import { CommonActions } from '@react-navigation/native'
 
 const CELL_COUNT = 6
 
@@ -149,6 +150,11 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             queryClient.invalidateQueries(['Me'])
             // User will be navigated to Primary Navigator as condition in Root will be met
             await updateBadge(queryClient)
+            const resetAction = CommonActions.reset({
+              index: 0,
+              routes: [{ name: 'PRIMARY_NAVIGATOR' }],
+            })
+            navigation.dispatch(resetAction)
           } else {
             ampli.accountCreated({ phone })
             ampli.identify(phone, {
