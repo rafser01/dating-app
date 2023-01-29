@@ -1,16 +1,8 @@
 import React from 'react'
-import { useState } from 'react'
-
-import { useQuery } from 'react-query'
-
-import { getMe } from '../../fetchers/users'
-import { TUser } from '../../fetchers/users.types'
 
 import { AuthContextType, AuthProviderProps } from './auth.types'
 import { createGenericContext } from '../../utils/create-generic-context'
 
-import store from '../../store'
-import { setLoggedIn, setUser } from '../../store/user'
 import { reset } from '../../utils/query-client'
 import { ampli } from '../../ampli'
 
@@ -24,21 +16,6 @@ const [useAuthContext, AuthContextProvider] =
  * To be removed in future , but make sure NOT to extend its functionality in future instead use Redux.
  */
 const AuthProvider = ({ children }: AuthProviderProps) => {
-  const [pushToken, setPushToken] = useState<string | null>(null)
-  const {
-    data: user,
-    isLoading: isUserDataLoading,
-    isError,
-  } = useQuery<TUser, Error>(['Me'], () => getMe(), {
-    retry: false,
-  })
-
-  if (!isUserDataLoading && !isError) {
-    store.dispatch(setUser(user as TUser))
-    if (user && user?.profile_completed) {
-      store.dispatch(setLoggedIn(true))
-    }
-  }
   const logout = async () => {
     await reset()
     ampli.logout()
@@ -47,11 +24,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   return (
     <AuthContextProvider
       value={{
-        user: user || null,
         logout,
-        pushToken,
-        setPushToken,
-        isUserDataLoading,
       }}>
       {children}
     </AuthContextProvider>
