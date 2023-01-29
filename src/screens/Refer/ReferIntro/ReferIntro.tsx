@@ -10,6 +10,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler'
 import { styles } from '../Refer.styles'
 import { useNavigation } from '@react-navigation/native'
 import { ampli } from '../../../ampli'
+import { PRIMARY_NAVIGATOR } from '../../../navigation/constants/navigation.constant'
 
 const ReferBackground = Image.resolveAssetSource(ReferBG).uri
 export const ReferInro: React.FC<TReferIntro> = () => {
@@ -24,7 +25,7 @@ export const ReferInro: React.FC<TReferIntro> = () => {
   } = styles
 
   const navigateToPrimaryNav = () => {
-    navigation.navigate('PRIMARY_NAVIGATOR')
+    navigation.navigate(PRIMARY_NAVIGATOR)
   }
 
   const navigateToRewardInstructionsPage = () => {

@@ -3,6 +3,7 @@ import {
   CommonActions,
   NavigationContainer,
   useNavigation,
+  useNavigationState,
 } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import * as Notifications from 'expo-notifications'
@@ -26,6 +27,8 @@ import { useInitApp } from '../hooks/use-init-app/use-init-app'
 import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
 
 import { ReferNavigation } from './Refer.navigation'
+import { PRIMARY_NAVIGATOR } from './constants/navigation.constant'
+import { useDebounce } from 'use-debounce'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -49,6 +52,9 @@ const RootStack = ({ isReady }: Props) => {
   const [shouldUserLogin, setShouldUserLogin] = useState<boolean>(
     token && user?.profile_completed ? false : true || true
   )
+  // const [debouncedShouldUserLogin] = useDebounce(shouldUserLogin, 2000)
+  const routes= useNavigationState((state) => state?.routes)
+  console.log(routes, 'routes')
   const {
     setUser: setContextUser, // TODO: ALI-> If we move the user state to redux for good then we dont even need this.
   } = useSendbirdContext()
@@ -65,31 +71,48 @@ const RootStack = ({ isReady }: Props) => {
     Notifications.registerTaskAsync(BACKGROUND_NOTIFICATION_TASK)
   }, [])
 
-  useEffect(() => {
-    if (token && authUser?.profile_completed) {
-      if (shouldUserLogin) {
-        setShouldUserLogin(false)
-        const resetAction = CommonActions.reset({
-          index: 0,
-          routes: [{ name: 'PRIMARY_NAVIGATOR' }],
-        })
-        navigation.dispatch(resetAction)
-      }
-    }
-  }, [authUser?.profile_completed])
+  // useEffect(() => {
+  //   if(token){
+  //     if (authUser?.profile_completed) {
+  //       // if (shouldUserLogin) {
+  //       //   setShouldUserLogin(false)
+  //       console.log('routes ', routes)
+  //       if(routes?.filter(item => item.name == PRIMARY_NAVIGATOR).length > 0){
+  //         return
+  //       }
+  //         const resetAction = CommonActions.reset({
+  //           index: 0,
+  //           routes: [{ name: PRIMARY_NAVIGATOR }],
+  //         })
+  //         alert('reset primary')
+  //         navigation.dispatch(resetAction)
+  //         // navigation.navigate('PRIMARY_NAVIGATOR')
+  //       // }
+  //     }
+  //   }
+    
+  // }, [authUser?.profile_completed, token])
 
+  // useEffect(() => {
+  //   if (!token) {
+  //     const resetAction = CommonActions.reset({
+  //       index: 0,
+  //       routes: [{ name: 'AUTH_NAVIGATOR' }],
+  //     })
+  //     if (!shouldUserLogin) {
+  //       setShouldUserLogin(true)
+  //     }
+
+  //     navigation.dispatch(resetAction)
+  //   }
+  // }, [token ? true : false])
   useEffect(() => {
-    if (!token) {
-      const resetAction = CommonActions.reset({
-        index: 0,
-        routes: [{ name: 'AUTH_NAVIGATOR' }],
-      })
-      navigation.dispatch(resetAction)
-      if (!shouldUserLogin) {
-        setShouldUserLogin(true)
-      }
+    if(token && authUser?.profile_completed){
+      setShouldUserLogin(false)
+    } else if(!shouldUserLogin){
+      setShouldUserLogin(true)
     }
-  }, [token ? true : false])
+  }, [token, authUser?.profile_completed])
 
   return (
     <Stack.Navigator
@@ -102,14 +125,17 @@ const RootStack = ({ isReady }: Props) => {
       {!isReady ? (
         <Stack.Screen name="Splash" component={Splash} />
       ) : (
-        <>
-          <Stack.Screen name="AUTH_NAVIGATOR" component={AuthNavigator} />
+          //!authUser?.profile_completed || !token 
+          shouldUserLogin?
+          <Stack.Screen name="AUTH_NAVIGATOR" component={AuthNavigator} /> :
+          <>
           <Stack.Screen name="PRIMARY_NAVIGATOR" component={PrimaryNavigator} />
           <Stack.Screen
             name="DELETE_ACCOUNT_LANDING_SCREEN"
             component={DeleteAccountLandingScreen}
           />
           <Stack.Screen name="REFER" component={ReferNavigation} />
+          
         </>
       )}
     </Stack.Navigator>
@@ -118,7 +144,7 @@ const RootStack = ({ isReady }: Props) => {
 
 export const RootNavigator = () => {
   const { conversations } = useSelector((state: RootState) => state.matches)
-  const { user } = useSelector((state: RootState) => state.auth)
+  const { user, token } = useSelector((state: RootState) => state.auth)
   const [isReady, setReady] = useState<boolean>(false)
   const { initSendBird } = useSendbirdContext()
   const { isLowerThanMinimumVersion } = useInitApp()
@@ -158,7 +184,7 @@ export const RootNavigator = () => {
   return (
     <NavigationContainer
       onReady={() => {
-        if (user) {
+        if (user && Object.keys(user).length && token && user.profile_completed) {
           setReady(true)
         }
         // TODO: Due to branch referral link delay appear, set 5 seconds static delay

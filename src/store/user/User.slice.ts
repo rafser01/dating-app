@@ -131,6 +131,7 @@ const UserSlice = createSlice({
     builder.addCase(
       getUserThunk.fulfilled,
       (state, { payload }: PayloadAction<TUser>) => {
+        console.log('payload of user thunk ', payload)
         state.user = payload
         state.isUserFetchLoading = false
       }

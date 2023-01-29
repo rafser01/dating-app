@@ -36,7 +36,7 @@ import {
   REFERRAL_LINK_CONSUMED,
 } from '../../constants'
 import { useDispatch } from 'react-redux'
-import { AppDispatch, updateReferAward } from '../../store'
+import { AppDispatch, setUser, updateReferAward } from '../../store'
 import { ampli } from '../../ampli'
 import { CommonActions } from '@react-navigation/native'
 
@@ -108,12 +108,12 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
               dispatch(updateReferAward('referee'))
             }
           }
-
           ampli.identify(phone, { otpVerification: true })
           ampli.verifyPhoneNumber({ phone })
 
           if (response.profile_completed) {
             // TODO: Ali - What is the difference between having state profile_completed=true & pending_signup_step:SIGN_UP_WELCOME_SCREEN ?
+            dispatch(setUser(response))
             const userData: TUser = response
             const milesAway = calculateMilesAwayToDC(userData)
             const isWithin25MilesToDC = milesAway && milesAway <= 25
@@ -150,11 +150,11 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             queryClient.invalidateQueries(['Me'])
             // User will be navigated to Primary Navigator as condition in Root will be met
             await updateBadge(queryClient)
-            const resetAction = CommonActions.reset({
-              index: 0,
-              routes: [{ name: 'PRIMARY_NAVIGATOR' }],
-            })
-            navigation.dispatch(resetAction)
+            // const resetAction = CommonActions.reset({
+            //   index: 0,
+            //   routes: [{ name: 'PRIMARY_NAVIGATOR' }],
+            // })
+            // navigation.dispatch(resetAction)
           } else {
             ampli.accountCreated({ phone })
             ampli.identify(phone, {
@@ -170,7 +170,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
               }
             )
             AppEventsLogger.logEvent('Start Signup')
-
+             
             navigation.navigate(
               response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'
             )

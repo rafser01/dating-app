@@ -12,27 +12,41 @@ import FastImage from 'react-native-fast-image'
 import { useMutation } from 'react-query'
 import { useDispatch } from 'react-redux'
 
-import { validateUserProfile } from '../../fetchers/users'
+import { getMe, validateUserProfile } from '../../fetchers/users'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import CheckIcon from '../../assets/icons/checkmark.png'
 import LandingLogo from '../../assets/icons/new-logo-purple.png'
 
 import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
-import { getUserThunk } from '../../store/user/User.slice'
-import { AppDispatch } from '../../store'
+import { getUserThunk, setUser } from '../../store/user/User.slice'
+import { AppDispatch, RootState } from '../../store'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { useSelector } from 'react-redux'
+import { CommonActions, useNavigation } from '@react-navigation/native'
+import { PRIMARY_NAVIGATOR } from '../../navigation/constants/navigation.constant'
 
 const WelcomeScreen = () => {
+  const navigation = useNavigation()
   const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateValidateUserProfile } = useMutation(
     () => validateUserProfile(),
     {
       onSuccess: async (response: TUserProfileCompletedResponse) => {
-        dispatch(getUserThunk())
+        setTimeout(() => {
+          dispatch(getUserThunk())
+        }, 2000);
+        // getMe().then(response => {
+        //   console.log('user response')
+        //   alert(response.profile_completed)
+        //   alert(response.pending_signup_step)
+        //   console.log('response ', response)
+        //   dispatch(setUser(response))
+      
+        // })
         // Will automatically navigate to the primary navigator once the condition becomes true in Root Navigator
         // Based on profile_true , token.
         ampli.identify(undefined, {

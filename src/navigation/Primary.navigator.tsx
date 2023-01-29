@@ -32,6 +32,7 @@ import store, {
   getUserPreferenceThunk,
   getUserThunk,
   RootState,
+  setUser,
   updateReferAward,
 } from '../store'
 
@@ -44,6 +45,7 @@ import {
 import {
   createUserHistory,
   getCounters,
+  getMe,
   updateUserProfile,
   upsertUserPushToken,
 } from '../fetchers/users'
@@ -205,7 +207,8 @@ export const PrimaryNavigator = () => {
       deeplinkEvent = Linking.addEventListener('url', handleDeepLink)
     }
 
-    dispatch(getUserThunk())
+    // dispatch(getUserThunk())
+    getMe().then(response => dispatch(setUser(response)))
     dispatch(getUserPreferenceThunk())
   }, [])
   useEffect(() => {

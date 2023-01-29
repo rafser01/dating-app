@@ -18,7 +18,7 @@ import LinearGradient from 'react-native-linear-gradient'
 
 import { storage } from '../../utils/storage'
 import { calculateMilesAway } from '../../utils/miles-away'
-import { getUserRecommendations, updateUserProfile } from '../../fetchers/users'
+import { getMe, getUserRecommendations, updateUserProfile } from '../../fetchers/users'
 import {
   upsertGrade,
   reportOrUnmatchUser,
@@ -375,8 +375,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk(null))
-        dispatch(getUserThunk()) // should open survey modal or not based on updated user data
-
+        // dispatch(getUserThunk()) // should open survey modal or not based on updated user data
+        getUserWithoutCache()
         await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
@@ -452,7 +452,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: (response: TUser) => {
         if (response.tutorial_watched) {
-          dispatch(getUserThunk())
+          // dispatch(getUserThunk())
+          getUserWithoutCache()
           setShowTutorialModal(false)
         }
       },
@@ -461,7 +462,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useEffect(() => {
     if (!isRefreshTokenLoading) {
-      dispatch(getUserThunk())
+      // dispatch(getUserThunk())
+      getUserWithoutCache()
       refetchUserRecommendations().then((response) => {
         if (response?.data) {
           setRecommendations(response?.data)
@@ -529,9 +531,16 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [scrollDown])
 
   useEffect(() => {
-    dispatch(getUserThunk())
+    // dispatch(getUserThunk())
+    getUserWithoutCache()
     init()
   }, [])
+
+  const getUserWithoutCache = () => {
+    getMe().then(response => {
+      dispatch(setUser(response))
+    })
+  }
 
   useEffect(() => {
     if (!user?.has_seen_survey) {

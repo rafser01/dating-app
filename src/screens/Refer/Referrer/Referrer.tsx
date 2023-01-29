@@ -16,6 +16,7 @@ import { commonStyles } from '../../../theme/styles'
 
 import { useNavigation } from '@react-navigation/native'
 import { ampli } from '../../../ampli'
+import { PRIMARY_NAVIGATOR } from '../../../navigation/constants/navigation.constant'
 
 export const Referrer = () => {
   const navigation = useNavigation()
@@ -29,7 +30,7 @@ export const Referrer = () => {
     changeCopyStatus(true)
   }
   const navigateToPrimaryNav = () => {
-    navigation.navigate('PRIMARY_NAVIGATOR')
+    navigation.navigate(PRIMARY_NAVIGATOR)
   }
 
   const invite = () => {

@@ -9,11 +9,12 @@ import Button from '../../../components/Button'
 import { styles } from '../Refer.styles'
 import { useNavigation } from '@react-navigation/native'
 import { ampli } from '../../../ampli'
+import { PRIMARY_NAVIGATOR } from '../../../navigation/constants/navigation.constant'
 
 export const NotQualifyForRefer = () => {
   const navigation = useNavigation()
   const navigateToPrimaryNav = () => {
-    navigation.navigate('PRIMARY_NAVIGATOR')
+    navigation.navigate(PRIMARY_NAVIGATOR)
   }
   return (
     <View style={styles.notQualifyContainer}>
