@@ -421,6 +421,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         await refetchUserRecommendations()
       },
       onMutate: () => advanceToNextRecommendation(),
+      onSettled: () => {
+        setTimeout(() => {
+          setShowTab(true)
+        }, 2000)
+      },
     }
   )
 
@@ -557,7 +562,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useOnceCall(() => {
     if (!user?.tutorial_watched) {
-      setShowTutorialModal(true)
+      if (shouldRefreshLikesPromptShow) {
+        setTimeout(() => {
+          setShowTutorialModal(true)
+        }, 4000)
+      }
     }
   }, !!user)
 

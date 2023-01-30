@@ -53,7 +53,7 @@ import { theme } from '../theme'
 import { sendbird } from '../../AppWrapper'
 import useNotificationBadge from '../hooks/use-notification-badge'
 import { useSelector } from 'react-redux'
-import { useAuthContext } from '../contexts/auth'
+
 import { registerForPushNotificationsAsync } from '../utils'
 import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useSendbirdContext } from '../contexts/senbird'
@@ -118,7 +118,6 @@ export const PrimaryNavigator = () => {
   const [transform] = useState(new Animated.Value(0))
   const { updateBadge } = useNotificationBadge()
   const queryClient = useQueryClient()
-  const { setPushToken } = useAuthContext()
   const { initSendBird } = useSendbirdContext()
   const navigation = useNavigation()
   const { data: countersData } = useQuery<TCounters, Error>(['Counters'], () =>
@@ -204,13 +203,16 @@ export const PrimaryNavigator = () => {
     if (!deeplinkEvent) {
       deeplinkEvent = Linking.addEventListener('url', handleDeepLink)
     }
+
+    dispatch(getUserThunk())
+    dispatch(getUserPreferenceThunk())
+  }, [])
+  useEffect(() => {
     if (isAwardFailed) {
       navigation.navigate('REFER', { screen: 'NotQualifyForRefer' })
       dispatch(updateReferAward('reset'))
     }
-    dispatch(getUserThunk())
-    dispatch(getUserPreferenceThunk())
-  }, [])
+  }, [isAwardFailed])
 
   const handleDeepLink = ({ url }: { url: string }) => {
     handleDeepLinkAction({ path: url })
@@ -305,7 +307,6 @@ export const PrimaryNavigator = () => {
     if (isRequireToken()) {
       const initializeExpoToken = async () => {
         const token = await registerForPushNotificationsAsync()
-        if (token) setPushToken(token)
         return token
       }
       const initializeFCMToken = async () => {

@@ -17,6 +17,7 @@ import { useDispatch } from 'react-redux'
 import { MessageListShimmer } from './Shimmer'
 import { format, isToday, isYesterday } from 'date-fns'
 import { useNetInfo } from '@react-native-community/netinfo'
+import { diff } from 'deep-object-diff'
 
 import { registerForPushNotificationsAsync } from '../../utils/push-notifications'
 import { getUserProfile } from '../../fetchers/users'
@@ -44,7 +45,7 @@ import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { sendbird } from '../../../AppWrapper'
 import { useSelector } from 'react-redux'
-import { AppDispatch, RootState } from '../../store'
+import { AppDispatch, RootState, setUsers } from '../../store'
 import {
   GRADE_MESSAGE_ID,
   MESSAGE_QUERY_LIMIT,
@@ -75,13 +76,42 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const conversationUserChat = conversation?.members?.find(
     (member) => member.user_id !== authUser?.id
   )
-  const { data: conversationUser, isLoading } = useQuery<TUser, Error>(
+  const { users } = useSelector((state: RootState) => state.auth)
+
+  const [conversationUser, setConversationUser] = useState<TUser | null>(null)
+  const { data: readConversationUserData, isLoading } = useQuery<TUser, Error>(
     ['UserProfile', conversationUserChat?.user_id],
     () => getUserProfile(conversationUserChat?.user_id || ''),
     {
       enabled: !!conversationUserChat,
     }
   )
+
+  const compareAndUpdate = (origin: TUser | unknown, updated: TUser) => {
+    if (origin && updated) {
+      if (Object.keys(diff(origin, updated))?.length) {
+        setConversationUser(updated)
+      }
+    }
+  }
+
+  useEffect(() => {
+    if (readConversationUserData) {
+      compareAndUpdate(conversationUser || {}, readConversationUserData)
+      dispatch(setUsers(readConversationUserData))
+    }
+    if (
+      conversationUserChat &&
+      conversationUserChat?.user_id &&
+      users[conversationUserChat?.user_id]
+    ) {
+      compareAndUpdate(
+        conversationUser || {},
+        users[conversationUserChat?.user_id]
+      )
+    }
+  }, [readConversationUserData, isLoading])
+
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
     ['UserQuotes', authUser.id],
     () => getUserQuotes(authUser.id)
@@ -118,6 +148,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const { messages: messagesList, isSendBirdConnected } = useSelector(
     (state: RootState) => state.matches
   )
+
   const dispatch = useDispatch<AppDispatch>()
 
   const [messages, setConversationMessages] = useState<
@@ -464,22 +495,23 @@ const MessageList = ({ authUser, conversation }: Props) => {
             <MessageBubble isSuperLike={conversation?.isSuperLike} {...props} />
           )}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          renderSend={(props: any) =>
-            isLoading ? null : (
-              <Send
-                {...props}
-                textStyle={[
-                  {
-                    color: props.text
-                      ? theme.colors.primary
-                      : theme.colors.paragraph,
-                  },
-                  styles.sendTextStyle,
-                ]}
-                label={'Send'}
-              />
-            )
-          }
+          renderSend={(props: any) => (
+            <Send
+              {...props}
+              textStyle={[
+                {
+                  color: !conversationUser
+                    ? theme.colors.paragraph
+                    : props.text
+                    ? theme.colors.primary
+                    : theme.colors.paragraph,
+                },
+                styles.sendTextStyle,
+              ]}
+              disabled={!conversationUser}
+              label={'Send'}
+            />
+          )}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           renderInputToolbar={(props: any) => {
             if (isDeleted) {

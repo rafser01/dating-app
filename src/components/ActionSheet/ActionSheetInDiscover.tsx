@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import ActionSheet from 'react-native-actionsheet'
+import ActionSheet from '@alessiocancian/react-native-actionsheet'
 import { useSelector } from 'react-redux'
 import {
   TReportOrUnmatchUserRequest,

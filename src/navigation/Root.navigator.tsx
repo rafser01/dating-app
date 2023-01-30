@@ -1,20 +1,26 @@
 import React, { useEffect, useState } from 'react'
-import { NavigationContainer } from '@react-navigation/native'
-import { createStackNavigator } from '@react-navigation/stack'
+import {
+  CommonActions,
+  NavigationContainer,
+  useNavigation,
+  useNavigationState,
+} from '@react-navigation/native'
+import {
+  CardStyleInterpolators,
+  createStackNavigator,
+} from '@react-navigation/stack'
 import * as Notifications from 'expo-notifications'
 import { useSelector } from 'react-redux'
 
 import { StyleSheet } from 'react-native'
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
-import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { RootState } from '../store'
 import { useSendbirdContext } from '../contexts/senbird'
 import Splash from '../screens/Splash'
-import { theme } from '../theme'
+import { palette } from '../theme'
 import { BACKGROUND_NOTIFICATION_TASK } from '../constants'
-import { ActionType } from '../service'
 import { sendbird } from '../../AppWrapper'
 import { linkingConfig, navigationRef } from './utils/Linking.navigation'
 
@@ -23,6 +29,7 @@ import { useInitApp } from '../hooks/use-init-app/use-init-app'
 import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
 
 import { ReferNavigation } from './Refer.navigation'
+import { DefaultScreen } from '../screens/DefaultScreen'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -30,6 +37,7 @@ export type RootParamList = {
   DELETE_ACCOUNT_LANDING_SCREEN: undefined
   Splash: undefined
   REFER: undefined
+  DEFAULT_SCREEN: undefined
 }
 
 const Stack = createStackNavigator<RootParamList>()
@@ -38,20 +46,19 @@ type Props = {
 }
 
 const RootStack = ({ isReady }: Props) => {
-  const { user } = useAuthContext()
-
-  const { user: reduxUser, token } = useSelector(
+  const navigation = useNavigation()
+  const { user: authUser, token } = useSelector(
     (state: RootState) => state.auth
   )
-
+  const routes = useNavigationState((state) => state?.routes)
   const {
     setUser: setContextUser, // TODO: ALI-> If we move the user state to redux for good then we dont even need this.
   } = useSendbirdContext()
 
   useEffect(() => {
-    if (!user) return
-    setContextUser(user)
-  }, [user])
+    if (!authUser) return
+    setContextUser(authUser)
+  }, [authUser])
 
   /**
    * Register background task for PN
@@ -60,25 +67,60 @@ const RootStack = ({ isReady }: Props) => {
     Notifications.registerTaskAsync(BACKGROUND_NOTIFICATION_TASK)
   }, [])
 
-  // 1.Check if access token exists
-  // 2. Check if user object exists , if it does then check profile_completed and determine based on that logged in or not
-  // 3. Base the whole logic on user ,user profile_completed and access token
-  const shouldUserLogin = token && reduxUser && reduxUser?.profile_completed
+  useEffect(() => {
+    if (token && authUser?.profile_completed && isReady) {
+      const resetAction = CommonActions.reset({
+        index: 0,
+        routes: [{ name: 'PRIMARY_NAVIGATOR' }],
+      })
+      navigation.dispatch(resetAction)
+    }
+  }, [authUser?.profile_completed, isReady])
+
+  useEffect(() => {
+    if (!token && isReady) {
+      const existingAuthRoutes =
+        routes && routes?.filter((item) => item.name == 'AUTH_NAVIGATOR')
+      if (existingAuthRoutes && existingAuthRoutes.length > 0) {
+        return
+      }
+      const resetAction = CommonActions.reset({
+        index: 0,
+        routes: [{ name: 'AUTH_NAVIGATOR' }],
+      })
+      navigation.dispatch(resetAction)
+    }
+  }, [token ? true : false, isReady])
+
+  useEffect(() => {
+    if (!isReady) {
+      const existingSplashRoutes =
+        routes && routes?.filter((item) => item.name == 'Splash')
+      if (existingSplashRoutes && existingSplashRoutes.length > 0) {
+        return
+      }
+      const resetAction = CommonActions.reset({
+        index: 0,
+        routes: [{ name: 'Splash' }],
+      })
+      navigation.dispatch(resetAction)
+    }
+  }, [isReady])
 
   return (
     <Stack.Navigator
-      initialRouteName="Splash"
+      initialRouteName="DEFAULT_SCREEN"
       screenOptions={{
         gestureEnabled: true,
         cardStyle: styles.cardStyle,
         headerShown: false,
+        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
       }}>
-      {!isReady ? (
-        <Stack.Screen name="Splash" component={Splash} />
-      ) : !shouldUserLogin ? (
-        <Stack.Screen name="AUTH_NAVIGATOR" component={AuthNavigator} />
-      ) : (
+      {
         <>
+          <Stack.Screen name="DEFAULT_SCREEN" component={DefaultScreen} />
+          <Stack.Screen name="Splash" component={Splash} />
+          <Stack.Screen name="AUTH_NAVIGATOR" component={AuthNavigator} />
           <Stack.Screen name="PRIMARY_NAVIGATOR" component={PrimaryNavigator} />
           <Stack.Screen
             name="DELETE_ACCOUNT_LANDING_SCREEN"
@@ -86,18 +128,17 @@ const RootStack = ({ isReady }: Props) => {
           />
           <Stack.Screen name="REFER" component={ReferNavigation} />
         </>
-      )}
+      }
     </Stack.Navigator>
   )
 }
 
 export const RootNavigator = () => {
   const { conversations } = useSelector((state: RootState) => state.matches)
-
+  const { user } = useSelector((state: RootState) => state.auth)
   const [isReady, setReady] = useState<boolean>(false)
   const { initSendBird } = useSendbirdContext()
   const { isLowerThanMinimumVersion } = useInitApp()
-
   const [hasPendingDeepLinkAction, setPendingDeeplinkAction] =
     useState<boolean>(false)
 
@@ -125,7 +166,7 @@ export const RootNavigator = () => {
     }
   }, [isReady, hasPendingNotification])
 
-  const handleAction = async (type: ActionType) => {
+  const handleAction = async (type: 'deepLink' | 'notification') => {
     if (type == 'deepLink') {
       await handleDeepLinkAction({})
     }
@@ -133,7 +174,15 @@ export const RootNavigator = () => {
 
   return (
     <NavigationContainer
-      onReady={() => setReady(true)}
+      onReady={() => {
+        if (user) {
+          setReady(true)
+        }
+        // TODO: Due to branch referral link delay appear, set 5 seconds static delay
+        setTimeout(() => {
+          setReady(true)
+        }, 3000)
+      }}
       linking={linkingConfig({
         setPendingNotification,
         handleAction,
@@ -150,6 +199,6 @@ RootNavigator.displayName = 'RootNavigator'
 
 const styles = StyleSheet.create({
   cardStyle: {
-    backgroundColor: theme.colors.white,
+    backgroundColor: palette.primary,
   },
 })

@@ -55,7 +55,8 @@ const DiscoverProfile = ({
 
   const onImageLikePress = (index: number) => {
     if (user?.images && user?.images[index]) {
-      onPressLike(user.images[index].id, 'image')
+      const images = user?.images?.filter((image) => !image.deleted)
+      onPressLike(images[index].id, 'image')
     }
   }
 

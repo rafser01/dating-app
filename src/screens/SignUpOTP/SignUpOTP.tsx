@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useState } from 'react'
 import { TouchableOpacity, StyleSheet, View } from 'react-native'
 import { useActionSheet } from '@expo/react-native-action-sheet'
@@ -37,8 +37,8 @@ import {
 } from '../../constants'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, updateReferAward } from '../../store'
-import { getInitialAttributeFromBranch } from '../../utils/branch-sdk'
 import { ampli } from '../../ampli'
+import { CommonActions } from '@react-navigation/native'
 
 const CELL_COUNT = 6
 
@@ -74,10 +74,6 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       },
     }
   )
-
-  useEffect(() => {
-    getInitialAttributeFromBranch().then()
-  }, [])
 
   const { mutate: mutateConfirmOTP, isLoading: loadingConfirmOTP } =
     useMutation(
@@ -154,6 +150,11 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             queryClient.invalidateQueries(['Me'])
             // User will be navigated to Primary Navigator as condition in Root will be met
             await updateBadge(queryClient)
+            const resetAction = CommonActions.reset({
+              index: 0,
+              routes: [{ name: 'PRIMARY_NAVIGATOR' }],
+            })
+            navigation.dispatch(resetAction)
           } else {
             ampli.accountCreated({ phone })
             ampli.identify(phone, {
@@ -195,24 +196,22 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     if (!code) {
       return
     }
-    getInitialAttributeFromBranch().then(async () => {
-      const referrerUserName = await storage.getString(REFERRAL_LINK)
-      const referral_consumed = await storage.getString(REFERRAL_LINK_CONSUMED)
-      if (referrerUserName && !referral_consumed) {
-        setReferrer(referrerUserName)
-        const requestData = {
-          requestId: requestIdCode,
-          otp: code,
-          referrer: referrerUserName,
-        }
-        mutateConfirmOTP(requestData)
-      } else {
-        mutateConfirmOTP({
-          requestId: requestIdCode,
-          otp: code,
-        })
+    const referrerUserName = await storage.getString(REFERRAL_LINK)
+    const referral_consumed = await storage.getString(REFERRAL_LINK_CONSUMED)
+    if (referrerUserName && !referral_consumed) {
+      setReferrer(referrerUserName)
+      const requestData = {
+        requestId: requestIdCode,
+        otp: code,
+        referrer: referrerUserName,
       }
-    })
+      mutateConfirmOTP(requestData)
+    } else {
+      mutateConfirmOTP({
+        requestId: requestIdCode,
+        otp: code,
+      })
+    }
   }
 
   const handleNavigateEditNumber = () => {

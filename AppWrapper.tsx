@@ -12,6 +12,10 @@ import { captureException } from './src/utils/sentry'
 import { initializeSendbird } from './src/utils/initSendBird'
 import { getInitialAttributeFromBranch } from './src/utils/branch-sdk'
 import { ampli } from './src/ampli'
+import { handleDeepLinkAction } from './src/service/DeepLink.service'
+import { palette } from './src/theme'
+import { useSelector } from 'react-redux'
+import { RootState } from './src/store'
 
 type Props = {
   children: ReactNode
@@ -20,7 +24,7 @@ export const sendbird = initializeSendbird()
 
 const AppWrapper = ({ children }: Props) => {
   const { top } = useSafeAreaInsets()
-
+  const { user } = useSelector((state: RootState) => state.auth)
   const [appIsReady, setAppIsReady] = useState<boolean>(false)
   const [fontsLoaded] = useFonts({
     'Aclonica-Regular': require('./src/assets/fonts/Aclonica-Regular.ttf'),
@@ -34,8 +38,19 @@ const AppWrapper = ({ children }: Props) => {
   useEffect(() => {
     /** Initialize branch */
     const init = async () => {
-      branch.subscribe(async ({ error }) => {
-        await getInitialAttributeFromBranch()
+      if (!ampli.isLoaded) {
+        await ampli.load({
+          client: { apiKey: Config.AMPLITUDE_API_KEY },
+        })
+      }
+      branch.subscribe(async ({ error, uri }) => {
+        if (uri) {
+          handleDeepLinkAction({ path: uri })
+        }
+        if (!user) {
+          await getInitialAttributeFromBranch()
+        }
+
         if (error) {
           captureException(new Error(error), '', '')
           return
@@ -43,14 +58,11 @@ const AppWrapper = ({ children }: Props) => {
       })
       // Following variables will be used in api in referral
       // const latestParams = await branch.getLatestReferringParams() // params from last open
-      await getInitialAttributeFromBranch()
+      if (!user) {
+        await getInitialAttributeFromBranch()
+      }
       if (!Config.AMPLITUDE_API_KEY) {
         return
-      }
-      if (!ampli.isLoaded) {
-        await ampli.load({
-          client: { apiKey: Config.AMPLITUDE_API_KEY },
-        })
       }
     }
     init()
@@ -73,7 +85,7 @@ const AppWrapper = ({ children }: Props) => {
     if (appIsReady) await SplashScreen.hideAsync()
   }, [appIsReady])
 
-  if (!appIsReady && !fontsLoaded) return null
+  if (!appIsReady && !fontsLoaded) return <View style={styles.container} />
   return (
     <View style={styles.container} onLayout={onLayoutRootView}>
       <FlashMessage position="top" style={{ paddingTop: top }} />
@@ -85,5 +97,5 @@ const AppWrapper = ({ children }: Props) => {
 export default AppWrapper
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
+  container: { flex: 1, backgroundColor: palette.primary },
 })
