@@ -79,10 +79,9 @@ const RootStack = ({ isReady }: Props) => {
 
   useEffect(() => {
     if (!token && isReady) {
-      const existingAuthRoutes = routes?.filter(
-        (item) => item.name == 'AUTH_NAVIGATOR'
-      )
-      if (existingAuthRoutes.length > 0) {
+      const existingAuthRoutes =
+        routes && routes?.filter((item) => item.name == 'AUTH_NAVIGATOR')
+      if (existingAuthRoutes && existingAuthRoutes.length > 0) {
         return
       }
       const resetAction = CommonActions.reset({
@@ -95,9 +94,8 @@ const RootStack = ({ isReady }: Props) => {
 
   useEffect(() => {
     if (!isReady) {
-      const existingSplashRoutes = routes?.filter(
-        (item) => item.name == 'Splash'
-      )
+      const existingSplashRoutes =
+        routes && routes?.filter((item) => item.name == 'Splash')
       if (existingSplashRoutes && existingSplashRoutes.length > 0) {
         return
       }
