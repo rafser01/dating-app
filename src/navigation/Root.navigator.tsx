@@ -4,14 +4,16 @@ import {
   NavigationContainer,
   useNavigation,
 } from '@react-navigation/native'
-import { createStackNavigator } from '@react-navigation/stack'
+import {
+  CardStyleInterpolators,
+  createStackNavigator,
+} from '@react-navigation/stack'
 import * as Notifications from 'expo-notifications'
 import { useSelector } from 'react-redux'
 
 import { StyleSheet } from 'react-native'
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
-import { useAuthContext } from '../contexts/auth/auth.context'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
 import { RootState } from '../store'
 import { useSendbirdContext } from '../contexts/senbird'
@@ -41,22 +43,21 @@ type Props = {
 }
 
 const RootStack = ({ isReady }: Props) => {
-  const { user } = useAuthContext()
   const navigation = useNavigation()
   const { user: authUser, token } = useSelector(
     (state: RootState) => state.auth
   )
   const [shouldUserLogin, setShouldUserLogin] = useState<boolean>(
-    token && user?.profile_completed ? false : true || true
+    token && authUser?.profile_completed ? false : true || true
   )
   const {
     setUser: setContextUser, // TODO: ALI-> If we move the user state to redux for good then we dont even need this.
   } = useSendbirdContext()
 
   useEffect(() => {
-    if (!user) return
-    setContextUser(user)
-  }, [user])
+    if (!authUser) return
+    setContextUser(authUser)
+  }, [authUser])
 
   /**
    * Register background task for PN
@@ -66,9 +67,8 @@ const RootStack = ({ isReady }: Props) => {
   }, [])
 
   useEffect(() => {
-    if (token && authUser?.profile_completed) {
+    if (token && authUser?.profile_completed && isReady) {
       if (shouldUserLogin) {
-        setShouldUserLogin(false)
         const resetAction = CommonActions.reset({
           index: 0,
           routes: [{ name: 'PRIMARY_NAVIGATOR' }],
@@ -76,10 +76,10 @@ const RootStack = ({ isReady }: Props) => {
         navigation.dispatch(resetAction)
       }
     }
-  }, [authUser?.profile_completed])
+  }, [authUser?.profile_completed, isReady])
 
   useEffect(() => {
-    if (!token) {
+    if (!token && isReady) {
       const resetAction = CommonActions.reset({
         index: 0,
         routes: [{ name: 'AUTH_NAVIGATOR' }],
@@ -89,7 +89,19 @@ const RootStack = ({ isReady }: Props) => {
         setShouldUserLogin(true)
       }
     }
-  }, [token ? true : false])
+  }, [token ? true : false, isReady])
+
+  useEffect(() => {
+    if (token && authUser?.profile_completed && isReady) {
+      setShouldUserLogin(false)
+
+      const resetAction = CommonActions.reset({
+        index: 0,
+        routes: [{ name: 'PRIMARY_NAVIGATOR' }],
+      })
+      navigation.dispatch(resetAction)
+    }
+  }, [isReady])
 
   return (
     <Stack.Navigator
@@ -98,6 +110,7 @@ const RootStack = ({ isReady }: Props) => {
         gestureEnabled: true,
         cardStyle: styles.cardStyle,
         headerShown: false,
+        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
       }}>
       {!isReady ? (
         <Stack.Screen name="Splash" component={Splash} />
