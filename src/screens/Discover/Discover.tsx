@@ -421,6 +421,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         await refetchUserRecommendations()
       },
       onMutate: () => advanceToNextRecommendation(),
+      onSettled: () => {
+        setTimeout(() => {
+          setShowTab(true)
+        }, 2000)
+      },
     }
   )
 
