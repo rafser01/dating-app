@@ -3,6 +3,7 @@ import {
   CommonActions,
   NavigationContainer,
   useNavigation,
+  useNavigationState,
 } from '@react-navigation/native'
 import {
   CardStyleInterpolators,
@@ -28,6 +29,7 @@ import { useInitApp } from '../hooks/use-init-app/use-init-app'
 import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
 
 import { ReferNavigation } from './Refer.navigation'
+import { DefaultScreen } from '../screens/DefaultScreen'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -35,6 +37,7 @@ export type RootParamList = {
   DELETE_ACCOUNT_LANDING_SCREEN: undefined
   Splash: undefined
   REFER: undefined
+  DEFAULT_SCREEN: undefined
 }
 
 const Stack = createStackNavigator<RootParamList>()
@@ -47,9 +50,7 @@ const RootStack = ({ isReady }: Props) => {
   const { user: authUser, token } = useSelector(
     (state: RootState) => state.auth
   )
-  const [shouldUserLogin, setShouldUserLogin] = useState<boolean>(
-    token && authUser?.profile_completed ? false : true || true
-  )
+  const routes = useNavigationState((state) => state?.routes)
   const {
     setUser: setContextUser, // TODO: ALI-> If we move the user state to redux for good then we dont even need this.
   } = useSendbirdContext()
@@ -68,36 +69,41 @@ const RootStack = ({ isReady }: Props) => {
 
   useEffect(() => {
     if (token && authUser?.profile_completed && isReady) {
-      if (shouldUserLogin) {
-        const resetAction = CommonActions.reset({
-          index: 0,
-          routes: [{ name: 'PRIMARY_NAVIGATOR' }],
-        })
-        navigation.dispatch(resetAction)
-      }
+      const resetAction = CommonActions.reset({
+        index: 0,
+        routes: [{ name: 'PRIMARY_NAVIGATOR' }],
+      })
+      navigation.dispatch(resetAction)
     }
   }, [authUser?.profile_completed, isReady])
 
   useEffect(() => {
     if (!token && isReady) {
+      const existingAuthRoutes = routes?.filter(
+        (item) => item.name == 'AUTH_NAVIGATOR'
+      )
+      if (existingAuthRoutes.length > 0) {
+        return
+      }
       const resetAction = CommonActions.reset({
         index: 0,
         routes: [{ name: 'AUTH_NAVIGATOR' }],
       })
       navigation.dispatch(resetAction)
-      if (!shouldUserLogin) {
-        setShouldUserLogin(true)
-      }
     }
   }, [token ? true : false, isReady])
 
   useEffect(() => {
-    if (token && authUser?.profile_completed && isReady) {
-      setShouldUserLogin(false)
-
+    if (!isReady) {
+      const existingSplashRoutes = routes?.filter(
+        (item) => item.name == 'Splash'
+      )
+      if (existingSplashRoutes && existingSplashRoutes.length > 0) {
+        return
+      }
       const resetAction = CommonActions.reset({
         index: 0,
-        routes: [{ name: 'PRIMARY_NAVIGATOR' }],
+        routes: [{ name: 'Splash' }],
       })
       navigation.dispatch(resetAction)
     }
@@ -105,17 +111,17 @@ const RootStack = ({ isReady }: Props) => {
 
   return (
     <Stack.Navigator
-      initialRouteName="Splash"
+      initialRouteName="DEFAULT_SCREEN"
       screenOptions={{
         gestureEnabled: true,
         cardStyle: styles.cardStyle,
         headerShown: false,
         cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
       }}>
-      {!isReady ? (
-        <Stack.Screen name="Splash" component={Splash} />
-      ) : (
+      {
         <>
+          <Stack.Screen name="DEFAULT_SCREEN" component={DefaultScreen} />
+          <Stack.Screen name="Splash" component={Splash} />
           <Stack.Screen name="AUTH_NAVIGATOR" component={AuthNavigator} />
           <Stack.Screen name="PRIMARY_NAVIGATOR" component={PrimaryNavigator} />
           <Stack.Screen
@@ -124,7 +130,7 @@ const RootStack = ({ isReady }: Props) => {
           />
           <Stack.Screen name="REFER" component={ReferNavigation} />
         </>
-      )}
+      }
     </Stack.Navigator>
   )
 }
@@ -177,7 +183,7 @@ export const RootNavigator = () => {
         // TODO: Due to branch referral link delay appear, set 5 seconds static delay
         setTimeout(() => {
           setReady(true)
-        }, 5000)
+        }, 3000)
       }}
       linking={linkingConfig({
         setPendingNotification,
