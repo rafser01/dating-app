@@ -18,12 +18,14 @@ import {
 import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, setUser } from '../../store'
 
 const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const [disabled] = useState(false)
   const [selectedGender, setSelectedGender] = useState<'MALE' | 'FEMALE'>()
   const [progress, setProgress] = useState(2)
-
+  const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
     isLoading: loadingUpdateUserProfile,
@@ -35,6 +37,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
+        dispatch(setUser(response))
         ampli.identify(undefined, { gender: selectedGender })
 
         navigation.navigate(

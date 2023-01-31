@@ -17,7 +17,7 @@ import {
 import UploadImage from '../../components/UploadImage/UploadImage'
 import { translate } from '../../i18n'
 import { SignUpPhotosProps } from './SignUpPhotos.props'
-import { AppDispatch, getUserThunk, RootState } from '../../store'
+import { AppDispatch, getUserThunk, RootState, setUser } from '../../store'
 import { useDispatch } from 'react-redux'
 import { useSelector } from 'react-redux'
 import { ampli } from '../../ampli'
@@ -67,8 +67,8 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
+        dispatch(setUser(response))
         ampli.uploadPhotos()
-
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
         )

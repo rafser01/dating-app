@@ -20,6 +20,8 @@ import ProgressBar from '../../components/ProgressBar'
 import { AppEventsLogger } from 'react-native-fbsdk-next'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, setUser } from '../../store'
 
 const SignUpProfileAnswersScreen = ({
   navigation,
@@ -34,7 +36,7 @@ const SignUpProfileAnswersScreen = ({
     () => getUserQuotes(user?.id)
   )
   const userQuotes = userQuotesData || []
-
+  const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
     isLoading: loadingUpdateUserProfile,
@@ -47,7 +49,7 @@ const SignUpProfileAnswersScreen = ({
     {
       onSuccess: (response: TUser) => {
         ampli.fillAllPrompts()
-
+        dispatch(setUser(response))
         AppEventsLogger.logEvent('Finish Signup')
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_WELCOME_SCREEN'

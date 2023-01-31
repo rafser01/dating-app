@@ -28,6 +28,8 @@ import { IS_IOS } from '../../constants/breakpoint'
 import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, setUser } from '../../store'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -36,7 +38,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [enabledLocation, setEnabledLocation] = useState<boolean>(false)
   const [isWithin25MilesDC, setIsWithin25MilesDC] = useState<boolean>(false)
-
+  const dispatch = useDispatch<AppDispatch>()
   const from = route.params ? route.params.from : 'auth'
 
   const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
@@ -60,7 +62,8 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     mutate: mutateUpdateUserProfile,
     isLoading: loadingUpdateUserProfile,
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
-    onSuccess: () => {
+    onSuccess: (response: TUser) => {
+      dispatch(setUser(response))
       queryClient.invalidateQueries(['Me'])
       queryClient.invalidateQueries(['UserRecommendations'])
     },
