@@ -89,6 +89,12 @@ const RootStack = ({ isReady }: Props) => {
         routes: [{ name: 'AUTH_NAVIGATOR' }],
       })
       navigation.dispatch(resetAction)
+    } else if (authUser && !authUser?.profile_completed) {
+      const resetAction = CommonActions.reset({
+        index: 0,
+        routes: [{ name: 'AUTH_NAVIGATOR' }],
+      })
+      navigation.dispatch(resetAction)
     }
   }, [token ? true : false, isReady])
 

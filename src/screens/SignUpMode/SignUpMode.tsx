@@ -15,6 +15,8 @@ import { AuthParamList } from '../../navigation/Auth.navigator'
 import ProgressBar from '../../components/ProgressBar'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { AppDispatch, setUser } from '../../store'
+import { useDispatch } from 'react-redux'
 
 export interface SignUpGoToMassProps {
   navigation: NativeStackNavigationProp<AuthParamList>
@@ -23,7 +25,7 @@ export interface SignUpGoToMassProps {
 const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
   const [option, setOption] = useState<TMatchOption>()
   const [progress, setProgress] = useState<number>(4)
-
+  const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
     isLoading: loadingUpdateUserProfile,
@@ -35,6 +37,7 @@ const SignUpModeScreen = ({ navigation }: SignUpGoToMassProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
+        dispatch(setUser(response))
         ampli.identify(undefined, { mode: option })
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_PHOTOS_SCREEN'

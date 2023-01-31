@@ -23,9 +23,12 @@ import { testAutomationIds } from '../../constants/testConfig'
 import { theme } from '../../theme'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, setUser } from '../../store'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
+  const dispatch = useDispatch<AppDispatch>()
   const [inputPadding, setInputPadding] = useState(0)
   const mailformat =
     /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
@@ -41,6 +44,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
+        dispatch(setUser(response))
         ampli.identify(undefined, { email })
         ampli.fillEmailAddress()
         navigation.navigate(

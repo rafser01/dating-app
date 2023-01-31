@@ -13,11 +13,13 @@ import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, setUser } from '../../store'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const [name, setName] = useState('')
   const [progress, setProgress] = useState(0.5)
-
+  const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
     isLoading: loadingUpdateUserProfile,
@@ -29,6 +31,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
+        dispatch(setUser(response))
         ampli.identify(undefined, { name })
         ampli.fillName()
         navigation.navigate(
