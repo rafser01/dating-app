@@ -30,6 +30,7 @@ import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
 
 import { ReferNavigation } from './Refer.navigation'
 import { DefaultScreen } from '../screens/DefaultScreen'
+import { getInitialAttributeFromBranch } from '../utils/branch-sdk'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -180,10 +181,12 @@ export const RootNavigator = () => {
 
   return (
     <NavigationContainer
-      onReady={() => {
+      onReady={async () => {
         if (user) {
           setReady(true)
+          return
         }
+        await getInitialAttributeFromBranch()
         // TODO: Due to branch referral link delay appear, set 5 seconds static delay
         setTimeout(() => {
           setReady(true)
