@@ -108,6 +108,7 @@ import { CommentedPicture } from '../../components/CommentedPicture/CommentedPic
 import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
 import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
+import { LikeDecisionModal } from '../LikesDecision/LikesDecisionModal'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -376,8 +377,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk(null))
         dispatch(getUserThunk()) // should open survey modal or not based on updated user data
-
         await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
+        await queryClient.invalidateQueries(['Counters'])
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
           setTimeout(async () => {
@@ -639,42 +640,43 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     : isAwardedAsReferrer
     ? translate('refer.congrats_as_referrer')
     : translate('discover.willNotifyWhenLikeRefresh')
-  return isLikesDecisionVisible ? (
-    !recommendedUser?.interested ? (
-      <LikesDecision
-        from="discover"
-        cancel={() => {
-          setLikesDecisionVisible(false)
-          setShowTab(true)
-        }}
-        friend={recommendedUser as RecommendedUser}
-        type={selectedMedia?.type as 'image' | 'quote'}
-        remainingSuperLikes={remainingLikesData?.super as number}
-        id={selectedMedia?.id as string}
-        sendLike={onPressLikeHandler}
-        setShowTab={setShowTab}
-        mutateUpsertGrade={mutateUpsertGrade}
-        mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
-        reportReasonData={reportReasonData}
-      />
-    ) : (
-      <LikesReceive
-        from="discover"
-        cancel={() => {
-          setLikesDecisionVisible(false)
-          setShowTab(true)
-        }}
-        friend={recommendedUser}
-        type={selectedMedia?.type as 'image' | 'quote'}
-        id={selectedMedia?.id as string}
-        sendLike={onPressLikeHandler}
-        setShowTab={setShowTab}
-        mutateUpsertGrade={mutateUpsertGrade}
-        mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
-        reportReasonData={reportReasonData}
-      />
-    )
-  ) : (
+  // return isLikesDecisionVisible ? (
+  //   !recommendedUser?.interested ? (
+  //     <LikesDecision
+  //       from="discover"
+  //       cancel={() => {
+  //         setLikesDecisionVisible(false)
+  //         setShowTab(true)
+  //       }}
+  //       friend={recommendedUser as RecommendedUser}
+  //       type={selectedMedia?.type as 'image' | 'quote'}
+  //       remainingSuperLikes={remainingLikesData?.super as number}
+  //       id={selectedMedia?.id as string}
+  //       sendLike={onPressLikeHandler}
+  //       setShowTab={setShowTab}
+  //       mutateUpsertGrade={mutateUpsertGrade}
+  //       mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+  //       reportReasonData={reportReasonData}
+  //     />
+  //   ) : (
+  //     <LikesReceive
+  //       from="discover"
+  //       cancel={() => {
+  //         setLikesDecisionVisible(false)
+  //         setShowTab(true)
+  //       }}
+  //       friend={recommendedUser}
+  //       type={selectedMedia?.type as 'image' | 'quote'}
+  //       id={selectedMedia?.id as string}
+  //       sendLike={onPressLikeHandler}
+  //       setShowTab={setShowTab}
+  //       mutateUpsertGrade={mutateUpsertGrade}
+  //       mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+  //       reportReasonData={reportReasonData}
+  //     />
+  //   )
+  // ) : 
+  return  (
     <LinearGradient
       style={styles.container}
       colors={[white, gradientGray1, gradientGray2, gradientGray3]}
@@ -694,6 +696,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             ? Color.PURPLE
             : Color.WHITE
         }></MyStatusBar>
+        <LikeDecisionModal cancel={() => setLikesDecisionVisible(false)} />
       <HowToReachSurveyModal
         setIsThankYou={setIsThankYou}
         setSurveyVisible={setSurveyVisible}
@@ -753,6 +756,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           />
         </UpgradeModalContainer>
       )}
+      <LikeDecisionModal isVisible={isLikesDecisionVisible} cancel={() => setLikesDecisionVisible(false)} />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
