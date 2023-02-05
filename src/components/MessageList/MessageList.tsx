@@ -74,7 +74,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const netInfo = useNetInfo()
   const [composerMinHeight, setComposerMinHeight] = useState(undefined)
   const conversationUserChat = conversation?.members?.find(
-    (member) => member.user_id !== authUser?.id
+    (member) => member?.user_id !== authUser?.id
   )
   const { users } = useSelector((state: RootState) => state.auth)
 
@@ -192,7 +192,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
 
       const conversationUserGrades =
         matches &&
-        matches.grades?.filter((item) => item.user_id != authUser.id)[0]
+        matches.grades?.filter((item) => item?.user_id != authUser.id)[0]
       const isInitialMessage = messages?.filter((item) =>
         item?.text.includes('to start the chat')
       )
