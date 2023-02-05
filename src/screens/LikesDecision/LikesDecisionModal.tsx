@@ -21,6 +21,6 @@ export const LikeDecisionModal: FC<LikeDecisionModalProps> = ({ isVisible, cance
 
 const styles = StyleSheet.create({
     modal: { alignItems:'center'},
-    animatedContentContainer: {justifyContent:'center',},
+    animatedContentContainer: {flexGrow:1, justifyContent: 'center'},
 
 })
