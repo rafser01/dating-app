@@ -103,7 +103,8 @@ const MessageList = ({ authUser, conversation }: Props) => {
     if (
       conversationUserChat &&
       conversationUserChat?.user_id &&
-      users[conversationUserChat?.user_id]
+      users &&
+      Object.keys(users).includes(conversationUserChat?.user_id)
     ) {
       compareAndUpdate(
         conversationUser || {},
