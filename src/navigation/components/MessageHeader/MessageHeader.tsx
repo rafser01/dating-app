@@ -122,7 +122,7 @@ const MessageHeader = ({ onBack }: MessageHeaderProps) => {
   const { user: authUser } = useSelector((state: RootState) => state.auth)
   const { conversation } = useSelector((state: RootState) => state.matches)
   const conversationUserChat = conversation?.members?.find(
-    (member) => member.user_id !== authUser?.id
+    (member) => member?.user_id !== authUser?.id
   )
   const handleBack = async () => {
     onBack()

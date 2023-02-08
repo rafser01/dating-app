@@ -28,7 +28,7 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
   const { conversation } = useSelector((state: RootState) => state.matches)
 
   const conversationUserChat = conversation?.members?.find(
-    (member) => member.user_id !== authUser?.id
+    (member) => member?.user_id !== authUser?.id
   )
 
   const { data: conversationUser } = useQuery<TUser, Error>(
