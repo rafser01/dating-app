@@ -17,4 +17,5 @@ export type TLikesDecision = {
   mutateUpsertGrade: (v: TUpsertGradeRequest) => void
   mutateReportOrUnmatchGrade: (body: TReportOrUnmatchUserRequest) => void
   reportReasonData: TReportReasons
+  shouldAnimate?: boolean
 }

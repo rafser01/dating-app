@@ -41,7 +41,8 @@ export const Photo: React.FC<Props> = ({
                 ? palette.lightYellow
                 : palette.purpleLight,
             },
-          ]}>
+          ]}
+          >
           <Text size={16}>{comment}</Text>
           <View
             style={[

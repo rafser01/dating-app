@@ -1,9 +1,10 @@
-import React from 'react'
-import { StyleSheet, View } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { Animated, StyleSheet, View } from 'react-native'
 import { TUser } from '../../../fetchers/users.types'
 import { DiscoverPreference, ReportIcon } from '../../Discover/Discover.styled'
 import { Title } from './Title'
 import DotIcon from '../../../assets/icons/elipses.png'
+import { SCREEN_WIDTH } from '../../../constants'
 
 type Props = {
   friend: TUser
@@ -14,21 +15,38 @@ type Props = {
 export const TitleBar: React.FC<Props> = ({
   friend,
   openActionSheet,
-  hasStar,
+  hasStar
 }) => {
+  const opacity = useRef(new Animated.Value(0)).current
+  const [opacityAmount, setOpacityAmount] = useState(0)
+  useEffect(()=> {
+    opacity.setValue(0)
+    Animated.timing(opacity, {
+      toValue: 1,
+      duration: 400,
+      useNativeDriver: true
+    }).start()
+  }, [])
+  useEffect(() => {
+    opacity.addListener(event => {
+      setOpacityAmount(event.value)
+    })
+  }, [])
   return (
-    <View style={styles.container}>
+    <Animated.View style={[styles.container, {opacity:opacityAmount }]}>
       <Title friend={friend} hasStar={hasStar} />
       {openActionSheet && (
         <DiscoverPreference onPress={openActionSheet}>
           <ReportIcon style={styles.icon} source={DotIcon} />
         </DiscoverPreference>
       )}
-    </View>
+    </Animated.View>
   )
 }
 
 const styles = StyleSheet.create({
-  container: { flexDirection: 'row', flex: 1, justifyContent: 'space-between' },
+  container: { flexDirection: 'row',  justifyContent: 'space-between', paddingHorizontal: 20,
+   width: SCREEN_WIDTH,
+},
   icon: { width: 18 },
 })
