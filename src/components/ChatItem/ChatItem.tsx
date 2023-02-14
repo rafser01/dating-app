@@ -21,7 +21,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
   const currentConversation = conversation
   const lastMessage = currentConversation?.last_message
   const otherUser = currentConversation?.members.find(
-    (member) => member.user_id !== authUser.id
+    (member) => member?.user_id !== authUser.id
   )
   const isDeleted = !otherUser
 
