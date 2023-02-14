@@ -572,10 +572,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useOnceCall(() => {
     if (!user?.tutorial_watched) {
-      if (shouldRefreshLikesPromptShow) {
+      if (
+        shouldRefreshLikesPromptShow ||
+        isAwardedAsReferee ||
+        isAwardedAsReferrer
+      ) {
         setTimeout(() => {
           setShowTutorialModal(true)
-        }, 4000)
+        }, 5000)
+      } else {
+        setTimeout(() => {
+          setShowTutorialModal(true)
+        }, 1500)
       }
     }
   }, !!user)
@@ -623,7 +631,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       return false
     }
   }
-
   const MyStatusBar = ({
     backgroundColor,
     height,
