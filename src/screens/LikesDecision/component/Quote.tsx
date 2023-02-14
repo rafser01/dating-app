@@ -6,14 +6,14 @@ import { getUserQuotes } from '../../../fetchers/user_quotes'
 import { TUserQuote } from '../../../fetchers/user_quotes.types'
 import { Props } from '../type'
 
-export const Quote: React.FC<Props> = ({ friend, id, setQuoteViewHeight }) => {
+export const Quote: React.FC<Props> = ({ friend, id }) => {
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
     ['UserQuotes', id],
     () => getUserQuotes(friend.id)
   )
 
   return (
-    <View onLayout={(e) => setQuoteViewHeight(e.nativeEvent.layout.height)}>
+    <View>
       <ProfileAnswerCard
         question={
           userQuotesData?.filter(

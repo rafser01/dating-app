@@ -18,4 +18,5 @@ export type TLikesDecision = {
   mutateReportOrUnmatchGrade: (body: TReportOrUnmatchUserRequest) => void
   reportReasonData: TReportReasons
   shouldAnimate?: boolean
+  setSendLikeAnimation: (value: boolean) => void
 }

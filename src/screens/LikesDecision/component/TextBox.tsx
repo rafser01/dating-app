@@ -61,11 +61,11 @@ export const TextBox: React.FC<Props> = ({
               </Animatable.Text>
             )}
           </View>
-          <TouchableOpacity
+          {/* <TouchableOpacity
             onPress={() => Keyboard.dismiss()}
             style={styles.height}>
             <Text>{translate('common.done')}</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
       )}
     </View>

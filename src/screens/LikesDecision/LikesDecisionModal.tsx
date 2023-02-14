@@ -1,18 +1,22 @@
-import React, { FC, useEffect, useRef, useState } from 'react';
-import { Animated, Platform, StyleSheet, View } from 'react-native';
+import React, { FC, forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { Animated, StyleSheet, View } from 'react-native';
 import { BlurView } from '@react-native-community/blur'
-import Modal from "react-native-modal";
-import { Text } from '../../components';
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants';
+import Modal, {SupportedAnimation} from "react-native-modal";
+
 
 type LikeDecisionModalProps = {
     isVisible: boolean
     cancel: void
 }
-export const LikeDecisionModal: FC<LikeDecisionModalProps> = ({ isVisible, children }) => {
+export const LikeDecisionModal: FC<LikeDecisionModalProps> = forwardRef(({ isVisible, children }, ref) => {
     const [blurAmount, setBlurAmount] = useState(0)
     const opacity = useRef(new Animated.Value(0)).current
+    const [animationOutType, setAnimationOutType] = useState<SupportedAnimation>('fadeOut')
     useEffect(()=> {
+        if(!isVisible) {
+              
+            return
+        }
         opacity.setValue(0)
         Animated.timing(opacity, {
             toValue: 15,
@@ -21,21 +25,24 @@ export const LikeDecisionModal: FC<LikeDecisionModalProps> = ({ isVisible, child
         }).start()
     }, [isVisible])
     useEffect(() => {
-        // opacity = new Animated.Value(0)
         opacity.addListener(v => {
             setBlurAmount(v.value)
         })
     }, [])
+    useImperativeHandle(ref, ()=> ({
+        onClose(type: 'like'|'super-like'){
+            if(type=='super-like'){
+                setAnimationOutType('zoomOut')
+                // set default animation out type;
+                setTimeout(() => {
+                    setAnimationOutType('fadeOut')
+                }, 2000);
+            }
+        }
+    }))
     return (
-        <Modal animationIn={'fadeIn'} style={styles.modal} transparent={true}  animationOutTiming={1} animationInTiming={50} isVisible={isVisible} backdropColor='white' backdropOpacity={.8} >
-            {/* <Animated.ScrollView   contentContainerStyle={styles.animatedContentContainer}>
-
-                    {children}
-
-            </Animated.ScrollView> */}
-            
-            
-            
+        <Modal
+         animationOut={animationOutType} animationIn={'fadeIn'} style={styles.modal}  animationOutTiming={0} animationInTiming={0} isVisible={isVisible} backdropColor='white' backdropOpacity={.8} >            
             <BlurView
               blurType={'light'}
               blurAmount={blurAmount}
@@ -50,11 +57,10 @@ export const LikeDecisionModal: FC<LikeDecisionModalProps> = ({ isVisible, child
          
         </Modal>
     )
-}
+})
 
 const styles = StyleSheet.create({
     modal: { margin: 0},
-    // animatedContentContainer: {flexGrow:1, justifyContent: 'center', marginTop: -50},
     blurView: {
         position: 'absolute',
     top: 0,

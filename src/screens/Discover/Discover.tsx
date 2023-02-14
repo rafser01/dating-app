@@ -109,6 +109,7 @@ import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetI
 import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
 import { LikeDecisionModal } from '../LikesDecision/LikesDecisionModal'
+import { SendSuperLikesAnimation } from '../LikesDecision/SendSuperLikesAnimation'
 
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -116,7 +117,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   const discoverProfileRef = useRef();
-
+  const likeDecisionModalRef = useRef()
   const queryClient = useQueryClient()
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
@@ -144,6 +145,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     id: string
     type: 'image' | 'quote'
   } | null>(null)
+  const [isSendLikeAnimationVisible, setSendLikeAnimation] =
+    useState<boolean>(false)
   const {
     isRefreshTokenLoading,
     user,
@@ -702,25 +705,53 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             ? Color.PURPLE
             : Color.WHITE
         }></MyStatusBar>
-      <LikeDecisionModal isVisible={isLikesDecisionVisible} >
-        <LikesDecision
-          from="discover"
-          cancel={() => {
-            setLikesDecisionVisible(false)
-            setShowTab(true)
-          }}
-          friend={recommendedUser as RecommendedUser}
-          type={selectedMedia?.type as 'image' | 'quote'}
-          remainingSuperLikes={remainingLikesData?.super as number}
-          id={selectedMedia?.id as string}
-          sendLike={onPressLikeHandler}
-          setShowTab={setShowTab}
-          mutateUpsertGrade={mutateUpsertGrade}
-          mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
-          reportReasonData={reportReasonData}
-          shouldAnimate={isLikesDecisionVisible}
-        />
+      <LikeDecisionModal ref={likeDecisionModalRef} isVisible={isLikesDecisionVisible} >
+        {
+            !recommendedUser?.interested ?  <LikesDecision
+              from="discover"
+              cancel={() => {
+                setLikesDecisionVisible(false)
+                setShowTab(true)
+              }}
+              friend={recommendedUser as RecommendedUser}
+              type={selectedMedia?.type as 'image' | 'quote'}
+              remainingSuperLikes={remainingLikesData?.super as number}
+              id={selectedMedia?.id as string}
+              sendLike={onPressLikeHandler}
+              setShowTab={setShowTab}
+              mutateUpsertGrade={mutateUpsertGrade}
+              mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+              reportReasonData={reportReasonData}
+              shouldAnimate={isLikesDecisionVisible}
+              setSendLikeAnimation={(value: boolean)=> {
+                likeDecisionModalRef?.current?.onClose('super-like')
+                setSendLikeAnimation(value)
+              }}
+            /> : <LikesReceive
+                  from="discover"
+                  cancel={() => {
+                    setLikesDecisionVisible(false)
+                    setShowTab(true)
+                  }}
+                  friend={recommendedUser}
+                  type={selectedMedia?.type as 'image' | 'quote'}
+                  id={selectedMedia?.id as string}
+                  sendLike={onPressLikeHandler}
+                  setShowTab={setShowTab}
+                  mutateUpsertGrade={mutateUpsertGrade}
+                  mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+                  reportReasonData={reportReasonData}
+                />
+              
+              
+        }
+        
       </LikeDecisionModal>
+      {isSendLikeAnimationVisible && (
+        <SendSuperLikesAnimation
+          stopAnimation={() => setSendLikeAnimation(false)}
+        />
+      )}
       <HowToReachSurveyModal
         setIsThankYou={setIsThankYou}
         setSurveyVisible={setSurveyVisible}

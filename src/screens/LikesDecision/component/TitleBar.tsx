@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import { TUser } from '../../../fetchers/users.types'
 import { DiscoverPreference, ReportIcon } from '../../Discover/Discover.styled'
@@ -12,11 +12,11 @@ type Props = {
   hasStar: boolean
 }
 
-export const TitleBar: React.FC<Props> = ({
+export const TitleBar: React.FC<Props> = forwardRef(({
   friend,
   openActionSheet,
   hasStar
-}) => {
+}, ref) => {
   const opacity = useRef(new Animated.Value(0)).current
   const [opacityAmount, setOpacityAmount] = useState(0)
   useEffect(()=> {
@@ -32,6 +32,16 @@ export const TitleBar: React.FC<Props> = ({
       setOpacityAmount(event.value)
     })
   }, [])
+  useImperativeHandle(ref, () => ({
+    onClose: () => {
+        opacity.setValue(.7)
+        Animated.timing(opacity, {
+          toValue: 0,
+          duration: 100,
+          useNativeDriver: true
+        }).start()
+    }
+  }))
   return (
     <Animated.View style={[styles.container, {opacity:opacityAmount }]}>
       <Title friend={friend} hasStar={hasStar} />
@@ -42,7 +52,8 @@ export const TitleBar: React.FC<Props> = ({
       )}
     </Animated.View>
   )
-}
+})
+
 
 const styles = StyleSheet.create({
   container: { flexDirection: 'row',  justifyContent: 'space-between', paddingHorizontal: 20,
