@@ -83,7 +83,7 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
     setShowTab(false)
   }, [])
 
-  
+  console.log('element ', element)
 
   const openActionSheet = () => {
     if (!friend) {
@@ -101,11 +101,11 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
   return (
     <DecisionContainer calculateCenter={calculateCenter} containerStyle={containerStyle} setContainerStyle={setContainerStyle}>
       <ImageQuoteAnimatedView  
-      // comment={friend?.comment
-      //         ? friend.comment
-      //         : friend?.super_like
-      //         ? translate('likesDecision.sent_You_A_superlike')
-      //         : translate('likesDecision.liked_your_photo')}
+      comment={friend?.comment
+              ? friend.comment
+              : friend?.super_like
+              ? translate('likesDecision.sent_You_A_superlike')
+              : translate('likesDecision.liked_your_photo')}
               animateComment={animateComment}
               element={element}
               friend={user as RecommendedUser}
