@@ -621,7 +621,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       return false
     }
   }
-
   const MyStatusBar = ({
     backgroundColor,
     height,
