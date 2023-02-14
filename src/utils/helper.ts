@@ -1,5 +1,8 @@
 import { Platform } from 'react-native'
-import { TProfileMeasurement, TSelectedElement } from '../store/likes/Likes.type'
+import {
+  TProfileMeasurement,
+  TSelectedElement,
+} from '../store/likes/Likes.type'
 
 /**
  * @description device is android or ios
@@ -12,14 +15,16 @@ export const subtractYears = (numOfYears: number, date = new Date()) => {
   return date
 }
 
-
-export const extractSelectedElement = (setElement : (v: TProfileMeasurement) => void,selectedElement : TSelectedElement,profileMeasurement: TProfileMeasurement  ) => {
-  if(!setElement || !selectedElement || !profileMeasurement){
+export const extractSelectedElement = (
+  setElement: (v: TProfileMeasurement) => void,
+  selectedElement: TSelectedElement,
+  profileMeasurement: TProfileMeasurement
+) => {
+  if (!setElement || !selectedElement || !profileMeasurement) {
     return
   }
-  if(selectedElement?.elementType == 'image'){
-
-    switch(selectedElement?.index){
+  if (selectedElement?.elementType == 'image') {
+    switch (selectedElement?.index) {
       case 0:
         setElement(profileMeasurement['pic1View' as KeyType])
         return
@@ -39,8 +44,8 @@ export const extractSelectedElement = (setElement : (v: TProfileMeasurement) => 
         setElement(profileMeasurement['pic6View' as KeyType])
         return
     }
-  } else if(selectedElement?.elementType == 'quote'){
-    switch(selectedElement?.index){
+  } else if (selectedElement?.elementType == 'quote') {
+    switch (selectedElement?.index) {
       case 0:
         setElement(profileMeasurement['quote1View' as KeyType])
         return

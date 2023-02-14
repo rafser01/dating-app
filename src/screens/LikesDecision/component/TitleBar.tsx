@@ -1,5 +1,11 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import React, {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react'
+import { Animated, StyleSheet } from 'react-native'
 import { TUser } from '../../../fetchers/users.types'
 import { DiscoverPreference, ReportIcon } from '../../Discover/Discover.styled'
 import { Title } from './Title'
@@ -12,52 +18,58 @@ type Props = {
   hasStar: boolean
 }
 
-export const TitleBar: React.FC<Props> = forwardRef(({
-  friend,
-  openActionSheet,
-  hasStar
-}, ref) => {
-  const opacity = useRef(new Animated.Value(0)).current
-  const [opacityAmount, setOpacityAmount] = useState(0)
-  useEffect(()=> {
-    opacity.setValue(0)
-    Animated.timing(opacity, {
-      toValue: 1,
-      duration: 400,
-      useNativeDriver: true
-    }).start()
-  }, [])
-  useEffect(() => {
-    opacity.addListener(event => {
-      setOpacityAmount(event.value)
-    })
-  }, [])
-  useImperativeHandle(ref, () => ({
-    onClose: () => {
-        opacity.setValue(.7)
+export const TitleBar: React.FC<Props> = forwardRef(
+  ({ friend, openActionSheet, hasStar }, ref) => {
+    const opacity = useRef(new Animated.Value(0)).current
+    const [opacityAmount, setOpacityAmount] = useState(0)
+    useEffect(() => {
+      open()
+    }, [])
+    useEffect(() => {
+      opacity.addListener((event) => {
+        setOpacityAmount(event.value)
+      })
+    }, [])
+    const open = () => {
+      opacity.setValue(0)
+      Animated.timing(opacity, {
+        toValue: 1,
+        duration: 400,
+        useNativeDriver: true,
+      }).start()
+    }
+    useImperativeHandle(ref, () => ({
+      onClose: () => {
+        opacity.setValue(0.7)
         Animated.timing(opacity, {
           toValue: 0,
           duration: 100,
-          useNativeDriver: true
+          useNativeDriver: true,
         }).start()
-    }
-  }))
-  return (
-    <Animated.View style={[styles.container, {opacity:opacityAmount }]}>
-      <Title friend={friend} hasStar={hasStar} />
-      {openActionSheet && (
-        <DiscoverPreference onPress={openActionSheet}>
-          <ReportIcon style={styles.icon} source={DotIcon} />
-        </DiscoverPreference>
-      )}
-    </Animated.View>
-  )
-})
-
+      },
+      open() {
+        open()
+      },
+    }))
+    return (
+      <Animated.View style={[styles.container, { opacity: opacityAmount }]}>
+        <Title friend={friend} hasStar={hasStar} />
+        {openActionSheet && (
+          <DiscoverPreference onPress={openActionSheet}>
+            <ReportIcon style={styles.icon} source={DotIcon} />
+          </DiscoverPreference>
+        )}
+      </Animated.View>
+    )
+  }
+)
 
 const styles = StyleSheet.create({
-  container: { flexDirection: 'row',  justifyContent: 'space-between', paddingHorizontal: 20,
-   width: SCREEN_WIDTH,
-},
+  container: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    width: SCREEN_WIDTH,
+  },
   icon: { width: 18 },
 })

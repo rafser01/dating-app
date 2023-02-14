@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react'
-import { Keyboard, TouchableOpacity, View } from 'react-native'
+import { Keyboard, View } from 'react-native'
 import { TextInput } from 'react-native-gesture-handler'
 import * as Animatable from 'react-native-animatable'
 import { palette } from '../../../theme'
 import { styles } from '../LikesDecision.styles'
-import { Text } from '../../../components'
+
 import { translate } from '../../../i18n'
 
 type Props = {

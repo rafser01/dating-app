@@ -1,6 +1,6 @@
 import React from 'react'
 
-import {StyleSheet, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import Image from '../Image'
 import { PhotoCardProps } from './PhotoCard.props'
 import { SCREEN_WIDTH } from '../../constants/layout'

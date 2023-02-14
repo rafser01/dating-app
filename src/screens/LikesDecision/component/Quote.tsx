@@ -1,26 +1,24 @@
 import React from 'react'
 import { View } from 'react-native'
-import { useQuery } from 'react-query'
+
+import { useSelector } from 'react-redux'
 import ProfileAnswerCard from '../../../components/ProfileAnswerCard'
-import { getUserQuotes } from '../../../fetchers/user_quotes'
-import { TUserQuote } from '../../../fetchers/user_quotes.types'
+
+import { RootState } from '../../../store'
 import { Props } from '../type'
 
-export const Quote: React.FC<Props> = ({ friend, id }) => {
-  const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
-    ['UserQuotes', id],
-    () => getUserQuotes(friend.id)
-  )
+export const Quote: React.FC<Props> = ({ id }) => {
+  const { friendQuotes } = useSelector((state: RootState) => state.likes)
 
   return (
     <View>
       <ProfileAnswerCard
         question={
-          userQuotesData?.filter(
-            (item) => item.id == (id || userQuotesData[0].id)
+          friendQuotes?.filter(
+            (item) => item.id == (id || friendQuotes[0].id)
           )[0]?.prompt?.text || ''
         }
-        answer={userQuotesData?.filter((item) => item.id == id)[0]?.quote || ''}
+        answer={friendQuotes?.filter((item) => item.id == id)[0]?.quote || ''}
       />
     </View>
   )

@@ -110,13 +110,13 @@ import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
 import { LikeDecisionModal } from '../LikesDecision/LikesDecisionModal'
 import { SendSuperLikesAnimation } from '../LikesDecision/SendSuperLikesAnimation'
-
+import { useIsFocused } from '@react-navigation/native'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
-  const discoverProfileRef = useRef();
+  const discoverProfileRef = useRef()
   const likeDecisionModalRef = useRef()
   const queryClient = useQueryClient()
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
@@ -161,6 +161,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const theme = useTheme()
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
 
+  const isFocused = useIsFocused()
+
   const { data: remainingLikesData } = useQuery(
     [QUERY_USER_REMAINING_LIKES, user?.id],
     () => getUserRemainingLikes(),
@@ -175,7 +177,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
       const userAccountAge = Math.floor(
         (new Date().getTime() - new Date(user?.created_at as Date).getTime()) /
-        (24 * 60 * 60 * 1000)
+          (24 * 60 * 60 * 1000)
       )
       const numberOfWeeks =
         typeof userAccountAge === 'number' ? userAccountAge / 7 : 0
@@ -391,10 +393,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             topRef.current?.scrollTo({ y: 0, animated: false })
           }, 1000)
 
-          if (
-            numberOfLikesSent % 10 == 0 ||
-            (remainingLikesData && remainingLikesData?.regular == 2)
-          ) {
+          if (remainingLikesData && remainingLikesData?.regular == 2) {
             navigation.navigate('REFER', { screen: 'ReferIntro' })
           } else {
             if (response.matched_user) {
@@ -470,6 +469,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
     }
   )
+
+  useEffect(() => {
+    if (isFocused) {
+      discoverProfileRef?.current?.onScrollParent()
+    }
+  }, [isFocused])
 
   useEffect(() => {
     if (!isRefreshTokenLoading) {
@@ -602,7 +607,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   const onPressLikeHandler = () => {
-    setLikesDecisionVisible(false)
+    setTimeout(() => {
+      setLikesDecisionVisible(false)
+    }, 500)
+    likeDecisionModalRef?.current?.onClose('like')
     setIsLike(true)
   }
 
@@ -654,44 +662,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const refreshNotificationMessage = isAwardedAsReferee
     ? translate('refer.congrats_as_referee')
     : isAwardedAsReferrer
-      ? translate('refer.congrats_as_referrer')
-      : translate('discover.willNotifyWhenLikeRefresh')
-  // return isLikesDecisionVisible ? (
-  //   !recommendedUser?.interested ? (
-  //     <LikesDecision
-  //       from="discover"
-  //       cancel={() => {
-  //         setLikesDecisionVisible(false)
-  //         setShowTab(true)
-  //       }}
-  //       friend={recommendedUser as RecommendedUser}
-  //       type={selectedMedia?.type as 'image' | 'quote'}
-  //       remainingSuperLikes={remainingLikesData?.super as number}
-  //       id={selectedMedia?.id as string}
-  //       sendLike={onPressLikeHandler}
-  //       setShowTab={setShowTab}
-  //       mutateUpsertGrade={mutateUpsertGrade}
-  //       mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
-  //       reportReasonData={reportReasonData}
-  //     />
-  //   ) : (
-  //     <LikesReceive
-  //       from="discover"
-  //       cancel={() => {
-  //         setLikesDecisionVisible(false)
-  //         setShowTab(true)
-  //       }}
-  //       friend={recommendedUser}
-  //       type={selectedMedia?.type as 'image' | 'quote'}
-  //       id={selectedMedia?.id as string}
-  //       sendLike={onPressLikeHandler}
-  //       setShowTab={setShowTab}
-  //       mutateUpsertGrade={mutateUpsertGrade}
-  //       mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
-  //       reportReasonData={reportReasonData}
-  //     />
-  //   )
-  // ) : 
+    ? translate('refer.congrats_as_referrer')
+    : translate('discover.willNotifyWhenLikeRefresh')
   return (
     <LinearGradient
       style={styles.container}
@@ -700,59 +672,60 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
-            isAwardedAsReferee ||
-            isAwardedAsReferrer
+          isAwardedAsReferee ||
+          isAwardedAsReferrer
             ? StatusBarManager.HEIGHT
             : 0
         }
         backgroundColor={
           (isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
-            isAwardedAsReferee ||
-            isAwardedAsReferrer
+          isAwardedAsReferee ||
+          isAwardedAsReferrer
             ? Color.PURPLE
             : Color.WHITE
         }></MyStatusBar>
-      <LikeDecisionModal ref={likeDecisionModalRef} isVisible={isLikesDecisionVisible} >
-        {
-            !recommendedUser?.interested ?  <LikesDecision
-              from="discover"
-              cancel={() => {
-                setLikesDecisionVisible(false)
-                setShowTab(true)
-              }}
-              friend={recommendedUser as RecommendedUser}
-              type={selectedMedia?.type as 'image' | 'quote'}
-              remainingSuperLikes={remainingLikesData?.super as number}
-              id={selectedMedia?.id as string}
-              sendLike={onPressLikeHandler}
-              setShowTab={setShowTab}
-              mutateUpsertGrade={mutateUpsertGrade}
-              mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
-              reportReasonData={reportReasonData}
-              shouldAnimate={isLikesDecisionVisible}
-              setSendLikeAnimation={(value: boolean)=> {
-                likeDecisionModalRef?.current?.onClose('super-like')
-                setSendLikeAnimation(value)
-              }}
-            /> : <LikesReceive
-                  from="discover"
-                  cancel={() => {
-                    setLikesDecisionVisible(false)
-                    setShowTab(true)
-                  }}
-                  friend={recommendedUser}
-                  type={selectedMedia?.type as 'image' | 'quote'}
-                  id={selectedMedia?.id as string}
-                  sendLike={onPressLikeHandler}
-                  setShowTab={setShowTab}
-                  mutateUpsertGrade={mutateUpsertGrade}
-                  mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
-                  reportReasonData={reportReasonData}
-                />
-              
-              
-        }
-        
+      <LikeDecisionModal
+        ref={likeDecisionModalRef}
+        isVisible={isLikesDecisionVisible}>
+        {!recommendedUser?.interested ? (
+          <LikesDecision
+            from="discover"
+            cancel={() => {
+              setLikesDecisionVisible(false)
+              setShowTab(true)
+            }}
+            friend={recommendedUser as RecommendedUser}
+            type={selectedMedia?.type as 'image' | 'quote'}
+            remainingSuperLikes={remainingLikesData?.super as number}
+            id={selectedMedia?.id as string}
+            sendLike={onPressLikeHandler}
+            setShowTab={setShowTab}
+            mutateUpsertGrade={mutateUpsertGrade}
+            mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+            reportReasonData={reportReasonData}
+            shouldAnimate={isLikesDecisionVisible}
+            setSendLikeAnimation={(value: boolean) => {
+              likeDecisionModalRef?.current?.onClose('super-like')
+              setSendLikeAnimation(value)
+            }}
+          />
+        ) : (
+          <LikesReceive
+            from="discover"
+            cancel={() => {
+              setLikesDecisionVisible(false)
+              setShowTab(true)
+            }}
+            friend={recommendedUser}
+            type={selectedMedia?.type as 'image' | 'quote'}
+            id={selectedMedia?.id as string}
+            sendLike={onPressLikeHandler}
+            setShowTab={setShowTab}
+            mutateUpsertGrade={mutateUpsertGrade}
+            mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+            reportReasonData={reportReasonData}
+          />
+        )}
       </LikeDecisionModal>
       {isSendLikeAnimationVisible && (
         <SendSuperLikesAnimation
@@ -766,8 +739,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         isThankYou={isThankYou}
       />
       {(isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
-        isAwardedAsReferee ||
-        isAwardedAsReferrer ? ( // test the congrats design first
+      isAwardedAsReferee ||
+      isAwardedAsReferrer ? ( // test the congrats design first
         <RefreshNotification
           hasIcon={isAwardedAsReferee || isAwardedAsReferrer ? false : true}
           message={refreshNotificationMessage}
@@ -818,7 +791,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           />
         </UpgradeModalContainer>
       )}
-
 
       <ScrollView
         showsVerticalScrollIndicator={false}

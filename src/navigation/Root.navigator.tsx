@@ -60,7 +60,6 @@ const RootStack = ({ isReady }: Props) => {
     if (!authUser) return
     setContextUser(authUser)
   }, [authUser])
-
   /**
    * Register background task for PN
    */
@@ -182,7 +181,7 @@ export const RootNavigator = () => {
   return (
     <NavigationContainer
       onReady={async () => {
-        if (user) {
+        if (user && Object.keys(user).length) {
           setReady(true)
           return
         }
@@ -190,7 +189,7 @@ export const RootNavigator = () => {
         // TODO: Due to branch referral link delay appear, set 5 seconds static delay
         setTimeout(() => {
           setReady(true)
-        }, 3000)
+        }, 6000)
       }}
       linking={linkingConfig({
         setPendingNotification,

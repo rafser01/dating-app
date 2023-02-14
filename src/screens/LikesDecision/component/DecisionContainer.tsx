@@ -1,24 +1,36 @@
 import React from 'react'
-import { LayoutChangeEvent, StyleSheet, View, ViewStyle } from 'react-native'
+import {
+  KeyboardAvoidingView,
+  LayoutChangeEvent,
+  StyleSheet,
+  ViewStyle,
+} from 'react-native'
 type TDecisionContainer = {
-    calculateCenter: (value: number) => number
-    setContainerStyle: (value: ViewStyle) => void
-    containerStyle: ViewStyle
+  calculateCenter: (value: number) => number
+  setContainerStyle: (value: ViewStyle) => void
+  containerStyle: ViewStyle
 }
-export const DecisionContainer: React.FC<TDecisionContainer> = ({children, calculateCenter, setContainerStyle, containerStyle}) => {
-    console.log('container style ', containerStyle)
-    return (
-        <View  onLayout={(event: LayoutChangeEvent) => {
-            setContainerStyle({'marginTop': calculateCenter(event?.nativeEvent?.layout?.height)})
-          }} style={[styles.container, { marginTop: containerStyle?.marginTop}]}>
-
-          {
-            children
-          }
-        </View>
-    )
+export const DecisionContainer: React.FC<TDecisionContainer> = ({
+  children,
+  calculateCenter,
+  setContainerStyle,
+  containerStyle,
+}) => {
+  return (
+    <KeyboardAvoidingView
+      behavior="position"
+      enabled
+      onLayout={(event: LayoutChangeEvent) => {
+        setContainerStyle({
+          marginTop: calculateCenter(event?.nativeEvent?.layout?.height),
+        })
+      }}
+      style={[styles.container, { marginTop: containerStyle?.marginTop }]}>
+      {children}
+    </KeyboardAvoidingView>
+  )
 }
 
 const styles = StyleSheet.create({
-    container: {flex: 1,  position: 'absolute', alignSelf:'center'}
+  container: { flex: 1, position: 'absolute', alignSelf: 'center' },
 })

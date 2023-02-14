@@ -29,7 +29,8 @@ export const Photo: React.FC<Props> = ({
 
     return getImageUrl(image)
   }
-
+  const maxHeight = comment && comment?.length > 60 ? 80 : 60
+  const marginTop = comment && comment?.length > 29 ? -40 : -30
   const Comment = () => {
     return (
       <>
@@ -41,9 +42,12 @@ export const Photo: React.FC<Props> = ({
                 ? palette.lightYellow
                 : palette.purpleLight,
             },
-          ]}
-          >
-          <Text size={16}>{comment}</Text>
+            {
+              maxHeight: maxHeight,
+              marginTop: marginTop,
+            },
+          ]}>
+          <Text size={16}>{comment?.substring(0, 58).concat('...')}</Text>
           <View
             style={[
               styles.leftArrow,

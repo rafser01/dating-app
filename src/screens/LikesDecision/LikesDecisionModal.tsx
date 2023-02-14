@@ -1,72 +1,84 @@
-import React, { FC, forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
+import React, {
+  FC,
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react'
+import { Animated, StyleSheet, View } from 'react-native'
 import { BlurView } from '@react-native-community/blur'
-import Modal, {SupportedAnimation} from "react-native-modal";
-
+import Modal, { SupportedAnimation } from 'react-native-modal'
 
 type LikeDecisionModalProps = {
-    isVisible: boolean
-    cancel: void
+  isVisible: boolean
+  cancel: void
 }
-export const LikeDecisionModal: FC<LikeDecisionModalProps> = forwardRef(({ isVisible, children }, ref) => {
+export const LikeDecisionModal: FC<LikeDecisionModalProps> = forwardRef(
+  ({ isVisible, children }, ref) => {
     const [blurAmount, setBlurAmount] = useState(0)
     const opacity = useRef(new Animated.Value(0)).current
-    const [animationOutType, setAnimationOutType] = useState<SupportedAnimation>('fadeOut')
-    useEffect(()=> {
-        if(!isVisible) {
-              
-            return
-        }
-        opacity.setValue(0)
-        Animated.timing(opacity, {
-            toValue: 15,
-            duration: 300,
-            useNativeDriver: false
-        }).start()
+    const [animationOutType, setAnimationOutType] =
+      useState<SupportedAnimation>('fadeOut')
+    const [animationOutTime, setAnimationOutTime] = useState<number>(0)
+    useEffect(() => {
+      if (!isVisible) {
+        return
+      }
+      opacity.setValue(0)
+      Animated.timing(opacity, {
+        toValue: 15,
+        duration: 300,
+        useNativeDriver: false,
+      }).start()
     }, [isVisible])
     useEffect(() => {
-        opacity.addListener(v => {
-            setBlurAmount(v.value)
-        })
+      opacity.addListener((v) => {
+        setBlurAmount(v.value)
+      })
     }, [])
-    useImperativeHandle(ref, ()=> ({
-        onClose(type: 'like'|'super-like'){
-            if(type=='super-like'){
-                setAnimationOutType('zoomOut')
-                // set default animation out type;
-                setTimeout(() => {
-                    setAnimationOutType('fadeOut')
-                }, 2000);
-            }
+    useImperativeHandle(ref, () => ({
+      onClose(type: 'like' | 'super-like') {
+        if (type == 'super-like' || type == 'like') {
+          setAnimationOutType('zoomOut')
+          setAnimationOutTime(400)
+          // set default animation out type;
+          setTimeout(() => {
+            setAnimationOutType('fadeOut')
+            setAnimationOutTime(0.1)
+          }, 2000)
         }
+      },
     }))
     return (
-        <Modal
-         animationOut={animationOutType} animationIn={'fadeIn'} style={styles.modal}  animationOutTiming={0} animationInTiming={0} isVisible={isVisible} backdropColor='white' backdropOpacity={.8} >            
-            <BlurView
-              blurType={'light'}
-              blurAmount={blurAmount}
-              overlayColor={'dark'}
-              style={styles.blurView}
-            >
-                <View>
-                {children}
-                </View>
-                </BlurView>
-            
-         
-        </Modal>
+      <Modal
+        animationOut={animationOutType}
+        animationIn={'fadeIn'}
+        style={styles.modal}
+        animationOutTiming={animationOutTime}
+        animationInTiming={0}
+        isVisible={isVisible}
+        backdropColor="white"
+        backdropOpacity={0.8}>
+        <BlurView
+          blurType={'light'}
+          blurAmount={blurAmount}
+          overlayColor={'dark'}
+          style={styles.blurView}>
+          <View>{children}</View>
+        </BlurView>
+      </Modal>
     )
-})
+  }
+)
 
 const styles = StyleSheet.create({
-    modal: { margin: 0},
-    blurView: {
-        position: 'absolute',
+  modal: { margin: 0 },
+  blurView: {
+    position: 'absolute',
     top: 0,
     left: 0,
     bottom: 0,
-    right: 0
-  }
-
+    right: 0,
+  },
 })
