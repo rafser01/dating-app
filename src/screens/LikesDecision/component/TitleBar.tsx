@@ -1,9 +1,16 @@
-import React from 'react'
-import { StyleSheet, View } from 'react-native'
+import React, {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react'
+import { Animated, StyleSheet } from 'react-native'
 import { TUser } from '../../../fetchers/users.types'
 import { DiscoverPreference, ReportIcon } from '../../Discover/Discover.styled'
 import { Title } from './Title'
 import DotIcon from '../../../assets/icons/elipses.png'
+import { SCREEN_WIDTH } from '../../../constants'
 
 type Props = {
   friend: TUser
@@ -11,24 +18,58 @@ type Props = {
   hasStar: boolean
 }
 
-export const TitleBar: React.FC<Props> = ({
-  friend,
-  openActionSheet,
-  hasStar,
-}) => {
-  return (
-    <View style={styles.container}>
-      <Title friend={friend} hasStar={hasStar} />
-      {openActionSheet && (
-        <DiscoverPreference onPress={openActionSheet}>
-          <ReportIcon style={styles.icon} source={DotIcon} />
-        </DiscoverPreference>
-      )}
-    </View>
-  )
-}
+export const TitleBar: React.FC<Props> = forwardRef(
+  ({ friend, openActionSheet, hasStar }, ref) => {
+    const opacity = useRef(new Animated.Value(0)).current
+    const [opacityAmount, setOpacityAmount] = useState(0)
+    useEffect(() => {
+      open()
+    }, [])
+    useEffect(() => {
+      opacity.addListener((event) => {
+        setOpacityAmount(event.value)
+      })
+    }, [])
+    const open = () => {
+      opacity.setValue(0)
+      Animated.timing(opacity, {
+        toValue: 1,
+        duration: 400,
+        useNativeDriver: true,
+      }).start()
+    }
+    useImperativeHandle(ref, () => ({
+      onClose: () => {
+        opacity.setValue(0.7)
+        Animated.timing(opacity, {
+          toValue: 0,
+          duration: 100,
+          useNativeDriver: true,
+        }).start()
+      },
+      open() {
+        open()
+      },
+    }))
+    return (
+      <Animated.View style={[styles.container, { opacity: opacityAmount }]}>
+        <Title friend={friend} hasStar={hasStar} />
+        {openActionSheet && (
+          <DiscoverPreference onPress={openActionSheet}>
+            <ReportIcon style={styles.icon} source={DotIcon} />
+          </DiscoverPreference>
+        )}
+      </Animated.View>
+    )
+  }
+)
 
 const styles = StyleSheet.create({
-  container: { flexDirection: 'row', flex: 1, justifyContent: 'space-between' },
+  container: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    width: SCREEN_WIDTH,
+  },
   icon: { width: 18 },
 })

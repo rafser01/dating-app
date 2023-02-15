@@ -31,7 +31,10 @@ export const Action: React.FC<Props> = ({
     <View>
       <View style={styles.actionContainer}>
         {hasSuperLikeFunc && (
-          <TouchableOpacity style={styles.superLikeBtn} onPress={sendSuperLike}>
+          <TouchableOpacity
+            disabled={!remainingSuperLikes}
+            style={styles.superLikeBtn}
+            onPress={sendSuperLike}>
             <Text>{remainingSuperLikes}</Text>
             <Image source={StarIcon} style={styles.superLikeIndicatorIcon} />
           </TouchableOpacity>

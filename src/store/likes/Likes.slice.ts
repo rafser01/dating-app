@@ -4,10 +4,20 @@ import { TUser } from '../../fetchers/users.types'
 import { getUserInterested } from '../../fetchers/users'
 import { captureException } from '../../utils/sentry'
 import { RootState } from '..'
+import {
+  KeyType,
+  TProfileMeasurement,
+  TSelectedElement,
+  TUpdateMeasurementPayload,
+} from './Likes.type'
+import { TUserQuote } from '../../fetchers/user_quotes.types'
 
 const initialState = {
   interestedUsersData: [] as TUser[],
   isLoadingUserInterested: false,
+  profileMeasurement: {} as { [key: KeyType]; [value: TProfileMeasurement] },
+  selectedElement: null as null | TSelectedElement,
+  friendQuotes: [] as TUserQuote[],
 }
 
 export const getUserInterestedThunk = createAsyncThunk(
@@ -40,6 +50,27 @@ const LikesSlice = createSlice({
     updateLikes: (state, { payload }) => {
       state.interestedUsersData = payload
     },
+    updateMeasurement: (
+      state,
+      { payload }: { payload: TUpdateMeasurementPayload }
+    ) => {
+      state.profileMeasurement = {
+        ...state.profileMeasurement,
+        [payload?.key]: payload?.value,
+      }
+    },
+    updateSelectedElement: (
+      state,
+      { payload }: { payload: TSelectedElement }
+    ) => {
+      state.selectedElement = {
+        elementType: payload.elementType,
+        index: payload.index,
+      }
+    },
+    updateFriendQuotes: (state, { payload }) => {
+      state.friendQuotes = payload
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(getUserInterestedThunk.pending, (state) => {
@@ -62,5 +93,10 @@ const LikesSlice = createSlice({
   },
   name: 'likesSlice',
 })
-export const { updateLikes } = LikesSlice.actions
+export const {
+  updateLikes,
+  updateMeasurement,
+  updateSelectedElement,
+  updateFriendQuotes,
+} = LikesSlice.actions
 export default LikesSlice.reducer

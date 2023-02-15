@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { useEffect } from 'react'
 import { View, Text } from 'react-native'
 import { useQuery } from 'react-query'
@@ -22,267 +22,401 @@ import {
 import { TUserImage } from '../../fetchers/user_images.types'
 import { getImageUrl } from '../../utils/media'
 import { useSelector } from 'react-redux'
-import { RootState } from '../../store'
+import { AppDispatch, RootState } from '../../store'
+import { useDispatch } from 'react-redux'
+import {
+  updateFriendQuotes,
+  updateMeasurement,
+  updateSelectedElement,
+} from '../../store/likes'
 
-const DiscoverProfile = ({
-  user,
-  onPressLike,
-  hideUserTitle,
-  isOutOfLikes,
-  hideLikeButton,
-}: DiscoverProfileProps) => {
-  const { user: authUser } = useSelector((state: RootState) => state.auth)
-  const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
-    ['UserQuotes', user.id],
-    () => getUserQuotes(user.id)
-  )
-  const userQuotes = userQuotesData || []
+const DiscoverProfile = forwardRef(
+  (
+    {
+      user,
+      onPressLike,
+      hideUserTitle,
+      isOutOfLikes,
+      hideLikeButton,
+    }: DiscoverProfileProps,
+    ref
+  ) => {
+    const { user: authUser } = useSelector((state: RootState) => state.auth)
+    const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
+      ['UserQuotes', user.id],
+      () => getUserQuotes(user.id)
+    )
 
-  const [icon, setIcon] = useState<'clap' | 'heart'>()
+    const userQuotes = userQuotesData || []
+    const dispatch = useDispatch<AppDispatch>()
+    const [icon, setIcon] = useState<'clap' | 'heart'>()
 
-  useEffect(() => {
-    if (!icon && user && authUser) {
-      const myUserMatchMode = authUser.match_mode
-      if (myUserMatchMode) {
-        if (myUserMatchMode === 'FRIENDS') {
-          setIcon('clap')
-        } else {
-          setIcon('heart')
+    const pic1ViewRef = useRef(),
+      pic2ViewRef = useRef(),
+      pic3ViewRef = useRef(),
+      quote1ViewRef = useRef(),
+      quote2ViewRef = useRef(),
+      quote3ViewRef = useRef(),
+      pic4ViewRef = useRef(),
+      pic5ViewRef = useRef(),
+      pic6ViewRef = useRef()
+
+    useEffect(() => {
+      if (!icon && user && authUser) {
+        const myUserMatchMode = authUser.match_mode
+        if (myUserMatchMode) {
+          if (myUserMatchMode === 'FRIENDS') {
+            setIcon('clap')
+          } else {
+            setIcon('heart')
+          }
         }
       }
+    }, [icon])
+    useEffect(() => {
+      getLatestPosition()
+    }, [])
+
+    useEffect(() => {
+      if (userQuotesData && userQuotesData?.length) {
+        dispatch(updateFriendQuotes(userQuotesData))
+      }
+    }, [user?.id, userQuotesData])
+
+    useImperativeHandle(ref, () => ({
+      onScrollParent() {
+        getLatestPosition()
+      },
+    }))
+
+    const getLatestPosition = () => {
+      if (pic1ViewRef?.current) {
+        pic1ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
+          dispatch(
+            updateMeasurement({
+              key: 'pic1View',
+              value: { fx, fy, width, height, px, py },
+            })
+          )
+        })
+      }
+      if (pic2ViewRef?.current) {
+        pic2ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
+          dispatch(
+            updateMeasurement({
+              key: 'pic2View',
+              value: { fx, fy, width, height, px, py },
+            })
+          )
+        })
+      }
+      if (pic3ViewRef?.current) {
+        pic3ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
+          dispatch(
+            updateMeasurement({
+              key: 'pic3View',
+              value: { fx, fy, width, height, px, py },
+            })
+          )
+        })
+      }
+      if (pic4ViewRef?.current) {
+        pic4ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
+          dispatch(
+            updateMeasurement({
+              key: 'pic4View',
+              value: { fx, fy, width, height, px, py },
+            })
+          )
+        })
+      }
+      if (pic5ViewRef?.current) {
+        pic5ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
+          dispatch(
+            updateMeasurement({
+              key: 'pic5View',
+              value: { fx, fy, width, height, px, py },
+            })
+          )
+        })
+      }
+      if (pic6ViewRef?.current) {
+        pic6ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
+          dispatch(
+            updateMeasurement({
+              key: 'pic6View',
+              value: { fx, fy, width, height, px, py },
+            })
+          )
+        })
+      }
+
+      if (quote1ViewRef?.current) {
+        quote1ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
+          dispatch(
+            updateMeasurement({
+              key: 'quote1View',
+              value: { fx, fy, width, height, px, py },
+            })
+          )
+        })
+      }
+
+      if (quote2ViewRef?.current) {
+        quote2ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
+          dispatch(
+            updateMeasurement({
+              key: 'quote2View',
+              value: { fx, fy, width, height, px, py },
+            })
+          )
+        })
+      }
+      if (quote3ViewRef?.current) {
+        quote3ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
+          dispatch(
+            updateMeasurement({
+              key: 'quote3View',
+              value: { fx, fy, width, height, px, py },
+            })
+          )
+        })
+      }
     }
-  }, [icon])
 
-  const onImageLikePress = (index: number) => {
-    if (user?.images && user?.images[index]) {
-      const images = user?.images?.filter((image) => !image.deleted)
-      onPressLike(images[index].id, 'image')
+    const onImageLikePress = (index: number) => {
+      if (user?.images && user?.images[index]) {
+        const images = user?.images?.filter((image) => !image.deleted)
+        dispatch(updateSelectedElement({ elementType: 'image', index }))
+        onPressLike(images[index].id, 'image')
+      }
     }
-  }
 
-  const onQuoteLike = (index: number) => {
-    if (userQuotes && userQuotes[index]) {
-      onPressLike(userQuotes[index].id, 'quote')
+    const onQuoteLike = (index: number) => {
+      if (userQuotes && userQuotes[index]) {
+        dispatch(updateSelectedElement({ elementType: 'quote', index }))
+        onPressLike(userQuotes[index].id, 'quote')
+      }
     }
-  }
 
-  const imageUrls =
-    user?.images
-      ?.filter((image: TUserImage) => !image.deleted)
-      .map((image) => getImageUrl(image)) || []
+    const imageUrls =
+      user?.images
+        ?.filter((image: TUserImage) => !image.deleted)
+        .map((image) => getImageUrl(image)) || []
 
-  return (
-    <>
-      {!hideUserTitle && user && (
-        <Text style={styles.name}>{user.first_name}</Text>
-      )}
-      {/* pic 1 */}
-      {imageUrls[0] && (
-        <View>
-          <PhotoCard imageUrl={imageUrls[0]} />
-          {!hideUserTitle && (
-            <DiscoverProfileLikeContainer>
-              <HeartButton
-                hide={hideLikeButton}
-                userId={user.id}
-                onPressed={() => {
-                  onImageLikePress(0)
-                }}
-                disabled={isOutOfLikes}
-              />
-            </DiscoverProfileLikeContainer>
-          )}
-        </View>
-      )}
-
-      {/* about me */}
-      {user?.about && user?.first_name && (
-        <View>
-          <ProfileAboutCard about={user.about} title={user.first_name} />
-        </View>
-      )}
-
-      {/* pic 2 */}
-      {imageUrls[1] && (
-        <View>
-          <PhotoCard imageUrl={imageUrls[1]} />
-          {!hideUserTitle && (
-            <DiscoverProfileLikeContainer>
-              <HeartButton
-                hide={hideLikeButton}
-                userId={user.id}
-                onPressed={() => {
-                  onImageLikePress(1)
-                }}
-                disabled={isOutOfLikes}
-              />
-            </DiscoverProfileLikeContainer>
-          )}
-        </View>
-      )}
-
-      {/* general info */}
-      {user &&
-        (user.age ||
-          user.location ||
-          user.company ||
-          user.occupation ||
-          user.education) && (
-          <View>
-            <ProfileDetailsCard
-              age={user.age}
-              location={user.location}
-              company={user.company}
-              occupation={user.occupation}
-              education={user.education}
-            />
+    return (
+      <>
+        {!hideUserTitle && user && (
+          <Text style={styles.name}>{user.first_name}</Text>
+        )}
+        {/* pic 1 */}
+        {imageUrls[0] && (
+          <View ref={pic1ViewRef}>
+            <PhotoCard imageUrl={imageUrls[0]} />
+            {!hideUserTitle && (
+              <DiscoverProfileLikeContainer>
+                <HeartButton
+                  hide={hideLikeButton}
+                  userId={user.id}
+                  onPressed={() => {
+                    onImageLikePress(0)
+                  }}
+                  disabled={isOutOfLikes}
+                />
+              </DiscoverProfileLikeContainer>
+            )}
           </View>
         )}
 
-      {/* prompt 1 */}
-      {user && userQuotes && userQuotes[0] && (
-        <View>
-          <ProfileAnswerCard
-            question={userQuotes[0].prompt.text}
-            answer={userQuotes[0].quote}
-          />
-          {!hideUserTitle && (
-            <DiscoverProfileLikeCard>
-              <HeartButton
-                hide={hideLikeButton}
-                userId={user.id}
-                onPressed={() => {
-                  onQuoteLike(0)
-                }}
-                disabled={isOutOfLikes}
-              />
-            </DiscoverProfileLikeCard>
-          )}
-        </View>
-      )}
+        {/* about me */}
+        {user?.about && user?.first_name && (
+          <View>
+            <ProfileAboutCard about={user.about} title={user.first_name} />
+          </View>
+        )}
 
-      {/* pic 3 */}
-      {imageUrls[2] && (
-        <View>
-          <PhotoCard imageUrl={imageUrls[2]} />
-          {!hideUserTitle && (
-            <DiscoverProfileLikeContainer>
-              <HeartButton
-                hide={hideLikeButton}
-                userId={user.id}
-                onPressed={() => {
-                  onImageLikePress(2)
-                }}
-                disabled={isOutOfLikes}
-              />
-            </DiscoverProfileLikeContainer>
-          )}
-        </View>
-      )}
+        {/* pic 2 */}
+        {imageUrls[1] && (
+          <View ref={pic2ViewRef}>
+            <PhotoCard imageUrl={imageUrls[1]} />
+            {!hideUserTitle && (
+              <DiscoverProfileLikeContainer>
+                <HeartButton
+                  hide={hideLikeButton}
+                  userId={user.id}
+                  onPressed={() => {
+                    onImageLikePress(1)
+                  }}
+                  disabled={isOutOfLikes}
+                />
+              </DiscoverProfileLikeContainer>
+            )}
+          </View>
+        )}
 
-      {/* pic 4 */}
-      {imageUrls[3] && (
-        <View>
-          <PhotoCard imageUrl={imageUrls[3]} />
-          {!hideUserTitle && (
-            <DiscoverProfileLikeContainer>
-              <HeartButton
-                hide={hideLikeButton}
-                userId={user.id}
-                onPressed={() => {
-                  onImageLikePress(3)
-                }}
-                disabled={isOutOfLikes}
+        {/* general info */}
+        {user &&
+          (user.age ||
+            user.location ||
+            user.company ||
+            user.occupation ||
+            user.education) && (
+            <View>
+              <ProfileDetailsCard
+                age={user.age}
+                location={user.location}
+                company={user.company}
+                occupation={user.occupation}
+                education={user.education}
               />
-            </DiscoverProfileLikeContainer>
+            </View>
           )}
-        </View>
-      )}
 
-      {/* prompt 2 */}
-      {user && userQuotes && userQuotes[1] && (
-        <View>
-          <ProfileAnswerCard
-            question={userQuotes[1].prompt.text}
-            answer={userQuotes[1].quote}
-          />
-          {!hideUserTitle && (
-            <DiscoverProfileLikeCard>
-              <HeartButton
-                hide={hideLikeButton}
-                userId={user.id}
-                onPressed={() => {
-                  onQuoteLike(1)
-                }}
-                disabled={isOutOfLikes}
-              />
-            </DiscoverProfileLikeCard>
-          )}
-        </View>
-      )}
+        {/* prompt 1 */}
+        {user && userQuotes && userQuotes[0] && (
+          <View ref={quote1ViewRef}>
+            <ProfileAnswerCard
+              question={userQuotes[0].prompt.text}
+              answer={userQuotes[0].quote}
+            />
+            {!hideUserTitle && (
+              <DiscoverProfileLikeCard>
+                <HeartButton
+                  hide={hideLikeButton}
+                  userId={user.id}
+                  onPressed={() => {
+                    onQuoteLike(0)
+                  }}
+                  disabled={isOutOfLikes}
+                />
+              </DiscoverProfileLikeCard>
+            )}
+          </View>
+        )}
 
-      {/* pic 5 */}
-      {imageUrls[4] && (
-        <View>
-          <PhotoCard imageUrl={imageUrls[4]} />
-          {!hideUserTitle && (
-            <DiscoverProfileLikeContainer>
-              <HeartButton
-                hide={hideLikeButton}
-                userId={user.id}
-                onPressed={() => {
-                  onImageLikePress(4)
-                }}
-                disabled={isOutOfLikes}
-              />
-            </DiscoverProfileLikeContainer>
-          )}
-        </View>
-      )}
+        {/* pic 3 */}
+        {imageUrls[2] && (
+          <View ref={pic3ViewRef}>
+            <PhotoCard imageUrl={imageUrls[2]} />
+            {!hideUserTitle && (
+              <DiscoverProfileLikeContainer>
+                <HeartButton
+                  hide={hideLikeButton}
+                  userId={user.id}
+                  onPressed={() => {
+                    onImageLikePress(2)
+                  }}
+                  disabled={isOutOfLikes}
+                />
+              </DiscoverProfileLikeContainer>
+            )}
+          </View>
+        )}
 
-      {/* prompt 3 */}
-      {user && userQuotes && userQuotes[2] && (
-        <View>
-          <ProfileAnswerCard
-            question={userQuotes[2].prompt.text}
-            answer={userQuotes[2].quote}
-          />
-          {!hideUserTitle && (
-            <DiscoverProfileLikeCard>
-              <HeartButton
-                hide={hideLikeButton}
-                userId={user.id}
-                onPressed={() => {
-                  onQuoteLike(2)
-                }}
-                disabled={isOutOfLikes}
-              />
-            </DiscoverProfileLikeCard>
-          )}
-        </View>
-      )}
+        {/* pic 4 */}
+        {imageUrls[3] && (
+          <View ref={pic4ViewRef}>
+            <PhotoCard imageUrl={imageUrls[3]} />
+            {!hideUserTitle && (
+              <DiscoverProfileLikeContainer>
+                <HeartButton
+                  hide={hideLikeButton}
+                  userId={user.id}
+                  onPressed={() => {
+                    onImageLikePress(3)
+                  }}
+                  disabled={isOutOfLikes}
+                />
+              </DiscoverProfileLikeContainer>
+            )}
+          </View>
+        )}
 
-      {/* pic 6 */}
-      {imageUrls[5] && (
-        <View>
-          <PhotoCard imageUrl={imageUrls[5]} />
-          {!hideUserTitle && (
-            <DiscoverProfileLikeContainer>
-              <HeartButton
-                hide={hideLikeButton}
-                userId={user.id}
-                onPressed={() => {
-                  onImageLikePress(5)
-                }}
-                disabled={isOutOfLikes}
-              />
-            </DiscoverProfileLikeContainer>
-          )}
-        </View>
-      )}
-      <DiscoverProfileBottomView />
-    </>
-  )
-}
+        {/* prompt 2 */}
+        {user && userQuotes && userQuotes[1] && (
+          <View ref={quote2ViewRef}>
+            <ProfileAnswerCard
+              question={userQuotes[1].prompt.text}
+              answer={userQuotes[1].quote}
+            />
+            {!hideUserTitle && (
+              <DiscoverProfileLikeCard>
+                <HeartButton
+                  hide={hideLikeButton}
+                  userId={user.id}
+                  onPressed={() => {
+                    onQuoteLike(1)
+                  }}
+                  disabled={isOutOfLikes}
+                />
+              </DiscoverProfileLikeCard>
+            )}
+          </View>
+        )}
+
+        {/* pic 5 */}
+        {imageUrls[4] && (
+          <View ref={pic5ViewRef}>
+            <PhotoCard imageUrl={imageUrls[4]} />
+            {!hideUserTitle && (
+              <DiscoverProfileLikeContainer>
+                <HeartButton
+                  hide={hideLikeButton}
+                  userId={user.id}
+                  onPressed={() => {
+                    onImageLikePress(4)
+                  }}
+                  disabled={isOutOfLikes}
+                />
+              </DiscoverProfileLikeContainer>
+            )}
+          </View>
+        )}
+
+        {/* prompt 3 */}
+        {user && userQuotes && userQuotes[2] && (
+          <View ref={quote3ViewRef}>
+            <ProfileAnswerCard
+              question={userQuotes[2].prompt.text}
+              answer={userQuotes[2].quote}
+            />
+            {!hideUserTitle && (
+              <DiscoverProfileLikeCard>
+                <HeartButton
+                  hide={hideLikeButton}
+                  userId={user.id}
+                  onPressed={() => {
+                    onQuoteLike(2)
+                  }}
+                  disabled={isOutOfLikes}
+                />
+              </DiscoverProfileLikeCard>
+            )}
+          </View>
+        )}
+
+        {/* pic 6 */}
+        {imageUrls[5] && (
+          <View ref={pic6ViewRef}>
+            <PhotoCard imageUrl={imageUrls[5]} />
+            {!hideUserTitle && (
+              <DiscoverProfileLikeContainer>
+                <HeartButton
+                  hide={hideLikeButton}
+                  userId={user.id}
+                  onPressed={() => {
+                    onImageLikePress(5)
+                  }}
+                  disabled={isOutOfLikes}
+                />
+              </DiscoverProfileLikeContainer>
+            )}
+          </View>
+        )}
+        <DiscoverProfileBottomView />
+      </>
+    )
+  }
+)
 
 export default DiscoverProfile
