@@ -49,7 +49,7 @@ import MessageIconRegular from '../../assets/icons/message-regular.png'
 import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
 import { LikeDecisionModal } from '../LikesDecision/LikesDecisionModal'
-
+// TODO: test likes animation and likes element
 const LikesProfileScreen = ({
   route,
   navigation,

@@ -1,6 +1,5 @@
 import React from 'react'
 import { Platform, Text } from 'react-native'
-import { SCREEN_WIDTH } from '../../constants'
 import Loader from '../Loader'
 import { ProfileAnswerCardProps } from './ProfileAnswerCard.props'
 import {
@@ -13,23 +12,19 @@ function ProfileAnswerCard({
   question,
   answer,
   loading,
+  source,
 }: ProfileAnswerCardProps) {
-  let fontSize = 0
-  switch (true) {
-    case answer?.length > 170:
-      fontSize = SCREEN_WIDTH * 0.0675 * 0.9
-      break
-    case answer?.length > 150:
-      fontSize = SCREEN_WIDTH * 0.0675 * 1
-      break
-    default:
-      fontSize = styles?.answer?.fontSize
-  }
   return (
     <ProfileAnswerCardContainer
       style={Platform.OS === 'ios' ? styles.shadow : styles.elevation}>
       <Text style={styles.question}>{question}</Text>
-      <Text style={[styles.answer, { fontSize: fontSize }]}>{answer}</Text>
+      <Text
+        numberOfLines={source ? 10 : 8}
+        ellipsizeMode="tail"
+        style={styles.answer}>
+        {' '}
+        {answer}
+      </Text>
       {loading && (
         <ProfileAnswerCardLoader>
           <Loader />

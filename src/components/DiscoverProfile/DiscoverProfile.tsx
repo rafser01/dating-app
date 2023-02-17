@@ -1,6 +1,6 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { useEffect } from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, Platform } from 'react-native'
 import { useQuery } from 'react-query'
 
 import { getUserQuotes } from '../../fetchers/user_quotes'
@@ -74,7 +74,14 @@ const DiscoverProfile = forwardRef(
       }
     }, [icon])
     useEffect(() => {
-      getLatestPosition()
+      if (Platform.OS == 'ios') {
+        getLatestPosition()
+        return
+      }
+      // Android
+      setTimeout(() => {
+        getLatestPosition()
+      }, 200)
     }, [])
 
     useEffect(() => {
@@ -211,7 +218,7 @@ const DiscoverProfile = forwardRef(
         )}
         {/* pic 1 */}
         {imageUrls[0] && (
-          <View ref={pic1ViewRef}>
+          <View ref={pic1ViewRef} collapsable={false}>
             <PhotoCard imageUrl={imageUrls[0]} />
             {!hideUserTitle && (
               <DiscoverProfileLikeContainer>
@@ -237,7 +244,7 @@ const DiscoverProfile = forwardRef(
 
         {/* pic 2 */}
         {imageUrls[1] && (
-          <View ref={pic2ViewRef}>
+          <View ref={pic2ViewRef} collapsable={false}>
             <PhotoCard imageUrl={imageUrls[1]} />
             {!hideUserTitle && (
               <DiscoverProfileLikeContainer>
@@ -274,8 +281,9 @@ const DiscoverProfile = forwardRef(
 
         {/* prompt 1 */}
         {user && userQuotes && userQuotes[0] && (
-          <View ref={quote1ViewRef}>
+          <View ref={quote1ViewRef} collapsable={false}>
             <ProfileAnswerCard
+              source={'discover'}
               question={userQuotes[0].prompt.text}
               answer={userQuotes[0].quote}
             />
@@ -296,7 +304,7 @@ const DiscoverProfile = forwardRef(
 
         {/* pic 3 */}
         {imageUrls[2] && (
-          <View ref={pic3ViewRef}>
+          <View ref={pic3ViewRef} collapsable={false}>
             <PhotoCard imageUrl={imageUrls[2]} />
             {!hideUserTitle && (
               <DiscoverProfileLikeContainer>
@@ -315,7 +323,7 @@ const DiscoverProfile = forwardRef(
 
         {/* pic 4 */}
         {imageUrls[3] && (
-          <View ref={pic4ViewRef}>
+          <View ref={pic4ViewRef} collapsable={false}>
             <PhotoCard imageUrl={imageUrls[3]} />
             {!hideUserTitle && (
               <DiscoverProfileLikeContainer>
@@ -334,8 +342,9 @@ const DiscoverProfile = forwardRef(
 
         {/* prompt 2 */}
         {user && userQuotes && userQuotes[1] && (
-          <View ref={quote2ViewRef}>
+          <View ref={quote2ViewRef} collapsable={false}>
             <ProfileAnswerCard
+              source={'discover'}
               question={userQuotes[1].prompt.text}
               answer={userQuotes[1].quote}
             />
@@ -356,7 +365,7 @@ const DiscoverProfile = forwardRef(
 
         {/* pic 5 */}
         {imageUrls[4] && (
-          <View ref={pic5ViewRef}>
+          <View ref={pic5ViewRef} collapsable={false}>
             <PhotoCard imageUrl={imageUrls[4]} />
             {!hideUserTitle && (
               <DiscoverProfileLikeContainer>
@@ -375,8 +384,9 @@ const DiscoverProfile = forwardRef(
 
         {/* prompt 3 */}
         {user && userQuotes && userQuotes[2] && (
-          <View ref={quote3ViewRef}>
+          <View ref={quote3ViewRef} collapsable={false}>
             <ProfileAnswerCard
+              source={'discover'}
               question={userQuotes[2].prompt.text}
               answer={userQuotes[2].quote}
             />
@@ -397,7 +407,7 @@ const DiscoverProfile = forwardRef(
 
         {/* pic 6 */}
         {imageUrls[5] && (
-          <View ref={pic6ViewRef}>
+          <View ref={pic6ViewRef} collapsable={false}>
             <PhotoCard imageUrl={imageUrls[5]} />
             {!hideUserTitle && (
               <DiscoverProfileLikeContainer>

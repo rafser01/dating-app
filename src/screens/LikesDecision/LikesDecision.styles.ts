@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
   },
   doneGroup: { flex: 0.1, alignItems: 'center', justifyContent: 'center' },
   commentInput: { flex: 0.9 },
-  messageInput: { flex: 1 },
+  messageInput: { flex: 0.9 },
   height: { height: 20 },
   superLikeAnimation: { backgroundColor: palette.white, zIndex: 1000 },
   reLikeButton: { width: '100%', height: 50 },

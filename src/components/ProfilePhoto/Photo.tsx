@@ -47,7 +47,9 @@ export const Photo: React.FC<Props> = ({
               marginTop: marginTop,
             },
           ]}>
-          <Text size={16}>{comment?.substring(0, 58).concat('...')}</Text>
+          <Text numberOfLines={2} ellipsizeMode={'tail'} size={16}>
+            {comment}
+          </Text>
           <View
             style={[
               styles.leftArrow,

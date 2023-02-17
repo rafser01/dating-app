@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react'
-import { Animated, View, ViewStyle } from 'react-native'
+import { Animated, Platform, View, ViewStyle } from 'react-native'
 import { useSelector } from 'react-redux'
 
 import { RecommendedUser } from '../../fetchers/users.types'
@@ -38,24 +38,24 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
   const actionSheet = useRef()
   const titleViewRef = useRef()
   const commentViewRef = useRef()
-  const commentElementStyle: ViewStyle = { marginTop: -140 }
+  const commentElementStyle: ViewStyle = {
+    marginTop: Platform.OS == 'ios' ? -140 : -(SCREEN_HEIGHT * 0.1),
+  }
   const [containerStyle, setContainerStyle] = useState<ViewStyle>({})
   const [element, setElement] = useState<TProfileMeasurement | null>(null)
   const [lock, setLock] = useState<boolean>(false)
-  const commentAnimate = new Animated.Value(0)
+  const commentAnimate = useRef(new Animated.Value(0)).current
 
   const close = () => {
     titleViewRef?.current && titleViewRef?.current?.onClose()
     commentViewRef.current?.measure((_fx, _fy, _width, _height, _px, py) => {
-      commentAnimate.setValue(-150)
-
       const existingTop = py - (element?.height + 70)
 
       commentAnimate.setValue(existingTop)
       Animated.timing(commentAnimate, {
         toValue: -60,
         duration: 200,
-        useNativeDriver: false,
+        useNativeDriver: true,
       }).start()
     })
     cancel()
@@ -95,9 +95,11 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
   }
   const animateComment = () => {
     Animated.timing(commentAnimate, {
-      toValue: Math.abs(commentElementStyle?.marginTop as number) + 30,
+      toValue:
+        Math.abs(commentElementStyle?.marginTop as number) +
+        (Platform.OS == 'ios' ? 30 : SCREEN_HEIGHT * 0.02),
       duration: 750,
-      useNativeDriver: false,
+      useNativeDriver: true,
     }).start()
   }
   return (
@@ -105,34 +107,42 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
       calculateCenter={calculateCenter}
       containerStyle={containerStyle}
       setContainerStyle={setContainerStyle}>
-      <ImageQuoteAnimatedView
-        comment={
-          friend?.comment
-            ? friend.comment
-            : friend?.super_like
-            ? translate('likesDecision.sent_You_A_superlike')
-            : translate('likesDecision.liked_your_photo')
-        }
-        animateComment={animateComment}
-        element={element}
-        friend={user as RecommendedUser}
-        id={
-          (friend?.liked_image_id as string) ||
-          (user?.images?.length && (user?.images[0].id as string)) ||
-          ''
-        }
-        lock={lock}
-        setLock={setLock}
-        type={type}
-        containerStyle={containerStyle}
-      />
+      {
+        <ImageQuoteAnimatedView
+          comment={
+            friend?.comment
+              ? friend.comment
+              : friend?.super_like
+              ? translate('likesDecision.sent_You_A_superlike')
+              : translate('likesDecision.liked_your_photo')
+          }
+          animateComment={animateComment}
+          element={element}
+          friend={user as RecommendedUser}
+          id={
+            (friend?.liked_image_id as string) ||
+            (user?.images?.length && (user?.images[0].id as string)) ||
+            ''
+          }
+          lock={lock}
+          setLock={setLock}
+          type={type}
+          containerStyle={containerStyle}
+          setElement={Platform.OS == 'ios' && setElement}
+        />
+      }
+
       <TitleBar
         ref={titleViewRef}
         friend={friend}
         hasStar={friend?.super_like}
         openActionSheet={openActionSheet}
       />
-      <View style={{ height: element?.height, width: element?.width }}></View>
+      <View
+        style={{
+          height: Math.abs(element?.height || 0),
+          width: element?.width,
+        }}></View>
 
       <Animated.View
         ref={commentViewRef}

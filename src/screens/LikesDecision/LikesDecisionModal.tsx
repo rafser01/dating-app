@@ -6,7 +6,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import { Animated, Platform, StyleSheet } from 'react-native'
 import { BlurView } from '@react-native-community/blur'
 import Modal, { SupportedAnimation } from 'react-native-modal'
 
@@ -29,7 +29,7 @@ export const LikeDecisionModal: FC<LikeDecisionModalProps> = forwardRef(
       Animated.timing(opacity, {
         toValue: 15,
         duration: 300,
-        useNativeDriver: false,
+        useNativeDriver: true,
       }).start()
     }, [isVisible])
     useEffect(() => {
@@ -59,14 +59,18 @@ export const LikeDecisionModal: FC<LikeDecisionModalProps> = forwardRef(
         animationInTiming={0}
         isVisible={isVisible}
         backdropColor="white"
-        backdropOpacity={0.8}>
-        <BlurView
-          blurType={'light'}
-          blurAmount={blurAmount}
-          overlayColor={'dark'}
-          style={styles.blurView}>
-          <View>{children}</View>
-        </BlurView>
+        backdropOpacity={Platform.OS == 'ios' ? 0.8 : 1}>
+        {Platform.OS == 'ios' ? (
+          <BlurView
+            blurType={'light'}
+            blurAmount={blurAmount}
+            overlayColor={'dark'}
+            style={styles.blurView}>
+            {children}
+          </BlurView>
+        ) : (
+          children
+        )}
       </Modal>
     )
   }

@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react'
-import { Animated, View, ViewStyle } from 'react-native'
+import { Animated, Platform, View, ViewStyle } from 'react-native'
 
 import { translate } from '../../i18n'
 import { TLikesDecision } from './LikesDecision.props'
@@ -33,7 +33,7 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
   reportReasonData,
   setSendLikeAnimation,
 }) => {
-  const commentAnimate = new Animated.Value(0)
+  const commentAnimate = useRef(new Animated.Value(0)).current
 
   const [lock, setLock] = useState<boolean>(false)
   const [inputText, setInputText] = useState<string>('')
@@ -51,7 +51,9 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
   const [bottomMargin, setBottomMargin] = useState<number>(0)
 
   const [containerStyle, setContainerStyle] = useState<ViewStyle>({})
-  const commentElementStyle: ViewStyle = { marginTop: -150 }
+  const commentElementStyle: ViewStyle = {
+    marginTop: Platform.OS == 'ios' ? -150 : -(SCREEN_HEIGHT * 0.1),
+  }
 
   useEffect(() => {
     extractSelectedElement(setElement, selectedElement, profileMeasurement)
@@ -90,15 +92,13 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
   const close = () => {
     titleViewRef?.current && titleViewRef?.current?.onClose()
     commentViewRef.current?.measure((_fx, _fy, _width, _height, _px, py) => {
-      commentAnimate.setValue(-150)
-
       const existingTop = py - (element?.height + 70)
 
       commentAnimate.setValue(existingTop)
       Animated.timing(commentAnimate, {
         toValue: -60,
         duration: 200,
-        useNativeDriver: false,
+        useNativeDriver: true,
       }).start()
     })
     cancel()
@@ -119,10 +119,15 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
   }
 
   const animateComment = () => {
+    // if(Platform.OS == 'android' && type=='quote'){
+    //   return
+    // }
     Animated.timing(commentAnimate, {
-      toValue: Math.abs(commentElementStyle?.marginTop) + 10,
+      toValue:
+        Math.abs(commentElementStyle?.marginTop) +
+        (Platform.OS == 'ios' ? 10 : SCREEN_HEIGHT * 0.02),
       duration: 750,
-      useNativeDriver: false,
+      useNativeDriver: true,
     }).start()
   }
 
@@ -152,6 +157,7 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
           lock={lock}
           setLock={setLock}
           containerStyle={containerStyle}
+          setElement={Platform.OS == 'android' ? null : setElement}
         />
       }
       {/**
@@ -163,6 +169,9 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
         openActionSheet={openActionSheet}
         hasStar={false}
       />
+      {
+        //TODO: issue to jumping, setElement
+      }
       <View style={{ height: element?.height, width: element?.width }}></View>
 
       {/**
