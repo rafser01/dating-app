@@ -32,7 +32,7 @@ const HeartButton = ({
     Animated.spring(scale, {
       toValue: 2,
       friction: 3,
-      useNativeDriver: false,
+      useNativeDriver: true,
     }).start(() => {
       scale.setValue(0)
     })

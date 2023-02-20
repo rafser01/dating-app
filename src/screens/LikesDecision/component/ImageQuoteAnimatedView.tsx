@@ -1,12 +1,17 @@
-import React, { useEffect } from 'react'
-import { Animated, StyleSheet, ViewStyle } from 'react-native'
+import React, { useEffect, useRef } from 'react'
+import {
+  Animated,
+  LayoutChangeEvent,
+  Platform,
+  StyleSheet,
+  ViewStyle,
+} from 'react-native'
+
 import { Photo } from '../../../components/ProfilePhoto/Photo'
 import { RecommendedUser } from '../../../fetchers/users.types'
 import { TProfileMeasurement } from '../../../store/likes/Likes.type'
 import { Quote } from './Quote'
 type TImageQuoteAnimatedView = {
-  lock: boolean
-  setLock: (value: boolean) => void
   animateComment: () => void
   containerStyle?: ViewStyle
   element: TProfileMeasurement
@@ -14,11 +19,10 @@ type TImageQuoteAnimatedView = {
   friend: RecommendedUser
   id: string
   comment?: string
+  setElement?: (v: TProfileMeasurement) => void
 }
 
 export const ImageQuoteAnimatedView: React.FC<TImageQuoteAnimatedView> = ({
-  lock,
-  setLock,
   animateComment,
   containerStyle,
   element,
@@ -26,22 +30,21 @@ export const ImageQuoteAnimatedView: React.FC<TImageQuoteAnimatedView> = ({
   friend,
   id,
   comment,
+  setElement,
 }) => {
-  const imageQuoteAnimate = new Animated.Value(0)
+  const imageQuoteAnimate = useRef(new Animated.Value(0)).current
+
   useEffect(() => {
-    if (lock) return
+    if (!calculateToAnimateValue()) return
     Animated.timing(imageQuoteAnimate, {
       toValue: calculateToAnimateValue(),
       duration: 600,
-      useNativeDriver: false,
+      useNativeDriver: true,
     }).start()
 
     animateComment && animateComment()
+  }, [Platform.OS == 'ios' ? imageQuoteAnimate : null, containerStyle])
 
-    setTimeout(() => {
-      setLock(true)
-    }, 1000)
-  }, [imageQuoteAnimate])
   const calculateTopForImageQuote = () => {
     if (!element?.py || !containerStyle?.marginTop) return 0
     const parentElementMarginTop = element?.py < 0 ? 0 : element?.py
@@ -50,13 +53,14 @@ export const ImageQuoteAnimatedView: React.FC<TImageQuoteAnimatedView> = ({
 
   const calculateToAnimateValue = () => {
     const defaultTop = (containerStyle?.marginTop as number) || 0
-
+    if (defaultTop == 0) return false
     if ((element?.py < 0 ? 0 : element?.py) < defaultTop) {
       return Math.abs(calculateTopForImageQuote()) + 50 || 0
     } else {
       return -Math.abs(calculateTopForImageQuote()) + 50
     }
   }
+  const display = !calculateToAnimateValue() ? 'none' : 'flex'
 
   return (
     <Animated.View
@@ -65,8 +69,15 @@ export const ImageQuoteAnimatedView: React.FC<TImageQuoteAnimatedView> = ({
         { transform: [{ translateY: imageQuoteAnimate }] },
         {
           marginTop: calculateTopForImageQuote(),
+          display: display,
         },
-      ]}>
+      ]}
+      onLayout={(e: LayoutChangeEvent) => {
+        if (type == 'quote') {
+          setElement &&
+            setElement({ ...element, height: e?.nativeEvent?.layout?.height })
+        }
+      }}>
       {type == 'image' ? (
         <Photo friend={friend} id={id} comment={comment} />
       ) : (

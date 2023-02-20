@@ -39,6 +39,7 @@ import { useDispatch } from 'react-redux'
 import { AppDispatch, updateReferAward } from '../../store'
 import { ampli } from '../../ampli'
 import { CommonActions } from '@react-navigation/native'
+import { captureException } from '@sentry/react-native'
 
 const CELL_COUNT = 6
 
@@ -176,7 +177,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             )
           }
         },
-        onError: async () => {
+        onError: async (error) => {
+          captureException(error)
           if (referrer) {
             await storage.setString(REFERRAL_LINK_CONSUMED, CONSUMED)
             await storage.remove(REFERRAL_LINK)

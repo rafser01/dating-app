@@ -186,7 +186,7 @@ export const RootNavigator = () => {
           return
         }
         await getInitialAttributeFromBranch()
-        // TODO: Due to branch referral link delay appear, set 5 seconds static delay
+        // TODO: Due to branch referral link delay appear, set 6 seconds static delay
         setTimeout(() => {
           setReady(true)
         }, 6000)
