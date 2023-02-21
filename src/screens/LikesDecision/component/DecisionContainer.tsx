@@ -32,5 +32,10 @@ export const DecisionContainer: React.FC<TDecisionContainer> = ({
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, position: 'absolute', alignSelf: 'center' },
+  container: {
+    flex: 1,
+    position: 'absolute',
+    alignSelf: 'center',
+    width: '95%',
+  },
 })

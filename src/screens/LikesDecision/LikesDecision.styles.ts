@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     borderRadius: 10,
     justifyContent: 'center',
     paddingHorizontal: 10,
-    marginBottom: 35,
+    marginBottom: 15,
     flexDirection: 'row',
     alignItems: 'center',
   },

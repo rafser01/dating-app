@@ -13,10 +13,19 @@ function ProfileAnswerCard({
   answer,
   loading,
   source,
+  isAnimate,
 }: ProfileAnswerCardProps) {
+  const dynamicStyles = Platform.OS === 'ios' ? styles.shadow : styles.elevation
+  const animateStyle = isAnimate
+    ? {
+        width: '95%',
+        justifyContent: 'center',
+        alignSelf: 'center',
+        height: '95%',
+      }
+    : {}
   return (
-    <ProfileAnswerCardContainer
-      style={Platform.OS === 'ios' ? styles.shadow : styles.elevation}>
+    <ProfileAnswerCardContainer style={[dynamicStyles, animateStyle]}>
       <Text style={styles.question}>{question}</Text>
       <Text
         numberOfLines={source ? 10 : 8}

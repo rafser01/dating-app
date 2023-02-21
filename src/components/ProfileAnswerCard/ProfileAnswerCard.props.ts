@@ -3,4 +3,5 @@ export interface ProfileAnswerCardProps {
   answer: string
   loading?: boolean
   source?: 'discover' | 'like'
+  isAnimate?: boolean
 }

@@ -98,7 +98,7 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
       toValue:
         Math.abs(commentElementStyle?.marginTop as number) +
         (Platform.OS == 'ios' ? 30 : SCREEN_HEIGHT * 0.02),
-      duration: 750,
+      duration: 200,
       useNativeDriver: true,
     }).start()
   }
@@ -148,7 +148,14 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
         ref={commentViewRef}
         style={[
           {
-            transform: [{ translateY: commentAnimate }],
+            transform: [
+              {
+                translateY: commentAnimate.interpolate({
+                  inputRange: [10, 30],
+                  outputRange: [0, Platform.OS == 'ios' ? 20 : 23],
+                }),
+              },
+            ],
             marginTop: commentElementStyle?.marginTop,
           },
           styles.messageOrComment,

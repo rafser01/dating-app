@@ -14,6 +14,7 @@ type Props = {
   comment?: string
   isSuperLike?: boolean
   imageStyle?: ImageStyle
+  isAnimate?: boolean
 }
 export const Photo: React.FC<Props> = ({
   friend,
@@ -21,6 +22,7 @@ export const Photo: React.FC<Props> = ({
   comment,
   isSuperLike,
   imageStyle,
+  isAnimate,
 }) => {
   const getImage = () => {
     const image = friend?.images?.filter(
@@ -68,6 +70,7 @@ export const Photo: React.FC<Props> = ({
       <PhotoCard
         imageStyle={imageStyle ? imageStyle : {}}
         imageUrl={getImage()}
+        isAnimate={isAnimate}
       />
       {comment && <Comment />}
     </View>

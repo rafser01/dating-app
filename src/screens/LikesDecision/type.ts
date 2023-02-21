@@ -4,4 +4,5 @@ export type Props = {
   friend: RecommendedUser | TUser
   id?: string
   source?: 'discover' | 'like'
+  isAnimate?: boolean
 }
