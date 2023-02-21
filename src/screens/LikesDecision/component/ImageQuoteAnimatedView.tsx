@@ -38,7 +38,7 @@ export const ImageQuoteAnimatedView: React.FC<TImageQuoteAnimatedView> = ({
     if (!calculateToAnimateValue()) return
     Animated.timing(imageQuoteAnimate, {
       toValue: calculateToAnimateValue(),
-      duration: 600,
+      duration: 150,
       useNativeDriver: true,
     }).start()
 
@@ -61,7 +61,6 @@ export const ImageQuoteAnimatedView: React.FC<TImageQuoteAnimatedView> = ({
     }
   }
   const display = !calculateToAnimateValue() ? 'none' : 'flex'
-
   return (
     <Animated.View
       style={[
@@ -79,9 +78,9 @@ export const ImageQuoteAnimatedView: React.FC<TImageQuoteAnimatedView> = ({
         }
       }}>
       {type == 'image' ? (
-        <Photo friend={friend} id={id} comment={comment} />
+        <Photo friend={friend} id={id} comment={comment} isAnimate={true} />
       ) : (
-        <Quote friend={friend} id={id} />
+        <Quote friend={friend} id={id} isAnimate={true} />
       )}
     </Animated.View>
   )
