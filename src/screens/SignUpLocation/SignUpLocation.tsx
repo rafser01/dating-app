@@ -40,7 +40,6 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const [isWithin25MilesDC, setIsWithin25MilesDC] = useState<boolean>(false)
   const dispatch = useDispatch<AppDispatch>()
   const from = route.params ? route.params.from : 'auth'
-
   const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
     ['Me'],
     () => getMe()
@@ -140,7 +139,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       <SignUpTemplate
         title={from === 'auth' ? 'Enable location' : 'Location'}
         disabled={!enabledLocation || !location}
-        onNextPress={nextStep}
+        onNextPress={from == 'settings' ? null : nextStep}
         loading={loadingUser || loadingUpdateUserProfile}>
         <SignUpLocationContainer>
           {(!enabledLocation || from === 'auth') && (

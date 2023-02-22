@@ -34,6 +34,7 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
   setSendLikeAnimation,
 }) => {
   const commentAnimate = useRef(new Animated.Value(0)).current
+  const commentOpacity = useRef(new Animated.Value(1)).current
 
   const [lock, setLock] = useState<boolean>(false)
   const [inputText, setInputText] = useState<string>('')
@@ -98,6 +99,11 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
       Animated.timing(commentAnimate, {
         toValue: -60,
         duration: 200,
+        useNativeDriver: true,
+      }).start()
+      Animated.timing(commentOpacity, {
+        toValue: 0,
+        duration: 100,
         useNativeDriver: true,
       }).start()
     })
@@ -190,6 +196,10 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
               },
             ],
             marginTop: commentElementStyle?.marginTop,
+            opacity: commentOpacity.interpolate({
+              inputRange: [0, 0.5, 1],
+              outputRange: [0, 0.5, 1],
+            }),
           },
           styles.messageOrComment,
         ]}>

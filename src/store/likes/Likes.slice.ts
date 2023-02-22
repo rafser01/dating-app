@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 
-import { TUser } from '../../fetchers/users.types'
+import { RecommendedUser, TUser } from '../../fetchers/users.types'
 import { getUserInterested } from '../../fetchers/users'
 import { captureException } from '../../utils/sentry'
 import { RootState } from '..'
@@ -18,6 +18,8 @@ const initialState = {
   profileMeasurement: {} as { [key: KeyType]; [value: TProfileMeasurement] },
   selectedElement: null as null | TSelectedElement,
   friendQuotes: [] as TUserQuote[],
+  recommendedUsers: [] as RecommendedUser[],
+  recommendedUserOnScreen: null as RecommendedUser | null,
 }
 
 export const getUserInterestedThunk = createAsyncThunk(
@@ -70,6 +72,23 @@ const LikesSlice = createSlice({
     },
     updateFriendQuotes: (state, { payload }) => {
       state.friendQuotes = payload
+    },
+    updateRecommendedUsers: (
+      state,
+      { payload }: { payload: RecommendedUser[] }
+    ) => {
+      // check recommendedUserOnScreen
+      // keep the user first and update others
+      if (state.recommendedUserOnScreen) {
+        state.recommendedUsers = [
+          state.recommendedUserOnScreen,
+          ...payload.filter(
+            (item) => item.id != state.recommendedUserOnScreen?.id
+          ),
+        ]
+      } else {
+        state.recommendedUsers = payload
+      }
     },
   },
   extraReducers: (builder) => {
