@@ -6,7 +6,7 @@ import Modal from 'react-native-modal'
 import { Text } from '../../../../components'
 import { SCREEN_WIDTH } from '../../../../constants'
 import { translate } from '../../../../i18n'
-import { theme } from '../../../../theme'
+import { palette, theme } from '../../../../theme'
 
 type TOtherOptionModal = {
   isVisible: boolean
@@ -44,7 +44,13 @@ export const OtherOptionModal = ({
             returnKeyType="done"
           />
         </View>
-        <TouchableOpacity onPress={onAction} style={styles.saveBtnGroup}>
+        <TouchableOpacity
+          disabled={reason?.length < 6}
+          onPress={onAction}
+          style={[
+            styles.saveBtnGroup,
+            reason?.length < 6 ? { backgroundColor: palette.disabled } : {},
+          ]}>
           <Text style={styles.unmatchText}>
             {translate('common.unmatchAndReport')}
           </Text>

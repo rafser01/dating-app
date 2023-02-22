@@ -455,6 +455,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         await queryClient.invalidateQueries(['UserRecommendations'])
         dispatch(getUserInterestedThunk())
       },
+      onError: (error) => {
+        captureException(error as Error, '', '')
+      },
     }
   )
 
