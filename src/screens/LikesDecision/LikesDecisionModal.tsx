@@ -16,8 +16,8 @@ type LikeDecisionModalProps = {
 }
 export const LikeDecisionModal: FC<LikeDecisionModalProps> = forwardRef(
   ({ isVisible, children }, ref) => {
-    const [blurAmount, setBlurAmount] = useState(0)
-    const opacity = useRef(new Animated.Value(0)).current
+    const [blurAmount, setBlurAmount] = useState(8)
+    const opacity = useRef(new Animated.Value(8)).current
     const [animationOutType, setAnimationOutType] =
       useState<SupportedAnimation>('fadeOut')
     const [animationOutTime, setAnimationOutTime] = useState<number>(0)
@@ -25,7 +25,7 @@ export const LikeDecisionModal: FC<LikeDecisionModalProps> = forwardRef(
       if (!isVisible) {
         return
       }
-      opacity.setValue(0)
+      opacity.setValue(8)
       Animated.timing(opacity, {
         toValue: 15,
         duration: 100,

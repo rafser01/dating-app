@@ -103,7 +103,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
             required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={async () => {
               await queryClient.invalidateQueries(['UserImages', user?.id])
-              await queryClient.invalidateQueries(['Me'])
+              dispatch(getUserThunk())
             }}
             onRemove={async (images: TUserImage[]) => {
               setLoadingCompleted(false)
