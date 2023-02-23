@@ -60,24 +60,26 @@ const SignUpTemplate = ({
           {children}
           <SignUpTemplateSubText>{subtext}</SignUpTemplateSubText>
         </SignUpTemplateContent>
-        <SignUpTemplateIcon
-          isLoaction={title}
-          disabled={disabled}
-          onPress={() => !loading && onNextPress && onNextPress()}
-          style={{
-            bottom: inputPadding,
-          }}>
-          {loading ? (
-            <ActivityIndicator color={palette.background} />
-          ) : (
-            <IconButton
-              testID={testAutomationIds.testBtnNext}
-              icon="chevron-right"
-              color="white"
-              size={38}
-            />
-          )}
-        </SignUpTemplateIcon>
+        {onNextPress && (
+          <SignUpTemplateIcon
+            isLoaction={title}
+            disabled={disabled}
+            onPress={() => !loading && onNextPress && onNextPress()}
+            style={{
+              bottom: inputPadding,
+            }}>
+            {loading ? (
+              <ActivityIndicator color={palette.background} />
+            ) : (
+              <IconButton
+                testID={testAutomationIds.testBtnNext}
+                icon="chevron-right"
+                color="white"
+                size={38}
+              />
+            )}
+          </SignUpTemplateIcon>
+        )}
       </SignUpTemplateKeyboard>
     </SignUpTemplateContainer>
   )

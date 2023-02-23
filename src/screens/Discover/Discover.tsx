@@ -111,6 +111,7 @@ import { getUserInterestedThunk } from '../../store/likes'
 import { LikeDecisionModal } from '../LikesDecision/LikesDecisionModal'
 import { SendSuperLikesAnimation } from '../LikesDecision/SendSuperLikesAnimation'
 import { useIsFocused } from '@react-navigation/native'
+import { useLocations } from '../../hooks/use-locations/useLocations'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -160,6 +161,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { conversations } = useSelector((state: RootState) => state.matches)
   const theme = useTheme()
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
+
+  // eslint-disable-next-line no-empty-pattern
+  const {} = useLocations()
 
   const isFocused = useIsFocused()
 
@@ -301,7 +305,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         secondValue.setValue(0)
         thirdValue.setValue(0)
         setCurrentRecommendationIndex(0)
-        if (recommendations) {
+        if (recommendations && recommendations.length) {
           setRecommendations(recommendations)
         }
       },

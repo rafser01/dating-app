@@ -19,6 +19,7 @@ function ProfileAnswerCard({
   const animateStyle = isAnimate
     ? {
         width: '95%',
+        minWidth: '95%',
         justifyContent: 'center',
         alignSelf: 'center',
         height: '95%',

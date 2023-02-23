@@ -28,7 +28,7 @@ export const LikeDecisionModal: FC<LikeDecisionModalProps> = forwardRef(
       opacity.setValue(0)
       Animated.timing(opacity, {
         toValue: 15,
-        duration: 150,
+        duration: 100,
         useNativeDriver: true,
       }).start()
     }, [isVisible])
