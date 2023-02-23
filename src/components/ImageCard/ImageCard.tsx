@@ -31,7 +31,7 @@ const ImageCard = ({
   onImageRemove,
   shouldOpenImagePicker: initialShouldOpenImagePicker = false,
   testID,
-  // setLoaderIndex,
+
   imageOrders,
   setImageOrders,
 }: ImageCardProps) => {
@@ -50,13 +50,12 @@ const ImageCard = ({
     (body: TUploadImageType) => uploadImage(body),
     {
       onSuccess: async (image) => {
-        // setLoaderIndex && setLoaderIndex(-1)
         setLoading(false)
         onImagePicked(image)
       },
       onError: (error) => {
         setImage(undefined)
-        // setLoaderIndex && setLoaderIndex(-1)
+
         setLoading(false)
         captureException(error as Error, '', '')
       },
@@ -83,7 +82,6 @@ const ImageCard = ({
       )[0]
       const orderIndex = imageOrders.indexOf(false) as number
 
-      // setLoaderIndex && setLoaderIndex(orderIndex)
       const updatedImageOrders = [...imageOrders].splice(orderIndex, 1, true)
       setImageOrders(updatedImageOrders)
       if (parseFloat(sizeAsMB) > 20) {
@@ -132,7 +130,7 @@ const ImageCard = ({
       if (!error?.message?.includes('User cancelled image selection')) {
         captureException(error as Error, '', '')
       }
-      // setLoaderIndex && setLoaderIndex(-1)
+
       setLoading(false)
     }
 

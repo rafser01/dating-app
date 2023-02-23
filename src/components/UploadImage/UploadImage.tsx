@@ -42,14 +42,12 @@ const UploadImage = ({
     false,
     false,
   ])
-  // const [loaderIndex, setLoaderIndex] = useState<number>(-1)
   const imagesRender = useMemo(
     () => [...Array(PHOTOS_QUANTITY).keys()],
     [PHOTOS_QUANTITY]
   )
 
   const handlePickedImage = (image: TUserImage) => {
-    // setOpenImagePickerIndex(-1)
     onLoaded([image])
   }
 
@@ -114,10 +112,8 @@ const UploadImage = ({
             onImageRemove={handleRemove}
             loadingCompleted={loadingCompleted}
             shouldOpenImagePicker={openImagePickerIndex === i}
-            // isLoading={loaderIndex == i}
             setImageOrders={setImageOrders}
             imageOrders={imageOrders}
-            // setLoaderIndex={setLoaderIndex}
           />
         ))}
       </UploadImageContainer>
