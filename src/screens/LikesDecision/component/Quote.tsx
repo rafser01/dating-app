@@ -1,26 +1,42 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { View } from 'react-native'
 import { useQuery } from 'react-query'
+import { useDispatch } from 'react-redux'
+
+import { useSelector } from 'react-redux'
 import ProfileAnswerCard from '../../../components/ProfileAnswerCard'
 import { getUserQuotes } from '../../../fetchers/user_quotes'
 import { TUserQuote } from '../../../fetchers/user_quotes.types'
+
+import { AppDispatch, RootState } from '../../../store'
+import { updateFriendQuotes } from '../../../store/likes'
 import { Props } from '../type'
 
-export const Quote: React.FC<Props> = ({ friend, id, setQuoteViewHeight }) => {
+export const Quote: React.FC<Props> = ({ id, source, isAnimate, friend }) => {
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
-    ['UserQuotes', id],
+    ['UserQuotes', friend.id],
     () => getUserQuotes(friend.id)
   )
+  const dispatch = useDispatch<AppDispatch>()
+  const { friendQuotes } = useSelector((state: RootState) => state.likes)
+
+  useEffect(() => {
+    if (userQuotesData && userQuotesData?.length) {
+      dispatch(updateFriendQuotes(userQuotesData))
+    }
+  }, [userQuotesData])
 
   return (
-    <View onLayout={(e) => setQuoteViewHeight(e.nativeEvent.layout.height)}>
+    <View>
       <ProfileAnswerCard
+        source={source}
         question={
-          userQuotesData?.filter(
-            (item) => item.id == (id || userQuotesData[0].id)
+          friendQuotes?.filter(
+            (item) => item.id == (id || friendQuotes[0].id)
           )[0]?.prompt?.text || ''
         }
-        answer={userQuotesData?.filter((item) => item.id == id)[0]?.quote || ''}
+        answer={friendQuotes?.filter((item) => item.id == id)[0]?.quote || ''}
+        isAnimate={isAnimate}
       />
     </View>
   )

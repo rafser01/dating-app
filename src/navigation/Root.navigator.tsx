@@ -30,6 +30,7 @@ import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
 
 import { ReferNavigation } from './Refer.navigation'
 import { DefaultScreen } from '../screens/DefaultScreen'
+import { getInitialAttributeFromBranch } from '../utils/branch-sdk'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: undefined
@@ -59,7 +60,6 @@ const RootStack = ({ isReady }: Props) => {
     if (!authUser) return
     setContextUser(authUser)
   }, [authUser])
-
   /**
    * Register background task for PN
    */
@@ -84,6 +84,12 @@ const RootStack = ({ isReady }: Props) => {
       if (existingAuthRoutes && existingAuthRoutes.length > 0) {
         return
       }
+      const resetAction = CommonActions.reset({
+        index: 0,
+        routes: [{ name: 'AUTH_NAVIGATOR' }],
+      })
+      navigation.dispatch(resetAction)
+    } else if (authUser && !authUser?.profile_completed) {
       const resetAction = CommonActions.reset({
         index: 0,
         routes: [{ name: 'AUTH_NAVIGATOR' }],
@@ -174,14 +180,16 @@ export const RootNavigator = () => {
 
   return (
     <NavigationContainer
-      onReady={() => {
-        if (user) {
+      onReady={async () => {
+        if (user && Object.keys(user).length) {
           setReady(true)
+          return
         }
-        // TODO: Due to branch referral link delay appear, set 5 seconds static delay
+        await getInitialAttributeFromBranch()
+        // TODO: Due to branch referral link delay appear, set 6 seconds static delay
         setTimeout(() => {
           setReady(true)
-        }, 3000)
+        }, 6000)
       }}
       linking={linkingConfig({
         setPendingNotification,

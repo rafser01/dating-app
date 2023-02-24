@@ -48,7 +48,8 @@ import { styles } from '../Discover/Discover'
 import MessageIconRegular from '../../assets/icons/message-regular.png'
 import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
-
+import { LikeDecisionModal } from '../LikesDecision/LikesDecisionModal'
+// TODO: test likes animation and likes element
 const LikesProfileScreen = ({
   route,
   navigation,
@@ -67,6 +68,8 @@ const LikesProfileScreen = ({
   const firstValue = useRef<Animated.Value>(new Animated.Value(0)).current
   const secondValue = useRef<Animated.Value>(new Animated.Value(0)).current
   const thirdValue = useRef<Animated.Value>(new Animated.Value(0)).current
+
+  const likeDecisionModalRef = useRef()
 
   const animate = async () => {
     Animated.sequence([
@@ -215,7 +218,10 @@ const LikesProfileScreen = ({
   }
 
   const onPressLikeHandler = () => {
-    setLikesDecisionVisible(false)
+    setTimeout(() => {
+      setLikesDecisionVisible(false)
+    }, 500)
+    likeDecisionModalRef?.current?.onClose('like')
     setActionType('like')
   }
 
@@ -263,23 +269,24 @@ const LikesProfileScreen = ({
     type: 'image' | 'quote'
   } | null>(null)
 
-  return isLikesDecisionVisible ? (
-    <LikesReceive
-      from="likes"
-      cancel={() => {
-        setLikesDecisionVisible(false)
-        setShowTab(true)
-      }}
-      friend={user}
-      type={selectedMedia?.type as 'image' | 'quote'}
-      id={selectedMedia?.id as string}
-      sendLike={onPressLikeHandler}
-      setShowTab={setShowTab}
-      mutateUpsertGrade={mutateUpsertGrade}
-      mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
-      reportReasonData={reportReasonData}
-    />
-  ) : (
+  // return isLikesDecisionVisible ? (
+  //   <LikesReceive
+  //     from="likes"
+  //     cancel={() => {
+  //       setLikesDecisionVisible(false)
+  //       setShowTab(true)
+  //     }}
+  //     friend={user}
+  //     type={selectedMedia?.type as 'image' | 'quote'}
+  //     id={selectedMedia?.id as string}
+  //     sendLike={onPressLikeHandler}
+  //     setShowTab={setShowTab}
+  //     mutateUpsertGrade={mutateUpsertGrade}
+  //     mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+  //     reportReasonData={reportReasonData}
+  //   />
+  // ) :
+  return (
     <SafeAreaView>
       <LikesProfileContainer>
         <LikesProfileBackContainer>
@@ -375,6 +382,25 @@ const LikesProfileScreen = ({
           </>
         )}
       </View>
+      <LikeDecisionModal
+        ref={likeDecisionModalRef}
+        isVisible={isLikesDecisionVisible}>
+        <LikesReceive
+          from="likes"
+          cancel={() => {
+            setLikesDecisionVisible(false)
+            setShowTab(true)
+          }}
+          friend={user}
+          type={selectedMedia?.type as 'image' | 'quote'}
+          id={selectedMedia?.id as string}
+          sendLike={onPressLikeHandler}
+          setShowTab={setShowTab}
+          mutateUpsertGrade={mutateUpsertGrade}
+          mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+          reportReasonData={reportReasonData}
+        />
+      </LikeDecisionModal>
     </SafeAreaView>
   )
 }

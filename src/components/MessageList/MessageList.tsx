@@ -74,7 +74,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const netInfo = useNetInfo()
   const [composerMinHeight, setComposerMinHeight] = useState(undefined)
   const conversationUserChat = conversation?.members?.find(
-    (member) => member.user_id !== authUser?.id
+    (member) => member?.user_id !== authUser?.id
   )
   const { users } = useSelector((state: RootState) => state.auth)
 
@@ -103,7 +103,8 @@ const MessageList = ({ authUser, conversation }: Props) => {
     if (
       conversationUserChat &&
       conversationUserChat?.user_id &&
-      users[conversationUserChat?.user_id]
+      users &&
+      Object.keys(users).includes(conversationUserChat?.user_id)
     ) {
       compareAndUpdate(
         conversationUser || {},
@@ -148,7 +149,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const { messages: messagesList, isSendBirdConnected } = useSelector(
     (state: RootState) => state.matches
   )
-
+  const [initialLoader, setInitialLoader] = useState<boolean>(true)
   const dispatch = useDispatch<AppDispatch>()
 
   const [messages, setConversationMessages] = useState<
@@ -172,6 +173,13 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
   }, [conversation?.channel_url])
 
+  useEffect(() => {
+    if (!isLoading) {
+      setTimeout(() => {
+        setInitialLoader(false)
+      }, 500)
+    }
+  }, [isLoading])
   const isDeleted =
     !conversationUserChat || (conversationUser && conversationUser.deleted)
 
@@ -192,7 +200,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
 
       const conversationUserGrades =
         matches &&
-        matches.grades?.filter((item) => item.user_id != authUser.id)[0]
+        matches.grades?.filter((item) => item?.user_id != authUser.id)[0]
       const isInitialMessage = messages?.filter((item) =>
         item?.text.includes('to start the chat')
       )
@@ -377,7 +385,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
         <MessageListShimmer />
       ) : (
         <GiftedChat
-          messagesContainerStyle={styles.messageContainer}
+          messagesContainerStyle={[styles.messageContainer]}
           dateFormat="llll"
           scrollToBottom
           isTyping
@@ -394,7 +402,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
             })
           }}
           messages={
-            isDeleted
+            initialLoader
+              ? []
+              : isDeleted
               ? [
                   {
                     text: `${

@@ -19,11 +19,13 @@ import { translate } from '../../i18n'
 import { registerForPushNotificationsAsync } from '../../utils'
 import { requestUserPermissionForFCMNotification } from '../../utils/register-fcm-token'
 import { ampli } from '../../ampli'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, setUser } from '../../store'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
   const [showConfirmModal, setShowConfirmModal] = useState<boolean>(false)
-
+  const dispatch = useDispatch<AppDispatch>()
   const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
     ['Me'],
     () => getMe()
@@ -34,6 +36,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
     isLoading: loadingUpdateUserProfile,
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
     onSuccess: (response: TUser) => {
+      dispatch(setUser(response))
       ampli.identify(undefined, { notifications: isEnabled })
       ampli.pickNotificationPreference({ notifications: isEnabled })
       navigation.navigate(

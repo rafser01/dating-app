@@ -9,6 +9,7 @@ import { TUser } from '../../fetchers/users.types'
 import { translate } from '../../i18n'
 import { RootState } from '../../store'
 import { captureException } from '../../utils/sentry'
+import { OtherOptionModal } from '../../navigation/components/MessageHeader/components/OtherOptionModal'
 
 type Props = {
   recommendedUser: TUser
@@ -35,6 +36,8 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
   )
   const [isVisibleReasons, setVisibleReasons] = useState<boolean>(false)
   const [isBlocking, setIsBlocking] = useState<boolean>(false)
+  const [isOptionModalVisible, setOptionModalVisible] = useState<boolean>(false)
+  const [otherReason, setOtherReason] = useState<string>('')
   const { user } = useSelector((state: RootState) => state.auth)
   const showReasons = async () => {
     if (!recommendedUser) {
@@ -64,6 +67,10 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
       return captureException(new Error('Report index out of bound'), '', '')
     if (!recommendedUser)
       return captureException(new Error('Recommended user not found'), '', '')
+    if (report?.text == 'Other') {
+      setOptionModalVisible(true)
+      return
+    }
     if (!mutateReportOrUnmatchGrade) {
       return captureException(
         new Error('mutateReportOrUnmatchGrade is undefined'),
@@ -83,6 +90,7 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
     setIsBlocking(false)
     setVisibleReasons(false)
     setActionSheetsData(options ? options : optionArray)
+    setOtherReason('')
   }
   const handleBlockAction = () => {
     if (!recommendedUser) {
@@ -113,34 +121,64 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
       ? translate('discover.wouldLikeToBlock')
       : translate('discover.wouldLikeToReport')
   }
+  const handleOtherAction = () => {
+    const report = reportReasonData?.data.filter((item) =>
+      item.text.includes('Other')
+    )[0]
+    if (!report) {
+      return captureException(new Error('report id required'), '', '')
+    }
+    const payload: TReportOrUnmatchUserRequest = {
+      reported: true,
+      user_id: recommendedUser?.id,
+      report_reason_id: report?.id,
+      report_text: otherReason,
+      unmatched: true,
+    }
+    mutateReportOrUnmatchGrade(payload)
+    resetActionSheet()
+    setOptionModalVisible(false)
+  }
   return (
-    <ActionSheet
-      ref={actionSheet}
-      title={getTitle()}
-      options={actionSheetsData}
-      cancelButtonIndex={actionSheetsData.length - 1}
-      destructiveButtonIndex={actionSheetsData.length - 1}
-      onPress={(index) => {
-        if (isBlocking == false && index == 1 && !isVisibleReasons) {
-          showBlockConfirmation()
-          return
-        }
+    <>
+      <OtherOptionModal
+        onAction={handleOtherAction}
+        isVisible={isOptionModalVisible}
+        setOptionText={setOtherReason}
+        close={() => {
+          resetActionSheet()
+          setOptionModalVisible(false)
+        }}
+        reason={otherReason}
+      />
+      <ActionSheet
+        ref={actionSheet}
+        title={getTitle()}
+        options={actionSheetsData}
+        cancelButtonIndex={actionSheetsData.length - 1}
+        destructiveButtonIndex={actionSheetsData.length - 1}
+        onPress={(index) => {
+          if (isBlocking == false && index == 1 && !isVisibleReasons) {
+            showBlockConfirmation()
+            return
+          }
 
-        if (isBlocking == true && index == 0) {
-          handleBlockAction()
-          return
-        }
-        if (index == actionSheetsData.length - 1) {
-          return resetActionSheet()
-        }
-        if (isVisibleReasons) {
-          handleReportActions(index)
-          return
-        }
-        if (index === 0) {
-          showReasons()
-        }
-      }}
-    />
+          if (isBlocking == true && index == 0) {
+            handleBlockAction()
+            return
+          }
+          if (index == actionSheetsData.length - 1) {
+            return resetActionSheet()
+          }
+          if (isVisibleReasons) {
+            handleReportActions(index)
+            return
+          }
+          if (index === 0) {
+            showReasons()
+          }
+        }}
+      />
+    </>
   )
 }

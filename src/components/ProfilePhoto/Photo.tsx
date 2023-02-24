@@ -14,6 +14,7 @@ type Props = {
   comment?: string
   isSuperLike?: boolean
   imageStyle?: ImageStyle
+  isAnimate?: boolean
 }
 export const Photo: React.FC<Props> = ({
   friend,
@@ -21,15 +22,16 @@ export const Photo: React.FC<Props> = ({
   comment,
   isSuperLike,
   imageStyle,
+  isAnimate,
 }) => {
   const getImage = () => {
     const image = friend?.images?.filter(
       (image: TUserImage) => image.id == id
     )[0]
-
     return getImageUrl(image)
   }
-
+  const maxHeight = comment && comment?.length > 60 ? 80 : 60
+  const marginTop = comment && comment?.length > 29 ? -40 : -30
   const Comment = () => {
     return (
       <>
@@ -41,8 +43,14 @@ export const Photo: React.FC<Props> = ({
                 ? palette.lightYellow
                 : palette.purpleLight,
             },
+            {
+              maxHeight: maxHeight,
+              marginTop: marginTop,
+            },
           ]}>
-          <Text size={16}>{comment}</Text>
+          <Text numberOfLines={2} ellipsizeMode={'tail'} size={16}>
+            {comment}
+          </Text>
           <View
             style={[
               styles.leftArrow,
@@ -61,6 +69,7 @@ export const Photo: React.FC<Props> = ({
       <PhotoCard
         imageStyle={imageStyle ? imageStyle : {}}
         imageUrl={getImage()}
+        isAnimate={isAnimate}
       />
       {comment && <Comment />}
     </View>

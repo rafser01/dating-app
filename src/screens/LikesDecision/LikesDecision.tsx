@@ -1,21 +1,23 @@
 import React, { useEffect, useState, useRef } from 'react'
-import { Animated, Easing, LayoutChangeEvent, View } from 'react-native'
+import { Animated, Platform, View, ViewStyle } from 'react-native'
 
 import { translate } from '../../i18n'
 import { TLikesDecision } from './LikesDecision.props'
 
-import { styles } from './LikesDecision.styles'
-import { SendSuperLikesAnimation } from './SendSuperLikesAnimation'
-
-import { Photo } from '../../components/ProfilePhoto/Photo'
-import { Quote } from './component/Quote'
-import { AnimateToCenter } from '../../components/Animate/AnimateToCenter/AnimateToCenter'
 import { Action } from './component/Action'
 import { TextBox } from './component/TextBox'
-import { useNavigation } from '@react-navigation/native'
+
 import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
 import { TitleBar } from './component/TitleBar'
 import { ampli } from '../../ampli'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
+
+import { SCREEN_HEIGHT } from '../../constants'
+import { ImageQuoteAnimatedView } from './component/ImageQuoteAnimatedView'
+import { DecisionContainer } from './component/DecisionContainer'
+import { extractSelectedElement } from '../../utils/helper'
+import { styles } from './LikesDecision.styles'
 
 export const LikesDecision: React.FC<TLikesDecision> = ({
   type,
@@ -29,29 +31,42 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
   from,
   mutateReportOrUnmatchGrade,
   reportReasonData,
+  setSendLikeAnimation,
 }) => {
-  let mainViewToCenter: Animated.Value
+  const commentAnimate = useRef(new Animated.Value(0)).current
+  const commentOpacity = useRef(new Animated.Value(1)).current
 
-  const [isSendLikeAnimationVisible, setSendLikeAnimation] =
-    useState<boolean>(false)
+  const [lock, setLock] = useState<boolean>(false)
   const [inputText, setInputText] = useState<string>('')
 
-  const navigation = useNavigation()
+  const commentViewRef = useRef()
+  const titleViewRef = useRef()
+  // const decisionContainerRef = useRef()
   if (!id) {
     return null
   }
-
+  const [element, setElement] = useState<TProfileMeasurement | null>(null)
+  const { selectedElement, profileMeasurement } = useSelector(
+    (state: RootState) => state.likes
+  )
   const [bottomMargin, setBottomMargin] = useState<number>(0)
 
-  const [quoteHeight, setQuoteViewHeight] = useState<number>()
+  const [containerStyle, setContainerStyle] = useState<ViewStyle>({})
+  const commentElementStyle: ViewStyle = {
+    marginTop: Platform.OS == 'ios' ? -150 : -(SCREEN_HEIGHT * 0.1),
+  }
+
+  useEffect(() => {
+    extractSelectedElement(setElement, selectedElement, profileMeasurement)
+  }, [selectedElement, profileMeasurement])
 
   const actionSheet = useRef()
 
   const sendSuperLike = () => {
     if (remainingSuperLikes <= 0) {
-      navigation.navigate('REFER')
       return
     }
+
     if (type == 'image') {
       mutateUpsertGrade({
         recipient_user_id: friend.id,
@@ -71,29 +86,28 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
         super_like: true,
       })
     }
-
+    close()
     setSendLikeAnimation(true)
-    setTimeout(() => {
-      setSendLikeAnimation(false)
-      Animated.timing(mainViewToCenter, {
-        toValue: 0,
-        duration: 300,
-        useNativeDriver: true,
-        easing: Easing.linear,
-      }).start(cancel)
-    }, 2200)
   }
 
   const close = () => {
-    if (!mainViewToCenter) {
-      return
-    }
-    Animated.timing(mainViewToCenter, {
-      toValue: 0,
-      duration: 300,
-      useNativeDriver: true,
-      easing: Easing.ease,
-    }).start(cancel)
+    titleViewRef?.current && titleViewRef?.current?.onClose()
+    commentViewRef.current?.measure((_fx, _fy, _width, _height, _px, py) => {
+      const existingTop = py - (element?.height + 70)
+
+      commentAnimate.setValue(existingTop)
+      Animated.timing(commentAnimate, {
+        toValue: -60,
+        duration: 200,
+        useNativeDriver: true,
+      }).start()
+      Animated.timing(commentOpacity, {
+        toValue: 0,
+        duration: 100,
+        useNativeDriver: true,
+      }).start()
+    })
+    cancel()
   }
   useEffect(() => {
     if (type == 'quote' && bottomMargin != 0) {
@@ -109,78 +123,129 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
     }
     actionSheet.current.show()
   }
-  const [containerHeight, setContainerHeight] = useState<number | null>(null)
+
+  const animateComment = () => {
+    // if(Platform.OS == 'android' && type=='quote'){
+    //   return
+    // }
+    Animated.timing(commentAnimate, {
+      toValue:
+        Math.abs(commentElementStyle?.marginTop) +
+        (Platform.OS == 'ios' ? 10 : SCREEN_HEIGHT * 0.02),
+      duration: 200,
+      useNativeDriver: true,
+    }).start()
+  }
+
+  const calculateCenter = (componentHeight: number) => {
+    const center = Math.round(
+      (SCREEN_HEIGHT -
+        componentHeight -
+        Math.abs(commentElementStyle?.marginTop as number) / 2) /
+        2
+    )
+    return center
+  }
+
   return (
-    <>
-      <AnimateToCenter
-        quoteHeight={quoteHeight}
-        style={[styles.container, { bottom: bottomMargin }]}
-        type={type}
-        containerHeight={containerHeight}
-        setViewToCenter={(v) => (mainViewToCenter = v)}>
-        <View
-          onLayout={(e: LayoutChangeEvent) =>
-            setContainerHeight(
-              e.nativeEvent.layout.height &&
-                Math.round(e.nativeEvent.layout.height)
-            )
-          }>
-          <TitleBar
-            friend={friend}
-            openActionSheet={openActionSheet}
-            hasStar={false}
-          />
-          {type == 'image' ? (
-            <Photo friend={friend} id={id} />
-          ) : (
-            <Quote
-              setQuoteViewHeight={setQuoteViewHeight}
-              friend={friend}
-              id={id}
-            />
-          )}
-          <TextBox
-            inputText={inputText}
-            setInputText={setInputText}
-            setBottomMargin={setBottomMargin}
-            type="comment"
-          />
-          <Action
-            sendSuperLike={sendSuperLike}
-            remainingSuperLikes={remainingSuperLikes}
-            close={close}
-            cancelText={translate('common.cancel')}
-            hasSuperLikeFunc={true}
-            likesText={`${translate('likesDecision.send_like')}`}
-            sendLike={() => {
-              sendLike()
-              ampli.clickSendLike()
-              if (type == 'image') {
-                mutateUpsertGrade({
-                  recipient_user_id: friend.id,
-                  liked: true,
-                  image_id: id,
-                  source: from,
-                  comment: inputText,
-                })
-              } else {
-                mutateUpsertGrade({
-                  recipient_user_id: friend.id,
-                  liked: true,
-                  quote_id: id,
-                  source: from,
-                  comment: inputText,
-                })
-              }
-            }}
-          />
-        </View>
-      </AnimateToCenter>
-      {isSendLikeAnimationVisible && (
-        <SendSuperLikesAnimation
-          stopAnimation={() => setSendLikeAnimation(false)}
+    <DecisionContainer
+      // ref={decisionContainerRef}
+      calculateCenter={calculateCenter}
+      containerStyle={containerStyle}
+      setContainerStyle={setContainerStyle}>
+      {
+        <ImageQuoteAnimatedView
+          id={id}
+          element={element as TProfileMeasurement}
+          friend={friend}
+          type={type}
+          animateComment={animateComment}
+          lock={lock}
+          setLock={setLock}
+          containerStyle={containerStyle}
+          setElement={Platform.OS == 'android' ? null : setElement}
         />
-      )}
+      }
+      {/**
+       * Header/Title Bar with three dot action item
+       */}
+      <TitleBar
+        ref={titleViewRef}
+        friend={friend}
+        openActionSheet={openActionSheet}
+        hasStar={false}
+      />
+      {
+        //TODO: issue to jumping, setElement
+      }
+      <View style={{ height: element?.height, width: element?.width }}></View>
+
+      {/**
+       * Comment/Message etc
+       */}
+      <Animated.View
+        ref={commentViewRef}
+        style={[
+          {
+            transform: [
+              {
+                translateY: commentAnimate.interpolate({
+                  inputRange: [10, 30],
+                  outputRange: [0, Platform.OS == 'ios' ? 20 : 18],
+                }),
+              },
+            ],
+            marginTop: commentElementStyle?.marginTop,
+            opacity: commentOpacity.interpolate({
+              inputRange: [0, 0.5, 1],
+              outputRange: [0, 0.5, 1],
+            }),
+          },
+          styles.messageOrComment,
+        ]}>
+        <TextBox
+          inputText={inputText}
+          setInputText={setInputText}
+          setBottomMargin={(height) => {
+            setBottomMargin(height)
+            if (height) {
+              titleViewRef?.current && titleViewRef?.current?.onClose()
+            } else {
+              titleViewRef?.current && titleViewRef?.current?.open()
+            }
+          }}
+          type="comment"
+        />
+        <Action
+          sendSuperLike={sendSuperLike}
+          remainingSuperLikes={remainingSuperLikes}
+          close={close}
+          cancelText={translate('common.cancel')}
+          hasSuperLikeFunc={true}
+          likesText={`${translate('likesDecision.send_like')}`}
+          sendLike={() => {
+            sendLike()
+            ampli.clickSendLike()
+            if (type == 'image') {
+              mutateUpsertGrade({
+                recipient_user_id: friend.id,
+                liked: true,
+                image_id: id,
+                source: from,
+                comment: inputText,
+              })
+            } else {
+              mutateUpsertGrade({
+                recipient_user_id: friend.id,
+                liked: true,
+                quote_id: id,
+                source: from,
+                comment: inputText,
+              })
+            }
+          }}
+        />
+      </Animated.View>
       <ActionSheetInDiscover
         closeModal={() => close()}
         recommendedUser={friend}
@@ -190,6 +255,6 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
         options={['Report post', 'Report Post and Block User', 'Cancel']}
         actionTitle={translate('discover.wouldLikeToReportPost')}
       />
-    </>
+    </DecisionContainer>
   )
 }

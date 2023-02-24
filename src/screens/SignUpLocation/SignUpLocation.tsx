@@ -28,6 +28,8 @@ import { IS_IOS } from '../../constants/breakpoint'
 import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, setUser } from '../../store'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -36,9 +38,8 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [enabledLocation, setEnabledLocation] = useState<boolean>(false)
   const [isWithin25MilesDC, setIsWithin25MilesDC] = useState<boolean>(false)
-
+  const dispatch = useDispatch<AppDispatch>()
   const from = route.params ? route.params.from : 'auth'
-
   const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
     ['Me'],
     () => getMe()
@@ -60,7 +61,8 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     mutate: mutateUpdateUserProfile,
     isLoading: loadingUpdateUserProfile,
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
-    onSuccess: () => {
+    onSuccess: (response: TUser) => {
+      dispatch(setUser(response))
       queryClient.invalidateQueries(['Me'])
       queryClient.invalidateQueries(['UserRecommendations'])
     },
@@ -137,7 +139,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       <SignUpTemplate
         title={from === 'auth' ? 'Enable location' : 'Location'}
         disabled={!enabledLocation || !location}
-        onNextPress={nextStep}
+        onNextPress={from == 'settings' ? null : nextStep}
         loading={loadingUser || loadingUpdateUserProfile}>
         <SignUpLocationContainer>
           {(!enabledLocation || from === 'auth') && (

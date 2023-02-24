@@ -260,7 +260,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
               // TODO: once PUSH notification resolve on android, remove this
               pushNotificationNewMessage({ user_id: user?.id })
               fetchMessagesByChannelUrl(channelUrl).then(
-                async (messagesForChannel) => {
+                async (messagesForChannel: []) => {
                   const sourceUser = store?.getState()?.auth?.user
                   const sourceId =
                     sourceUser?.mobile_number &&
@@ -286,8 +286,16 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                       }
                     }
                   )
+                  const uniqueSenderIds = messsagesWithUserIds
+                    ?.map((item) => item.senderId)
+                    .filter(
+                      (value, index, data) => data.indexOf(value) == index
+                    )
                   // 2 since first message is system generated
-                  if (messsagesWithUserIds?.length == 2) {
+                  if (
+                    messsagesWithUserIds?.length == 2 &&
+                    uniqueSenderIds?.length == 2
+                  ) {
                     ampli.initiateNewConversation({
                       mode: user?.match_mode || 'unknown',
                       location: user?.location || 'unknown',
@@ -295,25 +303,28 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
                       targetUserId: targetId,
                     })
                   } // Calculate number of exchanges
-                  else if (messsagesWithUserIds?.length > 4) {
-                    let numExchanges = 0
-                    let currentUserId = messsagesWithUserIds[0].senderId
+                  else if (
+                    messsagesWithUserIds?.length > 4 &&
+                    uniqueSenderIds?.length == 2
+                  ) {
+                    let numExchangesByOne = 0
+                    let numExchangesByTwo = 0
+                    const partnerOne = uniqueSenderIds[0]
 
                     for (const message of messsagesWithUserIds) {
-                      if (message.senderId !== currentUserId) {
-                        numExchanges += 1
-                        currentUserId = message.senderId
-
-                        if (numExchanges === 4) {
-                          ampli.conversation({
-                            mode: user?.match_mode,
-                            location: user?.location,
-                            sourceUserId: sourceId,
-                            targetUserId: targetId,
-                          })
-                          break
-                        }
+                      if (message.senderId == partnerOne) {
+                        numExchangesByOne += 1
+                      } else {
+                        numExchangesByTwo += 1
                       }
+                    }
+                    if (numExchangesByOne === 4 && numExchangesByTwo == 4) {
+                      ampli.conversation({
+                        mode: user?.match_mode,
+                        location: user?.location,
+                        sourceUserId: sourceId,
+                        targetUserId: targetId,
+                      })
                     }
                   }
                 }

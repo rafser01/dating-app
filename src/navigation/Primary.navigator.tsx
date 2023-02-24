@@ -179,7 +179,7 @@ export const PrimaryNavigator = () => {
         try {
           const user_id = normalizePhone(
             user?.mobile_number?.split(
-              phone(user.mobile_number)?.countryCode as string
+              phone(user?.mobile_number || '')?.countryCode as string
             )[1]
           )
           ampli.identify(user_id)

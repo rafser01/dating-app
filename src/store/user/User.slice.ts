@@ -67,6 +67,17 @@ const UserSlice = createSlice({
       state.refreshToken = payload
     },
     setUser(state, { payload }: PayloadAction<TUser | null>) {
+      // TODO: Quick fix of twice discovery screen
+      if (
+        !payload?.images?.length &&
+        state?.user?.images?.length &&
+        payload?.id
+      ) {
+        const images = state?.user?.images
+        const images_urls = state?.user?.images_urls || []
+        state.user = { ...payload, images: images, images_urls: images_urls }
+        return
+      }
       state.user = payload
     },
     setRefreshLoading: (state, { payload }: PayloadAction<boolean>) => {

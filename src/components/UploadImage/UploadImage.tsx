@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { UploadImageProps } from './UploadImage.props'
 import {
   UploadImageContainer,
@@ -34,12 +34,18 @@ const UploadImage = ({
 }: UploadImageProps) => {
   const [openImagePickerIndex, setOpenImagePickerIndex] = useState(-1)
   const [imageToRemove, setImageToRemove] = useState<TUserImage>()
-
+  const [imageOrders, setImageOrders] = useState<boolean[]>([
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+  ])
   const imagesRender = useMemo(
     () => [...Array(PHOTOS_QUANTITY).keys()],
     [PHOTOS_QUANTITY]
   )
-
   const handlePickedImage = (image: TUserImage) => {
     setOpenImagePickerIndex(-1)
     onLoaded([image])
@@ -55,6 +61,21 @@ const UploadImage = ({
       if (onRemove) onRemove([photo])
     }
   }
+  useEffect(() => {
+    if (userImages && userImages.length) {
+      const imagesOrder = userImages.map((image) => {
+        return image.order_index
+      })
+      const orders = [0, 1, 2, 3, 4, 5].map((item, index) => {
+        if (imagesOrder.includes(index)) {
+          return true
+        } else {
+          return false
+        }
+      })
+      setImageOrders(orders)
+    }
+  }, [userImages])
 
   const UPDATE = 0
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -71,7 +92,6 @@ const UploadImage = ({
   const showActionSheet = () => {
     actionSheet?.current.show()
   }
-
   return (
     <View>
       <UploadImageContainer>
@@ -92,6 +112,8 @@ const UploadImage = ({
             onImageRemove={handleRemove}
             loadingCompleted={loadingCompleted}
             shouldOpenImagePicker={openImagePickerIndex === i}
+            setImageOrders={setImageOrders}
+            imageOrders={imageOrders}
           />
         ))}
       </UploadImageContainer>

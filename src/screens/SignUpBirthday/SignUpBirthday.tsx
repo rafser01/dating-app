@@ -23,6 +23,8 @@ import { subtractYears } from '../../utils/helper'
 import { DEFAULT_AGE } from '../../constants/appConstants'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, setUser } from '../../store'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false)
@@ -32,7 +34,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [age, setAge] = useState(DEFAULT_AGE)
   const [progress, setProgress] = useState(1)
   const [valid, setValid] = useState<boolean>(true)
-
+  const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
     isLoading: loadingUpdateUserProfile,
@@ -44,6 +46,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
       }),
     {
       onSuccess: (response: TUser) => {
+        dispatch(setUser(response))
         const yob = response.birth_date
           ? new Date(response.birth_date).getFullYear()
           : 'unknown'
