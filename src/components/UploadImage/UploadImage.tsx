@@ -46,8 +46,8 @@ const UploadImage = ({
     () => [...Array(PHOTOS_QUANTITY).keys()],
     [PHOTOS_QUANTITY]
   )
-
   const handlePickedImage = (image: TUserImage) => {
+    setOpenImagePickerIndex(-1)
     onLoaded([image])
   }
 

@@ -149,7 +149,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const { messages: messagesList, isSendBirdConnected } = useSelector(
     (state: RootState) => state.matches
   )
-
+  const [initialLoader, setInitialLoader] = useState<boolean>(true)
   const dispatch = useDispatch<AppDispatch>()
 
   const [messages, setConversationMessages] = useState<
@@ -173,6 +173,13 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
   }, [conversation?.channel_url])
 
+  useEffect(() => {
+    if (!isLoading) {
+      setTimeout(() => {
+        setInitialLoader(false)
+      }, 500)
+    }
+  }, [isLoading])
   const isDeleted =
     !conversationUserChat || (conversationUser && conversationUser.deleted)
 
@@ -378,7 +385,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
         <MessageListShimmer />
       ) : (
         <GiftedChat
-          messagesContainerStyle={styles.messageContainer}
+          messagesContainerStyle={[styles.messageContainer]}
           dateFormat="llll"
           scrollToBottom
           isTyping
@@ -395,7 +402,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
             })
           }}
           messages={
-            isDeleted
+            initialLoader
+              ? []
+              : isDeleted
               ? [
                   {
                     text: `${
