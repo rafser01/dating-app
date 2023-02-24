@@ -67,6 +67,9 @@ const UserSlice = createSlice({
       state.refreshToken = payload
     },
     setUser(state, { payload }: PayloadAction<TUser | null>) {
+      if (!payload?.images?.length) {
+        return
+      }
       state.user = payload
     },
     setRefreshLoading: (state, { payload }: PayloadAction<boolean>) => {

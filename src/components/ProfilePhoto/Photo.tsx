@@ -28,7 +28,6 @@ export const Photo: React.FC<Props> = ({
     const image = friend?.images?.filter(
       (image: TUserImage) => image.id == id
     )[0]
-
     return getImageUrl(image)
   }
   const maxHeight = comment && comment?.length > 60 ? 80 : 60
