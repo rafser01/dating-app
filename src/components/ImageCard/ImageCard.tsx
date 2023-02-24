@@ -31,6 +31,9 @@ const ImageCard = ({
   onImageRemove,
   shouldOpenImagePicker: initialShouldOpenImagePicker = false,
   testID,
+
+  imageOrders,
+  setImageOrders,
 }: ImageCardProps) => {
   const theme = useTheme()
   const [isLoading, setLoading] = useState<boolean>()
@@ -47,12 +50,12 @@ const ImageCard = ({
     (body: TUploadImageType) => uploadImage(body),
     {
       onSuccess: async (image) => {
-        setImage(image)
         setLoading(false)
         onImagePicked(image)
       },
       onError: (error) => {
         setImage(undefined)
+
         setLoading(false)
         captureException(error as Error, '', '')
       },
@@ -77,6 +80,10 @@ const ImageCard = ({
       const sizeAsMB = bytes(size, { unit: 'mb', unitSeparator: '-' }).split(
         '-'
       )[0]
+      const orderIndex = imageOrders.indexOf(false) as number
+
+      const updatedImageOrders = [...imageOrders].splice(orderIndex, 1, true)
+      setImageOrders(updatedImageOrders)
       if (parseFloat(sizeAsMB) > 20) {
         const response = await ImageResizer.createResizedImage(
           result?.sourceURL || path,
@@ -96,9 +103,9 @@ const ImageCard = ({
         )}`
         if (type && base64 && uri) {
           mutateUploadImage({
-            id: String(order),
+            id: String(orderIndex),
             uri: uri,
-            orderIndex: order,
+            orderIndex: orderIndex,
             visible: true,
             base64: base64,
             type: type,
@@ -110,9 +117,9 @@ const ImageCard = ({
         type = mime
         if (type && base64 && uri) {
           mutateUploadImage({
-            id: String(order),
+            id: String(orderIndex),
             uri: uri,
-            orderIndex: order,
+            orderIndex: orderIndex,
             visible: true,
             base64: base64,
             type: type,
@@ -123,6 +130,7 @@ const ImageCard = ({
       if (!error?.message?.includes('User cancelled image selection')) {
         captureException(error as Error, '', '')
       }
+
       setLoading(false)
     }
 

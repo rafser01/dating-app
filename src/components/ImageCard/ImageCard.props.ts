@@ -9,4 +9,8 @@ export type ImageCardProps = {
   loadingCompleted?: boolean
   testID: string
   shouldOpenImagePicker: boolean
+  isLoading?: boolean
+  setLoaderIndex?: (value: number) => void
+  imageOrders: boolean[]
+  setImageOrders: (value: boolean[]) => void
 }
