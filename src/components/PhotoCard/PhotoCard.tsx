@@ -28,7 +28,6 @@ const PhotoCard = ({ imageUrl, imageStyle, isAnimate }: PhotoCardProps) => {
       setWidth(v.value)
     })
   })
-
   return (
     <View style={styles.photoCardContainer}>
       <Image
@@ -36,7 +35,10 @@ const PhotoCard = ({ imageUrl, imageStyle, isAnimate }: PhotoCardProps) => {
         style={[
           styles.imageStyle,
           { ...imageStyle },
-          { width: width, height: width },
+          {
+            width: width,
+            height: imageStyle?.height ? imageStyle?.height : width,
+          },
         ]}
       />
     </View>
