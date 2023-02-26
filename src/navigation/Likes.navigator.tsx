@@ -17,8 +17,8 @@ export type LikesParamList = {
   LIKES_SCREEN: undefined
   LIKES_PROFILE_SCREEN: { user: RecommendedUser; avatar: string | false | null }
   ITS_A_MATCH_SCREEN: {
-    channelUrl: string
-    conversationUser: TUser
+    channelUrl?: string
+    conversationUser?: TUser
     from?: 'LIKES_SCREEN'
   }
   MESSAGES_NAVIGATOR: undefined

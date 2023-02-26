@@ -44,7 +44,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const { interestedUsersData, isLoadingUserInterested } = useSelector(
     (state: RootState) => state.likes
   )
-  const [subscription, setSubscription] = useState(user?.subscription)
+  const [subscription, setSubscription] = useState({})
   const { loading } = useSelector((state: RootState) => state.matches)
 
   useEffect(() => {

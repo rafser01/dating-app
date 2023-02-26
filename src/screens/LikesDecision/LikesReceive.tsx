@@ -173,7 +173,7 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
           cancelText={translate('common.cancel')}
           hasSuperLikeFunc={false}
           likesText={`${translate('likesDecision.matchWith')} ${
-            friend.first_name
+            friend?.first_name
           }`}
           sendLike={() => {
             sendLike()
@@ -181,7 +181,7 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
               inputText && inputText.trim() ? inputText.trim() : null
             if (type == 'image') {
               mutateUpsertGrade({
-                recipient_user_id: friend.id,
+                recipient_user_id: friend?.id,
                 liked: true,
                 image_id: id,
                 source: from,
@@ -189,7 +189,7 @@ export const LikesReceive: React.FC<TLikesDecision> = ({
               })
             } else {
               mutateUpsertGrade({
-                recipient_user_id: friend.id,
+                recipient_user_id: friend?.id,
                 liked: true,
                 quote_id: id,
                 source: from,

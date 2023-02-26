@@ -21,15 +21,28 @@ import { translate } from '../../i18n'
 import { getImageUrl } from '../../utils/media'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
-import { setConversation } from '../../store/matches'
+import { setConversation, updateMatchedApiResponse } from '../../store/matches'
+import { TUser } from '../../fetchers/users.types'
+import { ActivityIndicator } from 'react-native-paper'
+import { theme } from '../../theme'
 
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
-  const { conversationUser, channelUrl, from } = route.params
+  const { from } = route.params
   const { user } = useSelector((state: RootState) => state.auth)
   const [isLoader, setLoader] = useState<boolean>(false)
-  const { isConversationsLoading } = useSelector(
+  const [channelUrl, setChannelUrl] = useState<string | null>(null)
+  const [conversationUser, setConversationUser] = useState<TUser | null>(null)
+  const { isConversationsLoading, matchedApiResponse } = useSelector(
     (state: RootState) => state.matches
   )
+
+  useEffect(() => {
+    if (matchedApiResponse) {
+      setChannelUrl(matchedApiResponse?.channel_id)
+      setConversationUser(matchedApiResponse?.matched_user)
+      dispatch(updateMatchedApiResponse(null))
+    }
+  }, [matchedApiResponse])
   const dispatch = useDispatch<AppDispatch>()
   const {
     data: conversation,
@@ -37,8 +50,12 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
     isError,
     error,
     refetch,
-  } = useQuery<TConversation, Error>(['Conversation', channelUrl], () =>
-    getConversation(channelUrl)
+  } = useQuery<TConversation, Error>(
+    ['Conversation', channelUrl],
+    () => getConversation(channelUrl),
+    {
+      enabled: !!channelUrl,
+    }
   )
 
   const fetchAgain = async () => {
@@ -76,7 +93,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
     <ItsAMatchContainer>
       <ItsAMatchTitle>{translate('itsAMatch.youMatched')}</ItsAMatchTitle>
       <ItsAMatchOverlappingImageContent>
-        {user?.avatar_url && conversationUser.avatar_url && (
+        {user?.avatar_url && conversationUser?.avatar_url ? (
           <OverlappingImages
             sources={[
               (avatarMe && getImageUrl(avatarMe[0], { isCircle: true })) ||
@@ -87,6 +104,8 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
             ]}
             size={120}
           />
+        ) : (
+          <ActivityIndicator size={'small'} color={theme.colors.primary} />
         )}
       </ItsAMatchOverlappingImageContent>
       <ItsAMatchButton
