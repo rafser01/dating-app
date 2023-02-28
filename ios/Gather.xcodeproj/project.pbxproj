@@ -822,7 +822,7 @@
 				CODE_SIGN_ENTITLEMENTS = Gather/Gather.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				DEVELOPMENT_TEAM = S9J8263S9A;
 				INFOPLIST_FILE = Gather/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Gather;
