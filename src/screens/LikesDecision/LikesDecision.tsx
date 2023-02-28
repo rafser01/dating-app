@@ -53,7 +53,7 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
 
   const [containerStyle, setContainerStyle] = useState<ViewStyle>({})
   const commentElementStyle: ViewStyle = {
-    marginTop: Platform.OS == 'ios' ? -150 : -(SCREEN_HEIGHT * 0.1),
+    marginTop: Platform.OS == 'ios' ? -0 : -(SCREEN_HEIGHT * 0.1),
   }
 
   useEffect(() => {
@@ -131,7 +131,11 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
     Animated.timing(commentAnimate, {
       toValue:
         Math.abs(commentElementStyle?.marginTop) +
-        (Platform.OS == 'ios' ? 10 : SCREEN_HEIGHT * 0.02),
+        (Platform.OS == 'ios'
+          ? type == 'quote'
+            ? 30
+            : 10
+          : SCREEN_HEIGHT * 0.02),
       duration: 200,
       useNativeDriver: true,
     }).start()
@@ -190,8 +194,8 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
             transform: [
               {
                 translateY: commentAnimate.interpolate({
-                  inputRange: [10, 30],
-                  outputRange: [0, Platform.OS == 'ios' ? 20 : 18],
+                  inputRange: [0, 100],
+                  outputRange: [0, 100],
                 }),
               },
             ],
