@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { Alert, Animated, View } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
-import { ActivityIndicator, IconButton } from 'react-native-paper'
+import { IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useMutation, useQueryClient, useQuery } from 'react-query'
 
@@ -35,11 +35,15 @@ import { IS_OUT_OF_LIKES } from '../../constants/storage'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
-import { getConversationsThunk, setLoader } from '../../store/matches'
+import {
+  getConversationsThunk,
+  setLoader,
+  updateMatchedApiResponse,
+} from '../../store/matches'
 import { ProfileAnimation } from '../Discover/components/animation/DislikeAnimation'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
-import { theme } from '../../theme'
+
 import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
 import { RecommendedUser, TUser } from '../../fetchers/users.types'
 import { LikesReceive } from '../LikesDecision/LikesReceive'
@@ -59,7 +63,6 @@ const LikesProfileScreen = ({
 
   const queryClient = useQueryClient()
   const { user: authUser } = useSelector((state: RootState) => state.auth)
-  const { loading } = useSelector((state: RootState) => state.matches)
   const [actionType, setActionType] = useState<'like' | 'dislike'>('dislike')
 
   const dispatch = useDispatch<AppDispatch>()
@@ -71,7 +74,7 @@ const LikesProfileScreen = ({
 
   const likeDecisionModalRef = useRef()
 
-  const animate = async () => {
+  const animate = async (isLike: boolean, isError = false) => {
     Animated.sequence([
       Animated.timing(firstValue, {
         toValue: 1,
@@ -85,12 +88,12 @@ const LikesProfileScreen = ({
       }),
       Animated.timing(thirdValue, {
         toValue: 1,
-        duration: 500,
+        duration: 300,
         useNativeDriver: true,
       }),
       Animated.timing(thirdValue, {
         toValue: 0,
-        duration: 500,
+        duration: 300,
         useNativeDriver: true,
       }),
       Animated.timing(secondValue, {
@@ -103,7 +106,9 @@ const LikesProfileScreen = ({
         duration: 1000,
         useNativeDriver: true,
       }),
-    ]).start()
+    ]).start(() => {
+      navigateToItsAMatch(isError, isLike)
+    })
     setTimeout(() => {
       setUser(null)
     }, 2300)
@@ -113,6 +118,7 @@ const LikesProfileScreen = ({
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
+        dispatch(updateMatchedApiResponse(response))
         await refetchData()
         if (response.liked) {
           if (response.matched_user) {
@@ -139,21 +145,7 @@ const LikesProfileScreen = ({
               ampli.initiateNewConversation(eventProperties)
               ampli.sendMessage(eventProperties)
             }
-
-            await animate()
-            setTimeout(() => {
-              navigation.navigate('ITS_A_MATCH_SCREEN', {
-                channelUrl: response.channel_id,
-                conversationUser: response.matched_user,
-                from: 'LIKES_SCREEN',
-              })
-            }, 3000)
           }
-        } else {
-          await animate()
-          setTimeout(() => {
-            navigation.goBack()
-          }, 3000)
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -169,36 +161,35 @@ const LikesProfileScreen = ({
           await storage.setObject(IS_OUT_OF_LIKES, true)
         }
       },
-      onMutate: async () => {
+      onMutate: async (data) => {
         dispatch(setLoader(true))
-        await refetchData()
+        await animate(data?.liked)
+        // await refetchData()
       },
     }
   )
 
+  const navigateToItsAMatch = (isError: boolean, isLike: boolean) => {
+    if (!isLike || isError) {
+      return navigation.goBack()
+    }
+    navigation.navigate('ITS_A_MATCH_SCREEN', {
+      from: 'LIKES_SCREEN',
+    })
+  }
+
   const { mutate: mutateReportOrUnmatchGrade } = useMutation(
     (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
     {
-      onSuccess: async (res) => {
+      onSuccess: async () => {
         await refetchData()
-        // await animate()
-        setTimeout(() => {
-          navigation.goBack()
-        }, 3000)
-
-        if (res && !res.reported) {
-          Alert.alert(
-            translate('common.Submitted'),
-            translate('discover.successMessageOnBlock')
-          )
-        } else {
-          Alert.alert(
-            translate('common.Submitted'),
-            translate('discover.successMessageOnReport')
-          )
-        }
         await queryClient.invalidateQueries(['UserRecommendations'])
         dispatch(getUserInterestedThunk())
+      },
+      onMutate: async () => {
+        setLikesDecisionVisible(false)
+        dispatch(getUserInterestedThunk())
+        await animate(false)
       },
     }
   )
@@ -218,11 +209,11 @@ const LikesProfileScreen = ({
   }
 
   const onPressLikeHandler = () => {
+    setActionType('like')
     setTimeout(() => {
       setLikesDecisionVisible(false)
     }, 500)
     likeDecisionModalRef?.current?.onClose('like')
-    setActionType('like')
   }
 
   const handleAction = async (
@@ -355,9 +346,7 @@ const LikesProfileScreen = ({
         </ScrollView>
       </LikesProfileContainer>
       <View style={[styles.dislikeContainer, { bottom: bottomIconHeight }]}>
-        {loading ? (
-          <ActivityIndicator size={'small'} color={theme.colors.primary} />
-        ) : (
+        {
           <>
             <RoundButton
               image={DislikeIcon}
@@ -380,7 +369,7 @@ const LikesProfileScreen = ({
               }}
             />
           </>
-        )}
+        }
       </View>
       <LikeDecisionModal
         ref={likeDecisionModalRef}

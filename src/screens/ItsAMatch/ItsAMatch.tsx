@@ -15,21 +15,37 @@ import {
 } from './ItsAMatch.styled'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
-import Loader from '../../components/Loader'
 import { Alert } from 'react-native'
 import { translate } from '../../i18n'
 import { getImageUrl } from '../../utils/media'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
-import { setConversation } from '../../store/matches'
+import { setConversation, updateMatchedApiResponse } from '../../store/matches'
+import { TUser } from '../../fetchers/users.types'
+import { ActivityIndicator } from 'react-native-paper'
+import { theme } from '../../theme'
 
 const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
-  const { conversationUser, channelUrl, from } = route.params
+  const { from } = route.params
   const { user } = useSelector((state: RootState) => state.auth)
   const [isLoader, setLoader] = useState<boolean>(false)
-  const { isConversationsLoading } = useSelector(
+  const [channelUrl, setChannelUrl] = useState<string | null>(null)
+  const [conversationUser, setConversationUser] = useState<TUser | null>(null)
+  const { isConversationsLoading, matchedApiResponse, loading } = useSelector(
     (state: RootState) => state.matches
   )
+
+  useEffect(() => {
+    if (
+      matchedApiResponse?.channel_id &&
+      matchedApiResponse?.matched_user &&
+      !conversationUser
+    ) {
+      setChannelUrl(matchedApiResponse?.channel_id)
+      setConversationUser(matchedApiResponse?.matched_user)
+      dispatch(updateMatchedApiResponse(null))
+    }
+  }, [matchedApiResponse, loading])
   const dispatch = useDispatch<AppDispatch>()
   const {
     data: conversation,
@@ -37,8 +53,12 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
     isError,
     error,
     refetch,
-  } = useQuery<TConversation, Error>(['Conversation', channelUrl], () =>
-    getConversation(channelUrl)
+  } = useQuery<TConversation, Error>(
+    ['Conversation', channelUrl],
+    () => getConversation(channelUrl),
+    {
+      enabled: !!channelUrl,
+    }
   )
 
   const fetchAgain = async () => {
@@ -76,17 +96,23 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
     <ItsAMatchContainer>
       <ItsAMatchTitle>{translate('itsAMatch.youMatched')}</ItsAMatchTitle>
       <ItsAMatchOverlappingImageContent>
-        {user?.avatar_url && conversationUser.avatar_url && (
+        {(user?.avatar_url || avatarMe) &&
+        ((matchedUserAvatar && matchedUserAvatar?.length) ||
+          conversationUser?.avatar_url) ? (
           <OverlappingImages
             sources={[
-              (avatarMe && getImageUrl(avatarMe[0], { isCircle: true })) ||
-                user?.avatar_url,
-              (matchedUserAvatar &&
-                getImageUrl(matchedUserAvatar[0], { isCircle: true })) ||
-                conversationUser?.avatar_url,
+              (avatarMe &&
+                avatarMe?.length &&
+                getImageUrl(avatarMe[0], { isCircle: true })) ||
+                (user?.avatar_url as string),
+              matchedUserAvatar && matchedUserAvatar?.length
+                ? getImageUrl(matchedUserAvatar[0], { isCircle: true })
+                : conversationUser?.avatar_url || '',
             ]}
             size={120}
           />
+        ) : (
+          <ActivityIndicator size={'small'} color={theme.colors.white} />
         )}
       </ItsAMatchOverlappingImageContent>
       <ItsAMatchButton
@@ -105,7 +131,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
       isLoader ||
       !conversation ? (
         <LoaderContainer>
-          <Loader color="white" size={24} />
+          <ActivityIndicator size={'small'} color={theme.colors.white} />
         </LoaderContainer>
       ) : (
         <ItsAMatchButtonStart onPress={goToChat}>

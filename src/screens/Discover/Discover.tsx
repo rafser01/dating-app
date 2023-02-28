@@ -77,7 +77,10 @@ import {
   updateReferAward,
   updateRefreshNotificationVisibility,
 } from '../../store/user'
-import { getConversationsThunk } from '../../store/matches'
+import {
+  getConversationsThunk,
+  updateMatchedApiResponse,
+} from '../../store/matches'
 import { useSendbirdContext } from '../../contexts/senbird'
 import {
   AMPLITUDE_DISLIKE,
@@ -388,6 +391,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk(null))
+        dispatch(updateMatchedApiResponse(response))
         dispatch(getUserThunk()) // should open survey modal or not based on updated user data
         await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
         await queryClient.invalidateQueries(['Counters'])

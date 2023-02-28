@@ -10,6 +10,8 @@ import { SendbirdIncomingMessage } from '../../contexts/senbird/sendbird.types'
 import { differenceBy } from 'lodash'
 import { GroupChannel } from 'sendbird'
 
+import { TUpsertGradeResponse } from '../../fetchers/grades.types'
+
 const initialState = {
   conversations: null as TConversationResponse | null,
   channelIds: [] as string[],
@@ -18,6 +20,7 @@ const initialState = {
   messages: {} as { [key: string]; [value: SendbirdIncomingMessage[]] },
   isSendBirdConnected: false as boolean,
   conversation: null as TConversation | null,
+  matchedApiResponse: null as TUpsertGradeResponse | null,
 }
 export const getConversationsThunk = createAsyncThunk(
   'matches/getConversations',
@@ -87,6 +90,7 @@ const MatchSlice = createSlice({
         if (payload?.sort) {
           const updatedConversation = data.filter(
             (item) =>
+              item &&
               typeof item == 'object' &&
               item['channel_url'] &&
               item['channel_url'] == payload?.url
@@ -115,6 +119,12 @@ const MatchSlice = createSlice({
     },
     setConversation: (state, { payload }: PayloadAction<TConversation>) => {
       state.conversation = payload
+    },
+    updateMatchedApiResponse: (
+      state,
+      { payload }: PayloadAction<TUpsertGradeResponse | null>
+    ) => {
+      state.matchedApiResponse = payload
     },
   },
   extraReducers: (builder) => {
@@ -146,5 +156,6 @@ export const {
   updateConversations,
   updateConversation,
   setConversation,
+  updateMatchedApiResponse,
 } = MatchSlice.actions
 export default MatchSlice.reducer

@@ -12,7 +12,6 @@ function ProfileAnswerCard({
   question,
   answer,
   loading,
-  source,
   isAnimate,
 }: ProfileAnswerCardProps) {
   const dynamicStyles = Platform.OS === 'ios' ? styles.shadow : styles.elevation
@@ -28,10 +27,7 @@ function ProfileAnswerCard({
   return (
     <ProfileAnswerCardContainer style={[dynamicStyles, animateStyle]}>
       <Text style={styles.question}>{question}</Text>
-      <Text
-        numberOfLines={source ? 10 : 8}
-        ellipsizeMode="tail"
-        style={styles.answer}>
+      <Text numberOfLines={8} ellipsizeMode="tail" style={styles.answer}>
         {' '}
         {answer}
       </Text>
