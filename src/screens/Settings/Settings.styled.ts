@@ -86,6 +86,15 @@ export const SubscribeContainer = styled.TouchableOpacity`
   border-radius: ${scale(30)}px;
   margin-left: ${scale(50)}px;
 `
+export const EmptySubscribeContainer = styled.TouchableOpacity`
+  width: ${scale(250)}px;
+  height: ${scale(50)}px;
+  justify-content: center;
+  align-items: center;
+  background-color: ${({ theme }) => theme.colors.white};
+  border-radius: ${scale(30)}px;
+  margin-left: ${scale(50)}px;
+`
 export const SubscribeText = styled(Text)`
   font-size: 16px;
   color: ${({ theme }) => theme.colors.white};

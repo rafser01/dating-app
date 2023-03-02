@@ -79,6 +79,7 @@ import {
 } from '../../store/user'
 import {
   getConversationsThunk,
+  setLoader,
   updateMatchedApiResponse,
 } from '../../store/matches'
 import { useSendbirdContext } from '../../contexts/senbird'
@@ -115,6 +116,7 @@ import { LikeDecisionModal } from '../LikesDecision/LikesDecisionModal'
 import { SendSuperLikesAnimation } from '../LikesDecision/SendSuperLikesAnimation'
 import { useIsFocused } from '@react-navigation/native'
 import { useLocations } from '../../hooks/use-locations/useLocations'
+import ItsAMatch from '../ItsAMatch'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -164,7 +166,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { conversations } = useSelector((state: RootState) => state.matches)
   const theme = useTheme()
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
-
+  const [isVisibleItsAMatch, setItsAMatchVisibility] = useState<boolean>(false)
   // eslint-disable-next-line no-empty-pattern
   const {} = useLocations()
 
@@ -259,40 +261,79 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const secondValue = useRef(new Animated.Value(0)).current
   const thirdValue = useRef(new Animated.Value(0)).current
 
-  const animateNextRecommendation = async () => {
+  const animateNextRecommendation = async (
+    type: 'match' | 'like' | 'dislike'
+  ) => {
     setIndex(index === 1 ? 0 : 1)
-    Animated.sequence([
-      Animated.timing(firstValue, {
-        toValue: 1,
-        duration: 1000,
-        useNativeDriver: true,
-      }),
-      Animated.timing(secondValue, {
-        toValue: 1,
-        duration: 250,
-        useNativeDriver: true,
-      }),
-      Animated.timing(thirdValue, {
-        toValue: 1,
-        duration: 500,
-        useNativeDriver: true,
-      }),
-      Animated.timing(thirdValue, {
-        toValue: 0,
-        duration: 500,
-        useNativeDriver: true,
-      }),
-      Animated.timing(secondValue, {
-        toValue: 0,
-        duration: 250,
-        useNativeDriver: true,
-      }),
-      Animated.timing(firstValue, {
-        toValue: 0,
-        duration: 1000,
-        useNativeDriver: true,
-      }),
-    ]).start()
+    const animations =
+      type == 'match'
+        ? [
+            Animated.timing(firstValue, {
+              toValue: 1,
+              duration: 700,
+              useNativeDriver: true,
+            }),
+            Animated.timing(secondValue, {
+              toValue: 1,
+              duration: 250,
+              useNativeDriver: true,
+            }),
+            Animated.timing(thirdValue, {
+              toValue: 1,
+              duration: 300,
+              useNativeDriver: true,
+            }),
+            Animated.timing(thirdValue, {
+              toValue: 0,
+              duration: 300,
+              useNativeDriver: true,
+            }),
+          ]
+        : [
+            Animated.timing(firstValue, {
+              toValue: 1,
+              duration: 1000,
+              useNativeDriver: true,
+            }),
+            Animated.timing(secondValue, {
+              toValue: 1,
+              duration: 250,
+              useNativeDriver: true,
+            }),
+            Animated.timing(thirdValue, {
+              toValue: 1,
+              duration: 500,
+              useNativeDriver: true,
+            }),
+            Animated.timing(thirdValue, {
+              toValue: 0,
+              duration: 500,
+              useNativeDriver: true,
+            }),
+            Animated.timing(secondValue, {
+              toValue: 0,
+              duration: 250,
+              useNativeDriver: true,
+            }),
+            Animated.timing(firstValue, {
+              toValue: 0,
+              duration: 1000,
+              useNativeDriver: true,
+            }),
+          ]
+    Animated.sequence(animations).start(() => {
+      if (type == 'match') {
+        setItsAMatchVisibility(true)
+        setTimeout(() => {
+          firstValue.setValue(0)
+          secondValue.setValue(0)
+          thirdValue.setValue(0)
+        }, 500)
+      }
+      firstValue.setValue(0)
+      secondValue.setValue(0)
+      thirdValue.setValue(0)
+    })
   }
 
   const {
@@ -304,12 +345,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       enabled: !!token,
       onSuccess: async (recommendations: RecommendedUser[]) => {
-        firstValue.setValue(0)
-        secondValue.setValue(0)
-        thirdValue.setValue(0)
-        setCurrentRecommendationIndex(0)
+        // firstValue.setValue(0)
+        // secondValue.setValue(0)
+        // thirdValue.setValue(0)
+        // setCurrentRecommendationIndex(0)
         if (recommendations && recommendations.length) {
           setRecommendations(recommendations)
+        } else {
+          setRecommendations([])
+        }
+
+        if (recommendations?.length == 1) {
+          setCurrentRecommendationIndex(0)
         }
       },
       onError: (err) => {
@@ -373,17 +420,21 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
-  const advanceToNextRecommendation = async () => {
-    await animateNextRecommendation()
-
-    // Necessary to ensure existing recommendation goes away
-    // and new recommendation appears
-    setTimeout(async () => {
-      if (currentRecommendationIndex + 1 >= recommendations.length) {
-        await refetchUserRecommendations()
+  useEffect(() => {
+    firstValue.addListener(({ value }) => {
+      if (value == 1) {
+        if (currentRecommendationIndex + 1 >= recommendations.length) {
+          refetchUserRecommendations()
+        }
+        setCurrentRecommendationIndex(currentRecommendationIndex + 1)
       }
-      setCurrentRecommendationIndex(currentRecommendationIndex + 1)
-    }, 1000)
+    })
+  }, [])
+
+  const advanceToNextRecommendation = async (
+    type: 'match' | 'like' | 'dislike'
+  ) => {
+    await animateNextRecommendation(type)
   }
 
   const { mutate: mutateUpsertGrade } = useMutation(
@@ -397,22 +448,24 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         await queryClient.invalidateQueries(['Counters'])
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
+          // Scroll to top if the scroll position not in top
           setTimeout(async () => {
             topRef.current?.scrollTo({ y: 0, animated: false })
           }, 1000)
 
-          if (remainingLikesData && remainingLikesData?.regular == 2) {
-            navigation.navigate('REFER', { screen: 'ReferIntro' })
+          if (
+            remainingLikesData &&
+            remainingLikesData?.regular == 2 &&
+            !response?.matched_user
+          ) {
+            setTimeout(() => {
+              navigation.navigate('REFER', { screen: 'ReferIntro' })
+            }, 4000)
           } else {
             if (response.matched_user) {
               dispatch(getConversationsThunk())
 
               await queryClient.invalidateQueries(['Matches'])
-
-              navigation.navigate('ITS_A_MATCH_SCREEN', {
-                channelUrl: response.channel_id,
-                conversationUser: response.matched_user,
-              })
             }
           }
         }
@@ -434,8 +487,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         }
         await refetchUserRecommendations()
       },
-      onMutate: () => advanceToNextRecommendation(),
+      onMutate: (data) => {
+        dispatch(setLoader(true))
+        advanceToNextRecommendation(
+          data?.liked && recommendedUser?.interested
+            ? 'match'
+            : data?.liked
+            ? 'like'
+            : 'dislike'
+        )
+      },
       onSettled: () => {
+        dispatch(setLoader(false))
         setTimeout(() => {
           setShowTab(true)
         }, 2000)
@@ -460,7 +523,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             translate('discover.successMessageOnReport')
           )
         }
-        await queryClient.invalidateQueries(['UserRecommendations'])
+        await refetchUserRecommendations()
         dispatch(getUserInterestedThunk())
       },
       onError: (error) => {
@@ -501,7 +564,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const handleDislike = async () => {
     if (!recommendedUser) {
       Sentry.captureException(new Error('No recommended user to dislike'))
-      await advanceToNextRecommendation()
+      await advanceToNextRecommendation('dislike')
     } else {
       await mutateUpsertGrade({
         recipient_user_id: recommendedUser.id,
@@ -840,6 +903,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
           {!loadingUserRecommendations && recommendedUser && (
             <DiscoverProfileContainer>
+              {/**
+               * Bring front and back
+               * Show and Hide
+               * Move up and down
+               */}
               <Animated.View
                 style={[
                   {
@@ -886,6 +954,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   hideLikeButton={recommendedUser.interested}
                 />
               </Animated.View>
+
               <Animated.View
                 style={[
                   styles.animatedContainer,
@@ -900,6 +969,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     }),
                   },
                 ]}>
+                {/**
+                 * Animate larger and small
+                 */}
                 <Animated.View
                   style={[
                     styles.innerAnimatedContainer,
@@ -1005,6 +1077,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           setVisibleRating={setVisibleRating}
         />
       )}
+      <ItsAMatch
+        from="discover"
+        isVisible={isVisibleItsAMatch}
+        setVisibility={setItsAMatchVisibility}
+        navigation={navigation}
+      />
     </LinearGradient>
   )
 }
