@@ -47,6 +47,7 @@ import { translate } from '../../i18n'
 import { getAvatarImage, getAvatarUrl } from '../../utils/media'
 import { useDispatch } from 'react-redux'
 import { setOpenEmailSettings } from '../../store/navigation'
+import { EmptySectionContainer } from '../../components/EmptySection/EmptySection.styled'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { to } = props.params
@@ -127,7 +128,9 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               {translate('settings.upgradeToPremium')}
             </SubscribeText>
           </SubscribeContainer>
-        ) : null}
+        ) : (
+          <EmptySectionContainer />
+        )}
 
         <SettingsContainerItem onPress={() => setShowModeModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>

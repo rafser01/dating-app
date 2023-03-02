@@ -20,7 +20,7 @@ export const LikeDecisionModal: FC<LikeDecisionModalProps> = forwardRef(
     const opacity = useRef(new Animated.Value(8)).current
     const [animationOutType, setAnimationOutType] =
       useState<SupportedAnimation>('fadeOut')
-    const [animationOutTime, setAnimationOutTime] = useState<number>(0)
+    // const [animationOutTime, setAnimationOutTime] = useState<number>(0)
     useEffect(() => {
       if (!isVisible) {
         return
@@ -41,11 +41,11 @@ export const LikeDecisionModal: FC<LikeDecisionModalProps> = forwardRef(
       onClose(type: 'like' | 'super-like') {
         if (type == 'super-like' || type == 'like') {
           setAnimationOutType('zoomOut')
-          setAnimationOutTime(400)
+          // setAnimationOutTime(400)
           // set default animation out type;
           setTimeout(() => {
             setAnimationOutType('fadeOut')
-            setAnimationOutTime(0.1)
+            // setAnimationOutTime(0.1)
           }, 2000)
         }
       },
@@ -55,8 +55,8 @@ export const LikeDecisionModal: FC<LikeDecisionModalProps> = forwardRef(
         animationOut={animationOutType}
         animationIn={'fadeIn'}
         style={styles.modal}
-        animationOutTiming={animationOutTime}
-        animationInTiming={0}
+        animationOutTiming={1}
+        animationInTiming={1}
         isVisible={isVisible}
         backdropColor="white"
         backdropOpacity={Platform.OS == 'ios' ? 0.8 : 1}>

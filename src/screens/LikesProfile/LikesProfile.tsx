@@ -53,13 +53,15 @@ import MessageIconRegular from '../../assets/icons/message-regular.png'
 import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
 import { LikeDecisionModal } from '../LikesDecision/LikesDecisionModal'
-// TODO: test likes animation and likes element
+import ItsAMatch from '../ItsAMatch'
+
 const LikesProfileScreen = ({
   route,
   navigation,
   setShowTab,
 }: LikesProfileProps) => {
   const [user, setUser] = useState<TUser | null>(route.params?.user)
+  const [isVisibleItsAMatch, setItsAMatchVisibility] = useState<boolean>(false)
 
   const queryClient = useQueryClient()
   const { user: authUser } = useSelector((state: RootState) => state.auth)
@@ -75,38 +77,62 @@ const LikesProfileScreen = ({
   const likeDecisionModalRef = useRef()
 
   const animate = async (isLike: boolean, isError = false) => {
-    Animated.sequence([
-      Animated.timing(firstValue, {
-        toValue: 1,
-        duration: 1000,
-        useNativeDriver: true,
-      }),
-      Animated.timing(secondValue, {
-        toValue: 1,
-        duration: 250,
-        useNativeDriver: true,
-      }),
-      Animated.timing(thirdValue, {
-        toValue: 1,
-        duration: 300,
-        useNativeDriver: true,
-      }),
-      Animated.timing(thirdValue, {
-        toValue: 0,
-        duration: 300,
-        useNativeDriver: true,
-      }),
-      Animated.timing(secondValue, {
-        toValue: 0,
-        duration: 250,
-        useNativeDriver: true,
-      }),
-      Animated.timing(firstValue, {
-        toValue: 0,
-        duration: 1000,
-        useNativeDriver: true,
-      }),
-    ]).start(() => {
+    const animations = !isLike
+      ? [
+          Animated.timing(firstValue, {
+            toValue: 1,
+            duration: 1000,
+            useNativeDriver: true,
+          }),
+          Animated.timing(secondValue, {
+            toValue: 1,
+            duration: 250,
+            useNativeDriver: true,
+          }),
+          Animated.timing(thirdValue, {
+            toValue: 1,
+            duration: 300,
+            useNativeDriver: true,
+          }),
+          Animated.timing(thirdValue, {
+            toValue: 0,
+            duration: 300,
+            useNativeDriver: true,
+          }),
+          Animated.timing(secondValue, {
+            toValue: 0,
+            duration: 250,
+            useNativeDriver: true,
+          }),
+          Animated.timing(firstValue, {
+            toValue: 0,
+            duration: 1000,
+            useNativeDriver: true,
+          }),
+        ]
+      : [
+          Animated.timing(firstValue, {
+            toValue: 1,
+            duration: 1000,
+            useNativeDriver: true,
+          }),
+          Animated.timing(secondValue, {
+            toValue: 1,
+            duration: 250,
+            useNativeDriver: true,
+          }),
+          Animated.timing(thirdValue, {
+            toValue: 1,
+            duration: 300,
+            useNativeDriver: true,
+          }),
+          Animated.timing(thirdValue, {
+            toValue: 0,
+            duration: 300,
+            useNativeDriver: true,
+          }),
+        ]
+    Animated.sequence(animations).start(() => {
       navigateToItsAMatch(isError, isLike)
     })
     setTimeout(() => {
@@ -164,7 +190,6 @@ const LikesProfileScreen = ({
       onMutate: async (data) => {
         dispatch(setLoader(true))
         await animate(data?.liked)
-        // await refetchData()
       },
     }
   )
@@ -173,9 +198,7 @@ const LikesProfileScreen = ({
     if (!isLike || isError) {
       return navigation.goBack()
     }
-    navigation.navigate('ITS_A_MATCH_SCREEN', {
-      from: 'LIKES_SCREEN',
-    })
+    setItsAMatchVisibility(true)
   }
 
   const { mutate: mutateReportOrUnmatchGrade } = useMutation(
@@ -390,6 +413,15 @@ const LikesProfileScreen = ({
           reportReasonData={reportReasonData}
         />
       </LikeDecisionModal>
+      <ItsAMatch
+        isVisible={isVisibleItsAMatch}
+        navigation={navigation}
+        setVisibility={(value) => {
+          navigation.goBack()
+          setItsAMatchVisibility(value)
+        }}
+        from="like"
+      />
     </SafeAreaView>
   )
 }
