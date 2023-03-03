@@ -86,13 +86,9 @@ const ImageCard = ({
       if (shouldUpdate) {
         orderIndex = order
       } else {
-        const updatedImageOrders = [...existingOrdersOfImage].splice(
-          orderIndex,
-          1,
-          true
-        )
+        existingOrdersOfImage[orderIndex] = true
 
-        setImageOrders(updatedImageOrders)
+        setImageOrders(existingOrdersOfImage)
       }
 
       if (parseFloat(sizeAsMB) > 20) {
