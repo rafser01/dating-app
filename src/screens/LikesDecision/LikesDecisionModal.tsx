@@ -41,11 +41,15 @@ export const LikeDecisionModal: FC<LikeDecisionModalProps> = forwardRef(
       onClose(type: 'like' | 'super-like') {
         if (type == 'super-like' || type == 'like') {
           setAnimationOutType('zoomOut')
-          setAnimationOutTime(400)
+          if (Platform.OS == 'android') {
+            setAnimationOutTime(400)
+          }
           // set default animation out type;
           setTimeout(() => {
             setAnimationOutType('fadeOut')
-            setAnimationOutTime(0.1)
+            if (Platform.OS == 'android') {
+              setAnimationOutTime(0.1)
+            }
           }, 2000)
         }
       },
@@ -55,8 +59,8 @@ export const LikeDecisionModal: FC<LikeDecisionModalProps> = forwardRef(
         animationOut={animationOutType}
         animationIn={'fadeIn'}
         style={styles.modal}
-        animationOutTiming={animationOutTime}
-        animationInTiming={0}
+        animationOutTiming={Platform.OS == 'android' ? animationOutTime : 1}
+        animationInTiming={Platform.OS == 'android' ? 0 : 1}
         isVisible={isVisible}
         backdropColor="white"
         backdropOpacity={Platform.OS == 'ios' ? 0.8 : 1}>
