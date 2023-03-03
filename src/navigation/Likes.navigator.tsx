@@ -4,8 +4,7 @@ import LikesScreen from '../screens/Likes'
 import LikesProfileScreen from '../screens/LikesProfile/LikesProfile'
 import { palette } from '../theme/palette'
 import TabHeader from './components/TabHeader'
-import ItsAMatchScreen from '../screens/ItsAMatch'
-import { RecommendedUser, TUser } from '../fetchers/users.types'
+import { RecommendedUser } from '../fetchers/users.types'
 import { MessagesNavigator } from './Messages.navigator'
 import MessageHeader from './components/MessageHeader'
 import {
@@ -16,11 +15,6 @@ import {
 export type LikesParamList = {
   LIKES_SCREEN: undefined
   LIKES_PROFILE_SCREEN: { user: RecommendedUser; avatar: string | false | null }
-  ITS_A_MATCH_SCREEN: {
-    channelUrl?: string
-    conversationUser?: TUser
-    from?: 'LIKES_SCREEN'
-  }
   MESSAGES_NAVIGATOR: undefined
 }
 
@@ -71,11 +65,13 @@ export function LikesNavigator({ setShowTab }: Props) {
         )}
         options={{ headerShown: false }}
       />
+      {/* 
+      TODO: The following lines will be obsolete after April 02 and can be removed
       <Stack.Screen
         name="ITS_A_MATCH_SCREEN"
         component={ItsAMatchScreen}
-        options={{ headerShown: false }}
-      />
+        options={{ headerShown: false, cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS}}
+      /> */}
       <Stack.Screen
         name="MESSAGES_NAVIGATOR"
         component={MessagesNavigator}
