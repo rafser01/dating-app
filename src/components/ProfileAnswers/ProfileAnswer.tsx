@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react'
 import { Pressable } from 'react-native'
-import ActionSheet from '@alessiocancian/react-native-actionsheet'
 
 import {
   ProfileAnswersRow,
@@ -37,12 +36,6 @@ const ProfileAnswer = ({
   const actionSheet: any = useRef()
   const [showModal, setShowModal] = useState<boolean>(false)
 
-  const isValid = answer && answer.prompt && answer.prompt.text !== ''
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const optionArray1: any = ['Add', 'Cancel']
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const optionArray2: any = ['Replace', 'Cancel']
-
   const showActionSheet = () => {
     actionSheet?.current.show()
   }
@@ -52,19 +45,11 @@ const ProfileAnswer = ({
     setShowModal(false)
   }
 
-  const onQuoteUpdate = () => {
-    setShowModal(true)
-  }
-
-  const onQuoteClose = () => {
-    setShowModal(false)
-  }
-
   return (
     <>
       <Pressable
         testID={testAutomationIds.testProfileAnswer}
-        onPress={showActionSheet}>
+        onPress={() => setShowModal(true)}>
         <ProfileAnswersRow
           valid={
             !!answer.prompt && answer.prompt.text !== '' && answer.quote !== ''
@@ -108,25 +93,6 @@ const ProfileAnswer = ({
               </ProfileAnswersButtonContainer>
             )}
           </ProfileAnswersRowButtonRound>
-
-          <ActionSheet
-            ref={actionSheet}
-            title={
-              !isValid
-                ? translate('profileAnswers.wouldYouLikeToAddProfilePrompt')
-                : translate('profileAnswers.wouldYouLikeToUpdatePrompt')
-            }
-            options={!isValid ? optionArray1 : optionArray2}
-            cancelButtonIndex={1}
-            tintColor="#000"
-            onPress={(index) => {
-              if (index === 0) {
-                onQuoteUpdate()
-              } else {
-                onQuoteClose()
-              }
-            }}
-          />
         </ProfileAnswersRow>
       </Pressable>
 

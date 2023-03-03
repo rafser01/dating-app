@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react'
-import { Modal, View } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { Modal, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
@@ -23,6 +23,8 @@ import { TPrompt } from '../../fetchers/prompts.types'
 import { IS_IOS } from '../../constants/breakpoint'
 import { translate } from '../../i18n'
 import { testAutomationIds } from '../../constants'
+import { ListOfTitle } from './ListOfTitles'
+import { palette } from '../../theme'
 
 type Props = {
   visible: boolean
@@ -49,88 +51,109 @@ const ProfileAnswersModal = ({
     }
   }, [isSignUp])
 
-  const numCharsRemaining = ANSWER_MAX_LENGTH - updatedAnswer.quote.length
+  const textInput = useRef<TextInput>()
 
+  const numCharsRemaining = ANSWER_MAX_LENGTH - updatedAnswer.quote.length
+  useEffect(() => {
+    if (!showModal) {
+      textInput?.current?.focus()
+    }
+  }, [showModal])
   return (
     <Modal animationType="slide" transparent={false} visible={visible}>
-      <SafeAreaView style={styles.safeView}>
-        <View style={styles.innerContainer}>
-          <ProfileAnswersModalHeader>
-            <Text align="center" size={20} weight="bold">
-              {translate('profileAnswers.writeAnswer')}
-            </Text>
-            <ProfileAnswersModalHeaderButton
-              style={styles.headerButton}
-              onPress={() => {
-                setUpdatedAnswer(answer)
-                onClose()
-              }}>
-              <Text size={15} weight="bold">
-                {translate('common.cancel')}
+      {!updatedAnswer?.prompt?.text ? (
+        <ListOfTitle
+          onClose={onClose}
+          onSuccess={(prompt) => {
+            setUpdatedAnswer({ ...updatedAnswer, prompt })
+          }}
+        />
+      ) : (
+        <SafeAreaView style={styles.safeView}>
+          <View style={styles.innerContainer}>
+            <ProfileAnswersModalHeader>
+              <Text align="center" size={20} weight="bold">
+                {translate('profileAnswers.writeAnswer')}
               </Text>
-            </ProfileAnswersModalHeaderButton>
-            <ProfileAnswersModalHeaderButton
-              testID={testAutomationIds.testProfileAnswersModalSaveButton}
-              disabled={!updatedAnswer.quote}
-              style={styles.doneButtonStyle}
-              onPress={() => onSuccess(updatedAnswer)}>
-              <Text
-                size={15}
-                weight="bold"
-                color={updatedAnswer.quote ? 'font' : 'paragraph'}>
-                {translate('profileAnswers.done')}
+              <ProfileAnswersModalHeaderButton
+                style={styles.headerButton}
+                onPress={() => {
+                  setUpdatedAnswer(answer)
+                  onClose()
+                }}>
+                <Text size={15} weight="bold">
+                  {translate('common.cancel')}
+                </Text>
+              </ProfileAnswersModalHeaderButton>
+              <ProfileAnswersModalHeaderButton
+                ref={textInput}
+                testID={testAutomationIds.testProfileAnswersModalSaveButton}
+                disabled={!updatedAnswer.quote}
+                style={styles.doneButtonStyle}
+                onPress={() => onSuccess(updatedAnswer)}>
+                <Text
+                  size={15}
+                  weight="bold"
+                  color={updatedAnswer.quote ? palette.primary : palette.grey}>
+                  {translate('profileAnswers.done')}
+                </Text>
+              </ProfileAnswersModalHeaderButton>
+            </ProfileAnswersModalHeader>
+            <Divider />
+
+            {!IS_IOS && (
+              <Text style={styles.promptTextStyle}>
+                {translate('profileAnswers.pressPenIcon')}
               </Text>
-            </ProfileAnswersModalHeaderButton>
-          </ProfileAnswersModalHeader>
-          <Divider />
+            )}
 
-          {!IS_IOS && (
-            <Text style={styles.promptTextStyle}>
-              {translate('profileAnswers.pressPenIcon')}
-            </Text>
-          )}
-
-          <ProfileAnswersModalBody>
-            <ProfileAnswersModalBodyGroupInput>
-              <ProfileAnswersModalBodyTextInput
+            <ProfileAnswersModalBody>
+              <ProfileAnswersModalBodyGroupInput>
+                <ProfileAnswersModalBodyTextInput
+                  onTouchEnd={() =>
+                    updatedAnswer?.prompt?.text && setShowModal(true)
+                  }
+                  multiline
+                  editable={false}
+                  numberOfLines={1}
+                  defaultValue={
+                    updatedAnswer.prompt ? updatedAnswer.prompt.text : ''
+                  }
+                />
+                <ProfileAnswersModalButtonEdit
+                  testID={testAutomationIds.testProfileAnswerModalEditButton}
+                  onPress={() => setShowModal(true)}>
+                  <ProfileAnswersModalButtonEditIcon source={EditPenIcon} />
+                </ProfileAnswersModalButtonEdit>
+              </ProfileAnswersModalBodyGroupInput>
+              <ProfileAnswersModalBodyTextArea
+                testID={testAutomationIds.testProfileAnswerModalTextArea}
+                style={styles.bodyTextArea}
+                autoFocus
                 multiline
-                editable={false}
-                numberOfLines={1}
-                defaultValue={
-                  updatedAnswer.prompt ? updatedAnswer.prompt.text : ''
-                }
+                numberOfLines={4}
+                onChangeText={(text: string) => {
+                  setUpdatedAnswer({
+                    ...updatedAnswer,
+                    quote: text,
+                  })
+                }}
+                maxLength={ANSWER_MAX_LENGTH}
+                defaultValue={updatedAnswer.quote}
               />
-              <ProfileAnswersModalButtonEdit
-                testID={testAutomationIds.testProfileAnswerModalEditButton}
-                onPress={() => setShowModal(true)}>
-                <ProfileAnswersModalButtonEditIcon source={EditPenIcon} />
-              </ProfileAnswersModalButtonEdit>
-            </ProfileAnswersModalBodyGroupInput>
-            <ProfileAnswersModalBodyTextArea
-              testID={testAutomationIds.testProfileAnswerModalTextArea}
-              style={styles.bodyTextArea}
-              multiline
-              numberOfLines={4}
-              onChangeText={(text: string) => {
-                setUpdatedAnswer({
-                  ...updatedAnswer,
-                  quote: text,
-                })
-              }}
-              maxLength={ANSWER_MAX_LENGTH}
-              defaultValue={updatedAnswer.quote}
-            />
-            <Text
-              style={
-                numCharsRemaining > 0
-                  ? styles.answerLengthStyle
-                  : { ...styles.answerLengthStyle, ...styles.red }
-              }>
-              {numCharsRemaining}
-            </Text>
-          </ProfileAnswersModalBody>
-        </View>
-      </SafeAreaView>
+              <Text
+                style={
+                  numCharsRemaining > 0
+                    ? styles.answerLengthStyle
+                    : { ...styles.answerLengthStyle, ...styles.red }
+                }>
+                {numCharsRemaining}
+              </Text>
+            </ProfileAnswersModalBody>
+          </View>
+        </SafeAreaView>
+      )}
+
       <ProfilePromptsModal
         visible={showModal}
         onClose={() => setShowModal(false)}
@@ -138,6 +161,7 @@ const ProfileAnswersModal = ({
           setUpdatedAnswer({ ...updatedAnswer, prompt })
           setShowModal(false)
         }}
+        selectedPrompt={updatedAnswer?.prompt || null}
       />
     </Modal>
   )
