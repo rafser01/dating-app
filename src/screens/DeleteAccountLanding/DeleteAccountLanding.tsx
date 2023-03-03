@@ -19,6 +19,8 @@ import {
 } from './DeleteAccountLanding.styled'
 import GroupImage from '../../assets/images/groupImg.png'
 import { translate } from '../../i18n'
+import { palette } from '../../theme'
+import { StyleSheet } from 'react-native'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const DeleteAccountLandingScreen = ({ route }: any) => {
@@ -46,7 +48,7 @@ const DeleteAccountLandingScreen = ({ route }: any) => {
   }
 
   return (
-    <DeleteAccountLandingContainer>
+    <DeleteAccountLandingContainer style={styles.container}>
       <DeleteAccountLandingTitle align="center">
         {translate('deleteAccountLanding.thanksForSpendingTime')}
       </DeleteAccountLandingTitle>
@@ -66,3 +68,7 @@ const DeleteAccountLandingScreen = ({ route }: any) => {
 }
 
 export default DeleteAccountLandingScreen
+
+const styles = StyleSheet.create({
+  container: { backgroundColor: palette.white },
+})
