@@ -32,7 +32,6 @@ const ImageCard = ({
   onImageRemove,
   shouldOpenImagePicker: initialShouldOpenImagePicker = false,
   testID,
-
   imageOrders,
   setImageOrders,
 }: ImageCardProps) => {
@@ -42,7 +41,6 @@ const ImageCard = ({
     initialShouldOpenImagePicker
   )
   const [image, setImage] = useState<TUserImage | undefined>(initialImage)
-
   useEffect(() => {
     setShouldOpenImagePicker(initialShouldOpenImagePicker)
   }, [initialShouldOpenImagePicker])
@@ -64,6 +62,7 @@ const ImageCard = ({
   )
 
   const handlePickImage = async () => {
+    const shouldUpdate = image ? true : false
     setShouldOpenImagePicker(false)
     try {
       const result = await ImagePicker.openPicker({
@@ -81,10 +80,21 @@ const ImageCard = ({
       const sizeAsMB = bytes(size, { unit: 'mb', unitSeparator: '-' }).split(
         '-'
       )[0]
-      const orderIndex = imageOrders.indexOf(false) as number
+      const existingOrdersOfImage = [...imageOrders]
+      let orderIndex = existingOrdersOfImage.indexOf(false) as number
 
-      const updatedImageOrders = [...imageOrders].splice(orderIndex, 1, true)
-      setImageOrders(updatedImageOrders)
+      if (shouldUpdate) {
+        orderIndex = order
+      } else {
+        const updatedImageOrders = [...existingOrdersOfImage].splice(
+          orderIndex,
+          1,
+          true
+        )
+
+        setImageOrders(updatedImageOrders)
+      }
+
       if (parseFloat(sizeAsMB) > 20) {
         const response = await ImageResizer.createResizedImage(
           result?.sourceURL || path,
