@@ -1,6 +1,6 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { useEffect } from 'react'
-import { View, Text, Platform } from 'react-native'
+import { View, Text, Platform, StyleSheet } from 'react-native'
 import { useQuery } from 'react-query'
 
 import { getUserQuotes } from '../../fetchers/user_quotes'
@@ -29,6 +29,8 @@ import {
   updateMeasurement,
   updateSelectedElement,
 } from '../../store/likes'
+import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
+import { useAnimationUtilities } from '../../hooks/use-animation-utilities/useAnimationUtilities'
 
 const DiscoverProfile = forwardRef(
   (
@@ -46,7 +48,7 @@ const DiscoverProfile = forwardRef(
       ['UserQuotes', user.id],
       () => getUserQuotes(user.id)
     )
-
+    const {calculate, center} = useAnimationUtilities({component: {width: 0, height: 0}})
     const userQuotes = userQuotesData || []
     const dispatch = useDispatch<AppDispatch>()
     const [icon, setIcon] = useState<'clap' | 'heart'>()
@@ -210,7 +212,29 @@ const DiscoverProfile = forwardRef(
       user?.images
         ?.filter((image: TUserImage) => !image.deleted)
         .map((image) => getImageUrl(image)) || []
+    const translateX = useSharedValue(0);
+    const translateY = useSharedValue(0);
 
+    const imageStyle = useAnimatedStyle(() => {
+      return {
+        transform: [{ translateX: translateX.value }, { translateY: translateY.value }],
+        // zIndex: 10000
+      };
+    });
+
+    const animateToCenter = () => {
+     
+      const imageWidth = 340
+      const imageHeight = 340
+      const screenCenterX = center
+      const screenCenterY = center // Assumes top and bottom screen padding of 1px
+  
+      // translateX.value = withTiming(screenCenterX - imageWidth / 2);
+      translateY.value = withTiming(screenCenterY - imageHeight / 2, {duration: 500}, () => {
+        translateY.value =withDelay(2000, withTiming(0, {duration: 500}))
+      });
+      
+    };
     return (
       <>
         {!hideUserTitle && user && (
@@ -218,7 +242,10 @@ const DiscoverProfile = forwardRef(
         )}
         {/* pic 1 */}
         {imageUrls[0] && (
-          <View ref={pic1ViewRef} collapsable={false}>
+          <Animated.View style={[{
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: StyleSheet.hairlineWidth + 1,  }, imageStyle]} ref={pic1ViewRef} collapsable={false}>
             <PhotoCard imageUrl={imageUrls[0]} />
             {!hideUserTitle && (
               <DiscoverProfileLikeContainer>
@@ -227,12 +254,13 @@ const DiscoverProfile = forwardRef(
                   userId={user.id}
                   onPressed={() => {
                     onImageLikePress(0)
+                    animateToCenter()
                   }}
                   disabled={isOutOfLikes}
                 />
               </DiscoverProfileLikeContainer>
             )}
-          </View>
+          </Animated.View>
         )}
 
         {/* about me */}

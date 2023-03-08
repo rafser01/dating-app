@@ -10,6 +10,7 @@ import {
   Alert,
   RefreshControl,
   NativeModules,
+  Platform,
 } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
@@ -117,6 +118,7 @@ import { SendSuperLikesAnimation } from '../LikesDecision/SendSuperLikesAnimatio
 import { useIsFocused } from '@react-navigation/native'
 import { useLocations } from '../../hooks/use-locations/useLocations'
 import ItsAMatch from '../ItsAMatch'
+import { DynamicView } from './components/DynamicView'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -261,6 +263,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const secondValue = useRef(new Animated.Value(0)).current
   const thirdValue = useRef(new Animated.Value(0)).current
 
+  const rootViewRef = useRef()
   const animateNextRecommendation = async (
     type: 'match' | 'like' | 'dislike'
   ) => {
@@ -691,6 +694,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const openLikesDecision = (id: string, type: LikeType) => {
     setLikesDecisionVisible(true)
     setLikesMedia({ id, type })
+    rootViewRef?.current?.onLikesImageClick()
+    // Animated.timing(rootViewRef, {
+    //   useNativeDriver: true,
+    //   toValue: .02,
+    //   duration: 500
+    // }).start()
+
+    // setTimeout(() => {
+    //   Animated.timing(rootViewRef, {
+    //     useNativeDriver: true,
+    //     toValue: 1,
+    //     duration: 500
+    //   }).start()
+    // }, 5000);
   }
 
   const isNotificationVisible = (): boolean | 'notify' => {
@@ -738,11 +755,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     : isAwardedAsReferrer
     ? translate('refer.congrats_as_referrer')
     : translate('discover.willNotifyWhenLikeRefresh')
+
+  // const DynamicView = isLikesDecisionVisible ? Animated.View : LinearGradient  
   return (
-    <LinearGradient
-      style={styles.container}
-      colors={[white, gradientGray1, gradientGray2, gradientGray3]}
-      locations={[0.2, 0.4, 0.5, 1]}>
+    <DynamicView
+      ref={rootViewRef}
+      setLikesDecisionVisible={setLikesDecisionVisible}
+    isLikesDecisionVisible={isLikesDecisionVisible}
+      >
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
@@ -758,7 +778,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             ? Color.PURPLE
             : Color.WHITE
         }></MyStatusBar>
-      <LikeDecisionModal
+      {/* <LikeDecisionModal
         ref={likeDecisionModalRef}
         isVisible={isLikesDecisionVisible}>
         {!recommendedUser?.interested ? (
@@ -800,7 +820,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             reportReasonData={reportReasonData}
           />
         )}
-      </LikeDecisionModal>
+      </LikeDecisionModal> */}
       {isSendLikeAnimationVisible && (
         <SendSuperLikesAnimation
           stopAnimation={() => setSendLikeAnimation(false)}
@@ -1015,7 +1035,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               },
             ],
           }}>
-          <View style={styles.dislikeContainer}>
+          <Animated.View style={styles.dislikeContainer}>
             <RoundButton
               image={DislikeIcon}
               size={25}
@@ -1045,7 +1065,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 }}
               />
             )}
-          </View>
+          </Animated.View>
         </Animated.View>
       )}
 
@@ -1083,7 +1103,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         setVisibility={setItsAMatchVisibility}
         navigation={navigation}
       />
-    </LinearGradient>
+    </DynamicView>
   )
 }
 
@@ -1108,7 +1128,7 @@ export const styles = StyleSheet.create({
   },
   container: { flex: 1 },
   dislikeContainer: {
-    bottom: 80,
+    bottom: Platform.OS == 'ios' ? 160 : 80,
     position: 'absolute',
     justifyContent: 'space-between',
     flexDirection: 'row',
