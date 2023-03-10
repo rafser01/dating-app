@@ -16,7 +16,7 @@ import { ScrollView } from 'react-native-gesture-handler'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 
 import LinearGradient from 'react-native-linear-gradient'
-
+import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { storage } from '../../utils/storage'
 import { calculateMilesAway } from '../../utils/miles-away'
 import { getUserRecommendations, updateUserProfile } from '../../fetchers/users'
@@ -119,6 +119,7 @@ import { useIsFocused } from '@react-navigation/native'
 import { useLocations } from '../../hooks/use-locations/useLocations'
 import ItsAMatch from '../ItsAMatch'
 import { DynamicView } from './components/DynamicView'
+import { Text } from '../../components'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -691,9 +692,16 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     setIsLike(true)
   }
 
+  useEffect(() => {
+    if(!isLikesDecisionVisible && headerOpacity.value ==0 ){
+      headerOpacity.value = withTiming(1, {duration: 400})
+    }
+  },[isLikesDecisionVisible])
+
   const openLikesDecision = (id: string, type: LikeType) => {
     setLikesDecisionVisible(true)
     setLikesMedia({ id, type })
+    headerOpacity.value = withTiming(-100, {duration: 400})
     rootViewRef?.current?.onLikesImageClick()
     // Animated.timing(rootViewRef, {
     //   useNativeDriver: true,
@@ -755,11 +763,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     : isAwardedAsReferrer
     ? translate('refer.congrats_as_referrer')
     : translate('discover.willNotifyWhenLikeRefresh')
+    const headerOpacity = useSharedValue(0)
+  const headerStyle = useAnimatedStyle(() => {
+    return {
+      opacity: headerOpacity.value
+    }
+  })
 
   // const DynamicView = isLikesDecisionVisible ? Animated.View : LinearGradient  
   return (
     <DynamicView
       ref={rootViewRef}
+      setShowtab = {setShowTab}
       setLikesDecisionVisible={setLikesDecisionVisible}
     isLikesDecisionVisible={isLikesDecisionVisible}
       >
@@ -840,27 +855,28 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           message={refreshNotificationMessage}
         />
       ) : (
+        <Reanimated.View style={[headerStyle]}>
         <DiscoverHeader
-          title={translate('discover.discover')}
-          remove={!!recommendedUser}
-          scrolled={scrolled}
-          name={recommendedUser?.first_name}
-          renderIcon={
-            <DiscoverPreferenceContainer>
-              <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
-                <DiscoverPreferenceIcon source={PreferenceIcon} />
-              </DiscoverPreference>
-              <DiscoverPreference onPress={showActionSheet}>
-                <ReportIcon source={DotIcon} />
-              </DiscoverPreference>
-            </DiscoverPreferenceContainer>
-          }
-        />
+        title={translate('discover.discover')}
+        remove={!!recommendedUser}
+        scrolled={scrolled}
+        name={recommendedUser?.first_name}
+        renderIcon={
+          <DiscoverPreferenceContainer>
+            <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
+              <DiscoverPreferenceIcon source={PreferenceIcon} />
+            </DiscoverPreference>
+            <DiscoverPreference onPress={showActionSheet}>
+              <ReportIcon source={DotIcon} />
+            </DiscoverPreference>
+          </DiscoverPreferenceContainer>
+        }
+      />
+        </Reanimated.View>
       )}
       {isNotificationVisible() == true && !shouldRefreshLikesPromptShow && (
         <NotifyMe />
       )}
-
       {!subscription?.is_subscribed && isOutOfLikes && (
         <UpgradeModalContainer>
           <UpgradePrompt

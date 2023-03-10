@@ -31,6 +31,7 @@ import {
 } from '../../store/likes'
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 import { useAnimationUtilities } from '../../hooks/use-animation-utilities/useAnimationUtilities'
+import { BlurView } from '@react-native-community/blur'
 
 const DiscoverProfile = forwardRef(
   (
@@ -44,10 +45,12 @@ const DiscoverProfile = forwardRef(
     ref
   ) => {
     const { user: authUser } = useSelector((state: RootState) => state.auth)
+    const { selectedElement } = useSelector((state: RootState) => state.likes)
     const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
       ['UserQuotes', user.id],
       () => getUserQuotes(user.id)
     )
+    
     const {calculate, center} = useAnimationUtilities({component: {width: 0, height: 0}})
     const userQuotes = userQuotesData || []
     const dispatch = useDispatch<AppDispatch>()
@@ -214,16 +217,16 @@ const DiscoverProfile = forwardRef(
         .map((image) => getImageUrl(image)) || []
     const translateX = useSharedValue(0);
     const translateY = useSharedValue(0);
-
+    const zIndex = useSharedValue(0);
     const imageStyle = useAnimatedStyle(() => {
       return {
-        transform: [{ translateX: translateX.value }, { translateY: translateY.value }],
+        transform: [ { translateY: translateY.value }],
         // zIndex: 10000
       };
     });
 
-    const animateToCenter = () => {
-     
+    const animateToCenter = (type: 'quote' | 'image', index: number) => {
+      
       const imageWidth = 340
       const imageHeight = 340
       const screenCenterX = center
@@ -233,19 +236,22 @@ const DiscoverProfile = forwardRef(
       translateY.value = withTiming(screenCenterY - imageHeight / 2, {duration: 500}, () => {
         translateY.value =withDelay(2000, withTiming(0, {duration: 500}))
       });
-      
+      zIndex.value  = withTiming(1000, {duration: 500}, () => {
+        
+      })
     };
+    
     return (
       <>
+      <BlurView blurAmount={20} reducedTransparencyFallbackColor={'white'} blurType='material' style={[StyleSheet.absoluteFill, { zIndex: 100, opacity: 0, marginLeft: -20, marginRight: -20}]}/>
         {!hideUserTitle && user && (
           <Text style={styles.name}>{user.first_name}</Text>
         )}
         {/* pic 1 */}
         {imageUrls[0] && (
-          <Animated.View style={[{
-            justifyContent: 'center',
-            alignItems: 'center',
-            padding: StyleSheet.hairlineWidth + 1,  }, imageStyle]} ref={pic1ViewRef} collapsable={false}>
+          <>
+            
+          <Animated.View  ref={pic1ViewRef} collapsable={false}>
             <PhotoCard imageUrl={imageUrls[0]} />
             {!hideUserTitle && (
               <DiscoverProfileLikeContainer>
@@ -261,6 +267,8 @@ const DiscoverProfile = forwardRef(
               </DiscoverProfileLikeContainer>
             )}
           </Animated.View>
+          </>
+          
         )}
 
         {/* about me */}
@@ -272,7 +280,9 @@ const DiscoverProfile = forwardRef(
 
         {/* pic 2 */}
         {imageUrls[1] && (
-          <View ref={pic2ViewRef} collapsable={false}>
+          <>
+          <BlurView blurAmount={0} blurType='light' style={[{ flex: 1}, { zIndex: 1, opacity: 1,  }]}>
+          <Animated.View style={[imageStyle, { flex: 1}]} ref={pic2ViewRef} collapsable={false}>
             <PhotoCard imageUrl={imageUrls[1]} />
             {!hideUserTitle && (
               <DiscoverProfileLikeContainer>
@@ -281,12 +291,15 @@ const DiscoverProfile = forwardRef(
                   userId={user.id}
                   onPressed={() => {
                     onImageLikePress(1)
+                    animateToCenter()
                   }}
                   disabled={isOutOfLikes}
                 />
               </DiscoverProfileLikeContainer>
             )}
-          </View>
+          </Animated.View>
+          </BlurView>
+          </>
         )}
 
         {/* general info */}
