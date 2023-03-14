@@ -121,7 +121,7 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
     if (!friend) {
       return
     }
-    actionSheet.current.show()
+    actionSheet?.current?.show()
   }
 
   const animateComment = () => {
