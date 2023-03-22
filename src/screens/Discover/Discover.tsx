@@ -11,8 +11,9 @@ import {
   RefreshControl,
   NativeModules,
   Platform,
+  ScrollViewApi
 } from 'react-native'
-import { ScrollView } from 'react-native-gesture-handler'
+// import { ScrollView } from 'react-native-gesture-handler'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 
 import LinearGradient from 'react-native-linear-gradient'
@@ -120,8 +121,12 @@ import { useLocations } from '../../hooks/use-locations/useLocations'
 import ItsAMatch from '../ItsAMatch'
 import { DynamicView } from './components/DynamicView'
 import { Text } from '../../components'
+import { GatherAnimationLogo } from '../Splash/GatherAnimationLogo'
+import { MainContainer } from '../Splash/Splash.styled'
+import { SCROLL_VIEW_TOP } from '../../constants/animation'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
+
   const { StatusBarManager } = NativeModules
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
@@ -156,6 +161,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   } | null>(null)
   const [isSendLikeAnimationVisible, setSendLikeAnimation] =
     useState<boolean>(false)
+
+  const [headerComponentHeight, setHeaderComponentHeight] = useState<number | null>(null)
   const {
     isRefreshTokenLoading,
     user,
@@ -265,6 +272,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const thirdValue = useRef(new Animated.Value(0)).current
 
   const rootViewRef = useRef()
+  const discoveryHeaderRef = useRef()
   const animateNextRecommendation = async (
     type: 'match' | 'like' | 'dislike'
   ) => {
@@ -368,6 +376,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
     }
   )
+
+  
 
   const { data: reportReasonData } = useQuery<TReportReasons>(
     [`ReportReasons`],
@@ -580,7 +590,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     if (discoverProfileRef?.current) {
-      discoverProfileRef?.current?.onScrollParent()
+      e.nativeEvent.contentOffset.y && discoverProfileRef?.current?.onScrollParent(e.nativeEvent.contentOffset.y)
     }
     const scrollSensitivity = 4 / 3
     const offset = e.nativeEvent.contentOffset.y / scrollSensitivity
@@ -692,16 +702,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     setIsLike(true)
   }
 
-  useEffect(() => {
-    if(!isLikesDecisionVisible && headerOpacity.value ==0 ){
-      headerOpacity.value = withTiming(1, {duration: 400})
-    }
-  },[isLikesDecisionVisible])
 
   const openLikesDecision = (id: string, type: LikeType) => {
     setLikesDecisionVisible(true)
     setLikesMedia({ id, type })
-    headerOpacity.value = withTiming(-100, {duration: 400})
+
     rootViewRef?.current?.onLikesImageClick()
     // Animated.timing(rootViewRef, {
     //   useNativeDriver: true,
@@ -763,14 +768,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     : isAwardedAsReferrer
     ? translate('refer.congrats_as_referrer')
     : translate('discover.willNotifyWhenLikeRefresh')
-    const headerOpacity = useSharedValue(0)
-  const headerStyle = useAnimatedStyle(() => {
-    return {
-      opacity: headerOpacity.value
-    }
-  })
 
-  // const DynamicView = isLikesDecisionVisible ? Animated.View : LinearGradient  
+
+    if(loadingUserRecommendations){
+      return <MainContainer>
+        <GatherAnimationLogo />
+      </MainContainer>
+    }
+
+  // const DynamicView = isLikesDecisionVisible ? Animated.View : LinearGradient 
   return (
     <DynamicView
       ref={rootViewRef}
@@ -855,24 +861,26 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           message={refreshNotificationMessage}
         />
       ) : (
-        <Reanimated.View style={[headerStyle]}>
-        <DiscoverHeader
-        title={translate('discover.discover')}
-        remove={!!recommendedUser}
-        scrolled={scrolled}
-        name={recommendedUser?.first_name}
-        renderIcon={
-          <DiscoverPreferenceContainer>
-            <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
-              <DiscoverPreferenceIcon source={PreferenceIcon} />
-            </DiscoverPreference>
-            <DiscoverPreference onPress={showActionSheet}>
-              <ReportIcon source={DotIcon} />
-            </DiscoverPreference>
-          </DiscoverPreferenceContainer>
-        }
-      />
-        </Reanimated.View>
+          null
+      //   <DiscoverHeader
+      //   headerComponentHeight={headerComponentHeight}
+      //   ref={discoveryHeaderRef}
+      //   title={translate('discover.discover')}
+      //   setHeaderComponentHeight={setHeaderComponentHeight}
+      //   remove={!!recommendedUser}
+      //   scrolled={scrolled}
+      //   name={recommendedUser?.first_name}
+      //   renderIcon={
+      //     <DiscoverPreferenceContainer>
+      //       <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
+      //         <DiscoverPreferenceIcon source={PreferenceIcon} />
+      //       </DiscoverPreference>
+      //       <DiscoverPreference onPress={showActionSheet}>
+      //         <ReportIcon source={DotIcon} />
+      //       </DiscoverPreference>
+      //     </DiscoverPreferenceContainer>
+      //   }
+      // />
       )}
       {isNotificationVisible() == true && !shouldRefreshLikesPromptShow && (
         <NotifyMe />
@@ -902,7 +910,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         </UpgradeModalContainer>
       )}
 
-      <ScrollView
+      <Reanimated.ScrollView
+        style={{marginTop: SCROLL_VIEW_TOP}}
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={20}
         onScroll={onScroll}
@@ -966,7 +975,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                       },
                     ],
                   },
-                ]}>
+                ]}
+                >
                 {recommendedUser?.liked_image_id && (
                   <CommentedPicture
                     paddingHorizontal={0}
@@ -983,6 +993,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   />
                 )}
                 <DiscoverProfile
+                setShowTab={setShowTab}
+                discoveryHeaderRef={discoveryHeaderRef}
+                headerHeight={headerComponentHeight}
                   ref={discoverProfileRef}
                   user={recommendedUser}
                   onPressLike={openLikesDecision}
@@ -1037,8 +1050,31 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             </DiscoverProfileContainer>
           )}
         </DiscoverContent>
-      </ScrollView>
+      </Reanimated.ScrollView>
+      {
+        scrolled && 
+        <DiscoverHeader
+          headerComponentHeight={headerComponentHeight}
+          ref={discoveryHeaderRef}
+          title={translate('discover.discover')}
+          setHeaderComponentHeight={setHeaderComponentHeight}
+          remove={!!recommendedUser}
+          scrolled={scrolled}
+          name={recommendedUser?.first_name}
+          renderIcon={
+            <DiscoverPreferenceContainer>
+              <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
+                <DiscoverPreferenceIcon source={PreferenceIcon} />
+              </DiscoverPreference>
+              <DiscoverPreference onPress={showActionSheet}>
+                <ReportIcon source={DotIcon} />
+              </DiscoverPreference>
+            </DiscoverPreferenceContainer>
+          }
+        />
+      
 
+}
       {recommendedUser && !isLikesDecisionVisible && (
         <Animated.View
           style={{

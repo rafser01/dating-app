@@ -9,7 +9,7 @@ import { translate } from '../../../i18n'
 
 type Props = {
   type: 'comment' | 'message'
-  setBottomMargin: (v: number) => void
+  setBottomMargin?: (v: number) => void
   inputText: string
   setInputText: (v: string) => void
 }

@@ -23,7 +23,7 @@ export const TitleBar: React.FC<Props> = forwardRef(
     const opacity = useRef(new Animated.Value(0)).current
     const [opacityAmount, setOpacityAmount] = useState(0)
     useEffect(() => {
-      open()
+      // open()
     }, [])
     useEffect(() => {
       opacity.addListener((event) => {
@@ -51,8 +51,9 @@ export const TitleBar: React.FC<Props> = forwardRef(
         open()
       },
     }))
+    console.log(openActionSheet)
     return (
-      <Animated.View style={[styles.container, { opacity: opacityAmount }]}>
+      <Animated.View style={[styles.container]}>
         <Title friend={friend} hasStar={hasStar} />
         {openActionSheet && (
           <DiscoverPreference onPress={openActionSheet}>
@@ -68,8 +69,8 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    width: SCREEN_WIDTH,
+    // paddingHorizontal: 20,
+    width: "100%",
   },
   icon: { width: 18 },
 })
