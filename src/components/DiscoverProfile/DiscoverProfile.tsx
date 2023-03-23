@@ -301,7 +301,7 @@ const DiscoverProfile = forwardRef(
         commentMarginTop.value = withTiming(marginTopForComment, { duration: DURATION_B }, () => {})
         commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, { duration: DURATION_C })
         commentDisplay.value = withTiming(1, { duration: DURATION_C })
-        commentOpacity.value = withTiming(1, { duration: DURATION_C })
+        commentOpacity.value = withTiming(1, { duration: DURATION_D })
       }
     }
     // if scroll (header changed),
@@ -321,15 +321,16 @@ const DiscoverProfile = forwardRef(
         // rootBlurViewOpacity.value = withDelay(2000, withTiming(0, { duration: 500 }))
       })
       nameEngine(true, component)
-      commentEngine(true, component)
+      
 
       
       
-      translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: DURATION_B+DURATION_C }, () => {
-       
+      translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: DURATION_B+DURATION_C }, ()=> {
+        runOnJS(commentEngine)(true, component)
       });
 
-      zIndex.value = withTiming(1000, { duration: DURATION_D }, () => { });
+      zIndex.value = withTiming(1000, { duration: DURATION_B });
+      
 
       callback && callback()
     };
@@ -349,6 +350,7 @@ const DiscoverProfile = forwardRef(
         // rootBlurViewOpacity.value = withTiming(0, { duration: 50 })
       })
       setLikesDecisionVisible && setLikesDecisionVisible(false)
+      setShowTab(true)
     }
     
 

@@ -1053,7 +1053,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         </DiscoverContent>
       </Reanimated.ScrollView>
       {
-        scrolled && 
+        (scrolled || !recommendedUser) && 
         <DiscoverHeader
           headerComponentHeight={headerComponentHeight}
           ref={discoveryHeaderRef}
@@ -1088,7 +1088,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               },
             ],
           }}>
-          <Animated.View style={styles.dislikeContainer}>
+          <Animated.View style={[styles.dislikeContainer, recommendedUser?.interested && styles.width100]}>
             <RoundButton
               image={DislikeIcon}
               size={25}
@@ -1181,11 +1181,11 @@ export const styles = StyleSheet.create({
   },
   container: { flex: 1 },
   dislikeContainer: {
-    bottom: Platform.OS == 'ios' ? 160 : 80,
+    bottom: 80,
     position: 'absolute',
     justifyContent: 'space-between',
     flexDirection: 'row',
-    width: '100%',
     paddingHorizontal: 20,
   },
+  width100: {width: '100%'}
 })
