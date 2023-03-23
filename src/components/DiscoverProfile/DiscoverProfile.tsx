@@ -321,10 +321,6 @@ const DiscoverProfile = forwardRef(
         // rootBlurViewOpacity.value = withDelay(2000, withTiming(0, { duration: 500 }))
       })
       nameEngine(true, component)
-      
-
-      
-      
       translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: DURATION_B+DURATION_C }, ()=> {
         runOnJS(commentEngine)(true, component)
       });
@@ -347,10 +343,16 @@ const DiscoverProfile = forwardRef(
         titleDisplay.value = withTiming(0, { duration: DURATION_A })
         commentDisplay.value = withTiming(0, { duration: DURATION_A })
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
+          runOnJS(reOpenStickyHeader)()
+
         // rootBlurViewOpacity.value = withTiming(0, { duration: 50 })
       })
       setLikesDecisionVisible && setLikesDecisionVisible(false)
+      // discoveryHeaderRef?.current?.onClose()
       setShowTab(true)
+    }
+    const reOpenStickyHeader = () => {
+      discoveryHeaderRef?.current?.onClose()
     }
     
 
