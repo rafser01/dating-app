@@ -66,6 +66,7 @@ const DiscoverProfile = forwardRef(
     const [icon, setIcon] = useState<'clap' | 'heart'>()
     const [nameViewHeight, setNameViewHeight] = useState<number>(0)
     const [elementPosition, setElementPosition] = useState<any>(null)
+    const [elementZIndex, setElementZIndex] = useState<any>(null)
     const pic1ViewRef = useRef(),
       pic2ViewRef = useRef(),
       pic3ViewRef = useRef(),
@@ -247,14 +248,14 @@ const DiscoverProfile = forwardRef(
 
     }))
 
-    const titleOnImage1Display = useSharedValue(0)
-    const titleOnImage1Opacity = useSharedValue(1)
+    const titleDisplay = useSharedValue(0)
+
     const titleMarginTop = useSharedValue(0)
     const titleZindex = useSharedValue(0)
-    const titleOnImage1Style = useAnimatedStyle(() => {
+    const titleStyle = useAnimatedStyle(() => {
       return {
-        display: titleOnImage1Display.value < .1 ? 'none' : 'flex',
-        opacity: titleOnImage1Opacity.value,
+        display: titleDisplay.value < .1 ? 'none' : 'flex',
+        opacity: 1,
         zIndex: titleZindex.value,
         position: 'absolute',
         width: '100%',
@@ -264,14 +265,14 @@ const DiscoverProfile = forwardRef(
       }
     }
     )
-    const commentOnImage1Display = useSharedValue(0)
-    const commentOnImage1Opacity = useSharedValue(1)
+    const commentDisplay = useSharedValue(0)
+    const commentOpacity = useSharedValue(1)
     const commentMarginTop = useSharedValue(0)
     const commentZindex = useSharedValue(0)
     const commentStyle = useAnimatedStyle(() => {
       return {
-        display: commentOnImage1Display.value < .1 ? 'none' : 'flex',
-        opacity: commentOnImage1Opacity.value,
+        display: commentDisplay.value < .1 ? 'none' : 'flex',
+        opacity: commentOpacity.value,
         zIndex: commentZindex.value,
         position: 'absolute',
         // backgroundColor:'green',
@@ -296,10 +297,8 @@ const DiscoverProfile = forwardRef(
       if (isOpen) {
         const marginTop = marginTopOfTitle(component, scrollY - nameViewHeight - SCROLL_VIEW_TOP)
         titleZindex.value = withTiming(Z_INDEX_OF_TITLE, { duration: DURATION_C })
-        titleMarginTop.value = withTiming(marginTop, { duration: 1 }, () => { //  TODO: test without animation
-          
-          titleOnImage1Display.value = withTiming(1, { duration: DURATION_C })
-        })
+        titleMarginTop.value = marginTop
+        titleDisplay.value = withTiming(1, { duration: DURATION_C })
       }
     }
 
@@ -308,8 +307,8 @@ const DiscoverProfile = forwardRef(
         const marginTopForComment = marginTopOfComment(component, scrollY-SCROLL_VIEW_TOP)
         commentMarginTop.value = withTiming(marginTopForComment, { duration: DURATION_B }, () => {})
         commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, { duration: DURATION_C })
-        commentOnImage1Display.value = withTiming(1, { duration: DURATION_C })
-        commentOnImage1Opacity.value = withTiming(1, { duration: DURATION_C })
+        commentDisplay.value = withTiming(1, { duration: DURATION_C })
+        commentOpacity.value = withTiming(1, { duration: DURATION_C })
       }
     }
     // if scroll (header changed),
@@ -321,6 +320,7 @@ const DiscoverProfile = forwardRef(
         return
       }
       setElementPosition(translateY)
+      setElementZIndex(zIndex)
       setShowTab && setShowTab(false)
       discoveryHeaderRef?.current?.onOpen()
       rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_B }, () => {
@@ -332,8 +332,6 @@ const DiscoverProfile = forwardRef(
       
       
       translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: DURATION_C }, () => {
-
-        // close 
        
       });
 
@@ -342,17 +340,17 @@ const DiscoverProfile = forwardRef(
       callback && callback()
     };
     const onClose = () => {
-      if(!elementPosition){
+      if(!elementPosition || !elementZIndex){
         return
       }
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
       titleZindex.value = withTiming(0, { duration: DURATION_C })
       commentZindex.value = withTiming(0, { duration: DURATION_B })
-      commentOnImage1Opacity.value = withTiming(0, { duration: DURATION_B })
+      commentOpacity.value = withTiming(0, { duration: DURATION_B })
       elementPosition.value = withTiming(0, { duration: DURATION_D }, () => {
-        titleOnImage1Display.value = withTiming(0, { duration: DURATION_A })
-        commentOnImage1Display.value = withTiming(0, { duration: DURATION_A })
-        zIndexOfImage1.value = withTiming(0, { duration: DURATION_D })
+        titleDisplay.value = withTiming(0, { duration: DURATION_A })
+        commentDisplay.value = withTiming(0, { duration: DURATION_A })
+        elementZIndex.value = withTiming(0, { duration: DURATION_D })
         // rootBlurViewOpacity.value = withTiming(0, { duration: 50 })
       })
     }
@@ -369,7 +367,7 @@ const DiscoverProfile = forwardRef(
     // animate the comment
 
     const AnimatedBlurView = Animated.createAnimatedComponent(BlurView)
-    const ChildBlurView = ({ children, style, titleStyle }) => (
+    const ChildBlurView = ({ children, style }) => (
       <AnimatedBlurView blurAmount={0} blurType='light' style={[{ flex: 1 }, style]}>
         {children}
       </AnimatedBlurView>
@@ -396,25 +394,37 @@ const DiscoverProfile = forwardRef(
     const image3Style = useAnimatedStyle(() => ({
       opacity: 1,
       zIndex: zIndexOfImage3.value,
+      transform: [{
+        translateY: animateView3ImagePosition.value
+      }],
     }))
     const zIndexOfImage4 = useSharedValue(0)
     const image4Style = useAnimatedStyle(() => ({
       opacity: 1,
-      zIndex: zIndexOfImage4.value
+      zIndex: zIndexOfImage4.value,
+      transform: [{
+        translateY: animateView4ImagePosition.value
+      }],
     }))
     const zIndexOfImage5 = useSharedValue(0)
     const image5Style = useAnimatedStyle(() => ({
       opacity: 1,
-      zIndex: zIndexOfImage5.value
+      zIndex: zIndexOfImage5.value,
+      transform: [{
+        translateY: animateView5ImagePosition.value
+      }],
     }))
     const zIndexOfImage6 = useSharedValue(0)
     const image6Style = useAnimatedStyle(() => ({
       opacity: 1,
-      zIndex: zIndexOfImage6.value
+      zIndex: zIndexOfImage6.value,
+      transform: [{
+        translateY: animateView6ImagePosition.value
+      }],
     }))
     const renderTitleAnimation = () => {
       return (
-        <AnimatedBlurView blurAmount={0} blurType='light' style={[titleOnImage1Style, {backgroundColor:'transparent'}]}>
+        <AnimatedBlurView blurAmount={0} blurType='light' style={[titleStyle, {backgroundColor:'transparent'}]}>
 
           <TitleBar friend={user} hasStar={false} openActionSheet={true} />
 
@@ -480,13 +490,11 @@ const DiscoverProfile = forwardRef(
                       hide={hideLikeButton}
                       userId={user.id}
                       onPressed={() => {
-                        getSelectedComponentMeasurement(pic2ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent, { translateY: animateView2ImagePosition, zIndex: zIndexOfImage2 }, () => {
-                          zIndexOfImage2.value = withTiming(100, { duration: DURATION_D }, () => {
-                            zIndexOfImage2.value = withDelay(2000, withTiming(0, { duration: DURATION_D }))
-                          })
+                        getSelectedComponentMeasurement(pic2ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent, 
+                          { translateY: animateView2ImagePosition, zIndex: zIndexOfImage2 }, () => {
+                          zIndexOfImage2.value = withTiming(Z_INDEX_OF_IMAGE, { duration: DURATION_D })
                         }))
                         onImageLikePress(1)
-                        // animateToCenter()
                       }}
                       disabled={isOutOfLikes}
                     />
@@ -549,8 +557,15 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
+                      getSelectedComponentMeasurement(pic3ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent,
+                        {
+                          translateY: animateView3ImagePosition, zIndex: zIndexOfImage3,
+                        }, () => {
+                          zIndexOfImage3.value = withTiming(Z_INDEX_OF_IMAGE, { duration: DURATION_D })
+                        }))
                       onImageLikePress(2)
                     }}
+                    
                     disabled={isOutOfLikes}
                   />
                 </DiscoverProfileLikeContainer>
@@ -570,7 +585,13 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
-                      onImageLikePress(3)
+                      getSelectedComponentMeasurement(pic4ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent,
+                        {
+                          translateY: animateView4ImagePosition, zIndex: zIndexOfImage4,
+                        }, () => {
+                          zIndexOfImage4.value = withTiming(Z_INDEX_OF_IMAGE, { duration: DURATION_D })
+                        }))
+                        onImageLikePress(3)
                     }}
                     disabled={isOutOfLikes}
                   />
@@ -614,8 +635,15 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
-                      onImageLikePress(4)
+                      getSelectedComponentMeasurement(pic5ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent,
+                        {
+                          translateY: animateView5ImagePosition, zIndex: zIndexOfImage5,
+                        }, () => {
+                          zIndexOfImage5.value = withTiming(Z_INDEX_OF_IMAGE, { duration: DURATION_D })
+                        }))
+                        onImageLikePress(4)
                     }}
+                    
                     disabled={isOutOfLikes}
                   />
                 </DiscoverProfileLikeContainer>
@@ -657,8 +685,15 @@ const DiscoverProfile = forwardRef(
                   <HeartButton
                     hide={hideLikeButton}
                     userId={user.id}
+                    
                     onPressed={() => {
-                      onImageLikePress(5)
+                      getSelectedComponentMeasurement(pic6ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent,
+                        {
+                          translateY: animateView6ImagePosition, zIndex: zIndexOfImage6,
+                        }, () => {
+                          zIndexOfImage6.value = withTiming(Z_INDEX_OF_IMAGE, { duration: DURATION_D })
+                        }))
+                        onImageLikePress(5)
                     }}
                     disabled={isOutOfLikes}
                   />
