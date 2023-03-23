@@ -29,13 +29,14 @@ import {
   updateMeasurement,
   updateSelectedElement,
 } from '../../store/likes'
-import Animated, { Extrapolation, interpolate, interpolateColor, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
+import Animated, { Extrapolation, interpolate, interpolateColor, interpolateSharableColor, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 import { useAnimationUtilities } from '../../hooks/use-animation-utilities/useAnimationUtilities'
 import { BlurView } from '@react-native-community/blur'
 import { SelectedComponent } from '../../hooks/use-animation-utilities/TAnimationsUtilities'
 import { TitleBar } from '../../screens/LikesDecision/component/TitleBar'
 import { DURATION_A, DURATION_B, DURATION_C, DURATION_D, NAME_HEIGHT, SCROLL_VIEW_TOP, Z_INDEX_OF_COMMENT, Z_INDEX_OF_IMAGE, Z_INDEX_OF_TITLE } from '../../constants/animation'
 import { Comment } from './component/Comment'
+import { SCREEN_WIDTH } from '../../constants'
 
 const DiscoverProfile = forwardRef(
   (
@@ -48,7 +49,8 @@ const DiscoverProfile = forwardRef(
       headerHeight,
       showActionSheet,
       discoveryHeaderRef,
-      setShowTab
+      setShowTab,
+      setLikesDecisionVisible
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -89,16 +91,7 @@ const DiscoverProfile = forwardRef(
         }
       }
     }, [icon])
-    // useEffect(() => {
-    //   if (Platform.OS == 'ios') {
-    //     getLatestPosition()
-    //     return
-    //   }
-    //   // Android
-    //   setTimeout(() => {
-    //     getLatestPosition()
-    //   }, 200)
-    // }, [])
+
 
     useEffect(() => {
       if (userQuotesData && userQuotesData?.length) {
@@ -322,6 +315,7 @@ const DiscoverProfile = forwardRef(
       setElementPosition(translateY)
       setElementZIndex(zIndex)
       setShowTab && setShowTab(false)
+      // width.value = withTiming(98, {duration: DURATION_B})
       discoveryHeaderRef?.current?.onOpen()
       rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_B }, () => {
         // rootBlurViewOpacity.value = withDelay(2000, withTiming(0, { duration: 500 }))
@@ -331,7 +325,7 @@ const DiscoverProfile = forwardRef(
 
       
       
-      translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: DURATION_C }, () => {
+      translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: DURATION_B+DURATION_C }, () => {
        
       });
 
@@ -347,12 +341,14 @@ const DiscoverProfile = forwardRef(
       titleZindex.value = withTiming(0, { duration: DURATION_C })
       commentZindex.value = withTiming(0, { duration: DURATION_B })
       commentOpacity.value = withTiming(0, { duration: DURATION_B })
+      // width.value = withTiming(100, {duration: DURATION_B})
       elementPosition.value = withTiming(0, { duration: DURATION_D }, () => {
         titleDisplay.value = withTiming(0, { duration: DURATION_A })
         commentDisplay.value = withTiming(0, { duration: DURATION_A })
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
         // rootBlurViewOpacity.value = withTiming(0, { duration: 50 })
       })
+      setLikesDecisionVisible && setLikesDecisionVisible(false)
     }
     
 
@@ -366,6 +362,13 @@ const DiscoverProfile = forwardRef(
     // 
     // animate the comment
 
+    // Width are not animating now due to resolve 
+    const width = useSharedValue(100)
+    const widthHeightAnimation = useAnimatedStyle(() => ({
+      width: interpolate(width.value, [0, 98, 100], [0, SCREEN_WIDTH*.86, SCREEN_WIDTH*.90]),
+      justifyContent: 'center',
+      alignSelf:'center'
+    }))
     const AnimatedBlurView = Animated.createAnimatedComponent(BlurView)
     const ChildBlurView = ({ children, style }) => (
       <AnimatedBlurView blurAmount={0} blurType='light' style={[{ flex: 1 }, style]}>
@@ -378,7 +381,7 @@ const DiscoverProfile = forwardRef(
       opacity: 1,
       zIndex: zIndexOfImage1.value,
       transform: [{
-        translateY: animateView1ImagePosition.value
+        translateY: interpolate(animateView1ImagePosition.value, [0, 100], [0, 100])
       }]
     }))
 
@@ -420,6 +423,33 @@ const DiscoverProfile = forwardRef(
       zIndex: zIndexOfImage6.value,
       transform: [{
         translateY: animateView6ImagePosition.value
+      }],
+    }))
+    const zIndexOfPrompt1= useSharedValue(0)
+    const prompt1Position = useSharedValue(0)
+    const prompt1Style = useAnimatedStyle(() => ({
+      opacity: 1,
+      zIndex: zIndexOfPrompt1.value,
+      transform: [{
+        translateY: prompt1Position.value
+      }],
+    }))
+    const zIndexOfPrompt2= useSharedValue(0)
+    const prompt2Position = useSharedValue(0)
+    const prompt2Style = useAnimatedStyle(() => ({
+      opacity: 1,
+      zIndex: zIndexOfPrompt2.value,
+      transform: [{
+        translateY: prompt2Position.value
+      }],
+    }))
+    const zIndexOfPrompt3= useSharedValue(0)
+    const prompt3Position = useSharedValue(0)
+    const prompt3Style = useAnimatedStyle(() => ({
+      opacity: 1,
+      zIndex: zIndexOfPrompt3.value,
+      transform: [{
+        translateY: prompt3Position.value
       }],
     }))
     const renderTitleAnimation = () => {
@@ -481,7 +511,7 @@ const DiscoverProfile = forwardRef(
         {/* pic 2 */}
         {imageUrls[1] && (
           <>
-            <ChildBlurView style={image2Style} >
+            <ChildBlurView style={image2Style}>
               <Animated.View ref={pic2ViewRef} collapsable={false}>
                 <PhotoCard imageUrl={imageUrls[1]} />
                 {!hideUserTitle && (
@@ -525,7 +555,8 @@ const DiscoverProfile = forwardRef(
 
         {/* prompt 1 */}
         {user && userQuotes && userQuotes[0] && (
-          <View ref={quote1ViewRef} collapsable={false}>
+          <ChildBlurView style={prompt1Style} >
+          <Animated.View ref={quote1ViewRef} collapsable={false}>
             <ProfileAnswerCard
               source={'discover'}
               question={userQuotes[0].prompt.text}
@@ -537,13 +568,21 @@ const DiscoverProfile = forwardRef(
                   hide={hideLikeButton}
                   userId={user.id}
                   onPressed={() => {
-                    onQuoteLike(0)
+                    getSelectedComponentMeasurement(quote1ViewRef, 'quote').then(v => animateToCenter(v as SelectedComponent,
+                      {
+                        translateY: prompt1Position, zIndex: zIndexOfPrompt1,
+                      }, () => {
+                        zIndexOfPrompt1.value = withTiming(Z_INDEX_OF_IMAGE, { duration: DURATION_D })
+                      }))
+                      onQuoteLike(0)
                   }}
+                  
                   disabled={isOutOfLikes}
                 />
               </DiscoverProfileLikeCard>
             )}
-          </View>
+          </Animated.View>
+          </ChildBlurView>
         )}
 
         {/* pic 3 */}
@@ -603,7 +642,8 @@ const DiscoverProfile = forwardRef(
 
         {/* prompt 2 */}
         {user && userQuotes && userQuotes[1] && (
-          <View ref={quote2ViewRef} collapsable={false}>
+          <ChildBlurView style={prompt2Style} >
+          <Animated.View ref={quote2ViewRef} collapsable={false}>
             <ProfileAnswerCard
               source={'discover'}
               question={userQuotes[1].prompt.text}
@@ -615,13 +655,21 @@ const DiscoverProfile = forwardRef(
                   hide={hideLikeButton}
                   userId={user.id}
                   onPressed={() => {
-                    onQuoteLike(1)
+                    getSelectedComponentMeasurement(quote2ViewRef, 'quote').then(v => animateToCenter(v as SelectedComponent,
+                      {
+                        translateY: prompt2Position, zIndex: zIndexOfPrompt2,
+                      }, () => {
+                        zIndexOfPrompt2.value = withTiming(Z_INDEX_OF_IMAGE, { duration: DURATION_D })
+                      }))
+                      onQuoteLike(1)
                   }}
+                  
                   disabled={isOutOfLikes}
                 />
               </DiscoverProfileLikeCard>
             )}
-          </View>
+          </Animated.View>
+          </ChildBlurView>
         )}
 
         {/* pic 5 */}
@@ -654,7 +702,8 @@ const DiscoverProfile = forwardRef(
 
         {/* prompt 3 */}
         {user && userQuotes && userQuotes[2] && (
-          <View ref={quote3ViewRef} collapsable={false}>
+          <ChildBlurView style={prompt3Style}>
+          <Animated.View ref={quote3ViewRef} collapsable={false}>
             <ProfileAnswerCard
               source={'discover'}
               question={userQuotes[2].prompt.text}
@@ -665,14 +714,22 @@ const DiscoverProfile = forwardRef(
                 <HeartButton
                   hide={hideLikeButton}
                   userId={user.id}
+                  
                   onPressed={() => {
-                    onQuoteLike(2)
+                    getSelectedComponentMeasurement(quote3ViewRef, 'quote').then(v => animateToCenter(v as SelectedComponent,
+                      {
+                        translateY: prompt3Position, zIndex: zIndexOfPrompt3,
+                      }, () => {
+                        zIndexOfPrompt3.value = withTiming(Z_INDEX_OF_IMAGE, { duration: DURATION_D })
+                      }))
+                      onQuoteLike(2)
                   }}
                   disabled={isOutOfLikes}
                 />
               </DiscoverProfileLikeCard>
             )}
-          </View>
+          </Animated.View>
+          </ChildBlurView>
         )}
 
         {/* pic 6 */}

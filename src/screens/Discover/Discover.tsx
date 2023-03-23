@@ -993,6 +993,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   />
                 )}
                 <DiscoverProfile
+                setLikesDecisionVisible={setLikesDecisionVisible}
                 setShowTab={setShowTab}
                 discoveryHeaderRef={discoveryHeaderRef}
                 headerHeight={headerComponentHeight}
