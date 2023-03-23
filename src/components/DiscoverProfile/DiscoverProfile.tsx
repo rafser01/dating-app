@@ -282,7 +282,7 @@ const DiscoverProfile = forwardRef(
     const rootBlurViewStyle = useAnimatedStyle(() => {
       return {
         opacity: rootBlurViewOpacity.value,
-        zIndex: 1
+        zIndex: 1,
       }
     })
 
@@ -454,7 +454,7 @@ const DiscoverProfile = forwardRef(
     }))
     const renderTitleAnimation = () => {
       return (
-        <AnimatedBlurView blurAmount={0} blurType='light' style={[titleStyle, {backgroundColor:'transparent'}]}>
+        <AnimatedBlurView blurAmount={0} blurType='light' style={[titleStyle]}>
 
           <TitleBar friend={user} hasStar={false} openActionSheet={true} />
 
@@ -463,7 +463,7 @@ const DiscoverProfile = forwardRef(
     }
     return (
       <>
-        <AnimatedBlurView blurAmount={20} reducedTransparencyFallbackColor={'white'} blurType='material' style={[StyleSheet.absoluteFill, { marginLeft: -20, marginRight: -20 }, rootBlurViewStyle]} />
+        <AnimatedBlurView   blurType='thickMaterialLight' blurAmount={20} style={[StyleSheet.absoluteFill, { marginLeft: -20, marginRight: -20 }, rootBlurViewStyle]} />
         {!hideUserTitle && user && (
           <View onLayout={(event) => {
             if (event?.nativeEvent?.layout?.height) {
