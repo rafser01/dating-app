@@ -17,18 +17,18 @@ export const useAnimationUtilities = (component: SelectedComponent) => {
     const animateTo = (component: SelectedComponent) => {
         const {center} = getData(component)
         const componentYPosition = center - (component?.height/2)
-
         return componentYPosition-component?.py
     }
     const marginTopOfTitle = (component: SelectedComponent, scrollY) => {
         const center = getData(component).center
         // 700/2 = 350 - 200 = 150 - 100 (header) = 50
-        console.log('component height ', component.height, center, SCREEN_HEIGHT)
         return scrollY + center -  (component.height / 2) 
     }
 
     const marginTopOfComment = (component: SelectedComponent, scrollY: number) => {
-        return getData(component).center +  (component.height / 2) + scrollY
+        const center = getData(component).center
+        // return getData(component).center +  (component.height / 2) + scrollY
+        return scrollY + center +  (component.height / 2) 
     }
     const calculate = (component : SelectedComponent) => {
         return {

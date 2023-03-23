@@ -278,7 +278,8 @@ const DiscoverProfile = forwardRef(
         justifyContent: 'center',
         // alignSelf:'center',
         marginTop: commentMarginTop.value,
-        width: '100%'
+        width: '100%',
+        backgroundColor: 'transparent'
       }
     }
     )
@@ -294,20 +295,20 @@ const DiscoverProfile = forwardRef(
     const nameEngine = (isOpen: boolean, component: SelectedComponent,) => {
       if (isOpen) {
         const marginTop = marginTopOfTitle(component, scrollY - nameViewHeight - SCROLL_VIEW_TOP)
+        titleZindex.value = withTiming(Z_INDEX_OF_TITLE, { duration: 200 })
         titleMarginTop.value = withTiming(marginTop, { duration: 1 }, () => {
-          titleZindex.value = withTiming(Z_INDEX_OF_TITLE, { duration: 200 })
+          
           titleOnImage1Display.value = withTiming(1, { duration: 200 })
         })
-
-
       }
     }
 
     const commentEngine = (isOpen: boolean, component: SelectedComponent) => {
       if (isOpen) {
-        const marginTopForComment = marginTopOfComment(component, scrollY + SCROLL_VIEW_TOP)
+        const marginTopForComment = marginTopOfComment(component, scrollY-SCROLL_VIEW_TOP)
+        commentMarginTop.value = withTiming(marginTopForComment, { duration: 100 }, () => {})
         commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, { duration: 300 })
-
+        commentOnImage1Display.value = withDelay(200, withTiming(1, { duration: 200 }))
       }
     }
     // if scroll (header changed),
@@ -324,11 +325,12 @@ const DiscoverProfile = forwardRef(
         rootBlurViewOpacity.value = withDelay(2000, withTiming(0, { duration: 500 }))
       })
       nameEngine(true, component)
+      commentEngine(true, component)
       // const marginTop = marginTopOfTitle(component, scrollY-nameViewHeight-SCROLL_VIEW_TOP)
       // console.log('top --- ', marginTop, scrollY)
-      const marginTopForComment = marginTopOfComment(component, scrollY + SCROLL_VIEW_TOP)
+      // const marginTopForComment = marginTopOfComment(component, scrollY + SCROLL_VIEW_TOP)
       // titleZindex.value = withTiming(Z_INDEX_OF_TITLE, {duration: 200})
-      commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, { duration: 300 })
+      // commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, { duration: 300 })
       // zIndex.value = withTiming(1000, { duration: 1 }, () => {});
       
       translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: 200 }, () => {
@@ -338,14 +340,14 @@ const DiscoverProfile = forwardRef(
         //   // titleOnImage1Display.value = withDelay(2000, withTiming(0, {duration: 500}))
         //   // titleOnImage1Opacity.value = withDelay(2000, withTiming(0, {duration: 500}))
         // })
-        commentOnImage1Display.value = withTiming(1, { duration: 200 })
+        // commentOnImage1Display.value = withTiming(1, { duration: 200 })
 
         // titleMarginTop.value = withTiming(marginTop, {duration: 100}, () => {
         //   // titleMarginTop.value = withDelay(2000, withTiming(0, {duration: 500}))
         //   // titleOnImage1Display.value = withDelay(2000, withTiming(0, {duration: 1000}))
 
         // })
-        commentMarginTop.value = withTiming(marginTopForComment, { duration: 100 })
+        // commentMarginTop.value = withTiming(marginTopForComment, { duration: 100 })
         // close 
         titleZindex.value = withDelay(2000, withTiming(0, { duration: 200 }))
       commentZindex.value = withDelay(2000, withTiming(0, { duration: 200 }))
@@ -436,7 +438,7 @@ const DiscoverProfile = forwardRef(
             <Text style={styles.name}>{user.first_name}</Text>
           </View>
         )}
-        <AnimatedBlurView blurAmount={0} blurType='light' style={[titleOnImage1Style, { borderWidth: 1, borderColor: 'black' }]}>
+        <AnimatedBlurView blurAmount={0} blurType='light' style={[titleOnImage1Style]}>
 
           <TitleBar friend={user} hasStar={false} openActionSheet={true} />
 
@@ -678,7 +680,7 @@ const DiscoverProfile = forwardRef(
             </Animated.View>
           </ChildBlurView>
         )}
-        <AnimatedBlurView blurAmount={0} blurType='light' style={commentStyle}>
+        <AnimatedBlurView blurAmount={0} blurType='light' style={commentStyle} blurType='light' >
           <Comment close={() => { }} friend={user} from='' id={''} mutateUpsertGrade={''} remainingSuperLikes={0}
             sendLike={() => { }} sendSuperLike={() => { }} />
         </AnimatedBlurView>
