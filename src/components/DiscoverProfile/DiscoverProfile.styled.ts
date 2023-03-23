@@ -50,7 +50,9 @@ export const DiscoverProfileBottomView = styled(View)`
 
 export const styles = StyleSheet.create({
   name: {
-    fontSize: 30,
+    fontSize: 26,
     fontFamily: typography.timesBold,
+    
   },
+  nameTouchable: {flexDirection:'row', justifyContent:'space-between', paddingHorizontal: 3}
 })

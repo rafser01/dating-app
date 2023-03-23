@@ -1,6 +1,6 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { useEffect } from 'react'
-import { View, Text, Platform, StyleSheet } from 'react-native'
+import { View, Text, Platform, StyleSheet, Pressable, TouchableOpacity } from 'react-native'
 import { useQuery } from 'react-query'
 
 import { getUserQuotes } from '../../fetchers/user_quotes'
@@ -37,6 +37,8 @@ import { TitleBar } from '../../screens/LikesDecision/component/TitleBar'
 import { DURATION_A, DURATION_B, DURATION_C, DURATION_D, NAME_HEIGHT, SCROLL_VIEW_TOP, Z_INDEX_OF_COMMENT, Z_INDEX_OF_IMAGE, Z_INDEX_OF_TITLE } from '../../constants/animation'
 import { Comment } from './component/Comment'
 import { SCREEN_WIDTH } from '../../constants'
+import { DiscoverPreference, ReportIcon } from '../../screens/Discover/Discover.styled'
+import DotIcon from '../../assets/icons/elipses.png'
 
 const DiscoverProfile = forwardRef(
   (
@@ -116,100 +118,7 @@ const DiscoverProfile = forwardRef(
       })
     }
 
-    // const getLatestPosition = () => {
-    //   if (pic1ViewRef?.current) {
-    //     pic1ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
-    //       dispatch(
-    //         updateMeasurement({
-    //           key: 'pic1View',
-    //           value: { fx, fy, width, height, px, py },
-    //         })
-    //       )
-    //     })
-    //   }
-    //   if (pic2ViewRef?.current) {
-    //     pic2ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
-    //       dispatch(
-    //         updateMeasurement({
-    //           key: 'pic2View',
-    //           value: { fx, fy, width, height, px, py },
-    //         })
-    //       )
-    //     })
-    //   }
-    //   if (pic3ViewRef?.current) {
-    //     pic3ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
-    //       dispatch(
-    //         updateMeasurement({
-    //           key: 'pic3View',
-    //           value: { fx, fy, width, height, px, py },
-    //         })
-    //       )
-    //     })
-    //   }
-    //   if (pic4ViewRef?.current) {
-    //     pic4ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
-    //       dispatch(
-    //         updateMeasurement({
-    //           key: 'pic4View',
-    //           value: { fx, fy, width, height, px, py },
-    //         })
-    //       )
-    //     })
-    //   }
-    //   if (pic5ViewRef?.current) {
-    //     pic5ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
-    //       dispatch(
-    //         updateMeasurement({
-    //           key: 'pic5View',
-    //           value: { fx, fy, width, height, px, py },
-    //         })
-    //       )
-    //     })
-    //   }
-    //   if (pic6ViewRef?.current) {
-    //     pic6ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
-    //       dispatch(
-    //         updateMeasurement({
-    //           key: 'pic6View',
-    //           value: { fx, fy, width, height, px, py },
-    //         })
-    //       )
-    //     })
-    //   }
 
-    //   if (quote1ViewRef?.current) {
-    //     quote1ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
-    //       dispatch(
-    //         updateMeasurement({
-    //           key: 'quote1View',
-    //           value: { fx, fy, width, height, px, py },
-    //         })
-    //       )
-    //     })
-    //   }
-
-    //   if (quote2ViewRef?.current) {
-    //     quote2ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
-    //       dispatch(
-    //         updateMeasurement({
-    //           key: 'quote2View',
-    //           value: { fx, fy, width, height, px, py },
-    //         })
-    //       )
-    //     })
-    //   }
-    //   if (quote3ViewRef?.current) {
-    //     quote3ViewRef?.current?.measure((fx, fy, width, height, px, py) => {
-    //       dispatch(
-    //         updateMeasurement({
-    //           key: 'quote3View',
-    //           value: { fx, fy, width, height, px, py },
-    //         })
-    //       )
-    //     })
-    //   }
-    // }
 
     const onImageLikePress = (index: number) => {
       if (user?.images && user?.images[index]) {
@@ -237,9 +146,6 @@ const DiscoverProfile = forwardRef(
     const animateView4ImagePosition = useSharedValue(0)
     const animateView5ImagePosition = useSharedValue(0)
     const animateView6ImagePosition = useSharedValue(0)
-    const animateView1ImageStyle = useAnimatedStyle(() => ({
-
-    }))
 
     const titleDisplay = useSharedValue(0)
 
@@ -467,14 +373,17 @@ const DiscoverProfile = forwardRef(
     }
     return (
       <>
-        <AnimatedBlurView   blurType='thickMaterialLight' blurAmount={20} style={[StyleSheet.absoluteFill, { marginLeft: -20, marginRight: -20 }, rootBlurViewStyle]} />
+        <AnimatedBlurView reducedTransparencyFallbackColor={'black'}  blurType='thickMaterialLight' blurAmount={20} style={[StyleSheet.absoluteFill, { marginLeft: -20, marginRight: -20 }, rootBlurViewStyle]} />
         {!hideUserTitle && user && (
           <View onLayout={(event) => {
             if (event?.nativeEvent?.layout?.height) {
               setNameViewHeight(event?.nativeEvent?.layout?.height)
             }
-          }}>
+          }} style={styles.nameTouchable}>
             <Text style={styles.name}>{user.first_name}</Text>
+            <TouchableOpacity onPress={() => {}}>
+                <ReportIcon source={DotIcon} />
+              </TouchableOpacity>
           </View>
         )}
         {renderTitleAnimation()}

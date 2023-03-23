@@ -5,7 +5,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { Animated, StyleSheet } from 'react-native'
+import { Animated, StyleSheet, TouchableOpacity } from 'react-native'
 import { TUser } from '../../../fetchers/users.types'
 import { DiscoverPreference, ReportIcon } from '../../Discover/Discover.styled'
 import { Title } from './Title'
@@ -56,9 +56,9 @@ export const TitleBar: React.FC<Props> = forwardRef(
       <Animated.View style={[styles.container]}>
         <Title friend={friend} hasStar={hasStar} />
         {openActionSheet && (
-          <DiscoverPreference onPress={openActionSheet}>
+          <TouchableOpacity style={styles.reportIcon} onPress={openActionSheet}>
             <ReportIcon style={styles.icon} source={DotIcon} />
-          </DiscoverPreference>
+          </TouchableOpacity>
         )}
       </Animated.View>
     )
@@ -73,4 +73,5 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   icon: { width: 18 },
+  reportIcon: {alignSelf:'center', paddingRight: 15, }
 })

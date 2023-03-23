@@ -11,7 +11,8 @@ import {
   RefreshControl,
   NativeModules,
   Platform,
-  ScrollViewApi
+  ScrollViewApi,
+  TouchableOpacity
 } from 'react-native'
 // import { ScrollView } from 'react-native-gesture-handler'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
@@ -596,7 +597,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     const offset = e.nativeEvent.contentOffset.y / scrollSensitivity
     const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
     setScrolled(scrolledPercent > 4 ? true : false)
-
     const scrollDown = prevOffset && offset > 0 && prevOffset < offset
     setPrevOffset(offset)
     setShowTab(!scrollDown)
@@ -1067,9 +1067,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
                 <DiscoverPreferenceIcon source={PreferenceIcon} />
               </DiscoverPreference>
-              <DiscoverPreference onPress={showActionSheet}>
+              <TouchableOpacity style={styles.reportIcon} onPress={showActionSheet}>
                 <ReportIcon source={DotIcon} />
-              </DiscoverPreference>
+              </TouchableOpacity>
             </DiscoverPreferenceContainer>
           }
         />
@@ -1187,5 +1187,6 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 20,
   },
-  width100: {width: '100%'}
+  width100: {width: '100%'},
+  reportIcon: {alignSelf:'center', paddingRight: 15}
 })
