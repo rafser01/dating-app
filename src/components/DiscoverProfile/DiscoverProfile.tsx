@@ -366,7 +366,7 @@ const DiscoverProfile = forwardRef(
       return (
         <AnimatedBlurView blurAmount={0} blurType='light' style={[titleStyle]}>
 
-          <TitleBar friend={user} hasStar={false} openActionSheet={true} />
+          <TitleBar friend={user} hasStar={false} openActionSheet={showActionSheet} />
 
         </AnimatedBlurView>
       )
@@ -381,7 +381,7 @@ const DiscoverProfile = forwardRef(
             }
           }} style={styles.nameTouchable}>
             <Text style={styles.name}>{user.first_name}</Text>
-            <TouchableOpacity onPress={() => {}}>
+            <TouchableOpacity  hitSlop={{left: 5, right: 5, top: 5, bottom: 5}} onPress={() => alert('-')}>
                 <ReportIcon source={DotIcon} />
               </TouchableOpacity>
           </View>
