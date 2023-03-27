@@ -66,7 +66,7 @@ const MessageHeader = ({ onBack }: MessageHeaderProps) => {
         'Cancel',
       ])
       setTimeout(() => {
-        actionSheet.current.show()
+        actionSheet?.current?.show()
       }, 200)
     }
   }
@@ -192,7 +192,7 @@ const MessageHeader = ({ onBack }: MessageHeaderProps) => {
         </ImageWrapper>
         <ImageWrapper
           onPress={() => {
-            actionSheet.current.show()
+            actionSheet?.current?.show()
           }}>
           <Entypo name="dots-three-horizontal" size={18} />
         </ImageWrapper>
