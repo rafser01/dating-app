@@ -51,7 +51,6 @@ export const TitleBar: React.FC<Props> = forwardRef(
         open()
       },
     }))
-    console.log(openActionSheet)
     return (
       <Animated.View style={[styles.container]}>
         <Title friend={friend} hasStar={hasStar} />

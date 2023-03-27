@@ -211,18 +211,16 @@ const DiscoverProfile = forwardRef(
     }
     )
     useEffect(() => {
-      Keyboard.addListener('keyboardWillShow', (evt) => {
-        // eslint-disable-next-line
-        console.log(evt?.endCoordinates)
+      Keyboard.addListener('keyboardDidShow', (evt) => {
         commentAnimateViewRef?.current?.measure((fx, fy, width, height, px, py) => {
           const overLap = py-evt?.endCoordinates?.screenY
           const overlapWithCommentBox = 60+overLap
-          commentTranslateY.value = withTiming(-overlapWithCommentBox, {duration: DURATION_D})
+          commentTranslateY.value = withTiming(-overlapWithCommentBox, {duration: DURATION_B})
           commentViewRef?.current?.keyboardOpen()
         })
       })
       Keyboard.addListener('keyboardWillHide', () => {
-        commentTranslateY.value = withTiming(0, {duration: DURATION_D})
+        commentTranslateY.value = withTiming(0, {duration: DURATION_C})
         commentViewRef?.current?.keyboardClose()
       })
     }, [])
@@ -271,7 +269,7 @@ const DiscoverProfile = forwardRef(
         // rootBlurViewOpacity.value = withDelay(2000, withTiming(0, { duration: 500 }))
       })
       nameEngine(true, component)
-      translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: DURATION_B+DURATION_C }, ()=> {
+      translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: hideUserTitle ? DURATION_D : DURATION_B+DURATION_C }, ()=> {
         runOnJS(commentEngine)(true, component)
       });
 
