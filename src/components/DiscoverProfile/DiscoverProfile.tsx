@@ -284,16 +284,18 @@ const DiscoverProfile = forwardRef(
       if(!elementPosition || !elementZIndex){
         return
       }
+      setElementSelection(false)
       setMatch(false)
       if(isSending){
       const duration = 0
+      titleDisplay.value = withTiming(0, { duration })
       rootBlurViewOpacity.value = withTiming(0, { duration })
       titleZindex.value = withTiming(0, { duration })
       commentZindex.value = withTiming(0, { duration })
       commentOpacity.value = withTiming(0, { duration })
       // width.value = withTiming(100, {duration: DURATION_B})
       elementPosition.value = withTiming(0, { duration: DURATION_B }, () => {
-        titleDisplay.value = withTiming(0, { duration })
+        
         commentDisplay.value = withTiming(0, { duration })
         elementZIndex.value = withTiming(0, { duration })
           runOnJS(reOpenStickyHeader)()
@@ -306,13 +308,14 @@ const DiscoverProfile = forwardRef(
         commentViewRef?.current?.keyboardClose()
         return
       }
+      titleDisplay.value = withTiming(0, { duration: DURATION_C })
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
       titleZindex.value = withTiming(0, { duration: DURATION_C })
       commentZindex.value = withTiming(0, { duration: DURATION_B })
       commentOpacity.value = withTiming(0, { duration: DURATION_B })
       // width.value = withTiming(100, {duration: DURATION_B})
       elementPosition.value = withTiming(0, { duration: DURATION_D }, () => {
-        titleDisplay.value = withTiming(0, { duration: DURATION_A })
+        
         commentDisplay.value = withTiming(0, { duration: DURATION_A })
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
           runOnJS(reOpenStickyHeader)()
