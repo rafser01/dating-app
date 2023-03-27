@@ -32,6 +32,7 @@ export const LikesDecision: React.FC<TLikesDecision> = ({
   mutateReportOrUnmatchGrade,
   reportReasonData,
   setSendLikeAnimation,
+
 }) => {
   const commentAnimate = useRef(new Animated.Value(0)).current
   const commentOpacity = useRef(new Animated.Value(1)).current

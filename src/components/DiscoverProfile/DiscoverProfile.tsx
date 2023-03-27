@@ -1,6 +1,6 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { useEffect } from 'react'
-import { View, Text, Platform, StyleSheet, Pressable, TouchableOpacity } from 'react-native'
+import { View, Text, Platform, StyleSheet, Pressable, TouchableOpacity, Keyboard } from 'react-native'
 import { useQuery } from 'react-query'
 
 import { getUserQuotes } from '../../fetchers/user_quotes'
@@ -36,7 +36,7 @@ import { SelectedComponent } from '../../hooks/use-animation-utilities/TAnimatio
 import { TitleBar } from '../../screens/LikesDecision/component/TitleBar'
 import { DURATION_A, DURATION_B, DURATION_C, DURATION_D, NAME_HEIGHT, SCROLL_VIEW_TOP, Z_INDEX_OF_COMMENT, Z_INDEX_OF_IMAGE, Z_INDEX_OF_TITLE } from '../../constants/animation'
 import { Comment } from './component/Comment'
-import { SCREEN_WIDTH } from '../../constants'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { DiscoverPreference, ReportIcon } from '../../screens/Discover/Discover.styled'
 import DotIcon from '../../assets/icons/elipses.png'
 
@@ -52,13 +52,22 @@ const DiscoverProfile = forwardRef(
       showActionSheet,
       discoveryHeaderRef,
       setShowTab,
-      setLikesDecisionVisible
+      setLikesDecisionVisible,
+      mutateUpsertGrade,
+      remainingSuperLikes,
+      sendLike,
+      from,
+      id,
+      type,
+      hideHeartIcon
     }: DiscoverProfileProps,
     ref
   ) => {
     const { user: authUser } = useSelector((state: RootState) => state.auth)
     const { selectedElement } = useSelector((state: RootState) => state.likes)
+    
     const [scrollY, setScollY] = useState<number>(0)
+    const [isMatch, setMatch] = useState<boolean>(false)
     const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
       ['UserQuotes', user.id],
       () => getUserQuotes(user.id)
@@ -71,6 +80,8 @@ const DiscoverProfile = forwardRef(
     const [nameViewHeight, setNameViewHeight] = useState<number>(0)
     const [elementPosition, setElementPosition] = useState<any>(null)
     const [elementZIndex, setElementZIndex] = useState<any>(null)
+    const [isElementSelected, setElementSelection] = useState<boolean>(false);
+
     const pic1ViewRef = useRef(),
       pic2ViewRef = useRef(),
       pic3ViewRef = useRef(),
@@ -79,7 +90,9 @@ const DiscoverProfile = forwardRef(
       quote3ViewRef = useRef(),
       pic4ViewRef = useRef(),
       pic5ViewRef = useRef(),
-      pic6ViewRef = useRef()
+      pic6ViewRef = useRef(),
+      commentAnimateViewRef = useRef(),
+      commentViewRef = useRef()
 
     useEffect(() => {
       if (!icon && user && authUser) {
@@ -106,6 +119,16 @@ const DiscoverProfile = forwardRef(
         scrollY && setScollY(scrollY)
         // getLatestPosition()
       },
+      onMessageIconPress(){
+        setMatch(true)
+        getSelectedComponentMeasurement(pic1ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent,
+          {
+            translateY: animateView1ImagePosition, zIndex: zIndexOfImage1,
+          }, () => {
+            zIndexOfImage1.value = withTiming(Z_INDEX_OF_IMAGE, { duration: DURATION_D })
+          }))
+        onImageLikePress(0)
+      }
     }))
 
     const getSelectedComponentMeasurement = (compoent: { current: any }, type: 'image' | 'quote') => {
@@ -168,6 +191,7 @@ const DiscoverProfile = forwardRef(
     const commentOpacity = useSharedValue(1)
     const commentMarginTop = useSharedValue(0)
     const commentZindex = useSharedValue(0)
+    const commentTranslateY = useSharedValue(0)
     const commentStyle = useAnimatedStyle(() => {
       return {
         display: commentDisplay.value < .1 ? 'none' : 'flex',
@@ -179,10 +203,29 @@ const DiscoverProfile = forwardRef(
         // alignSelf:'center',
         marginTop: commentMarginTop.value,
         width: '100%',
-        backgroundColor: 'transparent'
+        backgroundColor: 'transparent',
+        transform: [{
+          translateY: commentTranslateY.value
+        }]
       }
     }
     )
+    useEffect(() => {
+      Keyboard.addListener('keyboardWillShow', (evt) => {
+        // eslint-disable-next-line
+        console.log(evt?.endCoordinates)
+        commentAnimateViewRef?.current?.measure((fx, fy, width, height, px, py) => {
+          const overLap = py-evt?.endCoordinates?.screenY
+          const overlapWithCommentBox = 60+overLap
+          commentTranslateY.value = withTiming(-overlapWithCommentBox, {duration: DURATION_D})
+          commentViewRef?.current?.keyboardOpen()
+        })
+      })
+      Keyboard.addListener('keyboardWillHide', () => {
+        commentTranslateY.value = withTiming(0, {duration: DURATION_D})
+        commentViewRef?.current?.keyboardClose()
+      })
+    }, [])
 
     const rootBlurViewOpacity = useSharedValue(0)
     const rootBlurViewStyle = useAnimatedStyle(() => {
@@ -218,6 +261,7 @@ const DiscoverProfile = forwardRef(
       if (!translateY || !zIndex) {
         return
       }
+      setElementSelection(true)
       setElementPosition(translateY)
       setElementZIndex(zIndex)
       setShowTab && setShowTab(false)
@@ -236,8 +280,30 @@ const DiscoverProfile = forwardRef(
 
       callback && callback()
     };
-    const onClose = () => {
+    const onClose = (isSending = false) => {
       if(!elementPosition || !elementZIndex){
+        return
+      }
+      setMatch(false)
+      if(isSending){
+      const duration = 0
+      rootBlurViewOpacity.value = withTiming(0, { duration })
+      titleZindex.value = withTiming(0, { duration })
+      commentZindex.value = withTiming(0, { duration })
+      commentOpacity.value = withTiming(0, { duration })
+      // width.value = withTiming(100, {duration: DURATION_B})
+      elementPosition.value = withTiming(0, { duration: DURATION_B }, () => {
+        titleDisplay.value = withTiming(0, { duration })
+        commentDisplay.value = withTiming(0, { duration })
+        elementZIndex.value = withTiming(0, { duration })
+          runOnJS(reOpenStickyHeader)()
+        // rootBlurViewOpacity.value = withTiming(0, { duration: 50 })
+      })
+      setLikesDecisionVisible && setLikesDecisionVisible(false)
+      // discoveryHeaderRef?.current?.onClose()
+      setShowTab(true)
+      commentTranslateY.value = withTiming(0, {duration: DURATION_D})
+        commentViewRef?.current?.keyboardClose()
         return
       }
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
@@ -250,7 +316,7 @@ const DiscoverProfile = forwardRef(
         commentDisplay.value = withTiming(0, { duration: DURATION_A })
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
           runOnJS(reOpenStickyHeader)()
-
+          runOnJS(setElementSelection)(false)
         // rootBlurViewOpacity.value = withTiming(0, { duration: 50 })
       })
       setLikesDecisionVisible && setLikesDecisionVisible(false)
@@ -261,7 +327,6 @@ const DiscoverProfile = forwardRef(
       discoveryHeaderRef?.current?.onClose()
     }
     
-
 
     // on heart press, run getNearestPosition
     // Animate main blurview opacity 1, 
@@ -364,13 +429,41 @@ const DiscoverProfile = forwardRef(
     }))
     const renderTitleAnimation = () => {
       return (
-        <AnimatedBlurView blurAmount={0} blurType='light' style={[titleStyle]}>
-
+        <AnimatedBlurView blurAmount={0} blurType='light' style={titleStyle}>
           <TitleBar friend={user} hasStar={false} openActionSheet={showActionSheet} />
-
         </AnimatedBlurView>
       )
     }
+
+    const sendSuperLike = () => {
+      if (remainingSuperLikes <= 0) {
+        return
+      }
+  
+      if (type == 'image') {
+        mutateUpsertGrade({
+          recipient_user_id: friend.id,
+          liked: true,
+          image_id: id,
+          source: from,
+          comment: inputText,
+          super_like: true,
+        })
+      } else {
+        mutateUpsertGrade({
+          recipient_user_id: friend.id,
+          liked: true,
+          quote_id: id,
+          source: from,
+          comment: inputText,
+          super_like: true,
+        })
+      }
+      close()
+      setSendLikeAnimation(true)
+    }
+
+    const showHideHeartIcon = hideHeartIcon || isElementSelected
     return (
       <>
         <AnimatedBlurView reducedTransparencyFallbackColor={'black'}  blurType='thickMaterialLight' blurAmount={20} style={[StyleSheet.absoluteFill, { marginLeft: -20, marginRight: -20 }, rootBlurViewStyle]} />
@@ -392,7 +485,7 @@ const DiscoverProfile = forwardRef(
           <ChildBlurView style={image1Style}>
             <Animated.View ref={pic1ViewRef} collapsable={false}>
               <PhotoCard imageUrl={imageUrls[0]} />
-              {!hideUserTitle && (
+              {!showHideHeartIcon && (
                 <DiscoverProfileLikeContainer>
                   <HeartButton
                     hide={hideLikeButton}
@@ -427,7 +520,7 @@ const DiscoverProfile = forwardRef(
             <ChildBlurView style={image2Style}>
               <Animated.View ref={pic2ViewRef} collapsable={false}>
                 <PhotoCard imageUrl={imageUrls[1]} />
-                {!hideUserTitle && (
+                {!showHideHeartIcon && (
                   <DiscoverProfileLikeContainer>
                     <HeartButton
                       hide={hideLikeButton}
@@ -475,7 +568,7 @@ const DiscoverProfile = forwardRef(
               question={userQuotes[0].prompt.text}
               answer={userQuotes[0].quote}
             />
-            {!hideUserTitle && (
+            {!showHideHeartIcon && (
               <DiscoverProfileLikeCard>
                 <HeartButton
                   hide={hideLikeButton}
@@ -503,7 +596,7 @@ const DiscoverProfile = forwardRef(
           <ChildBlurView style={image3Style}>
             <Animated.View ref={pic3ViewRef} collapsable={false}>
               <PhotoCard imageUrl={imageUrls[2]} />
-              {!hideUserTitle && (
+              {!showHideHeartIcon && (
                 <DiscoverProfileLikeContainer>
                   <HeartButton
                     hide={hideLikeButton}
@@ -531,7 +624,7 @@ const DiscoverProfile = forwardRef(
           <ChildBlurView style={image4Style}>
             <Animated.View ref={pic4ViewRef} collapsable={false}>
               <PhotoCard imageUrl={imageUrls[3]} />
-              {!hideUserTitle && (
+              {!showHideHeartIcon && (
                 <DiscoverProfileLikeContainer>
                   <HeartButton
                     hide={hideLikeButton}
@@ -562,7 +655,7 @@ const DiscoverProfile = forwardRef(
               question={userQuotes[1].prompt.text}
               answer={userQuotes[1].quote}
             />
-            {!hideUserTitle && (
+            {!showHideHeartIcon && (
               <DiscoverProfileLikeCard>
                 <HeartButton
                   hide={hideLikeButton}
@@ -590,7 +683,7 @@ const DiscoverProfile = forwardRef(
           <ChildBlurView style={image5Style}>
             <Animated.View ref={pic5ViewRef} collapsable={false}>
               <PhotoCard imageUrl={imageUrls[4]} />
-              {!hideUserTitle && (
+              {!showHideHeartIcon && (
                 <DiscoverProfileLikeContainer>
                   <HeartButton
                     hide={hideLikeButton}
@@ -622,7 +715,7 @@ const DiscoverProfile = forwardRef(
               question={userQuotes[2].prompt.text}
               answer={userQuotes[2].quote}
             />
-            {!hideUserTitle && (
+            {!showHideHeartIcon && (
               <DiscoverProfileLikeCard>
                 <HeartButton
                   hide={hideLikeButton}
@@ -650,7 +743,7 @@ const DiscoverProfile = forwardRef(
           <ChildBlurView style={image6Style}>
             <Animated.View ref={pic6ViewRef} collapsable={false}>
               <PhotoCard imageUrl={imageUrls[5]} />
-              {!hideUserTitle && (
+              {!showHideHeartIcon && (
                 <DiscoverProfileLikeContainer>
                   <HeartButton
                     hide={hideLikeButton}
@@ -672,9 +765,12 @@ const DiscoverProfile = forwardRef(
             </Animated.View>
           </ChildBlurView>
         )}
-        <AnimatedBlurView blurAmount={0} blurType='light' style={commentStyle} blurType='light' >
-          <Comment close={onClose} friend={user} from='' id={''} mutateUpsertGrade={''} remainingSuperLikes={0}
-            sendLike={() => { }} sendSuperLike={() => { }} />
+        <AnimatedBlurView ref={commentAnimateViewRef} blurAmount={0} blurType='light' style={commentStyle} blurType='light' >
+          <Comment ref={commentViewRef} close={onClose} friend={user} from={from} id={id} mutateUpsertGrade={(v) => {
+            mutateUpsertGrade(v)
+            onClose(true)
+          }} remainingSuperLikes={remainingSuperLikes} isMatch={isMatch}
+            sendLike={sendLike} type={type} sendSuperLike={sendSuperLike} />
         </AnimatedBlurView>
         <DiscoverProfileBottomView />
       </>

@@ -1,5 +1,6 @@
 import {  MutableRefObject,  } from 'react'
 import { View } from 'react-native'
+import { TUpsertGradeRequest } from '../../fetchers/grades.types'
 import { TUser } from '../../fetchers/users.types'
 
 export interface DiscoverProfileProps {
@@ -12,5 +13,14 @@ export interface DiscoverProfileProps {
   showActionSheet: () => void
   discoveryHeaderRef: MutableRefObject<View>
   setShowTab: (v: boolean) => void
+  mutateUpsertGrade: (v: TUpsertGradeRequest) => void
+  setLikesDecisionVisible: (v: boolean) => boolean
+  sendLike: () => void
+  from: 'discover' | 'likes'
+  type: 'image' | 'quote'
+  id: string
+  remainingSuperLikes?: number
+  hideHeartIcon?: boolean
+  
 }
 export type LikeType = 'image' | 'quote'

@@ -886,7 +886,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         <NotifyMe />
       )}
       {!subscription?.is_subscribed && isOutOfLikes && (
-        <UpgradeModalContainer>
+        <UpgradeModalContainer style={styles.upgradeModal}>
           <UpgradePrompt
             promptText={translate('discover.noMoreLikesToday')}
             onPressUpgrade={() =>
@@ -993,16 +993,23 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   />
                 )}
                 <DiscoverProfile
+                mutateUpsertGrade={mutateUpsertGrade}
+                from={'discover'}
+                id={selectedMedia?.id as string}
+                type={selectedMedia?.type}
+                hideUserTitle={scrolled}
                 setLikesDecisionVisible={setLikesDecisionVisible}
                 setShowTab={setShowTab}
                 discoveryHeaderRef={discoveryHeaderRef}
                 showActionSheet={showActionSheet}
+                sendLike={onPressLikeHandler}
+                hideHeartIcon={recommendedUser?.interested}
                 headerHeight={headerComponentHeight}
-                  ref={discoverProfileRef}
-                  user={recommendedUser}
-                  onPressLike={openLikesDecision}
-                  isOutOfLikes={isOutOfLikes}
-                  hideLikeButton={recommendedUser.interested}
+                ref={discoverProfileRef}
+                user={recommendedUser}
+                onPressLike={openLikesDecision}
+                isOutOfLikes={isOutOfLikes}
+                hideLikeButton={recommendedUser.interested}
                 />
               </Animated.View>
 
@@ -1054,7 +1061,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         </DiscoverContent>
       </Reanimated.ScrollView>
       {
-        (scrolled || !recommendedUser) && 
+        (scrolled || !recommendedUser) && !isOutOfLikes &&
         <DiscoverHeader
           headerComponentHeight={headerComponentHeight}
           ref={discoveryHeaderRef}
@@ -1065,9 +1072,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           name={recommendedUser?.first_name}
           renderIcon={
             <DiscoverPreferenceContainer>
-              <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
+              {/* <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
                 <DiscoverPreferenceIcon source={PreferenceIcon} />
-              </DiscoverPreference>
+              </DiscoverPreference> */}
               <TouchableOpacity style={styles.reportIcon} onPress={showActionSheet}>
                 <ReportIcon source={DotIcon} />
               </TouchableOpacity>
@@ -1115,7 +1122,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 padding={14}
                 onPress={() => {
                   recommendedUser?.images?.length &&
-                    openLikesDecision(recommendedUser.images[0].id, 'image')
+                    discoverProfileRef?.current?.onMessageIconPress()
                 }}
               />
             )}
@@ -1189,5 +1196,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   width100: {width: '100%'},
-  reportIcon: {alignSelf:'center', paddingRight: 15}
+  reportIcon: {alignSelf:'center', paddingRight: 15},
+  upgradeModal: {marginTop: SCREEN_HEIGHT*.05}
 })

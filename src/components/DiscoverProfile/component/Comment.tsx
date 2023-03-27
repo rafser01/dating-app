@@ -1,13 +1,23 @@
-import React, { useState } from 'react'
+import React, { forwardRef, useImperativeHandle, useState } from 'react'
+import { ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { ampli } from '../../../ampli'
 import { translate } from '../../../i18n'
 import { Action } from '../../../screens/LikesDecision/component/Action'
 import { TextBox } from '../../../screens/LikesDecision/component/TextBox'
 
-export const Comment = ({remainingSuperLikes, sendSuperLike, sendLike,mutateUpsertGrade, friend, id, from, close}) => {
+export const Comment = forwardRef(({remainingSuperLikes, sendSuperLike, sendLike,mutateUpsertGrade, friend, id, 
+  from, close, type, isMatch, style = {}}, ref) => {
+    useImperativeHandle(ref, ()=> ({
+      keyboardOpen(){
+        setTextBoxStyle({backgroundColor: 'white'})
+      },
+      keyboardClose(){
+        setTextBoxStyle({})
+      }
+    }))
     const [inputText, setInputText] = useState<string>('')
-
+    const [textBoxStyle, setTextBoxStyle] = useState<ViewStyle>({})
     const animatedStyled = useAnimatedStyle(() => ({
 
     }))
@@ -19,15 +29,16 @@ export const Comment = ({remainingSuperLikes, sendSuperLike, sendLike,mutateUpse
         <TextBox
           inputText={inputText}
           setInputText={setInputText}
-          type="comment"
+          type={isMatch ? 'message' : 'comment'}
+          style={textBoxStyle}
         />
         <Action
           sendSuperLike={sendSuperLike}
           remainingSuperLikes={remainingSuperLikes}
-          close={close}
+          close={() => close(false)}
           cancelText={translate('common.cancel')}
-          hasSuperLikeFunc={true}
-          likesText={`${translate('likesDecision.send_like')}`}
+          hasSuperLikeFunc={false}
+          likesText={isMatch ? `${translate('likesDecision.matchWith')} ${friend?.first_name}` : translate('likesDecision.send_like')}
           sendLike={() => {
             sendLike()
             ampli.clickSendLike()
@@ -52,4 +63,4 @@ export const Comment = ({remainingSuperLikes, sendSuperLike, sendLike,mutateUpse
         />
       </Animated.View>
     )
-}
+})
