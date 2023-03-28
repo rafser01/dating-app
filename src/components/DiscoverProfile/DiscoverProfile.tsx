@@ -59,7 +59,8 @@ const DiscoverProfile = forwardRef(
       from,
       id,
       type,
-      hideHeartIcon
+      hideHeartIcon,
+      setScrollEnabled
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -263,11 +264,10 @@ const DiscoverProfile = forwardRef(
       setElementPosition(translateY)
       setElementZIndex(zIndex)
       setShowTab && setShowTab(false)
+      setScrollEnabled && setScrollEnabled(false)
       // width.value = withTiming(98, {duration: DURATION_B})
       discoveryHeaderRef?.current?.onOpen()
-      rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_B }, () => {
-        // rootBlurViewOpacity.value = withDelay(2000, withTiming(0, { duration: 500 }))
-      })
+      rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_B })
       nameEngine(true, component)
       translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: hideUserTitle ? DURATION_D : DURATION_B+DURATION_C }, ()=> {
         runOnJS(commentEngine)(true, component)
@@ -284,6 +284,7 @@ const DiscoverProfile = forwardRef(
       }
       setElementSelection(false)
       setMatch(false)
+      setScrollEnabled && setScrollEnabled(true)
       if(isSending){
       const duration = 0
       titleDisplay.value = withTiming(0, { duration })

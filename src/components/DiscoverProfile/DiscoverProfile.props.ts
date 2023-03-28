@@ -21,6 +21,7 @@ export interface DiscoverProfileProps {
   id: string
   remainingSuperLikes?: number
   hideHeartIcon?: boolean
+  setScrollEnabled?: (v: boolean) => void
   
 }
 export type LikeType = 'image' | 'quote'

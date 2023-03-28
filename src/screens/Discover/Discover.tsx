@@ -264,6 +264,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [index, setIndex] = useState(0)
   const [isLike, setIsLike] = useState<boolean>(false)
   const [isOutOfLikes, setOutOfLikes] = useState(false)
+  const [isScrollEnabled, setScrollEnabled] = useState<boolean>(true)
 
   //animations
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -707,7 +708,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     setLikesDecisionVisible(true)
     setLikesMedia({ id, type })
 
-    rootViewRef?.current?.onLikesImageClick()
+    // rootViewRef?.current?.onLikesImageClick()
     // Animated.timing(rootViewRef, {
     //   useNativeDriver: true,
     //   toValue: .02,
@@ -915,6 +916,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={20}
         onScroll={onScroll}
+        scrollEnabled={isScrollEnabled}
+        keyboardDismissMode={'interactive'}
         ref={topRef}
         refreshControl={
           <RefreshControl
@@ -993,6 +996,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   />
                 )}
                 <DiscoverProfile
+                setScrollEnabled ={setScrollEnabled}
                 mutateUpsertGrade={mutateUpsertGrade}
                 from={'discover'}
                 id={selectedMedia?.id as string}
