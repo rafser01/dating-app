@@ -32,7 +32,7 @@ export const useLocations = () => {
         variables: TGetUserLocationRequest
       ) => {
         if (response) {
-          await mutateUpdateUserProfile({
+          mutateUpdateUserProfile({
             location: response.name,
             latitude: variables.lat,
             longitude: variables.lng,
@@ -49,9 +49,9 @@ export const useLocations = () => {
   const updateLocations = async () => {
     if (await PermissionHandler.requestLocationPermission()) {
       const location = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.High,
+        accuracy: Location.Accuracy.Balanced,
       })
-      await mutateGetLocationName({
+      mutateGetLocationName({
         lat: location.coords.latitude.toString(),
         lng: location.coords.longitude.toString(),
       })

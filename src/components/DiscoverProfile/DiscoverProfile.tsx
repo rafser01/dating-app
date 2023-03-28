@@ -118,7 +118,6 @@ const DiscoverProfile = forwardRef(
     useImperativeHandle(ref, () => ({
       onScrollParent(scrollY: number) {
         scrollY && setScollY(scrollY)
-        // getLatestPosition()
       },
       onMessageIconPress(){
         setMatch(true)
@@ -242,14 +241,13 @@ const DiscoverProfile = forwardRef(
         titleDisplay.value = withTiming(1, { duration: DURATION_C })
       }
     }
-
     const commentEngine = (isOpen: boolean, component: SelectedComponent) => {
       if (isOpen) {
         const marginTopForComment = marginTopOfComment(component, scrollY-SCROLL_VIEW_TOP)
         commentMarginTop.value = withTiming(marginTopForComment, { duration: DURATION_B }, () => {})
         commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, { duration: DURATION_C })
         commentDisplay.value = withTiming(1, { duration: DURATION_C })
-        commentOpacity.value = withTiming(1, { duration: DURATION_D })
+        commentOpacity.value = withTiming(1, { duration: DURATION_C })
       }
     }
     // if scroll (header changed),
@@ -267,6 +265,7 @@ const DiscoverProfile = forwardRef(
       setScrollEnabled && setScrollEnabled(false)
       // width.value = withTiming(98, {duration: DURATION_B})
       discoveryHeaderRef?.current?.onOpen()
+      commentTranslateY.value = withTiming(0, {duration: 0}) // Reset comment position
       rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_B })
       nameEngine(true, component)
       translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: hideUserTitle ? DURATION_D : DURATION_B+DURATION_C }, ()=> {
@@ -768,7 +767,7 @@ const DiscoverProfile = forwardRef(
           </ChildBlurView>
         )}
         <AnimatedBlurView ref={commentAnimateViewRef} blurAmount={0} blurType='light' style={commentStyle} blurType='light' >
-          <Comment ref={commentViewRef} close={onClose} friend={user} from={from} id={id} mutateUpsertGrade={(v) => {
+          <Comment hasSuperLikeFunc={!user?.interested} ref={commentViewRef} close={onClose} friend={user} from={from} id={id} mutateUpsertGrade={(v) => {
             mutateUpsertGrade(v)
             onClose(true)
           }} remainingSuperLikes={remainingSuperLikes} isMatch={isMatch}

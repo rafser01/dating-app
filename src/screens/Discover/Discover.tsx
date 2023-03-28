@@ -179,7 +179,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
   const [isVisibleItsAMatch, setItsAMatchVisibility] = useState<boolean>(false)
   // eslint-disable-next-line no-empty-pattern
-  const {} = useLocations()
+  useLocations()
 
   const isFocused = useIsFocused()
 
@@ -197,7 +197,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
       const userAccountAge = Math.floor(
         (new Date().getTime() - new Date(user?.created_at as Date).getTime()) /
-          (24 * 60 * 60 * 1000)
+        (24 * 60 * 60 * 1000)
       )
       const numberOfWeeks =
         typeof userAccountAge === 'number' ? userAccountAge / 7 : 0
@@ -282,59 +282,59 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     const animations =
       type == 'match'
         ? [
-            Animated.timing(firstValue, {
-              toValue: 1,
-              duration: 700,
-              useNativeDriver: true,
-            }),
-            Animated.timing(secondValue, {
-              toValue: 1,
-              duration: 250,
-              useNativeDriver: true,
-            }),
-            Animated.timing(thirdValue, {
-              toValue: 1,
-              duration: 300,
-              useNativeDriver: true,
-            }),
-            Animated.timing(thirdValue, {
-              toValue: 0,
-              duration: 300,
-              useNativeDriver: true,
-            }),
-          ]
+          Animated.timing(firstValue, {
+            toValue: 1,
+            duration: 700,
+            useNativeDriver: true,
+          }),
+          Animated.timing(secondValue, {
+            toValue: 1,
+            duration: 250,
+            useNativeDriver: true,
+          }),
+          Animated.timing(thirdValue, {
+            toValue: 1,
+            duration: 300,
+            useNativeDriver: true,
+          }),
+          Animated.timing(thirdValue, {
+            toValue: 0,
+            duration: 300,
+            useNativeDriver: true,
+          }),
+        ]
         : [
-            Animated.timing(firstValue, {
-              toValue: 1,
-              duration: 1000,
-              useNativeDriver: true,
-            }),
-            Animated.timing(secondValue, {
-              toValue: 1,
-              duration: 250,
-              useNativeDriver: true,
-            }),
-            Animated.timing(thirdValue, {
-              toValue: 1,
-              duration: 500,
-              useNativeDriver: true,
-            }),
-            Animated.timing(thirdValue, {
-              toValue: 0,
-              duration: 500,
-              useNativeDriver: true,
-            }),
-            Animated.timing(secondValue, {
-              toValue: 0,
-              duration: 250,
-              useNativeDriver: true,
-            }),
-            Animated.timing(firstValue, {
-              toValue: 0,
-              duration: 1000,
-              useNativeDriver: true,
-            }),
-          ]
+          Animated.timing(firstValue, {
+            toValue: 1,
+            duration: 1000,
+            useNativeDriver: true,
+          }),
+          Animated.timing(secondValue, {
+            toValue: 1,
+            duration: 250,
+            useNativeDriver: true,
+          }),
+          Animated.timing(thirdValue, {
+            toValue: 1,
+            duration: 500,
+            useNativeDriver: true,
+          }),
+          Animated.timing(thirdValue, {
+            toValue: 0,
+            duration: 500,
+            useNativeDriver: true,
+          }),
+          Animated.timing(secondValue, {
+            toValue: 0,
+            duration: 250,
+            useNativeDriver: true,
+          }),
+          Animated.timing(firstValue, {
+            toValue: 0,
+            duration: 1000,
+            useNativeDriver: true,
+          }),
+        ]
     Animated.sequence(animations).start(() => {
       if (type == 'match') {
         setItsAMatchVisibility(true)
@@ -379,7 +379,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   )
 
-  
+
 
   const { data: reportReasonData } = useQuery<TReportReasons>(
     [`ReportReasons`],
@@ -509,8 +509,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           data?.liked && recommendedUser?.interested
             ? 'match'
             : data?.liked
-            ? 'like'
-            : 'dislike'
+              ? 'like'
+              : 'dislike'
         )
       },
       onSettled: () => {
@@ -767,36 +767,36 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const refreshNotificationMessage = isAwardedAsReferee
     ? translate('refer.congrats_as_referee')
     : isAwardedAsReferrer
-    ? translate('refer.congrats_as_referrer')
-    : translate('discover.willNotifyWhenLikeRefresh')
+      ? translate('refer.congrats_as_referrer')
+      : translate('discover.willNotifyWhenLikeRefresh')
 
 
-    if(loadingUserRecommendations){
-      return <MainContainer>
-        <GatherAnimationLogo />
-      </MainContainer>
-    }
+  if (loadingUserRecommendations) {
+    return <MainContainer>
+      <GatherAnimationLogo />
+    </MainContainer>
+  }
 
-  // const DynamicView = isLikesDecisionVisible ? Animated.View : LinearGradient 
+
   return (
     <DynamicView
       ref={rootViewRef}
-      setShowtab = {setShowTab}
+      setShowtab={setShowTab}
       setLikesDecisionVisible={setLikesDecisionVisible}
-    isLikesDecisionVisible={isLikesDecisionVisible}
-      >
+      isLikesDecisionVisible={isLikesDecisionVisible}
+    >
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
-          isAwardedAsReferee ||
-          isAwardedAsReferrer
+            isAwardedAsReferee ||
+            isAwardedAsReferrer
             ? StatusBarManager.HEIGHT
             : 0
         }
         backgroundColor={
           (isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
-          isAwardedAsReferee ||
-          isAwardedAsReferrer
+            isAwardedAsReferee ||
+            isAwardedAsReferrer
             ? Color.PURPLE
             : Color.WHITE
         }></MyStatusBar>
@@ -855,33 +855,33 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         isThankYou={isThankYou}
       />
       {(isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
-      isAwardedAsReferee ||
-      isAwardedAsReferrer ? ( // test the congrats design first
+        isAwardedAsReferee ||
+        isAwardedAsReferrer ? ( // test the congrats design first
         <RefreshNotification
           hasIcon={isAwardedAsReferee || isAwardedAsReferrer ? false : true}
           message={refreshNotificationMessage}
         />
       ) : (
-          null
-      //   <DiscoverHeader
-      //   headerComponentHeight={headerComponentHeight}
-      //   ref={discoveryHeaderRef}
-      //   title={translate('discover.discover')}
-      //   setHeaderComponentHeight={setHeaderComponentHeight}
-      //   remove={!!recommendedUser}
-      //   scrolled={scrolled}
-      //   name={recommendedUser?.first_name}
-      //   renderIcon={
-      //     <DiscoverPreferenceContainer>
-      //       <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
-      //         <DiscoverPreferenceIcon source={PreferenceIcon} />
-      //       </DiscoverPreference>
-      //       <DiscoverPreference onPress={showActionSheet}>
-      //         <ReportIcon source={DotIcon} />
-      //       </DiscoverPreference>
-      //     </DiscoverPreferenceContainer>
-      //   }
-      // />
+        null
+        //   <DiscoverHeader
+        //   headerComponentHeight={headerComponentHeight}
+        //   ref={discoveryHeaderRef}
+        //   title={translate('discover.discover')}
+        //   setHeaderComponentHeight={setHeaderComponentHeight}
+        //   remove={!!recommendedUser}
+        //   scrolled={scrolled}
+        //   name={recommendedUser?.first_name}
+        //   renderIcon={
+        //     <DiscoverPreferenceContainer>
+        //       <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
+        //         <DiscoverPreferenceIcon source={PreferenceIcon} />
+        //       </DiscoverPreference>
+        //       <DiscoverPreference onPress={showActionSheet}>
+        //         <ReportIcon source={DotIcon} />
+        //       </DiscoverPreference>
+        //     </DiscoverPreferenceContainer>
+        //   }
+        // />
       )}
       {isNotificationVisible() == true && !shouldRefreshLikesPromptShow && (
         <NotifyMe />
@@ -912,7 +912,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       )}
 
       <Reanimated.ScrollView
-        style={{marginTop: SCROLL_VIEW_TOP}}
+        style={{ marginTop: SCROLL_VIEW_TOP }}
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={20}
         onScroll={onScroll}
@@ -979,7 +979,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     ],
                   },
                 ]}
-                >
+              >
                 {recommendedUser?.liked_image_id && (
                   <CommentedPicture
                     paddingHorizontal={0}
@@ -996,24 +996,25 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   />
                 )}
                 <DiscoverProfile
-                setScrollEnabled ={setScrollEnabled}
-                mutateUpsertGrade={mutateUpsertGrade}
-                from={'discover'}
-                id={selectedMedia?.id as string}
-                type={selectedMedia?.type}
-                hideUserTitle={scrolled}
-                setLikesDecisionVisible={setLikesDecisionVisible}
-                setShowTab={setShowTab}
-                discoveryHeaderRef={discoveryHeaderRef}
-                showActionSheet={showActionSheet}
-                sendLike={onPressLikeHandler}
-                hideHeartIcon={recommendedUser?.interested}
-                headerHeight={headerComponentHeight}
-                ref={discoverProfileRef}
-                user={recommendedUser}
-                onPressLike={openLikesDecision}
-                isOutOfLikes={isOutOfLikes}
-                hideLikeButton={recommendedUser.interested}
+                  setScrollEnabled={setScrollEnabled}
+                  mutateUpsertGrade={mutateUpsertGrade}
+                  from={'discover'}
+                  id={selectedMedia?.id as string}
+                  type={selectedMedia?.type}
+                  hideUserTitle={scrolled}
+                  setLikesDecisionVisible={setLikesDecisionVisible}
+                  setShowTab={setShowTab}
+                  discoveryHeaderRef={discoveryHeaderRef}
+                  showActionSheet={showActionSheet}
+                  sendLike={onPressLikeHandler}
+                  hideHeartIcon={recommendedUser?.interested}
+                  headerHeight={headerComponentHeight}
+                  ref={discoverProfileRef}
+                  user={recommendedUser}
+                  onPressLike={openLikesDecision}
+                  isOutOfLikes={isOutOfLikes}
+                  hideLikeButton={recommendedUser.interested}
+                  remainingSuperLikes={remainingLikesData?.super as number}
                 />
               </Animated.View>
 
@@ -1085,9 +1086,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             </DiscoverPreferenceContainer>
           }
         />
-      
 
-}
+
+      }
       {recommendedUser && !isLikesDecisionVisible && (
         <Animated.View
           style={{
@@ -1199,7 +1200,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 20,
   },
-  width100: {width: '100%'},
-  reportIcon: {alignSelf:'center', paddingRight: 15},
-  upgradeModal: {marginTop: SCREEN_HEIGHT*.05}
+  width100: { width: '100%' },
+  reportIcon: { alignSelf: 'center', paddingRight: 15 },
+  upgradeModal: { marginTop: SCREEN_HEIGHT * .05 }
 })

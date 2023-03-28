@@ -7,7 +7,7 @@ import { Action } from '../../../screens/LikesDecision/component/Action'
 import { TextBox } from '../../../screens/LikesDecision/component/TextBox'
 
 export const Comment = forwardRef(({remainingSuperLikes, sendSuperLike, sendLike,mutateUpsertGrade, friend, id, 
-  from, close, type, isMatch, style = {}}, ref) => {
+  from, close, type, isMatch, style = {}, hasSuperLikeFunc}, ref) => {
     useImperativeHandle(ref, ()=> ({
       keyboardOpen(){
         setTextBoxStyle({backgroundColor: 'white'})
@@ -37,7 +37,7 @@ export const Comment = forwardRef(({remainingSuperLikes, sendSuperLike, sendLike
           remainingSuperLikes={remainingSuperLikes}
           close={() => close(false)}
           cancelText={translate('common.cancel')}
-          hasSuperLikeFunc={false}
+          hasSuperLikeFunc={hasSuperLikeFunc}
           likesText={isMatch ? `${translate('likesDecision.matchWith')} ${friend?.first_name}` : translate('likesDecision.send_like')}
           sendLike={() => {
             sendLike()
