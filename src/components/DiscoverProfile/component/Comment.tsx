@@ -6,8 +6,8 @@ import { translate } from '../../../i18n'
 import { Action } from '../../../screens/LikesDecision/component/Action'
 import { TextBox } from '../../../screens/LikesDecision/component/TextBox'
 
-export const Comment = forwardRef(({remainingSuperLikes, sendSuperLike, sendLike,mutateUpsertGrade, friend, id, 
-  from, close, type, isMatch, style = {}, hasSuperLikeFunc}, ref) => {
+export const Comment = forwardRef(({remainingSuperLikes, sendLike,mutateUpsertGrade, friend, id, 
+  from, close, type, isMatch = {}, hasSuperLikeFunc}, ref) => {
     useImperativeHandle(ref, ()=> ({
       keyboardOpen(){
         setTextBoxStyle({backgroundColor: 'white'})
@@ -21,6 +21,32 @@ export const Comment = forwardRef(({remainingSuperLikes, sendSuperLike, sendLike
     const animatedStyled = useAnimatedStyle(() => ({
 
     }))
+    const sendSuperLike = () => {
+      if (remainingSuperLikes <= 0) {
+        return
+      }
+  
+      if (type == 'image') {
+        mutateUpsertGrade({
+          recipient_user_id: friend.id,
+          liked: true,
+          image_id: id,
+          source: from,
+          comment: inputText,
+          super_like: true,
+        })
+      } else {
+        mutateUpsertGrade({
+          recipient_user_id: friend.id,
+          liked: true,
+          quote_id: id,
+          source: from,
+          comment: inputText,
+          super_like: true,
+        })
+      }
+      close(true, 'match')
+    }
     return (
         <Animated.View
         // ref={commentViewRef}

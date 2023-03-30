@@ -22,6 +22,7 @@ export interface DiscoverProfileProps {
   remainingSuperLikes?: number
   hideHeartIcon?: boolean
   setScrollEnabled?: (v: boolean) => void
-  
+  setSendSuperLikeAnimation: (v: boolean) => void,
+  setHeartIconAnimation: (v: boolean) => void
 }
 export type LikeType = 'image' | 'quote'

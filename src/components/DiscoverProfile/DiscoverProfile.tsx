@@ -60,7 +60,9 @@ const DiscoverProfile = forwardRef(
       id,
       type,
       hideHeartIcon,
-      setScrollEnabled
+      setScrollEnabled,
+      setSendSuperLikeAnimation,
+      setHeartIconAnimation
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -277,7 +279,7 @@ const DiscoverProfile = forwardRef(
 
       callback && callback()
     };
-    const onClose = (isSending = false) => {
+    const onClose = (isSending = false, type  :  'like' | 'match' = 'like') => {
       if(!elementPosition || !elementZIndex){
         return
       }
@@ -287,16 +289,23 @@ const DiscoverProfile = forwardRef(
       if(isSending){
       const duration = 0
       titleDisplay.value = withTiming(0, { duration })
+      commonStyleScale.value = withTiming(1, {duration: DURATION_D}, ()=> {
+        commonStyleScale.value = withDelay(DURATION_D, withTiming(0, {duration: DURATION_A}))
+        if(type == 'match'){
+          setSendSuperLikeAnimation && setSendSuperLikeAnimation(true)
+        } else {
+          setHeartIconAnimation && setHeartIconAnimation(true)
+        }
+        
       rootBlurViewOpacity.value = withTiming(0, { duration })
       titleZindex.value = withTiming(0, { duration })
       commentZindex.value = withTiming(0, { duration })
       commentOpacity.value = withTiming(0, { duration })
       // width.value = withTiming(100, {duration: DURATION_B})
       elementPosition.value = withTiming(0, { duration: DURATION_B }, () => {
-        
         commentDisplay.value = withTiming(0, { duration })
         elementZIndex.value = withTiming(0, { duration })
-          runOnJS(reOpenStickyHeader)()
+        runOnJS(reOpenStickyHeader)(1000)
         // rootBlurViewOpacity.value = withTiming(0, { duration: 50 })
       })
       setLikesDecisionVisible && setLikesDecisionVisible(false)
@@ -304,7 +313,9 @@ const DiscoverProfile = forwardRef(
       setShowTab(true)
       commentTranslateY.value = withTiming(0, {duration: DURATION_D})
         commentViewRef?.current?.keyboardClose()
-        return
+      })
+      
+      return
       }
       titleDisplay.value = withTiming(0, { duration: DURATION_C })
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
@@ -316,7 +327,7 @@ const DiscoverProfile = forwardRef(
         
         commentDisplay.value = withTiming(0, { duration: DURATION_A })
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
-          runOnJS(reOpenStickyHeader)()
+          runOnJS(reOpenStickyHeader)(200)
           runOnJS(setElementSelection)(false)
         // rootBlurViewOpacity.value = withTiming(0, { duration: 50 })
       })
@@ -324,8 +335,10 @@ const DiscoverProfile = forwardRef(
       // discoveryHeaderRef?.current?.onClose()
       setShowTab(true)
     }
-    const reOpenStickyHeader = () => {
-      discoveryHeaderRef?.current?.onClose()
+    const reOpenStickyHeader = (duration: number) => {
+      setTimeout(() => {
+        discoveryHeaderRef?.current?.onClose()
+      }, duration);
     }
     
 
@@ -353,21 +366,28 @@ const DiscoverProfile = forwardRef(
     )
 
     const zIndexOfImage1 = useSharedValue(0)
+    const commonStyleScale = useSharedValue(0)
     const image1Style = useAnimatedStyle(() => ({
       opacity: 1,
       zIndex: zIndexOfImage1.value,
       transform: [{
         translateY: interpolate(animateView1ImagePosition.value, [0, 100], [0, 100])
-      }]
+      },{
+        scale: interpolate(commonStyleScale.value, [0, 1], [1, 0])
+      }
+    ]
     }))
-
     const zIndexOfImage2 = useSharedValue(0)
     const image2Style = useAnimatedStyle(() => ({
       opacity: 1,
       zIndex: zIndexOfImage2.value,
       transform: [{
         translateY: animateView2ImagePosition.value
-      }],
+      }, 
+      {
+        scale: interpolate(commonStyleScale.value, [0, 1], [1, 0])
+      }
+    ],
     }))
     const zIndexOfImage3 = useSharedValue(0)
     const image3Style = useAnimatedStyle(() => ({
@@ -375,7 +395,11 @@ const DiscoverProfile = forwardRef(
       zIndex: zIndexOfImage3.value,
       transform: [{
         translateY: animateView3ImagePosition.value
-      }],
+      },
+      {
+        scale: interpolate(commonStyleScale.value, [0, 1], [1, 0])
+      }
+    ],
     }))
     const zIndexOfImage4 = useSharedValue(0)
     const image4Style = useAnimatedStyle(() => ({
@@ -383,7 +407,11 @@ const DiscoverProfile = forwardRef(
       zIndex: zIndexOfImage4.value,
       transform: [{
         translateY: animateView4ImagePosition.value
-      }],
+      }, 
+      {
+        scale: interpolate(commonStyleScale.value, [0, 1], [1, 0])
+      }
+    ],
     }))
     const zIndexOfImage5 = useSharedValue(0)
     const image5Style = useAnimatedStyle(() => ({
@@ -391,7 +419,11 @@ const DiscoverProfile = forwardRef(
       zIndex: zIndexOfImage5.value,
       transform: [{
         translateY: animateView5ImagePosition.value
-      }],
+      },
+      {
+        scale: interpolate(commonStyleScale.value, [0, 1], [1, 0])
+      }
+    ],
     }))
     const zIndexOfImage6 = useSharedValue(0)
     const image6Style = useAnimatedStyle(() => ({
@@ -399,6 +431,8 @@ const DiscoverProfile = forwardRef(
       zIndex: zIndexOfImage6.value,
       transform: [{
         translateY: animateView6ImagePosition.value
+      }, {
+        scale: interpolate(commonStyleScale.value, [0, 1], [1, 0])
       }],
     }))
     const zIndexOfPrompt1= useSharedValue(0)
@@ -408,6 +442,8 @@ const DiscoverProfile = forwardRef(
       zIndex: zIndexOfPrompt1.value,
       transform: [{
         translateY: prompt1Position.value
+      }, {
+        scale: interpolate(commonStyleScale.value, [0, 1], [1, 0])
       }],
     }))
     const zIndexOfPrompt2= useSharedValue(0)
@@ -417,6 +453,8 @@ const DiscoverProfile = forwardRef(
       zIndex: zIndexOfPrompt2.value,
       transform: [{
         translateY: prompt2Position.value
+      }, {
+        scale: interpolate(commonStyleScale.value, [0, 1], [1, 0])
       }],
     }))
     const zIndexOfPrompt3= useSharedValue(0)
@@ -426,6 +464,8 @@ const DiscoverProfile = forwardRef(
       zIndex: zIndexOfPrompt3.value,
       transform: [{
         translateY: prompt3Position.value
+      }, {
+        scale: interpolate(commonStyleScale.value, [0, 1], [1, 0])
       }],
     }))
     const renderTitleAnimation = () => {
@@ -436,33 +476,6 @@ const DiscoverProfile = forwardRef(
       )
     }
 
-    const sendSuperLike = () => {
-      if (remainingSuperLikes <= 0) {
-        return
-      }
-  
-      if (type == 'image') {
-        mutateUpsertGrade({
-          recipient_user_id: friend.id,
-          liked: true,
-          image_id: id,
-          source: from,
-          comment: inputText,
-          super_like: true,
-        })
-      } else {
-        mutateUpsertGrade({
-          recipient_user_id: friend.id,
-          liked: true,
-          quote_id: id,
-          source: from,
-          comment: inputText,
-          super_like: true,
-        })
-      }
-      close()
-      setSendLikeAnimation(true)
-    }
 
     const showHideHeartIcon = hideHeartIcon || isElementSelected
     return (
@@ -771,7 +784,7 @@ const DiscoverProfile = forwardRef(
             mutateUpsertGrade(v)
             onClose(true)
           }} remainingSuperLikes={remainingSuperLikes} isMatch={isMatch}
-            sendLike={sendLike} type={type} sendSuperLike={sendSuperLike} />
+            sendLike={sendLike} type={type} setSendSuperLikeAnimation={setSendSuperLikeAnimation} />
         </AnimatedBlurView>
         <DiscoverProfileBottomView />
       </>

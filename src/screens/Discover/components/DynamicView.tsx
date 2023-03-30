@@ -24,7 +24,6 @@ export const DynamicView: React.FC<Props> = forwardRef(({isLikesDecisionVisible,
 
     useImperativeHandle(ref, () => ({
         onLikesImageClick(){
-            
             // blurAmount.value = withTiming(100, {duration: 500})
             opacity.value = withTiming(0.05, {duration: 500, easing: Easing.in}, () => {
                 opacity.value = withDelay(2000, withTiming(1, {duration: 500}, ()=> {
