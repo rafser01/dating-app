@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { useMutation, useQueryClient, useQuery } from 'react-query'
 
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
+import Reanimated from 'react-native-reanimated';
 
 import { calculateMilesAway } from '../../utils/miles-away'
 
@@ -54,6 +55,9 @@ import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
 import { LikeDecisionModal } from '../LikesDecision/LikesDecisionModal'
 import ItsAMatch from '../ItsAMatch'
+import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
+import DiscoverHeader from '../../navigation/components/DiscoverHeader/DiscoverHeader'
+import { LikesYouHeader } from './component/LikesYouHeader'
 
 const LikesProfileScreen = ({
   route,
@@ -66,13 +70,19 @@ const LikesProfileScreen = ({
   const queryClient = useQueryClient()
   const { user: authUser } = useSelector((state: RootState) => state.auth)
   const [actionType, setActionType] = useState<'like' | 'dislike'>('dislike')
+  const [isScrollEnabled, setScrollEnabled] = useState<boolean>(true)
+  const [isLike, setIsLike] = useState<boolean>(false)
+  const [headerComponentHeight, setHeaderComponentHeight] = useState<number | null>(null)
+  const [shouldOpenHeartIconAnimation, setHeartIconAnimation] = useState<boolean>(false)
 
   const dispatch = useDispatch<AppDispatch>()
   const tabBarHeight = useBottomTabBarHeight()
-  const bottomIconHeight = tabBarHeight + 40
+  const bottomIconHeight = tabBarHeight + headerComponentHeight
   const firstValue = useRef<Animated.Value>(new Animated.Value(0)).current
   const secondValue = useRef<Animated.Value>(new Animated.Value(0)).current
   const thirdValue = useRef<Animated.Value>(new Animated.Value(0)).current
+  const discoverProfileRef = useRef()
+  const headerRef = useRef()
 
   const likeDecisionModalRef = useRef()
 
@@ -232,11 +242,12 @@ const LikesProfileScreen = ({
   }
 
   const onPressLikeHandler = () => {
-    setActionType('like')
-    setTimeout(() => {
+    // setActionType('like')
+    setIsLike(true)
+    // setTimeout(() => {
       setLikesDecisionVisible(false)
-    }, 500)
-    likeDecisionModalRef?.current?.onClose('like')
+    // }, 500)
+    // likeDecisionModalRef?.current?.onClose('like')
   }
 
   const handleAction = async (
@@ -245,7 +256,8 @@ const LikesProfileScreen = ({
     type?: LikeType
   ) => {
     if (!isLike) {
-      setActionType('dislike')
+      // setActionType('dislike')
+      setIsLike(false)
       mutateUpsertGrade({
         recipient_user_id: user.id,
         liked: isLike,
@@ -253,7 +265,8 @@ const LikesProfileScreen = ({
       })
       return
     }
-    setActionType('like')
+    // setActionType('like')
+    setIsLike(true)
     if (!id || !type) return
     if (type == 'image') {
       mutateUpsertGrade({
@@ -283,34 +296,39 @@ const LikesProfileScreen = ({
     type: 'image' | 'quote'
   } | null>(null)
 
-  // return isLikesDecisionVisible ? (
-  //   <LikesReceive
-  //     from="likes"
-  //     cancel={() => {
-  //       setLikesDecisionVisible(false)
-  //       setShowTab(true)
-  //     }}
-  //     friend={user}
-  //     type={selectedMedia?.type as 'image' | 'quote'}
-  //     id={selectedMedia?.id as string}
-  //     sendLike={onPressLikeHandler}
-  //     setShowTab={setShowTab}
-  //     mutateUpsertGrade={mutateUpsertGrade}
-  //     mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
-  //     reportReasonData={reportReasonData}
-  //   />
-  // ) :
+  const showActionSheet = async () => {
+    // if (!recommendedUser) {
+    //   return
+    // }
+    // actionSheet.current.show()
+  }
+  const onScroll = (e) => {
+    if (discoverProfileRef?.current) {
+      e.nativeEvent.contentOffset.y && discoverProfileRef?.current?.onScrollParent(e.nativeEvent.contentOffset.y)
+    }
+    // const scrollSensitivity = 4 / 3
+    // const offset = e.nativeEvent.contentOffset.y / scrollSensitivity
+    // const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
+    // setScrolled(scrolledPercent > 4 ? true : false)
+    // const scrollDown = prevOffset && offset > 0 && prevOffset < offset
+    // setPrevOffset(offset)
+    // setShowTab(!scrollDown)
+    // setScrollDown(!!scrollDown)
+  }
   return (
     <SafeAreaView>
-      <LikesProfileContainer>
-        <LikesProfileBackContainer>
-          <IconButton
-            icon="chevron-left"
-            size={28}
-            onPress={() => navigation.goBack()}
-          />
-        </LikesProfileBackContainer>
-        <ScrollView>
+      <View style={{alignItems:'center'}}>
+        <LikesYouHeader ref={headerRef} setHeaderComponentHeight={setHeaderComponentHeight} navigation={navigation} />
+        <Reanimated.ScrollView
+        style={{marginTop: headerComponentHeight}}
+        showsVerticalScrollIndicator={false}
+        scrollEventThrottle={20}
+        onScroll={onScroll}
+        scrollEnabled={isScrollEnabled}
+        keyboardDismissMode={'interactive'}
+        // ref={topRef}
+        
+        >
           {user && (
             <View>
               <Animated.View
@@ -356,7 +374,23 @@ const LikesProfileScreen = ({
                   onPressLike={(id: string, type: LikeType) =>
                     openLikesDecision(id, type)
                   }
+                  
+                  from='likes'
+                  id={selectedMedia?.id as string}
+                  type={selectedMedia?.type as 'image' | 'quote'}
+                  hideUserTitle={false}
+                  setLikesDecisionVisible={setLikesDecisionVisible}
+                  showActionSheet={showActionSheet}
+                  setShowTab={setShowTab}
+                  mutateUpsertGrade={mutateUpsertGrade}
+                  setScrollEnabled={setScrollEnabled}
                   hideLikeButton={true}
+                  ref={discoverProfileRef}
+                  sendLike={onPressLikeHandler}
+                  hideHeartIcon={true}
+                  headerHeight={headerComponentHeight}
+                  discoveryHeaderRef={headerRef}
+                  setHeartIconAnimation={setHeartIconAnimation}
                 />
               </Animated.View>
               <ProfileAnimation
@@ -366,9 +400,10 @@ const LikesProfileScreen = ({
               />
             </View>
           )}
-        </ScrollView>
-      </LikesProfileContainer>
-      <View style={[styles.dislikeContainer, { bottom: bottomIconHeight }]}>
+        </Reanimated.ScrollView>
+        
+      </View>
+      {!isLikesDecisionVisible && <Animated.View style={[styles.roundButtonContainer, styles.width100]}>
         {
           <>
             <RoundButton
@@ -388,31 +423,23 @@ const LikesProfileScreen = ({
               padding={14}
               onPress={() => {
                 user?.images?.length &&
-                  openLikesDecision(user.images[0].id, 'image')
+                    discoverProfileRef?.current?.onMessageIconPress()
+                headerRef?.current?.onOpen()    
+                // user?.images?.length &&
+                //   openLikesDecision(user.images[0].id, 'image')
               }}
             />
           </>
         }
-      </View>
-      <LikeDecisionModal
-        ref={likeDecisionModalRef}
-        isVisible={isLikesDecisionVisible}>
-        <LikesReceive
-          from="likes"
-          cancel={() => {
-            setLikesDecisionVisible(false)
-            setShowTab(true)
-          }}
-          friend={user}
-          type={selectedMedia?.type as 'image' | 'quote'}
-          id={selectedMedia?.id as string}
-          sendLike={onPressLikeHandler}
-          setShowTab={setShowTab}
-          mutateUpsertGrade={mutateUpsertGrade}
-          mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
-          reportReasonData={reportReasonData}
-        />
-      </LikeDecisionModal>
+      </Animated.View>}
+      {
+        shouldOpenHeartIconAnimation && (
+          <HeartIconAnimation isMatch={true} setItsAMatchVisibility={setItsAMatchVisibility} nextRecommendation={() => {
+            setCurrentRecommendationIndex(currentRecommendationIndex + 1)
+          }} setHeartIconAnimation={setHeartIconAnimation} />
+        )
+      }
+
       <ItsAMatch
         isVisible={isVisibleItsAMatch}
         navigation={navigation}

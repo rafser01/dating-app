@@ -33,11 +33,11 @@ const DiscoverHeader = forwardRef(({
     [iconProps, renderIcon]
   )
   const rootBlurViewOpacity = useSharedValue(0)
-    const containerAnimation = useAnimatedStyle(() => {
-      return {
-        opacity: rootBlurViewOpacity.value,
-      }
-    })
+  const containerAnimation = useAnimatedStyle(() => {
+    return {
+      opacity: rootBlurViewOpacity.value,
+    }
+  })
 
   useEffect(()=> {
     if(scrolled){
@@ -54,8 +54,6 @@ const DiscoverHeader = forwardRef(({
       rootBlurViewOpacity.value = withTiming(1, {duration: 100})
     }
   }))
-
-  const AnimatedBlurView = Animated.createAnimatedComponent(BlurView)
 
   return (
     <>

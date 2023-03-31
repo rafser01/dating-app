@@ -11,7 +11,7 @@ export interface DiscoverProfileProps {
   hideLikeButton: boolean
   headerHeight: number
   showActionSheet: () => void
-  discoveryHeaderRef: MutableRefObject<View>
+  discoveryHeaderRef?: MutableRefObject<View>
   setShowTab: (v: boolean) => void
   mutateUpsertGrade: (v: TUpsertGradeRequest) => void
   setLikesDecisionVisible: (v: boolean) => boolean

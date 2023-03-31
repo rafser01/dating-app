@@ -133,7 +133,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   const discoverProfileRef = useRef()
-  const likeDecisionModalRef = useRef()
+  // const likeDecisionModalRef = useRef()
   const queryClient = useQueryClient()
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
@@ -682,7 +682,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const onPressLikeHandler = () => {
     setLikesDecisionVisible(false)
-    likeDecisionModalRef?.current?.onClose('like')
+    // likeDecisionModalRef?.current?.onClose('like')
     setIsLike(true)
 
     
@@ -1089,7 +1089,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               },
             ],
           }}>
-          <Animated.View style={[styles.dislikeContainer, recommendedUser?.interested && styles.width100]}>
+          <Animated.View style={[styles.roundButtonContainer, recommendedUser?.interested && styles.width100]}>
             <RoundButton
               image={DislikeIcon}
               size={25}
@@ -1181,7 +1181,7 @@ export const styles = StyleSheet.create({
     marginTop: SCREEN_WIDTH * 0.2,
   },
   container: { flex: 1 },
-  dislikeContainer: {
+  roundButtonContainer: {
     bottom: 80,
     position: 'absolute',
     justifyContent: 'space-between',
