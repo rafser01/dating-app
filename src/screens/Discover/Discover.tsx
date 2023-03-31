@@ -291,6 +291,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         refetchUserRecommendations()
       }
       setCurrentRecommendationIndex(currentRecommendationIndex + 1)
+      if(isMatch){
+        setItsAMatchVisibility(true)
+      }
       Animated.sequence(animations).start(() => {
         firstValue.setValue(0)
         
@@ -450,7 +453,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           } else {
             if (response.matched_user) {
               dispatch(getConversationsThunk())
-
+              setItsAMatchVisibility(true)
               await queryClient.invalidateQueries(['Matches'])
             }
           }
@@ -475,6 +478,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
       onMutate: (data) => {
         dispatch(setLoader(true))
+        if(data?.liked && recommendedUser?.interested){
+          setIsMatch(true)
+        }
         if(!data?.super_like){
           advanceToNextRecommendation(
             data?.liked
@@ -821,7 +827,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       )}
       {
         shouldOpenHeartIconAnimation && (
-          <HeartIconAnimation nextRecommendation={() => {
+          <HeartIconAnimation isMatch={isMatch} setItsAMatchVisibility={setItsAMatchVisibility} nextRecommendation={() => {
             setCurrentRecommendationIndex(currentRecommendationIndex + 1)
           }} setHeartIconAnimation={setHeartIconAnimation} />
         )

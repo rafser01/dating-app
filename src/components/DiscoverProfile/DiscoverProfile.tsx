@@ -279,6 +279,16 @@ const DiscoverProfile = forwardRef(
 
       callback && callback()
     };
+    const runLikeAnimation = (type: 'like' | 'match' = 'like')=> {
+      if(type == 'match'){
+        setSendSuperLikeAnimation && setSendSuperLikeAnimation(true)
+      } else {
+        setHeartIconAnimation && setHeartIconAnimation(true)
+      }
+    }
+    const closeKeyboard = () => {
+      commentViewRef?.current?.keyboardClose()
+    }
     const onClose = (isSending = false, type  :  'like' | 'match' = 'like') => {
       if(!elementPosition || !elementZIndex){
         return
@@ -291,11 +301,7 @@ const DiscoverProfile = forwardRef(
       titleDisplay.value = withTiming(0, { duration })
       commonStyleScale.value = withTiming(1, {duration: DURATION_D}, ()=> {
         commonStyleScale.value = withDelay(DURATION_D, withTiming(0, {duration: DURATION_A}))
-        if(type == 'match'){
-          setSendSuperLikeAnimation && setSendSuperLikeAnimation(true)
-        } else {
-          setHeartIconAnimation && setHeartIconAnimation(true)
-        }
+        runOnJS(runLikeAnimation)(type)
         
       rootBlurViewOpacity.value = withTiming(0, { duration })
       titleZindex.value = withTiming(0, { duration })
@@ -306,13 +312,16 @@ const DiscoverProfile = forwardRef(
         commentDisplay.value = withTiming(0, { duration })
         elementZIndex.value = withTiming(0, { duration })
         runOnJS(reOpenStickyHeader)(1000)
-        // rootBlurViewOpacity.value = withTiming(0, { duration: 50 })
+
       })
-      setLikesDecisionVisible && setLikesDecisionVisible(false)
-      // discoveryHeaderRef?.current?.onClose()
-      setShowTab(true)
+      runOnJS(setLikesDecisionVisible)(false)
+      runOnJS(setShowTab)(true)
+      // setLikesDecisionVisible && setLikesDecisionVisible(false)
+
+      // setShowTab(true)
       commentTranslateY.value = withTiming(0, {duration: DURATION_D})
-        commentViewRef?.current?.keyboardClose()
+      
+      runOnJS(closeKeyboard)()
       })
       
       return
@@ -324,7 +333,6 @@ const DiscoverProfile = forwardRef(
       commentOpacity.value = withTiming(0, { duration: DURATION_B })
       // width.value = withTiming(100, {duration: DURATION_B})
       elementPosition.value = withTiming(0, { duration: DURATION_D }, () => {
-        
         commentDisplay.value = withTiming(0, { duration: DURATION_A })
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
           runOnJS(reOpenStickyHeader)(200)
