@@ -69,7 +69,7 @@ const DiscoverHeader = forwardRef(({
       {shouldRenderIcon && (
         <DiscoverHeaderIconContainer top={top}>
           {iconProps && <IconButton {...iconProps} />}
-          {renderIcon ? renderIcon : null}
+          {renderIcon && remove ? renderIcon : null}
         </DiscoverHeaderIconContainer>
       )}
       <Margin mt={SCREEN_HEIGHT * 0.055} />
