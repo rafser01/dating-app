@@ -1,3 +1,4 @@
+import { NativeModules, Platform } from "react-native";
 import { SCREEN_HEIGHT } from "./layout";
 
 export const DEFAULT_SELECTED_ELEMENT_APPEARANCE_TIME= 500
@@ -14,3 +15,9 @@ export const DURATION_B = 100
 export const DURATION_C = 200
 export const DURATION_D = 500
 
+export let contentScrollY = 0
+export const setContentScrollY = (v: number) => {
+    contentScrollY = v
+}
+
+export const STATUSBAR_HEIGHT = Platform.OS == 'ios' ? '10%' : NativeModules?.StatusBarManager?.HEIGHT

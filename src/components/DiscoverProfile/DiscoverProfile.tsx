@@ -34,7 +34,7 @@ import { useAnimationUtilities } from '../../hooks/use-animation-utilities/useAn
 import { BlurView } from '@react-native-community/blur'
 import { SelectedComponent } from '../../hooks/use-animation-utilities/TAnimationsUtilities'
 import { TitleBar } from '../../screens/LikesDecision/component/TitleBar'
-import { DURATION_A, DURATION_B, DURATION_C, DURATION_D, NAME_HEIGHT, SCROLL_VIEW_TOP, Z_INDEX_OF_COMMENT, Z_INDEX_OF_IMAGE, Z_INDEX_OF_TITLE } from '../../constants/animation'
+import { DURATION_A, DURATION_B, DURATION_C, DURATION_D, NAME_HEIGHT, SCROLL_VIEW_TOP, Z_INDEX_OF_COMMENT, Z_INDEX_OF_IMAGE, Z_INDEX_OF_TITLE, contentScrollY } from '../../constants/animation'
 import { Comment } from './component/Comment'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { DiscoverPreference, ReportIcon } from '../../screens/Discover/Discover.styled'
@@ -62,14 +62,17 @@ const DiscoverProfile = forwardRef(
       hideHeartIcon,
       setScrollEnabled,
       setSendSuperLikeAnimation,
-      setHeartIconAnimation
+      setHeartIconAnimation,
+      setAnimationStatus,
+      parenScrollViewRef,
+      isScrolling
     }: DiscoverProfileProps,
     ref
   ) => {
     const { user: authUser } = useSelector((state: RootState) => state.auth)
     const { selectedElement } = useSelector((state: RootState) => state.likes)
     
-    const [scrollY, setScollY] = useState<number>(0)
+    // const [scrollY, setScollY] = useState<number>(0)
     const [isMatch, setMatch] = useState<boolean>(false)
     const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
       ['UserQuotes', user.id],
@@ -119,7 +122,7 @@ const DiscoverProfile = forwardRef(
 
     useImperativeHandle(ref, () => ({
       onScrollParent(scrollY: number) {
-        scrollY && setScollY(scrollY)
+        // setScollY(scrollY)
       },
       onMessageIconPress(){
         setMatch(true)
@@ -237,7 +240,7 @@ const DiscoverProfile = forwardRef(
 
     const nameEngine = (isOpen: boolean, component: SelectedComponent,) => {
       if (isOpen) {
-        const marginTop = marginTopOfTitle(component, scrollY - nameViewHeight - SCROLL_VIEW_TOP)
+        const marginTop = marginTopOfTitle(component, contentScrollY - nameViewHeight - SCROLL_VIEW_TOP)
         titleZindex.value = withTiming(Z_INDEX_OF_TITLE, { duration: DURATION_C })
         titleMarginTop.value = marginTop
         titleDisplay.value = withTiming(1, { duration: DURATION_C })
@@ -245,11 +248,11 @@ const DiscoverProfile = forwardRef(
     }
     const commentEngine = (isOpen: boolean, component: SelectedComponent) => {
       if (isOpen) {
-        const marginTopForComment = marginTopOfComment(component, scrollY-SCROLL_VIEW_TOP)
-        commentMarginTop.value = withTiming(marginTopForComment, { duration: DURATION_B }, () => {})
-        commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, { duration: DURATION_C })
-        commentDisplay.value = withTiming(1, { duration: DURATION_C })
-        commentOpacity.value = withTiming(1, { duration: DURATION_C })
+          const marginTopForComment = marginTopOfComment(component, contentScrollY-SCROLL_VIEW_TOP)
+        commentMarginTop.value = withTiming(marginTopForComment, { duration: DURATION_C }, () => {})
+        commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, { duration: DURATION_D })
+        commentDisplay.value = withTiming(1, { duration: DURATION_D })
+        commentOpacity.value = withTiming(1, { duration: DURATION_D })
       }
     }
     // if scroll (header changed),
@@ -270,13 +273,14 @@ const DiscoverProfile = forwardRef(
       commentTranslateY.value = withTiming(0, {duration: 0}) // Reset comment position
       rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_B })
       nameEngine(true, component)
+      setTimeout(() => {
+        commentEngine(true, component)
+      }, DURATION_C);
       translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: hideUserTitle ? DURATION_D : DURATION_B+DURATION_C }, ()=> {
-        runOnJS(commentEngine)(true, component)
+        // runOnJS(commentEngine)(true, component)
       });
 
       zIndex.value = withTiming(1000, { duration: DURATION_B });
-      
-
       callback && callback()
     };
     const runLikeAnimation = (type: 'like' | 'match' = 'like')=> {
@@ -297,6 +301,7 @@ const DiscoverProfile = forwardRef(
       setMatch(false)
       setScrollEnabled && setScrollEnabled(true)
       if(isSending){
+        setAnimationStatus && setAnimationStatus(true)
       const duration = 0
       titleDisplay.value = withTiming(0, { duration })
       commonStyleScale.value = withTiming(1, {duration: DURATION_D}, ()=> {
@@ -312,7 +317,6 @@ const DiscoverProfile = forwardRef(
         commentDisplay.value = withTiming(0, { duration })
         elementZIndex.value = withTiming(0, { duration })
         runOnJS(reOpenStickyHeader)(1000)
-
       })
       runOnJS(setLikesDecisionVisible)(false)
       runOnJS(setShowTab)(true)
@@ -484,6 +488,10 @@ const DiscoverProfile = forwardRef(
       )
     }
 
+    const onPressOnScrolling= () => {
+      parenScrollViewRef?.current?.scrollTo({ y: contentScrollY, animated: true })
+    }
+
 
     const showHideHeartIcon = hideHeartIcon || isElementSelected
     return (
@@ -513,6 +521,10 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
+                      if(isScrolling){
+                        onPressOnScrolling()
+                        return
+                      }
                       getSelectedComponentMeasurement(pic1ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent,
                         {
                           translateY: animateView1ImagePosition, zIndex: zIndexOfImage1,
@@ -548,6 +560,10 @@ const DiscoverProfile = forwardRef(
                       hide={hideLikeButton}
                       userId={user.id}
                       onPressed={() => {
+                        if(isScrolling){
+                          onPressOnScrolling()
+                          return
+                        }
                         getSelectedComponentMeasurement(pic2ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent, 
                           { translateY: animateView2ImagePosition, zIndex: zIndexOfImage2 }, () => {
                           zIndexOfImage2.value = withTiming(Z_INDEX_OF_IMAGE, { duration: DURATION_D })
@@ -596,6 +612,10 @@ const DiscoverProfile = forwardRef(
                   hide={hideLikeButton}
                   userId={user.id}
                   onPressed={() => {
+                    if(isScrolling){
+                      onPressOnScrolling()
+                      return
+                    }
                     getSelectedComponentMeasurement(quote1ViewRef, 'quote').then(v => animateToCenter(v as SelectedComponent,
                       {
                         translateY: prompt1Position, zIndex: zIndexOfPrompt1,
@@ -624,6 +644,10 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
+                      if(isScrolling){
+                        onPressOnScrolling()
+                        return
+                      }
                       getSelectedComponentMeasurement(pic3ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent,
                         {
                           translateY: animateView3ImagePosition, zIndex: zIndexOfImage3,
@@ -652,6 +676,10 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
+                      if(isScrolling){
+                        onPressOnScrolling()
+                        return
+                      }
                       getSelectedComponentMeasurement(pic4ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent,
                         {
                           translateY: animateView4ImagePosition, zIndex: zIndexOfImage4,
@@ -683,6 +711,10 @@ const DiscoverProfile = forwardRef(
                   hide={hideLikeButton}
                   userId={user.id}
                   onPressed={() => {
+                    if(isScrolling){
+                      onPressOnScrolling()
+                      return
+                    }
                     getSelectedComponentMeasurement(quote2ViewRef, 'quote').then(v => animateToCenter(v as SelectedComponent,
                       {
                         translateY: prompt2Position, zIndex: zIndexOfPrompt2,
@@ -711,6 +743,10 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
+                      if(isScrolling){
+                        onPressOnScrolling()
+                        return
+                      }
                       getSelectedComponentMeasurement(pic5ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent,
                         {
                           translateY: animateView5ImagePosition, zIndex: zIndexOfImage5,
@@ -744,6 +780,10 @@ const DiscoverProfile = forwardRef(
                   userId={user.id}
                   
                   onPressed={() => {
+                    if(isScrolling){
+                      onPressOnScrolling()
+                      return
+                    }
                     getSelectedComponentMeasurement(quote3ViewRef, 'quote').then(v => animateToCenter(v as SelectedComponent,
                       {
                         translateY: prompt3Position, zIndex: zIndexOfPrompt3,
@@ -772,6 +812,10 @@ const DiscoverProfile = forwardRef(
                     userId={user.id}
                     
                     onPressed={() => {
+                      if(isScrolling){
+                        onPressOnScrolling()
+                        return
+                      }
                       getSelectedComponentMeasurement(pic6ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent,
                         {
                           translateY: animateView6ImagePosition, zIndex: zIndexOfImage6,

@@ -1,8 +1,6 @@
 import React, { useRef, useState } from 'react'
-import { Alert, Animated, View } from 'react-native'
-import { ScrollView } from 'react-native-gesture-handler'
-import { IconButton } from 'react-native-paper'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { Alert, Animated, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
+
 import { useMutation, useQueryClient, useQuery } from 'react-query'
 
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
@@ -58,6 +56,10 @@ import ItsAMatch from '../ItsAMatch'
 import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
 import DiscoverHeader from '../../navigation/components/DiscoverHeader/DiscoverHeader'
 import { LikesYouHeader } from './component/LikesYouHeader'
+import { SCREEN_HEIGHT } from '../../constants'
+import { STATUSBAR_HEIGHT, contentScrollY, setContentScrollY } from '../../constants/animation'
+
+let prevOffset = 0
 
 const LikesProfileScreen = ({
   route,
@@ -74,6 +76,8 @@ const LikesProfileScreen = ({
   const [isLike, setIsLike] = useState<boolean>(false)
   const [headerComponentHeight, setHeaderComponentHeight] = useState<number | null>(null)
   const [shouldOpenHeartIconAnimation, setHeartIconAnimation] = useState<boolean>(false)
+  const [isScrolling, setScrolling] = useState<boolean>(false)
+  const [scrolled, setScrolled] = useState<boolean>(false)
 
   const dispatch = useDispatch<AppDispatch>()
   const tabBarHeight = useBottomTabBarHeight()
@@ -302,35 +306,41 @@ const LikesProfileScreen = ({
     // }
     // actionSheet.current.show()
   }
-  const onScroll = (e) => {
-    if (discoverProfileRef?.current) {
-      e.nativeEvent.contentOffset.y && discoverProfileRef?.current?.onScrollParent(e.nativeEvent.contentOffset.y)
+  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    setContentScrollY(e.nativeEvent.contentOffset.y)
+    const scrollSensitivity = 4 / 3
+    const offset = e.nativeEvent.contentOffset.y / scrollSensitivity
+    const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
+    
+    if(scrolledPercent > 4 && !scrolled){
+      setScrolled(true)
+    } else if(scrolledPercent < 4 && scrolled){
+      setScrolled(false)
     }
-    // const scrollSensitivity = 4 / 3
-    // const offset = e.nativeEvent.contentOffset.y / scrollSensitivity
-    // const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
-    // setScrolled(scrolledPercent > 4 ? true : false)
-    // const scrollDown = prevOffset && offset > 0 && prevOffset < offset
-    // setPrevOffset(offset)
-    // setShowTab(!scrollDown)
-    // setScrollDown(!!scrollDown)
+    const scrollDown = prevOffset && offset > 0 && prevOffset < offset
+    
+    prevOffset = offset
+    setShowTab(!scrollDown)
+    
   }
+  const scrollViewRef = useRef()
   return (
-    <SafeAreaView>
-      <View style={{alignItems:'center'}}>
-        <LikesYouHeader ref={headerRef} setHeaderComponentHeight={setHeaderComponentHeight} navigation={navigation} />
+    <>
+      <View>
+        <LikesYouHeader scrolled={scrolled} ref={headerRef} setHeaderComponentHeight={setHeaderComponentHeight} navigation={navigation} />
         <Reanimated.ScrollView
-        style={{marginTop: headerComponentHeight}}
+        style={{marginTop: STATUSBAR_HEIGHT}}
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={20}
         onScroll={onScroll}
         scrollEnabled={isScrollEnabled}
         keyboardDismissMode={'interactive'}
-        // ref={topRef}
-        
+        ref={scrollViewRef}
+        onMomentumScrollEnd={() => setScrolling(false)}
+        onMomentumScrollBegin={() => setScrolling(true)}
         >
           {user && (
-            <View>
+            <View style={styles.marginHorizontal20}>
               <Animated.View
                 style={[
                   {
@@ -352,7 +362,7 @@ const LikesProfileScreen = ({
                         }),
                       },
                     ],
-                  },
+                  }
                 ]}>
                 {user.liked_image_id && (
                   <CommentedPicture
@@ -370,11 +380,10 @@ const LikesProfileScreen = ({
                   />
                 )}
                 <DiscoverProfile
-                  user={user}
+                  user={{...user, interested: true}}
                   onPressLike={(id: string, type: LikeType) =>
                     openLikesDecision(id, type)
                   }
-                  
                   from='likes'
                   id={selectedMedia?.id as string}
                   type={selectedMedia?.type as 'image' | 'quote'}
@@ -391,13 +400,16 @@ const LikesProfileScreen = ({
                   headerHeight={headerComponentHeight}
                   discoveryHeaderRef={headerRef}
                   setHeartIconAnimation={setHeartIconAnimation}
+                  parenScrollViewRef={scrollViewRef}
                 />
               </Animated.View>
-              <ProfileAnimation
-                type={actionType}
+              { 
+                !isLike && <ProfileAnimation
+                type={'dislike'}
                 secondValue={secondValue}
                 thirdValue={thirdValue}
               />
+              }
             </View>
           )}
         </Reanimated.ScrollView>
@@ -422,6 +434,10 @@ const LikesProfileScreen = ({
               shadowBackground
               padding={14}
               onPress={() => {
+                if(isScrolling){
+                  scrollViewRef.current?.scrollTo({ y: contentScrollY, animated: true })
+                  return
+                }
                 user?.images?.length &&
                     discoverProfileRef?.current?.onMessageIconPress()
                 headerRef?.current?.onOpen()    
@@ -449,7 +465,7 @@ const LikesProfileScreen = ({
         }}
         from="like"
       />
-    </SafeAreaView>
+    </>
   )
 }
 

@@ -24,5 +24,8 @@ export interface DiscoverProfileProps {
   setScrollEnabled?: (v: boolean) => void
   setSendSuperLikeAnimation: (v: boolean) => void,
   setHeartIconAnimation: (v: boolean) => void
+  setAnimationStatus: (v: boolean) => void
+  parenScrollViewRef: any
+  isScrolling: boolean
 }
 export type LikeType = 'image' | 'quote'

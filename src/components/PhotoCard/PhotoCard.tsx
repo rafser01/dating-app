@@ -54,7 +54,5 @@ const styles = StyleSheet.create({
   photoCardContainer: {
     marginTop: 8,
     marginBottom: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 })
