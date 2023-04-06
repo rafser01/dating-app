@@ -5,6 +5,7 @@ import { ampli } from '../../../ampli'
 import { translate } from '../../../i18n'
 import { Action } from '../../../screens/LikesDecision/component/Action'
 import { TextBox } from '../../../screens/LikesDecision/component/TextBox'
+import { TUpsertGradeRequest } from '../../../fetchers/grades.types'
 
 export const Comment = forwardRef(({remainingSuperLikes, sendLike,mutateUpsertGrade, friend, id, 
   from, close, type, isMatch = {}, hasSuperLikeFunc}, ref) => {
@@ -68,23 +69,25 @@ export const Comment = forwardRef(({remainingSuperLikes, sendLike,mutateUpsertGr
           sendLike={() => {
             sendLike()
             ampli.clickSendLike()
-            if (type == 'image') {
-              mutateUpsertGrade({
-                recipient_user_id: friend.id,
-                liked: true,
-                image_id: id,
-                source: from,
-                comment: inputText,
-              })
-            } else {
-              mutateUpsertGrade({
-                recipient_user_id: friend.id,
-                liked: true,
-                quote_id: id,
-                source: from,
-                comment: inputText,
-              })
+            const payload: TUpsertGradeRequest = {
+              recipient_user_id: friend.id,
+              liked: true,
+              source: from,
             }
+            if(type == 'image'){
+              payload.image_id = id
+            } else {
+              payload.quote_id = id
+            }
+            if(inputText?.length){
+              if(isMatch){
+                payload.message = inputText
+              } else {
+                payload.comment = inputText
+              }
+            }
+            
+            mutateUpsertGrade(payload)
           }}
         />
       </Animated.View>

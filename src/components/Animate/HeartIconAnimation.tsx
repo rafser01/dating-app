@@ -13,9 +13,9 @@ type Props = {
 export const HeartIconAnimation: React.FC<Props> = ({setHeartIconAnimation, isMatch, setItsAMatchVisibility }) => {
 
     useEffect(()=> {
-        imageScale.value = withDelay(DURATION_D, withTiming(1, {duration: DURATION_D*2.5}, ()=> {
+        imageScale.value = withTiming(1, {duration: DURATION_D*2.5}, ()=> {
             runOnJS(callBack)()
-        }))
+        })
     }, [])
 
     const callBack = () => {

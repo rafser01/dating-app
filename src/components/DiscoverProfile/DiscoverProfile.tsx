@@ -193,7 +193,7 @@ const DiscoverProfile = forwardRef(
     }
     )
     const commentDisplay = useSharedValue(0)
-    const commentOpacity = useSharedValue(1)
+    const commentOpacity = useSharedValue(0)
     const commentMarginTop = useSharedValue(0)
     const commentZindex = useSharedValue(0)
     const commentTranslateY = useSharedValue(0)
@@ -250,8 +250,8 @@ const DiscoverProfile = forwardRef(
       if (isOpen) {
           const marginTopForComment = marginTopOfComment(component, contentScrollY-SCROLL_VIEW_TOP)
         commentMarginTop.value = withTiming(marginTopForComment, { duration: DURATION_C }, () => {})
-        commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, { duration: DURATION_D })
-        commentDisplay.value = withTiming(1, { duration: DURATION_D })
+        // commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, { duration: DURATION_D })
+        // commentDisplay.value = withTiming(1, { duration: DURATION_D })
         commentOpacity.value = withTiming(1, { duration: DURATION_D })
       }
     }
@@ -263,6 +263,8 @@ const DiscoverProfile = forwardRef(
       if (!translateY || !zIndex) {
         return
       }
+      commentDisplay.value = withTiming(1, { duration: DURATION_B })
+      commentZindex.value = withDelay(DURATION_D, withTiming(Z_INDEX_OF_COMMENT, { duration: DURATION_D }))
       setElementSelection(true)
       setElementPosition(translateY)
       setElementZIndex(zIndex)
@@ -273,11 +275,12 @@ const DiscoverProfile = forwardRef(
       commentTranslateY.value = withTiming(0, {duration: 0}) // Reset comment position
       rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_B })
       nameEngine(true, component)
-      setTimeout(() => {
+      // setTimeout(() => {
         commentEngine(true, component)
-      }, DURATION_C);
-      translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: hideUserTitle ? DURATION_D : DURATION_B+DURATION_C }, ()=> {
+      // }, DURATION_C);
+      translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: DURATION_D }, ()=> {
         // runOnJS(commentEngine)(true, component)
+        
       });
 
       zIndex.value = withTiming(1000, { duration: DURATION_B });
@@ -330,10 +333,11 @@ const DiscoverProfile = forwardRef(
       
       return
       }
+      commentZindex.value = withTiming(-10, { duration: 0 })
       titleDisplay.value = withTiming(0, { duration: DURATION_C })
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
       titleZindex.value = withTiming(0, { duration: DURATION_D })
-      commentZindex.value = withTiming(0, { duration: DURATION_D })
+      // commentZindex.value = withTiming(0, { duration: DURATION_D })
       commentOpacity.value = withTiming(0, { duration: DURATION_D })
       // width.value = withTiming(100, {duration: DURATION_B})
       elementPosition.value = withTiming(0, { duration: DURATION_D }, () => {
@@ -833,6 +837,7 @@ const DiscoverProfile = forwardRef(
         )}
         <AnimatedBlurView ref={commentAnimateViewRef} blurAmount={0} blurType='light' style={commentStyle} blurType='light' >
           <Comment hasSuperLikeFunc={!user?.interested} ref={commentViewRef} close={onClose} friend={user} from={from} id={id} mutateUpsertGrade={(v) => {
+            console.log('---v ', v)
             mutateUpsertGrade(v)
             onClose(true)
           }} remainingSuperLikes={remainingSuperLikes} isMatch={isMatch}

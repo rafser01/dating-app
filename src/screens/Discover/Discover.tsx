@@ -122,7 +122,7 @@ import { DynamicView } from './components/DynamicView'
 import { Text } from '../../components'
 import { GatherAnimationLogo } from '../Splash/GatherAnimationLogo'
 import { MainContainer } from '../Splash/Splash.styled'
-import { contentScrollY, DURATION_A, DURATION_B, DURATION_C, DURATION_D, SCROLL_VIEW_TOP, setContentScrollY } from '../../constants/animation'
+import { contentScrollY, DURATION_A, DURATION_B, DURATION_C, DURATION_D, SCROLL_VIEW_TOP, SCROLL_VIEW_TOP_DISCOVER, setContentScrollY } from '../../constants/animation'
 import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
 let prevOffset = 0
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -420,7 +420,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   ) => {
     await animateNextRecommendation(type)
   }
-
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
@@ -895,7 +894,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       )}
 
       <Reanimated.ScrollView
-        style={{ marginTop: SCROLL_VIEW_TOP }}
+        style={{ marginTop: SCROLL_VIEW_TOP_DISCOVER }}
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={20}
         onScroll={onScroll}
