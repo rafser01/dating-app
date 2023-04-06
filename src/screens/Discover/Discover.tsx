@@ -223,7 +223,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }
     }
   }, [conversations?.data?.length])
-
   useEffect(() => {
     if (!remainingLikesData) {
       return
@@ -367,6 +366,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     recommendations?.length > 0
       ? recommendations[currentRecommendationIndex]
       : null
+  useEffect(() => {
+    if(!recommendedUser){
+      setContentScrollY(0)
+      topRef.current?.scrollTo({ y: 0, animated: true })
+    }
+  }, [recommendedUser])
 
   /**
    * Sends analytics to Amplitude and FB
@@ -832,7 +837,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }
       <HowToReachSurveyModal
         setIsThankYou={setIsThankYou}
-        setSurveyVisible={setSurveyVisible}
+        setSurveyVisible={(v) => {
+          setSurveyVisible(v)
+          setScrollEnabled(true)
+        }}
         isVisible={isSurveyVisible}
         isThankYou={isThankYou}
       />
@@ -1202,6 +1210,6 @@ export const styles = StyleSheet.create({
   },
   width100: { width: '100%' },
   reportIcon: { alignSelf: 'center', paddingRight: 15 },
-  upgradeModal: { marginTop: SCREEN_HEIGHT * .05 },
+  upgradeModal: { marginTop: SCREEN_HEIGHT * .05, position:'absolute', zIndex: 9999 },
   marginHorizontal20: {marginHorizontal: 20}
 })
