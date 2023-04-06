@@ -41,7 +41,7 @@ const DiscoverHeader = forwardRef(({
 
   useEffect(()=> {
     if(scrolled){
-      rootBlurViewOpacity.value = withTiming(1, {duration: 100})
+      rootBlurViewOpacity.value = withTiming(1, {duration: 200})
     }
   }, [scrolled])
   

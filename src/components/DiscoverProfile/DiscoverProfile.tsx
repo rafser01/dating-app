@@ -40,6 +40,14 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { DiscoverPreference, ReportIcon } from '../../screens/Discover/Discover.styled'
 import DotIcon from '../../assets/icons/elipses.png'
 
+let isElementSelected = false
+const setElementSelection = (v: boolean) => {
+  isElementSelected = v
+}
+
+let component = null
+const setComponent = (v: any) => component = v
+
 const DiscoverProfile = forwardRef(
   (
     {
@@ -86,7 +94,7 @@ const DiscoverProfile = forwardRef(
     const [nameViewHeight, setNameViewHeight] = useState<number>(0)
     const [elementPosition, setElementPosition] = useState<any>(null)
     const [elementZIndex, setElementZIndex] = useState<any>(null)
-    const [isElementSelected, setElementSelection] = useState<boolean>(false);
+    // const [isElementSelected, setElementSelection] = useState<boolean>(false);
 
     const pic1ViewRef = useRef(),
       pic2ViewRef = useRef(),
@@ -248,11 +256,17 @@ const DiscoverProfile = forwardRef(
     }
     const commentEngine = (isOpen: boolean, component: SelectedComponent) => {
       if (isOpen) {
+        
+        
           const marginTopForComment = marginTopOfComment(component, contentScrollY-SCROLL_VIEW_TOP)
         commentMarginTop.value = withTiming(marginTopForComment, { duration: DURATION_C }, () => {})
         commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, { duration: DURATION_D })
         commentDisplay.value = withTiming(1, { duration: DURATION_D })
         commentOpacity.value = withTiming(1, { duration: DURATION_D })
+        console.log('component',component, marginTopForComment)
+        console.log(commentZindex)
+        console.log(commentDisplay)
+
       }
     }
     // if scroll (header changed),
@@ -263,6 +277,16 @@ const DiscoverProfile = forwardRef(
       if (!translateY || !zIndex) {
         return
       }
+      setComponent(component)
+      // commentTranslateY.value = withTiming(0, {duration: 0}) // Reset comment position
+      // rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_B })
+      // nameEngine(true, component)
+      // setTimeout(() => {
+      //   commentEngine(true, component)
+      // }, DURATION_B);
+      // translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: hideUserTitle ? DURATION_D : DURATION_D*1.5 }, ()=> {
+      //   // runOnJS(commentEngine)(true, component)
+      // });
       setElementSelection(true)
       setElementPosition(translateY)
       setElementZIndex(zIndex)
@@ -270,19 +294,27 @@ const DiscoverProfile = forwardRef(
       setScrollEnabled && setScrollEnabled(false)
       // width.value = withTiming(98, {duration: DURATION_B})
       discoveryHeaderRef?.current?.onOpen()
-      commentTranslateY.value = withTiming(0, {duration: 0}) // Reset comment position
-      rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_B })
-      nameEngine(true, component)
-      setTimeout(() => {
-        commentEngine(true, component)
-      }, DURATION_C);
-      translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: hideUserTitle ? DURATION_D : DURATION_B+DURATION_C }, ()=> {
-        // runOnJS(commentEngine)(true, component)
-      });
 
       zIndex.value = withTiming(1000, { duration: DURATION_B });
       callback && callback()
     };
+
+    useEffect(() => {
+      
+      if(elementPosition && elementZIndex && isElementSelected && component){
+        // commentTranslateY.value = withTiming(0, {duration: 0})
+        rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_D })
+        nameEngine(true, component)
+        commentEngine(true, component)
+      // setTimeout(() => {
+      //   commentEngine(true, component)
+      // }, DURATION_B);
+        elementPosition.value = withTiming(calculate(component)?.animateTo(component), { duration: DURATION_D }, ()=> {
+          // runOnJS(commentEngine)(true, component)
+        });
+        
+      }
+    }, [elementPosition, elementZIndex])
     const runLikeAnimation = (type: 'like' | 'match' = 'like')=> {
       if(type == 'match'){
         setSendSuperLikeAnimation && setSendSuperLikeAnimation(true)
@@ -297,17 +329,13 @@ const DiscoverProfile = forwardRef(
       if(!elementPosition || !elementZIndex){
         return
       }
-      setElementSelection(false)
-      setMatch(false)
-      setScrollEnabled && setScrollEnabled(true)
-      if(isSending){
-        setAnimationStatus && setAnimationStatus(true)
+      
+      if(isSending){        
       const duration = 0
       titleDisplay.value = withTiming(0, { duration })
-      commonStyleScale.value = withTiming(1, {duration: DURATION_D}, ()=> {
+      commonStyleScale.value = withDelay(DURATION_C, withTiming(1, {duration: DURATION_D*2}, ()=> {
         commonStyleScale.value = withDelay(DURATION_D, withTiming(0, {duration: DURATION_A}))
         runOnJS(runLikeAnimation)(type)
-        
       rootBlurViewOpacity.value = withTiming(0, { duration })
       titleZindex.value = withTiming(0, { duration })
       commentZindex.value = withTiming(0, { duration })
@@ -326,8 +354,14 @@ const DiscoverProfile = forwardRef(
       commentTranslateY.value = withTiming(0, {duration: DURATION_D})
       
       runOnJS(closeKeyboard)()
-      })
-      
+      }))
+      setElementSelection(false)
+      setMatch(false)
+      setScrollEnabled && setScrollEnabled(true)
+      setAnimationStatus && setAnimationStatus(true)
+      setComponent(null)
+      setElementPosition(null)
+      setElementZIndex(null)
       return
       }
       titleDisplay.value = withTiming(0, { duration: DURATION_C })
@@ -346,6 +380,12 @@ const DiscoverProfile = forwardRef(
       setLikesDecisionVisible && setLikesDecisionVisible(false)
       // discoveryHeaderRef?.current?.onClose()
       setShowTab(true)
+      setElementSelection(false)
+      setMatch(false)
+      setScrollEnabled && setScrollEnabled(true)
+      setComponent(null)
+      setElementPosition(null)
+      setElementZIndex(null)
     }
     const reOpenStickyHeader = (duration: number) => {
       setTimeout(() => {
@@ -833,8 +873,9 @@ const DiscoverProfile = forwardRef(
         )}
         <AnimatedBlurView ref={commentAnimateViewRef} blurAmount={0} blurType='light' style={commentStyle} blurType='light' >
           <Comment hasSuperLikeFunc={!user?.interested} ref={commentViewRef} close={onClose} friend={user} from={from} id={id} mutateUpsertGrade={(v) => {
-            mutateUpsertGrade(v)
             onClose(true)
+            mutateUpsertGrade(v)
+            
           }} remainingSuperLikes={remainingSuperLikes} isMatch={isMatch}
             sendLike={sendLike} type={type} setSendSuperLikeAnimation={setSendSuperLikeAnimation} />
         </AnimatedBlurView>
