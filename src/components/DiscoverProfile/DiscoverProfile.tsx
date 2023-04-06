@@ -304,7 +304,7 @@ const DiscoverProfile = forwardRef(
         setAnimationStatus && setAnimationStatus(true)
       const duration = 0
       titleDisplay.value = withTiming(0, { duration })
-      commonStyleScale.value = withTiming(1, {duration: DURATION_D}, ()=> {
+      commonStyleScale.value = withDelay(DURATION_C, withTiming(1, {duration: DURATION_D}, ()=> {
         commonStyleScale.value = withDelay(DURATION_D, withTiming(0, {duration: DURATION_A}))
         runOnJS(runLikeAnimation)(type)
         
@@ -326,15 +326,15 @@ const DiscoverProfile = forwardRef(
       commentTranslateY.value = withTiming(0, {duration: DURATION_D})
       
       runOnJS(closeKeyboard)()
-      })
+      }))
       
       return
       }
       titleDisplay.value = withTiming(0, { duration: DURATION_C })
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
-      titleZindex.value = withTiming(0, { duration: DURATION_C })
-      commentZindex.value = withTiming(0, { duration: DURATION_B })
-      commentOpacity.value = withTiming(0, { duration: DURATION_B })
+      titleZindex.value = withTiming(0, { duration: DURATION_D })
+      commentZindex.value = withTiming(0, { duration: DURATION_D })
+      commentOpacity.value = withTiming(0, { duration: DURATION_D })
       // width.value = withTiming(100, {duration: DURATION_B})
       elementPosition.value = withTiming(0, { duration: DURATION_D }, () => {
         commentDisplay.value = withTiming(0, { duration: DURATION_A })

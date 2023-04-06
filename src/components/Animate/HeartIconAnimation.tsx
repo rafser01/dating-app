@@ -1,7 +1,7 @@
 import React, { useEffect }  from 'react'
-import Animated, {interpolate, interpolateColor, runOnJS, useAnimatedStyle, useSharedValue, withTiming} from 'react-native-reanimated'
+import Animated, {interpolate, interpolateColor, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withTiming} from 'react-native-reanimated'
 import HeartIcon from '../../assets/icons/heart_primary.png'
-import { DURATION_D } from '../../constants/animation'
+import { DURATION_C, DURATION_D } from '../../constants/animation'
 import { StyleSheet } from 'react-native'
 
 type Props = {
@@ -13,9 +13,9 @@ type Props = {
 export const HeartIconAnimation: React.FC<Props> = ({setHeartIconAnimation, isMatch, setItsAMatchVisibility }) => {
 
     useEffect(()=> {
-        imageScale.value = withTiming(1, {duration: DURATION_D*2.5}, ()=> {
+        imageScale.value = withDelay(DURATION_D, withTiming(1, {duration: DURATION_D*2.5}, ()=> {
             runOnJS(callBack)()
-        })
+        }))
     }, [])
 
     const callBack = () => {
