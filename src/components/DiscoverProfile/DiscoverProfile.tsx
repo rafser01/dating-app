@@ -494,23 +494,34 @@ const DiscoverProfile = forwardRef(
     const onPressOnScrolling= () => {
       parenScrollViewRef?.current?.scrollTo({ y: contentScrollY, animated: true })
     }
+    useEffect(()=> {
+      if(!hideUserTitle){
+        titleViewGroupOpacity.value = withTiming( 1, {duration: DURATION_D})
+      } else {
+        titleViewGroupOpacity.value = withTiming( 0, {duration: DURATION_D})
+      }
+    }, [hideUserTitle])
 
+    const titleViewGroupOpacity = useSharedValue(1)
+    const titleViewGroup = useAnimatedStyle(() => ({
+      opacity: titleViewGroupOpacity.value
+    }))
 
     const showHideHeartIcon = hideHeartIcon || isElementSelected
     return (
       <>
         <AnimatedBlurView reducedTransparencyFallbackColor={'black'}  blurType='thickMaterialLight' blurAmount={20} style={[StyleSheet.absoluteFill, { marginLeft: -20, marginRight: -20 }, rootBlurViewStyle]} />
-        {!hideUserTitle && user && (
-          <View onLayout={(event) => {
+        {user && (
+          <Animated.View onLayout={(event) => {
             if (event?.nativeEvent?.layout?.height) {
               setNameViewHeight(event?.nativeEvent?.layout?.height)
             }
-          }} style={styles.nameTouchable}>
+          }} style={[styles.nameTouchable, titleViewGroup]}>
             <Text style={styles.name}>{user.first_name}</Text>
             <TouchableOpacity  hitSlop={{left: 5, right: 5, top: 5, bottom: 5}} onPress={() => alert('-')}>
                 <ReportIcon source={DotIcon} />
               </TouchableOpacity>
-          </View>
+          </Animated.View >
         )}
         {renderTitleAnimation()}
         {/* pic 1 */}
