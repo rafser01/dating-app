@@ -26,18 +26,17 @@ import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
 import {
   updateFriendQuotes,
-  updateMeasurement,
   updateSelectedElement,
 } from '../../store/likes'
-import Animated, { Extrapolation, interpolate, interpolateColor, interpolateSharableColor, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
+import Animated, {  interpolate, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 import { useAnimationUtilities } from '../../hooks/use-animation-utilities/useAnimationUtilities'
 import { BlurView } from '@react-native-community/blur'
 import { SelectedComponent } from '../../hooks/use-animation-utilities/TAnimationsUtilities'
 import { TitleBar } from '../../screens/LikesDecision/component/TitleBar'
-import { DURATION_A, DURATION_B, DURATION_C, DURATION_D, NAME_HEIGHT, SCROLL_VIEW_TOP, Z_INDEX_OF_COMMENT, Z_INDEX_OF_IMAGE, Z_INDEX_OF_TITLE, contentScrollY } from '../../constants/animation'
+import {  DURATION_A, DURATION_B, DURATION_C, DURATION_D, SCROLL_VIEW_TOP, Z_INDEX_ANIMATED_ELEMENT, Z_INDEX_OF_COMMENT, Z_INDEX_OF_IMAGE, Z_INDEX_OF_TITLE, contentScrollY } from '../../constants/animation'
 import { Comment } from './component/Comment'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
-import { DiscoverPreference, ReportIcon } from '../../screens/Discover/Discover.styled'
+import {  SCREEN_WIDTH } from '../../constants'
+import {  ReportIcon } from '../../screens/Discover/Discover.styled'
 import DotIcon from '../../assets/icons/elipses.png'
 
 const DiscoverProfile = forwardRef(
@@ -283,7 +282,7 @@ const DiscoverProfile = forwardRef(
         
       });
 
-      zIndex.value = withTiming(1000, { duration: DURATION_B });
+      zIndex.value = withTiming(Z_INDEX_ANIMATED_ELEMENT, { duration: DURATION_B });
       callback && callback()
     };
     const runLikeAnimation = (type: 'like' | 'match' = 'like')=> {
@@ -333,7 +332,7 @@ const DiscoverProfile = forwardRef(
       
       return
       }
-      commentZindex.value = withTiming(-10, { duration: 0 })
+      commentZindex.value = withTiming(0, { duration: 0 })
       titleDisplay.value = withTiming(0, { duration: DURATION_C })
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
       titleZindex.value = withTiming(0, { duration: DURATION_D })
@@ -837,7 +836,6 @@ const DiscoverProfile = forwardRef(
         )}
         <AnimatedBlurView ref={commentAnimateViewRef} blurAmount={0} blurType='light' style={commentStyle} blurType='light' >
           <Comment hasSuperLikeFunc={!user?.interested} ref={commentViewRef} close={onClose} friend={user} from={from} id={id} mutateUpsertGrade={(v) => {
-            console.log('---v ', v)
             mutateUpsertGrade(v)
             onClose(true)
           }} remainingSuperLikes={remainingSuperLikes} isMatch={isMatch}

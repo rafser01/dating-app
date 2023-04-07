@@ -1,7 +1,7 @@
 import React, { forwardRef, useEffect, useImperativeHandle } from 'react';
 import { IconButton } from 'react-native-paper';
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
-import { DURATION_B, DURATION_C, Z_INDEX_OF_COMMENT } from '../../../constants/animation';
+import { DURATION_B, DURATION_C, Z_INDEX_HEADER } from '../../../constants/animation';
 import { StyleSheet, NativeModules, Platform } from 'react-native';
 import { palette } from '../../../theme';
 
@@ -18,7 +18,7 @@ export const LikesYouHeader = forwardRef(({navigation, setHeaderComponentHeight,
     const zIndex = useSharedValue(0)
     const container = useAnimatedStyle(()=> ({
         opacity: opacity.value,
-        zIndex: interpolate(zIndex.value, [0, 1], [0, Z_INDEX_OF_COMMENT])
+        zIndex: interpolate(zIndex.value, [0, 1], [0, Z_INDEX_HEADER])
     }))
     useEffect(()=> {
         if(scrolled){
