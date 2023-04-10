@@ -180,8 +180,8 @@ const DiscoverProfile = forwardRef(
     const titleZindex = useSharedValue(0)
     const titleStyle = useAnimatedStyle(() => {
       return {
-        display: titleDisplay.value < .1 ? 'none' : 'flex',
-        opacity: 1,
+        // display: titleDisplay.value < .1 ? 'none' : 'flex',
+        opacity: titleDisplay.value,
         zIndex: titleZindex.value,
         position: 'absolute',
         width: '100%',
@@ -241,7 +241,7 @@ const DiscoverProfile = forwardRef(
       if (isOpen) {
         const marginTop = marginTopOfTitle(component, contentScrollY - nameViewHeight - SCROLL_VIEW_TOP)
         titleZindex.value = withTiming(Z_INDEX_OF_TITLE, { duration: DURATION_C })
-        titleMarginTop.value = marginTop
+        titleMarginTop.value = withTiming(marginTop, {duration: 0})
         titleDisplay.value = withTiming(1, { duration: DURATION_C })
       }
     }
@@ -480,10 +480,11 @@ const DiscoverProfile = forwardRef(
         scale: interpolate(commonStyleScale.value, [0, 1], [1, 0])
       }],
     }))
+    {/**TODO:  hasStar should be dynamic*/}
     const renderTitleAnimation = () => {
       return (
         <AnimatedBlurView blurAmount={0} blurType='light' style={titleStyle}>
-          <TitleBar friend={user} hasStar={false} openActionSheet={showActionSheet} />
+          <TitleBar friend={user} hasStar={false} openActionSheet={showActionSheet} /> 
         </AnimatedBlurView>
       )
     }
@@ -508,16 +509,16 @@ const DiscoverProfile = forwardRef(
     return (
       <>
         <AnimatedBlurView reducedTransparencyFallbackColor={'black'}  blurType='thickMaterialLight' blurAmount={20} style={[StyleSheet.absoluteFill, { marginLeft: -20, marginRight: -20 }, rootBlurViewStyle]} />
-        {user && (
+        {user && ( // Non scrolled title
           <Animated.View onLayout={(event) => {
             if (event?.nativeEvent?.layout?.height) {
               setNameViewHeight(event?.nativeEvent?.layout?.height)
             }
           }} style={[styles.nameTouchable, titleViewGroup]}>
             <Text style={styles.name}>{user.first_name}</Text>
-            <TouchableOpacity  hitSlop={{left: 5, right: 5, top: 5, bottom: 5}} onPress={() => alert('-')}>
+            <TouchableOpacity onPress={showActionSheet}>
                 <ReportIcon source={DotIcon} />
-              </TouchableOpacity>
+            </TouchableOpacity>
           </Animated.View >
         )}
         {renderTitleAnimation()}

@@ -1019,7 +1019,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   isScrolling={isScrolling}
                 />
               </Animated.View>
-
               <Animated.View
                 style={[
                   styles.animatedContainer,
@@ -1185,7 +1184,6 @@ export default DiscoverScreen
 
 export const styles = StyleSheet.create({
   animatedContainer: {
-    width: SCREEN_WIDTH,
     height: 250,
     alignSelf: 'center',
     justifyContent: 'flex-start',

@@ -6,7 +6,7 @@ import { SelectedComponent } from "./TAnimationsUtilities";
 
 export const useAnimationUtilities = (component: SelectedComponent) => {
     const getData = (data = component) => {
-        const center = SCREEN_HEIGHT/2
+        const center = SCREEN_HEIGHT/2 - (SCREEN_HEIGHT * .05)
         const componentHeight = data?.height + NAME_HEIGHT+COMMENT_HEIGHT+(MARGIN_TOP*2) // MARGIN_TOP for Name and Comment
         const componentY = (SCREEN_HEIGHT - componentHeight)/2 // component height + title+ titlePadding+comment + componentPadding
         return {
