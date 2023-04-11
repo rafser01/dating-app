@@ -1,6 +1,6 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { useEffect } from 'react'
-import { View, Text, Platform, StyleSheet, Pressable, TouchableOpacity, Keyboard } from 'react-native'
+import { View, Text, StyleSheet, TouchableOpacity, Keyboard } from 'react-native'
 import { useQuery } from 'react-query'
 
 import { getUserQuotes } from '../../fetchers/user_quotes'
@@ -33,7 +33,7 @@ import { useAnimationUtilities } from '../../hooks/use-animation-utilities/useAn
 import { BlurView } from '@react-native-community/blur'
 import { SelectedComponent } from '../../hooks/use-animation-utilities/TAnimationsUtilities'
 import { TitleBar } from '../../screens/LikesDecision/component/TitleBar'
-import {  DURATION_A, DURATION_B, DURATION_C, DURATION_D, SCROLL_VIEW_TOP, Z_INDEX_ANIMATED_ELEMENT, Z_INDEX_OF_COMMENT, Z_INDEX_OF_IMAGE, Z_INDEX_OF_TITLE, contentScrollY } from '../../constants/animation'
+import {  DURATION_A, DURATION_B, DURATION_C, DURATION_D, SCROLL_VIEW_TOP, Z_INDEX_ANIMATED_ELEMENT, Z_INDEX_OF_COMMENT, Z_INDEX_OF_IMAGE, Z_INDEX_OF_TITLE, contentScrollY, setContentScrollY } from '../../constants/animation'
 import { Comment } from './component/Comment'
 import {  SCREEN_WIDTH } from '../../constants'
 import {  ReportIcon } from '../../screens/Discover/Discover.styled'
@@ -47,7 +47,6 @@ const DiscoverProfile = forwardRef(
       hideUserTitle,
       isOutOfLikes,
       hideLikeButton,
-      headerHeight,
       showActionSheet,
       discoveryHeaderRef,
       setShowTab,
@@ -69,9 +68,7 @@ const DiscoverProfile = forwardRef(
     ref
   ) => {
     const { user: authUser } = useSelector((state: RootState) => state.auth)
-    const { selectedElement } = useSelector((state: RootState) => state.likes)
     
-    // const [scrollY, setScollY] = useState<number>(0)
     const [isMatch, setMatch] = useState<boolean>(false)
     const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
       ['UserQuotes', user.id],
@@ -120,9 +117,7 @@ const DiscoverProfile = forwardRef(
     }, [user?.id, userQuotesData])
 
     useImperativeHandle(ref, () => ({
-      onScrollParent(scrollY: number) {
-        // setScollY(scrollY)
-      },
+      
       onMessageIconPress(){
         setMatch(true)
         getSelectedComponentMeasurement(pic1ViewRef, 'image').then(v => animateToCenter(v as SelectedComponent,
@@ -198,13 +193,10 @@ const DiscoverProfile = forwardRef(
     const commentTranslateY = useSharedValue(0)
     const commentStyle = useAnimatedStyle(() => {
       return {
-        // display: commentDisplay.value < .1 ? 'none' : 'flex',
         opacity: commentOpacity.value,
         zIndex: commentZindex.value,
         position: 'absolute',
-        // backgroundColor:'green',
         justifyContent: 'center',
-        // alignSelf:'center',
         marginTop: commentMarginTop.value,
         width: '100%',
         backgroundColor: 'transparent',
@@ -249,8 +241,6 @@ const DiscoverProfile = forwardRef(
       if (isOpen) {
           const marginTopForComment = marginTopOfComment(component, contentScrollY-SCROLL_VIEW_TOP)
         commentMarginTop.value = withTiming(marginTopForComment, { duration: DURATION_C }, () => {})
-        // commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, { duration: DURATION_D })
-        // commentDisplay.value = withTiming(1, { duration: DURATION_D })
         commentOpacity.value = withTiming(1, { duration: DURATION_D*2 })
       }
     }
@@ -259,7 +249,6 @@ const DiscoverProfile = forwardRef(
       if (!translateY || !zIndex) {
         return
       }
-      // commentDisplay.value = withTiming(1, { duration: DURATION_D })
       commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, { duration: DURATION_D*2 })
       setElementSelection(true)
       setElementPosition(translateY)
@@ -271,13 +260,10 @@ const DiscoverProfile = forwardRef(
       commentTranslateY.value = withTiming(0, {duration: 0}) // Reset comment position
       rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_B })
       nameEngine(true, component)
-      // setTimeout(() => {
-        commentEngine(true, component)
-      // }, DURATION_C);
-      translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: DURATION_D }, ()=> {
-        // runOnJS(commentEngine)(true, component)
-        
-      });
+
+      commentEngine(true, component)
+
+      translateY.value = withTiming(calculate(component)?.animateTo(component), { duration: DURATION_D });
 
       zIndex.value = withTiming(Z_INDEX_ANIMATED_ELEMENT, { duration: DURATION_B });
       callback && callback()
@@ -292,6 +278,10 @@ const DiscoverProfile = forwardRef(
     const closeKeyboard = () => {
       commentViewRef?.current?.keyboardClose()
     }
+    const scrollToTop = () => {
+      setContentScrollY(0)
+      onPressOnScrolling()
+    }
     const onClose = (isSending = false, type  :  'like' | 'match' = 'like') => {
       if(!elementPosition || !elementZIndex){
         return
@@ -304,6 +294,7 @@ const DiscoverProfile = forwardRef(
       const duration = 0
       titleDisplay.value = withTiming(0, { duration })
       commonStyleScale.value = withDelay(DURATION_C, withTiming(1, {duration: DURATION_D}, ()=> {
+        runOnJS(scrollToTop)()
         commonStyleScale.value = withDelay(DURATION_D, withTiming(0, {duration: DURATION_A}))
         runOnJS(runLikeAnimation)(type)
         
@@ -313,15 +304,12 @@ const DiscoverProfile = forwardRef(
       commentOpacity.value = withTiming(0, { duration })
       // width.value = withTiming(100, {duration: DURATION_B})
       elementPosition.value = withTiming(0, { duration: DURATION_B }, () => {
-        // commentDisplay.value = withTiming(0, { duration })
         elementZIndex.value = withTiming(0, { duration })
         runOnJS(reOpenStickyHeader)(1000)
       })
       runOnJS(setLikesDecisionVisible)(false)
       runOnJS(setShowTab)(true)
-      // setLikesDecisionVisible && setLikesDecisionVisible(false)
 
-      // setShowTab(true)
       commentTranslateY.value = withTiming(0, {duration: DURATION_D})
       
       runOnJS(closeKeyboard)()
@@ -333,18 +321,14 @@ const DiscoverProfile = forwardRef(
       titleDisplay.value = withTiming(0, { duration: DURATION_C })
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
       titleZindex.value = withTiming(0, { duration: DURATION_D })
-      // commentZindex.value = withTiming(0, { duration: DURATION_D })
       commentOpacity.value = withTiming(0, { duration: DURATION_D })
       // width.value = withTiming(100, {duration: DURATION_B})
       elementPosition.value = withTiming(0, { duration: DURATION_D }, () => {
-        // commentDisplay.value = withTiming(0, { duration: DURATION_A })
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
           runOnJS(reOpenStickyHeader)(200)
           runOnJS(setElementSelection)(false)
-        // rootBlurViewOpacity.value = withTiming(0, { duration: 50 })
       })
       setLikesDecisionVisible && setLikesDecisionVisible(false)
-      // discoveryHeaderRef?.current?.onClose()
       setShowTab(true)
     }
     const reOpenStickyHeader = (duration: number) => {
@@ -352,16 +336,7 @@ const DiscoverProfile = forwardRef(
         discoveryHeaderRef?.current?.onClose()
       }, duration);
     }
-    
 
-    // on heart press, run getNearestPosition
-    // Animate main blurview opacity 1, 
-    // Animate child blurview
-    // zIndex 100
-    // Once animation done on component,
-    // animate the name
-    // 
-    // animate the comment
 
     // Width are not animating now due to resolve 
     const width = useSharedValue(100)

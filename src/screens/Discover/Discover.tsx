@@ -16,7 +16,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 
 
-import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import Reanimated from 'react-native-reanimated'
 import { storage } from '../../utils/storage'
 import { calculateMilesAway } from '../../utils/miles-away'
 import { getUserRecommendations, updateUserProfile } from '../../fetchers/users'
@@ -43,8 +43,6 @@ import { PermissionHandler } from '../../utils/permission-handler'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
 import {
   DiscoverEmptyContainer,
-  DiscoverPreference,
-  DiscoverPreferenceIcon,
   DiscoverProfileContainer,
   ReportIcon,
   UpgradeModalContainer,
@@ -59,11 +57,9 @@ import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
 import MessageIconRegular from '../../assets/icons/message-regular.png'
 import MessageIconSuperLike from '../../assets/icons/message-superlike.png'
-import HeartIcon from '../../assets/icons/heart_primary.png'
 import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
-import PreferenceIcon from '../../assets/icons/preference.png'
 import DotIcon from '../../assets/icons/elipses.png'
 import { DiscoverProps } from '.'
 import TutorialModal from '../../components/TutorialModal'
@@ -99,7 +95,7 @@ import { Color } from '../../theme/color'
 import { theme } from '../../theme'
 import { AppEventsLogger } from 'react-native-fbsdk-next'
 import * as Sentry from '@sentry/react-native'
-import { useTheme } from 'styled-components'
+
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { translate } from '../../i18n'
@@ -107,22 +103,19 @@ import { getUserRemainingLikes } from '../../fetchers/likes'
 import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
 import { NotifyMe } from './components/NotifyMe.prompt'
 import { Feedback } from '../../components/Feedback/Feedback'
-import { LikesDecision } from '../LikesDecision/LikesDecision'
-import { LikesReceive } from '../LikesDecision/LikesReceive'
+
 import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
 import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
 import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
-import { LikeDecisionModal } from '../LikesDecision/LikesDecisionModal'
 import { SendSuperLikesAnimation } from '../LikesDecision/SendSuperLikesAnimation'
-import { useIsFocused } from '@react-navigation/native'
+
 import { useLocations } from '../../hooks/use-locations/useLocations'
 import ItsAMatch from '../ItsAMatch'
 import { DynamicView } from './components/DynamicView'
-import { Text } from '../../components'
 import { GatherAnimationLogo } from '../Splash/GatherAnimationLogo'
 import { MainContainer } from '../Splash/Splash.styled'
-import { contentScrollY, DURATION_A, DURATION_B, DURATION_C, DURATION_D, SCROLL_VIEW_TOP, SCROLL_VIEW_TOP_DISCOVER, setContentScrollY } from '../../constants/animation'
+import { contentScrollY,  DURATION_C, DURATION_D, SCROLL_VIEW_TOP_DISCOVER, setContentScrollY } from '../../constants/animation'
 import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
 let prevOffset = 0
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -173,7 +166,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   } = useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
-  const theme = useTheme()
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
   const [isVisibleItsAMatch, setItsAMatchVisibility] = useState<boolean>(false)
   const [isAnimating, setAnimationStatus] = useState<boolean>(false)
@@ -181,7 +173,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line no-empty-pattern
   useLocations()
 
-  const isFocused = useIsFocused()
+
 
   const { data: remainingLikesData } = useQuery(
     [QUERY_USER_REMAINING_LIKES, user?.id],
@@ -336,9 +328,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     {
       enabled: !!token,
       onSuccess: async (recommendations: RecommendedUser[]) => {
-        // firstValue.setValue(0)
-        // secondValue.setValue(0)
-        // thirdValue.setValue(0)
         // setCurrentRecommendationIndex(0)
         if (recommendations && recommendations.length) {
           setRecommendations(recommendations)
@@ -494,6 +483,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   )
 
+  // eslint-disable-next-line
   const simulateLikeAnimation = async(type: 'like' |'dislike') => {
     if(type == 'like'){
       setIsLike(true)
@@ -541,11 +531,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   )
 
-  // useEffect(() => {
-  //   if (isFocused) {
-  //     discoverProfileRef?.current?.onScrollParent()
-  //   }
-  // }, [isFocused])
 
   useEffect(() => {
     if (!isRefreshTokenLoading) {
@@ -682,7 +667,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const onPressLikeHandler = () => {
     setLikesDecisionVisible(false)
-    // likeDecisionModalRef?.current?.onClose('like')
     setIsLike(true)
     
   }
@@ -732,7 +716,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     await refetchUserRecommendations()
   }
 
-  const { white, gradientGray1, gradientGray2, gradientGray3 } = theme.colors
   const refreshNotificationMessage = isAwardedAsReferee
     ? translate('refer.congrats_as_referee')
     : isAwardedAsReferrer
@@ -768,49 +751,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             ? Color.PURPLE
             : Color.WHITE
         }></MyStatusBar>
-      {/* <LikeDecisionModal
-        ref={likeDecisionModalRef}
-        isVisible={isLikesDecisionVisible}>
-        {!recommendedUser?.interested ? (
-          <LikesDecision
-            from="discover"
-            cancel={() => {
-              setLikesDecisionVisible(false)
-              setShowTab(true)
-            }}
-            friend={recommendedUser as RecommendedUser}
-            type={selectedMedia?.type as 'image' | 'quote'}
-            remainingSuperLikes={remainingLikesData?.super as number}
-            id={selectedMedia?.id as string}
-            sendLike={onPressLikeHandler}
-            setShowTab={setShowTab}
-            mutateUpsertGrade={mutateUpsertGrade}
-            mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
-            reportReasonData={reportReasonData}
-            shouldAnimate={isLikesDecisionVisible}
-            setSendSuperLikeAnimation={(value: boolean) => {
-              likeDecisionModalRef?.current?.onClose('super-like')
-              setSendSuperLikeAnimation(value)
-            }}
-          />
-        ) : (
-          <LikesReceive
-            from="discover"
-            cancel={() => {
-              setLikesDecisionVisible(false)
-              setShowTab(true)
-            }}
-            friend={recommendedUser}
-            type={selectedMedia?.type as 'image' | 'quote'}
-            id={selectedMedia?.id as string}
-            sendLike={onPressLikeHandler}
-            setShowTab={setShowTab}
-            mutateUpsertGrade={mutateUpsertGrade}
-            mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
-            reportReasonData={reportReasonData}
-          />
-        )}
-      </LikeDecisionModal> */}
       {isSendLikeAnimationVisible && (
         <SendSuperLikesAnimation
           firstValue={firstValue}
@@ -853,25 +793,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         />
       ) : (
         null
-        //   <DiscoverHeader
-        //   headerComponentHeight={headerComponentHeight}
-        //   ref={discoveryHeaderRef}
-        //   title={translate('discover.discover')}
-        //   setHeaderComponentHeight={setHeaderComponentHeight}
-        //   remove={!!recommendedUser}
-        //   scrolled={scrolled}
-        //   name={recommendedUser?.first_name}
-        //   renderIcon={
-        //     <DiscoverPreferenceContainer>
-        //       <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
-        //         <DiscoverPreferenceIcon source={PreferenceIcon} />
-        //       </DiscoverPreference>
-        //       <DiscoverPreference onPress={showActionSheet}>
-        //         <ReportIcon source={DotIcon} />
-        //       </DiscoverPreference>
-        //     </DiscoverPreferenceContainer>
-        //   }
-        // />
       )}
       {isNotificationVisible() == true && !shouldRefreshLikesPromptShow && (
         <NotifyMe />
@@ -1034,7 +955,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   },
                 ]}>
                 {/**
-                 * Animate larger and small
+                 * Animate the component bigger and smaller
                  */}
                 <Animated.View
                   style={[
@@ -1075,9 +996,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           name={recommendedUser?.first_name}
           renderIcon={
             <DiscoverPreferenceContainer>
-              {/* <DiscoverPreference onPress={() => setShowPreferenceModal(true)}>
-                <DiscoverPreferenceIcon source={PreferenceIcon} />
-              </DiscoverPreference> */}
+              
               <TouchableOpacity style={styles.reportIcon} onPress={showActionSheet}>
                 <ReportIcon source={DotIcon} />
               </TouchableOpacity>
