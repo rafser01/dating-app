@@ -117,6 +117,7 @@ import { GatherAnimationLogo } from '../Splash/GatherAnimationLogo'
 import { MainContainer } from '../Splash/Splash.styled'
 import { contentScrollY,  DURATION_C, DURATION_D, SCROLL_VIEW_TOP_DISCOVER, setContentScrollY } from '../../constants/animation'
 import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
+import { mergeRecommendations } from '../../utils/helper'
 let prevOffset = 0
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
@@ -316,7 +317,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             useNativeDriver: true,
           }),
         ]
-    
   }
 
   const {
@@ -327,15 +327,16 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     () => getUserRecommendations(),
     {
       enabled: !!token,
-      onSuccess: async (recommendations: RecommendedUser[]) => {
-        // setCurrentRecommendationIndex(0)
-        if (recommendations && recommendations.length) {
-          setRecommendations(recommendations)
+      onSuccess: async (response: RecommendedUser[]) => {
+        
+        if (response && response.length) {
+          const updated = mergeRecommendations(recommendations, response)
+          setRecommendations(updated)
         } else {
           setRecommendations([])
         }
 
-        if (recommendations?.length == 1) {
+        if (response?.length == 1) {
           setCurrentRecommendationIndex(0)
         }
       },
@@ -537,7 +538,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       dispatch(getUserThunk())
       refetchUserRecommendations().then((response) => {
         if (response?.data) {
-          setRecommendations(response?.data)
+          const updated = mergeRecommendations([...recommendations], [...response.data])
+          setRecommendations(updated)
         }
       })
     }
