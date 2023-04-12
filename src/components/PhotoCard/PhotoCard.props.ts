@@ -4,4 +4,5 @@ export interface PhotoCardProps {
   imageUrl: string
   imageStyle?: ImageStyle
   isAnimate?: boolean
+  onLoadEnd?: () => void
 }

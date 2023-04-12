@@ -9,6 +9,7 @@ export const Z_INDEX_OF_IMAGE = 100
 export const Z_INDEX_OF_TITLE = 1
 export const Z_INDEX_OF_COMMENT = 200
 export const Z_INDEX_ANIMATED_ELEMENT = 190
+export const Z_INDEX_DISCOVER_FULL_SCREEN_LOADER = 1000
 export const Z_INDEX_HEADER = 180
 export const SCROLL_VIEW_TOP = SCREEN_HEIGHT * .05
 export const SCROLL_VIEW_TOP_DISCOVER = SCREEN_HEIGHT * .05

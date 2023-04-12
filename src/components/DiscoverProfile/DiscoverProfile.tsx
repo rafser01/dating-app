@@ -38,6 +38,7 @@ import { Comment } from './component/Comment'
 import {  SCREEN_WIDTH } from '../../constants'
 import {  ReportIcon } from '../../screens/Discover/Discover.styled'
 import DotIcon from '../../assets/icons/elipses.png'
+import { updateImageLoader } from '../../store/common'
 
 const DiscoverProfile = forwardRef(
   (
@@ -505,7 +506,7 @@ const DiscoverProfile = forwardRef(
         {imageUrls[0] && (
           <ChildBlurView style={image1Style}>
             <Animated.View ref={pic1ViewRef} collapsable={false}>
-              <PhotoCard imageUrl={imageUrls[0]} />
+              <PhotoCard onLoadEnd={() => dispatch(updateImageLoader({key: "0", value: false}))} imageUrl={imageUrls[0]} />
               {!showHideHeartIcon && (
                 <DiscoverProfileLikeContainer>
                   <HeartButton
@@ -544,7 +545,7 @@ const DiscoverProfile = forwardRef(
           <>
             <ChildBlurView style={image2Style}>
               <Animated.View ref={pic2ViewRef} collapsable={false}>
-                <PhotoCard imageUrl={imageUrls[1]} />
+                <PhotoCard onLoadEnd={() => dispatch(updateImageLoader({key: "1", value: false}))} imageUrl={imageUrls[1]} />
                 {!showHideHeartIcon && (
                   <DiscoverProfileLikeContainer>
                     <HeartButton
@@ -628,7 +629,7 @@ const DiscoverProfile = forwardRef(
         {imageUrls[2] && (
           <ChildBlurView style={image3Style}>
             <Animated.View ref={pic3ViewRef} collapsable={false}>
-              <PhotoCard imageUrl={imageUrls[2]} />
+              <PhotoCard onLoadEnd={() => dispatch(updateImageLoader({key: "2", value: false}))} imageUrl={imageUrls[2]} />
               {!showHideHeartIcon && (
                 <DiscoverProfileLikeContainer>
                   <HeartButton

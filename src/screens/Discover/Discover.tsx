@@ -115,7 +115,7 @@ import ItsAMatch from '../ItsAMatch'
 import { DynamicView } from './components/DynamicView'
 import { GatherAnimationLogo } from '../Splash/GatherAnimationLogo'
 import { MainContainer } from '../Splash/Splash.styled'
-import { contentScrollY,  DURATION_C, DURATION_D, SCROLL_VIEW_TOP_DISCOVER, setContentScrollY } from '../../constants/animation'
+import { contentScrollY,  DURATION_C, DURATION_D, SCROLL_VIEW_TOP_DISCOVER, setContentScrollY, Z_INDEX_DISCOVER_FULL_SCREEN_LOADER } from '../../constants/animation'
 import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
 import { mergeRecommendations } from '../../utils/helper'
 let prevOffset = 0
@@ -167,6 +167,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   } = useSelector((state: RootState) => state.auth)
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
+  const { isImageLoading } = useSelector((state: RootState) => state.commonStore)
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
   const [isVisibleItsAMatch, setItsAMatchVisibility] = useState<boolean>(false)
   const [isAnimating, setAnimationStatus] = useState<boolean>(false)
@@ -727,11 +728,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       : translate('discover.willNotifyWhenLikeRefresh')
 
 
-  if (loadingUserRecommendations) {
-    return <MainContainer>
-      <GatherAnimationLogo />
-    </MainContainer>
-  }
 
   return (
     <DynamicView
@@ -1099,6 +1095,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         }}
         navigation={navigation}
       />
+      {
+        (loadingUserRecommendations || isImageLoading) &&
+        <MainContainer style={styles.loaderAnimationStyle}>
+        <GatherAnimationLogo />
+      </MainContainer>
+      }
     </DynamicView>
   )
 }
@@ -1132,5 +1134,6 @@ export const styles = StyleSheet.create({
   width100: { width: '100%' },
   reportIcon: { alignSelf: 'center', paddingRight: 15 },
   upgradeModal: { marginTop: SCREEN_HEIGHT * .05, position:'absolute', zIndex: 9999 },
-  marginHorizontal20: {marginHorizontal: 20}
+  marginHorizontal20: {marginHorizontal: 20},
+  loaderAnimationStyle: {zIndex: Z_INDEX_DISCOVER_FULL_SCREEN_LOADER, width: '100%', height: '100%', position: 'absolute'}
 })
