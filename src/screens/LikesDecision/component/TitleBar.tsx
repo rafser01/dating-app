@@ -68,9 +68,8 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    // paddingHorizontal: 20,
     width: "100%",
   },
   icon: { width: 18 },
-  reportIcon: {alignSelf:'center', paddingRight: 15, }
+  reportIcon: {alignSelf:'center', paddingHorizontal: 5 }
 })

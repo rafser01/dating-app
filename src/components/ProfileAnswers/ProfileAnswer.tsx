@@ -32,12 +32,12 @@ const ProfileAnswer = ({
   isSignUp,
   answersCount,
 }: Props) => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const actionSheet: any = useRef()
+
+
   const [showModal, setShowModal] = useState<boolean>(false)
 
   const showActionSheet = () => {
-    actionSheet?.current.show()
+    setShowModal(true)
   }
 
   const onQuoteAddOrUpdate = (quote: TProfileAnswersQuote) => {

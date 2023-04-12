@@ -2,7 +2,7 @@ import { SCREEN_HEIGHT } from "../../constants"
 import { COMMENT_HEIGHT, MARGIN_TOP, NAME_HEIGHT } from "../../constants/animation";
 import { SelectedComponent } from "./TAnimationsUtilities";
 
-
+const COMPONENT_HEIGHT_VISIBLE_PORTION = .90
 
 export const useAnimationUtilities = (component: SelectedComponent) => {
     const getData = (data = component) => {
@@ -22,13 +22,13 @@ export const useAnimationUtilities = (component: SelectedComponent) => {
     const marginTopOfTitle = (component: SelectedComponent, scrollY) => {
         const center = getData(component).center
         // 700/2 = 350 - 200 = 150 - 100 (header) = 50
-        return scrollY + center -  (component.height / 2) -5
+        return scrollY + center -  ((component.height * COMPONENT_HEIGHT_VISIBLE_PORTION) / 2) -5
     }
 
     const marginTopOfComment = (component: SelectedComponent, scrollY: number) => {
         const center = getData(component).center
         // return getData(component).center +  (component.height / 2) + scrollY
-        return scrollY + center +  (component.height / 2) 
+        return scrollY + center +  ((component.height * COMPONENT_HEIGHT_VISIBLE_PORTION) / 2) 
     }
     const calculate = (component : SelectedComponent) => {
         return {

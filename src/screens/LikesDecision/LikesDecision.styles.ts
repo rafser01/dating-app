@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
   },
   superLikeIndicatorIcon: { width: 30, height: 30 },
-  sendLikeBtn: { width: '65%', marginLeft: '5%' },
+  sendLikeBtn: { width: '69%', marginLeft: '5%' },
   cancelBtn: {
     width: '100%',
     height: 40,

@@ -182,7 +182,10 @@ const DiscoverProfile = forwardRef(
         width: '100%',
         alignSelf: 'center',
         marginTop: titleMarginTop.value,
-        backgroundColor: 'transparent'
+        backgroundColor: 'transparent',
+        transform: [{
+          scaleX: interpolate(titleDisplay.value, [0,1], [1, .91])
+        }]
       }
     }
     )
@@ -202,7 +205,8 @@ const DiscoverProfile = forwardRef(
         backgroundColor: 'transparent',
         transform: [{
           translateY: commentTranslateY.value
-        }]
+        }
+    ]
       }
     }
     )
@@ -232,9 +236,9 @@ const DiscoverProfile = forwardRef(
     const nameEngine = (isOpen: boolean, component: SelectedComponent,) => {
       if (isOpen) {
         const marginTop = marginTopOfTitle(component, contentScrollY - nameViewHeight - SCROLL_VIEW_TOP)
-        titleZindex.value = withTiming(Z_INDEX_OF_TITLE, { duration: DURATION_C })
+        titleZindex.value = withTiming(Z_INDEX_OF_TITLE, { duration: DURATION_B})
         titleMarginTop.value = withTiming(marginTop, {duration: 0})
-        titleDisplay.value = withTiming(1, { duration: DURATION_C })
+        titleDisplay.value = withTiming(1, { duration: DURATION_D })
       }
     }
     const commentEngine = (isOpen: boolean, component: SelectedComponent) => {
@@ -257,6 +261,7 @@ const DiscoverProfile = forwardRef(
       setScrollEnabled && setScrollEnabled(false)
       // width.value = withTiming(98, {duration: DURATION_B})
       discoveryHeaderRef?.current?.onOpen()
+      commonStyleScale.value = withTiming(.1, {duration: DURATION_D})
       commentTranslateY.value = withTiming(0, {duration: 0}) // Reset comment position
       rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_B })
       nameEngine(true, component)
@@ -278,10 +283,7 @@ const DiscoverProfile = forwardRef(
     const closeKeyboard = () => {
       commentViewRef?.current?.keyboardClose()
     }
-    const scrollToTop = () => {
-      setContentScrollY(0)
-      onPressOnScrolling()
-    }
+
     const onClose = (isSending = false, type  :  'like' | 'match' = 'like') => {
       if(!elementPosition || !elementZIndex){
         return
@@ -290,11 +292,11 @@ const DiscoverProfile = forwardRef(
       setMatch(false)
       setScrollEnabled && setScrollEnabled(true)
       if(isSending){
+        commonStyleScale.value = withTiming(0, {duration: DURATION_C * 2})
         setAnimationStatus && setAnimationStatus(true)
       const duration = 0
       titleDisplay.value = withTiming(0, { duration })
       commonStyleScale.value = withDelay(DURATION_C, withTiming(1, {duration: DURATION_D}, ()=> {
-        runOnJS(scrollToTop)()
         commonStyleScale.value = withDelay(DURATION_D, withTiming(0, {duration: DURATION_A}))
         runOnJS(runLikeAnimation)(type)
         
@@ -317,12 +319,14 @@ const DiscoverProfile = forwardRef(
       
       return
       }
+      commonStyleScale.value = withTiming(0, {duration: DURATION_C * 2})
       commentZindex.value = withTiming(0, { duration: 0 })
       titleDisplay.value = withTiming(0, { duration: DURATION_C })
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
       titleZindex.value = withTiming(0, { duration: DURATION_D })
       commentOpacity.value = withTiming(0, { duration: DURATION_D })
       // width.value = withTiming(100, {duration: DURATION_B})
+      
       elementPosition.value = withTiming(0, { duration: DURATION_D }, () => {
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
           runOnJS(reOpenStickyHeader)(200)

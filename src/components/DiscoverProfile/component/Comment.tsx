@@ -51,7 +51,7 @@ export const Comment = forwardRef(({remainingSuperLikes, sendLike,mutateUpsertGr
     return (
         <Animated.View
         // ref={commentViewRef}
-        style={animatedStyled}
+        style={[animatedStyled, {width: '90%', alignSelf:'center'}]}
         >
         <TextBox
           inputText={inputText}

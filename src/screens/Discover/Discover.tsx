@@ -277,6 +277,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       duration: 700,
       useNativeDriver: true,
     }).start(()=> {
+      setContentScrollY(0)
+      topRef?.current?.scrollTo({ y: contentScrollY, animated: true })
       if (currentRecommendationIndex + 1 >= recommendations.length) {
         refetchUserRecommendations()
       }
