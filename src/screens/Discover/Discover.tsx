@@ -1096,10 +1096,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         navigation={navigation}
       />
       {
-        (loadingUserRecommendations || isImageLoading) &&
+         loadingUserRecommendations || ( recommendations?.length && isImageLoading) ? 
         <MainContainer style={styles.loaderAnimationStyle}>
         <GatherAnimationLogo />
-      </MainContainer>
+      </MainContainer> : null
       }
     </DynamicView>
   )
