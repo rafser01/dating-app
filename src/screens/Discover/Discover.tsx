@@ -130,9 +130,6 @@ import { mergeRecommendations } from '../../utils/helper'
 import { useIsFocused } from '@react-navigation/native'
 let prevOffset = 0
 
-// on open its a match, keep the recommendations in store
-// set store empty once back to this screen again
-// this will fix empty profiles while back to discovery from chat
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
