@@ -668,7 +668,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     if (!recommendedUser) {
       return
     }
-    actionSheet.current.show()
+    actionSheet?.current?.show()
   }
 
   const onPressLikeHandler = () => {

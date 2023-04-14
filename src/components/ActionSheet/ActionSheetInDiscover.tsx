@@ -50,7 +50,7 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
         'Cancel',
       ])
       setTimeout(() => {
-        actionSheet.current.show()
+        actionSheet?.current?.show()
       }, 200)
     }
   }
@@ -58,7 +58,7 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
     setIsBlocking(true)
     setActionSheetsData(['Confirm', 'Cancel'])
     setTimeout(() => {
-      actionSheet.current.show()
+      actionSheet?.current?.show()
     }, 200)
   }
   const handleReportActions = (index: number) => {
