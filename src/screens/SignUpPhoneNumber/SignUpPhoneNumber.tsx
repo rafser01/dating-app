@@ -79,7 +79,7 @@ const SignUpPhoneNumberScreen = ({
   useEffect(() => {
     setTimeout(() => {
       input?.current?.focus()
-    }, 600);
+    }, 600)
   }, [])
 
   return (

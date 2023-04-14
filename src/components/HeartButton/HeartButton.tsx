@@ -30,7 +30,6 @@ const HeartButton = ({
     // NOTE: Heart Icon non filled
     // setLiked(!liked)
 
-
     onPressed && onPressed()
   }
 

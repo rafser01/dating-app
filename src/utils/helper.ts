@@ -60,8 +60,10 @@ export const extractSelectedElement = (
   }
 }
 
-
-export const mergeRecommendations = (source: RecommendedUser[], latest: RecommendedUser[]) => {
+export const mergeRecommendations = (
+  source: RecommendedUser[],
+  latest: RecommendedUser[]
+) => {
   const updated = _.unionBy(source, latest, 'id')
   return updated
 }

@@ -1,32 +1,58 @@
 import React, { forwardRef, useImperativeHandle, useState } from 'react'
-import { ViewStyle } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { ampli } from '../../../ampli'
 import { translate } from '../../../i18n'
 import { Action } from '../../../screens/LikesDecision/component/Action'
 import { TextBox } from '../../../screens/LikesDecision/component/TextBox'
 import { TUpsertGradeRequest } from '../../../fetchers/grades.types'
+import { TUser } from '../../../fetchers/users.types'
 
-export const Comment = forwardRef(({remainingSuperLikes, sendLike,mutateUpsertGrade, friend, id, 
-  from, close, type, isMatch = {}, hasSuperLikeFunc}, ref) => {
-    useImperativeHandle(ref, ()=> ({
-      keyboardOpen(){
-        setTextBoxStyle({backgroundColor: 'white'})
+type Props = {
+  remainingSuperLikes: number
+  sendLike: () => void
+  mutateUpsertGrade: (v: TUpsertGradeRequest) => void
+  friend: TUser
+  id: string
+  from: 'discover' | 'like'
+  close: () => void
+  type: 'comment' | 'message'
+  isMatch: boolean
+  hasSuperLikeFunc: boolean
+}
+
+export const Comment: React.FC<Props> = forwardRef(
+  (
+    {
+      remainingSuperLikes,
+      sendLike,
+      mutateUpsertGrade,
+      friend,
+      id,
+      from,
+      close,
+      type,
+      isMatch,
+      hasSuperLikeFunc,
+    },
+    ref
+  ) => {
+    useImperativeHandle(ref, () => ({
+      keyboardOpen() {
+        setTextBoxStyle({ backgroundColor: 'white' })
       },
-      keyboardClose(){
+      keyboardClose() {
         setTextBoxStyle({})
-      }
+      },
     }))
     const [inputText, setInputText] = useState<string>('')
     const [textBoxStyle, setTextBoxStyle] = useState<ViewStyle>({})
-    const animatedStyled = useAnimatedStyle(() => ({
-
-    }))
+    const animatedStyled = useAnimatedStyle(() => ({}))
     const sendSuperLike = () => {
       if (remainingSuperLikes <= 0) {
         return
       }
-  
+
       if (type == 'image') {
         mutateUpsertGrade({
           recipient_user_id: friend.id,
@@ -49,10 +75,9 @@ export const Comment = forwardRef(({remainingSuperLikes, sendLike,mutateUpsertGr
       close(true, 'match')
     }
     return (
-        <Animated.View
+      <Animated.View
         // ref={commentViewRef}
-        style={[animatedStyled, {width: '90%', alignSelf:'center'}]}
-        >
+        style={[animatedStyled, styles.container]}>
         <TextBox
           inputText={inputText}
           setInputText={setInputText}
@@ -65,7 +90,11 @@ export const Comment = forwardRef(({remainingSuperLikes, sendLike,mutateUpsertGr
           close={() => close(false)}
           cancelText={translate('common.cancel')}
           hasSuperLikeFunc={hasSuperLikeFunc}
-          likesText={isMatch ? `${translate('likesDecision.matchWith')} ${friend?.first_name}` : translate('likesDecision.send_like')}
+          likesText={
+            isMatch
+              ? `${translate('likesDecision.matchWith')} ${friend?.first_name}`
+              : translate('likesDecision.send_like')
+          }
           sendLike={() => {
             sendLike()
             ampli.clickSendLike()
@@ -74,22 +103,26 @@ export const Comment = forwardRef(({remainingSuperLikes, sendLike,mutateUpsertGr
               liked: true,
               source: from,
             }
-            if(type == 'image'){
+            if (type == 'image') {
               payload.image_id = id
             } else {
               payload.quote_id = id
             }
-            if(inputText?.length){
-              if(isMatch){
+            if (inputText?.length) {
+              if (isMatch) {
                 payload.message = inputText
               } else {
                 payload.comment = inputText
               }
             }
-            
+
             mutateUpsertGrade(payload)
           }}
         />
       </Animated.View>
     )
+  }
+)
+const styles = StyleSheet.create({
+  container: { width: '90%', alignSelf: 'center' },
 })

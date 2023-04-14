@@ -1,16 +1,9 @@
-import React, {
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from 'react'
+import React, { forwardRef, useImperativeHandle, useRef } from 'react'
 import { Animated, StyleSheet, TouchableOpacity } from 'react-native'
 import { TUser } from '../../../fetchers/users.types'
-import { DiscoverPreference, ReportIcon } from '../../Discover/Discover.styled'
+import { ReportIcon } from '../../Discover/Discover.styled'
 import { Title } from './Title'
 import DotIcon from '../../../assets/icons/elipses.png'
-import { SCREEN_WIDTH } from '../../../constants'
 
 type Props = {
   friend: TUser
@@ -21,15 +14,7 @@ type Props = {
 export const TitleBar: React.FC<Props> = forwardRef(
   ({ friend, openActionSheet, hasStar }, ref) => {
     const opacity = useRef(new Animated.Value(0)).current
-    const [opacityAmount, setOpacityAmount] = useState(0)
-    useEffect(() => {
-      // open()
-    }, [])
-    useEffect(() => {
-      opacity.addListener((event) => {
-        setOpacityAmount(event.value)
-      })
-    }, [])
+
     const open = () => {
       opacity.setValue(0)
       Animated.timing(opacity, {
@@ -52,7 +37,7 @@ export const TitleBar: React.FC<Props> = forwardRef(
       },
     }))
     return (
-      <Animated.View style={[styles.container]}>
+      <Animated.View style={styles.container}>
         <Title friend={friend} hasStar={hasStar} />
         {openActionSheet && (
           <TouchableOpacity style={styles.reportIcon} onPress={openActionSheet}>
@@ -68,8 +53,8 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    width: "100%",
+    width: '100%',
   },
   icon: { width: 18 },
-  reportIcon: {alignSelf:'center', paddingHorizontal: 5 }
+  reportIcon: { alignSelf: 'center', paddingHorizontal: 5 },
 })

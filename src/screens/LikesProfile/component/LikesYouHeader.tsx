@@ -1,47 +1,67 @@
-import React, { forwardRef, useEffect, useImperativeHandle } from 'react';
-import { IconButton } from 'react-native-paper';
-import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
-import { DURATION_B, DURATION_C, Z_INDEX_HEADER } from '../../../constants/animation';
-import { StyleSheet, NativeModules, Platform } from 'react-native';
-import { palette } from '../../../theme';
+import React, { forwardRef, useEffect, useImperativeHandle } from 'react'
+import { IconButton } from 'react-native-paper'
+import Animated, {
+  interpolate,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated'
+import {
+  DURATION_B,
+  DURATION_C,
+  Z_INDEX_HEADER,
+} from '../../../constants/animation'
+import { StyleSheet, NativeModules, Platform } from 'react-native'
+import { palette } from '../../../theme'
 
-export const LikesYouHeader = forwardRef(({navigation, setHeaderComponentHeight, scrolled}, ref) => {
+export const LikesYouHeader = forwardRef(
+  ({ navigation, setHeaderComponentHeight, scrolled }, ref) => {
     useImperativeHandle(ref, () => ({
-        onOpen(){
-            opacity.value = withTiming(0, {duration: DURATION_C})
-        },
-        onClose(){
-            opacity.value = withTiming(1, {duration: DURATION_C})
-        }
+      onOpen() {
+        opacity.value = withTiming(0, { duration: DURATION_C })
+      },
+      onClose() {
+        opacity.value = withTiming(1, { duration: DURATION_C })
+      },
     }))
     const opacity = useSharedValue(1)
     const zIndex = useSharedValue(0)
-    const container = useAnimatedStyle(()=> ({
-        opacity: opacity.value,
-        zIndex: interpolate(zIndex.value, [0, 1], [0, Z_INDEX_HEADER])
+    const container = useAnimatedStyle(() => ({
+      opacity: opacity.value,
+      zIndex: interpolate(zIndex.value, [0, 1], [0, Z_INDEX_HEADER]),
     }))
-    useEffect(()=> {
-        if(scrolled){
-            zIndex.value = withTiming(1, {duration: DURATION_B})
-            opacity.value = withTiming(1, {duration: DURATION_C})
-        } else {
-            zIndex.value = withTiming(0, {duration: DURATION_B})
-            opacity.value = withTiming(0, {duration: DURATION_C})
-        }
+    useEffect(() => {
+      if (scrolled) {
+        zIndex.value = withTiming(1, { duration: DURATION_B })
+        opacity.value = withTiming(1, { duration: DURATION_C })
+      } else {
+        zIndex.value = withTiming(0, { duration: DURATION_B })
+        opacity.value = withTiming(0, { duration: DURATION_C })
+      }
     }, [scrolled])
     return (
-        <Animated.View style={[styles.container , container]} onLayout={(event) => {
-            setHeaderComponentHeight && setHeaderComponentHeight(event?.nativeEvent?.layout?.height)
-          }}>
-            <IconButton
-            icon="chevron-left"
-            size={28}
-            onPress={() => navigation.goBack()}
-          />
-        </Animated.View>
+      <Animated.View
+        style={[styles.container, container]}
+        onLayout={(event) => {
+          setHeaderComponentHeight &&
+            setHeaderComponentHeight(event?.nativeEvent?.layout?.height)
+        }}>
+        <IconButton
+          icon="chevron-left"
+          size={28}
+          onPress={() => navigation.goBack()}
+        />
+      </Animated.View>
     )
-})
+  }
+)
 
 const styles = StyleSheet.create({
-    container: {width: '100%', position:'absolute', marginTop: Platform.OS == 'ios' ? '5%' : NativeModules?.StatusBarManager?.HEIGHT , backgroundColor: palette.white}
+  container: {
+    width: '100%',
+    position: 'absolute',
+    marginTop:
+      Platform.OS == 'ios' ? '5%' : NativeModules?.StatusBarManager?.HEIGHT,
+    backgroundColor: palette.white,
+  },
 })

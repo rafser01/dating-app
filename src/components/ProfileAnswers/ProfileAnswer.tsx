@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import { Pressable } from 'react-native'
 
 import {
@@ -32,8 +32,6 @@ const ProfileAnswer = ({
   isSignUp,
   answersCount,
 }: Props) => {
-
-
   const [showModal, setShowModal] = useState<boolean>(false)
 
   const showActionSheet = () => {

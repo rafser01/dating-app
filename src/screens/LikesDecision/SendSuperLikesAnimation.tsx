@@ -5,13 +5,21 @@ import { styles } from './LikesDecision.styles'
 
 type Props = {
   stopAnimation: () => void
-  firstValue: any
+  firstValue: Animated.Value
 }
 
-export const SendSuperLikesAnimation: React.FC<Props> = ({ stopAnimation, firstValue }) => {
+export const SendSuperLikesAnimation: React.FC<Props> = ({
+  stopAnimation,
+  firstValue,
+}) => {
   const progress = useRef(new Animated.Value(0)).current
   useEffect(() => {
-    firstValue && Animated.timing(firstValue, {duration: 700, toValue: 1, useNativeDriver: true}).start()
+    firstValue &&
+      Animated.timing(firstValue, {
+        duration: 700,
+        toValue: 1,
+        useNativeDriver: true,
+      }).start()
     Animated.timing(progress, {
       toValue: 1,
       easing: Easing.ease,

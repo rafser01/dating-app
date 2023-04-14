@@ -1,10 +1,15 @@
 import React, { useRef, useState } from 'react'
-import { Alert, Animated, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
+import {
+  Alert,
+  Animated,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  View,
+} from 'react-native'
 
 import { useMutation, useQueryClient, useQuery } from 'react-query'
 
-import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
-import Reanimated from 'react-native-reanimated';
+import Reanimated from 'react-native-reanimated'
 
 import { calculateMilesAway } from '../../utils/miles-away'
 
@@ -24,10 +29,6 @@ import { LikesProfileProps } from '.'
 import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
-import {
-  LikesProfileBackContainer,
-  LikesProfileContainer,
-} from './LikesProfile.styled'
 import { storage } from '../../utils/storage'
 import { IS_OUT_OF_LIKES } from '../../constants/storage'
 
@@ -45,19 +46,20 @@ import { SENTRY_LOG } from '../../constants/sentryLog'
 
 import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
 import { RecommendedUser, TUser } from '../../fetchers/users.types'
-import { LikesReceive } from '../LikesDecision/LikesReceive'
 import { translate } from '../../i18n'
 import { styles } from '../Discover/Discover'
 import MessageIconRegular from '../../assets/icons/message-regular.png'
 import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
-import { LikeDecisionModal } from '../LikesDecision/LikesDecisionModal'
 import ItsAMatch from '../ItsAMatch'
 import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
-import DiscoverHeader from '../../navigation/components/DiscoverHeader/DiscoverHeader'
 import { LikesYouHeader } from './component/LikesYouHeader'
 import { SCREEN_HEIGHT } from '../../constants'
-import { STATUSBAR_HEIGHT, contentScrollY, setContentScrollY } from '../../constants/animation'
+import {
+  STATUSBAR_HEIGHT,
+  contentScrollY,
+  setContentScrollY,
+} from '../../constants/animation'
 
 let prevOffset = 0
 
@@ -71,24 +73,22 @@ const LikesProfileScreen = ({
 
   const queryClient = useQueryClient()
   const { user: authUser } = useSelector((state: RootState) => state.auth)
-  const [actionType, setActionType] = useState<'like' | 'dislike'>('dislike')
   const [isScrollEnabled, setScrollEnabled] = useState<boolean>(true)
   const [isLike, setIsLike] = useState<boolean>(false)
-  const [headerComponentHeight, setHeaderComponentHeight] = useState<number | null>(null)
-  const [shouldOpenHeartIconAnimation, setHeartIconAnimation] = useState<boolean>(false)
+  const [headerComponentHeight, setHeaderComponentHeight] = useState<
+    number | null
+  >(null)
+  const [shouldOpenHeartIconAnimation, setHeartIconAnimation] =
+    useState<boolean>(false)
   const [isScrolling, setScrolling] = useState<boolean>(false)
   const [scrolled, setScrolled] = useState<boolean>(false)
 
   const dispatch = useDispatch<AppDispatch>()
-  const tabBarHeight = useBottomTabBarHeight()
-  const bottomIconHeight = tabBarHeight + headerComponentHeight
   const firstValue = useRef<Animated.Value>(new Animated.Value(0)).current
   const secondValue = useRef<Animated.Value>(new Animated.Value(0)).current
   const thirdValue = useRef<Animated.Value>(new Animated.Value(0)).current
   const discoverProfileRef = useRef()
   const headerRef = useRef()
-
-  const likeDecisionModalRef = useRef()
 
   const animate = async (isLike: boolean, isError = false) => {
     const animations = !isLike
@@ -214,7 +214,7 @@ const LikesProfileScreen = ({
     }
     setItsAMatchVisibility(true)
   }
-
+  // eslint-disable-next-line
   const { mutate: mutateReportOrUnmatchGrade } = useMutation(
     (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
     {
@@ -231,6 +231,7 @@ const LikesProfileScreen = ({
     }
   )
 
+  // eslint-disable-next-line
   const { data: reportReasonData } = useQuery<TReportReasons>(
     [`ReportReasons`],
     () => getReportReasons()
@@ -249,7 +250,7 @@ const LikesProfileScreen = ({
     // setActionType('like')
     setIsLike(true)
     // setTimeout(() => {
-      setLikesDecisionVisible(false)
+    setLikesDecisionVisible(false)
     // }, 500)
     // likeDecisionModalRef?.current?.onClose('like')
   }
@@ -311,34 +312,37 @@ const LikesProfileScreen = ({
     const scrollSensitivity = 4 / 3
     const offset = e.nativeEvent.contentOffset.y / scrollSensitivity
     const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
-    
-    if(scrolledPercent > 4 && !scrolled){
+
+    if (scrolledPercent > 4 && !scrolled) {
       setScrolled(true)
-    } else if(scrolledPercent < 4 && scrolled){
+    } else if (scrolledPercent < 4 && scrolled) {
       setScrolled(false)
     }
     const scrollDown = prevOffset && offset > 0 && prevOffset < offset
-    
+
     prevOffset = offset
     setShowTab(!scrollDown)
-    
   }
   const scrollViewRef = useRef()
   return (
     <>
       <View>
-        <LikesYouHeader scrolled={scrolled} ref={headerRef} setHeaderComponentHeight={setHeaderComponentHeight} navigation={navigation} />
+        <LikesYouHeader
+          scrolled={scrolled}
+          ref={headerRef}
+          setHeaderComponentHeight={setHeaderComponentHeight}
+          navigation={navigation}
+        />
         <Reanimated.ScrollView
-        style={{marginTop: STATUSBAR_HEIGHT}}
-        showsVerticalScrollIndicator={false}
-        scrollEventThrottle={20}
-        onScroll={onScroll}
-        scrollEnabled={isScrollEnabled}
-        keyboardDismissMode={'interactive'}
-        ref={scrollViewRef}
-        onMomentumScrollEnd={() => setScrolling(false)}
-        onMomentumScrollBegin={() => setScrolling(true)}
-        >
+          style={{ marginTop: STATUSBAR_HEIGHT }}
+          showsVerticalScrollIndicator={false}
+          scrollEventThrottle={20}
+          onScroll={onScroll}
+          scrollEnabled={isScrollEnabled}
+          keyboardDismissMode={'interactive'}
+          ref={scrollViewRef}
+          onMomentumScrollEnd={() => setScrolling(false)}
+          onMomentumScrollBegin={() => setScrolling(true)}>
           {user && (
             <View style={styles.marginHorizontal20}>
               <Animated.View
@@ -362,7 +366,7 @@ const LikesProfileScreen = ({
                         }),
                       },
                     ],
-                  }
+                  },
                 ]}>
                 {user.liked_image_id && (
                   <CommentedPicture
@@ -380,11 +384,11 @@ const LikesProfileScreen = ({
                   />
                 )}
                 <DiscoverProfile
-                  user={{...user, interested: true}}
+                  user={{ ...user, interested: true }}
                   onPressLike={(id: string, type: LikeType) =>
                     openLikesDecision(id, type)
                   }
-                  from='likes'
+                  from="likes"
                   id={selectedMedia?.id as string}
                   type={selectedMedia?.type as 'image' | 'quote'}
                   hideUserTitle={false}
@@ -403,58 +407,65 @@ const LikesProfileScreen = ({
                   parenScrollViewRef={scrollViewRef}
                 />
               </Animated.View>
-              { 
-                !isLike && <ProfileAnimation
-                type={'dislike'}
-                secondValue={secondValue}
-                thirdValue={thirdValue}
-              />
-              }
+              {!isLike && (
+                <ProfileAnimation
+                  type={'dislike'}
+                  secondValue={secondValue}
+                  thirdValue={thirdValue}
+                />
+              )}
             </View>
           )}
         </Reanimated.ScrollView>
-        
       </View>
-      {!isLikesDecisionVisible && <Animated.View style={[styles.roundButtonContainer, styles.width100]}>
-        {
-          <>
-            <RoundButton
-              image={DislikeIcon}
-              size={25}
-              imageSize={25}
-              shadowBackground
-              onPress={() => {
-                handleAction(false)
-              }}
-            />
-            <RoundButton
-              image={MessageIconRegular}
-              size={25}
-              imageSize={30}
-              shadowBackground
-              padding={14}
-              onPress={() => {
-                if(isScrolling){
-                  scrollViewRef.current?.scrollTo({ y: contentScrollY, animated: true })
-                  return
-                }
-                user?.images?.length &&
+      {!isLikesDecisionVisible && (
+        <Animated.View style={[styles.roundButtonContainer, styles.width100]}>
+          {
+            <>
+              <RoundButton
+                image={DislikeIcon}
+                size={25}
+                imageSize={25}
+                shadowBackground
+                onPress={() => {
+                  handleAction(false)
+                }}
+              />
+              <RoundButton
+                image={MessageIconRegular}
+                size={25}
+                imageSize={30}
+                shadowBackground
+                padding={14}
+                onPress={() => {
+                  if (isScrolling) {
+                    scrollViewRef.current?.scrollTo({
+                      y: contentScrollY,
+                      animated: true,
+                    })
+                    return
+                  }
+                  user?.images?.length &&
                     discoverProfileRef?.current?.onMessageIconPress()
-                headerRef?.current?.onOpen()    
-                // user?.images?.length &&
-                //   openLikesDecision(user.images[0].id, 'image')
-              }}
-            />
-          </>
-        }
-      </Animated.View>}
-      {
-        shouldOpenHeartIconAnimation && (
-          <HeartIconAnimation isMatch={true} setItsAMatchVisibility={setItsAMatchVisibility} nextRecommendation={() => {
+                  headerRef?.current?.onOpen()
+                  // user?.images?.length &&
+                  //   openLikesDecision(user.images[0].id, 'image')
+                }}
+              />
+            </>
+          }
+        </Animated.View>
+      )}
+      {shouldOpenHeartIconAnimation && (
+        <HeartIconAnimation
+          isMatch={true}
+          setItsAMatchVisibility={setItsAMatchVisibility}
+          nextRecommendation={() => {
             setCurrentRecommendationIndex(currentRecommendationIndex + 1)
-          }} setHeartIconAnimation={setHeartIconAnimation} />
-        )
-      }
+          }}
+          setHeartIconAnimation={setHeartIconAnimation}
+        />
+      )}
 
       <ItsAMatch
         isVisible={isVisibleItsAMatch}

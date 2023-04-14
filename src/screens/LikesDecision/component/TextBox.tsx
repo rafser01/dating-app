@@ -11,15 +11,15 @@ type Props = {
   type: 'comment' | 'message'
   setBottomMargin?: (v: number) => void
   inputText: string
-  setInputText: (v: string) => void,
-  style? : ViewStyle
+  setInputText: (v: string) => void
+  style?: ViewStyle
 }
 export const TextBox: React.FC<Props> = ({
   type,
   setBottomMargin,
   inputText,
   setInputText,
-  style ={}
+  style = {},
 }) => {
   const remainingCharacterLimit = 180 - inputText.length
   useEffect(() => {
@@ -63,11 +63,6 @@ export const TextBox: React.FC<Props> = ({
               </Animatable.Text>
             )}
           </View>
-          {/* <TouchableOpacity
-            onPress={() => Keyboard.dismiss()}
-            style={styles.height}>
-            <Text>{translate('common.done')}</Text>
-          </TouchableOpacity> */}
         </View>
       )}
     </View>

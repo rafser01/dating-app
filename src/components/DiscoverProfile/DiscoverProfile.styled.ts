@@ -52,7 +52,12 @@ export const styles = StyleSheet.create({
   name: {
     fontSize: 26,
     fontFamily: typography.timesBold,
-    
   },
-  nameTouchable: {flexDirection:'row', justifyContent:'space-between', paddingHorizontal: 3}
+  nameTouchable: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 3,
+  },
+  flex1: { flex: 1 },
+  marginHorizontal20: { marginLeft: -20, marginRight: -20 },
 })

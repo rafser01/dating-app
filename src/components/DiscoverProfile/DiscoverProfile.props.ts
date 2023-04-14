@@ -1,5 +1,5 @@
-import {  MutableRefObject,  } from 'react'
-import { ScrollViewProps, View } from 'react-native'
+import { MutableRefObject, ReactElement } from 'react'
+import { View } from 'react-native'
 import { TUpsertGradeRequest } from '../../fetchers/grades.types'
 import { TUser } from '../../fetchers/users.types'
 
@@ -22,10 +22,10 @@ export interface DiscoverProfileProps {
   remainingSuperLikes?: number
   hideHeartIcon?: boolean
   setScrollEnabled?: (v: boolean) => void
-  setSendSuperLikeAnimation: (v: boolean) => void,
+  setSendSuperLikeAnimation: (v: boolean) => void
   setHeartIconAnimation: (v: boolean) => void
   setAnimationStatus: (v: boolean) => void
-  parenScrollViewRef: {current: any}
+  parenScrollViewRef: MutableRefObject<ReactElement>
   isScrolling: boolean
 }
 export type LikeType = 'image' | 'quote'
