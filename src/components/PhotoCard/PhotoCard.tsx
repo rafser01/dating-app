@@ -8,7 +8,12 @@ import { SCREEN_WIDTH } from '../../constants/layout'
 const IMAGE_SIZE_90 = SCREEN_WIDTH * 0.9
 const IMAGE_SIZE_80 = SCREEN_WIDTH * 0.85
 
-const PhotoCard = ({ imageUrl, imageStyle, isAnimate }: PhotoCardProps) => {
+const PhotoCard = ({
+  imageUrl,
+  imageStyle,
+  isAnimate,
+  onLoadEnd,
+}: PhotoCardProps) => {
   const [width, setWidth] = useState(IMAGE_SIZE_90)
   const widthAnimate = useRef(
     new Animated.Value(Math.abs(SCREEN_WIDTH * 0.9))
@@ -31,6 +36,7 @@ const PhotoCard = ({ imageUrl, imageStyle, isAnimate }: PhotoCardProps) => {
   return (
     <View style={styles.photoCardContainer}>
       <Image
+        onLoadEnd={onLoadEnd}
         url={imageUrl}
         style={[
           styles.imageStyle,
@@ -54,7 +60,5 @@ const styles = StyleSheet.create({
   photoCardContainer: {
     marginTop: 8,
     marginBottom: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 })

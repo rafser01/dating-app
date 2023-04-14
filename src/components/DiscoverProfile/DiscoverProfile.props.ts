@@ -1,3 +1,6 @@
+import { MutableRefObject, ReactElement } from 'react'
+import { View } from 'react-native'
+import { TUpsertGradeRequest } from '../../fetchers/grades.types'
 import { TUser } from '../../fetchers/users.types'
 
 export interface DiscoverProfileProps {
@@ -6,5 +9,23 @@ export interface DiscoverProfileProps {
   hideUserTitle?: boolean
   isOutOfLikes: boolean
   hideLikeButton: boolean
+  headerHeight: number
+  showActionSheet: () => void
+  discoveryHeaderRef?: MutableRefObject<View>
+  setShowTab: (v: boolean) => void
+  mutateUpsertGrade: (v: TUpsertGradeRequest) => void
+  setLikesDecisionVisible: (v: boolean) => boolean
+  sendLike: () => void
+  from: 'discover' | 'likes'
+  type: 'image' | 'quote'
+  id: string
+  remainingSuperLikes?: number
+  hideHeartIcon?: boolean
+  setScrollEnabled?: (v: boolean) => void
+  setSendSuperLikeAnimation: (v: boolean) => void
+  setHeartIconAnimation: (v: boolean) => void
+  setAnimationStatus: (v: boolean) => void
+  parenScrollViewRef: MutableRefObject<ReactElement>
+  isScrolling: boolean
 }
 export type LikeType = 'image' | 'quote'

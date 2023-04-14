@@ -35,6 +35,7 @@ const RoundButton = ({
 
   return (
     <RoundButtonContainer
+      hitSlop={{ top: 5, left: 5, right: 5, bottom: 5 }}
       {...props}
       backgroundColor={backgroundColor}
       style={shadowBackgroundStyle}>

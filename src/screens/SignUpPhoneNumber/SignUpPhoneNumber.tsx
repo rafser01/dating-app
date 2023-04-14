@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { useState } from 'react'
 
 import { useMutation } from 'react-query'
@@ -28,7 +28,7 @@ const SignUpPhoneNumberScreen = ({
 }: SignUpPhoneNumberProps) => {
   const [phone, setPhone] = useState('')
   const [showError, setShowError] = useState(false)
-
+  const input = useRef()
   const { mutate: mutateCreateOTP, isLoading: loadingCreateOTP } = useMutation(
     (phone: string) => createOTP(phone),
     {
@@ -76,6 +76,11 @@ const SignUpPhoneNumberScreen = ({
       phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, '')
     )
   }
+  useEffect(() => {
+    setTimeout(() => {
+      input?.current?.focus()
+    }, 600)
+  }, [])
 
   return (
     <>
@@ -89,12 +94,12 @@ const SignUpPhoneNumberScreen = ({
         <SignUpPhoneNumberContainer>
           <SignUpPhoneNumberCountryCode />
           <Input
+            ref={input}
             value={phone}
             testID={testAutomationIds.testPhone}
             onChangeText={handlePhoneChange}
             style={styles.inputStyle}
             keyboardType="numeric"
-            autoFocus
             maxLength={12}
           />
         </SignUpPhoneNumberContainer>

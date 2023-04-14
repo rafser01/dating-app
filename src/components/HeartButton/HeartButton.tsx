@@ -29,13 +29,6 @@ const HeartButton = ({
   const onPressHeart = () => {
     // NOTE: Heart Icon non filled
     // setLiked(!liked)
-    Animated.spring(scale, {
-      toValue: 2,
-      friction: 3,
-      useNativeDriver: true,
-    }).start(() => {
-      scale.setValue(0)
-    })
 
     onPressed && onPressed()
   }

@@ -4,4 +4,5 @@ export type ImageProps = {
   url: string | undefined | null
   style: StyleProp<ImageStyle>
   loaderStyle?: StyleProp<ViewStyle>
+  onLoadEnd?: () => void
 }

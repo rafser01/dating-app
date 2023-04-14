@@ -3,7 +3,8 @@ import {
   TProfileMeasurement,
   TSelectedElement,
 } from '../store/likes/Likes.type'
-
+import { RecommendedUser } from '../fetchers/users.types'
+import _ from 'lodash'
 /**
  * @description device is android or ios
  * @returns true if ios else false
@@ -57,4 +58,12 @@ export const extractSelectedElement = (
         return
     }
   }
+}
+
+export const mergeRecommendations = (
+  source: RecommendedUser[],
+  latest: RecommendedUser[]
+) => {
+  const updated = _.unionBy(source, latest, 'id')
+  return updated
 }
