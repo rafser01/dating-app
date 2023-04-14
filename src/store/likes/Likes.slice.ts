@@ -20,6 +20,8 @@ const initialState = {
   friendQuotes: [] as TUserQuote[],
   recommendedUsers: [] as RecommendedUser[],
   recommendedUserOnScreen: null as RecommendedUser | null,
+  temp_recommendations: [] as RecommendedUser[],
+  temp_currentRecommendationIndex: null as number | null,
 }
 
 export const getUserInterestedThunk = createAsyncThunk(
@@ -90,6 +92,19 @@ const LikesSlice = createSlice({
         state.recommendedUsers = payload
       }
     },
+    updateRecommendations: (
+      state,
+      {
+        payload,
+      }: { payload: { recommendations: RecommendedUser[]; index: number } }
+    ) => {
+      state.temp_recommendations = payload.recommendations
+      if (!payload.recommendations?.length) {
+        state.temp_currentRecommendationIndex = null
+      } else {
+        state.temp_currentRecommendationIndex = payload.index
+      }
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(getUserInterestedThunk.pending, (state) => {
@@ -117,5 +132,6 @@ export const {
   updateMeasurement,
   updateSelectedElement,
   updateFriendQuotes,
+  updateRecommendations,
 } = LikesSlice.actions
 export default LikesSlice.reducer

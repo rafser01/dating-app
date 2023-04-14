@@ -30,6 +30,7 @@ const ItsAMatch = ({
   navigation,
   isVisible,
   setVisibility,
+  setRecommendations,
 }: ItsAMatchProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
   const [isLoader, setLoader] = useState<boolean>(false)
@@ -84,6 +85,7 @@ const ItsAMatch = ({
       return
     }
     if (conversation) {
+      setRecommendations && setRecommendations()
       setVisibility(false)
       dispatch(setConversation(conversation))
       navigation.push('MESSAGES_NAVIGATOR')

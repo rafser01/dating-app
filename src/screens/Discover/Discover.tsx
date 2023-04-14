@@ -106,7 +106,10 @@ import { Feedback } from '../../components/Feedback/Feedback'
 import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
 import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
 import { ampli } from '../../ampli'
-import { getUserInterestedThunk } from '../../store/likes'
+import {
+  getUserInterestedThunk,
+  updateRecommendations,
+} from '../../store/likes'
 import { SendSuperLikesAnimation } from '../LikesDecision/SendSuperLikesAnimation'
 
 import { useLocations } from '../../hooks/use-locations/useLocations'
@@ -124,7 +127,12 @@ import {
 } from '../../constants/animation'
 import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
 import { mergeRecommendations } from '../../utils/helper'
+import { useIsFocused } from '@react-navigation/native'
 let prevOffset = 0
+
+// on open its a match, keep the recommendations in store
+// set store empty once back to this screen again
+// this will fix empty profiles while back to discovery from chat
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -177,6 +185,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { isImageLoading } = useSelector(
     (state: RootState) => state.commonStore
   )
+  const { temp_recommendations, temp_currentRecommendationIndex } = useSelector(
+    (state: RootState) => state.likes
+  )
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
   const [isVisibleItsAMatch, setItsAMatchVisibility] = useState<boolean>(false)
   const [isAnimating, setAnimationStatus] = useState<boolean>(false)
@@ -192,6 +203,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
     }
   )
+  const isFocused = useIsFocused()
+
+  useEffect(() => {
+    if (temp_recommendations?.length && isFocused) {
+      if (typeof temp_currentRecommendationIndex == 'number') {
+        setCurrentRecommendationIndex(temp_currentRecommendationIndex)
+      }
+      setRecommendations(temp_recommendations)
+
+      setTimeout(() => {
+        dispatch(updateRecommendations({ recommendations: [], index: 0 }))
+      }, 1000)
+    }
+  }, [isFocused])
 
   useEffect(() => {
     if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
@@ -1105,9 +1130,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           }
         }}
         navigation={navigation}
+        setRecommendations={() => {
+          const items = [...recommendations]
+          items.shift()
+          dispatch(
+            updateRecommendations({
+              recommendations: items,
+              index: currentRecommendationIndex - 1,
+            })
+          )
+        }}
       />
       {loadingUserRecommendations ||
-      (recommendations?.length && isImageLoading) ? (
+      (recommendations?.length && isImageLoading) ||
+      temp_recommendations?.length ? (
         <MainContainer style={styles.loaderAnimationStyle}>
           <GatherAnimationLogo />
         </MainContainer>
