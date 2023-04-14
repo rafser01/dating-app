@@ -358,7 +358,7 @@ const DiscoverProfile = forwardRef(
       setMatch(false)
       setScrollEnabled && setScrollEnabled(true)
       if (isSending) {
-        commonStyleScale.value = withTiming(0, { duration: DURATION_C * 2 })
+        // commonStyleScale.value = withTiming(0, { duration: DURATION_C * 2 })
         setAnimationStatus && setAnimationStatus(true)
         const duration = 0
         titleDisplay.value = withTiming(0, { duration })
