@@ -95,8 +95,12 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
       ) : (
         <>
           <ProfileContainer>
-            <ScrollView>
-              <DiscoverProfile user={conversationUser} hideUserTitle />
+            <ScrollView showsVerticalScrollIndicator={false}>
+              <DiscoverProfile
+                user={conversationUser}
+                hideUserTitle
+                hideHeartIcon
+              />
             </ScrollView>
           </ProfileContainer>
           <ProfileInputContainer>
