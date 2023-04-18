@@ -15,8 +15,8 @@ import { useDispatch } from 'react-redux'
 import { validateUserProfile } from '../../fetchers/users'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
-import CheckIcon from '../../assets/icons/checkmark.png'
-import LandingLogo from '../../assets/icons/new-logo-purple.png'
+import CheckIcon from '../../assets/icons/checkmark_v2.png'
+import LandingLogo from '../../assets/icons/gather_logo_v2_deep_purple.png'
 
 import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
 import { getUserThunk } from '../../store/user/User.slice'
@@ -158,11 +158,19 @@ const styles = StyleSheet.create({
     height: '100%',
     flexDirection: 'column',
   },
-  landingLogoContainer: { marginTop: '30%', marginBottom: 10 },
-  logoStyle: { width: 70, height: 70 },
-  welcomeContainer: { marginVertical: 10, flexDirection: 'column' },
+  landingLogoContainer: {
+    marginTop: '30%',
+    justifyContent: 'center',
+    alignSelf: 'center',
+  },
+  logoStyle: { width: 500, height: 230 },
+  welcomeContainer: {
+    marginTop: -60,
+    flexDirection: 'column',
+    alignSelf: 'center',
+  },
   welcomeText: {
-    fontSize: IS_BIG_SCREEN ? 34 : 28,
+    fontSize: IS_BIG_SCREEN ? 34 : 30,
     fontWeight: '700',
   },
   reviewText: {
