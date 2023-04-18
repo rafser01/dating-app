@@ -1,7 +1,7 @@
 export const palette = {
-  primary: '#6A41ED',
-  accent: '#6A41ED',
-  activeLink: '#6A41ED',
+  primary: '#5A3E79',
+  accent: '#5A3E79',
+  activeLink: '#5A3E79',
   divider: '#ededed',
   error: '#E01213',
   background: 'white',
