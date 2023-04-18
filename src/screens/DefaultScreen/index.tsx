@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
   container: {
     height: SCREEN_HEIGHT,
     width: SCREEN_WIDTH,
-    backgroundColor: palette.primary,
+    backgroundColor: palette.white,
     flex: 1,
   },
 })

@@ -207,6 +207,6 @@ RootNavigator.displayName = 'RootNavigator'
 
 const styles = StyleSheet.create({
   cardStyle: {
-    backgroundColor: palette.primary,
+    backgroundColor: palette.white,
   },
 })

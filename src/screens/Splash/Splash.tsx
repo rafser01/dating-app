@@ -9,6 +9,7 @@ import { setLoggedIn, setUser } from '../../store/user'
 import { useIsFocused } from '@react-navigation/native'
 import { GatherAnimationLogo } from './GatherAnimationLogo'
 import useNotificationBadge from '../../hooks/use-notification-badge'
+import { SCREEN_HEIGHT } from '../../constants'
 
 export const Splash = () => {
   const isFocused = useIsFocused()
@@ -37,7 +38,7 @@ export const Splash = () => {
     }
   }, [error])
   return (
-    <MainContainer>
+    <MainContainer style={{ paddingTop: SCREEN_HEIGHT / 3 }}>
       <GatherAnimationLogo />
     </MainContainer>
   )
