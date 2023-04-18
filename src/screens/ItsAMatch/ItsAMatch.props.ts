@@ -5,4 +5,5 @@ export interface ItsAMatchProps {
   isVisible: boolean
   setVisibility: (value: boolean) => void
   from?: string
+  setRecommendations?: () => void
 }
