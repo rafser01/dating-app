@@ -821,17 +821,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       {isNotificationVisible() == true && !shouldRefreshLikesPromptShow && (
         <NotifyMe />
       )}
-      {!subscription?.is_subscribed && isOutOfLikes && (
-        <UpgradeModalContainer style={styles.upgradeModal}>
-          <UpgradePrompt
-            promptText={translate('discover.noMoreLikesToday')}
-            onPressUpgrade={() =>
-              setIsSubscriptionVisible(!isSubscriptionVisible)
-            }
-            buttonText="Upgrade"
-          />
-        </UpgradeModalContainer>
-      )}
+      {!subscription?.is_subscribed &&
+        isOutOfLikes &&
+        !loadingUserRecommendations &&
+        !isImageLoading && (
+          <UpgradeModalContainer style={styles.upgradeModal}>
+            <UpgradePrompt
+              promptText={translate('discover.noMoreLikesToday')}
+              onPressUpgrade={() =>
+                setIsSubscriptionVisible(!isSubscriptionVisible)
+              }
+              buttonText="Upgrade"
+            />
+          </UpgradeModalContainer>
+        )}
       {isNotificationVisible() == 'notify' && (
         <UpgradeModalContainer>
           <UpgradePrompt
