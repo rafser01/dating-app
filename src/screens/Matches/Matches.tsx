@@ -5,7 +5,6 @@ import { useSelector } from 'react-redux'
 import ChatList from '../../components/ChatList'
 import { MessageListShimmer } from '../../components/MessageList/Shimmer'
 import EmptySection from '../../components/EmptySection'
-import EmptySvgIcon from '../../assets/svgs/Message.svg'
 
 import { MatchesProps } from './Matches.props'
 import { MatchesContainer, MatchesEmptyContainer } from './Matches.styled'
@@ -19,6 +18,8 @@ import { getUserThunk } from '../../store/user'
 import { useTheme } from 'styled-components'
 import { translate } from '../../i18n'
 import { setConversation } from '../../store/matches'
+import { Image } from 'react-native'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { conversations, isConversationsLoading, loading } = useSelector(
@@ -53,7 +54,16 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
         <MatchesEmptyContainer>
           <EmptySection
             message={translate('matches.youAreNewHere')}
-            Svg={EmptySvgIcon}
+            Image={
+              <Image
+                source={require('../../assets/icons/Matches_empty.png')}
+                style={{
+                  width: SCREEN_WIDTH * 0.6,
+                  height: SCREEN_HEIGHT * 0.3,
+                }}
+              />
+            }
+            description={translate('matches.emptyMatchesDescription')}
           />
         </MatchesEmptyContainer>
       ) : (

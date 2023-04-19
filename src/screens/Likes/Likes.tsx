@@ -2,12 +2,11 @@ import React, { useEffect, useState } from 'react'
 import Image from '../../components/Image'
 import { useMutation, useQueryClient } from 'react-query'
 import { BlurView } from '@react-native-community/blur'
-import { Platform, RefreshControl, View } from 'react-native'
+import { Platform, RefreshControl, View, Image as RNImage } from 'react-native'
 
 import { updateUserProfile } from '../../fetchers/users'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
-import HeartIcon from '../../assets/svgs/Heart.svg'
 import EmptySection from '../../components/EmptySection'
 import LikeCard from '../../components/LikeCard'
 import { LikesProps } from './Likes.props'
@@ -33,6 +32,7 @@ import { Color } from '../../theme/color'
 import useSubscription from '../../hooks/use-subscription'
 import { translate } from '../../i18n'
 import { getUserInterestedThunk } from '../../store/likes'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const dispatch = useDispatch<AppDispatch>()
@@ -138,7 +138,16 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           showsVerticalScrollIndicator={false}>
           <EmptySection
             message={translate('likes.youAreNewHereKeepLiking')}
-            Svg={HeartIcon}
+            Image={
+              <RNImage
+                source={require('../../assets/icons/EmptyLikes.png')}
+                style={{
+                  width: SCREEN_WIDTH * 0.6,
+                  height: SCREEN_HEIGHT * 0.3,
+                }}
+              />
+            }
+            description={translate('likes.emptyLikesDescription')}
           />
           <TutorialModal
             visible={showTutorialModal}
