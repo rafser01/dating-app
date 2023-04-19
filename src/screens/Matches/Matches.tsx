@@ -18,7 +18,7 @@ import { getUserThunk } from '../../store/user'
 import { useTheme } from 'styled-components'
 import { translate } from '../../i18n'
 import { setConversation } from '../../store/matches'
-import { Image } from 'react-native'
+import { Image, StyleSheet } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
@@ -51,7 +51,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   return (
     <MatchesContainer>
       {!conversations || conversations?.data?.length == 0 ? (
-        <MatchesEmptyContainer>
+        <MatchesEmptyContainer style={styles.emptyContainer}>
           <EmptySection
             message={translate('matches.youAreNewHere')}
             Image={
@@ -74,3 +74,6 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
 }
 
 export default MatchesScreen
+const styles = StyleSheet.create({
+  emptyContainer: { alignSelf: 'center', marginTop: SCREEN_HEIGHT * 0.11 },
+})

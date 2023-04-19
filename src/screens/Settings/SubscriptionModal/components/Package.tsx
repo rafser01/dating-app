@@ -43,6 +43,7 @@ export const Package: React.FC<PackageProps> = ({
 
   return (
     <PackagePressable
+      style={styles.pressAbleContainer}
       key={index}
       selected={selected}
       index={index}

@@ -131,7 +131,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           contentContainerStyle={styles.emptyContainerStyle}
           refreshControl={
             <RefreshControl
-              refreshing={isLoadingUserInterested}
+              // refreshing={isLoadingUserInterested}
               onRefresh={() => dispatch(getUserInterestedThunk())}
             />
           }

@@ -5,7 +5,6 @@ import {
   SafeAreaView,
   StyleSheet,
   TouchableOpacity,
-  ScrollView,
 } from 'react-native'
 import FastImage from 'react-native-fast-image'
 
@@ -51,8 +50,8 @@ const WelcomeScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
+      <View
+        // showsVerticalScrollIndicator={false}
         style={styles.scrollViewStyle}>
         <View style={styles.landingLogoContainer}>
           <FastImage
@@ -114,7 +113,7 @@ const WelcomeScreen = () => {
           style={styles.button}>
           <Text style={styles.buttonText}>{translate('welcome.iAgree')}</Text>
         </TouchableOpacity>
-      </ScrollView>
+      </View>
     </SafeAreaView>
   )
 }
@@ -161,6 +160,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     flexDirection: 'column',
+    flex: 1,
   },
   landingLogoContainer: {
     paddingTop: SCREEN_HEIGHT * 0.15,

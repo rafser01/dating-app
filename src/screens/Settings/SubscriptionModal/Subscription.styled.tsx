@@ -134,7 +134,7 @@ export const styles = StyleSheet.create({
     marginTop: 'auto',
   },
   modal: { marginHorizontal: 0, marginBottom: 0 },
-  priceText: { paddingBottom: 20 },
+  priceText: {},
   subscriptionRow: { flexDirection: 'row' },
   selectedPointerStyle: {
     width: 14,
@@ -150,4 +150,5 @@ export const styles = StyleSheet.create({
     backgroundColor: theme.colors.grey2,
     alignSelf: 'center',
   },
+  pressAbleContainer: { justifyContent: 'center', alignSelf: 'center' },
 })
