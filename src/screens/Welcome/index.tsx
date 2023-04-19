@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 25,
     position: 'absolute',
-    top: SCREEN_HEIGHT - 130,
+    top: SCREEN_HEIGHT - SCREEN_HEIGHT * 0.15,
   },
   buttonText: {
     color: theme.colors.white,

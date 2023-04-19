@@ -40,7 +40,7 @@ export const palette = {
   purpleLight: '#91A6FF',
   darkYellow: '#FFBE00',
   lightYellow: '#FFE59A',
-  yellow6: '#DFA780',
+  yellow6: '#CDAD9E',
   yellow1: '#EBE1DA',
   superLikeButtonColor: '#BDA6C1',
   mostPopularColor: '#FFBC00',

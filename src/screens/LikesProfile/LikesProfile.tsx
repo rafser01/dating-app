@@ -48,7 +48,7 @@ import { CommentedPicture } from '../../components/CommentedPicture/CommentedPic
 import { RecommendedUser, TUser } from '../../fetchers/users.types'
 import { translate } from '../../i18n'
 import { styles } from '../Discover/Discover'
-import MessageIconRegular from '../../assets/icons/heart_deep_purple.png'
+import MessageIconRegular from '../../assets/icons/Message_v2_icon.png'
 import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
 import ItsAMatch from '../ItsAMatch'

@@ -54,7 +54,7 @@ import { DiscoverContent } from './Discover.styled'
 
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
-import MessageIconRegular from '../../assets/icons/heart_deep_purple.png'
+import MessageIconRegular from '../../assets/icons/Message_v2_icon.png'
 import MessageIconSuperLike from '../../assets/icons/message-superlike.png'
 import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 
