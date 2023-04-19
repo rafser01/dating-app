@@ -43,4 +43,5 @@ export const palette = {
   yellow6: '#DFA780',
   yellow1: '#EBE1DA',
   superLikeButtonColor: '#BDA6C1',
+  mostPopularColor: '#FFBC00',
 }
