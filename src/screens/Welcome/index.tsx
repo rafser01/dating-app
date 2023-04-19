@@ -69,19 +69,7 @@ const WelcomeScreen = () => {
             {translate('welcome.reviewGuideLines')}
           </Text>
         </View>
-        <View>
-          <View style={styles.rules}>
-            <FastImage
-              source={CheckIcon}
-              resizeMode="contain"
-              style={styles.checkIconStyle}
-            />
-            <Text style={styles.title}>{translate('welcome.meaningful')}</Text>
-          </View>
-          <Text style={styles.subTitle}>
-            {translate('welcome.description')}
-          </Text>
-        </View>
+
         <View>
           <View style={styles.rules}>
             <FastImage
@@ -100,9 +88,24 @@ const WelcomeScreen = () => {
               resizeMode="contain"
               style={styles.checkIconStyle}
             />
-            <Text style={styles.title}>{translate('common.safe')}</Text>
+            <Text style={styles.title}>{translate('welcome.intentional')}</Text>
           </View>
-          <Text style={styles.subTitle}>{translate('welcome.beCareful')}</Text>
+          <Text style={styles.subTitle}>
+            {translate('welcome.intentionalDescription')}
+          </Text>
+        </View>
+        <View>
+          <View style={styles.rules}>
+            <FastImage
+              source={CheckIcon}
+              resizeMode="contain"
+              style={styles.checkIconStyle}
+            />
+            <Text style={styles.title}>{translate('welcome.fun')}</Text>
+          </View>
+          <Text style={styles.subTitle}>
+            {translate('welcome.funDescription')}
+          </Text>
         </View>
 
         <TouchableOpacity
@@ -138,7 +141,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 5,
-    marginTop: 20,
+    marginTop: 30,
   },
   button: {
     backgroundColor: Color.PURPLE,
@@ -147,7 +150,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 25,
-    marginVertical: '20%',
+    position: 'absolute',
+    top: SCREEN_HEIGHT - 130,
   },
   buttonText: {
     color: theme.colors.white,
@@ -159,13 +163,14 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
   },
   landingLogoContainer: {
-    marginTop: '30%',
+    paddingTop: SCREEN_HEIGHT * 0.15,
+    height: SCREEN_HEIGHT * 0.2,
     justifyContent: 'center',
     alignSelf: 'center',
   },
-  logoStyle: { width: 500, height: 230 },
+  logoStyle: { width: 350, height: 100 },
   welcomeContainer: {
-    marginTop: -60,
+    marginTop: 30,
     flexDirection: 'column',
     alignSelf: 'center',
   },

@@ -184,7 +184,11 @@
     "description": "Real, meaningful relationships happen in real life. Meet and chat here, but don't let it stay here.",
     "beKind": "Be kind and respectful and keep with Church teachings. Talk and listen as Christ would.",
     "beCareful": " Be careful about sharing info. We all want to make real relationships in person but safety comes first.",
-    "iAgree": "I Agree"
+    "iAgree": "I Agree",
+    "intentional": "Intentional",
+    "intentionalDescription": "Intentionality leads to better relationships. We believe in quality over quantity.",
+    "fun": "Fun",
+    "funDescription": "We’re not in a rush and keep it light-hearted. Let’s take it slow and have fun."
   },
   "accountModal": {
     "account": "Account",
