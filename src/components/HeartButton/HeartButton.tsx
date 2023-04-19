@@ -72,7 +72,7 @@ const HeartButton = ({
           as={Animated.View}
           style={heartBounceButtonStyle}>
           {loading ? (
-            <ActivityIndicator size={'small'} color={palette.primary} />
+            <ActivityIndicator size={'small'} color={palette.yellow6} />
           ) : (
             <>
               <HeartLeftSide />

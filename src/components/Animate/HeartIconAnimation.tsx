@@ -7,7 +7,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
-import HeartIcon from '../../assets/icons/heart_primary.png'
+import HeartIcon from '../../assets/icons/heart_animation_icon.png'
 import { DURATION_D } from '../../constants/animation'
 import { StyleSheet } from 'react-native'
 

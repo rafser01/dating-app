@@ -40,5 +40,5 @@ export const palette = {
   purpleLight: '#91A6FF',
   darkYellow: '#FFBE00',
   lightYellow: '#FFE59A',
-  yellow6: "#DFA780"
+  yellow6: '#DFA780',
 }
