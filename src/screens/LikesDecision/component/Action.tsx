@@ -53,8 +53,20 @@ export const Action: React.FC<Props> = ({
               : styles.reLikeButton
           }
           text={likesText}
-          color={isSuperLike ? palette.yellow1 : palette.primary}
-          textProps={{ color: isSuperLike ? palette.black : palette.white }}
+          color={
+            hasSuperLikeFunc
+              ? palette.yellow1
+              : isSuperLike
+              ? palette.yellow1
+              : palette.primary
+          }
+          textProps={{
+            color: hasSuperLikeFunc
+              ? palette.black
+              : isSuperLike
+              ? palette.black
+              : palette.white,
+          }}
         />
       </View>
       <TouchableOpacity onPress={close} style={styles.cancelBtn}>
