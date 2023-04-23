@@ -969,6 +969,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   setAnimationStatus={setAnimationStatus}
                   parenScrollViewRef={topRef}
                   isScrolling={isScrolling}
+                  isMatchDecision={recommendedUser?.interested}
                 />
               </Animated.View>
               <Animated.View

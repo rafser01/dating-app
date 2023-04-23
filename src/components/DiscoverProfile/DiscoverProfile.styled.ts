@@ -2,7 +2,7 @@ import { View } from 'react-native'
 import styled from 'styled-components/native'
 import { StyleSheet } from 'react-native'
 import { Text } from '../../components'
-import { SCREEN_WIDTH } from '../../constants/layout'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { typography } from '../../theme/typography'
 import { scale } from '../../utils/media'
 
@@ -49,15 +49,27 @@ export const DiscoverProfileBottomView = styled(View)`
 `
 
 export const styles = StyleSheet.create({
-  name: {
+  matchDecisionName: {
     fontSize: 26,
     fontFamily: typography.timesBold,
   },
-  nameTouchable: {
+  name: {
+    fontSize: 28,
+    fontFamily: typography.timesBold,
+    marginTop: SCREEN_HEIGHT * 0.005,
+  },
+  matchDecisionNameTouchable: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 3,
   },
+  nameTouchable: {
+    flexDirection: 'row',
+    paddingHorizontal: 3,
+    marginTop: SCREEN_HEIGHT * 0.05,
+    justifyContent: 'space-between',
+  },
   flex1: { flex: 1 },
   marginHorizontal20: { marginLeft: -20, marginRight: -20 },
+  flexEnd: { alignSelf: 'flex-end' },
 })

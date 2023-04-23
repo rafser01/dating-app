@@ -92,6 +92,7 @@ const DiscoverProfile = forwardRef(
       setAnimationStatus,
       parenScrollViewRef,
       isScrolling,
+      isMatchDecision,
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -252,7 +253,6 @@ const DiscoverProfile = forwardRef(
     })
     useEffect(() => {
       Keyboard.addListener('keyboardDidShow', (evt) => {
-        // // eslint-disable-next-line
         commentAnimateViewRef?.current?.measure(
           (fx, fy, width, height, px, py) => {
             const overLap = py - evt?.endCoordinates?.screenY
@@ -587,6 +587,30 @@ const DiscoverProfile = forwardRef(
     }))
 
     const showHideHeartIcon = hideHeartIcon || isElementSelected
+    const renderNonScrolledTitle = () => {
+      if (isMatchDecision) {
+        return (
+          <>
+            <Text
+              style={isMatchDecision ? styles.matchDecisionName : styles.name}>
+              {user.first_name}
+            </Text>
+            <TouchableOpacity onPress={showActionSheet}>
+              <ReportIcon source={DotIcon} />
+            </TouchableOpacity>
+          </>
+        )
+      } else {
+        return (
+          <>
+            <Text style={styles.name}>{user.first_name}</Text>
+            <TouchableOpacity style={styles.flexEnd} onPress={showActionSheet}>
+              <ReportIcon source={DotIcon} />
+            </TouchableOpacity>
+          </>
+        )
+      }
+    }
     return (
       <>
         <AnimatedBlurView
@@ -606,11 +630,13 @@ const DiscoverProfile = forwardRef(
                 setNameViewHeight(event?.nativeEvent?.layout?.height)
               }
             }}
-            style={[styles.nameTouchable, titleViewGroup]}>
-            <Text style={styles.name}>{user.first_name}</Text>
-            <TouchableOpacity onPress={showActionSheet}>
-              <ReportIcon source={DotIcon} />
-            </TouchableOpacity>
+            style={[
+              isMatchDecision
+                ? styles.matchDecisionNameTouchable
+                : styles.nameTouchable,
+              titleViewGroup,
+            ]}>
+            {renderNonScrolledTitle()}
           </Animated.View>
         )}
         {renderTitleAnimation()}

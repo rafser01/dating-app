@@ -32,8 +32,7 @@ export const useAnimationUtilities = (component: SelectedComponent) => {
     return (
       scrollY +
       center -
-      (component.height * COMPONENT_HEIGHT_VISIBLE_PORTION) / 2 -
-      5
+      (component.height * COMPONENT_HEIGHT_VISIBLE_PORTION) / 2
     )
   }
 

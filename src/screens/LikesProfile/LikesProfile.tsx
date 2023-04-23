@@ -405,6 +405,7 @@ const LikesProfileScreen = ({
                   discoveryHeaderRef={headerRef}
                   setHeartIconAnimation={setHeartIconAnimation}
                   parenScrollViewRef={scrollViewRef}
+                  isMatchDecision={true}
                 />
               </Animated.View>
               {!isLike && (
