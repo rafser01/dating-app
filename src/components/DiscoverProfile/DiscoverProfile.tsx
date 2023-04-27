@@ -13,6 +13,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   Keyboard,
+  Platform,
 } from 'react-native'
 import { useQuery } from 'react-query'
 
@@ -48,9 +49,11 @@ import Animated, {
 } from 'react-native-reanimated'
 import { useAnimationUtilities } from '../../hooks/use-animation-utilities/useAnimationUtilities'
 import { BlurView } from '@react-native-community/blur'
+import { BlurView as ExpoBlurView } from 'expo-blur'
 import { SelectedComponent } from '../../hooks/use-animation-utilities/TAnimationsUtilities'
 import { TitleBar } from '../../screens/LikesDecision/component/TitleBar'
 import {
+  ANDROID_INTENSITY_FOR_BLUR_VIEW,
   DURATION_A,
   DURATION_B,
   DURATION_C,
@@ -315,6 +318,9 @@ const DiscoverProfile = forwardRef(
       commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, {
         duration: DURATION_D * 2,
       })
+      if (Platform.OS == 'android') {
+        intensity.value = withTiming(ANDROID_INTENSITY_FOR_BLUR_VIEW, { duration: DURATION_C })
+      }
       setElementSelection(true)
       setElementPosition(translateY)
       setElementZIndex(zIndex)
@@ -353,6 +359,9 @@ const DiscoverProfile = forwardRef(
     const onClose = (isSending = false, type: 'like' | 'match' = 'like') => {
       if (!elementPosition || !elementZIndex) {
         return
+      }
+      if (Platform.OS == 'android') {
+        intensity.value = withTiming(0, { duration: DURATION_C })
       }
       setElementSelection(false)
       setMatch(false)
@@ -417,7 +426,9 @@ const DiscoverProfile = forwardRef(
       }, duration)
     }
 
-    const AnimatedBlurView = Animated.createAnimatedComponent(BlurView)
+    const AnimatedBlurView = Animated.createAnimatedComponent(
+      Platform.OS == 'ios' ? BlurView : ExpoBlurView
+    )
     const ChildBlurView = ({ children, style }) => (
       <AnimatedBlurView
         blurAmount={0}
@@ -611,9 +622,11 @@ const DiscoverProfile = forwardRef(
         )
       }
     }
+    const intensity = useSharedValue(0)
     return (
       <>
         <AnimatedBlurView
+        intensity={intensity.value}
           reducedTransparencyFallbackColor={'black'}
           blurType="thickMaterialLight"
           blurAmount={20}

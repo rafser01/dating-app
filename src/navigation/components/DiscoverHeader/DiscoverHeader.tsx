@@ -3,6 +3,8 @@ import React, {
   useEffect,
   useImperativeHandle,
   useMemo,
+  useReducer,
+  useState,
 } from 'react'
 import { Text, StyleSheet } from 'react-native'
 import Animated, {
@@ -31,17 +33,18 @@ const DiscoverHeader = forwardRef(
       renderIcon,
       remove,
       name,
-      scrolled,
+      // scrolled,
       setHeaderComponentHeight,
     }: DiscoverHeaderProps,
     ref
   ) => {
     const { top } = useSafeAreaInsets()
-
+    const [scrolled, setScrolled] = useState<boolean>(false)
     const shouldRenderIcon = useMemo(
       () => !!iconProps || !!renderIcon,
       [iconProps, renderIcon]
     )
+    const [, forceUpdate] = useReducer(x => x+1, 0)
     const rootBlurViewOpacity = useSharedValue(0)
     const containerAnimation = useAnimatedStyle(() => {
       return {
@@ -62,8 +65,12 @@ const DiscoverHeader = forwardRef(
       onClose() {
         rootBlurViewOpacity.value = withTiming(1, { duration: 100 })
       },
+      forceUpdate(scrolled) {
+        // console.log('force update, ', scrolled)
+        // forceUpdate()
+        // setScrolled(scrolled)
+      }
     }))
-
     return (
       <>
         {/* <AnimatedBlurView blurAmount={20} reducedTransparencyFallbackColor={'white'} blurType='material' style={[StyleSheet.absoluteFill,  rootBlurViewStyle, {position: 'absolute',height: headerComponentHeight}, { marginLeft: -20, marginRight: -20 }]} /> */}
