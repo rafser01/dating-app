@@ -191,6 +191,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // const [isScrolling, setScrolling] = useState<boolean>(false)
   const isScrolling = useRef(false) as MutableRefObject<boolean>
   const scrolled = useRef(false) as MutableRefObject<boolean>
+  const scrollY = useRef(0) as MutableRefObject<number>
   const headerZIndex = useSharedValue(0)
   const headerStyle = useAnimatedStyle(() => ({
     opacity: interpolate(headerZIndex.value, [0, 1], [0, 1]),
@@ -595,6 +596,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     // setContentScrollY(e?.nativeEvent?.contentOffset?.y) TODO: scroll bar jerky on android
+    scrollY.current = e?.nativeEvent?.contentOffset?.y
     const scrollSensitivity = 4 / 3
     const offset = contentScrollY / scrollSensitivity
     const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
@@ -1027,6 +1029,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   parenScrollViewRef={topRef}
                   isScrolling={isScrolling?.current}
                   isMatchDecision={recommendedUser?.interested}
+                  updateScrollYPosition = {() => {
+                    setContentScrollY(scrollY.current)
+                  }}
                 />
               </Animated.View>
               <Animated.View
@@ -1122,6 +1127,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     })
                     return
                   }
+                  setContentScrollY(scrollY?.current)
                   recommendedUser?.images?.length &&
                     discoverProfileRef?.current?.onMessageIconPress()
                 }}

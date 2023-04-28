@@ -96,6 +96,7 @@ const DiscoverProfile = forwardRef(
       parenScrollViewRef,
       isScrolling,
       isMatchDecision,
+      updateScrollYPosition
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -175,6 +176,7 @@ const DiscoverProfile = forwardRef(
       compoent: MutableRefObject<ReactElement>,
       type: 'image' | 'quote'
     ) => {
+      updateScrollYPosition && updateScrollYPosition()
       return new Promise((resolve) => {
         if (compoent?.current) {
           // // eslint-disable-next-line

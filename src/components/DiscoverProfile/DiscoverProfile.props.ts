@@ -28,5 +28,6 @@ export interface DiscoverProfileProps {
   parenScrollViewRef: MutableRefObject<ReactElement>
   isScrolling: boolean
   isMatchDecision?: boolean
+  updateScrollYPosition?: () => void
 }
 export type LikeType = 'image' | 'quote'

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { MutableRefObject, useRef, useState } from 'react'
 import {
   Alert,
   Animated,
@@ -308,7 +308,8 @@ const LikesProfileScreen = ({
     // actionSheet.current.show()
   }
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    setContentScrollY(e.nativeEvent.contentOffset.y)
+    // setContentScrollY(e.nativeEvent.contentOffset.y)
+    scrollY.current = e?.nativeEvent?.contentOffset?.y
     const scrollSensitivity = 4 / 3
     const offset = e.nativeEvent.contentOffset.y / scrollSensitivity
     const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
@@ -324,6 +325,8 @@ const LikesProfileScreen = ({
     setShowTab(!scrollDown)
   }
   const scrollViewRef = useRef()
+  const scrollY = useRef(0) as MutableRefObject<number>
+
   return (
     <>
       <View>
@@ -406,6 +409,9 @@ const LikesProfileScreen = ({
                   setHeartIconAnimation={setHeartIconAnimation}
                   parenScrollViewRef={scrollViewRef}
                   isMatchDecision={true}
+                  updateScrollYPosition = {() => {
+                    setContentScrollY(scrollY.current)
+                  }}
                 />
               </Animated.View>
               {!isLike && (
@@ -446,6 +452,7 @@ const LikesProfileScreen = ({
                     })
                     return
                   }
+                  setContentScrollY(scrollY?.current)
                   user?.images?.length &&
                     discoverProfileRef?.current?.onMessageIconPress()
                   headerRef?.current?.onOpen()
