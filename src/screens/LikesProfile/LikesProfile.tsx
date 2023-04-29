@@ -409,7 +409,7 @@ const LikesProfileScreen = ({
                   setHeartIconAnimation={setHeartIconAnimation}
                   parenScrollViewRef={scrollViewRef}
                   isMatchDecision={true}
-                  updateScrollYPosition = {() => {
+                  updateScrollYPosition={() => {
                     setContentScrollY(scrollY.current)
                   }}
                 />

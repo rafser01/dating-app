@@ -96,7 +96,7 @@ const DiscoverProfile = forwardRef(
       parenScrollViewRef,
       isScrolling,
       isMatchDecision,
-      updateScrollYPosition
+      updateScrollYPosition,
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -279,7 +279,10 @@ const DiscoverProfile = forwardRef(
     const rootBlurViewStyle = useAnimatedStyle(() => {
       return {
         opacity: rootBlurViewOpacity.value,
-        zIndex: 1,
+        zIndex:
+          Platform.OS == 'android'
+            ? interpolate(rootBlurViewOpacity.value, [0, 1], [-1, 1])
+            : 1,
       }
     })
 
@@ -321,7 +324,9 @@ const DiscoverProfile = forwardRef(
         duration: DURATION_D * 2,
       })
       if (Platform.OS == 'android') {
-        intensity.value = withTiming(ANDROID_INTENSITY_FOR_BLUR_VIEW, { duration: DURATION_C })
+        intensity.value = withTiming(ANDROID_INTENSITY_FOR_BLUR_VIEW, {
+          duration: DURATION_C,
+        })
       }
       setElementSelection(true)
       setElementPosition(translateY)
@@ -628,7 +633,7 @@ const DiscoverProfile = forwardRef(
     return (
       <>
         <AnimatedBlurView
-        intensity={intensity.value}
+          intensity={intensity.value}
           reducedTransparencyFallbackColor={'black'}
           blurType="thickMaterialLight"
           blurAmount={20}
