@@ -4,6 +4,7 @@ import {
   Animated,
   NativeScrollEvent,
   NativeSyntheticEvent,
+  Platform,
   View,
 } from 'react-native'
 
@@ -56,6 +57,7 @@ import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
 import { LikesYouHeader } from './component/LikesYouHeader'
 import { SCREEN_HEIGHT } from '../../constants'
 import {
+  ANDROID_SCROLL_SPEED,
   STATUSBAR_HEIGHT,
   contentScrollY,
   setContentScrollY,
@@ -337,6 +339,9 @@ const LikesProfileScreen = ({
           navigation={navigation}
         />
         <Reanimated.ScrollView
+          decelerationRate={
+            Platform.OS == 'android' ? ANDROID_SCROLL_SPEED : 'normal'
+          }
           style={{ marginTop: STATUSBAR_HEIGHT }}
           showsVerticalScrollIndicator={false}
           scrollEventThrottle={20}

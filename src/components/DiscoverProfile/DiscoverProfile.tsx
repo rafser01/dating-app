@@ -97,6 +97,8 @@ const DiscoverProfile = forwardRef(
       isScrolling,
       isMatchDecision,
       updateScrollYPosition,
+      onAnimateStart,
+      onAnimateStop,
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -320,6 +322,7 @@ const DiscoverProfile = forwardRef(
       if (!translateY || !zIndex) {
         return
       }
+      onAnimateStart && onAnimateStart()
       commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, {
         duration: DURATION_D * 2,
       })
@@ -370,6 +373,7 @@ const DiscoverProfile = forwardRef(
       if (Platform.OS == 'android') {
         intensity.value = withTiming(0, { duration: DURATION_C })
       }
+      onAnimateStop && onAnimateStop()
       setElementSelection(false)
       setMatch(false)
       setScrollEnabled && setScrollEnabled(true)

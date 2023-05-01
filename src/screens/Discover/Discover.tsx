@@ -11,6 +11,7 @@ import {
   RefreshControl,
   NativeModules,
   TouchableOpacity,
+  Platform,
 } from 'react-native'
 
 import { useMutation, useQuery, useQueryClient } from 'react-query'
@@ -123,6 +124,7 @@ import { DynamicView } from './components/DynamicView'
 import { GatherAnimationLogo } from '../Splash/GatherAnimationLogo'
 import { MainContainer } from '../Splash/Splash.styled'
 import {
+  ANDROID_SCROLL_SPEED,
   contentScrollY,
   DURATION_C,
   DURATION_D,
@@ -599,9 +601,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    scrollY.current = e?.nativeEvent?.contentOffset?.y
     const scrollSensitivity = 4 / 3
-    const offset = scrollY.current / scrollSensitivity
+    const offset = e?.nativeEvent?.contentOffset?.y / scrollSensitivity
     const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
     if (scrolledPercent > 4 && !scrolled?.current) {
       scrolled.current = true
@@ -615,6 +616,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     prevOffset = offset
     setShowTab(!isScrollDown)
     scrollDown.current = !!isScrollDown
+    scrollY.current = e?.nativeEvent?.contentOffset?.y
   }
 
   useEffect(() => {
@@ -889,6 +891,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
       <Reanimated.ScrollView
         style={{ marginTop: SCROLL_VIEW_TOP_DISCOVER }}
+        decelerationRate={
+          Platform.OS == 'android' ? ANDROID_SCROLL_SPEED : 'normal'
+        }
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={20}
         onScroll={onScroll}
@@ -1015,6 +1020,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   isMatchDecision={recommendedUser?.interested}
                   updateScrollYPosition={() => {
                     setContentScrollY(scrollY.current)
+                  }}
+                  onAnimateStart={() => {
+                    if (scrolled.current) {
+                      headerZIndex.value = withTiming(0, {
+                        duration: DURATION_C * 1.5,
+                      })
+                    }
+                  }}
+                  onAnimateStop={() => {
+                    if (scrolled.current) {
+                      headerZIndex.value = withTiming(1, {
+                        duration: DURATION_C * 1.5,
+                      })
+                    }
                   }}
                 />
               </Animated.View>

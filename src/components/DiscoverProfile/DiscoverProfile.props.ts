@@ -29,5 +29,7 @@ export interface DiscoverProfileProps {
   isScrolling: boolean
   isMatchDecision?: boolean
   updateScrollYPosition?: () => void
+  onAnimateStart?: () => void
+  onAnimateStop?: () => void
 }
 export type LikeType = 'image' | 'quote'
