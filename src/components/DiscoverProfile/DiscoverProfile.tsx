@@ -370,9 +370,7 @@ const DiscoverProfile = forwardRef(
       if (!elementPosition || !elementZIndex) {
         return
       }
-      if (Platform.OS == 'android') {
-        intensity.value = withTiming(0, { duration: DURATION_C })
-      }
+
       onAnimateStop && onAnimateStop()
       setElementSelection(false)
       setMatch(false)
@@ -394,7 +392,7 @@ const DiscoverProfile = forwardRef(
             rootBlurViewOpacity.value = withTiming(0, { duration })
             titleZindex.value = withTiming(0, { duration })
             commentZindex.value = withTiming(0, { duration })
-            commentOpacity.value = withTiming(0, { duration })
+            commentOpacity.value = withTiming(0, { duration: DURATION_A })
             // width.value = withTiming(100, {duration: DURATION_B})
             elementPosition.value = withTiming(
               0,
@@ -412,6 +410,9 @@ const DiscoverProfile = forwardRef(
             runOnJS(closeKeyboard)()
           })
         )
+        if (Platform.OS == 'android') {
+          intensity.value = withTiming(0, { duration: DURATION_C * 1.5 })
+        }
 
         return
       }
@@ -420,7 +421,7 @@ const DiscoverProfile = forwardRef(
       titleDisplay.value = withTiming(0, { duration: DURATION_C })
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
       titleZindex.value = withTiming(0, { duration: DURATION_D })
-      commentOpacity.value = withTiming(0, { duration: DURATION_D })
+      commentOpacity.value = withTiming(0, { duration: DURATION_A })
       // width.value = withTiming(100, {duration: DURATION_B})
 
       elementPosition.value = withTiming(0, { duration: DURATION_D }, () => {
@@ -430,6 +431,9 @@ const DiscoverProfile = forwardRef(
       })
       setLikesDecisionVisible && setLikesDecisionVisible(false)
       setShowTab(true)
+      if (Platform.OS == 'android') {
+        intensity.value = withTiming(0, { duration: DURATION_C * 1.5 })
+      }
     }
     const reOpenStickyHeader = (duration: number) => {
       setTimeout(() => {
