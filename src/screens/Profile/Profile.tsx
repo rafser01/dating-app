@@ -22,6 +22,7 @@ import { translate } from '../../i18n'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 import { getUserProfile } from '../../fetchers/users'
+import { SCREEN_HEIGHT } from '../../constants'
 
 const ProfileScreen = ({ navigation }: ProfileProps) => {
   const { user: authUser } = useSelector((state: RootState) => state.auth)
@@ -94,7 +95,7 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
         </ProfileContainer>
       ) : (
         <>
-          <ProfileContainer>
+          <ProfileContainer style={styles.profileContainer}>
             <ScrollView showsVerticalScrollIndicator={false}>
               <DiscoverProfile
                 user={conversationUser}
@@ -122,5 +123,8 @@ export default ProfileScreen
 const styles = StyleSheet.create({
   flex: {
     flex: 1,
+  },
+  profileContainer: {
+    marginTop: -(SCREEN_HEIGHT * 0.09),
   },
 })
