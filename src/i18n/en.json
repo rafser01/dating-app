@@ -75,12 +75,14 @@
   "likes": {
     "upNext": "Up Next",
     "premiumCanViewLikesAtOnce": "Premium members can view all their likes at once",
-    "youAreNewHereKeepLiking": "You're new here! No likes yet. Keep liking people to increase the odds!",
+    "youAreNewHereKeepLiking": "You're new here! No likes yet.",
     "youChooseWhetherToConnect": "You choose whether to connect with the people that like you",
-    "seeAndMatchByUpgrading": "See and match with who likes you by upgrading to Premium"
+    "seeAndMatchByUpgrading": "See and match with who likes you by upgrading to Premium",
+    "emptyLikesDescription": "Likes are more intentional on Gather so don’t worry, you’ll get some soon."
   },
   "matches": {
-    "youAreNewHere": "You’re new here! No messages yet. Keep liking people to start chatting!"
+    "youAreNewHere": "You’re new here! No messages yet.",
+    "emptyMatchesDescription": "When a Like turns into a connection you can chat here."
   },
   "settings": {
     "upgradeToPremium": "Upgrade to premium",
@@ -184,7 +186,11 @@
     "description": "Real, meaningful relationships happen in real life. Meet and chat here, but don't let it stay here.",
     "beKind": "Be kind and respectful and keep with Church teachings. Talk and listen as Christ would.",
     "beCareful": " Be careful about sharing info. We all want to make real relationships in person but safety comes first.",
-    "iAgree": "I Agree"
+    "iAgree": "I Agree",
+    "intentional": "Intentional",
+    "intentionalDescription": "Intentionality leads to better relationships. We believe in quality over quantity.",
+    "fun": "Fun",
+    "funDescription": "We’re not in a rush and keep it light-hearted. Let’s take it slow and have fun."
   },
   "accountModal": {
     "account": "Account",

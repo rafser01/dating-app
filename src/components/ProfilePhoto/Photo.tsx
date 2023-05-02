@@ -41,7 +41,7 @@ export const Photo: React.FC<Props> = ({
             {
               backgroundColor: isSuperLike
                 ? palette.lightYellow
-                : palette.purpleLight,
+                : palette.yellow1,
             },
             {
               maxHeight: maxHeight,
@@ -57,7 +57,7 @@ export const Photo: React.FC<Props> = ({
               {
                 borderBottomColor: isSuperLike
                   ? palette.lightYellow
-                  : palette.purpleLight,
+                  : palette.yellow1,
               },
             ]}></View>
         </View>

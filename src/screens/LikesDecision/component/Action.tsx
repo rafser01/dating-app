@@ -3,7 +3,7 @@ import { Image, TouchableOpacity } from 'react-native'
 import { View } from 'react-native-animatable'
 import { Text } from '../../../components'
 import { styles } from '../LikesDecision.styles'
-import StarIcon from '../../../assets/icons/star.png'
+import StarIcon from '../../../assets/icons/super_like_icon.png'
 import Button from '../../../components/Button'
 import { palette } from '../../../theme'
 
@@ -53,7 +53,20 @@ export const Action: React.FC<Props> = ({
               : styles.reLikeButton
           }
           text={likesText}
-          textProps={{ color: isSuperLike ? palette.black : palette.white }}
+          color={
+            hasSuperLikeFunc
+              ? palette.primary
+              : isSuperLike
+              ? palette.yellow1
+              : palette.primary
+          }
+          textProps={{
+            color: hasSuperLikeFunc
+              ? palette.white
+              : isSuperLike
+              ? palette.black
+              : palette.white,
+          }}
         />
       </View>
       <TouchableOpacity onPress={close} style={styles.cancelBtn}>

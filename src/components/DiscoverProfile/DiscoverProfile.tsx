@@ -13,6 +13,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   Keyboard,
+  Platform,
 } from 'react-native'
 import { useQuery } from 'react-query'
 
@@ -48,9 +49,11 @@ import Animated, {
 } from 'react-native-reanimated'
 import { useAnimationUtilities } from '../../hooks/use-animation-utilities/useAnimationUtilities'
 import { BlurView } from '@react-native-community/blur'
+import { BlurView as ExpoBlurView } from 'expo-blur'
 import { SelectedComponent } from '../../hooks/use-animation-utilities/TAnimationsUtilities'
 import { TitleBar } from '../../screens/LikesDecision/component/TitleBar'
 import {
+  ANDROID_INTENSITY_FOR_BLUR_VIEW,
   DURATION_A,
   DURATION_B,
   DURATION_C,
@@ -92,6 +95,10 @@ const DiscoverProfile = forwardRef(
       setAnimationStatus,
       parenScrollViewRef,
       isScrolling,
+      isMatchDecision,
+      updateScrollYPosition,
+      onAnimateStart,
+      onAnimateStop,
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -171,6 +178,7 @@ const DiscoverProfile = forwardRef(
       compoent: MutableRefObject<ReactElement>,
       type: 'image' | 'quote'
     ) => {
+      updateScrollYPosition && updateScrollYPosition()
       return new Promise((resolve) => {
         if (compoent?.current) {
           // // eslint-disable-next-line
@@ -252,7 +260,6 @@ const DiscoverProfile = forwardRef(
     })
     useEffect(() => {
       Keyboard.addListener('keyboardDidShow', (evt) => {
-        // // eslint-disable-next-line
         commentAnimateViewRef?.current?.measure(
           (fx, fy, width, height, px, py) => {
             const overLap = py - evt?.endCoordinates?.screenY
@@ -274,7 +281,10 @@ const DiscoverProfile = forwardRef(
     const rootBlurViewStyle = useAnimatedStyle(() => {
       return {
         opacity: rootBlurViewOpacity.value,
-        zIndex: 1,
+        zIndex:
+          Platform.OS == 'android'
+            ? interpolate(rootBlurViewOpacity.value, [0, 1], [-1, 1])
+            : 1,
       }
     })
 
@@ -312,9 +322,15 @@ const DiscoverProfile = forwardRef(
       if (!translateY || !zIndex) {
         return
       }
+      onAnimateStart && onAnimateStart()
       commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, {
         duration: DURATION_D * 2,
       })
+      if (Platform.OS == 'android') {
+        intensity.value = withTiming(ANDROID_INTENSITY_FOR_BLUR_VIEW, {
+          duration: DURATION_C,
+        })
+      }
       setElementSelection(true)
       setElementPosition(translateY)
       setElementZIndex(zIndex)
@@ -354,6 +370,8 @@ const DiscoverProfile = forwardRef(
       if (!elementPosition || !elementZIndex) {
         return
       }
+
+      onAnimateStop && onAnimateStop()
       setElementSelection(false)
       setMatch(false)
       setScrollEnabled && setScrollEnabled(true)
@@ -374,7 +392,7 @@ const DiscoverProfile = forwardRef(
             rootBlurViewOpacity.value = withTiming(0, { duration })
             titleZindex.value = withTiming(0, { duration })
             commentZindex.value = withTiming(0, { duration })
-            commentOpacity.value = withTiming(0, { duration })
+            commentOpacity.value = withTiming(0, { duration: DURATION_A })
             // width.value = withTiming(100, {duration: DURATION_B})
             elementPosition.value = withTiming(
               0,
@@ -392,6 +410,9 @@ const DiscoverProfile = forwardRef(
             runOnJS(closeKeyboard)()
           })
         )
+        if (Platform.OS == 'android') {
+          intensity.value = withTiming(0, { duration: DURATION_C * 1.5 })
+        }
 
         return
       }
@@ -400,7 +421,7 @@ const DiscoverProfile = forwardRef(
       titleDisplay.value = withTiming(0, { duration: DURATION_C })
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
       titleZindex.value = withTiming(0, { duration: DURATION_D })
-      commentOpacity.value = withTiming(0, { duration: DURATION_D })
+      commentOpacity.value = withTiming(0, { duration: DURATION_A })
       // width.value = withTiming(100, {duration: DURATION_B})
 
       elementPosition.value = withTiming(0, { duration: DURATION_D }, () => {
@@ -410,6 +431,9 @@ const DiscoverProfile = forwardRef(
       })
       setLikesDecisionVisible && setLikesDecisionVisible(false)
       setShowTab(true)
+      if (Platform.OS == 'android') {
+        intensity.value = withTiming(0, { duration: DURATION_C * 1.5 })
+      }
     }
     const reOpenStickyHeader = (duration: number) => {
       setTimeout(() => {
@@ -417,7 +441,9 @@ const DiscoverProfile = forwardRef(
       }, duration)
     }
 
-    const AnimatedBlurView = Animated.createAnimatedComponent(BlurView)
+    const AnimatedBlurView = Animated.createAnimatedComponent(
+      Platform.OS == 'ios' ? BlurView : ExpoBlurView
+    )
     const ChildBlurView = ({ children, style }) => (
       <AnimatedBlurView
         blurAmount={0}
@@ -587,9 +613,35 @@ const DiscoverProfile = forwardRef(
     }))
 
     const showHideHeartIcon = hideHeartIcon || isElementSelected
+    const renderNonScrolledTitle = () => {
+      if (isMatchDecision) {
+        return (
+          <>
+            <Text
+              style={isMatchDecision ? styles.matchDecisionName : styles.name}>
+              {user.first_name}
+            </Text>
+            <TouchableOpacity onPress={showActionSheet}>
+              <ReportIcon source={DotIcon} />
+            </TouchableOpacity>
+          </>
+        )
+      } else {
+        return (
+          <>
+            <Text style={styles.name}>{user.first_name}</Text>
+            <TouchableOpacity style={styles.flexEnd} onPress={showActionSheet}>
+              <ReportIcon source={DotIcon} />
+            </TouchableOpacity>
+          </>
+        )
+      }
+    }
+    const intensity = useSharedValue(0)
     return (
       <>
         <AnimatedBlurView
+          intensity={intensity.value}
           reducedTransparencyFallbackColor={'black'}
           blurType="thickMaterialLight"
           blurAmount={20}
@@ -606,11 +658,13 @@ const DiscoverProfile = forwardRef(
                 setNameViewHeight(event?.nativeEvent?.layout?.height)
               }
             }}
-            style={[styles.nameTouchable, titleViewGroup]}>
-            <Text style={styles.name}>{user.first_name}</Text>
-            <TouchableOpacity onPress={showActionSheet}>
-              <ReportIcon source={DotIcon} />
-            </TouchableOpacity>
+            style={[
+              isMatchDecision
+                ? styles.matchDecisionNameTouchable
+                : styles.nameTouchable,
+              titleViewGroup,
+            ]}>
+            {renderNonScrolledTitle()}
           </Animated.View>
         )}
         {renderTitleAnimation()}

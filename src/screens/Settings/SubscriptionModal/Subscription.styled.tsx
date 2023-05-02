@@ -2,7 +2,7 @@ import { Platform, StyleSheet } from 'react-native'
 import styled from 'styled-components/native'
 import { Text } from '../../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
-import { theme } from '../../../theme'
+import { palette, theme } from '../../../theme'
 import { Color } from '../../../theme/color'
 import { scale } from '../../../utils/media'
 
@@ -93,7 +93,7 @@ export const PackageIcon = styled.Image`
   height: ${scale(40)}px;
 `
 export const MostPopularView = styled.View`
-  background-color: #4a95f2;
+  background-color: ${palette.mostPopularColor};
   top: -${SCREEN_WIDTH * 0.05}px;
   padding-horizontal: ${scale(10)}px;
   padding-vertical: ${scale(2)}px;
@@ -134,7 +134,7 @@ export const styles = StyleSheet.create({
     marginTop: 'auto',
   },
   modal: { marginHorizontal: 0, marginBottom: 0 },
-  priceText: { paddingBottom: 20 },
+  priceText: {},
   subscriptionRow: { flexDirection: 'row' },
   selectedPointerStyle: {
     width: 14,
@@ -150,4 +150,5 @@ export const styles = StyleSheet.create({
     backgroundColor: theme.colors.grey2,
     alignSelf: 'center',
   },
+  pressAbleContainer: { justifyContent: 'center', alignSelf: 'center' },
 })

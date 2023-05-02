@@ -1,9 +1,10 @@
-import React, { useRef, useState } from 'react'
+import React, { MutableRefObject, useRef, useState } from 'react'
 import {
   Alert,
   Animated,
   NativeScrollEvent,
   NativeSyntheticEvent,
+  Platform,
   View,
 } from 'react-native'
 
@@ -48,7 +49,7 @@ import { CommentedPicture } from '../../components/CommentedPicture/CommentedPic
 import { RecommendedUser, TUser } from '../../fetchers/users.types'
 import { translate } from '../../i18n'
 import { styles } from '../Discover/Discover'
-import MessageIconRegular from '../../assets/icons/message-regular.png'
+import MessageIconRegular from '../../assets/icons/Message_v2_icon.png'
 import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
 import ItsAMatch from '../ItsAMatch'
@@ -56,6 +57,7 @@ import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
 import { LikesYouHeader } from './component/LikesYouHeader'
 import { SCREEN_HEIGHT } from '../../constants'
 import {
+  ANDROID_SCROLL_SPEED,
   STATUSBAR_HEIGHT,
   contentScrollY,
   setContentScrollY,
@@ -308,7 +310,8 @@ const LikesProfileScreen = ({
     // actionSheet.current.show()
   }
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    setContentScrollY(e.nativeEvent.contentOffset.y)
+    // setContentScrollY(e.nativeEvent.contentOffset.y)
+    scrollY.current = e?.nativeEvent?.contentOffset?.y
     const scrollSensitivity = 4 / 3
     const offset = e.nativeEvent.contentOffset.y / scrollSensitivity
     const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
@@ -324,6 +327,8 @@ const LikesProfileScreen = ({
     setShowTab(!scrollDown)
   }
   const scrollViewRef = useRef()
+  const scrollY = useRef(0) as MutableRefObject<number>
+
   return (
     <>
       <View>
@@ -334,6 +339,9 @@ const LikesProfileScreen = ({
           navigation={navigation}
         />
         <Reanimated.ScrollView
+          decelerationRate={
+            Platform.OS == 'android' ? ANDROID_SCROLL_SPEED : 'normal'
+          }
           style={{ marginTop: STATUSBAR_HEIGHT }}
           showsVerticalScrollIndicator={false}
           scrollEventThrottle={20}
@@ -405,6 +413,10 @@ const LikesProfileScreen = ({
                   discoveryHeaderRef={headerRef}
                   setHeartIconAnimation={setHeartIconAnimation}
                   parenScrollViewRef={scrollViewRef}
+                  isMatchDecision={true}
+                  updateScrollYPosition={() => {
+                    setContentScrollY(scrollY.current)
+                  }}
                 />
               </Animated.View>
               {!isLike && (
@@ -445,6 +457,7 @@ const LikesProfileScreen = ({
                     })
                     return
                   }
+                  setContentScrollY(scrollY?.current)
                   user?.images?.length &&
                     discoverProfileRef?.current?.onMessageIconPress()
                   headerRef?.current?.onOpen()

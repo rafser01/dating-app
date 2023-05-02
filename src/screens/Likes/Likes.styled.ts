@@ -3,7 +3,7 @@ import { scale } from '../../utils/media'
 
 import Text from '../../components/Text'
 import { StyleSheet } from 'react-native'
-import { SCREEN_WIDTH } from '../../constants/layout'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 const IMAGE_SIZE = SCREEN_WIDTH * 0.9
 
 export const LikesContainer = styled.View`
@@ -113,8 +113,8 @@ export const styles = StyleSheet.create({
   },
   emptyContainerStyle: {
     flex: 1,
-    justifyContent: 'center',
     alignItems: 'center',
+    marginTop: SCREEN_HEIGHT * 0.1,
   },
   upNextGroup: {
     height: '7%',

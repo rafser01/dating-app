@@ -4,8 +4,6 @@ import { translate } from '../../../../i18n'
 import { PackageProps } from '../Subscription.props'
 import {
   MostPopularView,
-  PackageIcon,
-  PackageIconContainer,
   PackagePressable,
   styles,
 } from '../Subscription.styled'
@@ -28,32 +26,33 @@ export const Package: React.FC<PackageProps> = ({
       : item.duration > 1
       ? `$${item.price}/ ${item.duration} months`
       : `$${item.price}/ month`
-  let imageSource
-  switch (index) {
-    case 3:
-      imageSource = require('../../../../assets/icons/package4.png')
-      break
-    case 2:
-      imageSource = require('../../../../assets/icons/package3.png')
-      break
-    case 1:
-      imageSource = require('../../../../assets/icons/package2.png')
-      break
-    default:
-      imageSource = require('../../../../assets/icons/package1.png')
-  }
+  // let imageSource
+  // switch (index) {
+  //   case 3:
+  //     imageSource = require('../../../../assets/icons/package4.png')
+  //     break
+  //   case 2:
+  //     imageSource = require('../../../../assets/icons/package3.png')
+  //     break
+  //   case 1:
+  //     imageSource = require('../../../../assets/icons/package2.png')
+  //     break
+  //   default:
+  //     imageSource = require('../../../../assets/icons/package1.png')
+  // }
 
   return (
     <PackagePressable
+      style={styles.pressAbleContainer}
       key={index}
       selected={selected}
       index={index}
       onPress={() => {
         setSelected(index)
       }}>
-      <PackageIconContainer>
+      {/* <PackageIconContainer>
         <PackageIcon source={imageSource} resizeMode="contain" />
-      </PackageIconContainer>
+      </PackageIconContainer> */}
       <Text color="gray" weight="600" size={14} align="center">
         {`${monthText}`}
       </Text>
@@ -67,7 +66,7 @@ export const Package: React.FC<PackageProps> = ({
       </Text>
       {index == 0 ? (
         <MostPopularView>
-          <Text color="white" weight="600" size={12} align="center">
+          <Text color="black" weight="600" size={12} align="center">
             {translate('settings.mostPopular')}
           </Text>
         </MostPopularView>

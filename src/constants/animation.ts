@@ -26,3 +26,7 @@ export const setContentScrollY = (v: number) => {
 
 export const STATUSBAR_HEIGHT =
   Platform.OS == 'ios' ? '10%' : NativeModules?.StatusBarManager?.HEIGHT
+
+export const ANDROID_INTENSITY_FOR_BLUR_VIEW = 330
+
+export const ANDROID_SCROLL_SPEED = 0.9
