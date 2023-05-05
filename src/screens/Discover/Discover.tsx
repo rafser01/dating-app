@@ -600,16 +600,38 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
+  const scrollPercentRef = useRef(0);
+  useEffect(() => {
+    if(Platform.OS == 'android'){
+      if (scrollPercentRef?.current > 4 && scrolled?.current) {
+        headerZIndex.value = withTiming(1, { duration: 300 })
+      }
+      //  else if(scrollPercentRef?.current < 4 && !scrolled?.current) {
+      //   headerZIndex.value = withTiming(0, { duration: 300 })
+      // }
+    }
+    
+  }, [scrollPercentRef.current])
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollSensitivity = 4 / 3
     const offset = e?.nativeEvent?.contentOffset?.y / scrollSensitivity
     const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
     if (scrolledPercent > 4 && !scrolled?.current) {
       scrolled.current = true
-      headerZIndex.value = withTiming(1, { duration: 300 })
-    } else if (scrolledPercent < 4 && scrolled?.current) {
+      
+      if(Platform.OS == 'ios'){
+        headerZIndex.value = withTiming(1, { duration: 300 })
+      }
+      
+    } else if (scrolledPercent < 4) {
       scrolled.current = false
-      headerZIndex.value = withTiming(0, { duration: 300 })
+      // if(Platform.OS == 'ios'){
+        headerZIndex.value = withTiming(0, { duration: 300 })
+      // }
+      
+    }
+    if(Platform.OS =='android'){
+      scrollPercentRef.current = scrolledPercent
     }
 
     const isScrollDown = prevOffset && offset > 0 && prevOffset < offset
@@ -891,9 +913,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
       <Reanimated.ScrollView
         style={{ marginTop: SCROLL_VIEW_TOP_DISCOVER }}
-        decelerationRate={
-          Platform.OS == 'android' ? ANDROID_SCROLL_SPEED : 'normal'
-        }
+        // decelerationRate={
+        //   Platform.OS == 'android' ? ANDROID_SCROLL_SPEED : 'normal'
+        // }
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={20}
         onScroll={onScroll}
@@ -1034,6 +1056,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                         duration: DURATION_C * 1.5,
                       })
                     }
+                  }}
+                  getUpdateData = {() => {
+                    return {isScrolling: isScrolling.current}
                   }}
                 />
               </Animated.View>

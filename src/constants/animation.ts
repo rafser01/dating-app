@@ -29,4 +29,4 @@ export const STATUSBAR_HEIGHT =
 
 export const ANDROID_INTENSITY_FOR_BLUR_VIEW = 330
 
-export const ANDROID_SCROLL_SPEED = 0.9
+export const ANDROID_SCROLL_SPEED = 0.95
