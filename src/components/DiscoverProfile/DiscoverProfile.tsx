@@ -98,7 +98,7 @@ const DiscoverProfile = forwardRef(
       updateScrollYPosition,
       onAnimateStart,
       onAnimateStop,
-      getUpdateData
+      getUpdateData,
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -327,9 +327,6 @@ const DiscoverProfile = forwardRef(
         duration: DURATION_D * 2,
       })
       if (Platform.OS == 'android') {
-        // intensity.value = withTiming(ANDROID_INTENSITY_FOR_BLUR_VIEW, {
-        //   duration: DURATION_C,
-        // })
         setIntenSity(ANDROID_INTENSITY_FOR_BLUR_VIEW)
       }
       setElementSelection(true)
@@ -412,7 +409,6 @@ const DiscoverProfile = forwardRef(
           })
         )
         if (Platform.OS == 'android') {
-          // intensity.value = withTiming(0, { duration: DURATION_C * 1.5 })
           setIntenSity(0)
         }
 
@@ -434,7 +430,6 @@ const DiscoverProfile = forwardRef(
       setLikesDecisionVisible && setLikesDecisionVisible(false)
       setShowTab(true)
       if (Platform.OS == 'android') {
-        // intensity.value = withTiming(0, { duration: DURATION_C * 1.5 })
         setIntenSity(0)
       }
     }
@@ -640,7 +635,7 @@ const DiscoverProfile = forwardRef(
         )
       }
     }
-    const intensity = useSharedValue(0)
+
     const [intenSityState, setIntenSity] = useState<number>(0)
     return (
       <>

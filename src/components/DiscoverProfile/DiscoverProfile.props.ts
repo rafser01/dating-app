@@ -31,6 +31,6 @@ export interface DiscoverProfileProps {
   updateScrollYPosition?: () => void
   onAnimateStart?: () => void
   onAnimateStop?: () => void
-  getUpdateData?: () => {isScrolling: boolean}
+  getUpdateData?: () => { isScrolling: boolean }
 }
 export type LikeType = 'image' | 'quote'

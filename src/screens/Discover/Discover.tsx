@@ -124,7 +124,6 @@ import { DynamicView } from './components/DynamicView'
 import { GatherAnimationLogo } from '../Splash/GatherAnimationLogo'
 import { MainContainer } from '../Splash/Splash.styled'
 import {
-  ANDROID_SCROLL_SPEED,
   contentScrollY,
   DURATION_C,
   DURATION_D,
@@ -142,12 +141,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   const discoverProfileRef = useRef()
-  // const likeDecisionModalRef = useRef()
   const queryClient = useQueryClient()
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
-  // const [scrolled, setScrolled] = useState<boolean>(false)
-  // const [scrollDown, setScrollDown] = useState<boolean>(false)
+
   const transformBtn = useRef(new Animated.Value(0)).current
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
@@ -195,7 +192,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
   const [isVisibleItsAMatch, setItsAMatchVisibility] = useState<boolean>(false)
   const [isAnimating, setAnimationStatus] = useState<boolean>(false)
-  // const [isScrolling, setScrolling] = useState<boolean>(false)
   const isScrolling = useRef(false) as MutableRefObject<boolean>
   const scrolled = useRef(false) as MutableRefObject<boolean>
   const scrollY = useRef(0) as MutableRefObject<number>
@@ -275,7 +271,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useEffect(() => {
     if (!user) return
-    // init data after refresh token
     setUserInSendBird(user)
     dispatch(setUser(user))
     ampli.identify(undefined, { metro: user?.metro?.name })
@@ -600,17 +595,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
-  const scrollPercentRef = useRef(0);
+  const scrollPercentRef = useRef(0)
   useEffect(() => {
-    if(Platform.OS == 'android'){
+    if (Platform.OS == 'android') {
       if (scrollPercentRef?.current > 4 && scrolled?.current) {
         headerZIndex.value = withTiming(1, { duration: 300 })
       }
-      //  else if(scrollPercentRef?.current < 4 && !scrolled?.current) {
-      //   headerZIndex.value = withTiming(0, { duration: 300 })
-      // }
     }
-    
   }, [scrollPercentRef.current])
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollSensitivity = 4 / 3
@@ -618,19 +609,16 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
     if (scrolledPercent > 4 && !scrolled?.current) {
       scrolled.current = true
-      
-      if(Platform.OS == 'ios'){
+
+      if (Platform.OS == 'ios') {
         headerZIndex.value = withTiming(1, { duration: 300 })
       }
-      
     } else if (scrolledPercent < 4) {
       scrolled.current = false
-      // if(Platform.OS == 'ios'){
-        headerZIndex.value = withTiming(0, { duration: 300 })
-      // }
-      
+
+      headerZIndex.value = withTiming(0, { duration: 300 })
     }
-    if(Platform.OS =='android'){
+    if (Platform.OS == 'android') {
       scrollPercentRef.current = scrolledPercent
     }
 
@@ -887,41 +875,36 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           />
         </UpgradeModalContainer>
       )}
-      {!isOutOfLikes &&
-        !isAnimating && ( // scrolled?.current compare this. title not update on scroll
-          <Reanimated.View style={headerStyle}>
-            <DiscoverHeader
-              headerComponentHeight={headerComponentHeight}
-              ref={discoveryHeaderRef}
-              title={translate('discover.discover')}
-              setHeaderComponentHeight={setHeaderComponentHeight}
-              remove={!!recommendedUser}
-              scrolled={scrolled?.current}
-              name={recommendedUser?.first_name}
-              renderIcon={
-                <DiscoverPreferenceContainer>
-                  <TouchableOpacity
-                    style={styles.reportIcon}
-                    onPress={showActionSheet}>
-                    <ReportIcon source={DotIcon} />
-                  </TouchableOpacity>
-                </DiscoverPreferenceContainer>
-              }
-            />
-          </Reanimated.View>
-        )}
+      {!isOutOfLikes && !isAnimating && (
+        <Reanimated.View style={headerStyle}>
+          <DiscoverHeader
+            headerComponentHeight={headerComponentHeight}
+            ref={discoveryHeaderRef}
+            title={translate('discover.discover')}
+            setHeaderComponentHeight={setHeaderComponentHeight}
+            remove={!!recommendedUser}
+            scrolled={scrolled?.current}
+            name={recommendedUser?.first_name}
+            renderIcon={
+              <DiscoverPreferenceContainer>
+                <TouchableOpacity
+                  style={styles.reportIcon}
+                  onPress={showActionSheet}>
+                  <ReportIcon source={DotIcon} />
+                </TouchableOpacity>
+              </DiscoverPreferenceContainer>
+            }
+          />
+        </Reanimated.View>
+      )}
 
       <Reanimated.ScrollView
         style={{ marginTop: SCROLL_VIEW_TOP_DISCOVER }}
-        // decelerationRate={
-        //   Platform.OS == 'android' ? ANDROID_SCROLL_SPEED : 'normal'
-        // }
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={20}
         onScroll={onScroll}
         onMomentumScrollEnd={() => {
           if (isScrolling?.current) {
-            // setScrolling(false)
             isScrolling.current = false
           }
         }}
@@ -1012,7 +995,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   from={'discover'}
                   id={selectedMedia?.id as string}
                   type={selectedMedia?.type}
-                  // hideUserTitle={scrolled?.current}
                   setLikesDecisionVisible={setLikesDecisionVisible}
                   setShowTab={setShowTab}
                   discoveryHeaderRef={discoveryHeaderRef}
@@ -1057,8 +1039,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                       })
                     }
                   }}
-                  getUpdateData = {() => {
-                    return {isScrolling: isScrolling.current}
+                  getUpdateData={() => {
+                    return { isScrolling: isScrolling.current }
                   }}
                 />
               </Animated.View>
