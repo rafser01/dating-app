@@ -99,7 +99,6 @@ const DiscoverProfile = forwardRef(
       onAnimateStart,
       onAnimateStop,
       getUpdateData,
-      keyboardInteraction
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -261,7 +260,7 @@ const DiscoverProfile = forwardRef(
     })
     useEffect(() => {
       Keyboard.addListener('keyboardDidShow', (evt) => {
-        if(Platform.OS == 'ios'){
+        if (Platform.OS == 'ios') {
           commentAnimateViewRef?.current?.measure(
             (fx, fy, width, height, px, py) => {
               const overLap = py - evt?.endCoordinates?.screenY
@@ -272,16 +271,11 @@ const DiscoverProfile = forwardRef(
               commentViewRef?.current?.keyboardOpen()
             }
           )
-        } else {
-          keyboardInteraction && keyboardInteraction(true)
         }
       })
       Keyboard.addListener('keyboardWillHide', () => {
         commentTranslateY.value = withTiming(0, { duration: DURATION_C })
         commentViewRef?.current?.keyboardClose()
-        if(Platform.OS == 'android'){
-          keyboardInteraction && keyboardInteraction(false)
-        }
       })
     }, [])
 

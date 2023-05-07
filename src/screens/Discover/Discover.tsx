@@ -201,7 +201,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     zIndex: interpolate(headerZIndex.value, [0, 1], [-10, 99999]),
   }))
   const scrollDown = useRef(false) as MutableRefObject<boolean>
-  const isKeyboardOpen = useRef(false) as MutableRefObject<boolean>
   useLocations()
 
   const { data: remainingLikesData } = useQuery(
@@ -599,7 +598,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const scrollPercentRef = useRef(0)
   useEffect(() => {
     if (Platform.OS == 'android') {
-      console.log('----- ', scrollPercentRef.current)
       if (scrollPercentRef?.current > 4 && scrolled?.current) {
         headerZIndex.value = withTiming(1, { duration: 300 })
       }
@@ -620,8 +618,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
       headerZIndex.value = withTiming(0, { duration: 300 })
     }
-    if (Platform.OS == 'android' && !isKeyboardOpen.current) {
-      console.log('keyoard ', isKeyboardOpen.current)
+    if (Platform.OS == 'android') {
       scrollPercentRef.current = scrolledPercent
     }
 
@@ -1044,13 +1041,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   }}
                   getUpdateData={() => {
                     return { isScrolling: isScrolling.current }
-                  }}
-                  keyboardInteraction = {(isOpen: boolean) => {
-                    if(isOpen){
-                      isKeyboardOpen.current = true
-                    } else {
-                      isKeyboardOpen.current = false
-                    }
                   }}
                 />
               </Animated.View>
