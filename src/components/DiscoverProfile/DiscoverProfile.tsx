@@ -94,11 +94,11 @@ const DiscoverProfile = forwardRef(
       setHeartIconAnimation,
       setAnimationStatus,
       parenScrollViewRef,
-      isScrolling,
       isMatchDecision,
       updateScrollYPosition,
       onAnimateStart,
       onAnimateStop,
+      getUpdateData,
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -327,9 +327,7 @@ const DiscoverProfile = forwardRef(
         duration: DURATION_D * 2,
       })
       if (Platform.OS == 'android') {
-        intensity.value = withTiming(ANDROID_INTENSITY_FOR_BLUR_VIEW, {
-          duration: DURATION_C,
-        })
+        setIntenSity(ANDROID_INTENSITY_FOR_BLUR_VIEW)
       }
       setElementSelection(true)
       setElementPosition(translateY)
@@ -411,7 +409,7 @@ const DiscoverProfile = forwardRef(
           })
         )
         if (Platform.OS == 'android') {
-          intensity.value = withTiming(0, { duration: DURATION_C * 1.5 })
+          setIntenSity(0)
         }
 
         return
@@ -432,7 +430,7 @@ const DiscoverProfile = forwardRef(
       setLikesDecisionVisible && setLikesDecisionVisible(false)
       setShowTab(true)
       if (Platform.OS == 'android') {
-        intensity.value = withTiming(0, { duration: DURATION_C * 1.5 })
+        setIntenSity(0)
       }
     }
     const reOpenStickyHeader = (duration: number) => {
@@ -637,11 +635,12 @@ const DiscoverProfile = forwardRef(
         )
       }
     }
-    const intensity = useSharedValue(0)
+
+    const [intenSityState, setIntenSity] = useState<number>(0)
     return (
       <>
         <AnimatedBlurView
-          intensity={intensity.value}
+          intensity={intenSityState}
           reducedTransparencyFallbackColor={'black'}
           blurType="thickMaterialLight"
           blurAmount={20}
@@ -684,7 +683,7 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
-                      if (isScrolling) {
+                      if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
                         return
                       }
@@ -740,7 +739,7 @@ const DiscoverProfile = forwardRef(
                       hide={hideLikeButton}
                       userId={user.id}
                       onPressed={() => {
-                        if (isScrolling) {
+                        if (getUpdateData()?.isScrolling) {
                           onPressOnScrolling()
                           return
                         }
@@ -806,7 +805,7 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
-                      if (isScrolling) {
+                      if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
                         return
                       }
@@ -854,7 +853,7 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
-                      if (isScrolling) {
+                      if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
                         return
                       }
@@ -897,7 +896,7 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
-                      if (isScrolling) {
+                      if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
                         return
                       }
@@ -944,7 +943,7 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
-                      if (isScrolling) {
+                      if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
                         return
                       }
@@ -987,7 +986,7 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
-                      if (isScrolling) {
+                      if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
                         return
                       }
@@ -1034,7 +1033,7 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
-                      if (isScrolling) {
+                      if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
                         return
                       }
@@ -1077,7 +1076,7 @@ const DiscoverProfile = forwardRef(
                     hide={hideLikeButton}
                     userId={user.id}
                     onPressed={() => {
-                      if (isScrolling) {
+                      if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
                         return
                       }
