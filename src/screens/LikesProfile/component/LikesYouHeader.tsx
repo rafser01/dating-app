@@ -11,7 +11,7 @@ import {
   DURATION_C,
   Z_INDEX_HEADER,
 } from '../../../constants/animation'
-import { StyleSheet, NativeModules, Platform } from 'react-native'
+import { StyleSheet, NativeModules, Platform, SafeAreaView } from 'react-native'
 import { palette } from '../../../theme'
 
 export const LikesYouHeader = forwardRef(
@@ -40,18 +40,21 @@ export const LikesYouHeader = forwardRef(
       }
     }, [scrolled])
     return (
-      <Animated.View
-        style={[styles.container, container]}
-        onLayout={(event) => {
-          setHeaderComponentHeight &&
-            setHeaderComponentHeight(event?.nativeEvent?.layout?.height)
-        }}>
-        <IconButton
-          icon="chevron-left"
-          size={28}
-          onPress={() => navigation.goBack()}
-        />
-      </Animated.View>
+      <SafeAreaView style={styles.safeArea}>
+        <Animated.View
+          style={[styles.container, container]}
+          onLayout={(event) => {
+            setHeaderComponentHeight &&
+              setHeaderComponentHeight(event?.nativeEvent?.layout?.height)
+          }}>
+          <IconButton
+            icon="chevron-left"
+            size={28}
+            onPress={() => scrolled && navigation.goBack()}
+            style={styles.backIcon}
+          />
+        </Animated.View>
+      </SafeAreaView>
     )
   }
 )
@@ -60,8 +63,12 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     position: 'absolute',
-    marginTop:
-      Platform.OS == 'ios' ? '5%' : NativeModules?.StatusBarManager?.HEIGHT,
     backgroundColor: palette.white,
+    marginTop:
+      Platform.OS == 'ios'
+        ? NativeModules?.StatusBarManager?.HEIGHT - 10
+        : NativeModules?.StatusBarManager?.HEIGHT,
   },
+  backIcon: { width: 60 },
+  safeArea: { flex: 1 },
 })
