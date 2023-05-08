@@ -50,14 +50,14 @@ export const OtherOptionModal = ({
       keyboardDidShowListener.remove()
     }
   }, [])
-
+  const DynamicView = Platform.OS == 'android' ? View : KeyboardAvoidingView
   return (
     <Modal
       style={styles.modal}
       isVisible={isVisible}
       animationIn={'slideInUp'}
       animationOut={'slideOutDown'}>
-      <KeyboardAvoidingView
+      <DynamicView
         style={styles.container}
         behavior={Platform.OS == 'android' ? 'height' : 'padding'}
         enabled>
@@ -92,7 +92,7 @@ export const OtherOptionModal = ({
         <TouchableOpacity onPress={() => close()} style={styles.cancelGroup}>
           <Text style={styles.cancelText}>{translate('common.cancel')}</Text>
         </TouchableOpacity>
-      </KeyboardAvoidingView>
+      </DynamicView>
     </Modal>
   )
 }

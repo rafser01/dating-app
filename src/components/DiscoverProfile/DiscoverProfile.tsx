@@ -260,16 +260,18 @@ const DiscoverProfile = forwardRef(
     })
     useEffect(() => {
       Keyboard.addListener('keyboardDidShow', (evt) => {
-        commentAnimateViewRef?.current?.measure(
-          (fx, fy, width, height, px, py) => {
-            const overLap = py - evt?.endCoordinates?.screenY
-            const overlapWithCommentBox = 60 + overLap
-            commentTranslateY.value = withTiming(-overlapWithCommentBox, {
-              duration: DURATION_B,
-            })
-            commentViewRef?.current?.keyboardOpen()
-          }
-        )
+        if (Platform.OS == 'ios') {
+          commentAnimateViewRef?.current?.measure(
+            (fx, fy, width, height, px, py) => {
+              const overLap = py - evt?.endCoordinates?.screenY
+              const overlapWithCommentBox = 60 + overLap
+              commentTranslateY.value = withTiming(-overlapWithCommentBox, {
+                duration: DURATION_B,
+              })
+              commentViewRef?.current?.keyboardOpen()
+            }
+          )
+        }
       })
       Keyboard.addListener('keyboardWillHide', () => {
         commentTranslateY.value = withTiming(0, { duration: DURATION_C })

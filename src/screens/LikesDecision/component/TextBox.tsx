@@ -1,5 +1,11 @@
 import React, { useEffect } from 'react'
-import { Keyboard, View, ViewStyle } from 'react-native'
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  View,
+  ViewStyle,
+} from 'react-native'
 import { TextInput } from 'react-native-gesture-handler'
 import * as Animatable from 'react-native-animatable'
 import { palette } from '../../../theme'
@@ -31,7 +37,10 @@ export const TextBox: React.FC<Props> = ({
     })
   }, [])
   return (
-    <View style={[styles.comment, style]}>
+    <KeyboardAvoidingView
+      style={[styles.comment, style]}
+      behavior={Platform.OS == 'android' ? 'height' : 'padding'}
+      enabled>
       <TextInput
         maxLength={180}
         multiline={true}
@@ -65,6 +74,6 @@ export const TextBox: React.FC<Props> = ({
           </View>
         </View>
       )}
-    </View>
+    </KeyboardAvoidingView>
   )
 }
