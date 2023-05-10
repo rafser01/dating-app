@@ -151,4 +151,12 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   pressAbleContainer: { justifyContent: 'center', alignSelf: 'center' },
+  discountContainer: {
+    paddingHorizontal: 5,
+    backgroundColor: palette.primary,
+    borderRadius: 5,
+    paddingVertical: 5,
+    marginTop: 10,
+  },
+  discountText: { textTransform: 'uppercase', color: palette.white },
 })
