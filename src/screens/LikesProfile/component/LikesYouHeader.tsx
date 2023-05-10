@@ -11,7 +11,7 @@ import {
   DURATION_C,
   Z_INDEX_HEADER,
 } from '../../../constants/animation'
-import { StyleSheet, NativeModules, Platform, SafeAreaView } from 'react-native'
+import { StyleSheet, NativeModules, Platform } from 'react-native'
 import { palette } from '../../../theme'
 
 export const LikesYouHeader = forwardRef(
@@ -40,7 +40,7 @@ export const LikesYouHeader = forwardRef(
       }
     }, [scrolled])
     return (
-      <SafeAreaView style={styles.safeArea}>
+      <>
         <Animated.View
           style={[styles.container, container]}
           onLayout={(event) => {
@@ -54,7 +54,7 @@ export const LikesYouHeader = forwardRef(
             style={styles.backIcon}
           />
         </Animated.View>
-      </SafeAreaView>
+      </>
     )
   }
 )
