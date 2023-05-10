@@ -6,7 +6,7 @@ import SignUpBirthdayScreen from '../screens/SignUpBirthday'
 import SignUpGenderScreen from '../screens/SignUpGender'
 import SignUpGoToMassScreen from '../screens/SignUpGoToMass'
 import SignUpLocationScreen from '../screens/SignUpLocation'
-import SignUpModeScreen from '../screens/SignUpMode'
+// import SignUpModeScreen from '../screens/SignUpMode'
 import SignUpNameScreen from '../screens/SignUpName'
 import SignUpEmailScreen from '../screens/SignUpEmail'
 import SignUpNotificationScreen from '../screens/SignUpNotification'
@@ -120,7 +120,7 @@ export function AuthNavigator() {
         name="SIGN_UP_PROFILE_ANSWERS_SCREEN"
         component={SignUpProfileAnswers}
       />
-      <Stack.Screen name="SIGN_UP_MODE_SCREEN" component={SignUpModeScreen} />
+      {/* <Stack.Screen name="SIGN_UP_MODE_SCREEN" component={SignUpModeScreen} /> */}
       <Stack.Screen name="SIGN_UP_WELCOME_SCREEN" component={WelcomeScreen} />
     </Stack.Navigator>
   )

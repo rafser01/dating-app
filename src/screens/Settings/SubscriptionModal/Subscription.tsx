@@ -254,7 +254,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
               {areProductsLoading && (
                 <ActivityIndicator size={'large'} color="#842BD7" />
               )}
-              {[0, 1, 2].map((item, index) => {
+              {[0, 1].map((item, index) => {
                 return (
                   <TouchableOpacity
                     style={

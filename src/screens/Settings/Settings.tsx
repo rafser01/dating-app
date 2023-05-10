@@ -24,7 +24,7 @@ import SettingIcon from '../../assets/icons/settings.png'
 import PenIcon from '../../assets/icons/pen.png'
 import HandIcon from '../../assets/icons/hand-wave.png'
 import PreferenceIcon from '../../assets/icons/preference.png'
-import SettingsMode from './components/SettingsMode'
+// import SettingsMode from './components/SettingsMode'
 import { SettingsProps } from '.'
 import WebViewModal from '../../components/WebViewModal'
 import { Url } from '../../constants/urls'
@@ -57,17 +57,17 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   )
   const dispatch = useDispatch<AppDispatch>()
   const [showProfileModal, setShowProfileModal] = useState<boolean>(false)
-  const [showModeModal, setShowModeModal] = useState<boolean>(false)
+  // const [showModeModal, setShowModeModal] = useState<boolean>(false)
   const [showPreferencesModal, setShowPreferencesModal] =
     useState<boolean>(false)
   const [showHelpModal, setShowHelpModal] = useState<boolean>(false)
   const [showAccountModal, setShowAccountModal] = useState<boolean>(false)
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
-  const toCapitalizeFirstLetter = (mode: string): string => {
-    const _mode = `${mode}`
-    return `${_mode.charAt(0).toUpperCase()}${_mode.slice(1).toLowerCase()}`
-  }
+  // const toCapitalizeFirstLetter = (mode: string): string => {
+  //   const _mode = `${mode}`
+  //   return `${_mode.charAt(0).toUpperCase()}${_mode.slice(1).toLowerCase()}`
+  // }
 
   const version = useMemo(() => {
     const version = getVersion()
@@ -132,7 +132,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <EmptySectionContainer />
         )}
 
-        <SettingsContainerItem onPress={() => setShowModeModal(true)}>
+        {/* <SettingsContainerItem onPress={() => setShowModeModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
             {translate('settings.mode')}
           </Text>
@@ -147,7 +147,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               style={styles.arrowRightIcon}
             />
           </View>
-        </SettingsContainerItem>
+        </SettingsContainerItem> */}
         <SettingsContainerItem onPress={() => setShowPreferencesModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
             {translate('settings.preferences')}
@@ -220,7 +220,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <SettingsNavigator />
         </Modal>
 
-        <Modal
+        {/* <Modal
           animationType="slide"
           transparent={false}
           visible={showModeModal}>
@@ -228,7 +228,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             onSuccess={() => setShowModeModal(false)}
             onCancel={() => setShowModeModal(false)}
           />
-        </Modal>
+        </Modal> */}
         <AccountModal
           visible={showAccountModal}
           expandEmailSettings={!!openEmailSettings}
