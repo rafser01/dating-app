@@ -81,6 +81,7 @@ const SettingsEditProfile = (Props: any) => {
       onSuccess: async () => {
         await queryClient.invalidateQueries(['UserImages', user?.id])
         setLoadingCompleted(true)
+        dispatch(getUserThunk())
       },
       onError: () => {
         setLoadingCompleted(true)

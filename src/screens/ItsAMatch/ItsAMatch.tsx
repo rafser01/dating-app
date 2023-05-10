@@ -15,7 +15,7 @@ import {
 } from './ItsAMatch.styled'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
-import { Alert } from 'react-native'
+import { Alert, StyleSheet } from 'react-native'
 import { translate } from '../../i18n'
 import { getImageUrl } from '../../utils/media'
 import { ampli } from '../../ampli'
@@ -24,9 +24,14 @@ import { setConversation, updateMatchedApiResponse } from '../../store/matches'
 import { TUser } from '../../fetchers/users.types'
 import { ActivityIndicator } from 'react-native-paper'
 import { theme } from '../../theme'
+import Modal from 'react-native-modal'
 
-const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
-  const { from } = route.params
+const ItsAMatch = ({
+  navigation,
+  isVisible,
+  setVisibility,
+  setRecommendations,
+}: ItsAMatchProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
   const [isLoader, setLoader] = useState<boolean>(false)
   const [channelUrl, setChannelUrl] = useState<string | null>(null)
@@ -37,6 +42,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
 
   useEffect(() => {
     if (
+      isVisible &&
       matchedApiResponse?.channel_id &&
       matchedApiResponse?.matched_user &&
       !conversationUser
@@ -45,7 +51,7 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
       setConversationUser(matchedApiResponse?.matched_user)
       dispatch(updateMatchedApiResponse(null))
     }
-  }, [matchedApiResponse, loading])
+  }, [matchedApiResponse, loading, isVisible])
   const dispatch = useDispatch<AppDispatch>()
   const {
     data: conversation,
@@ -53,9 +59,9 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
     isError,
     error,
     refetch,
-  } = useQuery<TConversation, Error>(
+  } = useQuery<TConversation | null, Error>(
     ['Conversation', channelUrl],
-    () => getConversation(channelUrl),
+    () => (channelUrl ? getConversation(channelUrl) : null), // while enabled false, still it sends request. So disable like this way
     {
       enabled: !!channelUrl,
     }
@@ -79,6 +85,8 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
       return
     }
     if (conversation) {
+      setRecommendations && setRecommendations()
+      setVisibility(false)
       dispatch(setConversation(conversation))
       navigation.push('MESSAGES_NAVIGATOR')
     } else {
@@ -93,53 +101,60 @@ const ItsAMatch = ({ navigation, route }: ItsAMatchProps) => {
   )
   const avatarMe = user?.images?.filter((item) => !item.deleted && item.visible)
   return (
-    <ItsAMatchContainer>
-      <ItsAMatchTitle>{translate('itsAMatch.youMatched')}</ItsAMatchTitle>
-      <ItsAMatchOverlappingImageContent>
-        {(user?.avatar_url || avatarMe) &&
-        ((matchedUserAvatar && matchedUserAvatar?.length) ||
-          conversationUser?.avatar_url) ? (
-          <OverlappingImages
-            sources={[
-              (avatarMe &&
-                avatarMe?.length &&
-                getImageUrl(avatarMe[0], { isCircle: true })) ||
-                (user?.avatar_url as string),
-              matchedUserAvatar && matchedUserAvatar?.length
-                ? getImageUrl(matchedUserAvatar[0], { isCircle: true })
-                : conversationUser?.avatar_url || '',
-            ]}
-            size={120}
-          />
+    <Modal
+      style={styles.modal}
+      isVisible={isVisible}
+      animationInTiming={400}
+      animationIn={'slideInUp'}
+      animationOut={'slideOutDown'}>
+      <ItsAMatchContainer>
+        <ItsAMatchTitle>{translate('itsAMatch.youMatched')}</ItsAMatchTitle>
+        <ItsAMatchOverlappingImageContent>
+          {(user?.avatar_url || avatarMe) &&
+          ((matchedUserAvatar && matchedUserAvatar?.length) ||
+            conversationUser?.avatar_url) ? (
+            <OverlappingImages
+              sources={[
+                (avatarMe &&
+                  avatarMe?.length &&
+                  getImageUrl(avatarMe[0], { isCircle: true })) ||
+                  (user?.avatar_url as string),
+                matchedUserAvatar && matchedUserAvatar?.length
+                  ? getImageUrl(matchedUserAvatar[0], { isCircle: true })
+                  : conversationUser?.avatar_url || '',
+              ]}
+              size={120}
+            />
+          ) : (
+            <ActivityIndicator size={'small'} color={theme.colors.white} />
+          )}
+        </ItsAMatchOverlappingImageContent>
+        <ItsAMatchButton
+          onPress={() => {
+            ampli.clickKeepMatching()
+            setVisibility(false)
+          }}>
+          {translate('itsAMatch.keepMatching')}
+        </ItsAMatchButton>
+        {isConversationsLoading ||
+        isMatchedConversationLoading ||
+        isLoader ||
+        !conversation ? (
+          <LoaderContainer>
+            <ActivityIndicator size={'small'} color={theme.colors.white} />
+          </LoaderContainer>
         ) : (
-          <ActivityIndicator size={'small'} color={theme.colors.white} />
+          <ItsAMatchButtonStart onPress={goToChat}>
+            {translate('itsAMatch.startTheChat')}
+          </ItsAMatchButtonStart>
         )}
-      </ItsAMatchOverlappingImageContent>
-      <ItsAMatchButton
-        onPress={() => {
-          ampli.clickKeepMatching()
-          if (from) {
-            navigation.navigate(from)
-          } else {
-            navigation.goBack()
-          }
-        }}>
-        {translate('itsAMatch.keepMatching')}
-      </ItsAMatchButton>
-      {isConversationsLoading ||
-      isMatchedConversationLoading ||
-      isLoader ||
-      !conversation ? (
-        <LoaderContainer>
-          <ActivityIndicator size={'small'} color={theme.colors.white} />
-        </LoaderContainer>
-      ) : (
-        <ItsAMatchButtonStart onPress={goToChat}>
-          {translate('itsAMatch.startTheChat')}
-        </ItsAMatchButtonStart>
-      )}
-    </ItsAMatchContainer>
+      </ItsAMatchContainer>
+    </Modal>
   )
 }
 
 export default ItsAMatch
+
+const styles = StyleSheet.create({
+  modal: { margin: 0 },
+})

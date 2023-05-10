@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react'
 import { Alert } from 'react-native'
 import ActionSheet from '@alessiocancian/react-native-actionsheet'
 import { useNavigation } from '@react-navigation/native'
+import Entypo from 'react-native-vector-icons/Entypo'
 
 import { getReportReasons, reportOrUnmatchUser } from '../../../fetchers/grades'
 import {
@@ -13,12 +14,10 @@ import {
   MessageHeaderContainer,
   MessageHeaderIcon,
   MessageHeaderTitle,
-  MessageReportIcon,
   MessageHeaderWrapper,
   ImageWrapper,
 } from './MessageHeader.styled'
 import BackIcon from '../../../assets/icons/back.png'
-import DotIcon from '../../../assets/icons/elipses.png'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, RootState } from '../../../store'
 import { removeConversation } from '../../../store/matches'
@@ -67,7 +66,7 @@ const MessageHeader = ({ onBack }: MessageHeaderProps) => {
         'Cancel',
       ])
       setTimeout(() => {
-        actionSheet.current.show()
+        actionSheet?.current?.show()
       }, 200)
     }
   }
@@ -193,9 +192,9 @@ const MessageHeader = ({ onBack }: MessageHeaderProps) => {
         </ImageWrapper>
         <ImageWrapper
           onPress={() => {
-            actionSheet.current.show()
+            actionSheet?.current?.show()
           }}>
-          <MessageReportIcon source={DotIcon} />
+          <Entypo name="dots-three-horizontal" size={18} />
         </ImageWrapper>
       </MessageHeaderWrapper>
       <OtherOptionModal

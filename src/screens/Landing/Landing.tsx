@@ -3,13 +3,11 @@ import { StyleSheet } from 'react-native'
 import {
   LandingContainer,
   LandingSafeArea,
-  LandingTitle,
   LandingActions,
   LandingPolicy,
   LandingLogoContainer,
-  LandingImage,
 } from './Loading.styled'
-import LandingLogo from '../../assets/icons/new-logo.png'
+import LandingLogo from '../../assets/icons/gather_logo_v2.png'
 import { LandingProps } from './Landing.props'
 import Button from '../../components/Button'
 import WebViewModal from '../../components/WebViewModal'
@@ -18,6 +16,7 @@ import { testAutomationIds, Url } from '../../constants'
 import { theme } from '../../theme'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import FastImage from 'react-native-fast-image'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
@@ -49,8 +48,11 @@ const LandingScreen = ({ navigation }: LandingProps) => {
       />
       <LandingSafeArea>
         <LandingLogoContainer>
-          <LandingImage source={LandingLogo} />
-          <LandingTitle>{translate('common.gather')}</LandingTitle>
+          <FastImage
+            style={styles.logoImage}
+            resizeMode="contain"
+            source={LandingLogo}
+          />
         </LandingLogoContainer>
         <LandingActions>
           <LandingPolicy style={styles.landingPolicyTextContainer}>
@@ -113,4 +115,5 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   buttonStyle: { borderWidth: 2, borderColor: theme.colors.white },
+  logoImage: { alignSelf: 'center', height: 100, width: 500 },
 })

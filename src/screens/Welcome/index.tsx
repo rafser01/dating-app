@@ -5,7 +5,6 @@ import {
   SafeAreaView,
   StyleSheet,
   TouchableOpacity,
-  ScrollView,
 } from 'react-native'
 import FastImage from 'react-native-fast-image'
 
@@ -15,8 +14,8 @@ import { useDispatch } from 'react-redux'
 import { validateUserProfile } from '../../fetchers/users'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
-import CheckIcon from '../../assets/icons/checkmark.png'
-import LandingLogo from '../../assets/icons/new-logo-purple.png'
+import CheckIcon from '../../assets/icons/checkmark_v2.png'
+import LandingLogo from '../../assets/icons/gather_logo_v2_deep_purple.png'
 
 import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
 import { getUserThunk } from '../../store/user/User.slice'
@@ -51,8 +50,8 @@ const WelcomeScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
+      <View
+        // showsVerticalScrollIndicator={false}
         style={styles.scrollViewStyle}>
         <View style={styles.landingLogoContainer}>
           <FastImage
@@ -69,19 +68,7 @@ const WelcomeScreen = () => {
             {translate('welcome.reviewGuideLines')}
           </Text>
         </View>
-        <View>
-          <View style={styles.rules}>
-            <FastImage
-              source={CheckIcon}
-              resizeMode="contain"
-              style={styles.checkIconStyle}
-            />
-            <Text style={styles.title}>{translate('welcome.meaningful')}</Text>
-          </View>
-          <Text style={styles.subTitle}>
-            {translate('welcome.description')}
-          </Text>
-        </View>
+
         <View>
           <View style={styles.rules}>
             <FastImage
@@ -100,9 +87,24 @@ const WelcomeScreen = () => {
               resizeMode="contain"
               style={styles.checkIconStyle}
             />
-            <Text style={styles.title}>{translate('common.safe')}</Text>
+            <Text style={styles.title}>{translate('welcome.intentional')}</Text>
           </View>
-          <Text style={styles.subTitle}>{translate('welcome.beCareful')}</Text>
+          <Text style={styles.subTitle}>
+            {translate('welcome.intentionalDescription')}
+          </Text>
+        </View>
+        <View>
+          <View style={styles.rules}>
+            <FastImage
+              source={CheckIcon}
+              resizeMode="contain"
+              style={styles.checkIconStyle}
+            />
+            <Text style={styles.title}>{translate('welcome.fun')}</Text>
+          </View>
+          <Text style={styles.subTitle}>
+            {translate('welcome.funDescription')}
+          </Text>
         </View>
 
         <TouchableOpacity
@@ -111,7 +113,7 @@ const WelcomeScreen = () => {
           style={styles.button}>
           <Text style={styles.buttonText}>{translate('welcome.iAgree')}</Text>
         </TouchableOpacity>
-      </ScrollView>
+      </View>
     </SafeAreaView>
   )
 }
@@ -138,7 +140,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 5,
-    marginTop: 20,
+    marginTop: 30,
   },
   button: {
     backgroundColor: Color.PURPLE,
@@ -147,7 +149,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 25,
-    marginVertical: '20%',
+    position: 'absolute',
+    top: SCREEN_HEIGHT - SCREEN_HEIGHT * 0.15,
   },
   buttonText: {
     color: theme.colors.white,
@@ -157,12 +160,22 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     flexDirection: 'column',
+    flex: 1,
   },
-  landingLogoContainer: { marginTop: '30%', marginBottom: 10 },
-  logoStyle: { width: 70, height: 70 },
-  welcomeContainer: { marginVertical: 10, flexDirection: 'column' },
+  landingLogoContainer: {
+    paddingTop: SCREEN_HEIGHT * 0.15,
+    height: SCREEN_HEIGHT * 0.2,
+    justifyContent: 'center',
+    alignSelf: 'center',
+  },
+  logoStyle: { width: 350, height: 100 },
+  welcomeContainer: {
+    marginTop: 30,
+    flexDirection: 'column',
+    alignSelf: 'center',
+  },
   welcomeText: {
-    fontSize: IS_BIG_SCREEN ? 34 : 28,
+    fontSize: IS_BIG_SCREEN ? 34 : 30,
     fontWeight: '700',
   },
   reviewText: {

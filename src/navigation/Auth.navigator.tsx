@@ -77,7 +77,7 @@ export function AuthNavigator() {
         gestureEnabled: true,
         headerShown: false,
         contentStyle: {
-          backgroundColor: palette.background,
+          backgroundColor: palette.white,
         },
       }}>
       <Stack.Screen name="LANDING_SCREEN" component={LandingScreen} />

@@ -18,7 +18,7 @@ export const LandingSafeArea = styled(SafeAreaView)`
 
 export const LandingLogoContainer = styled(View)`
   flex-direction: column;
-  bottom: ${SCREEN_HEIGHT * 0.481}px;
+  bottom: ${SCREEN_HEIGHT * 0.55}px;
   position: absolute;
   align-self: center;
   justify-content: center;

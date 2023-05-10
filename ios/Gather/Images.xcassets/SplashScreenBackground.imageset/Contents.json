@@ -1,17 +1,17 @@
 {
   "images": [
     {
-      "filename": "Rectangle 151.png",
+      "filename": "Background.png",
       "idiom": "universal",
       "scale": "1x"
     },
     {
-      "filename": "Rectangle 151 (1).png",
+      "filename": "Background@2x.png",
       "idiom": "universal",
       "scale": "2x"
     },
     {
-      "filename": "Rectangle 151 (2).png",
+      "filename": "Background@3x.png",
       "idiom": "universal",
       "scale": "3x"
     }

@@ -23,15 +23,15 @@ export const styles = StyleSheet.create({
   actionContainer: { flexDirection: 'row' },
   superLikeBtn: {
     width: '25%',
-    backgroundColor: palette.purpleLight,
+    backgroundColor: palette.superLikeButtonColor,
     borderRadius: 33,
     justifyContent: 'space-around',
     alignItems: 'center',
     flexDirection: 'row',
     paddingHorizontal: 15,
   },
-  superLikeIndicatorIcon: { width: 30, height: 30 },
-  sendLikeBtn: { width: '65%', marginLeft: '5%' },
+  superLikeIndicatorIcon: { width: 25, height: 25 },
+  sendLikeBtn: { width: '69%', marginLeft: '5%' },
   cancelBtn: {
     width: '100%',
     height: 40,

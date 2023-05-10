@@ -1,4 +1,5 @@
 import styled from 'styled-components/native'
+import { palette } from '../../theme'
 
 export const HeartContainer = styled.View`
   width: 23px;
@@ -15,7 +16,7 @@ export const HeartLeftSide = styled.View<{
   height: 21px;
   position: absolute;
   top: 0;
-  border-color: #b99aff;
+  border-color: ${palette.yellow6};
   border-left-width: 3px;
   border-right-width: 3px;
   border-top-width: 3px;
@@ -23,7 +24,7 @@ export const HeartLeftSide = styled.View<{
   border-top-left-radius: 8.4px;
   border-top-right-radius: 8.4px;
   background-color: ${({ emptyBackground }) =>
-    emptyBackground ? '#FFF' : '#B99AFF'};
+    emptyBackground ? '#FFF' : palette.yellow6};
 `
 
 export const HeartTopSide = styled.View<{
@@ -38,7 +39,7 @@ export const HeartTopSide = styled.View<{
   border-left-color: #fff;
   border-left-width: 3px;
   background-color: ${({ emptyBackground }) =>
-    emptyBackground ? '#fff' : '#B99AFF'};
+    emptyBackground ? '#fff' : palette.yellow6};
 `
 
 export const HeartRightSide = styled.View<{
@@ -50,7 +51,7 @@ export const HeartRightSide = styled.View<{
   height: 21px;
   position: absolute;
   top: 0;
-  border-color: #b99aff;
+  border-color: ${palette.yellow6};
   border-right-width: 3px;
   border-left-width: 3px;
   border-top-width: 3px;
@@ -58,7 +59,7 @@ export const HeartRightSide = styled.View<{
   border-top-left-radius: 8.4px;
   border-top-right-radius: 8.4px;
   background-color: ${({ emptyBackground }) =>
-    emptyBackground ? '#FFF' : '#B99AFF'};
+    emptyBackground ? '#FFF' : palette.yellow6};
 `
 
 export const HeartRiightSide = styled.View<{
@@ -73,5 +74,5 @@ export const HeartRiightSide = styled.View<{
   border-left-color: #fff;
   border-left-width: 3px;
   background-color: ${({ emptyBackground }) =>
-    emptyBackground ? '#fff' : '#B99AFF'};
+    emptyBackground ? '#fff' : palette.yellow6};
 `

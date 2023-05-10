@@ -21,8 +21,9 @@ import { useMutation } from 'react-query'
 import { TUploadImageType, TUserImage } from '../../fetchers/user_images.types'
 import { uploadImage } from '../../fetchers/user_images'
 import { getImageUrl } from '../../utils/media'
-import { PixelRatio } from 'react-native'
+import { PixelRatio, StyleSheet, View } from 'react-native'
 import { captureException } from '../../utils/sentry'
+import { palette } from '../../theme'
 
 const ImageCard = ({
   order,
@@ -31,7 +32,6 @@ const ImageCard = ({
   onImageRemove,
   shouldOpenImagePicker: initialShouldOpenImagePicker = false,
   testID,
-
   imageOrders,
   setImageOrders,
 }: ImageCardProps) => {
@@ -41,7 +41,6 @@ const ImageCard = ({
     initialShouldOpenImagePicker
   )
   const [image, setImage] = useState<TUserImage | undefined>(initialImage)
-
   useEffect(() => {
     setShouldOpenImagePicker(initialShouldOpenImagePicker)
   }, [initialShouldOpenImagePicker])
@@ -63,6 +62,7 @@ const ImageCard = ({
   )
 
   const handlePickImage = async () => {
+    const shouldUpdate = image ? true : false
     setShouldOpenImagePicker(false)
     try {
       const result = await ImagePicker.openPicker({
@@ -80,10 +80,17 @@ const ImageCard = ({
       const sizeAsMB = bytes(size, { unit: 'mb', unitSeparator: '-' }).split(
         '-'
       )[0]
-      const orderIndex = imageOrders.indexOf(false) as number
+      const existingOrdersOfImage = [...imageOrders]
+      let orderIndex = existingOrdersOfImage.indexOf(false) as number
 
-      const updatedImageOrders = [...imageOrders].splice(orderIndex, 1, true)
-      setImageOrders(updatedImageOrders)
+      if (shouldUpdate) {
+        orderIndex = order
+      } else {
+        existingOrdersOfImage[orderIndex] = true
+
+        setImageOrders(existingOrdersOfImage)
+      }
+
       if (parseFloat(sizeAsMB) > 20) {
         const response = await ImageResizer.createResizedImage(
           result?.sourceURL || path,
@@ -175,7 +182,9 @@ const ImageCard = ({
               <Loader />
             </ImageLoader>
           ) : (
-            <IconButton icon="plus" size={48} color={theme.colors.primary} />
+            <View style={styles.dottedBorder}>
+              <IconButton icon="plus" size={48} color={theme.colors.primary} />
+            </View>
           )}
         </>
       )}
@@ -184,3 +193,16 @@ const ImageCard = ({
 }
 
 export default ImageCard
+
+const styles = StyleSheet.create({
+  dottedBorder: {
+    borderColor: palette.grey4,
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 10,
+    borderStyle: 'dotted',
+    borderWidth: 2,
+  },
+})

@@ -7,6 +7,12 @@ import { captureException } from '../../utils/sentry'
 const initialState = {
   subscriptionProducts: [] as SubscriptionProduct[],
   areProductsLoading: false as boolean,
+  isImageLoading: true as boolean,
+  numberOfImagesLoading: { '0': true, '1': true, '2': true } as {
+    '0': boolean
+    '1': boolean
+    '2': boolean
+  },
 }
 export const getSubsCriptionProductThunk = createAsyncThunk(
   'common/getSubscriptionPackages',
@@ -18,7 +24,21 @@ export const getSubsCriptionProductThunk = createAsyncThunk(
 const CommonSlice = createSlice({
   name: 'commonSlice',
   initialState,
-  reducers: {},
+  reducers: {
+    updateImageLoader: (
+      state,
+      { payload }: { payload: { key: '0' | '1' | '2'; value: boolean } }
+    ) => {
+      state.numberOfImagesLoading[payload.key] = payload.value
+      if (
+        !state.numberOfImagesLoading[0] &&
+        !state.numberOfImagesLoading[1] &&
+        !state.numberOfImagesLoading[2]
+      ) {
+        state.isImageLoading = false
+      }
+    },
+  },
   extraReducers: (builder) => {
     builder.addCase(getSubsCriptionProductThunk.pending, (state) => {
       state.areProductsLoading = true
@@ -39,5 +59,5 @@ const CommonSlice = createSlice({
       )
   },
 })
-
+export const { updateImageLoader } = CommonSlice.actions
 export default CommonSlice.reducer

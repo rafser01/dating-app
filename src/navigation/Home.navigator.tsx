@@ -3,7 +3,6 @@ import React, { Dispatch, SetStateAction } from 'react'
 
 import { TUser } from '../fetchers/users.types'
 import DiscoverScreen from '../screens/Discover'
-import ItsAMatchScreen from '../screens/ItsAMatch'
 import { palette } from '../theme/palette'
 import MessageHeader from './components/MessageHeader'
 import { MessagesNavigator } from './Messages.navigator'
@@ -40,11 +39,13 @@ export function HomeNavigator({ setShowTab }: Props) {
         )}
         options={{ headerShown: false }}
       />
+      {/* 
+      TODO: The following lines will be obsolete after April 02 and can be removed
       <Stack.Screen
         name="ITS_A_MATCH_SCREEN"
         component={ItsAMatchScreen}
         options={{ headerShown: false }}
-      />
+      /> */}
       <Stack.Screen
         name="MESSAGES_NAVIGATOR"
         component={MessagesNavigator}

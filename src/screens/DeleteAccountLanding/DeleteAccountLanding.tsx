@@ -19,6 +19,17 @@ import {
 } from './DeleteAccountLanding.styled'
 import GroupImage from '../../assets/images/groupImg.png'
 import { translate } from '../../i18n'
+import { palette } from '../../theme'
+import { StyleSheet } from 'react-native'
+import { useDispatch } from 'react-redux'
+import {
+  AppDispatch,
+  setNumberOfLikesSentIncrementThunk,
+  setUser,
+} from '../../store'
+import { setConversations } from '../../store/matches'
+import { updateLikes } from '../../store/likes'
+import { sendbird } from '../../../AppWrapper'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const DeleteAccountLandingScreen = ({ route }: any) => {
@@ -27,7 +38,7 @@ const DeleteAccountLandingScreen = ({ route }: any) => {
   const { setCurrentUserRoute } = useRouteContext()
   const { logout } = useAuthContext()
   const { clearMessagesFromRedux } = useSendbirdContext()
-
+  const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateDeleteAccount } = useMutation(
     (reasons: string[]) => deleteUserAccount(reasons),
     {
@@ -36,6 +47,11 @@ const DeleteAccountLandingScreen = ({ route }: any) => {
         clearMessagesFromRedux()
         setCurrentUserRoute(null)
         queryClient.clear()
+        dispatch(setConversations([]))
+        dispatch(setNumberOfLikesSentIncrementThunk(0))
+        dispatch(updateLikes([]))
+        dispatch(setUser(null))
+        sendbird.disconnect()
         await storage.clear()
       },
     }
@@ -46,7 +62,7 @@ const DeleteAccountLandingScreen = ({ route }: any) => {
   }
 
   return (
-    <DeleteAccountLandingContainer>
+    <DeleteAccountLandingContainer style={styles.container}>
       <DeleteAccountLandingTitle align="center">
         {translate('deleteAccountLanding.thanksForSpendingTime')}
       </DeleteAccountLandingTitle>
@@ -66,3 +82,7 @@ const DeleteAccountLandingScreen = ({ route }: any) => {
 }
 
 export default DeleteAccountLandingScreen
+
+const styles = StyleSheet.create({
+  container: { backgroundColor: palette.white },
+})

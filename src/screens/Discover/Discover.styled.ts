@@ -37,9 +37,7 @@ export const ReportIcon = styled(Image)`
   width: 25px;
   height: 25px;
   resize-mode: contain;
-  top: -10px;
 `
-
 export const DiscoverContentTitle = styled.View`
   padding: 0px ${DISCOVER_MARGIN}px;
 `

@@ -1,8 +1,9 @@
-import { ParamListBase, RouteProp } from '@react-navigation/native'
+import { ParamListBase } from '@react-navigation/native'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
-import { HomeParamList } from '../../navigation/Home.navigator'
-import { LikesParamList } from '../../navigation/Likes.navigator'
 export interface ItsAMatchProps {
   navigation: NativeStackNavigationProp<ParamListBase>
-  route: RouteProp<HomeParamList | LikesParamList, 'ITS_A_MATCH_SCREEN'>
+  isVisible: boolean
+  setVisibility: (value: boolean) => void
+  from?: string
+  setRecommendations?: () => void
 }

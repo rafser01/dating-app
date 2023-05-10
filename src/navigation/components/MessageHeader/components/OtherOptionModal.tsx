@@ -1,6 +1,13 @@
-import React from 'react'
-import { StyleSheet, TextInput, View } from 'react-native'
-import { TouchableOpacity } from 'react-native-gesture-handler'
+import React, { useEffect, useState } from 'react'
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  StyleSheet,
+  TextInput,
+  View,
+  TouchableOpacity,
+  Platform,
+} from 'react-native'
 import Modal from 'react-native-modal'
 
 import { Text } from '../../../../components'
@@ -22,19 +29,46 @@ export const OtherOptionModal = ({
   close,
   onAction,
 }: TOtherOptionModal) => {
+  const [isKeyboardVisible, setKeyboardVisible] = useState(false)
+
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        setKeyboardVisible(true)
+      }
+    )
+    const keyboardDidHideListener = Keyboard.addListener(
+      'keyboardDidHide',
+      () => {
+        setKeyboardVisible(false)
+      }
+    )
+
+    return () => {
+      keyboardDidHideListener.remove()
+      keyboardDidShowListener.remove()
+    }
+  }, [])
+  const DynamicView = Platform.OS == 'android' ? View : KeyboardAvoidingView
   return (
     <Modal
       style={styles.modal}
       isVisible={isVisible}
       animationIn={'slideInUp'}
       animationOut={'slideOutDown'}>
-      <View style={styles.container}>
+      <DynamicView
+        style={styles.container}
+        behavior={Platform.OS == 'android' ? 'height' : 'padding'}
+        enabled>
         <View style={styles.otherTextGroup}>
           <Text style={styles.otherText}>{translate('common.Other')}</Text>
         </View>
         <View style={styles.inputGroup}>
           <TextInput
-            placeholder={translate('common.enterAboutReason')}
+            placeholder={
+              isKeyboardVisible ? '' : translate('common.enterAboutReason')
+            }
             textAlignVertical="top"
             textAlign="center"
             onChangeText={setOptionText}
@@ -58,7 +92,7 @@ export const OtherOptionModal = ({
         <TouchableOpacity onPress={() => close()} style={styles.cancelGroup}>
           <Text style={styles.cancelText}>{translate('common.cancel')}</Text>
         </TouchableOpacity>
-      </View>
+      </DynamicView>
     </Modal>
   )
 }

@@ -97,5 +97,5 @@ const AppWrapper = ({ children }: Props) => {
 export default AppWrapper
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: palette.primary },
+  container: { flex: 1, backgroundColor: palette.white },
 })

@@ -11,7 +11,7 @@ export const colorTheme: ColorTheme = {
 
 // TODO : Move this colors to palette.ts and update its reference everywhere.
 export const Color = {
-  PURPLE: '#6A41ED',
+  PURPLE: '#5A3E79',
   WHITE: '#FFFFFF',
   DISABLED_COLOR: '#989898',
 }

@@ -13,4 +13,6 @@ export type DiscoverHeaderProps = {
   remove?: boolean
   scrolled: boolean
   name?: string | null
+  setHeaderComponentHeight: (v: number) => void
+  headerComponentHeight: number
 }

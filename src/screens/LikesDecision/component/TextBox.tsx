@@ -1,5 +1,11 @@
 import React, { useEffect } from 'react'
-import { Keyboard, View } from 'react-native'
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  View,
+  ViewStyle,
+} from 'react-native'
 import { TextInput } from 'react-native-gesture-handler'
 import * as Animatable from 'react-native-animatable'
 import { palette } from '../../../theme'
@@ -9,15 +15,17 @@ import { translate } from '../../../i18n'
 
 type Props = {
   type: 'comment' | 'message'
-  setBottomMargin: (v: number) => void
+  setBottomMargin?: (v: number) => void
   inputText: string
   setInputText: (v: string) => void
+  style?: ViewStyle
 }
 export const TextBox: React.FC<Props> = ({
   type,
   setBottomMargin,
   inputText,
   setInputText,
+  style = {},
 }) => {
   const remainingCharacterLimit = 180 - inputText.length
   useEffect(() => {
@@ -29,7 +37,10 @@ export const TextBox: React.FC<Props> = ({
     })
   }, [])
   return (
-    <View style={styles.comment}>
+    <KeyboardAvoidingView
+      style={[styles.comment, style]}
+      behavior={Platform.OS == 'android' ? 'height' : 'padding'}
+      enabled>
       <TextInput
         maxLength={180}
         multiline={true}
@@ -61,13 +72,8 @@ export const TextBox: React.FC<Props> = ({
               </Animatable.Text>
             )}
           </View>
-          {/* <TouchableOpacity
-            onPress={() => Keyboard.dismiss()}
-            style={styles.height}>
-            <Text>{translate('common.done')}</Text>
-          </TouchableOpacity> */}
         </View>
       )}
-    </View>
+    </KeyboardAvoidingView>
   )
 }

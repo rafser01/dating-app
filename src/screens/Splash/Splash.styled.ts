@@ -4,9 +4,8 @@ import { scale } from '../../utils/media'
 
 export const MainContainer = styled.View`
   flex: 1;
-  justify-content: center;
   align-items: center;
-  background-color: ${Color.PURPLE};
+  background-color: ${Color.WHITE};
 `
 
 export const ActivityIndicator = styled.ActivityIndicator`

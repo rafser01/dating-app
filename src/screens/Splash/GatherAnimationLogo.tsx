@@ -11,7 +11,7 @@ export const GatherAnimationLogo = () => {
     Animated.loop(
       Animated.timing(lottieProgress, {
         toValue: 1,
-        duration: 5000,
+        duration: 4000,
         easing: Easing.linear,
         useNativeDriver: true,
       })
@@ -19,7 +19,7 @@ export const GatherAnimationLogo = () => {
   }, [])
   return (
     <LottieView
-      source={require('../../assets/lottie/data.json')}
+      source={require('../../assets/lottie/Gather_symbol_rigg.json')}
       autoPlay
       loop
       style={styles.container}
@@ -29,5 +29,5 @@ export const GatherAnimationLogo = () => {
 }
 
 const styles = StyleSheet.create({
-  container: { width: width / 2 },
+  container: { width: width / 3 },
 })
