@@ -7,6 +7,8 @@ import {
   PackagePressable,
   styles,
 } from '../Subscription.styled'
+import { View } from 'react-native'
+import { palette } from '../../../../theme'
 
 export const Package: React.FC<PackageProps> = ({
   item,
@@ -64,6 +66,9 @@ export const Package: React.FC<PackageProps> = ({
         align="center">
         {price}
       </Text>
+      <View style={{ paddingHorizontal: 10, backgroundColor: palette.primary, borderRadius: 5, paddingVertical: 5}}>
+        <Text style={{textTransform: 'uppercase', color: palette.white}}>{`Save -${33}%`} </Text>
+      </View>
       {index == 0 ? (
         <MostPopularView>
           <Text color="black" weight="600" size={12} align="center">
