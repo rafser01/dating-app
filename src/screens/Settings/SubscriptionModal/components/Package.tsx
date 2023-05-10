@@ -8,8 +8,8 @@ import {
   styles,
 } from '../Subscription.styled'
 import { View } from 'react-native'
-import { palette } from '../../../../theme'
 
+const PROMOTIONAL_TEXT = ['', ' SAVE -33%', ' SAVE -50%', 'NO SUBSCRIPTION']
 export const Package: React.FC<PackageProps> = ({
   item,
   index,
@@ -42,7 +42,6 @@ export const Package: React.FC<PackageProps> = ({
   //   default:
   //     imageSource = require('../../../../assets/icons/package1.png')
   // }
-
   return (
     <PackagePressable
       style={styles.pressAbleContainer}
@@ -66,9 +65,12 @@ export const Package: React.FC<PackageProps> = ({
         align="center">
         {price}
       </Text>
-      <View style={{ paddingHorizontal: 10, backgroundColor: palette.primary, borderRadius: 5, paddingVertical: 5}}>
-        <Text style={{textTransform: 'uppercase', color: palette.white}}>{`Save -${33}%`} </Text>
-      </View>
+      {PROMOTIONAL_TEXT[index] ? (
+        <View style={styles.discountContainer}>
+          <Text style={styles.discountText}>{PROMOTIONAL_TEXT[index]} </Text>
+        </View>
+      ) : null}
+
       {index == 0 ? (
         <MostPopularView>
           <Text color="black" weight="600" size={12} align="center">
