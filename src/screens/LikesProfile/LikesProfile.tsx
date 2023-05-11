@@ -302,6 +302,7 @@ const LikesProfileScreen = ({
   } | null>(null)
 
   const showActionSheet = async () => {
+    alert('-')
     // if (!recommendedUser) {
     //   return
     // }
