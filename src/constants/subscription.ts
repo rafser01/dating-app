@@ -7,8 +7,4 @@ export const SUBSCRIPTION_CAROUSEL_DATA = [
     icon: require('../assets/icons/link.png'),
     description: 'See who has liked you & match with them instantly',
   },
-  // {
-  //   icon: require('../assets/icons/connection.png'),
-  //   description: 'Premium features apply to friending and dating modes',
-  // },
 ]
