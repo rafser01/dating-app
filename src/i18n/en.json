@@ -104,7 +104,8 @@
     "recurringBilling": "Recurring billing, cancel any time.",
     "noPackagesAvailable": "No packages available",
     "terms": "Terms.",
-    "mostPopular": "MOST POPULAR"
+    "mostPopular": "MOST POPULAR",
+    "editProfile": "Edit Profile"
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",
