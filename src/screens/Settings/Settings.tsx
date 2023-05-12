@@ -18,12 +18,12 @@ import {
   AVATAR_WIDTH,
 } from './Settings.styled'
 import Text from '../../components/Text'
-import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 import AccountModal from '../../components/AccountModal'
 import SettingIcon from '../../assets/icons/settings.png'
 import PenIcon from '../../assets/icons/pen.png'
 import HandIcon from '../../assets/icons/hand-wave.png'
 import PreferenceIcon from '../../assets/icons/preference.png'
+import EditIcon from '../../assets/icons/editPen.png'
 import { SettingsProps } from '.'
 import WebViewModal from '../../components/WebViewModal'
 import { Url } from '../../constants/urls'
@@ -125,6 +125,12 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
         ) : (
           <EmptySectionContainer />
         )}
+        <SettingsContainerItem onPress={() => setShowProfileModal(true)}>
+          <Text size={22} style={styles.locationLabel}>
+            {translate('settings.editProfile')}
+          </Text>
+          <SettingsContainerItemIcon source={EditIcon} />
+        </SettingsContainerItem>
 
         <SettingsContainerItem onPress={() => setShowPreferencesModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
@@ -146,27 +152,6 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             source={HandIcon}
             style={styles.iconStyle}
           />
-        </SettingsContainerItem>
-        <SettingsContainerItem
-          onPress={() =>
-            navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'settings' })
-          }>
-          <Text size={22} style={styles.locationLabel}>
-            {translate('settings.location')}
-          </Text>
-          <View style={styles.rowCenter}>
-            <Text
-              size={18}
-              style={styles.locationText}
-              numberOfLines={1}
-              ellipsizeMode="tail">
-              {user?.location}
-            </Text>
-            <SettingsContainerItemIcon
-              source={ArrowRightIcon}
-              style={styles.arrowRightIcon}
-            />
-          </View>
         </SettingsContainerItem>
         <SettingsContainerItem>
           <VersionText>
