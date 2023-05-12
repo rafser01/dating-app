@@ -34,7 +34,7 @@ export const CarouselItemDescription = styled(Text)`
 export const PointerContainer = styled.View`
   justify-content: space-between;
   align-self: center;
-  width: ${scale(80)}px;
+  width: ${scale(60)}px;
   background-color: white;
   flex-direction: row;
   margin-top: ${scale(-15)}px;
