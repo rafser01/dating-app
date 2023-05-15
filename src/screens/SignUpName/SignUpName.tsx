@@ -60,6 +60,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
         disabled={name.trim().length < 3}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNextPress}
+        closeIcon={false}
         subtext={translate('signupName.whatShouldYourMatchesCallYou')}>
         <SignUpPhoneNameContainer>
           <Input

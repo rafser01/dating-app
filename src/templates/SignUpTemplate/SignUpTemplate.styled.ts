@@ -58,6 +58,7 @@ export const SignUpTemplateTitle = styled(Text)`
   margin-top: ${SCREEN_HEIGHT * 0.1}px;
   margin-bottom: ${() => (IS_BIG_SCREEN ? 8 : 4)}%;
   font-size: ${() => (IS_BIG_SCREEN ? 38 : 32)}px;
+  font-family: ${typography.timesBold};
 `
 
 export const SignUpTemplateSubText = styled(Text)`
