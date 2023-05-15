@@ -40,7 +40,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
     (body: TUserUpdateRequest) =>
       updateUserProfile({
         ...body,
-        pending_signup_step: 'SIGN_UP_LOCATION_SCREEN',
+        pending_signup_step: 'SIGN_UP_BIRTHDAY_SCREEN',
       }),
     {
       onSuccess: (response: TUser) => {
@@ -48,7 +48,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
         ampli.identify(undefined, { email })
         ampli.fillEmailAddress()
         navigation.navigate(
-          response.pending_signup_step || 'SIGN_UP_LOCATION_SCREEN',
+          response.pending_signup_step || 'SIGN_UP_BIRTHDAY_SCREEN',
           { from: 'auth' }
         )
       },

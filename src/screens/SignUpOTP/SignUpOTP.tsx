@@ -173,7 +173,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             AppEventsLogger.logEvent('Start Signup')
 
             navigation.navigate(
-              response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'
+              response.pending_signup_step || 'SIGN_UP_WELCOME_SCREEN'
             )
           }
         },

@@ -27,7 +27,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
     (body: TUserUpdateRequest) =>
       updateUserProfile({
         ...body,
-        pending_signup_step: 'SIGN_UP_BIRTHDAY_SCREEN',
+        pending_signup_step: 'SIGN_UP_EMAIL_SCREEN',
       }),
     {
       onSuccess: (response: TUser) => {
@@ -35,7 +35,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
         ampli.identify(undefined, { name })
         ampli.fillName()
         navigation.navigate(
-          response.pending_signup_step || 'SIGN_UP_BIRTHDAY_SCREEN'
+          response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'
         )
       },
     }
