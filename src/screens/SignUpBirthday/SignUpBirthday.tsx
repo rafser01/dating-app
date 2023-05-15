@@ -23,6 +23,7 @@ import {
   SignUpConfirmationButtons,
   SignUpConfirmationButtonContainer,
   SignUpConfirmationHorizontalDivider,
+  styles,
 } from './SignUpBirthday.styled'
 import ProgressBar from '../../components/ProgressBar'
 
@@ -32,7 +33,6 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
-import { styles } from '../../components/TutorialModal/TutorialModal.styled'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false)

@@ -2,8 +2,9 @@ import { SCREEN_WIDTH, SCREEN_HEIGHT } from './../../constants/layout'
 import styled from 'styled-components'
 import Button from '../../components/Button'
 import { theme, typography } from '../../theme'
-import { View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { Text } from '../../components'
+import { Color } from '../../theme/color'
 
 export const SignUpBirthdayButton = styled(Button)`
   display: flex;
@@ -97,3 +98,17 @@ export const SignUpConfirmationHorizontalDivider = styled(View)`
   max-width: 1px;
   background: lightgray;
 `
+
+export const styles = StyleSheet.create({
+  confirmTextStyle: {
+    color: Color.PURPLE,
+    fontSize: 18,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  passiveTextStyle: {
+    color: Color.BLACK,
+    fontSize: 18,
+    textAlign: 'center',
+  },
+})
