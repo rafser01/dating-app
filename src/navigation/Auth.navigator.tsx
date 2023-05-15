@@ -20,6 +20,7 @@ import { LABLES } from '../constants/appConstants'
 import { useNavigation } from '@react-navigation/native'
 import { useSelector } from 'react-redux'
 import { RootState } from '../store'
+import SignUpWelcomeScreen from '../screens/SignUpWelcomeScreen'
 
 export type AuthParamList = {
   LANDING_SCREEN: undefined
@@ -64,7 +65,7 @@ export function AuthNavigator() {
       user?.pending_signup_step !== LABLES.SIGN_UP_WELCOME_SCREEN
     ) {
       navigation.navigate('AUTH_NAVIGATOR', {
-        screen: user?.pending_signup_step || LABLES.SIGN_UP_EMAIL_SCREEN,
+        screen: user?.pending_signup_step || LABLES.SIGN_UP_NEW_WELCOME_SCREEN,
       })
     }
   }, [])
@@ -85,6 +86,10 @@ export function AuthNavigator() {
         component={SignUpPhoneNumberScreen}
       />
       <Stack.Screen name="SIGN_UP_OTP_SCREEN" component={SignUpOTPScreen} />
+      <Stack.Screen
+        name="SIGN_UP_NEW_WELCOME_SCREEN"
+        component={SignUpWelcomeScreen}
+      />
       <Stack.Screen name="SIGN_UP_NAME_SCREEN" component={SignUpNameScreen} />
       <Stack.Screen name="SIGN_UP_EMAIL_SCREEN" component={SignUpEmailScreen} />
       <Stack.Screen

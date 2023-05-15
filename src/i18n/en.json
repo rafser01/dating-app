@@ -133,6 +133,10 @@
     "iamNotPracticing": "I'm not practicing",
     "iamNotCatholic": "I'm not catholic"
   },
+  "signupWelcomeScreen": {
+    "title": "Welcome to Gather.",
+    "continue": "Continue"
+  },
   "signupLocation": {
     "youWillNeedToEnableLocation": "You'll need to enable your location in order to use Gather",
     "myLocation": "%{MY_LOCATION} my location",
