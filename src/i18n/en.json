@@ -109,7 +109,12 @@
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",
-    "thisCantBeChangedLater": "This can't be changed later"
+    "thisCantBeChangedLater": "This can't be changed later",
+    "confirmationModal": {
+      "title": "Please confirm your info",
+      "yearsOld": "%{age} years old",
+      "bornOn": "Born %{dob}"
+    }
   },
   "signupEmail": {
     "whatisYourEmail": "What's your email?",

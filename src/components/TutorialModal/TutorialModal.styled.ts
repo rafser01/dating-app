@@ -58,6 +58,17 @@ export const styles = StyleSheet.create({
     fontWeight: '700',
     textAlign: 'left',
   },
+  confirmTextStyle: {
+    color: Color.PURPLE,
+    fontSize: 18,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  passiveTextStyle: {
+    color: Color.BLACK,
+    fontSize: 18,
+    textAlign: 'center',
+  },
   sizesLikes: {
     fontSize: 28,
     lineHeight: 40,

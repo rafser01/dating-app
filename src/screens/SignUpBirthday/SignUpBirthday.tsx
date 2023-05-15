@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { Platform, View } from 'react-native'
+import { Modal, Platform, Text, TouchableOpacity, View } from 'react-native'
 import { useMutation } from 'react-query'
 
 import { updateUserProfile } from '../../fetchers/users'
@@ -16,6 +16,13 @@ import {
   SignUpBirthdayAgeContainer,
   SignUpBirthdayAgeText,
   SignUpBirthdayCantChangeText,
+  SignUpConfirmationBackground,
+  SignUpConfirmationInnerBackground,
+  SignUpConfirmationTitle,
+  SignUpConfirmationContent,
+  SignUpConfirmationButtons,
+  SignUpConfirmationButtonContainer,
+  SignUpConfirmationHorizontalDivider,
 } from './SignUpBirthday.styled'
 import ProgressBar from '../../components/ProgressBar'
 
@@ -25,6 +32,7 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
+import { styles } from '../../components/TutorialModal/TutorialModal.styled'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false)
@@ -34,6 +42,9 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [age, setAge] = useState(DEFAULT_AGE)
   const [progress, setProgress] = useState(1)
   const [valid, setValid] = useState<boolean>(true)
+  const [confirmedInfo, setConfirmedInfo] = useState(false)
+  const [confirmInfoModalOpen, setConfirmInfoModalOpen] = useState(false)
+
   const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
@@ -85,6 +96,11 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   }
 
   const handleNext = async () => {
+    if (!confirmedInfo) {
+      setConfirmInfoModalOpen(true)
+      return
+    }
+
     const iso8601 = `${birthdate.getFullYear()}-${
       birthdate.getMonth() + 1
     }-${birthdate.getDate()}`
@@ -92,6 +108,21 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
       birth_date: iso8601,
     })
   }
+
+  const handleEdit = () => {
+    setConfirmInfoModalOpen(false)
+  }
+
+  const handleConfirm = () => {
+    setConfirmInfoModalOpen(false)
+    setConfirmedInfo(true)
+  }
+
+  useEffect(() => {
+    if (confirmedInfo) {
+      handleNext()
+    }
+  }, [confirmedInfo])
 
   return (
     <>
@@ -146,6 +177,50 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
           </View>
         )}
       </SignUpTemplate>
+
+      <Modal
+        animationType="fade"
+        transparent={true}
+        visible={confirmInfoModalOpen}
+        onRequestClose={() => {
+          setConfirmInfoModalOpen(false)
+        }}>
+        <SignUpConfirmationBackground>
+          <SignUpConfirmationInnerBackground>
+            <SignUpConfirmationTitle>
+              {translate('signupBirthday.confirmationModal.title')}
+            </SignUpConfirmationTitle>
+
+            <SignUpConfirmationContent>
+              {translate('signupBirthday.confirmationModal.yearsOld', {
+                age: age,
+              })}
+            </SignUpConfirmationContent>
+
+            <SignUpConfirmationContent>
+              {translate('signupBirthday.confirmationModal.bornOn', {
+                dob: birthdate.toLocaleDateString(),
+              })}
+            </SignUpConfirmationContent>
+
+            <SignUpConfirmationButtons>
+              <SignUpConfirmationButtonContainer>
+                <TouchableOpacity onPress={handleEdit}>
+                  <Text style={styles.passiveTextStyle}>Edit</Text>
+                </TouchableOpacity>
+              </SignUpConfirmationButtonContainer>
+
+              <SignUpConfirmationHorizontalDivider />
+
+              <SignUpConfirmationButtonContainer>
+                <TouchableOpacity onPress={handleConfirm}>
+                  <Text style={styles.confirmTextStyle}>Confirm</Text>
+                </TouchableOpacity>
+              </SignUpConfirmationButtonContainer>
+            </SignUpConfirmationButtons>
+          </SignUpConfirmationInnerBackground>
+        </SignUpConfirmationBackground>
+      </Modal>
 
       <ProgressBar progress={progress} />
     </>
