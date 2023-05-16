@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
-  const { version } = route.params
+  const version = route.params ? route.params.version : 0
 
   const enumCount = Object.keys(SignUpSingleAnswerVersion).length / 2 // Divide by 2 to exclude reverse mapping keys
 

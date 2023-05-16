@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 
 import LandingScreen from '../screens/Landing'
@@ -19,6 +19,10 @@ import WelcomeScreen from '../screens/Welcome'
 import SignUpWelcomeScreen from '../screens/SignUpWelcomeScreen'
 import SignUpHeightScreen from '../screens/SignUpHeight/SignUpHeight'
 import SignUpSingleAnswerScreen from '../screens/SignUpSingleAnswer'
+import { RootState } from '../store'
+import { useSelector } from 'react-redux'
+import { useNavigation } from '@react-navigation/native'
+import { LABLES } from '../constants'
 
 export type AuthParamList = {
   LANDING_SCREEN: undefined
@@ -53,23 +57,23 @@ export type AuthParamList = {
 const Stack = createNativeStackNavigator<AuthParamList>()
 
 export function AuthNavigator() {
-  // const navigation = useNavigation()
-  // const { user } = useSelector((state: RootState) => state.auth)
+  const navigation = useNavigation()
+  const { user } = useSelector((state: RootState) => state.auth)
 
-  // useEffect(() => {
-  //   // This logic is to redirect users who tried to register with a phone number
-  //   // Redirect them to their last stopped screen
-  //   // Note: Since Redux Auth state is persisted, users from pending auth screen won't be able to come back to login/sign in screen ever
-  //   if (
-  //     user &&
-  //     Object.keys(user).length !== 0 &&
-  //     user?.pending_signup_step !== LABLES.SIGN_UP_WELCOME_SCREEN
-  //   ) {
-  //     navigation.navigate('AUTH_NAVIGATOR', {
-  //       screen: user?.pending_signup_step || LABLES.SIGN_UP_WELCOME_SCREEN,
-  //     })
-  //   }
-  // }, [])
+  useEffect(() => {
+    // This logic is to redirect users who tried to register with a phone number
+    // Redirect them to their last stopped screen
+    // Note: Since Redux Auth state is persisted, users from pending auth screen won't be able to come back to login/sign in screen ever
+    if (
+      user &&
+      Object.keys(user).length !== 0 &&
+      user?.pending_signup_step !== LABLES.SIGN_UP_WELCOME_SCREEN
+    ) {
+      navigation.navigate('AUTH_NAVIGATOR', {
+        screen: user?.pending_signup_step || LABLES.SIGN_UP_WELCOME_SCREEN,
+      })
+    }
+  }, [])
 
   return (
     <Stack.Navigator
