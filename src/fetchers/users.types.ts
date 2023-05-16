@@ -57,6 +57,7 @@ export type TUser = {
     | 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
     | 'SIGN_UP_WELCOME_SCREEN'
     | 'SIGN_UP_HEIGHT_SCREEN'
+    | 'SIGN_UP_SINGLE_ANSWER'
 
   //account
   deleted?: null | boolean

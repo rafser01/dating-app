@@ -150,6 +150,15 @@
     "howTallAreYou": "How tall are you?",
     "alwaysVisibleOnProfile": "Always visible on profile"
   },
+  "signupSingleAnswer": {
+    "whereDoYouWork": "Where do you work?",
+    "addWorkplace": "Add workplace",
+    "whatsYourJobTitle": "What's your job title?",
+    "addJobTitle": "Add job title",
+    "whereDidYouGoToSchool": "Where did you go to school?",
+    "addSchool": "Add school",
+    "visibleOnProfile": "Visible on profile"
+  },
   "signupLocation": {
     "youWillNeedToEnableLocation": "You'll need to enable your location in order to use Gather",
     "myLocation": "%{MY_LOCATION} my location",

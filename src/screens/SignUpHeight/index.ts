@@ -1,2 +1,2 @@
-export { default } from './SignUpGender'
+export { default } from './SignUpHeight'
 export * from './SignUpHeight.props'

@@ -10,10 +10,11 @@ import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpHeightProps } from './SignUpHeightProps.props'
 
 import { translate } from '../../i18n'
-import { ampli } from '../../ampli'
+// import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import { Picker } from '@react-native-picker/picker'
+import { SignUpSingleAnswerVersion } from '../SignUpSingleAnswer'
 
 const minHeight = 4 * 12 // 4 feet
 const maxHeight = 7 * 12 // 7 feet
@@ -52,15 +53,18 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
     (body: TUserUpdateRequest) =>
       updateUserProfile({
         ...body,
-        pending_signup_step: 'SIGN_UP_GO_TO_MASS_SCREEN',
+        pending_signup_step: 'SIGN_UP_SINGLE_ANSWER_SCREEN',
       }),
     {
       onSuccess: (response: TUser) => {
         dispatch(setUser(response))
-        ampli.identify(undefined, { height: selectedHeight })
+        // ampli.identify(undefined, { height: selectedHeight })
 
         navigation.navigate(
-          response.pending_signup_step || 'SIGN_UP_GO_TO_MASS_SCREEN'
+          response.pending_signup_step || 'SIGN_UP_SINGLE_ANSWER_SCREEN',
+          {
+            version: SignUpSingleAnswerVersion.WORK,
+          }
         )
       },
     }
