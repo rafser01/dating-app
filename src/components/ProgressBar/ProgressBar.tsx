@@ -13,7 +13,7 @@ const ProgressBar = ({ progress }: ProgressType) => {
       <View
         style={[
           styles.innerContainer,
-          { width: SCREEN_WIDTH * (progress / 8) },
+          { width: Math.floor(SCREEN_WIDTH * progress) },
         ]}></View>
     </View>
   )

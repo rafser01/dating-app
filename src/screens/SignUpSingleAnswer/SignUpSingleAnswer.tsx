@@ -18,6 +18,7 @@ import { StyleSheet, View } from 'react-native'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { TxKeyPath } from '../../i18n/i18n'
 import Checkbox from '../../components/Checkbox'
+import { onboardingProgress } from '../../service/helper'
 
 const styles = StyleSheet.create({
   inputStyle: {
@@ -42,7 +43,7 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
 
   const [disabled] = useState(false)
   const [value, setValue] = useState('')
-  const [progress] = useState(2)
+  const [progress, setProgress] = useState(2)
   const [visibleOnProfile, setVisibleOnProfile] = useState(true)
   const dispatch = useDispatch<AppDispatch>()
   const {
@@ -67,12 +68,9 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
     }
   )
 
-  //TODO: fix the stepper
-  // useEffect(() => {
-  //   if (selectedHeight && progress < 3) {
-  //     setProgress(progress + 1)
-  //   }
-  // }, [selectedHeight])
+  useEffect(() => {
+    setProgress(onboardingProgress('SIGN_UP_SINGLE_ANSWER', version))
+  }, [version])
 
   useEffect(() => {
     setValue('')

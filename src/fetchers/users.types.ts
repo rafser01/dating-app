@@ -58,6 +58,10 @@ export type TUser = {
     | 'SIGN_UP_WELCOME_SCREEN'
     | 'SIGN_UP_HEIGHT_SCREEN'
     | 'SIGN_UP_SINGLE_ANSWER'
+    | 'SIGN_UP_HIGHEST_EDUCATION_SCREEN'
+    | 'SIGN_UP_MASS_SCREEN'
+    | 'SIGN_UP_CHURCH_TEACHINGS_SCREEN'
+    | 'SIGN_UP_DATING_INTENTIONS_SCREEN'
 
   //account
   deleted?: null | boolean
