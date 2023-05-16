@@ -28,7 +28,8 @@
     "feedback_placeholder": "Tap the number of stars you would give Gather on scale of 1-5!",
     "not_now": "Not Now",
     "feedback_input_placeholder": "Leave your feedback",
-    "done": "Done"
+    "done": "Done",
+    "select": "Select"
   },
   "landing": {
     "signupAgree": "By signing up, you agree to our ",
@@ -105,7 +106,30 @@
     "noPackagesAvailable": "No packages available",
     "terms": "Terms.",
     "mostPopular": "MOST POPULAR",
-    "editProfile": "Edit Profile"
+    "editProfile": "Edit Profile",
+    "myDetails": "My Details",
+    "work": "Work",
+    "workPlaceholder": "Add workplace",
+    "workHeader": "Where do you work?",
+    "jobTitle": "Job Title",
+    "jobTitlePlaceholder": "Add job title",
+    "jobTitleHeader": "What's your job title?",
+    "school": "School",
+    "schoolPlaceholder": "Add School",
+    "schoolHeader": "Where did you go to school?",
+    "educationLevel": "Education Level",
+    "educationLevelPlaceholder": "Select Education Level",
+    "educationLevelHeader": "What's the highest level you attained?",
+    "massAttendance": "Mass Attendance",
+    "massAttendanceHeader": "How often do you go  to mass?",
+    "churchTeachings": "Church Teachings",
+    "churchTeachingsHeader": "Do you accept these Church teachings?",
+    "datingIntensions": "Dating Intentions",
+    "datingIntensionsHeader": "What are your dating intentions?",
+    "myBasics": "My Basics",
+    "name": "Name",
+    "age": "Age",
+    "height": "Height"
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",

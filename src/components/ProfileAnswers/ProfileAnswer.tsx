@@ -1,22 +1,20 @@
 import React, { useState } from 'react'
-import { Pressable } from 'react-native'
-
+import { Pressable, View } from 'react-native'
+import Entypo from 'react-native-vector-icons/Entypo'
 import {
   ProfileAnswersRow,
-  ProfileAnswersRowText,
   ProfileAnswersRowButtonRound,
   ProfileAnswersButton,
   ProfileAnswersButtonContainer,
-  ProfileAnswersRowTextPrompt,
-  EditButton,
 } from './ProfileAnswers.styled'
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
 import { theme } from '../../theme'
-import XIcon from '../../assets/icons/x-icon.png'
 
 import ProfileAnswersModal from './ProfileAnswersModal'
 import { translate } from '../../i18n'
 import { testAutomationIds } from '../../constants'
+import Text from '../Text/Text'
+import { profileAnswerStyle } from './ProfileAnswers.style'
 
 type Props = {
   onRemoveAnswer?: (answer: TProfileAnswersQuote) => void
@@ -52,34 +50,31 @@ const ProfileAnswer = ({
           valid={
             !!answer.prompt && answer.prompt.text !== '' && answer.quote !== ''
           }>
-          <ProfileAnswersRowText
+          <Text
             font="system"
-            isItalic={!!answer.prompt && answer.prompt.text === ''}
-            valid={!!answer.prompt && answer.prompt.text !== ''}>
+            style={[
+              profileAnswerStyle.promptTitle,
+              !!answer.prompt &&
+                answer.prompt.text === '' &&
+                profileAnswerStyle.defaultPromptTitle,
+            ]}>
             {answer && answer.prompt && answer.prompt.text !== ''
-              ? answer.prompt && answer.prompt.text + '...'
+              ? answer.prompt && answer.prompt.text
               : translate('profileAnswers.selectAPrompt')}
-          </ProfileAnswersRowText>
-          <ProfileAnswersRowTextPrompt
-            font="system"
-            valid={!!answer.prompt && answer.prompt.text !== ''}
-            isItalic={
-              answer && answer.prompt && answer.prompt.text !== ''
-                ? false
-                : true
-            }>
+          </Text>
+          <Text style={profileAnswerStyle.promptAnswer} font="system">
             {answer && answer.quote !== ''
               ? answer.quote
               : translate('profileAnswers.writeYourOwnAnswer')}
-          </ProfileAnswersRowTextPrompt>
+          </Text>
           <ProfileAnswersRowButtonRound
             valid={!!answer.prompt && answer.prompt.text !== ''}>
             {answer && answer.prompt && answer.prompt.text !== '' ? (
-              <ProfileAnswersButtonContainer style={{}}>
+              <View style={profileAnswerStyle.crossIconContainer}>
                 <Pressable onPress={showActionSheet}>
-                  <EditButton source={XIcon} />
+                  <Entypo name="cross" size={18} />
                 </Pressable>
-              </ProfileAnswersButtonContainer>
+              </View>
             ) : (
               <ProfileAnswersButtonContainer>
                 <ProfileAnswersButton

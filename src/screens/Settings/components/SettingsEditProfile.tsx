@@ -1,8 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState } from 'react'
-import { SafeAreaView, ScrollView } from 'react-native'
+import { SafeAreaView, ScrollView, TouchableOpacity } from 'react-native'
 import styled from 'styled-components/native'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
+import Entypo from 'react-native-vector-icons/Entypo'
 
 import { getUserImages, deleteUserImage } from '../../../fetchers/user_images'
 import { TUserImage } from '../../../fetchers/user_images.types'
@@ -32,6 +33,12 @@ import { translate } from '../../../i18n'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../../store'
 import { useDispatch } from 'react-redux'
+import { palette } from '../../../theme'
+import { Divider } from '../../../components'
+import { SectionTitle } from '../../../components/SectionTitle'
+import { Box } from '../../../components/Box'
+import { RestyleText } from '../../../components/ReStyleText'
+import { AboutMeEntityProps } from '../Settings.props'
 
 const Content = styled.View`
   padding: 0px 20px;
@@ -92,8 +99,51 @@ const SettingsEditProfile = (Props: any) => {
     useState<boolean>(false)
 
   const dispatch = useDispatch<AppDispatch>()
+  const AboutMeEntity: React.FC<AboutMeEntityProps> = ({
+    title,
+    value,
+    visibility,
+    placeHolder,
+    onPress,
+  }) => {
+    return (
+      <TouchableOpacity onPress={onPress}>
+        <Box
+          justifyContent="space-between"
+          paddingVertical="small"
+          flexDirection="row">
+          <Box flexDirection="column">
+            <RestyleText fontSize={15} fontWeight="600">
+              {title}
+            </RestyleText>
+            <RestyleText
+              fontSize={15}
+              lineHeight={25}
+              fontWeight="600"
+              color="paragraph">
+              {value ? value : placeHolder}
+            </RestyleText>
+          </Box>
+          <Box flexDirection="row" alignItems="center">
+            {visibility != undefined && (
+              <RestyleText
+                fontWeight="500"
+                paddingRight="small"
+                color="paragraph">
+                {visibility}
+              </RestyleText>
+            )}
+            <Entypo name="chevron-right" size={18} />
+          </Box>
+        </Box>
+        <Box>
+          <Divider />
+        </Box>
+      </TouchableOpacity>
+    )
+  }
   return (
-    <SafeAreaView>
+    <SafeAreaView style={{ backgroundColor: palette.white }}>
       <ScrollView>
         <Content>
           {(userImages.length < REQUIRED_PHOTOS_QUANTITY ||
@@ -153,11 +203,93 @@ const SettingsEditProfile = (Props: any) => {
           )}
           <SettingTitleText>{translate('settings.aboutMe')}</SettingTitleText>
           <AboutMe />
-          <SettingTitleText>
-            {translate('settings.myWorkAndEducation')}
-          </SettingTitleText>
-          <WorkModal />
-          <EducationModal />
+
+          <SectionTitle
+            title={translate('settings.myDetails')}
+            hasDivider={true}
+          />
+          <AboutMeEntity
+            title={translate('settings.work')}
+            onPress={() => alert('pressed')}
+            placeHolder={translate('settings.workPlaceholder')}
+            value={undefined}
+            visibility={undefined}
+          />
+          <AboutMeEntity
+            title={translate('settings.jobTitle')}
+            onPress={() => alert('pressed')}
+            placeHolder={translate('settings.jobTitlePlaceholder')}
+            value={undefined}
+            visibility={undefined}
+          />
+          <AboutMeEntity
+            title={translate('settings.school')}
+            onPress={() => alert('pressed')}
+            placeHolder={translate('settings.schoolPlaceholder')}
+            value={undefined}
+            visibility={undefined}
+          />
+          <AboutMeEntity
+            title={translate('settings.educationLevel')}
+            onPress={() => alert('pressed')}
+            placeHolder={translate('common.select')}
+            value={undefined}
+            visibility={undefined}
+          />
+          <AboutMeEntity
+            title={translate('settings.massAttendance')}
+            onPress={() => alert('pressed')}
+            placeHolder={translate('common.select')}
+            value={undefined}
+            visibility={undefined}
+          />
+          <AboutMeEntity
+            title={translate('settings.churchTeachings')}
+            onPress={() => alert('pressed')}
+            placeHolder={translate('common.select')}
+            value={undefined}
+            visibility={undefined}
+          />
+          <AboutMeEntity
+            title={translate('settings.datingIntensions')}
+            onPress={() => alert('pressed')}
+            placeHolder={translate('common.select')}
+            value={undefined}
+            visibility={undefined}
+          />
+          <Box marginTop="large" />
+          <SectionTitle
+            title={translate('settings.myBasics')}
+            hasDivider={true}
+          />
+          <AboutMeEntity
+            title={translate('settings.name')}
+            onPress={() => alert('pressed')}
+            placeHolder={translate('common.select')}
+            value={undefined}
+            visibility={undefined}
+          />
+          <AboutMeEntity
+            title={translate('settings.age')}
+            onPress={() => alert('pressed')}
+            placeHolder={translate('common.select')}
+            value={undefined}
+            visibility={undefined}
+          />
+          <AboutMeEntity
+            title={translate('settings.height')}
+            onPress={() => alert('pressed')}
+            placeHolder={translate('common.select')}
+            value={undefined}
+            visibility={undefined}
+          />
+          <AboutMeEntity
+            title={translate('settings.location')}
+            onPress={() => alert('pressed')}
+            placeHolder={translate('common.select')}
+            value={undefined}
+            visibility={undefined}
+          />
         </Content>
       </ScrollView>
     </SafeAreaView>

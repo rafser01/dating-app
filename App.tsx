@@ -5,6 +5,8 @@ import { AppState, Platform } from 'react-native'
 import { QueryClientProvider } from 'react-query'
 import * as Updates from 'expo-updates'
 import { StatusBar } from 'expo-status-bar'
+import { ThemeProvider as ReStyleThemeProvider } from '@shopify/restyle'
+
 import {
   SafeAreaProvider,
   initialWindowMetrics,
@@ -48,6 +50,7 @@ import { captureException } from './src/utils/sentry'
 import { handleDeepLinkAction } from './src/service/DeepLink.service'
 import { ampli } from './src/ampli'
 import { LIKES_NAVIGATOR } from './src/navigation/constants/navigation.constant'
+import { restyleTheme } from './src/theme/restyle/theme'
 
 setup()
 export type RootParamList = {
@@ -217,12 +220,14 @@ const App = () => {
                 <RouteProvider>
                   <SendbirdProvider>
                     <AppWrapper>
-                      <ThemeProvider>
-                        <PaperProvider theme={paperTheme}>
-                          <RootNavigator />
-                          <StatusBar style="auto" />
-                        </PaperProvider>
-                      </ThemeProvider>
+                      <ReStyleThemeProvider theme={restyleTheme}>
+                        <ThemeProvider>
+                          <PaperProvider theme={paperTheme}>
+                            <RootNavigator />
+                            <StatusBar style="auto" />
+                          </PaperProvider>
+                        </ThemeProvider>
+                      </ReStyleThemeProvider>
                     </AppWrapper>
                   </SendbirdProvider>
                 </RouteProvider>

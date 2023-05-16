@@ -5,11 +5,12 @@ import DiscoverProfile from '../../../components/DiscoverProfile'
 import { ProfileContainer } from '../../Profile/Profile.styled'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../../store'
+import { palette } from '../../../theme'
 
 const SettingsProfile = () => {
   const { user } = useSelector((state: RootState) => state.auth)
   return (
-    <ProfileContainer>
+    <ProfileContainer style={{ backgroundColor: palette.white }}>
       <ScrollView>
         {user && <DiscoverProfile hideHeartIcon user={user} hideUserTitle />}
       </ScrollView>
