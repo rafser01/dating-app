@@ -21,6 +21,7 @@ import { requestUserPermissionForFCMNotification } from '../../utils/register-fc
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
+import { SignUpWelcomeVersion } from '../SignUpWelcomeScreen'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
@@ -39,8 +40,12 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       dispatch(setUser(response))
       ampli.identify(undefined, { notifications: isEnabled })
       ampli.pickNotificationPreference({ notifications: isEnabled })
+
       navigation.navigate(
-        response.pending_signup_step || 'SIGN_UP_WAITLIST_SCREEN'
+        response.pending_signup_step || 'SIGN_UP_NEW_WELCOME_SCREEN',
+        {
+          version: SignUpWelcomeVersion.ADDING_BASIC_INFO,
+        }
       )
     },
   })

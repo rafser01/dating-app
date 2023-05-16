@@ -53,7 +53,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
     (body: TUserUpdateRequest) =>
       updateUserProfile({
         ...body,
-        pending_signup_step: 'SIGN_UP_GENDER_SCREEN',
+        pending_signup_step: 'SIGN_UP_NOTIFICATION_SCREEN',
       }),
     {
       onSuccess: (response: TUser) => {
@@ -65,7 +65,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
         ampli.fillDateOfBirth({ dob: response.birth_date, yob })
 
         navigation.navigate(
-          response.pending_signup_step || 'SIGN_UP_GENDER_SCREEN'
+          response.pending_signup_step || 'SIGN_UP_NOTIFICATION_SCREEN'
         )
       },
     }

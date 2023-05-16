@@ -41,8 +41,7 @@ export const SignUpConfirmationBackground = styled(View)`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  backdrop-filter: blur(5px);
-  backgroundcolor: rgba(0, 0, 0, 0.2);
+  background-color: rgba(0, 0, 0, 0.2);
 `
 
 export const SignUpConfirmationInnerBackground = styled(View)`
