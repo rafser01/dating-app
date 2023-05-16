@@ -41,12 +41,9 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       ampli.identify(undefined, { notifications: isEnabled })
       ampli.pickNotificationPreference({ notifications: isEnabled })
 
-      navigation.navigate(
-        response.pending_signup_step || 'SIGN_UP_NEW_WELCOME_SCREEN',
-        {
-          version: SignUpWelcomeVersion.ADDING_BASIC_INFO,
-        }
-      )
+      navigation.navigate('SIGN_UP_NEW_WELCOME_SCREEN', {
+        version: SignUpWelcomeVersion.ADDING_BASIC_INFO,
+      })
     },
   })
 
@@ -56,10 +53,6 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       return
     }
 
-    const nextStep = user.is_enabled_region
-      ? 'SIGN_UP_NAME_SCREEN'
-      : 'SIGN_UP_WAITLIST_SCREEN'
-
     await mutateUpdateUserProfile({
       push_enabled_new_likes: enabled,
       push_enabled_new_matches: enabled,
@@ -67,7 +60,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       email_enabled_new_likes: enabled,
       email_enabled_new_matches: enabled,
       email_enabled_new_messages: enabled,
-      pending_signup_step: nextStep,
+      pending_signup_step: undefined,
     })
   }
 

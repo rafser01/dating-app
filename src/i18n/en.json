@@ -139,8 +139,12 @@
     "iamNotCatholic": "I'm not catholic"
   },
   "signupWelcomeScreen": {
-    "title": "Welcome to Gather.",
-    "continue": "Continue"
+    "title_1": "Welcome to Gather.",
+    "continue_1": "Continue",
+    "title_2": "Adding basic info leads to better matches.",
+    "continue_2": "Enter basic information",
+    "title_3": "Profiles with personality lead to better convos.",
+    "continue_3": "Create your profile"
   },
   "signupLocation": {
     "youWillNeedToEnableLocation": "You'll need to enable your location in order to use Gather",

@@ -124,10 +124,10 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
 
   const nextStep = async () => {
     await mutateUpdateUserProfile({
-      pending_signup_step: 'SIGN_UP_NOTIFICATION_SCREEN',
+      pending_signup_step: 'SIGN_UP_GENDER_SCREEN',
     })
     if (from === 'auth') {
-      navigation.navigate('SIGN_UP_NOTIFICATION_SCREEN')
+      navigation.navigate('SIGN_UP_GENDER_SCREEN')
     }
     if (from === 'settings') {
       navigation.goBack()
@@ -140,6 +140,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
         title={from === 'auth' ? 'Enable location' : 'Location'}
         disabled={!enabledLocation || !location}
         onNextPress={from == 'settings' ? null : nextStep}
+        closeIcon={false}
         loading={loadingUser || loadingUpdateUserProfile}>
         <SignUpLocationContainer>
           {(!enabledLocation || from === 'auth') && (
