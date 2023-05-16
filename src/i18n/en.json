@@ -146,6 +146,10 @@
     "title_3": "Profiles with personality lead to better convos.",
     "continue_3": "Create your profile"
   },
+  "signupHowTallAreYou": {
+    "howTallAreYou": "How tall are you?",
+    "alwaysVisibleOnProfile": "Always visible on profile"
+  },
   "signupLocation": {
     "youWillNeedToEnableLocation": "You'll need to enable your location in order to use Gather",
     "myLocation": "%{MY_LOCATION} my location",

@@ -33,7 +33,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
     (body: TUserUpdateRequest) =>
       updateUserProfile({
         ...body,
-        pending_signup_step: 'SIGN_UP_GO_TO_MASS_SCREEN',
+        pending_signup_step: 'SIGN_UP_HEIGHT_SCREEN',
       }),
     {
       onSuccess: (response: TUser) => {
@@ -41,7 +41,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
         ampli.identify(undefined, { gender: selectedGender })
 
         navigation.navigate(
-          response.pending_signup_step || 'SIGN_UP_GO_TO_MASS_SCREEN'
+          response.pending_signup_step || 'SIGN_UP_HEIGHT_SCREEN'
         )
       },
     }

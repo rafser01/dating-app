@@ -33,7 +33,7 @@ export type TUser = {
   ethnicity?: null | string
   existing_kids?: null | string
   frequent_workout?: null | string
-  height?: null | string
+  height?: null | number
   occupation?: null | string
   politics?: null | string
   religion?: null | string
@@ -56,6 +56,7 @@ export type TUser = {
     | 'SIGN_UP_PHOTOS_SCREEN'
     | 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
     | 'SIGN_UP_WELCOME_SCREEN'
+    | 'SIGN_UP_HEIGHT_SCREEN'
 
   //account
   deleted?: null | boolean
