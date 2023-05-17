@@ -1,6 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState } from 'react'
-import { SafeAreaView, ScrollView, TouchableOpacity } from 'react-native'
+import {
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native'
 import styled from 'styled-components/native'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import Entypo from 'react-native-vector-icons/Entypo'
@@ -25,8 +30,6 @@ import {
   REQUIRED_ANSWERS_QUANTITY_TEXT,
 } from '../../../constants/answer'
 import AboutMe from '../../../components/AboutMe/AboutMe'
-import EducationModal from '../../../components/WorkEducationModal/EducationModal'
-import WorkModal from '../../../components/WorkEducationModal/WorkModal'
 
 import { SettingTitleText } from '../Settings.styled'
 import { translate } from '../../../i18n'
@@ -39,6 +42,8 @@ import { SectionTitle } from '../../../components/SectionTitle'
 import { Box } from '../../../components/Box'
 import { RestyleText } from '../../../components/ReStyleText'
 import { AboutMeEntityProps } from '../Settings.props'
+import Modal from 'react-native-modal'
+import { EditWork } from './EditProfile/EditWork'
 
 const Content = styled.View`
   padding: 0px 20px;
@@ -48,9 +53,21 @@ const Content = styled.View`
 const StyledText = styled(Text)`
   margin-top: 15px;
 `
+const ABOUT_ME_ENTITIES = [
+  'work',
+  'jobTitle',
+  'school',
+  'educationLevel',
+  'massAttendance',
+  'churchTeachings',
+  'datingIntentions',
+  'name',
+  'age',
+  'height',
+  'location',
+] as const
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const SettingsEditProfile = (Props: any) => {
+const SettingsEditProfile = () => {
   const queryClient = useQueryClient()
   const [loadingCompleted, setLoadingCompleted] = useState<boolean>(true)
 
@@ -97,6 +114,10 @@ const SettingsEditProfile = (Props: any) => {
 
   const [alertImagesRequirement, setAlertImagesRequirement] =
     useState<boolean>(false)
+  const [isModalVisible, setModalVisible] = useState<boolean>(false)
+  const [typeOfModal, setTypeOfModal] = useState<
+    typeof ABOUT_ME_ENTITIES[number] | null
+  >(null)
 
   const dispatch = useDispatch<AppDispatch>()
   const AboutMeEntity: React.FC<AboutMeEntityProps> = ({
@@ -141,6 +162,13 @@ const SettingsEditProfile = (Props: any) => {
         </Box>
       </TouchableOpacity>
     )
+  }
+  const renderEditComponent = () => {
+    switch (typeOfModal) {
+      case 'work':
+        return <EditWork onBackPress={() => setModalVisible(false)} />
+    }
+    return <Box />
   }
   return (
     <SafeAreaView style={{ backgroundColor: palette.white }}>
@@ -210,7 +238,10 @@ const SettingsEditProfile = (Props: any) => {
           />
           <AboutMeEntity
             title={translate('settings.work')}
-            onPress={() => alert('pressed')}
+            onPress={() => {
+              setTypeOfModal('work')
+              setModalVisible(true)
+            }}
             placeHolder={translate('settings.workPlaceholder')}
             value={undefined}
             visibility={undefined}
@@ -292,8 +323,25 @@ const SettingsEditProfile = (Props: any) => {
           />
         </Content>
       </ScrollView>
+      <Modal
+        animationIn={'slideInUp'}
+        visible={isModalVisible}
+        style={styles.editModal}>
+        {renderEditComponent()}
+      </Modal>
     </SafeAreaView>
   )
 }
 
 export default SettingsEditProfile
+
+const styles = StyleSheet.create({
+  editModal: {
+    position: 'absolute',
+    top: 0,
+    left: -20,
+    right: -20,
+    bottom: 0,
+    backgroundColor: palette.white,
+  },
+})

@@ -30,6 +30,7 @@ export const restyleTheme = createTheme<Props>({
       lineHeight: 24,
     },
     defaults: {
+      fontFamily: 'alata',
       // We can define a default text variant here.
     },
     title: {

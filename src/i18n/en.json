@@ -129,7 +129,8 @@
     "myBasics": "My Basics",
     "name": "Name",
     "age": "Age",
-    "height": "Height"
+    "height": "Height",
+    "visibleOnProfile": "Visible on profile"
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",
