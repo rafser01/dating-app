@@ -33,6 +33,7 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
+import { onboardingProgress } from '../../service/helper'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false)
@@ -40,7 +41,9 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
     subtractYears(DEFAULT_AGE, new Date())
   )
   const [age, setAge] = useState(DEFAULT_AGE)
-  const [progress, setProgress] = useState(1)
+  const [progress, setProgress] = useState(
+    onboardingProgress('SIGN_UP_BIRTHDAY_SCREEN', false)
+  )
   const [valid, setValid] = useState<boolean>(true)
   const [confirmedInfo, setConfirmedInfo] = useState(false)
   const [confirmInfoModalOpen, setConfirmInfoModalOpen] = useState(false)
@@ -72,10 +75,8 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   )
 
   useEffect(() => {
-    if (age && progress < 2) {
-      setProgress(progress + 1)
-    }
-  }, [age])
+    setProgress(onboardingProgress('SIGN_UP_BIRTHDAY_SCREEN', !!birthdate))
+  }, [birthdate])
 
   const handleBirthdayChange = (event: { type: string }, date?: Date) => {
     if (event?.type == 'dismissed' && age < 18 && !date) {

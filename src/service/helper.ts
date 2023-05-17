@@ -30,37 +30,60 @@ export const navigateToChatScreen = async (channelId: string | null) => {
   }
 }
 
-export const onboardingProgress = (screenName: string, version?: number) => {
+export const onboardingProgress = (
+  screenName: string,
+  completedPage: boolean,
+  version?: number
+) => {
+  let currentProgress = 0
   switch (screenName) {
     case 'SIGN_UP_NAME_SCREEN':
-      return 1 / 17
+      currentProgress = 1
+      break
     case 'SIGN_UP_EMAIL_SCREEN':
-      return 2 / 17
+      currentProgress = 2
+      break
     case 'SIGN_UP_BIRTHDAY_SCREEN':
-      return 3 / 17
+      currentProgress = 3
+      break
     case 'SIGN_UP_NOTIFICATION_SCREEN':
-      return 4 / 17
+      currentProgress = 4
+      break
     case 'SIGN_UP_LOCATION_SCREEN':
-      return 5 / 17
+      currentProgress = 5 / 17
+      break
     case 'SIGN_UP_GENDER_SCREEN':
-      return 6 / 17
+      currentProgress = 6 / 17
+      break
     case 'SIGN_UP_HEIGHT_SCREEN':
-      return 7 / 17
+      currentProgress = 7 / 17
+      break
     case 'SIGN_UP_SINGLE_ANSWER':
-      return (8 + (version ? version : 0)) / 17
+      currentProgress = 8 + (version ? version : 0)
+      break
     case 'SIGN_UP_HIGHEST_EDUCATION_SCREEN':
-      return 11 / 17
+      currentProgress = 11
+      break
     case 'SIGN_UP_MASS_SCREEN':
-      return 12 / 17
+      currentProgress = 12
+      break
     case 'SIGN_UP_CHURCH_TEACHINGS_SCREEN':
-      return 13 / 17
+      currentProgress = 13
+      break
     case 'SIGN_UP_DATING_INTENTIONS_SCREEN':
-      return 14 / 17
+      currentProgress = 14
+      break
     case 'SIGN_UP_PHOTOS_SCREEN':
-      return 15 / 17
+      currentProgress = 15
+      break
     case 'SIGN_UP_PROFILE_ANSWERS_SCREEN':
-      return 16 / 17
-    default:
-      return 0
+      currentProgress = 16
+      break
   }
+
+  if (!completedPage) {
+    currentProgress -= 1
+  }
+
+  return currentProgress / 17
 }

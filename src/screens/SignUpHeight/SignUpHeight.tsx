@@ -15,6 +15,7 @@ import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import { Picker } from '@react-native-picker/picker'
 import { SignUpSingleAnswerVersion } from '../SignUpSingleAnswer'
+import { onboardingProgress } from '../../service/helper'
 
 const minHeight = 4 * 12 // 4 feet
 const maxHeight = 7 * 12 // 7 feet
@@ -44,7 +45,9 @@ const inches = generateRange(minHeight, maxHeight)
 const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
   const [disabled] = useState(false)
   const [selectedHeight, setSelectedHeight] = useState(5 * 12)
-  const [progress, setProgress] = useState(2)
+  const [progress, setProgress] = useState(
+    onboardingProgress('SIGN_UP_HEIGHT_SCREEN', false)
+  )
   const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
@@ -70,17 +73,15 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
     }
   )
 
-  useEffect(() => {
-    if (selectedHeight && progress < 3) {
-      setProgress(progress + 1)
-    }
-  }, [selectedHeight])
-
   const handleNext = async () => {
     await mutateUpdateUserProfile({
       height: selectedHeight,
     })
   }
+
+  useEffect(() => {
+    setProgress(onboardingProgress('SIGN_UP_HEIGHT_SCREEN', selectedHeight))
+  }, [selectedHeight])
 
   return (
     <>

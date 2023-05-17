@@ -15,10 +15,13 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
+import { onboardingProgress } from '../../service/helper'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const [name, setName] = useState('')
-  const [progress, setProgress] = useState(0.5)
+  const [progress, setProgress] = useState(
+    onboardingProgress('SIGN_UP_NAME_SCREEN', false)
+  )
   const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
@@ -42,9 +45,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   )
 
   useEffect(() => {
-    if (name && progress < 1) {
-      setProgress(progress + 1)
-    }
+    setProgress(onboardingProgress('SIGN_UP_NAME_SCREEN', !!name))
   }, [name])
 
   const handleNextPress = async () => {

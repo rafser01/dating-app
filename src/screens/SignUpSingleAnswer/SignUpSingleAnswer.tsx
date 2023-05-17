@@ -43,7 +43,9 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
 
   const [disabled] = useState(false)
   const [value, setValue] = useState('')
-  const [progress, setProgress] = useState(2)
+  const [progress, setProgress] = useState(
+    onboardingProgress('SIGN_UP_SINGLE_ANSWER', false)
+  )
   const [visibleOnProfile, setVisibleOnProfile] = useState(true)
   const dispatch = useDispatch<AppDispatch>()
   const {
@@ -69,10 +71,7 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
   )
 
   useEffect(() => {
-    setProgress(onboardingProgress('SIGN_UP_SINGLE_ANSWER', version))
-  }, [version])
-
-  useEffect(() => {
+    setProgress(onboardingProgress('SIGN_UP_SINGLE_ANSWER', true, version))
     setValue('')
     setVisibleOnProfile(false)
   }, [version])

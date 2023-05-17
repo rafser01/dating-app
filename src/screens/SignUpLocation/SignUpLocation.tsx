@@ -30,6 +30,8 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
+import ProgressBar from '../../components/ProgressBar'
+import { onboardingProgress } from '../../service/helper'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -38,6 +40,9 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [enabledLocation, setEnabledLocation] = useState<boolean>(false)
   const [isWithin25MilesDC, setIsWithin25MilesDC] = useState<boolean>(false)
+  const [progress, setProgress] = useState(
+    onboardingProgress('SIGN_UP_LOCATION_SCREEN', false)
+  )
   const dispatch = useDispatch<AppDispatch>()
   const from = route.params ? route.params.from : 'auth'
   const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
@@ -133,6 +138,11 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       navigation.goBack()
     }
   }
+
+  useEffect(() => {
+    setProgress(onboardingProgress('SIGN_UP_LOCATION_SCREEN', !location))
+  }, [location])
+
   const progressStyle: StyleProp<ViewStyle> = IS_IOS ? { height: 50 } : {}
   return (
     <>
@@ -176,6 +186,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
           )}
         </SignUpLocationContainer>
       </SignUpTemplate>
+      <ProgressBar progress={progress} />
     </>
   )
 }

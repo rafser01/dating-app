@@ -25,9 +25,14 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
+import ProgressBar from '../../components/ProgressBar'
+import { onboardingProgress } from '../../service/helper'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
+  const [progress, setProgress] = useState(
+    onboardingProgress('SIGN_UP_EMAIL_SCREEN', false)
+  )
   const dispatch = useDispatch<AppDispatch>()
   const [inputPadding, setInputPadding] = useState(0)
   const mailformat =
@@ -67,6 +72,10 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
     })
   }, [])
 
+  useEffect(() => {
+    setProgress(onboardingProgress('SIGN_UP_NAME_SCREEN', !!email))
+  }, [email])
+
   const handleNextPress = async () => {
     if (!email || email === '' || !email.match(mailformat)) {
       return Alert.alert(translate('signupEmail.pleaseEnterValidEmail'))
@@ -79,46 +88,50 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   }
 
   return (
-    <SignUpTemplate
-      title={translate('signupEmail.whatisYourEmail')}
-      disabled={email.trim().length < 3}
-      loading={loadingUpdateUserProfile}
-      onNextPress={handleNextPress}>
-      <SignUpTemplateSubText>
-        {translate('signupEmail.weuseToRecoverAccount')}
-      </SignUpTemplateSubText>
-      <SignUpEmailContainer>
-        {(!email || email === '') && (
-          <SignUpEmailText>
-            {translate('signupEmail.emailExample')}
-          </SignUpEmailText>
-        )}
-        <Input
-          mt={24}
-          textContentType="emailAddress"
-          value={email}
-          testID={testAutomationIds.testInputEmail}
-          onChangeText={setEmail}
-          autoCapitalize="none"
-          style={styles.inputStyle}
-          autoFocus
-        />
-      </SignUpEmailContainer>
-      <SignUpSkipContainer
-        onPress={handleSkipPress}
-        testID={testAutomationIds.testSkipEmail}
-        style={{
-          bottom: inputPadding,
-        }}>
-        <SignUpSkipText
+    <>
+      <SignUpTemplate
+        title={translate('signupEmail.whatisYourEmail')}
+        disabled={email.trim().length < 3}
+        loading={loadingUpdateUserProfile}
+        onNextPress={handleNextPress}>
+        <SignUpTemplateSubText>
+          {translate('signupEmail.weuseToRecoverAccount')}
+        </SignUpTemplateSubText>
+        <SignUpEmailContainer>
+          {(!email || email === '') && (
+            <SignUpEmailText>
+              {translate('signupEmail.emailExample')}
+            </SignUpEmailText>
+          )}
+          <Input
+            mt={24}
+            textContentType="emailAddress"
+            value={email}
+            testID={testAutomationIds.testInputEmail}
+            onChangeText={setEmail}
+            autoCapitalize="none"
+            style={styles.inputStyle}
+            autoFocus
+          />
+        </SignUpEmailContainer>
+        <SignUpSkipContainer
+          onPress={handleSkipPress}
+          testID={testAutomationIds.testSkipEmail}
           style={{
-            color:
-              email && email !== '' ? theme.colors.black : theme.colors.grey3,
+            bottom: inputPadding,
           }}>
-          {translate('common.skip')}
-        </SignUpSkipText>
-      </SignUpSkipContainer>
-    </SignUpTemplate>
+          <SignUpSkipText
+            style={{
+              color:
+                email && email !== '' ? theme.colors.black : theme.colors.grey3,
+            }}>
+            {translate('common.skip')}
+          </SignUpSkipText>
+        </SignUpSkipContainer>
+      </SignUpTemplate>
+
+      <ProgressBar progress={progress} />
+    </>
   )
 }
 

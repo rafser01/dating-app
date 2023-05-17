@@ -20,11 +20,14 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
+import { onboardingProgress } from '../../service/helper'
 
 const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const [disabled] = useState(false)
   const [selectedGender, setSelectedGender] = useState<'MALE' | 'FEMALE'>()
-  const [progress, setProgress] = useState(2)
+  const [progress, setProgress] = useState(
+    onboardingProgress('SIGN_UP_GENDER_SCREEN', false)
+  )
   const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
@@ -47,17 +50,15 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
     }
   )
 
-  useEffect(() => {
-    if (selectedGender && progress < 3) {
-      setProgress(progress + 1)
-    }
-  }, [selectedGender])
-
   const handleNext = async () => {
     await mutateUpdateUserProfile({
       gender: selectedGender,
     })
   }
+
+  useEffect(() => {
+    setProgress(onboardingProgress('SIGN_UP_GENDER_SCREEN', selectedGender))
+  }, [selectedGender])
 
   return (
     <>

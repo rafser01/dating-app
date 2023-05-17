@@ -22,10 +22,15 @@ import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import { SignUpWelcomeVersion } from '../SignUpWelcomeScreen'
+import ProgressBar from '../../components/ProgressBar'
+import { onboardingProgress } from '../../service/helper'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
   const [showConfirmModal, setShowConfirmModal] = useState<boolean>(false)
+  const [progress] = useState(
+    onboardingProgress('SIGN_UP_NOTIFICATION_SCREEN', false)
+  )
   const dispatch = useDispatch<AppDispatch>()
   const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
     ['Me'],
@@ -65,75 +70,78 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   }
 
   return (
-    <SignUpTemplate
-      title={translate('signupNotfications.neverMissAMesasge')}
-      disabled={isEnabled === null}
-      loading={loadingUser || loadingUpdateUserProfile}
-      onNextPress={handleNextPress}
-      closeIcon={!showConfirmModal}>
-      <DisableNotificationsModal
-        visible={showConfirmModal}
-        onOk={async () => {
-          setIsEnabled(true)
-          setShowConfirmModal(false)
-          await registerForPushNotificationsAsync()
-        }}
-        onClose={() => {
-          setShowConfirmModal(false)
-        }}
-        notNowAction={() => {
-          setIsEnabled(false)
-        }}
-      />
-      {!showConfirmModal && (
-        <SignUpNotificationContainer>
-          <SignUpNotificationButton
-            testID={testAutomationIds.testEnableNotification}
-            style={{
-              backgroundColor:
-                isEnabled === null || !isEnabled
-                  ? theme.colors.white4
-                  : Color.PURPLE,
-            }}
-            onPress={async () => {
-              setIsEnabled(true)
-              await registerForPushNotificationsAsync()
-              await requestUserPermissionForFCMNotification()
-            }}>
-            <SignUpNotificationText
+    <>
+      <SignUpTemplate
+        title={translate('signupNotfications.neverMissAMesasge')}
+        disabled={isEnabled === null}
+        loading={loadingUser || loadingUpdateUserProfile}
+        onNextPress={handleNextPress}
+        closeIcon={!showConfirmModal}>
+        <DisableNotificationsModal
+          visible={showConfirmModal}
+          onOk={async () => {
+            setIsEnabled(true)
+            setShowConfirmModal(false)
+            await registerForPushNotificationsAsync()
+          }}
+          onClose={() => {
+            setShowConfirmModal(false)
+          }}
+          notNowAction={() => {
+            setIsEnabled(false)
+          }}
+        />
+        {!showConfirmModal && (
+          <SignUpNotificationContainer>
+            <SignUpNotificationButton
+              testID={testAutomationIds.testEnableNotification}
               style={{
-                color:
+                backgroundColor:
                   isEnabled === null || !isEnabled
-                    ? theme.colors.black
-                    : theme.colors.white,
+                    ? theme.colors.white4
+                    : Color.PURPLE,
+              }}
+              onPress={async () => {
+                setIsEnabled(true)
+                await registerForPushNotificationsAsync()
+                await requestUserPermissionForFCMNotification()
               }}>
-              {translate('signupNotfications.enableNotifications')}
-            </SignUpNotificationText>
-          </SignUpNotificationButton>
-          <SignUpNotificationButton
-            testID={testAutomationIds.testDisableNotification}
-            style={{
-              backgroundColor:
-                isEnabled === null || isEnabled
-                  ? theme.colors.white4
-                  : Color.PURPLE,
-            }}
-            onPress={() => {
-              setShowConfirmModal(true)
-            }}>
-            <SignUpNotificationText
+              <SignUpNotificationText
+                style={{
+                  color:
+                    isEnabled === null || !isEnabled
+                      ? theme.colors.black
+                      : theme.colors.white,
+                }}>
+                {translate('signupNotfications.enableNotifications')}
+              </SignUpNotificationText>
+            </SignUpNotificationButton>
+            <SignUpNotificationButton
+              testID={testAutomationIds.testDisableNotification}
               style={{
-                color:
+                backgroundColor:
                   isEnabled === null || isEnabled
-                    ? theme.colors.black
-                    : theme.colors.white,
+                    ? theme.colors.white4
+                    : Color.PURPLE,
+              }}
+              onPress={() => {
+                setShowConfirmModal(true)
               }}>
-              {translate('signupNotfications.disableNotifications')}
-            </SignUpNotificationText>
-          </SignUpNotificationButton>
-        </SignUpNotificationContainer>
-      )}
-    </SignUpTemplate>
+              <SignUpNotificationText
+                style={{
+                  color:
+                    isEnabled === null || isEnabled
+                      ? theme.colors.black
+                      : theme.colors.white,
+                }}>
+                {translate('signupNotfications.disableNotifications')}
+              </SignUpNotificationText>
+            </SignUpNotificationButton>
+          </SignUpNotificationContainer>
+        )}
+      </SignUpTemplate>
+      <ProgressBar progress={progress} />
+    </>
   )
 }
 
