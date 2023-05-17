@@ -22,7 +22,7 @@ import SignUpSingleAnswerScreen from '../screens/SignUpSingleAnswer'
 import { RootState } from '../store'
 import { useSelector } from 'react-redux'
 import { useNavigation } from '@react-navigation/native'
-import { LABLES } from '../constants'
+import { SIGN_UP_SCREENS } from '../constants'
 import SignUpOptionsListScreen from '../screens/SignUpOptionsList/SignUpOptionsList'
 
 export type AuthParamList = {
@@ -69,10 +69,12 @@ export function AuthNavigator() {
     if (
       user &&
       Object.keys(user).length !== 0 &&
-      user?.pending_signup_step !== LABLES.SIGN_UP_WELCOME_SCREEN
+      user?.pending_signup_step !== SIGN_UP_SCREENS.SIGN_UP_WELCOME_SCREEN
     ) {
       navigation.navigate('AUTH_NAVIGATOR', {
-        screen: user?.pending_signup_step || LABLES.SIGN_UP_WELCOME_SCREEN,
+        screen:
+          user?.pending_signup_step ||
+          SIGN_UP_SCREENS.SIGN_UP_NEW_WELCOME_SCREEN,
       })
     }
   }, [])

@@ -73,7 +73,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   }, [])
 
   useEffect(() => {
-    setProgress(onboardingProgress('SIGN_UP_NAME_SCREEN', !!email))
+    setProgress(onboardingProgress('SIGN_UP_EMAIL_SCREEN', !!email))
   }, [email])
 
   const handleNextPress = async () => {

@@ -54,7 +54,10 @@ const styles = StyleSheet.create({
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SignUpWelcomeScreen = ({ navigation, route }: any) => {
-  const { version } = route.params
+  let version = 0
+  if (route?.params?.version) {
+    version = route.params.version
+  }
 
   let titleText: TxKeyPath = 'signupWelcomeScreen.title_1'
   let continueText: TxKeyPath = 'signupWelcomeScreen.continue_1'

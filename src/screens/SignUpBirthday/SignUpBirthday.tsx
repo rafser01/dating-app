@@ -42,7 +42,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   )
   const [age, setAge] = useState(DEFAULT_AGE)
   const [progress, setProgress] = useState(
-    onboardingProgress('SIGN_UP_BIRTHDAY_SCREEN', false)
+    onboardingProgress('SIGN_UP_BIRTHDAY_SCREEN', true)
   )
   const [valid, setValid] = useState<boolean>(true)
   const [confirmedInfo, setConfirmedInfo] = useState(false)

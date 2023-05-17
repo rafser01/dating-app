@@ -50,13 +50,13 @@ export const onboardingProgress = (
       currentProgress = 4
       break
     case 'SIGN_UP_LOCATION_SCREEN':
-      currentProgress = 5 / 17
+      currentProgress = 5
       break
     case 'SIGN_UP_GENDER_SCREEN':
-      currentProgress = 6 / 17
+      currentProgress = 6
       break
     case 'SIGN_UP_HEIGHT_SCREEN':
-      currentProgress = 7 / 17
+      currentProgress = 7
       break
     case 'SIGN_UP_SINGLE_ANSWER':
       currentProgress = 8 + (version ? version : 0)
@@ -79,5 +79,5 @@ export const onboardingProgress = (
     currentProgress -= 1
   }
 
-  return currentProgress / 17
+  return currentProgress / 17.0
 }

@@ -64,14 +64,10 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
         pending_signup_step: nextPage,
       }),
     {
-      // onError: error => alert(error),
       onSuccess: (response: TUser) => {
         dispatch(setUser(response))
         // ampli.identify(undefined, { height: selectedHeight })
         //TODO: change over to identifying the right properties
-
-        alert('nextPage=' + nextPage)
-        alert('nextVersion=' + nextVersion)
 
         navigation.navigate(response.pending_signup_step || nextPage, {
           version: nextVersion,
@@ -139,8 +135,6 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
         dating_intentions_visible: visibleOnProfile,
       }
     }
-
-    alert(JSON.stringify(payload))
 
     await mutateUpdateUserProfile(payload)
   }
