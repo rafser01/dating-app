@@ -12,4 +12,5 @@ export interface AboutMeEntityProps {
   visibility: 'Visible' | 'Always Hidden' | 'Hidden' | undefined
   placeHolder: string
   onPress: () => void
+  hasNEWBubble?: boolean
 }

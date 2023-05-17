@@ -94,6 +94,11 @@ export type TUser = {
   has_seen_rating_prompt_2_weeks?: boolean
   has_seen_rating_prompt_4_weeks?: boolean
   has_responded_rating_prompt?: boolean
+  occupation_visible?: boolean | 'Visible' | 'Always Hidden' | 'Hidden' | undefined
+  job_title?: string
+  job_title_visible?: boolean | 'Visible' | 'Always Hidden' | 'Hidden' | undefined
+  school?: string
+  school_visible?: boolean | 'Visible' | 'Always Hidden' | 'Hidden' | undefined
 }
 
 export type RecommendedUser = TUser & {

@@ -29,7 +29,8 @@
     "not_now": "Not Now",
     "feedback_input_placeholder": "Leave your feedback",
     "done": "Done",
-    "select": "Select"
+    "select": "Select",
+    "none": "None"
   },
   "landing": {
     "signupAgree": "By signing up, you agree to our ",
@@ -130,7 +131,8 @@
     "name": "Name",
     "age": "Age",
     "height": "Height",
-    "visibleOnProfile": "Visible on profile"
+    "visibleOnProfile": "Visible on profile",
+    "new": "NEW"
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",

@@ -27,7 +27,7 @@ export const EditProfileHeader: React.FC<Props> = ({
       <Box width={'33.33%'}>
         {leftIconName ? (
           <TouchableOpacity onPress={() => leftIconAction && leftIconAction()}>
-            <Entypo name={leftIconName} size={20} />
+            <Entypo name={leftIconName} size={30} />
           </TouchableOpacity>
         ) : null}
         {LeftIconComponent && LeftIconComponent}

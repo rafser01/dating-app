@@ -43,7 +43,7 @@ import { Box } from '../../../components/Box'
 import { RestyleText } from '../../../components/ReStyleText'
 import { AboutMeEntityProps } from '../Settings.props'
 import Modal from 'react-native-modal'
-import { EditWork } from './EditProfile/EditWork'
+import { EditProfileInputType } from './EditProfileInputType/EditProfileInputType'
 
 const Content = styled.View`
   padding: 0px 20px;
@@ -126,6 +126,7 @@ const SettingsEditProfile = () => {
     visibility,
     placeHolder,
     onPress,
+    hasNEWBubble
   }) => {
     return (
       <TouchableOpacity onPress={onPress}>
@@ -134,9 +135,18 @@ const SettingsEditProfile = () => {
           paddingVertical="small"
           flexDirection="row">
           <Box flexDirection="column">
-            <RestyleText fontSize={15} fontWeight="600">
+            <Box flexDirection='row' flex={1}>
+              <RestyleText fontSize={15} fontWeight="600">
               {title}
             </RestyleText>
+            {
+              hasNEWBubble ? <Box marginTop={'none'} borderColor='black' borderWidth={1}>
+              <RestyleText fontFamily='poppins'  fontSize={13} fontWeight="600">
+                {translate('settings.new')}
+              </RestyleText>
+              </Box> : null
+            }
+            </Box>
             <RestyleText
               fontSize={15}
               lineHeight={25}
@@ -166,7 +176,9 @@ const SettingsEditProfile = () => {
   const renderEditComponent = () => {
     switch (typeOfModal) {
       case 'work':
-        return <EditWork onBackPress={() => setModalVisible(false)} />
+        return <EditProfileInputType title={translate('settings.work')} placeholder={translate('settings.workPlaceholder')} defaultValue={user?.occupation} defaultVisibility={user?.occupation_visible ? true : false} onBackPress={() => setModalVisible(false)} type='occupation' />
+      case 'jobTitle':
+        return <EditProfileInputType title={translate('settings.jobTitle')} placeholder={translate('settings.jobTitlePlaceholder')} defaultValue={user?.job_title} defaultVisibility={user?.job_title_visible ? true : false} onBackPress={() => setModalVisible(false)} type='job_title' />
     }
     return <Box />
   }
@@ -243,12 +255,15 @@ const SettingsEditProfile = () => {
               setModalVisible(true)
             }}
             placeHolder={translate('settings.workPlaceholder')}
-            value={undefined}
-            visibility={undefined}
+            value={user?.occupation || undefined}
+            visibility={ user?.occupation == null ? 'Always Hidden' :   user?.occupation_visible ? 'Visible' : user?.occupation_visible === false ? 'Hidden' : 'Always Hidden'}
           />
           <AboutMeEntity
             title={translate('settings.jobTitle')}
-            onPress={() => alert('pressed')}
+            onPress={() => {
+              setTypeOfModal('jobTitle')
+              setModalVisible(true)
+            }}
             placeHolder={translate('settings.jobTitlePlaceholder')}
             value={undefined}
             visibility={undefined}
@@ -266,6 +281,7 @@ const SettingsEditProfile = () => {
             placeHolder={translate('common.select')}
             value={undefined}
             visibility={undefined}
+            hasNEWBubble={true}
           />
           <AboutMeEntity
             title={translate('settings.massAttendance')}

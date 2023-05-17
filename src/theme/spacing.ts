@@ -29,6 +29,7 @@
  */
 export const spacing = {
   none: 0,
+  two:2,
   tiny: 4,
   small: 8,
   medium: 12,

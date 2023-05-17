@@ -46,6 +46,8 @@ import { getAvatarImage, getAvatarUrl } from '../../utils/media'
 import { useDispatch } from 'react-redux'
 import { setOpenEmailSettings } from '../../store/navigation'
 import { EmptySectionContainer } from '../../components/EmptySection/EmptySection.styled'
+import { RestyleText } from '../../components/ReStyleText'
+import { Box } from '../../components/Box'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { to } = props.params
@@ -162,7 +164,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           animationType="slide"
           transparent={false}
           visible={showProfileModal}>
-          <SafeAreaView>
+          <SafeAreaView style={{justifyContent:'center'}}>
             <Header>
               <Text
                 size={Platform.OS === 'ios' ? 22 : 20}
@@ -175,7 +177,8 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               <HeaderButton
                 hitSlop={{ top: 15, left: 15, bottom: 15, right: 15 }}
                 onPress={() => setShowProfileModal(false)}>
-                <IconButton source={LeftIcon} />
+                
+                <Box alignSelf='center'><RestyleText fontWeight='600' fontSize={15}  color='primary'>{translate('common.cancel')}</RestyleText></Box>
               </HeaderButton>
             </Header>
           </SafeAreaView>
