@@ -77,10 +77,26 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
   }, [version])
 
   const handleNext = async () => {
-    await mutateUpdateUserProfile({
-      //TODO: replace
-      about: value,
-    })
+    let payload = {}
+
+    if (version == SignUpSingleAnswerVersion.WORK) {
+      payload = {
+        occupation: value,
+        occupation_visible: visibleOnProfile,
+      }
+    } else if (version == SignUpSingleAnswerVersion.JOB_TITLE) {
+      payload = {
+        job_title: value,
+        job_title_visible: visibleOnProfile,
+      }
+    } else if (version == SignUpSingleAnswerVersion.SCHOOL) {
+      payload = {
+        school: value,
+        school_visible: visibleOnProfile,
+      }
+    }
+
+    await mutateUpdateUserProfile(payload)
   }
 
   let question: TxKeyPath = 'signupSingleAnswer.whereDoYouWork'
