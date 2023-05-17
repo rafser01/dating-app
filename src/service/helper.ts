@@ -61,14 +61,8 @@ export const onboardingProgress = (
     case 'SIGN_UP_SINGLE_ANSWER':
       currentProgress = 8 + (version ? version : 0)
       break
-    case 'SIGN_UP_HIGHEST_EDUCATION_SCREEN':
-      currentProgress = 11
-      break
-    case 'SIGN_UP_MASS_SCREEN':
-      currentProgress = 12
-      break
-    case 'SIGN_UP_CHURCH_TEACHINGS_SCREEN':
-      currentProgress = 13
+    case 'SIGN_UP_OPTIONS_LIST_SCREEN':
+      currentProgress = 11 + (version ? version : 0)
       break
     case 'SIGN_UP_DATING_INTENTIONS_SCREEN':
       currentProgress = 14

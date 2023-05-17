@@ -23,6 +23,7 @@ import { RootState } from '../store'
 import { useSelector } from 'react-redux'
 import { useNavigation } from '@react-navigation/native'
 import { LABLES } from '../constants'
+import SignUpOptionsListScreen from '../screens/SignUpOptionsList/SignUpOptionsList'
 
 export type AuthParamList = {
   LANDING_SCREEN: undefined
@@ -52,6 +53,7 @@ export type AuthParamList = {
   SIGN_UP_NEW_WELCOME_SCREEN: undefined
   SIGN_UP_HEIGHT_SCREEN: undefined
   SIGN_UP_SINGLE_ANSWER_SCREEN: undefined
+  SIGN_UP_OPTIONS_LIST_SCREEN: undefined
 }
 
 const Stack = createNativeStackNavigator<AuthParamList>()
@@ -136,6 +138,10 @@ export function AuthNavigator() {
       <Stack.Screen
         name="SIGN_UP_SINGLE_ANSWER_SCREEN"
         component={SignUpSingleAnswerScreen}
+      />
+      <Stack.Screen
+        name="SIGN_UP_OPTIONS_LIST_SCREEN"
+        component={SignUpOptionsListScreen}
       />
 
       <Stack.Screen name="SIGN_UP_WELCOME_SCREEN" component={WelcomeScreen} />

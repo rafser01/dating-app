@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
   inputStyle: {
     fontSize: IS_BIG_SCREEN ? 38 : 34,
   },
-  checkboxContainerStyle: {
+  optionsContainerStyle: {
     marginTop: 24,
   },
 })
@@ -35,10 +35,11 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
 
   const enumCount = Object.keys(SignUpSingleAnswerVersion).length / 2 // Divide by 2 to exclude reverse mapping keys
 
-  let nextPage = 'SIGN' // TODO: change this to be the education page
-  const nextVersion = version + 1
-  if (nextVersion < enumCount) {
-    nextPage = 'SIGN_UP_SINGLE_ANSWER_SCREEN'
+  let nextPage = 'SIGN_UP_SINGLE_ANSWER_SCREEN'
+  let nextVersion = version + 1
+  if (nextVersion >= enumCount) {
+    nextVersion = 0
+    nextPage = 'SIGN_UP_OPTIONS_LIST_SCREEN'
   }
 
   const [disabled] = useState(false)
@@ -130,7 +131,7 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
           autoFocus
         />
 
-        <View style={styles.checkboxContainerStyle}>
+        <View style={styles.optionsContainerStyle}>
           <Checkbox
             title={translate('signupSingleAnswer.visibleOnProfile')}
             checked={visibleOnProfile}

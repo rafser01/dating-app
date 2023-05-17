@@ -28,6 +28,8 @@ const styles = StyleSheet.create({
     letterSpacing: -1.57,
     fontSize: 32,
     marginBottom: 42,
+    marginLeft: 8,
+    marginRight: 8,
     fontFamily: 'Times-Bold',
   },
   welcomeGrapeImage: {
