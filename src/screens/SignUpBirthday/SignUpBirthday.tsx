@@ -10,6 +10,7 @@ import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpBirthdayProps } from './SignUpBirthday.props'
 import DateTimePicker from '@react-native-community/datetimepicker'
 import getAge from '../../utils/get-age'
+import moment from 'moment'
 
 import {
   SignUpBirthdayButton,
@@ -200,7 +201,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
 
             <SignUpConfirmationContent>
               {translate('signupBirthday.confirmationModal.bornOn', {
-                dob: birthdate.toLocaleDateString(),
+                dob: moment(birthdate).format('MMMM D, YYYY'),
               })}
             </SignUpConfirmationContent>
 

@@ -15,14 +15,13 @@ import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import Input from '../../components/Input'
 import { StyleSheet, View } from 'react-native'
-import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { TxKeyPath } from '../../i18n/i18n'
 import Checkbox from '../../components/Checkbox'
 import { onboardingProgress } from '../../service/helper'
 
 const styles = StyleSheet.create({
   inputStyle: {
-    fontSize: IS_BIG_SCREEN ? 38 : 34,
+    fontSize: 28,
   },
   optionsContainerStyle: {
     marginTop: 24,
