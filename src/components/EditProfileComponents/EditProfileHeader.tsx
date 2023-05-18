@@ -34,7 +34,7 @@ export const EditProfileHeader: React.FC<Props> = ({
       </Box>
 
       <Box width={'33.33%'} alignItems="center">
-        <RestyleText fontSize={18} fontFamily="Poppins" fontWeight="600">
+        <RestyleText fontSize={18} fontFamily="Poppins-Medium" fontWeight="400">
           {title}
         </RestyleText>
       </Box>

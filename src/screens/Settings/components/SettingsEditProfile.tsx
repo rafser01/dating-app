@@ -126,7 +126,7 @@ const SettingsEditProfile = () => {
     visibility,
     placeHolder,
     onPress,
-    hasNEWBubble
+    hasNEWBubble,
   }) => {
     return (
       <TouchableOpacity onPress={onPress}>
@@ -135,22 +135,35 @@ const SettingsEditProfile = () => {
           paddingVertical="small"
           flexDirection="row">
           <Box flexDirection="column">
-            <Box flexDirection='row' flex={1}>
-              <RestyleText fontSize={15} fontWeight="600">
-              {title}
-            </RestyleText>
-            {
-              hasNEWBubble ? <Box marginTop={'none'} borderColor='black' borderWidth={1}>
-              <RestyleText fontFamily='poppins'  fontSize={13} fontWeight="600">
-                {translate('settings.new')}
+            <Box flexDirection="row" flex={1}>
+              <RestyleText
+                fontFamily="Poppins-Regular"
+                fontSize={15}
+                fontWeight="400">
+                {title}
               </RestyleText>
-              </Box> : null
-            }
+              {hasNEWBubble ? (
+                <Box
+                  backgroundColor="primary"
+                  marginHorizontal={'small'}
+                  paddingHorizontal={'small'}
+                  borderRadius={18}
+                  paddingVertical={'tiny'}>
+                  <RestyleText
+                    color="white"
+                    fontFamily="Poppins-Bold"
+                    fontSize={12}
+                    fontWeight="bold">
+                    {translate('settings.new')}
+                  </RestyleText>
+                </Box>
+              ) : null}
             </Box>
             <RestyleText
+              fontFamily="Poppins-Regular"
               fontSize={15}
               lineHeight={25}
-              fontWeight="600"
+              fontWeight="400"
               color="paragraph">
               {value ? value : placeHolder}
             </RestyleText>
@@ -176,12 +189,32 @@ const SettingsEditProfile = () => {
   const renderEditComponent = () => {
     switch (typeOfModal) {
       case 'work':
-        return <EditProfileInputType title={translate('settings.work')} placeholder={translate('settings.workPlaceholder')} defaultValue={user?.occupation} defaultVisibility={user?.occupation_visible ? true : false} onBackPress={() => setModalVisible(false)} type='occupation' />
+        return (
+          <EditProfileInputType
+            title={translate('settings.work')}
+            placeholder={translate('settings.workPlaceholder')}
+            defaultValue={user?.occupation}
+            defaultVisibility={user?.occupation_visible ? true : false}
+            onBackPress={() => setModalVisible(false)}
+            type="occupation"
+          />
+        )
       case 'jobTitle':
-        return <EditProfileInputType title={translate('settings.jobTitle')} placeholder={translate('settings.jobTitlePlaceholder')} defaultValue={user?.job_title} defaultVisibility={user?.job_title_visible ? true : false} onBackPress={() => setModalVisible(false)} type='job_title' />
+        return (
+          <EditProfileInputType
+            title={translate('settings.jobTitle')}
+            placeholder={translate('settings.jobTitlePlaceholder')}
+            defaultValue={user?.job_title}
+            defaultVisibility={user?.job_title_visible ? true : false}
+            onBackPress={() => setModalVisible(false)}
+            type="job_title"
+          />
+        )
     }
     return <Box />
   }
+  const isLessThan1MonthCompareToJune =
+    new Date(2023, 5, 30).getTime() - new Date().getTime()
   return (
     <SafeAreaView style={{ backgroundColor: palette.white }}>
       <ScrollView>
@@ -254,9 +287,15 @@ const SettingsEditProfile = () => {
               setTypeOfModal('work')
               setModalVisible(true)
             }}
-            placeHolder={translate('settings.workPlaceholder')}
+            placeHolder={translate('common.none')}
             value={user?.occupation || undefined}
-            visibility={ user?.occupation == null ? 'Always Hidden' :   user?.occupation_visible ? 'Visible' : user?.occupation_visible === false ? 'Hidden' : 'Always Hidden'}
+            visibility={
+              user?.occupation == null
+                ? 'Hidden'
+                : user?.occupation_visible
+                ? 'Visible'
+                : 'Hidden'
+            }
           />
           <AboutMeEntity
             title={translate('settings.jobTitle')}
@@ -264,45 +303,72 @@ const SettingsEditProfile = () => {
               setTypeOfModal('jobTitle')
               setModalVisible(true)
             }}
-            placeHolder={translate('settings.jobTitlePlaceholder')}
-            value={undefined}
-            visibility={undefined}
+            placeHolder={translate('common.none')}
+            value={user?.job_title || undefined}
+            visibility={
+              user?.job_title == null
+                ? 'Hidden'
+                : user?.job_title_visible
+                ? 'Visible'
+                : 'Hidden'
+            }
           />
           <AboutMeEntity
             title={translate('settings.school')}
             onPress={() => alert('pressed')}
-            placeHolder={translate('settings.schoolPlaceholder')}
-            value={undefined}
-            visibility={undefined}
+            placeHolder={translate('common.none')}
+            value={user?.school || undefined}
+            visibility={
+              user?.school == null
+                ? 'Hidden'
+                : user?.school_visible
+                ? 'Visible'
+                : 'Hidden'
+            }
           />
           <AboutMeEntity
             title={translate('settings.educationLevel')}
             onPress={() => alert('pressed')}
-            placeHolder={translate('common.select')}
-            value={undefined}
-            visibility={undefined}
-            hasNEWBubble={true}
+            placeHolder={translate('common.none')}
+            value={user?.education_level || undefined}
+            visibility={'Always Hidden'}
+            hasNEWBubble={isLessThan1MonthCompareToJune > 0}
           />
           <AboutMeEntity
             title={translate('settings.massAttendance')}
             onPress={() => alert('pressed')}
-            placeHolder={translate('common.select')}
-            value={undefined}
-            visibility={undefined}
+            placeHolder={translate('common.none')}
+            value={user?.go_to_mass || undefined}
+            visibility={
+              user?.go_to_mass == null
+                ? 'Hidden'
+                : user?.go_to_mass_visible
+                ? 'Visible'
+                : 'Hidden'
+            }
+            hasNEWBubble={isLessThan1MonthCompareToJune > 0}
           />
           <AboutMeEntity
             title={translate('settings.churchTeachings')}
             onPress={() => alert('pressed')}
-            placeHolder={translate('common.select')}
+            placeHolder={translate('common.none')}
             value={undefined}
-            visibility={undefined}
+            visibility={user?.church_teaching_visible ? 'Visible' : 'Hidden'}
+            hasNEWBubble={isLessThan1MonthCompareToJune > 0}
           />
           <AboutMeEntity
             title={translate('settings.datingIntensions')}
             onPress={() => alert('pressed')}
-            placeHolder={translate('common.select')}
+            placeHolder={translate('common.none')}
             value={undefined}
-            visibility={undefined}
+            visibility={
+              user?.dating_intentions == null
+                ? 'Hidden'
+                : user?.dating_intentions_visible
+                ? 'Visible'
+                : 'Hidden'
+            }
+            hasNEWBubble={isLessThan1MonthCompareToJune > 0}
           />
           <Box marginTop="large" />
           <SectionTitle
@@ -312,28 +378,29 @@ const SettingsEditProfile = () => {
           <AboutMeEntity
             title={translate('settings.name')}
             onPress={() => alert('pressed')}
-            placeHolder={translate('common.select')}
+            placeHolder={translate('common.none')}
             value={undefined}
             visibility={undefined}
           />
           <AboutMeEntity
             title={translate('settings.age')}
             onPress={() => alert('pressed')}
-            placeHolder={translate('common.select')}
+            placeHolder={translate('common.none')}
             value={undefined}
             visibility={undefined}
           />
           <AboutMeEntity
             title={translate('settings.height')}
             onPress={() => alert('pressed')}
-            placeHolder={translate('common.select')}
+            placeHolder={translate('common.none')}
             value={undefined}
             visibility={undefined}
+            hasNEWBubble={isLessThan1MonthCompareToJune > 0}
           />
           <AboutMeEntity
             title={translate('settings.location')}
             onPress={() => alert('pressed')}
-            placeHolder={translate('common.select')}
+            placeHolder={translate('common.none')}
             value={undefined}
             visibility={undefined}
           />

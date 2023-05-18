@@ -9,7 +9,12 @@ export interface SettingsProps {
 export interface AboutMeEntityProps {
   title: string
   value: string | undefined
-  visibility: 'Visible' | 'Always Hidden' | 'Hidden' | undefined
+  visibility:
+    | 'Visible'
+    | 'Always Hidden'
+    | 'Hidden'
+    | undefined
+    | 'Always Visible'
   placeHolder: string
   onPress: () => void
   hasNEWBubble?: boolean

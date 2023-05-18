@@ -10,7 +10,6 @@ import {
   SettingsUserNameContainer,
   Header,
   HeaderButton,
-  IconButton,
   VersionText,
   SubscribeContainer,
   SubscribeText,
@@ -32,7 +31,6 @@ import PreferenceModal from '../../components/PreferenceModal'
 import app from '../../../app.json'
 
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
-import LeftIcon from '../../assets/icons/left-icon.png'
 import Image from '../../components/Image'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { getVersion } from '../../utils/version'
@@ -164,7 +162,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           animationType="slide"
           transparent={false}
           visible={showProfileModal}>
-          <SafeAreaView style={{justifyContent:'center'}}>
+          <SafeAreaView>
             <Header>
               <Text
                 size={Platform.OS === 'ios' ? 22 : 20}
@@ -177,8 +175,15 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               <HeaderButton
                 hitSlop={{ top: 15, left: 15, bottom: 15, right: 15 }}
                 onPress={() => setShowProfileModal(false)}>
-                
-                <Box alignSelf='center'><RestyleText fontWeight='600' fontSize={15}  color='primary'>{translate('common.cancel')}</RestyleText></Box>
+                <Box alignSelf="center">
+                  <RestyleText
+                    fontFamily="Poppins-Medium"
+                    fontWeight="600"
+                    fontSize={15}
+                    color="primary">
+                    {translate('common.cancel')}
+                  </RestyleText>
+                </Box>
               </HeaderButton>
             </Header>
           </SafeAreaView>

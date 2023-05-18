@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import { Box } from '../../../../components/Box'
-import { translate } from '../../../../i18n'
 import { EditProfileCheckboxVisibility } from '../../../../components/EditProfileComponents/EditProfileCheckboxVisibility'
 
 import { EditProfileContainer } from '../../../../components/EditProfileComponents/EditProfileContainer'
@@ -20,12 +19,26 @@ type Props = {
   title: string
   placeholder: string
 }
-export const EditProfileInputType: React.FC<Props> = ({ onBackPress, type, defaultValue, defaultVisibility, title, placeholder }) => {
-  
-  const [isVisible, setVisible] = useState<boolean>(defaultVisibility === false ? false : true)
-  const [inputFieldValue, setInputFieldValue] = useState<string>(defaultValue ? defaultValue : '')
-  const [initialValue, setInitialValue] = useState<string>(defaultValue ? defaultValue : '')
-  const [initialVisibility, setInitialVisibility] = useState<boolean>(defaultVisibility === false ? false : true)
+export const EditProfileInputType: React.FC<Props> = ({
+  onBackPress,
+  type,
+  defaultValue,
+  defaultVisibility,
+  title,
+  placeholder,
+}) => {
+  const [isVisible, setVisible] = useState<boolean>(
+    defaultVisibility === false ? false : true
+  )
+  const [inputFieldValue, setInputFieldValue] = useState<string>(
+    defaultValue ? defaultValue : ''
+  )
+  const [initialValue, setInitialValue] = useState<string>(
+    defaultValue ? defaultValue : ''
+  )
+  const [initialVisibility, setInitialVisibility] = useState<boolean>(
+    defaultVisibility === false ? false : true
+  )
   const dispatch = useDispatch<AppDispatch>()
 
   const [debounced_input_value] = useDebounce(inputFieldValue, 500)
@@ -34,20 +47,26 @@ export const EditProfileInputType: React.FC<Props> = ({ onBackPress, type, defau
     update()
   }, [debounced_input_value, isVisible])
 
+  useEffect(() => {
+    if (defaultValue) {
+      setInitialValue(defaultValue)
+      setInitialVisibility(defaultVisibility == false ? false : true)
+    }
+  }, [])
+
   const update = () => {
-    if(type == 'occupation' && inputFieldValue?.length < 3){
+    if (type == 'occupation' && inputFieldValue?.length < 2) {
       return
     }
-    if(inputFieldValue?.length < 2){
+    if (inputFieldValue?.length < 1) {
       return
     }
     const request_body = {
       [type]: inputFieldValue,
-      [`${type}_visible`]: isVisible
+      [`${type}_visible`]: isVisible,
     }
-    
+
     mutateUpdateUserProfile(request_body)
-    
   }
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
@@ -62,12 +81,12 @@ export const EditProfileInputType: React.FC<Props> = ({ onBackPress, type, defau
     <EditProfileContainer
       leftIconAction={() => {
         setVisible(true)
-        if(inputFieldValue?.length  < 1 && initialValue){
+        if (inputFieldValue?.length < 1 && initialValue) {
           const request_body = {
             [type]: initialValue,
-            [`${type}_visible`]: initialVisibility
+            [`${type}_visible`]: initialVisibility,
           }
-          
+
           mutateUpdateUserProfile(request_body)
         }
         onBackPress && onBackPress()
