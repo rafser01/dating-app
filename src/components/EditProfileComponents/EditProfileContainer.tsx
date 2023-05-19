@@ -31,5 +31,5 @@ export const EditProfileContainer: React.FC<Props> = ({
 
 const styles = StyleSheet.create({
   container: { flexDirection: 'column', flex: 1, marginHorizontal: 20 },
-  divider: {marginHorizontal: -20}
+  divider: { marginHorizontal: -20 },
 })

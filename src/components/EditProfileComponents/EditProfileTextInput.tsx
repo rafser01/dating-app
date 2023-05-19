@@ -24,11 +24,13 @@ export const EditProfileTextInput: React.FC<Props> = ({
       <TextInput
         value={inputValue}
         onChangeText={setInputValue}
-        // eslint-disable-next-line 
-        style={[styles.input, {fontStyle: !inputValue?.length ? 'italic' : 'normal'}]}
+        style={[
+          styles.input,
+          // eslint-disable-next-line
+          { fontStyle: !inputValue?.length ? 'italic' : 'normal' },
+        ]}
         placeholder={placeHolder}
         placeholderTextColor="#999999"
-
       />
     </Box>
   )

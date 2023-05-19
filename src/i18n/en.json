@@ -31,8 +31,9 @@
     "done": "Done",
     "select": "Select",
     "none": "None",
-    "noneOfTheAbove":"None of the above",
-    "hiddenOnProfile":"Hidden on profile"
+    "noneOfTheAbove": "None of the above",
+    "hiddenOnProfile": "Hidden on profile",
+    "alwaysVisibleOnProfile": "Always visible on profile"
   },
   "landing": {
     "signupAgree": "By signing up, you agree to our ",
@@ -137,11 +138,11 @@
     "new": "NEW",
     "church_teaching_christ_in_eucharist": "Christ is truly present in the Eucharist",
     "church_teaching_gods_one_church": "The Catholic Church is God’s one Church",
-    "church_teaching_help_the_poor":"We must help the poor",
-    "church_teaching_sex_before_marriage_wrong":"Sex before marriage is wrong",
-    "church_teaching_contraception_wrong":"Contraception & abortion are wrong",
-    "church_teaching_workers_rights_respected":"The rights of workers must be respected",
-    "highSchool":"High School",
+    "church_teaching_help_the_poor": "We must help the poor",
+    "church_teaching_sex_before_marriage_wrong": "Sex before marriage is wrong",
+    "church_teaching_contraception_wrong": "Contraception & abortion are wrong",
+    "church_teaching_workers_rights_respected": "The rights of workers must be respected",
+    "highSchool": "High School",
     "undergrad": "Undergrad",
     "postgrad": "Postgrad",
     "preferNotToSay": "Prefer not to say"
@@ -169,14 +170,15 @@
     "weekly": "Weekly",
     "mostWeeks": "Most Weeks",
     "majorHolidays": "Major Holidays",
-    "iamNotPracticing": "I'm not practicing",
-    "iamNotCatholic": "I'm not catholic",
-    "MARRIAGE_SOONISH":"Marriage, ideally soonish",
-    "MARRIAGE_NOT_IN_A_RUSH":"Marriage, but I’m not in a rush",
+    "iamNotPracticing": "I’m not practicing",
+    "iamNotCatholic": "I’m not Catholic",
+    "MARRIAGE_SOONISH": "Marriage, ideally soonish",
+    "MARRIAGE_NOT_IN_A_RUSH": "Marriage, but I’m not in a rush",
     "LONG_TERM_RELATIONSHIP": "Long-term, committed relationship",
-    "CASUAL_DATES":"Casual dates for fun",
+    "CASUAL_DATES": "Casual dates for fun",
     "FIGURING_IT_OUT": "Figuring out my dating goals",
-    "PREFER_NOT_TO_SAY":"Prefer not to say"
+    "PREFER_NOT_TO_SAY": "Prefer not to say",
+    "everyNowAndThen": "Every now and then"
   },
   "signupLocation": {
     "youWillNeedToEnableLocation": "You'll need to enable your location in order to use Gather",
