@@ -58,6 +58,11 @@ import { getUserQuotes } from '../../fetchers/user_quotes'
 import { LikedComponent } from './components/Liked.component'
 import { translate } from '../../i18n'
 import { setMessages, updateConversations } from '../../store/matches'
+import {
+  domesticPhoneNumberContained,
+  foreignPhoneNumberContained,
+} from '../../utils/helper'
+import { ampli } from '../../ampli'
 
 type Props = {
   authUser: TUser
@@ -280,6 +285,18 @@ const MessageList = ({ authUser, conversation }: Props) => {
       Alert.alert(
         "Not currently connected to internet. We'll try our best to deliver your message."
       )
+    }
+
+    const domesticPhoneNumber = domesticPhoneNumberContained(message)
+    const foreignPhoneNumber = foreignPhoneNumberContained(message)
+    if (domesticPhoneNumber) {
+      ampli.sendDomesticPhoneNumber({
+        phone: domesticPhoneNumber,
+      })
+    } else if (foreignPhoneNumber) {
+      ampli.sendForeignPhoneNumber({
+        phone: foreignPhoneNumber,
+      })
     }
 
     const messageResponse = await sendMessageByChannel(
