@@ -44,6 +44,9 @@ import { RestyleText } from '../../../components/ReStyleText'
 import { AboutMeEntityProps } from '../Settings.props'
 import Modal from 'react-native-modal'
 import { EditProfileInputType } from './EditProfileInputType/EditProfileInputType'
+import { extractChurchTeachings, getDatingIntention } from '../../../utils/SettingsUtils'
+import { ABOUT_ME_ENTITIES, EDUCATION_LEVELS } from '../../../constants/SettingsConstant'
+import { EditProfileSelectionType } from './EditProfileSelectionType/EditProfileSelectionType'
 
 const Content = styled.View`
   padding: 0px 20px;
@@ -53,19 +56,6 @@ const Content = styled.View`
 const StyledText = styled(Text)`
   margin-top: 15px;
 `
-const ABOUT_ME_ENTITIES = [
-  'work',
-  'jobTitle',
-  'school',
-  'educationLevel',
-  'massAttendance',
-  'churchTeachings',
-  'datingIntentions',
-  'name',
-  'age',
-  'height',
-  'location',
-] as const
 
 const SettingsEditProfile = () => {
   const queryClient = useQueryClient()
@@ -210,6 +200,23 @@ const SettingsEditProfile = () => {
             type="job_title"
           />
         )
+      case 'school':
+        return (
+          <EditProfileInputType
+            title={translate('settings.school')}
+            placeholder={translate('settings.schoolPlaceholder')}
+            defaultValue={user?.school}
+            defaultVisibility={user?.school ? true : false}
+            onBackPress={() => setModalVisible(false)}
+            type="school"
+          />
+        )
+      case 'educationLevel':
+        return (
+          <EditProfileSelectionType data={EDUCATION_LEVELS} onBackPress={() => setModalVisible(false)} selectedValue={user?.education_level || ''} 
+          selectionType='radio' title={translate('settings.educationLevel')} isAlwaysHidden={true} />
+        )
+      
     }
     return <Box />
   }
@@ -315,7 +322,10 @@ const SettingsEditProfile = () => {
           />
           <AboutMeEntity
             title={translate('settings.school')}
-            onPress={() => alert('pressed')}
+            onPress={() => {
+              setTypeOfModal('school')
+              setModalVisible(true)
+            }}
             placeHolder={translate('common.none')}
             value={user?.school || undefined}
             visibility={
@@ -328,7 +338,10 @@ const SettingsEditProfile = () => {
           />
           <AboutMeEntity
             title={translate('settings.educationLevel')}
-            onPress={() => alert('pressed')}
+            onPress={() => {
+              setTypeOfModal('educationLevel')
+              setModalVisible(true)
+            }}
             placeHolder={translate('common.none')}
             value={user?.education_level || undefined}
             visibility={'Always Hidden'}
@@ -339,20 +352,14 @@ const SettingsEditProfile = () => {
             onPress={() => alert('pressed')}
             placeHolder={translate('common.none')}
             value={user?.go_to_mass || undefined}
-            visibility={
-              user?.go_to_mass == null
-                ? 'Hidden'
-                : user?.go_to_mass_visible
-                ? 'Visible'
-                : 'Hidden'
-            }
+            visibility={user?.go_to_mass_visible ? 'Visible' : 'Hidden'}
             hasNEWBubble={isLessThan1MonthCompareToJune > 0}
           />
           <AboutMeEntity
             title={translate('settings.churchTeachings')}
             onPress={() => alert('pressed')}
             placeHolder={translate('common.none')}
-            value={undefined}
+            value={extractChurchTeachings(user)?.label || undefined}
             visibility={user?.church_teaching_visible ? 'Visible' : 'Hidden'}
             hasNEWBubble={isLessThan1MonthCompareToJune > 0}
           />
@@ -360,13 +367,9 @@ const SettingsEditProfile = () => {
             title={translate('settings.datingIntensions')}
             onPress={() => alert('pressed')}
             placeHolder={translate('common.none')}
-            value={undefined}
+            value={user?.dating_intentions ? getDatingIntention(user?.dating_intentions) : undefined}
             visibility={
-              user?.dating_intentions == null
-                ? 'Hidden'
-                : user?.dating_intentions_visible
-                ? 'Visible'
-                : 'Hidden'
+              user?.dating_intentions  ? 'Visible' :'Hidden'
             }
             hasNEWBubble={isLessThan1MonthCompareToJune > 0}
           />
@@ -379,30 +382,30 @@ const SettingsEditProfile = () => {
             title={translate('settings.name')}
             onPress={() => alert('pressed')}
             placeHolder={translate('common.none')}
-            value={undefined}
+            value={user?.first_name}
             visibility={undefined}
           />
           <AboutMeEntity
             title={translate('settings.age')}
             onPress={() => alert('pressed')}
             placeHolder={translate('common.none')}
-            value={undefined}
-            visibility={undefined}
+            value={user?.age}
+            visibility={'Always Visible'}
           />
           <AboutMeEntity
             title={translate('settings.height')}
             onPress={() => alert('pressed')}
             placeHolder={translate('common.none')}
-            value={undefined}
-            visibility={undefined}
+            value={user?.height ? user?.height : undefined}
+            visibility={'Always Visible'}
             hasNEWBubble={isLessThan1MonthCompareToJune > 0}
           />
           <AboutMeEntity
             title={translate('settings.location')}
             onPress={() => alert('pressed')}
             placeHolder={translate('common.none')}
-            value={undefined}
-            visibility={undefined}
+            value={user?.location}
+            visibility={'Always Visible'}
           />
         </Content>
       </ScrollView>

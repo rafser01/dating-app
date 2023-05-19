@@ -1,3 +1,4 @@
+import { DATING_INTENTIONS } from '../constants/SettingsConstant'
 import { TUserImage } from './user_images.types'
 import { TUserQuote } from './user_quotes.types'
 
@@ -117,7 +118,7 @@ export type TUser = {
   church_teaching_sex_before_marriage_wrong?: boolean
   church_teaching_help_the_poor?: boolean
   church_teaching_workers_rights_respected?: boolean
-  dating_intentions?: string
+  dating_intentions?: typeof DATING_INTENTIONS[number]
   dating_intentions_visible?: boolean
 }
 

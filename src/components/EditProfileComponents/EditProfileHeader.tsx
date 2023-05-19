@@ -24,7 +24,7 @@ export const EditProfileHeader: React.FC<Props> = ({
       flexDirection="row"
       justifyContent="space-between"
       flex={1}>
-      <Box width={'33.33%'}>
+      <Box width={'20%'}>
         {leftIconName ? (
           <TouchableOpacity onPress={() => leftIconAction && leftIconAction()}>
             <Entypo name={leftIconName} size={30} />
@@ -33,13 +33,13 @@ export const EditProfileHeader: React.FC<Props> = ({
         {LeftIconComponent && LeftIconComponent}
       </Box>
 
-      <Box width={'33.33%'} alignItems="center">
+      <Box width={'60%'} alignItems="center">
         <RestyleText fontSize={18} fontFamily="Poppins-Medium" fontWeight="400">
           {title}
         </RestyleText>
       </Box>
 
-      <Box width={'33.33%'} />
+      <Box width={'20%'} />
     </Box>
   )
 }

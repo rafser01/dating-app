@@ -18,20 +18,22 @@ export const EditProfileTextInput: React.FC<Props> = ({
     <Box
       borderBottomWidth={1}
       borderBottomColor="black"
-      marginTop="xl"
       marginHorizontal="medium"
       height={40}
       justifyContent="center">
       <TextInput
         value={inputValue}
         onChangeText={setInputValue}
-        style={styles.input}
+        // eslint-disable-next-line 
+        style={[styles.input, {fontStyle: !inputValue?.length ? 'italic' : 'normal'}]}
         placeholder={placeHolder}
+        placeholderTextColor="#999999"
+
       />
     </Box>
   )
 }
 
 const styles = StyleSheet.create({
-  input: { fontSize: 18, fontStyle: 'italic' },
+  input: { fontSize: 20, fontFamily: 'Poppins-Medium', fontWeight: '500' },
 })

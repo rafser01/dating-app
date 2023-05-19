@@ -2,6 +2,7 @@ import React from 'react'
 import { SafeAreaView, StyleSheet } from 'react-native'
 import { Box } from '../Box'
 import { EditProfileHeader } from './EditProfileHeader'
+import Divider from '../Divider/Divider'
 
 type Props = {
   leftIconAction: () => void
@@ -15,12 +16,13 @@ export const EditProfileContainer: React.FC<Props> = ({
 }) => {
   return (
     <SafeAreaView style={styles.container}>
-      <Box height={50}>
+      <Box height={50} marginBottom={'xxxl'}>
         <EditProfileHeader
           leftIconAction={leftIconAction}
           leftIconName="chevron-left"
           title={title}
         />
+        <Divider style={styles.divider} />
       </Box>
       {children}
     </SafeAreaView>
@@ -29,4 +31,5 @@ export const EditProfileContainer: React.FC<Props> = ({
 
 const styles = StyleSheet.create({
   container: { flexDirection: 'column', flex: 1, marginHorizontal: 20 },
+  divider: {marginHorizontal: -20}
 })

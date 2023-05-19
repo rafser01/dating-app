@@ -19,6 +19,8 @@ type Props = {
   title: string
   placeholder: string
 }
+
+const REQUIRED_FIELDS = ['name',]
 export const EditProfileInputType: React.FC<Props> = ({
   onBackPress,
   type,
@@ -55,12 +57,12 @@ export const EditProfileInputType: React.FC<Props> = ({
   }, [])
 
   const update = () => {
-    if (type == 'occupation' && inputFieldValue?.length < 2) {
-      return
-    }
-    if (inputFieldValue?.length < 1) {
-      return
-    }
+    // if (type == 'occupation' && inputFieldValue?.length < 2) {
+    //   return
+    // }
+    // if (inputFieldValue?.length < 1) {
+    //   return
+    // }
     const request_body = {
       [type]: inputFieldValue,
       [`${type}_visible`]: isVisible,
@@ -81,14 +83,17 @@ export const EditProfileInputType: React.FC<Props> = ({
     <EditProfileContainer
       leftIconAction={() => {
         setVisible(true)
-        if (inputFieldValue?.length < 1 && initialValue) {
-          const request_body = {
-            [type]: initialValue,
-            [`${type}_visible`]: initialVisibility,
+        if(REQUIRED_FIELDS.includes(type)){
+          if (inputFieldValue?.length < 3 && initialValue) {
+            const request_body = {
+              [type]: initialValue,
+              [`${type}_visible`]: initialVisibility,
+            }
+  
+            mutateUpdateUserProfile(request_body)
           }
-
-          mutateUpdateUserProfile(request_body)
         }
+        
         onBackPress && onBackPress()
       }}
       title={title}>
