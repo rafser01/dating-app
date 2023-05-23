@@ -57,6 +57,9 @@ import {
   MASS_ATTENDANCE_LIST,
 } from '../../../constants/SettingsConstant'
 import { EditProfileSelectionType } from './EditProfileSelectionType/EditProfileSelectionType'
+import { SCREEN_WIDTH } from '../../../constants'
+import { EditProfileAge } from './EditProfileAge'
+import { EditLocation } from './EditLocation'
 
 const Content = styled.View`
   padding: 0px 20px;
@@ -134,8 +137,8 @@ const SettingsEditProfile = () => {
           justifyContent="space-between"
           paddingVertical="small"
           flexDirection="row">
-          <Box flexDirection="column">
-            <Box flexDirection="row" flex={1}>
+          <Box flexDirection="column" width={SCREEN_WIDTH * .6}>
+            <Box flexDirection="row" >
               <RestyleText
                 fontFamily="Poppins-Regular"
                 fontSize={15}
@@ -294,6 +297,12 @@ const SettingsEditProfile = () => {
             isAlwaysVisible={true}
           />
         )
+      case 'age':
+        return (
+          <EditProfileAge onBackPress={() => setModalVisible(false)} />
+        )
+      case 'location':
+        return <EditLocation onBackPress={() => setModalVisible(false)} />
     }
     return <Box />
   }
@@ -479,7 +488,10 @@ const SettingsEditProfile = () => {
           />
           <AboutMeEntity
             title={translate('settings.age')}
-            onPress={() => alert('pressed')}
+            onPress={() => {
+              setTypeOfModal('age')
+              setModalVisible(true)
+            }}
             placeHolder={translate('common.none')}
             value={user?.age}
             visibility={'Always Visible'}
@@ -494,7 +506,10 @@ const SettingsEditProfile = () => {
           />
           <AboutMeEntity
             title={translate('settings.location')}
-            onPress={() => alert('pressed')}
+            onPress={() => {
+              setTypeOfModal('location')
+              setModalVisible(true)
+            }}
             placeHolder={translate('common.none')}
             value={user?.location}
             visibility={'Always Visible'}

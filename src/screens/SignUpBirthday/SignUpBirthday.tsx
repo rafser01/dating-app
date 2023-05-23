@@ -25,6 +25,7 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
+import { AgeComponent } from '../../components/Age/age'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false)
@@ -100,51 +101,9 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
         disabled={age < 18}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}>
-        {Platform.OS === 'ios' && (
-          <>
-            <DateTimePicker
-              testID="dateTimePicker"
-              value={birthdate}
-              display="spinner"
-              onChange={handleBirthdayChange}
-              maximumDate={new Date()}
-            />
-            <View>
-              <SignUpBirthdayAgeContainer />
-              <SignUpBirthdayAgeText>Age {age}</SignUpBirthdayAgeText>
-              <SignUpBirthdayCantChangeText>
-                {translate('signupBirthday.thisCantBeChangedLater')}
-              </SignUpBirthdayCantChangeText>
-            </View>
-          </>
-        )}
-        {Platform.OS === 'android' && showDatePicker && (
-          <>
-            <DateTimePicker
-              testID="dateTimePicker"
-              value={birthdate}
-              display="spinner"
-              onChange={handleBirthdayChange}
-              maximumDate={new Date()}
-            />
-          </>
-        )}
-        {Platform.OS === 'android' && (!showDatePicker || !valid) && (
-          <View>
-            {/* <Text>Birth: {birthdate.toDateString()}</Text> */}
-            <SignUpBirthdayButton onPress={() => setShowDatePicker(true)}>
-              {age > 0 ? 'Update' : 'Set'} birthday date
-            </SignUpBirthdayButton>
-
-            <View>
-              <SignUpBirthdayAgeContainer />
-              <SignUpBirthdayAgeText>Age {age}</SignUpBirthdayAgeText>
-              <SignUpBirthdayCantChangeText>
-                {translate('signupBirthday.thisCantBeChangedLater')}
-              </SignUpBirthdayCantChangeText>
-            </View>
-          </View>
-        )}
+        <AgeComponent age={age}  birthdate={birthdate} handleBirthdayChange={handleBirthdayChange} setShowDatePicker={setShowDatePicker}  showDatePicker={showDatePicker}
+        valid={valid} 
+        />
       </SignUpTemplate>
 
       <ProgressBar progress={progress} />

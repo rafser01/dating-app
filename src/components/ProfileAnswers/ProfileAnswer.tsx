@@ -76,14 +76,14 @@ const ProfileAnswer = ({
                 </Pressable>
               </View>
             ) : (
-              <ProfileAnswersButtonContainer>
+              <View style={profileAnswerStyle.crossIconContainer}>
                 <ProfileAnswersButton
                   icon="plus-thick"
                   color={theme.colors.white}
                   size={16}
                   onPress={showActionSheet}
                 />
-              </ProfileAnswersButtonContainer>
+              </View>
             )}
           </ProfileAnswersRowButtonRound>
         </ProfileAnswersRow>

@@ -5,8 +5,9 @@ import { TextInput, StyleSheet } from 'react-native'
 
 type Props = {
   inputValue: string
-  setInputValue: Dispatch<SetStateAction<string>>
-  placeHolder: string
+  setInputValue?: Dispatch<SetStateAction<string>>
+  placeHolder?: string
+  isText?: boolean
 }
 
 export const EditProfileTextInput: React.FC<Props> = ({

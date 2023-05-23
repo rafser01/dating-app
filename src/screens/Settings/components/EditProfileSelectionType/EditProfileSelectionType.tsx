@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react'
+import EyeOffIcon from '../../../../assets/icons/eye-off.png'
 import Ionicons from 'react-native-vector-icons/Ionicons'
 import { EditProfileContainer } from '../../../../components/EditProfileComponents/EditProfileContainer'
+import TickFilledIcon from '../../../../assets/icons/tick-mark-filled.png'
 import { IconButton } from 'react-native-paper'
 import { Box } from '../../../../components/Box'
 import { RestyleText } from '../../../../components/ReStyleText'
 import { palette } from '../../../../theme'
 import { Divider } from '../../../../components'
 import { translate } from '../../../../i18n'
-import { StyleSheet, TouchableOpacity } from 'react-native'
+import { Image, StyleSheet, TouchableOpacity } from 'react-native'
 import { EditProfileCheckboxVisibility } from '../../../../components/EditProfileComponents/EditProfileCheckboxVisibility'
 import { useMutation } from 'react-query'
 import { updateUserProfile } from '../../../../fetchers/users'
@@ -100,13 +102,7 @@ export const EditProfileSelectionType: React.FC<Props> = ({
     if (selectionType == 'checkbox') {
       if (isSelected) {
         return (
-          <IconButton
-            style={styles.icon}
-            icon={'checkbox-marked'}
-            color={palette.primary}
-            size={24}
-            // onPress={onPress}
-          />
+          <Image style={styles.icon} source={TickFilledIcon} />
         )
       } else {
         return (
@@ -135,13 +131,14 @@ export const EditProfileSelectionType: React.FC<Props> = ({
               marginVertical={'small'}
               flexDirection="row"
               alignItems="center"
-              justifyContent="space-between">
-              <Box>
+              justifyContent="space-between"
+              >
+              <Box flex={.9}>
                 <RestyleText fontFamily="Poppins-Regular" fontSize={15}>
                   {item}
                 </RestyleText>
               </Box>
-              <Box justifyContent="flex-end">
+              <Box flex={.1} justifyContent="flex-end">
                 <CheckboxIcon
                   onPress={() => setSelectedItem(index)}
                   isSelected={index == selectedItem}
@@ -157,7 +154,7 @@ export const EditProfileSelectionType: React.FC<Props> = ({
         <Box marginHorizontal={'xl'} marginTop={'xxl'}>
           <Divider />
           <Box flexDirection="row" alignItems="center" marginTop={'xl'}>
-            <Ionicons name="md-eye-off-outline" size={20} />
+            <Image style={styles.eyeOffIcon} source={EyeOffIcon} />
             <RestyleText
               marginLeft={'small'}
               fontFamily="Poppins-Regular"
@@ -179,7 +176,7 @@ export const EditProfileSelectionType: React.FC<Props> = ({
 }
 
 const styles = StyleSheet.create({
-  icon: { marginRight: -10 },
+  icon: {width: 20, height: 20, marginVertical: 14},
   squareUnSelect: {
     width: 20,
     height: 20,
@@ -205,4 +202,5 @@ const styles = StyleSheet.create({
     borderColor: palette.primary,
     borderWidth: 7,
   },
+  eyeOffIcon: {width: 30, height: 30}
 })

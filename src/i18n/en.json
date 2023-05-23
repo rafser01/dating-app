@@ -145,7 +145,8 @@
     "highSchool": "High School",
     "undergrad": "Undergrad",
     "postgrad": "Postgrad",
-    "preferNotToSay": "Prefer not to say"
+    "preferNotToSay": "Prefer not to say",
+    "updateMyLocation": "Update my location"
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",

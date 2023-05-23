@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-
+import EyeIcon from '../../../../assets/icons/eye.png'
 import Ionicons from 'react-native-vector-icons/Ionicons'
 import { Box } from '../../../../components/Box'
 import { EditProfileCheckboxVisibility } from '../../../../components/EditProfileComponents/EditProfileCheckboxVisibility'
@@ -15,6 +15,8 @@ import { useMutation } from 'react-query'
 import { Divider } from '../../../../components'
 import { RestyleText } from '../../../../components/ReStyleText'
 import { translate } from '../../../../i18n'
+import { Image, StyleSheet } from 'react-native'
+import { AlwaysVisibleLabel } from '../../../../components/EditProfileComponents/AlwaysVisibleLabel'
 
 type Props = {
   onBackPress: () => void
@@ -90,7 +92,6 @@ export const EditProfileInputType: React.FC<Props> = ({
               [type]: initialValue,
               [`${type}_visible`]: initialVisibility,
             }
-
             mutateUpdateUserProfile(request_body)
           }
         }
@@ -105,18 +106,7 @@ export const EditProfileInputType: React.FC<Props> = ({
       />
 
       {isAlwaysVisible ? (
-        <Box marginHorizontal={'small'} marginTop={'xxxl'}>
-          <Divider />
-          <Box flexDirection="row" alignItems="center" marginTop={'xl'}>
-            <Ionicons name="eye-outline" size={20} />
-            <RestyleText
-              marginLeft={'small'}
-              fontFamily="Poppins-Regular"
-              fontSize={15}>
-              {translate('common.alwaysVisibleOnProfile')}
-            </RestyleText>
-          </Box>
-        </Box>
+        <AlwaysVisibleLabel />
       ) : (
         <Box marginTop="96">
           <Divider />
@@ -129,3 +119,4 @@ export const EditProfileInputType: React.FC<Props> = ({
     </EditProfileContainer>
   )
 }
+
