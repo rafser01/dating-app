@@ -150,7 +150,8 @@
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",
-    "thisCantBeChangedLater": "This can't be changed later"
+    "thisCantBeChangedLater": "This can't be changed later",
+    "ageCanOnlyBeChangedOnce": "Age can only be changed once"
   },
   "signupEmail": {
     "whatisYourEmail": "What's your email?",

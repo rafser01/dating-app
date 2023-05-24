@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import EyeOffIcon from '../../../../assets/icons/eye-off.png'
-import Ionicons from 'react-native-vector-icons/Ionicons'
+
 import { EditProfileContainer } from '../../../../components/EditProfileComponents/EditProfileContainer'
 import TickFilledIcon from '../../../../assets/icons/tick-mark-filled.png'
-import { IconButton } from 'react-native-paper'
+
 import { Box } from '../../../../components/Box'
 import { RestyleText } from '../../../../components/ReStyleText'
 import { palette } from '../../../../theme'
@@ -101,9 +101,7 @@ export const EditProfileSelectionType: React.FC<Props> = ({
   }) => {
     if (selectionType == 'checkbox') {
       if (isSelected) {
-        return (
-          <Image style={styles.icon} source={TickFilledIcon} />
-        )
+        return <Image style={styles.icon} source={TickFilledIcon} />
       } else {
         return (
           <TouchableOpacity onPress={onPress} style={styles.squareUnSelect} />
@@ -131,14 +129,13 @@ export const EditProfileSelectionType: React.FC<Props> = ({
               marginVertical={'small'}
               flexDirection="row"
               alignItems="center"
-              justifyContent="space-between"
-              >
-              <Box flex={.9}>
+              justifyContent="space-between">
+              <Box flex={0.9}>
                 <RestyleText fontFamily="Poppins-Regular" fontSize={15}>
                   {item}
                 </RestyleText>
               </Box>
-              <Box flex={.1} justifyContent="flex-end">
+              <Box flex={0.1} justifyContent="flex-end">
                 <CheckboxIcon
                   onPress={() => setSelectedItem(index)}
                   isSelected={index == selectedItem}
@@ -176,7 +173,7 @@ export const EditProfileSelectionType: React.FC<Props> = ({
 }
 
 const styles = StyleSheet.create({
-  icon: {width: 20, height: 20, marginVertical: 14},
+  icon: { width: 20, height: 20, marginVertical: 14 },
   squareUnSelect: {
     width: 20,
     height: 20,
@@ -202,5 +199,5 @@ const styles = StyleSheet.create({
     borderColor: palette.primary,
     borderWidth: 7,
   },
-  eyeOffIcon: {width: 30, height: 30}
+  eyeOffIcon: { width: 30, height: 30 },
 })

@@ -137,8 +137,8 @@ const SettingsEditProfile = () => {
           justifyContent="space-between"
           paddingVertical="small"
           flexDirection="row">
-          <Box flexDirection="column" width={SCREEN_WIDTH * .6}>
-            <Box flexDirection="row" >
+          <Box flexDirection="column" width={SCREEN_WIDTH * 0.6}>
+            <Box flexDirection="row">
               <RestyleText
                 fontFamily="Poppins-Regular"
                 fontSize={15}
@@ -299,7 +299,10 @@ const SettingsEditProfile = () => {
         )
       case 'age':
         return (
-          <EditProfileAge onBackPress={() => setModalVisible(false)} />
+          <EditProfileAge
+            userAge={user?.age || 18}
+            onBackPress={() => setModalVisible(false)}
+          />
         )
       case 'location':
         return <EditLocation onBackPress={() => setModalVisible(false)} />

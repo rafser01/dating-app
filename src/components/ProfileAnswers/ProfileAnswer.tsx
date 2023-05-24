@@ -5,7 +5,6 @@ import {
   ProfileAnswersRow,
   ProfileAnswersRowButtonRound,
   ProfileAnswersButton,
-  ProfileAnswersButtonContainer,
 } from './ProfileAnswers.styled'
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
 import { theme } from '../../theme'

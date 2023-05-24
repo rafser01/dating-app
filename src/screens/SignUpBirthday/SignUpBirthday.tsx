@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { Platform, View } from 'react-native'
+
 import { useMutation } from 'react-query'
 
 import { updateUserProfile } from '../../fetchers/users'
@@ -8,15 +8,9 @@ import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpBirthdayProps } from './SignUpBirthday.props'
-import DateTimePicker from '@react-native-community/datetimepicker'
+
 import getAge from '../../utils/get-age'
 
-import {
-  SignUpBirthdayButton,
-  SignUpBirthdayAgeContainer,
-  SignUpBirthdayAgeText,
-  SignUpBirthdayCantChangeText,
-} from './SignUpBirthday.styled'
 import ProgressBar from '../../components/ProgressBar'
 
 import { subtractYears } from '../../utils/helper'
@@ -101,8 +95,14 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
         disabled={age < 18}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}>
-        <AgeComponent age={age}  birthdate={birthdate} handleBirthdayChange={handleBirthdayChange} setShowDatePicker={setShowDatePicker}  showDatePicker={showDatePicker}
-        valid={valid} 
+        <AgeComponent
+          age={age}
+          birthdate={birthdate}
+          handleBirthdayChange={handleBirthdayChange}
+          setShowDatePicker={setShowDatePicker}
+          showDatePicker={showDatePicker}
+          valid={valid}
+          source="signup"
         />
       </SignUpTemplate>
 

@@ -1,6 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import EyeIcon from '../../../../assets/icons/eye.png'
-import Ionicons from 'react-native-vector-icons/Ionicons'
 import { Box } from '../../../../components/Box'
 import { EditProfileCheckboxVisibility } from '../../../../components/EditProfileComponents/EditProfileCheckboxVisibility'
 
@@ -13,9 +11,6 @@ import { AppDispatch, getUserThunk } from '../../../../store'
 import { useDebounce } from 'use-debounce'
 import { useMutation } from 'react-query'
 import { Divider } from '../../../../components'
-import { RestyleText } from '../../../../components/ReStyleText'
-import { translate } from '../../../../i18n'
-import { Image, StyleSheet } from 'react-native'
 import { AlwaysVisibleLabel } from '../../../../components/EditProfileComponents/AlwaysVisibleLabel'
 
 type Props = {
@@ -119,4 +114,3 @@ export const EditProfileInputType: React.FC<Props> = ({
     </EditProfileContainer>
   )
 }
-

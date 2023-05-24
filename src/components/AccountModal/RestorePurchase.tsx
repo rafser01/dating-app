@@ -41,7 +41,7 @@ export const RestorePurchase: React.FC = () => {
         timeOutId = setInterval(async () => {
           const user = await getMe()
           if (user?.subscription) {
-            dispatch(getUserThunk)
+            dispatch(getUserThunk())
             dispatch(setUser(user))
             clearInterval(timeOutId)
             setLoading(false)

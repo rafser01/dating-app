@@ -46,7 +46,7 @@
     "@react-native-firebase/app": "^15.2.0",
     "@react-native-firebase/crashlytics": "^15.4.0",
     "@react-native-firebase/messaging": "^15.2.0",
-    "@react-native-picker/picker": "2.4.0",
+    "@react-native-picker/picker": "2.4.10",
     "@react-navigation/bottom-tabs": "^6.2.0",
     "@react-navigation/material-top-tabs": "^6.1.1",
     "@react-navigation/native": "^6.0.8",
