@@ -46,6 +46,7 @@ import Modal from 'react-native-modal'
 import { EditProfileInputType } from './EditProfileInputType/EditProfileInputType'
 import {
   extractChurchTeachings,
+  getChurchTeachingLabel,
   getDatingIntention,
 } from '../../../utils/SettingsUtils'
 import {
@@ -455,7 +456,7 @@ const SettingsEditProfile = () => {
               setModalVisible(true)
             }}
             placeHolder={translate('common.none')}
-            value={extractChurchTeachings(user)?.label || undefined}
+            value={getChurchTeachingLabel(user) || undefined}
             visibility={user?.church_teaching_visible ? 'Visible' : 'Hidden'}
             hasNEWBubble={isLessThan1MonthCompareToJune > 0}
           />

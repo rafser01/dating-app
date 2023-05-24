@@ -45,3 +45,26 @@ export const getDatingIntention = (
 ) => {
   return translate(`signupGoToMass.${intention}`) || translate(`common.none`)
 }
+
+export const getChurchTeachingLabel = (
+  user: TUser
+): 'None' | 'Some' | 'Most' | 'All' => {
+  if (user?.church_teaching_none) {
+    return 'None'
+  }
+
+  const keys: string[] = Object.keys(user).filter(
+    (element) =>
+      element.includes('church_teaching') &&
+      element != 'church_teaching_visible' &&
+      user[element] == true
+  )
+
+  if (keys.length == 5) {
+    return 'All'
+  } else if (keys.length > 3 && keys.length < 5) {
+    return 'Most'
+  } else {
+    return 'Some'
+  }
+}

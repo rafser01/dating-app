@@ -118,6 +118,7 @@ export type TUser = {
   church_teaching_sex_before_marriage_wrong?: boolean
   church_teaching_help_the_poor?: boolean
   church_teaching_workers_rights_respected?: boolean
+  church_teaching_none?: boolean
   dating_intentions?: typeof DATING_INTENTIONS[number]
   dating_intentions_visible?: boolean
 }
