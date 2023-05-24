@@ -30,6 +30,7 @@ type Props = {
   userAttribute: string
   userAttributeForVisibility?: string
   parse?: (value: string) => string
+  isMultipleSelection?: boolean
 }
 export const EditProfileSelectionType: React.FC<Props> = ({
   onBackPress,
@@ -42,8 +43,10 @@ export const EditProfileSelectionType: React.FC<Props> = ({
   userAttribute,
   userAttributeForVisibility,
   parse,
+  isMultipleSelection,
 }) => {
   const [selectedItem, setSelectedItem] = useState<number | null>(null)
+  const [selectedItems, setSelectedItems] = useState<string[]>([])
   const [isVisible, setVisible] = useState<boolean>(
     defaultVisibility === false ? false : true
   )
@@ -58,6 +61,20 @@ export const EditProfileSelectionType: React.FC<Props> = ({
       },
     }
   )
+  useEffect(() => {
+    const keys: string[] = Object.keys(user).filter((element) =>
+      element.includes('church_teaching')
+    )
+    const data = []
+    keys.forEach((item) => {
+      if (item != 'church_teaching_visible') {
+        if (user[item]) {
+          data.push(item)
+        }
+      }
+    })
+    setSelectedItems(data)
+  }, [isMultipleSelection])
 
   useEffect(() => {
     if (selectedValue) {
@@ -76,16 +93,28 @@ export const EditProfileSelectionType: React.FC<Props> = ({
       } else {
         const keys = extractChurchTeachingsKey(user, value)
         if (keys?.key) {
+          const previous_state = user[keys?.key]
+          if (selectedItems.indexOf('church_teaching_none') != -1) {
+            mutateUpdateUserProfile({
+              [keys.key]: !previous_state,
+              [userAttributeForVisibility
+                ? userAttributeForVisibility
+                : `${keys.key}_visible`]: isVisible,
+              [keys.unSelectedItems[0]]: false,
+              [keys.unSelectedItems[1]]: false,
+              [keys.unSelectedItems[2]]: false,
+              [keys.unSelectedItems[3]]: false,
+              [keys.unSelectedItems[4]]: false,
+              [keys.unSelectedItems[5]]: false,
+            })
+            return
+          }
           mutateUpdateUserProfile({
-            [keys.key]: true,
+            [keys.key]: !previous_state,
             [userAttributeForVisibility
               ? userAttributeForVisibility
               : `${keys.key}_visible`]: isVisible,
-            [keys.unSelectedItems[0]]: false,
-            [keys.unSelectedItems[1]]: false,
-            [keys.unSelectedItems[2]]: false,
-            [keys.unSelectedItems[3]]: false,
-            [keys.unSelectedItems[4]]: false,
+            church_teaching_none: false,
           })
         }
       }
@@ -101,7 +130,11 @@ export const EditProfileSelectionType: React.FC<Props> = ({
   }) => {
     if (selectionType == 'checkbox') {
       if (isSelected) {
-        return <Image style={styles.icon} source={TickFilledIcon} />
+        return (
+          <TouchableOpacity onPress={onPress}>
+            <Image style={styles.icon} source={TickFilledIcon} />
+          </TouchableOpacity>
+        )
       } else {
         return (
           <TouchableOpacity onPress={onPress} style={styles.squareUnSelect} />
@@ -116,6 +149,30 @@ export const EditProfileSelectionType: React.FC<Props> = ({
       )
     }
   }
+  const onPressMultiSelection = (index, item) => {
+    const none_of_the_above = 'church_teaching_none'
+    let data = [...selectedItems]
+
+    if (data.indexOf(item) != -1) {
+      data.splice(data.indexOf(item), 1)
+    } else {
+      data.push(item)
+    }
+
+    if (data.includes(none_of_the_above) && item == none_of_the_above) {
+      data = [none_of_the_above]
+    }
+
+    if (data.includes(none_of_the_above) && item != none_of_the_above) {
+      data.splice(selectedItems.indexOf(none_of_the_above), 1)
+    }
+
+    if (data.length == 0) {
+      data.push(none_of_the_above)
+    }
+    setSelectedItems(data)
+    setSelectedItem(index)
+  }
   return (
     <EditProfileContainer
       leftIconAction={() => {
@@ -124,7 +181,17 @@ export const EditProfileSelectionType: React.FC<Props> = ({
       title={title}>
       {data.map((item, index) => (
         <Box key={index} marginHorizontal={'xl'}>
-          <TouchableOpacity onPress={() => setSelectedItem(index)}>
+          <TouchableOpacity
+            onPress={() => {
+              if (isMultipleSelection) {
+                onPressMultiSelection(
+                  index,
+                  extractChurchTeachingsKey(user, item).key
+                )
+                return
+              }
+              setSelectedItem(index)
+            }}>
             <Box
               marginVertical={'small'}
               flexDirection="row"
@@ -137,8 +204,23 @@ export const EditProfileSelectionType: React.FC<Props> = ({
               </Box>
               <Box flex={0.1} justifyContent="flex-end">
                 <CheckboxIcon
-                  onPress={() => setSelectedItem(index)}
-                  isSelected={index == selectedItem}
+                  onPress={() => {
+                    if (isMultipleSelection) {
+                      onPressMultiSelection(
+                        index,
+                        extractChurchTeachingsKey(user, item).key
+                      )
+                    } else {
+                      setSelectedItem(index)
+                    }
+                  }}
+                  isSelected={
+                    isMultipleSelection
+                      ? selectedItems.indexOf(
+                          extractChurchTeachingsKey(user, item).key
+                        ) != -1
+                      : index == selectedItem
+                  }
                 />
               </Box>
             </Box>

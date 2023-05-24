@@ -45,7 +45,7 @@ export const CHURCH_TEACHINGS = [
   translate('settings.church_teaching_sex_before_marriage_wrong'),
   translate('settings.church_teaching_help_the_poor'),
   translate('settings.church_teaching_workers_rights_respected'),
-  translate('common.noneOfTheAbove'),
+  translate('settings.church_teaching_none'),
 ]
 
 export const CHURCH_TEACHINGS_ATTRIBUTES = [

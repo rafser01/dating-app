@@ -255,12 +255,12 @@ const SettingsEditProfile = () => {
             data={CHURCH_TEACHINGS}
             defaultVisibility={user?.church_teaching_visible}
             onBackPress={() => setModalVisible(false)}
-            selectedValue={extractChurchTeachings(user)?.label || ''}
             selectionType="checkbox"
             title={translate('settings.churchTeachings')}
             isAlwaysHidden={false}
             userAttributeForVisibility={'church_teaching_visible'}
             userAttribute={''}
+            isMultipleSelection={true}
           />
         )
       case 'datingIntentions':

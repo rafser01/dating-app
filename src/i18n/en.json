@@ -146,7 +146,8 @@
     "undergrad": "Undergrad",
     "postgrad": "Postgrad",
     "preferNotToSay": "Prefer not to say",
-    "updateMyLocation": "Update my location"
+    "updateMyLocation": "Update my location",
+    "church_teaching_none": "None of the above"
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",
