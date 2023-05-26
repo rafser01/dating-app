@@ -43,10 +43,10 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
     onSuccess: (response: TUser) => {
       dispatch(setUser(response))
-      ampli.identify(undefined, { notifications: isEnabled })
+      // ampli.identify(undefined, { notifications: isEnabled })
       ampli.pickNotificationPreference({ notifications: isEnabled })
 
-      navigation.navigate('SIGN_UP_NEW_WELCOME_SCREEN', {
+      navigation.navigate('SIGN_UP_ADDING_BASIC_INFO_SCREEN', {
         version: SignUpWelcomeVersion.ADDING_BASIC_INFO,
       })
     },
@@ -65,7 +65,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
       email_enabled_new_likes: enabled,
       email_enabled_new_matches: enabled,
       email_enabled_new_messages: enabled,
-      pending_signup_step: undefined,
+      pending_signup_step: 'SIGN_UP_ADDING_BASIC_INFO_SCREEN',
     })
   }
 

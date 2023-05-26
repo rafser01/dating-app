@@ -1,3 +1,4 @@
+import { DATING_INTENTIONS } from '../constants/SettingsConstant'
 import { TUserImage } from './user_images.types'
 import { TUserQuote } from './user_quotes.types'
 
@@ -100,6 +101,32 @@ export type TUser = {
   has_seen_rating_prompt_2_weeks?: boolean
   has_seen_rating_prompt_4_weeks?: boolean
   has_responded_rating_prompt?: boolean
+  occupation_visible?:
+    | boolean
+    | 'Visible'
+    | 'Always Hidden'
+    | 'Hidden'
+    | undefined
+  job_title?: string
+  job_title_visible?:
+    | boolean
+    | 'Visible'
+    | 'Always Hidden'
+    | 'Hidden'
+    | undefined
+  school?: string
+  school_visible?: boolean | 'Visible' | 'Always Hidden' | 'Hidden' | undefined
+  go_to_mass_visible?: boolean
+  church_teaching_visible?: boolean
+  church_teaching_gods_one_church?: boolean
+  church_teaching_christ_in_eucharist?: boolean
+  church_teaching_contraception_wrong?: boolean
+  church_teaching_sex_before_marriage_wrong?: boolean
+  church_teaching_help_the_poor?: boolean
+  church_teaching_workers_rights_respected?: boolean
+  church_teaching_none?: boolean
+  dating_intentions?: typeof DATING_INTENTIONS[number]
+  dating_intentions_visible?: boolean
 }
 
 export type RecommendedUser = TUser & {

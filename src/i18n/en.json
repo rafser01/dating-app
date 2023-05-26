@@ -28,7 +28,12 @@
     "feedback_placeholder": "Tap the number of stars you would give Gather on scale of 1-5!",
     "not_now": "Not Now",
     "feedback_input_placeholder": "Leave your feedback",
-    "done": "Done"
+    "done": "Done",
+    "select": "Select",
+    "none": "None",
+    "noneOfTheAbove": "None of the above",
+    "hiddenOnProfile": "Hidden on profile",
+    "alwaysVisibleOnProfile": "Always visible on profile"
   },
   "landing": {
     "signupAgree": "By signing up, you agree to our ",
@@ -105,7 +110,44 @@
     "noPackagesAvailable": "No packages available",
     "terms": "Terms.",
     "mostPopular": "MOST POPULAR",
-    "editProfile": "Edit Profile"
+    "editProfile": "Edit Profile",
+    "myDetails": "My Details",
+    "work": "Work",
+    "workPlaceholder": "Add workplace",
+    "workHeader": "Where do you work?",
+    "jobTitle": "Job Title",
+    "jobTitlePlaceholder": "Add job title",
+    "jobTitleHeader": "What's your job title?",
+    "school": "School",
+    "schoolPlaceholder": "Add School",
+    "schoolHeader": "Where did you go to school?",
+    "educationLevel": "Education Level",
+    "educationLevelPlaceholder": "Select Education Level",
+    "educationLevelHeader": "What's the highest level you attained?",
+    "massAttendance": "Mass Attendance",
+    "massAttendanceHeader": "How often do you go  to mass?",
+    "churchTeachings": "Church Teachings",
+    "churchTeachingsHeader": "Do you accept these Church teachings?",
+    "datingIntensions": "Dating Intentions",
+    "datingIntensionsHeader": "What are your dating intentions?",
+    "myBasics": "My Basics",
+    "name": "Name",
+    "age": "Age",
+    "height": "Height",
+    "visibleOnProfile": "Visible on profile",
+    "new": "NEW",
+    "church_teaching_christ_in_eucharist": "Christ is truly present in the Eucharist",
+    "church_teaching_gods_one_church": "The Catholic Church is God’s one Church",
+    "church_teaching_help_the_poor": "We must help the poor",
+    "church_teaching_sex_before_marriage_wrong": "Sex before marriage is wrong",
+    "church_teaching_contraception_wrong": "Contraception & abortion are wrong",
+    "church_teaching_workers_rights_respected": "The rights of workers must be respected",
+    "highSchool": "High School",
+    "undergrad": "Undergrad",
+    "postgrad": "Postgrad",
+    "preferNotToSay": "Prefer not to say",
+    "updateMyLocation": "Update my location",
+    "church_teaching_none": "None of the above"
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",
@@ -114,7 +156,8 @@
       "title": "Please confirm your info",
       "yearsOld": "%{age} years old",
       "bornOn": "Born %{dob}"
-    }
+    },
+    "ageCanOnlyBeChangedOnce": "Age can only be changed once"
   },
   "signupEmail": {
     "whatisYourEmail": "What's your email?",
@@ -135,15 +178,22 @@
     "weekly": "Weekly",
     "mostWeeks": "Most Weeks",
     "majorHolidays": "Major Holidays",
-    "iamNotPracticing": "I'm not practicing",
-    "iamNotCatholic": "I'm not catholic"
+    "iamNotPracticing": "I’m not practicing",
+    "iamNotCatholic": "I’m not Catholic",
+    "MARRIAGE_SOONISH": "Marriage, ideally soonish",
+    "MARRIAGE_NOT_IN_A_RUSH": "Marriage, but I’m not in a rush",
+    "LONG_TERM_RELATIONSHIP": "Long-term, committed relationship",
+    "CASUAL_DATES": "Casual dates for fun",
+    "FIGURING_IT_OUT": "Figuring out my dating goals",
+    "PREFER_NOT_TO_SAY": "Prefer not to say",
+    "everyNowAndThen": "Every now and then"
   },
   "signupWelcomeScreen": {
     "title_1": "Welcome to Gather.",
     "continue_1": "Continue",
     "title_2": "Adding basic info leads to better matches.",
     "continue_2": "Enter basic information",
-    "title_3": "Profiles with personality lead to better convos.",
+    "profilesWithPersonalityLeadToBetterConvos": "Profiles with personality lead to better convos.",
     "continue_3": "Create your profile"
   },
   "signupHowTallAreYou": {

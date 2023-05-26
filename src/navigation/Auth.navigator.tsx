@@ -24,6 +24,7 @@ import { useSelector } from 'react-redux'
 import { useNavigation } from '@react-navigation/native'
 import { SIGN_UP_SCREENS } from '../constants'
 import SignUpOptionsListScreen from '../screens/SignUpOptionsList/SignUpOptionsList'
+import { SignUpOptionsListVersion } from '../screens/SignUpOptionsList'
 
 export type AuthParamList = {
   LANDING_SCREEN: undefined
@@ -98,6 +99,9 @@ export function AuthNavigator() {
       <Stack.Screen
         name="SIGN_UP_NEW_WELCOME_SCREEN"
         component={SignUpWelcomeScreen}
+        initialParams={{
+          version: 0,
+        }}
       />
       <Stack.Screen name="SIGN_UP_NAME_SCREEN" component={SignUpNameScreen} />
       <Stack.Screen name="SIGN_UP_EMAIL_SCREEN" component={SignUpEmailScreen} />
@@ -112,6 +116,13 @@ export function AuthNavigator() {
       <Stack.Screen
         name="SIGN_UP_NOTIFICATION_SCREEN"
         component={SignUpNotificationScreen}
+      />
+      <Stack.Screen
+        name="SIGN_UP_ADDING_BASIC_INFO_SCREEN"
+        component={SignUpWelcomeScreen}
+        initialParams={{
+          version: 1,
+        }}
       />
       <Stack.Screen
         name="SIGN_UP_WAITLIST_SCREEN"
@@ -130,6 +141,13 @@ export function AuthNavigator() {
         component={SignUpGoToMassScreen}
       />
       <Stack.Screen
+        name="SIGN_UP_PROFILE_WITH_PERSONALITY_INFO_SCREEN"
+        component={SignUpWelcomeScreen}
+        initialParams={{
+          version: 2,
+        }}
+      />
+      <Stack.Screen
         name="SIGN_UP_PHOTOS_SCREEN"
         component={SignUpPhotosScreen}
       />
@@ -142,8 +160,32 @@ export function AuthNavigator() {
         component={SignUpSingleAnswerScreen}
       />
       <Stack.Screen
-        name="SIGN_UP_OPTIONS_LIST_SCREEN"
+        name="SIGN_UP_OPTIONS_LIST_SCREEN" // TODO: rename the route to SIGN_UP_OPTIONS_LIST_SCREEN_EDUCATION_LEVEL
         component={SignUpOptionsListScreen}
+        initialParams={{
+          source: SignUpOptionsListVersion.HIGHEST_EDUCATION_LEVEL,
+        }}
+      />
+      <Stack.Screen
+        name="SIGN_UP_OPTIONS_LIST_SCREEN_MASS"
+        component={SignUpOptionsListScreen}
+        initialParams={{
+          source: SignUpOptionsListVersion.MASS_ATTENDANCE,
+        }}
+      />
+      <Stack.Screen
+        name="SIGN_UP_OPTIONS_LIST_SCREEN_CHURCH_TEACHING"
+        component={SignUpOptionsListScreen}
+        initialParams={{
+          source: SignUpOptionsListVersion.CHURCH_TEACHINGS,
+        }}
+      />
+      <Stack.Screen
+        name="SIGN_UP_OPTIONS_LIST_SCREEN_DATING_INTENTION"
+        component={SignUpOptionsListScreen}
+        initialParams={{
+          source: SignUpOptionsListVersion.DATING_INTENTIONS,
+        }}
       />
 
       <Stack.Screen name="SIGN_UP_WELCOME_SCREEN" component={WelcomeScreen} />

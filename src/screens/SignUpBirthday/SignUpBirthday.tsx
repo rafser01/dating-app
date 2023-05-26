@@ -1,6 +1,15 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { Modal, Platform, Text, TouchableOpacity, View } from 'react-native'
+import {
+  Modal,
+  Platform,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+} from 'react-native'
+import { BlurView } from '@react-native-community/blur'
+import { BlurView as ExpoBlurView } from 'expo-blur'
+
 import { useMutation } from 'react-query'
 
 import { updateUserProfile } from '../../fetchers/users'
@@ -8,19 +17,13 @@ import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpBirthdayProps } from './SignUpBirthday.props'
-import DateTimePicker from '@react-native-community/datetimepicker'
+
 import getAge from '../../utils/get-age'
 import moment from 'moment'
 
 import {
-  SignUpBirthdayButton,
-  SignUpBirthdayAgeContainer,
-  SignUpBirthdayAgeText,
-  SignUpBirthdayCantChangeText,
   SignUpConfirmationBackground,
   SignUpConfirmationInnerBackground,
-  SignUpConfirmationTitle,
-  SignUpConfirmationContent,
   SignUpConfirmationButtons,
   SignUpConfirmationButtonContainer,
   SignUpConfirmationHorizontalDivider,
@@ -35,6 +38,9 @@ import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import { onboardingProgress } from '../../service/helper'
+import { AgeComponent } from '../../components/Age/age'
+
+import { RestyleText } from '../../components/ReStyleText'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false)
@@ -125,6 +131,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
       handleNext()
     }
   }, [confirmedInfo])
+  const DynamicBlurView = Platform.OS == 'ios' ? BlurView : ExpoBlurView
 
   return (
     <>
@@ -133,51 +140,15 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
         disabled={age < 18}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}>
-        {Platform.OS === 'ios' && (
-          <>
-            <DateTimePicker
-              testID="dateTimePicker"
-              value={birthdate}
-              display="spinner"
-              onChange={handleBirthdayChange}
-              maximumDate={new Date()}
-            />
-            <View>
-              <SignUpBirthdayAgeContainer />
-              <SignUpBirthdayAgeText>Age {age}</SignUpBirthdayAgeText>
-              <SignUpBirthdayCantChangeText>
-                {translate('signupBirthday.thisCantBeChangedLater')}
-              </SignUpBirthdayCantChangeText>
-            </View>
-          </>
-        )}
-        {Platform.OS === 'android' && showDatePicker && (
-          <>
-            <DateTimePicker
-              testID="dateTimePicker"
-              value={birthdate}
-              display="spinner"
-              onChange={handleBirthdayChange}
-              maximumDate={new Date()}
-            />
-          </>
-        )}
-        {Platform.OS === 'android' && (!showDatePicker || !valid) && (
-          <View>
-            {/* <Text>Birth: {birthdate.toDateString()}</Text> */}
-            <SignUpBirthdayButton onPress={() => setShowDatePicker(true)}>
-              {age > 0 ? 'Update' : 'Set'} birthday date
-            </SignUpBirthdayButton>
-
-            <View>
-              <SignUpBirthdayAgeContainer />
-              <SignUpBirthdayAgeText>Age {age}</SignUpBirthdayAgeText>
-              <SignUpBirthdayCantChangeText>
-                {translate('signupBirthday.thisCantBeChangedLater')}
-              </SignUpBirthdayCantChangeText>
-            </View>
-          </View>
-        )}
+        <AgeComponent
+          age={age}
+          birthdate={birthdate}
+          handleBirthdayChange={handleBirthdayChange}
+          setShowDatePicker={setShowDatePicker}
+          showDatePicker={showDatePicker}
+          valid={valid}
+          source="signup"
+        />
       </SignUpTemplate>
 
       <Modal
@@ -187,23 +158,36 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
         onRequestClose={() => {
           setConfirmInfoModalOpen(false)
         }}>
+        <DynamicBlurView
+          intensity={325}
+          reducedTransparencyFallbackColor={'white'}
+          blurType="light"
+          blurAmount={15}
+          style={StyleSheet.absoluteFill}
+        />
         <SignUpConfirmationBackground>
-          <SignUpConfirmationInnerBackground>
-            <SignUpConfirmationTitle>
+          <SignUpConfirmationInnerBackground style={styles.confirmDialog}>
+            <RestyleText fontFamily="times" fontSize={30} fontWeight="700">
               {translate('signupBirthday.confirmationModal.title')}
-            </SignUpConfirmationTitle>
+            </RestyleText>
 
-            <SignUpConfirmationContent>
+            <RestyleText
+              fontFamily="Poppins-Light"
+              fontSize={16}
+              fontWeight="500">
               {translate('signupBirthday.confirmationModal.yearsOld', {
                 age: age,
               })}
-            </SignUpConfirmationContent>
+            </RestyleText>
 
-            <SignUpConfirmationContent>
+            <RestyleText
+              fontFamily="Poppins-Light"
+              fontSize={16}
+              fontWeight="500">
               {translate('signupBirthday.confirmationModal.bornOn', {
                 dob: moment(birthdate).format('MMMM D, YYYY'),
               })}
-            </SignUpConfirmationContent>
+            </RestyleText>
 
             <SignUpConfirmationButtons>
               <SignUpConfirmationButtonContainer>

@@ -13,20 +13,15 @@ import { translate } from '../../i18n'
 // import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
-import Input from '../../components/Input'
-import { StyleSheet, View } from 'react-native'
-import { TxKeyPath } from '../../i18n/i18n'
-import Checkbox from '../../components/Checkbox'
-import { onboardingProgress } from '../../service/helper'
 
-const styles = StyleSheet.create({
-  inputStyle: {
-    fontSize: 28,
-  },
-  optionsContainerStyle: {
-    marginTop: 24,
-  },
-})
+import { TxKeyPath } from '../../i18n/i18n'
+
+import { onboardingProgress } from '../../service/helper'
+import { Box } from '../../components/Box'
+import { Divider } from '../../components'
+import { EditProfileCheckboxVisibility } from '../../components/EditProfileComponents/EditProfileCheckboxVisibility'
+import { EditProfileTextInput } from '../../components/EditProfileComponents/EditProfileTextInput'
+import { ampli } from '../../ampli'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
@@ -84,16 +79,19 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
         occupation: value,
         occupation_visible: visibleOnProfile,
       }
+      ampli.fillOccupation()
     } else if (version == SignUpSingleAnswerVersion.JOB_TITLE) {
       payload = {
         job_title: value,
         job_title_visible: visibleOnProfile,
       }
+      ampli.fillJobTitle()
     } else if (version == SignUpSingleAnswerVersion.SCHOOL) {
       payload = {
         school: value,
         school_visible: visibleOnProfile,
       }
+      ampli.fillJobTitle()
     }
 
     await mutateUpdateUserProfile(payload)
@@ -111,7 +109,6 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
     question = 'signupSingleAnswer.whereDidYouGoToSchool'
     hint = 'signupSingleAnswer.addSchool'
   }
-
   return (
     <>
       <SignUpTemplate
@@ -120,23 +117,19 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
         closeIcon={false}>
-        <Input
-          value={value}
-          onChangeText={(val: string) => {
-            setValue(val)
-          }}
-          style={styles.inputStyle}
-          placeholder={translate(hint)}
-          autoFocus
+        <EditProfileTextInput
+          inputValue={value}
+          setInputValue={setValue}
+          placeHolder={translate(hint)}
         />
 
-        <View style={styles.optionsContainerStyle}>
-          <Checkbox
-            title={translate('signupSingleAnswer.visibleOnProfile')}
+        <Box marginTop="96">
+          <Divider />
+          <EditProfileCheckboxVisibility
+            onPress={() => setVisibleOnProfile(!visibleOnProfile)}
             checked={visibleOnProfile}
-            onCheckChange={(checked) => setVisibleOnProfile(checked)}
           />
-        </View>
+        </Box>
       </SignUpTemplate>
 
       <ProgressBar progress={progress} />

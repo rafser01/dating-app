@@ -21,6 +21,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
+    marginHorizontal: 5,
   },
   welcomeText: {
     fontWeight: 'bold',
@@ -71,7 +72,7 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
     continueText = 'signupWelcomeScreen.continue_2'
     nextScreen = 'SIGN_UP_LOCATION_SCREEN'
   } else if (version == SignUpWelcomeVersion.PROFILES_WITH_PERSONALITY) {
-    titleText = 'signupWelcomeScreen.title_3'
+    titleText = 'signupWelcomeScreen.profilesWithPersonalityLeadToBetterConvos'
     continueText = 'signupWelcomeScreen.continue_3'
     nextScreen = 'SIGN_UP_PHOTOS_SCREEN'
   }

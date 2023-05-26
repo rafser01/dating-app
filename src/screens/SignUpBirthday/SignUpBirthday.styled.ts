@@ -1,7 +1,7 @@
 import { SCREEN_WIDTH, SCREEN_HEIGHT } from './../../constants/layout'
 import styled from 'styled-components'
 import Button from '../../components/Button'
-import { theme, typography } from '../../theme'
+import { palette, theme, typography } from '../../theme'
 import { StyleSheet, View } from 'react-native'
 import { Text } from '../../components'
 import { Color } from '../../theme/color'
@@ -74,7 +74,6 @@ export const SignUpConfirmationContent = styled(Text)`
 `
 
 export const SignUpConfirmationButtons = styled(View)`
-  direction: flex;
   flex-direction: row;
   margin-top: 32px;
   border-top-width: 1;
@@ -83,7 +82,6 @@ export const SignUpConfirmationButtons = styled(View)`
 
 export const SignUpConfirmationButtonContainer = styled(View)`
   flex: 1;
-  direction: flex;
   flex-direction: row;
   justify-content: center;
   padding-top: 16px;
@@ -110,4 +108,6 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     textAlign: 'center',
   },
+  modalContainer: { backgroundColor: palette.grey6, opacity: 0.97 },
+  confirmDialog: { paddingHorizontal: 25 },
 })

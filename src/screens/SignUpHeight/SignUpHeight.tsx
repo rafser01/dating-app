@@ -16,29 +16,14 @@ import { AppDispatch, setUser } from '../../store'
 import { Picker } from '@react-native-picker/picker'
 import { SignUpSingleAnswerVersion } from '../SignUpSingleAnswer'
 import { onboardingProgress } from '../../service/helper'
+import { Platform } from 'react-native'
+import { Box } from '../../components/Box'
+
+import { WheelPicker } from 'react-native-wheel-picker-android'
+import { convertToFeetAndInches, generateRange } from '../../utils/Signup.Utils'
 
 const minHeight = 4 * 12 // 4 feet
 const maxHeight = 7 * 12 // 7 feet
-
-const generateRange = (min: number, max: number) => {
-  const result: number[] = []
-
-  for (let i = min; i <= max; i++) {
-    result.push(i)
-  }
-
-  return result
-}
-
-function convertToFeetAndInches(inches: number): string {
-  const feet = Math.floor(inches / 12)
-  const remainingInches = inches % 12
-
-  const feetString = feet > 0 ? `${feet}'` : ''
-  const inchesString = remainingInches > 0 ? `${remainingInches}''` : "0''"
-
-  return `${feetString} ${inchesString}`.trim()
-}
 
 const inches = generateRange(minHeight, maxHeight)
 
@@ -91,19 +76,33 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
         closeIcon={false}>
-        <Picker
-          selectedValue={selectedHeight}
-          onValueChange={(itemValue) => setSelectedHeight(itemValue)}>
-          {inches.map((i) => {
-            return (
-              <Picker.Item
-                key={i}
-                label={convertToFeetAndInches(i)}
-                value={i}
-              />
-            )
-          })}
-        </Picker>
+        {Platform.OS == 'ios' ? (
+          <Picker
+            selectedValue={selectedHeight}
+            onValueChange={(itemValue) => setSelectedHeight(itemValue)}>
+            {inches.map((i) => {
+              return (
+                <Picker.Item
+                  key={i}
+                  label={convertToFeetAndInches(i)}
+                  value={i}
+                />
+              )
+            })}
+          </Picker>
+        ) : (
+          <Box flex={1} alignItems="center" marginTop={'xxxl'}>
+            <WheelPicker
+              selectedItem={2}
+              data={inches.map((i) => convertToFeetAndInches(i))}
+              onItemSelected={(i) => {
+                setSelectedHeight(inches[i])
+              }}
+              isCyclic={true}
+              itemTextSize={20}
+            />
+          </Box>
+        )}
       </SignUpTemplate>
 
       <ProgressBar progress={progress} />
