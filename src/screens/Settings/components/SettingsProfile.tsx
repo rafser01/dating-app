@@ -1,5 +1,5 @@
 import React from 'react'
-import { Platform, ScrollView, StyleSheet } from 'react-native'
+import { ScrollView, StyleSheet } from 'react-native'
 import DiscoverProfile from '../../../components/DiscoverProfile'
 
 import { ProfileContainer } from '../../Profile/Profile.styled'
@@ -23,6 +23,6 @@ export default SettingsProfile
 const styles = StyleSheet.create({
   container: {
     backgroundColor: palette.white,
-    marginTop: Platform.OS == 'ios' ? -60 : 0,
+    marginTop: -60,
   },
 })

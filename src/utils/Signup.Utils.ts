@@ -23,3 +23,12 @@ export function convertToFeetAndInches(inches: number): string {
 
   return `${feetString} ${inchesString}`.trim()
 }
+export function convertToFeetAndInchesForGeneralInfo(inches: number): string {
+  const feet = Math.floor(inches / 12)
+  const remainingInches = inches % 12
+
+  const feetString = feet > 0 ? `${feet}’` : ''
+  const inchesString = remainingInches > 0 ? `${remainingInches}` : '0'
+
+  return `${feetString} ${inchesString}`.trim()
+}

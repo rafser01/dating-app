@@ -60,9 +60,9 @@ export const getChurchTeachingLabel = (
       user[element] == true
   )
 
-  if (keys.length == 5) {
+  if (keys.length == 6) {
     return 'All'
-  } else if (keys.length > 3 && keys.length < 5) {
+  } else if (keys.length > 3 && keys.length < 6) {
     return 'Most'
   } else {
     return 'Some'
