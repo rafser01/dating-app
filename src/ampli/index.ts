@@ -750,6 +750,10 @@ export interface YouAreOutOfUsersProperties {
   state: string
 }
 
+export interface SendPhoneNumberProperties {
+  phone: string
+}
+
 export class Identify implements BaseEvent {
   event_type = amplitude.Types.SpecialEventType.IDENTIFY
 
@@ -1122,6 +1126,22 @@ export class YouAreOutOfUsers implements BaseEvent {
   event_type = 'You Are Out Of Users'
 
   constructor(public event_properties: YouAreOutOfUsersProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class SendDomesticPhoneNumber implements BaseEvent {
+  event_type = 'Send Domestic Phone Number'
+
+  constructor(public event_properties: SendPhoneNumberProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class SendForeignPhoneNumber implements BaseEvent {
+  event_type = 'Send Foreign Phone Number'
+
+  constructor(public event_properties: SendPhoneNumberProperties) {
     this.event_properties = event_properties
   }
 }
@@ -2151,6 +2171,20 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new YouAreOutOfUsers(properties), options);
+  }
+
+  sendDomesticPhoneNumber(
+      properties: SendPhoneNumberProperties,
+      options?: EventOptions,
+  ) {
+    return this.track(new SendDomesticPhoneNumber(properties), options);
+  }
+
+  sendForeignPhoneNumber(
+      properties: SendPhoneNumberProperties,
+      options?: EventOptions,
+  ) {
+    return this.track(new SendForeignPhoneNumber(properties), options);
   }
 }
 
