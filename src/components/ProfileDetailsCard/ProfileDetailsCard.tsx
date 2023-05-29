@@ -50,16 +50,19 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
       <ProfileDetailsContentContainer
         style={styles.profileDetailsContentContainer}>
         {age ? (
-          <View style={styles.ageContainer}>
-            <ProfileDetailsIcon
-              source={AgeIcon}
-              resizeMode="cover"
-              style={styles.profileDetailsIcon}
-            />
-            <Text style={styles.ageText}>{age}</Text>
-          </View>
+          <>
+            <View style={styles.ageContainer}>
+              <ProfileDetailsIcon
+                source={AgeIcon}
+                resizeMode="cover"
+                style={styles.profileDetailsIcon}
+              />
+              <Text style={styles.ageText}>{age}</Text>
+            </View>
+            <ProfileDetailsVerticalDivider />
+          </>
         ) : null}
-        <ProfileDetailsVerticalDivider />
+
         {height ? (
           <>
             <View style={styles.ageContainer}>
