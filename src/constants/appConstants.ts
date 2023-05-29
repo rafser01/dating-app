@@ -1,8 +1,9 @@
 import Config from 'react-native-config'
 
-export const LABLES = {
+export const SIGN_UP_SCREENS = {
   SIGN_UP_WELCOME_SCREEN: 'SIGN_UP_WELCOME_SCREEN',
   SIGN_UP_EMAIL_SCREEN: 'SIGN_UP_EMAIL_SCREEN',
+  SIGN_UP_NEW_WELCOME_SCREEN: 'SIGN_UP_NEW_WELCOME_SCREEN',
 }
 const APPLE_STORE_ID = 'id1489387099'
 

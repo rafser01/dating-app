@@ -14,4 +14,5 @@ export const Color = {
   PURPLE: '#5A3E79',
   WHITE: '#FFFFFF',
   DISABLED_COLOR: '#989898',
+  BLACK: '#000000',
 }

@@ -782,13 +782,7 @@ const DiscoverProfile = forwardRef(
             user.occupation ||
             user.education) && (
             <View>
-              <ProfileDetailsCard
-                age={user.age}
-                location={user.location}
-                company={user.company}
-                occupation={user.occupation}
-                education={user.education}
-              />
+              <ProfileDetailsCard user={user} />
             </View>
           )}
 

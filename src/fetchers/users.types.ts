@@ -1,3 +1,4 @@
+import { DATING_INTENTIONS } from '../constants/SettingsConstant'
 import { TUserImage } from './user_images.types'
 import { TUserQuote } from './user_quotes.types'
 
@@ -33,7 +34,7 @@ export type TUser = {
   ethnicity?: null | string
   existing_kids?: null | string
   frequent_workout?: null | string
-  height?: null | string
+  height?: null | number
   occupation?: null | string
   politics?: null | string
   religion?: null | string
@@ -56,6 +57,12 @@ export type TUser = {
     | 'SIGN_UP_PHOTOS_SCREEN'
     | 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
     | 'SIGN_UP_WELCOME_SCREEN'
+    | 'SIGN_UP_HEIGHT_SCREEN'
+    | 'SIGN_UP_SINGLE_ANSWER'
+    | 'SIGN_UP_HIGHEST_EDUCATION_SCREEN'
+    | 'SIGN_UP_MASS_SCREEN'
+    | 'SIGN_UP_CHURCH_TEACHINGS_SCREEN'
+    | 'SIGN_UP_DATING_INTENTIONS_SCREEN'
 
   //account
   deleted?: null | boolean
@@ -94,6 +101,32 @@ export type TUser = {
   has_seen_rating_prompt_2_weeks?: boolean
   has_seen_rating_prompt_4_weeks?: boolean
   has_responded_rating_prompt?: boolean
+  occupation_visible?:
+    | boolean
+    | 'Visible'
+    | 'Always Hidden'
+    | 'Hidden'
+    | undefined
+  job_title?: string
+  job_title_visible?:
+    | boolean
+    | 'Visible'
+    | 'Always Hidden'
+    | 'Hidden'
+    | undefined
+  school?: string
+  school_visible?: boolean | 'Visible' | 'Always Hidden' | 'Hidden' | undefined
+  go_to_mass_visible?: boolean
+  church_teaching_visible?: boolean
+  church_teaching_gods_one_church?: boolean
+  church_teaching_christ_in_eucharist?: boolean
+  church_teaching_contraception_wrong?: boolean
+  church_teaching_sex_before_marriage_wrong?: boolean
+  church_teaching_help_the_poor?: boolean
+  church_teaching_workers_rights_respected?: boolean
+  church_teaching_none?: boolean
+  dating_intentions?: typeof DATING_INTENTIONS[number]
+  dating_intentions_visible?: boolean
 }
 
 export type RecommendedUser = TUser & {

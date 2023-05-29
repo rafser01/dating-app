@@ -1,7 +1,5 @@
+import { TUser } from '../../fetchers/users.types'
+
 export interface ProfileDetailsCardProps {
-  age?: number | null
-  location?: string | null
-  company?: string | null
-  occupation?: string | null
-  education?: string | null
+  user: TUser
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Alert, Platform, View, TouchableOpacity } from 'react-native'
+import { Alert, Platform, TouchableOpacity, View } from 'react-native'
 import { Divider } from 'react-native-paper'
 import { getAvailablePurchases } from 'react-native-iap'
 import * as Sentry from '@sentry/react-native'
@@ -40,7 +40,7 @@ export const RestorePurchase: React.FC = () => {
         timeOutId = setInterval(async () => {
           const user = await getMe()
           if (user?.subscription) {
-            dispatch(getUserThunk)
+            dispatch(getUserThunk())
             dispatch(setUser(user))
             clearInterval(timeOutId)
             setLoading(false)

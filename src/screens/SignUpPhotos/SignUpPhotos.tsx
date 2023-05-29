@@ -91,6 +91,7 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
           (userImages || []).length < REQUIRED_PHOTOS_QUANTITY ||
           loadingDeleteImage
         }
+        closeIcon={false}
         loading={loadingUpdateUserProfile}
         onNextPress={handleImagesUpload}>
         <SignUpPhotosTemplateSubtitle>

@@ -1,5 +1,5 @@
 import styled from 'styled-components/native'
-import { View, StyleSheet, Platform } from 'react-native'
+import { StyleSheet, Platform } from 'react-native'
 import Text from '../../components/Text'
 import { theme } from '../../theme'
 import { IconButton } from 'react-native-paper'
@@ -113,12 +113,6 @@ export const ProfileAnswersModalBodyTextArea = styled.TextInput`
   margin-bottom: 12px;
 `
 
-export const ProfileAnswersButtonContainer = styled(View)`
-  width: 25px;
-  height: 25px;
-  justify-content: center;
-  align-items: center;
-`
 export const ProfileAnswersButton = styled(IconButton)`
   background: ${({ theme }) => theme.colors.primary};
 `

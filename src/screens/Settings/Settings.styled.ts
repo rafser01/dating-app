@@ -65,7 +65,7 @@ export const IconButton = styled.Image`
 export const SettingTitleText = styled(Text)`
   font-size: 16px;
   margin-top: 20px;
-  margin-left: 10px;
+
   font-weight: bold;
   color: ${({ theme }) => theme.colors.paragraph};
 `

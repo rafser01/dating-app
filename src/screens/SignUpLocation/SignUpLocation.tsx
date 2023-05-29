@@ -30,6 +30,8 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
+import ProgressBar from '../../components/ProgressBar'
+import { onboardingProgress } from '../../service/helper'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -38,6 +40,9 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [enabledLocation, setEnabledLocation] = useState<boolean>(false)
   const [isWithin25MilesDC, setIsWithin25MilesDC] = useState<boolean>(false)
+  const [progress, setProgress] = useState(
+    onboardingProgress('SIGN_UP_LOCATION_SCREEN', false)
+  )
   const dispatch = useDispatch<AppDispatch>()
   const from = route.params ? route.params.from : 'auth'
   const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
@@ -124,15 +129,20 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
 
   const nextStep = async () => {
     await mutateUpdateUserProfile({
-      pending_signup_step: 'SIGN_UP_NOTIFICATION_SCREEN',
+      pending_signup_step: 'SIGN_UP_GENDER_SCREEN',
     })
     if (from === 'auth') {
-      navigation.navigate('SIGN_UP_NOTIFICATION_SCREEN')
+      navigation.navigate('SIGN_UP_GENDER_SCREEN')
     }
     if (from === 'settings') {
       navigation.goBack()
     }
   }
+
+  useEffect(() => {
+    setProgress(onboardingProgress('SIGN_UP_LOCATION_SCREEN', !location))
+  }, [location])
+
   const progressStyle: StyleProp<ViewStyle> = IS_IOS ? { height: 50 } : {}
   return (
     <>
@@ -140,6 +150,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
         title={from === 'auth' ? 'Enable location' : 'Location'}
         disabled={!enabledLocation || !location}
         onNextPress={from == 'settings' ? null : nextStep}
+        closeIcon={false}
         loading={loadingUser || loadingUpdateUserProfile}>
         <SignUpLocationContainer>
           {(!enabledLocation || from === 'auth') && (
@@ -175,6 +186,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
           )}
         </SignUpLocationContainer>
       </SignUpTemplate>
+      <ProgressBar progress={progress} />
     </>
   )
 }

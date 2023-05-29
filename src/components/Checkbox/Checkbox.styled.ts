@@ -4,7 +4,7 @@ import Text from '../Text'
 import { IS_TINY_SCREEN } from '../../constants/breakpoint'
 
 export const CheckboxContainer = styled(View)`
-  margin: ${IS_TINY_SCREEN ? 8 : 12}px 0;
+  margin: ${IS_TINY_SCREEN ? 4 : 6}px 0;
   flex-direction: row;
   align-items: center;
 `

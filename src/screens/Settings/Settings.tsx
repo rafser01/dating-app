@@ -10,7 +10,6 @@ import {
   SettingsUserNameContainer,
   Header,
   HeaderButton,
-  IconButton,
   VersionText,
   SubscribeContainer,
   SubscribeText,
@@ -27,17 +26,15 @@ import EditIcon from '../../assets/icons/editPen.png'
 import { SettingsProps } from '.'
 import WebViewModal from '../../components/WebViewModal'
 import { Url } from '../../constants/urls'
-import { typography } from '../../theme'
+import { palette, typography } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
 import app from '../../../app.json'
 
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
-import LeftIcon from '../../assets/icons/left-icon.png'
 import Image from '../../components/Image'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { getVersion } from '../../utils/version'
 import { Subscription } from './SubscriptionModal'
-import { Color } from '../../theme/color'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../store'
 import useSubscription from '../../hooks/use-subscription'
@@ -47,6 +44,8 @@ import { getAvatarImage, getAvatarUrl } from '../../utils/media'
 import { useDispatch } from 'react-redux'
 import { setOpenEmailSettings } from '../../store/navigation'
 import { EmptySectionContainer } from '../../components/EmptySection/EmptySection.styled'
+import { RestyleText } from '../../components/ReStyleText'
+import { Box } from '../../components/Box'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { to } = props.params
@@ -170,13 +169,21 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                 align="center"
                 weight="bold"
                 font="alata"
-                color={Color.PURPLE}>
-                {translate('common.gather')}
+                color={palette.black}>
+                {user?.first_name}
               </Text>
               <HeaderButton
                 hitSlop={{ top: 15, left: 15, bottom: 15, right: 15 }}
                 onPress={() => setShowProfileModal(false)}>
-                <IconButton source={LeftIcon} />
+                <Box alignSelf="center">
+                  <RestyleText
+                    fontFamily="Poppins-Medium"
+                    fontWeight="600"
+                    fontSize={15}
+                    color="primary">
+                    {translate('common.cancel')}
+                  </RestyleText>
+                </Box>
               </HeaderButton>
             </Header>
           </SafeAreaView>
