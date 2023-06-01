@@ -68,3 +68,8 @@ export const getChurchTeachingLabel = (
     return 'Some'
   }
 }
+
+export const formatDOBto_iso8601 = (birthdate: Date) =>
+  `${birthdate.getFullYear()}-${
+    birthdate.getMonth() + 1
+  }-${birthdate.getDate()}`

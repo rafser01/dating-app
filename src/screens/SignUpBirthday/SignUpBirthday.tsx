@@ -41,6 +41,7 @@ import { onboardingProgress } from '../../service/helper'
 import { AgeComponent } from '../../components/Age/age'
 
 import { RestyleText } from '../../components/ReStyleText'
+import { formatDOBto_iso8601 } from '../../utils/SettingsUtils'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false)
@@ -109,9 +110,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
       return
     }
 
-    const iso8601 = `${birthdate.getFullYear()}-${
-      birthdate.getMonth() + 1
-    }-${birthdate.getDate()}`
+    const iso8601 = formatDOBto_iso8601(birthdate)
     await mutateUpdateUserProfile({
       birth_date: iso8601,
     })

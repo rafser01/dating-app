@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { Platform, View } from 'react-native'
+import { Platform, StyleSheet, View } from 'react-native'
 import DateTimePicker, {
   DateTimePickerEvent,
 } from '@react-native-community/datetimepicker'
@@ -11,6 +11,8 @@ import {
   SignUpBirthdayCantChangeText,
 } from '../../screens/SignUpBirthday/SignUpBirthday.styled'
 import { translate } from '../../i18n'
+import { RestyleText } from '../ReStyleText'
+import { palette } from '../../theme'
 
 type Props = {
   birthdate: string | Date
@@ -23,6 +25,7 @@ type Props = {
   valid: boolean
   setShowDatePicker?: (v: boolean) => void
   source: 'signup' | 'post_signup'
+  hasError?: boolean
 }
 
 export const AgeComponent: React.FC<Props> = ({
@@ -33,6 +36,7 @@ export const AgeComponent: React.FC<Props> = ({
   valid,
   setShowDatePicker,
   source,
+  hasError = false,
 }) => {
   return (
     <>
@@ -48,11 +52,15 @@ export const AgeComponent: React.FC<Props> = ({
           <View>
             <SignUpBirthdayAgeContainer />
             <SignUpBirthdayAgeText>Age {age}</SignUpBirthdayAgeText>
-            <SignUpBirthdayCantChangeText>
+            <RestyleText
+              style={[
+                styles.label,
+                { color: hasError ? palette.error : palette.grey4 },
+              ]}>
               {source == 'signup'
                 ? translate('signupBirthday.thisCantBeChangedLater')
                 : translate('signupBirthday.ageCanOnlyBeChangedOnce')}
-            </SignUpBirthdayCantChangeText>
+            </RestyleText>
           </View>
         </>
       )}
@@ -89,3 +97,12 @@ export const AgeComponent: React.FC<Props> = ({
     </>
   )
 }
+
+const styles = StyleSheet.create({
+  label: {
+    fontSize: 18,
+    fontWeight: '500',
+    alignSelf: 'center',
+    marginTop: 10,
+  },
+})
