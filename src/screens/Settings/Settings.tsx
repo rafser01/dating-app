@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react'
-import { Modal, View, Platform } from 'react-native'
+import { Modal, View, Platform, TouchableOpacity } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 
 import {
@@ -8,8 +8,6 @@ import {
   SettingsContainerUserItem,
   SettingsContainerItemIcon,
   SettingsUserNameContainer,
-  Header,
-  HeaderButton,
   VersionText,
   SubscribeContainer,
   SubscribeText,
@@ -32,7 +30,6 @@ import app from '../../../app.json'
 
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
 import Image from '../../components/Image'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { getVersion } from '../../utils/version'
 import { Subscription } from './SubscriptionModal'
 import { useSelector } from 'react-redux'
@@ -46,6 +43,7 @@ import { setOpenEmailSettings } from '../../store/navigation'
 import { EmptySectionContainer } from '../../components/EmptySection/EmptySection.styled'
 import { RestyleText } from '../../components/ReStyleText'
 import { Box } from '../../components/Box'
+import { dynamicSpace } from '../../utils/styleUtils'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { to } = props.params
@@ -162,17 +160,21 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           animationType="slide"
           transparent={false}
           visible={showProfileModal}>
-          <SafeAreaView>
-            <Header>
-              <Text
-                size={Platform.OS === 'ios' ? 22 : 20}
-                align="center"
-                weight="bold"
-                font="alata"
-                color={palette.black}>
-                {user?.first_name}
-              </Text>
-              <HeaderButton
+          <>
+            <View style={styles.modalHeader}>
+              <View style={dynamicSpace(0.33).flex} />
+              <View style={styles.modalFirstName}>
+                <Text
+                  size={Platform.OS === 'ios' ? 22 : 20}
+                  align="center"
+                  weight="bold"
+                  font="alata"
+                  color={palette.black}>
+                  {user?.first_name}
+                </Text>
+              </View>
+              <TouchableOpacity
+                style={styles.doneAction}
                 hitSlop={{ top: 15, left: 15, bottom: 15, right: 15 }}
                 onPress={() => setShowProfileModal(false)}>
                 <Box alignSelf="center">
@@ -181,12 +183,12 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                     fontWeight="600"
                     fontSize={15}
                     color="primary">
-                    {translate('common.cancel')}
+                    {translate('common.done')}
                   </RestyleText>
                 </Box>
-              </HeaderButton>
-            </Header>
-          </SafeAreaView>
+              </TouchableOpacity>
+            </View>
+          </>
           <SettingsNavigator />
         </Modal>
 

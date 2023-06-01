@@ -61,6 +61,8 @@ import { EditProfileAge } from './EditProfileAge'
 import { EditLocation } from './EditLocation'
 import { EditHeight } from './EditHeight'
 
+import { convertToFeetAndInches } from '../../../utils/Signup.Utils'
+
 const Content = styled.View`
   padding: 0px 20px;
   margin-bottom: 100px;
@@ -515,7 +517,9 @@ const SettingsEditProfile = () => {
               setModalVisible(true)
             }}
             placeHolder={translate('common.none')}
-            value={user?.height ? user?.height : undefined}
+            value={
+              user?.height ? convertToFeetAndInches(user?.height) : undefined
+            }
             visibility={'Always Visible'}
             hasNEWBubble={isLessThan1MonthCompareToJune > 0}
           />

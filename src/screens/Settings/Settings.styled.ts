@@ -161,4 +161,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignContent: 'center',
   },
+  modalHeader: {
+    marginTop: 60,
+    paddingHorizontal: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  doneAction: { justifyContent: 'flex-end', flexDirection: 'row', flex: 0.33 },
+  modalFirstName: { justifyContent: 'center', flex: 0.33 },
 })

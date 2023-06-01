@@ -152,7 +152,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
                   style={styles.massIconStyle}
                 />
                 <Text
-                  style={styles.workJobText}
+                  style={styles.goto_mass}
                   numberOfLines={1}
                   ellipsizeMode="tail">
                   {go_to_mass}

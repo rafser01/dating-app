@@ -38,10 +38,11 @@ export const ProfileDetailsVerticalDivider = styled.View`
   margin-right: 5px;
 `
 export const ProfileDetailsHorizontalDivider = styled.View`
-  height: 1.2px;
-  width: 100%;
+  height: 1px;
+  width: 108%;
   margin-vertical: 10px;
   background-color: ${({ theme }) => theme.colors.divider};
+  margin-left: -10px;
 `
 
 export const ProfileDetailsIcon = styled(FastImage)`
@@ -89,4 +90,9 @@ export const styles = StyleSheet.create({
   churchText: { fontSize: INFO_FONT_SIZE, marginLeft: 6 },
   dividerHorizontal: { marginVertical: 15 },
   profileDetailsContentContainer: { flex: 1, justifyContent: 'flex-start' },
+  goto_mass: {
+    fontSize: INFO_FONT_SIZE,
+    marginLeft: 5,
+    textTransform: 'capitalize',
+  },
 })
