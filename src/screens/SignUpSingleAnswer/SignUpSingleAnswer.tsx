@@ -79,19 +79,19 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
         occupation: value,
         occupation_visible: visibleOnProfile,
       }
-      ampli.fillOccupation()
+      ampli.fillOccupation({ occupation: value })
     } else if (version == SignUpSingleAnswerVersion.JOB_TITLE) {
       payload = {
         job_title: value,
         job_title_visible: visibleOnProfile,
       }
-      ampli.fillJobTitle()
+      ampli.fillJobTitle({ jobTitle: value })
     } else if (version == SignUpSingleAnswerVersion.SCHOOL) {
       payload = {
         school: value,
         school_visible: visibleOnProfile,
       }
-      ampli.fillJobTitle()
+      ampli.fillSchool({ school: value })
     }
 
     await mutateUpdateUserProfile(payload)

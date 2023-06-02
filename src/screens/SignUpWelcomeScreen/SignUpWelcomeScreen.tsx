@@ -8,6 +8,7 @@ import { scale } from '../../utils/media'
 import { SignUpWelcomeVersion } from './SignUpWelcomeScreen.props'
 import { TxKeyPath } from '../../i18n/i18n'
 import { Color } from '../../theme/color'
+import { ampli } from '../../ampli'
 
 const styles = StyleSheet.create({
   welcomeContainer: {
@@ -78,6 +79,13 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
   }
 
   const onPressContinue = () => {
+    if (nextScreen == 'SIGN_UP_NAME_SCREEN') {
+      ampli.fillWelcome()
+    } else if (nextScreen == 'SIGN_UP_LOCATION_SCREEN') {
+      ampli.fillBasicInfoIntro()
+    } else if (nextScreen == 'SIGN_UP_PHOTOS_SCREEN') {
+      ampli.fillPersonalityLeadIntro()
+    }
     navigation.navigate(nextScreen)
   }
 

@@ -18,6 +18,7 @@ import { AppDispatch, RootState, getUserThunk } from '../../../../store'
 import { TUserUpdateRequest } from '../../../../fetchers/users.types'
 import { extractChurchTeachingsKey } from '../../../../utils/SettingsUtils'
 import { useSelector } from 'react-redux'
+import { ampli } from '../../../../ampli'
 
 type Props = {
   onBackPress: () => void
@@ -100,6 +101,10 @@ export const EditProfileSelectionType: React.FC<Props> = ({
         if (keys?.key) {
           const previous_state = user[keys?.key]
           if (selectedItems.indexOf('church_teaching_none') != -1) {
+            ampli.fillChurchTeachings({
+              has_church_teachings: false,
+              church_teaching_none: true,
+            })
             mutateUpdateUserProfile({
               [keys.key]: !previous_state,
               [userAttributeForVisibility
@@ -114,6 +119,10 @@ export const EditProfileSelectionType: React.FC<Props> = ({
             })
             return
           }
+          ampli.fillChurchTeachings({
+            has_church_teachings: true,
+            church_teaching_none: false,
+          })
           mutateUpdateUserProfile({
             [keys.key]: !previous_state,
             [userAttributeForVisibility

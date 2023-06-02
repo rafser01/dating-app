@@ -21,6 +21,7 @@ import { Box } from '../../components/Box'
 
 import { WheelPicker } from 'react-native-wheel-picker-android'
 import { convertToFeetAndInches, generateRange } from '../../utils/Signup.Utils'
+import { ampli } from '../../ampli'
 
 const minHeight = 4 * 12 // 4 feet
 const maxHeight = 7 * 12 // 7 feet
@@ -47,7 +48,7 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
       onSuccess: (response: TUser) => {
         dispatch(setUser(response))
         // ampli.identify(undefined, { height: selectedHeight })
-
+        ampli.fillHeight({ height: selectedHeight })
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_SINGLE_ANSWER_SCREEN',
           {

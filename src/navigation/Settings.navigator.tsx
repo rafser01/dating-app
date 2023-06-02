@@ -6,6 +6,7 @@ import { SCREEN_WIDTH } from '../constants/layout'
 import SettingsEditProfile from '../screens/Settings/components/SettingsEditProfile'
 import SettingsProfile from '../screens/Settings/components/SettingsProfile'
 import { dynamicSpace } from '../utils/styleUtils'
+import { palette } from '../theme'
 
 export type MessagesParamList = {
   EDIT_PROFILE: undefined
@@ -36,6 +37,9 @@ export function SettingsNavigator() {
           left: INDICATOR_MARGIN,
           height: 1.5,
           width: 65,
+        },
+        tabBarStyle: {
+          backgroundColor: palette.white,
         },
       }}>
       <Tab.Screen

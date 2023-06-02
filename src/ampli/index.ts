@@ -582,17 +582,47 @@ export interface DislikeProperties {
   profile_miles_away: number
 }
 
+export interface FillChurchTeachingsProperties {
+  church_teaching_none: boolean
+  has_church_teachings: boolean
+}
+
 export interface FillDateOfBirthProperties {
   dob?: any
   yob?: any
+}
+
+export interface FillDatingIntentionsProperties {
+  intentions: string
 }
 
 export interface FillEducationLevelProperties {
   level: string
 }
 
+export interface FillHeightProperties {
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Type | number |
+   */
+  height: number
+}
+
+export interface FillJobTitleProperties {
+  jobTitle: string
+}
+
+export interface FillOccupationProperties {
+  occupation: string
+}
+
 export interface FillPhoneNumberProperties {
   phone?: any
+}
+
+export interface FillSchoolProperties {
+  school: string
 }
 
 export interface InitiateNewConversationProperties {
@@ -748,10 +778,6 @@ export interface WidenPreferencesProperties {
 export interface YouAreOutOfUsersProperties {
   metro: string
   state: string
-}
-
-export interface SendPhoneNumberProperties {
-  phone: string
 }
 
 export class Identify implements BaseEvent {
@@ -928,14 +954,38 @@ export class EnableLocation implements BaseEvent {
   event_type = 'Enable Location'
 }
 
+export class FillWelcome implements BaseEvent {
+  event_type = 'Fill  Welcome'
+}
+
 export class FillAllPrompts implements BaseEvent {
   event_type = 'Fill All Prompts'
+}
+
+export class FillBasicInfoIntro implements BaseEvent {
+  event_type = 'Fill Basic Info Intro'
+}
+
+export class FillChurchTeachings implements BaseEvent {
+  event_type = 'Fill Church Teachings'
+
+  constructor(public event_properties: FillChurchTeachingsProperties) {
+    this.event_properties = event_properties
+  }
 }
 
 export class FillDateOfBirth implements BaseEvent {
   event_type = 'Fill Date of Birth'
 
   constructor(public event_properties?: FillDateOfBirthProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class FillDatingIntentions implements BaseEvent {
+  event_type = 'Fill Dating Intentions'
+
+  constructor(public event_properties: FillDatingIntentionsProperties) {
     this.event_properties = event_properties
   }
 }
@@ -952,8 +1002,20 @@ export class FillEmailAddress implements BaseEvent {
   event_type = 'Fill Email Address'
 }
 
+export class FillHeight implements BaseEvent {
+  event_type = 'Fill Height'
+
+  constructor(public event_properties: FillHeightProperties) {
+    this.event_properties = event_properties
+  }
+}
+
 export class FillJobTitle implements BaseEvent {
   event_type = 'Fill Job Title'
+
+  constructor(public event_properties: FillJobTitleProperties) {
+    this.event_properties = event_properties
+  }
 }
 
 export class FillName implements BaseEvent {
@@ -962,12 +1024,28 @@ export class FillName implements BaseEvent {
 
 export class FillOccupation implements BaseEvent {
   event_type = 'Fill Occupation'
+
+  constructor(public event_properties: FillOccupationProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class FillPersonalityLeadIntro implements BaseEvent {
+  event_type = 'Fill Personality Lead Intro'
 }
 
 export class FillPhoneNumber implements BaseEvent {
   event_type = 'Fill Phone Number'
 
   constructor(public event_properties?: FillPhoneNumberProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class FillSchool implements BaseEvent {
+  event_type = 'Fill School'
+
+  constructor(public event_properties: FillSchoolProperties) {
     this.event_properties = event_properties
   }
 }
@@ -1126,22 +1204,6 @@ export class YouAreOutOfUsers implements BaseEvent {
   event_type = 'You Are Out Of Users'
 
   constructor(public event_properties: YouAreOutOfUsersProperties) {
-    this.event_properties = event_properties
-  }
-}
-
-export class SendDomesticPhoneNumber implements BaseEvent {
-  event_type = 'Send Domestic Phone Number'
-
-  constructor(public event_properties: SendPhoneNumberProperties) {
-    this.event_properties = event_properties
-  }
-}
-
-export class SendForeignPhoneNumber implements BaseEvent {
-  event_type = 'Send Foreign Phone Number'
-
-  constructor(public event_properties: SendPhoneNumberProperties) {
     this.event_properties = event_properties
   }
 }
@@ -1697,6 +1759,21 @@ export class Ampli {
   }
 
   /**
+   * Fill  Welcome
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20%20Welcome)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  fillWelcome(
+    options?: EventOptions,
+  ) {
+    return this.track(new FillWelcome(), options);
+  }
+
+  /**
    * Fill All Prompts
    *
    * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20All%20Prompts)
@@ -1709,6 +1786,38 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new FillAllPrompts(), options);
+  }
+
+  /**
+   * Fill Basic Info Intro
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Basic%20Info%20Intro)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  fillBasicInfoIntro(
+    options?: EventOptions,
+  ) {
+    return this.track(new FillBasicInfoIntro(), options);
+  }
+
+  /**
+   * Fill Church Teachings
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Church%20Teachings)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param properties The event's properties (e.g. church_teaching_none)
+   * @param options Amplitude event options.
+   */
+  fillChurchTeachings(
+    properties: FillChurchTeachingsProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new FillChurchTeachings(properties), options);
   }
 
   /**
@@ -1726,6 +1835,23 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new FillDateOfBirth(properties), options);
+  }
+
+  /**
+   * Fill Dating Intentions
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Dating%20Intentions)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param properties The event's properties (e.g. intentions)
+   * @param options Amplitude event options.
+   */
+  fillDatingIntentions(
+    properties: FillDatingIntentionsProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new FillDatingIntentions(properties), options);
   }
 
   /**
@@ -1761,18 +1887,37 @@ export class Ampli {
   }
 
   /**
+   * Fill Height
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Height)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param properties The event's properties (e.g. height)
+   * @param options Amplitude event options.
+   */
+  fillHeight(
+    properties: FillHeightProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new FillHeight(properties), options);
+  }
+
+  /**
    * Fill Job Title
    *
    * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Job%20Title)
    *
    * Owner: Rakin Afser
    *
+   * @param properties The event's properties (e.g. jobTitle)
    * @param options Amplitude event options.
    */
   fillJobTitle(
+    properties: FillJobTitleProperties,
     options?: EventOptions,
   ) {
-    return this.track(new FillJobTitle(), options);
+    return this.track(new FillJobTitle(properties), options);
   }
 
   /**
@@ -1797,12 +1942,29 @@ export class Ampli {
    *
    * Owner: Rakin Afser
    *
+   * @param properties The event's properties (e.g. occupation)
    * @param options Amplitude event options.
    */
   fillOccupation(
+    properties: FillOccupationProperties,
     options?: EventOptions,
   ) {
-    return this.track(new FillOccupation(), options);
+    return this.track(new FillOccupation(properties), options);
+  }
+
+  /**
+   * Fill Personality Lead Intro
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Personality%20Lead%20Intro)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param options Amplitude event options.
+   */
+  fillPersonalityLeadIntro(
+    options?: EventOptions,
+  ) {
+    return this.track(new FillPersonalityLeadIntro(), options);
   }
 
   /**
@@ -1820,6 +1982,23 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new FillPhoneNumber(properties), options);
+  }
+
+  /**
+   * Fill School
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20School)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param properties The event's properties (e.g. school)
+   * @param options Amplitude event options.
+   */
+  fillSchool(
+    properties: FillSchoolProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new FillSchool(properties), options);
   }
 
   /**
@@ -2171,20 +2350,6 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new YouAreOutOfUsers(properties), options);
-  }
-
-  sendDomesticPhoneNumber(
-      properties: SendPhoneNumberProperties,
-      options?: EventOptions,
-  ) {
-    return this.track(new SendDomesticPhoneNumber(properties), options);
-  }
-
-  sendForeignPhoneNumber(
-      properties: SendPhoneNumberProperties,
-      options?: EventOptions,
-  ) {
-    return this.track(new SendForeignPhoneNumber(properties), options);
   }
 }
 

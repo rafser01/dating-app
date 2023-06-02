@@ -2,19 +2,22 @@ import React from 'react'
 import { ScrollView, StyleSheet } from 'react-native'
 import DiscoverProfile from '../../../components/DiscoverProfile'
 
-import { ProfileContainer } from '../../Profile/Profile.styled'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../../store'
-import { palette } from '../../../theme'
+
+import { DynamicView } from '../../Discover/components/DynamicView'
 
 const SettingsProfile = () => {
   const { user } = useSelector((state: RootState) => state.auth)
   return (
-    <ProfileContainer style={styles.container}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+    <DynamicView>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        style={styles.container}
+        showsVerticalScrollIndicator={false}>
         {user && <DiscoverProfile hideHeartIcon user={user} hideUserTitle />}
       </ScrollView>
-    </ProfileContainer>
+    </DynamicView>
   )
 }
 
@@ -22,7 +25,8 @@ export default SettingsProfile
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: palette.white,
     marginTop: -60,
+    flex: 1,
   },
+  scrollContent: { justifyContent: 'center', alignItems: 'center' },
 })

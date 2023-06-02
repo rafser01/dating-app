@@ -66,8 +66,6 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
     {
       onSuccess: (response: TUser) => {
         dispatch(setUser(response))
-        // ampli.identify(undefined, { height: selectedHeight })
-        //TODO: change over to identifying the right properties
       },
     }
   )
@@ -138,10 +136,10 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
             isAlwaysHidden={false}
             userAttribute={'go_to_mass'}
             source="signup"
-            callback={() => {
-              // ampli.fillEducationLevel({
-              //   level
-              // })
+            callback={(mass_attendance) => {
+              ampli.massAttendance({
+                mass_attendance: mass_attendance,
+              })
             }}
             defaultVisibility={true}
           />
@@ -161,9 +159,7 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
             userAttribute={''}
             source="signup"
             callback={() => {
-              // ampli.fillEducationLevel({
-              //   level
-              // })
+              //null
             }}
             defaultVisibility={true}
           />
@@ -182,10 +178,10 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
             isAlwaysHidden={false}
             userAttribute={'dating_intentions'}
             source="signup"
-            callback={() => {
-              // ampli.fillEducationLevel({
-              //   level
-              // })
+            callback={(value) => {
+              ampli.fillDatingIntentions({
+                intentions: value,
+              })
             }}
             defaultVisibility={true}
           />
