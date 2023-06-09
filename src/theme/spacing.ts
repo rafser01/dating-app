@@ -31,6 +31,7 @@ export const spacing = {
   none: 0,
   two: 2,
   tiny: 4,
+  five: 5,
   small: 8,
   medium: 12,
   large: 16,
@@ -38,4 +39,5 @@ export const spacing = {
   xxl: 32,
   xxxl: 48,
   96: 96,
+  ten: 10,
 }
