@@ -2,15 +2,13 @@ import React, { useState, useEffect } from 'react'
 import {
   GiftedChat,
   IMessage,
-  Send,
   InputToolbar,
   DayProps,
   MessageImage,
   Composer,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
-import { Alert, Platform, View } from 'react-native'
-import { useTheme } from 'styled-components'
+import { Alert, Platform, View, Image as RNImage } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { useDispatch } from 'react-redux'
 
@@ -30,7 +28,6 @@ import {
 } from '../../contexts/senbird'
 import formatMessages, { sortMessageBy } from '../../utils/format-messages'
 import Image from '../../components/Image'
-
 import {
   DateView,
   DayText,
@@ -63,14 +60,16 @@ import {
   foreignPhoneNumberContained,
 } from '../../utils/helper'
 import { ampli } from '../../ampli'
-
+import { Box } from '../Box'
+import { dynamicSpace } from '../../utils/styleUtils'
+import { TouchableOpacity } from 'react-native-gesture-handler'
+import ArrowTopIcon from '../../assets/icons/arrow_top.png'
 type Props = {
   authUser: TUser
   conversation: TConversation
 }
 
 const MessageList = ({ authUser, conversation }: Props) => {
-  const theme = useTheme()
   const pushToken = registerForPushNotificationsAsync()
   const [showNotifation, setShowNotification] = useState<boolean>(false)
   const [isLoadingEarlierMessage, setLoadingEarlierMessage] =
@@ -408,7 +407,6 @@ const MessageList = ({ authUser, conversation }: Props) => {
           isTyping
           infiniteScroll
           placeholder={translate('common.sendAMessage')}
-          alwaysShowSend
           bottomOffset={
             Platform.OS === 'ios' ? giftedKeyboardOffset() - 20 : undefined
           }
@@ -521,45 +519,88 @@ const MessageList = ({ authUser, conversation }: Props) => {
           renderBubble={(props: never) => (
             <MessageBubble isSuperLike={conversation?.isSuperLike} {...props} />
           )}
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          renderSend={(props: any) => (
-            <Send
-              {...props}
-              textStyle={[
-                {
-                  color: !conversationUser
-                    ? theme.colors.paragraph
-                    : props.text
-                    ? theme.colors.primary
-                    : theme.colors.paragraph,
-                },
-                styles.sendTextStyle,
-              ]}
-              disabled={!conversationUser}
-              label={'Send'}
-            />
-          )}
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          renderInputToolbar={(props: any) => {
+          renderInputToolbar={(props) => {
+            const { onSend } = props
             if (isDeleted) {
               return null
             }
-            return <InputToolbar {...props} />
+            return (
+              <InputToolbar
+                {...props}
+                containerStyle={dynamicSpace(0).borderTopWidth}
+                renderSend={() => (
+                  <TouchableOpacity
+                    onPress={() => {
+                      if (!onSend) {
+                        return
+                      }
+                      onSend([{ text: props?.text?.trim() }])
+                      props.onTextChanged('')
+                    }}
+                    disabled={!props?.text}>
+                    <Box
+                      marginHorizontal={'ten'}
+                      marginBottom={'five'}
+                      width={40}
+                      height={40}
+                      justifyContent="center"
+                      alignItems="center"
+                      backgroundColor={
+                        props?.text ? 'primary' : 'disabled_deep'
+                      }
+                      borderRadius={25}>
+                      <RNImage
+                        style={{
+                          ...dynamicSpace(15).width,
+                          ...dynamicSpace(25).height,
+                        }}
+                        source={ArrowTopIcon}
+                      />
+                    </Box>
+                  </TouchableOpacity>
+                )}
+                renderComposer={(composerProps) => {
+                  return (
+                    <Box
+                      flexDirection="row"
+                      alignItems="center"
+                      flex={1}
+                      paddingTop={'ten'}>
+                      <Box
+                        borderWidth={1}
+                        borderColor="grey4"
+                        marginLeft={'xl'}
+                        borderRadius={20}
+                        alignSelf="center"
+                        flex={1}
+                        height={composerMinHeight > 50 ? composerMinHeight : 50}
+                        paddingTop={'five'}>
+                        <Composer
+                          {...composerProps}
+                          multiline={true}
+                          onTextChanged={(text) => {
+                            if (
+                              text &&
+                              text.length % 35 == 0 &&
+                              text.length / 35 <= 10
+                            ) {
+                              setComposerMinHeight(30 + 10 * (text.length / 35))
+                            }
+                            if (text.length == 0) {
+                              setComposerMinHeight(undefined)
+                            }
+                            props.onTextChanged(text)
+                          }}
+                          textInputStyle={dynamicSpace(17).fontSize}
+                          composerHeight={composerMinHeight}
+                        />
+                      </Box>
+                    </Box>
+                  )
+                }}
+              />
+            )
           }}
-          renderComposer={(props) => (
-            <Composer
-              {...props}
-              onTextChanged={(text) => {
-                if (text && text.length % 35 == 0 && text.length / 35 <= 10) {
-                  setComposerMinHeight(30 + 10 * (text.length / 35))
-                }
-                if (text.length == 0) {
-                  setComposerMinHeight(undefined)
-                }
-                props.onTextChanged(text)
-              }}
-            />
-          )}
           minComposerHeight={isDeleted ? 0 : composerMinHeight}
           maxComposerHeight={isDeleted ? 0 : undefined}
           minInputToolbarHeight={isDeleted ? 0 : undefined}

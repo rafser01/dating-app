@@ -12,7 +12,6 @@ import {
 } from './ProfileDetailsCard.styled'
 import LocationIcon from '../../assets/icons/location.png'
 import AgeIcon from '../../assets/icons/birthday_new.png'
-import EducationIcon from '../../assets/icons/education.png'
 import WorkIcon from '../../assets/icons/job_work.png'
 import HeightIcon from '../../assets/icons/height.png'
 import SchoolIcon from '../../assets/icons/school_icon.png'
@@ -36,7 +35,6 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
     church_teaching_visible,
     location,
     height,
-    education,
     school,
     school_visible,
     dating_intentions_visible,
@@ -210,23 +208,6 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
           </>
         ) : null}
       </>
-
-      {education && <ProfileDetailsHorizontalDivider />}
-
-      <ProfileDetailsContentContainer>
-        {education && (
-          <ProfileDetailsWorkContent>
-            <ProfileDetailsIcon
-              source={EducationIcon}
-              resizeMode="contain"
-              style={styles.educationIconStyle}
-            />
-            <Text style={styles.detail} numberOfLines={1} ellipsizeMode="tail">
-              {education}
-            </Text>
-          </ProfileDetailsWorkContent>
-        )}
-      </ProfileDetailsContentContainer>
     </ProfileDetailsCardContainer>
   )
 }
