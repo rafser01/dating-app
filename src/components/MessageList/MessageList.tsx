@@ -28,13 +28,7 @@ import {
 } from '../../contexts/senbird'
 import formatMessages, { sortMessageBy } from '../../utils/format-messages'
 import Image from '../../components/Image'
-import {
-  DateView,
-  DayText,
-  MessageListContainer,
-  TimeText,
-  styles,
-} from './MessageList.styled'
+import { DateView, DayText, TimeText, styles } from './MessageList.styled'
 import { TConversation } from '../../fetchers/conversations.types'
 
 import NotificationAlert from './components/NotificationAlert'
@@ -389,7 +383,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
   }
   return (
-    <MessageListContainer>
+    <Box marginBottom={'xxxl'} flex={1}>
       {showNotifation && conversationUser && !pushToken ? (
         <NotificationAlert
           onClose={() => setShowNotification(false)}
@@ -570,7 +564,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
                         borderWidth={1}
                         borderColor="grey4"
                         marginLeft={'xl'}
-                        borderRadius={20}
+                        borderRadius={30}
                         alignSelf="center"
                         flex={1}
                         height={composerMinHeight > 50 ? composerMinHeight : 50}
@@ -584,14 +578,19 @@ const MessageList = ({ authUser, conversation }: Props) => {
                               text.length % 35 == 0 &&
                               text.length / 35 <= 10
                             ) {
-                              setComposerMinHeight(30 + 10 * (text.length / 35))
+                              setComposerMinHeight(
+                                (30 + 10) * (text.length / 35)
+                              )
                             }
                             if (text.length == 0) {
                               setComposerMinHeight(undefined)
                             }
                             props.onTextChanged(text)
                           }}
-                          textInputStyle={dynamicSpace(17).fontSize}
+                          textInputStyle={{
+                            ...dynamicSpace(17).fontSize,
+                            ...dynamicSpace(10).paddingRight,
+                          }}
                           composerHeight={composerMinHeight}
                         />
                       </Box>
@@ -606,7 +605,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
           minInputToolbarHeight={isDeleted ? 0 : undefined}
         />
       )}
-    </MessageListContainer>
+    </Box>
   )
 }
 
