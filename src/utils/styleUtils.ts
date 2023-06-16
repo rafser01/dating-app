@@ -8,5 +8,6 @@ export const dynamicSpace = (value: number) => {
     width: { width: value },
     height: { height: value },
     fontSize: { fontSize: value },
+    paddingRight: { paddingRight: value },
   })
 }
