@@ -6,7 +6,6 @@ import SignUpBirthdayScreen from '../screens/SignUpBirthday'
 import SignUpGenderScreen from '../screens/SignUpGender'
 import SignUpGoToMassScreen from '../screens/SignUpGoToMass'
 import SignUpLocationScreen from '../screens/SignUpLocation'
-import SignUpModeScreen from '../screens/SignUpMode'
 import SignUpNameScreen from '../screens/SignUpName'
 import SignUpEmailScreen from '../screens/SignUpEmail'
 import SignUpNotificationScreen from '../screens/SignUpNotification'
@@ -17,10 +16,15 @@ import SignUpPhotosScreen from '../screens/SignUpPhotos'
 import SignUpProfileAnswers from '../screens/SignUpProfileAnswers'
 import { palette } from '../theme/palette'
 import WelcomeScreen from '../screens/Welcome'
-import { LABLES } from '../constants/appConstants'
-import { useNavigation } from '@react-navigation/native'
-import { useSelector } from 'react-redux'
+import SignUpWelcomeScreen from '../screens/SignUpWelcomeScreen'
+import SignUpHeightScreen from '../screens/SignUpHeight/SignUpHeight'
+import SignUpSingleAnswerScreen from '../screens/SignUpSingleAnswer'
 import { RootState } from '../store'
+import { useSelector } from 'react-redux'
+import { useNavigation } from '@react-navigation/native'
+import { SIGN_UP_SCREENS } from '../constants'
+import SignUpOptionsListScreen from '../screens/SignUpOptionsList/SignUpOptionsList'
+import { SignUpOptionsListVersion } from '../screens/SignUpOptionsList'
 
 export type AuthParamList = {
   LANDING_SCREEN: undefined
@@ -47,6 +51,10 @@ export type AuthParamList = {
   SIGN_UP_PROFILE_ANSWERS_SCREEN: undefined
   SIGN_UP_MODE_SCREEN: undefined
   SIGN_UP_WELCOME_SCREEN: undefined
+  SIGN_UP_NEW_WELCOME_SCREEN: undefined
+  SIGN_UP_HEIGHT_SCREEN: undefined
+  SIGN_UP_SINGLE_ANSWER_SCREEN: undefined
+  SIGN_UP_OPTIONS_LIST_SCREEN: undefined
 }
 
 const Stack = createNativeStackNavigator<AuthParamList>()
@@ -62,10 +70,12 @@ export function AuthNavigator() {
     if (
       user &&
       Object.keys(user).length !== 0 &&
-      user?.pending_signup_step !== LABLES.SIGN_UP_WELCOME_SCREEN
+      user?.pending_signup_step !== SIGN_UP_SCREENS.SIGN_UP_WELCOME_SCREEN
     ) {
       navigation.navigate('AUTH_NAVIGATOR', {
-        screen: user?.pending_signup_step || LABLES.SIGN_UP_EMAIL_SCREEN,
+        screen:
+          user?.pending_signup_step ||
+          SIGN_UP_SCREENS.SIGN_UP_NEW_WELCOME_SCREEN,
       })
     }
   }, [])
@@ -86,6 +96,13 @@ export function AuthNavigator() {
         component={SignUpPhoneNumberScreen}
       />
       <Stack.Screen name="SIGN_UP_OTP_SCREEN" component={SignUpOTPScreen} />
+      <Stack.Screen
+        name="SIGN_UP_NEW_WELCOME_SCREEN"
+        component={SignUpWelcomeScreen}
+        initialParams={{
+          version: 0,
+        }}
+      />
       <Stack.Screen name="SIGN_UP_NAME_SCREEN" component={SignUpNameScreen} />
       <Stack.Screen name="SIGN_UP_EMAIL_SCREEN" component={SignUpEmailScreen} />
       <Stack.Screen
@@ -101,6 +118,13 @@ export function AuthNavigator() {
         component={SignUpNotificationScreen}
       />
       <Stack.Screen
+        name="SIGN_UP_ADDING_BASIC_INFO_SCREEN"
+        component={SignUpWelcomeScreen}
+        initialParams={{
+          version: 1,
+        }}
+      />
+      <Stack.Screen
         name="SIGN_UP_WAITLIST_SCREEN"
         component={SignUpWaitListScreen}
       />
@@ -109,8 +133,19 @@ export function AuthNavigator() {
         component={SignUpGenderScreen}
       />
       <Stack.Screen
+        name="SIGN_UP_HEIGHT_SCREEN"
+        component={SignUpHeightScreen}
+      />
+      <Stack.Screen
         name="SIGN_UP_GO_TO_MASS_SCREEN"
         component={SignUpGoToMassScreen}
+      />
+      <Stack.Screen
+        name="SIGN_UP_PROFILE_WITH_PERSONALITY_INFO_SCREEN"
+        component={SignUpWelcomeScreen}
+        initialParams={{
+          version: 2,
+        }}
       />
       <Stack.Screen
         name="SIGN_UP_PHOTOS_SCREEN"
@@ -120,7 +155,39 @@ export function AuthNavigator() {
         name="SIGN_UP_PROFILE_ANSWERS_SCREEN"
         component={SignUpProfileAnswers}
       />
-      <Stack.Screen name="SIGN_UP_MODE_SCREEN" component={SignUpModeScreen} />
+      <Stack.Screen
+        name="SIGN_UP_SINGLE_ANSWER_SCREEN"
+        component={SignUpSingleAnswerScreen}
+      />
+      <Stack.Screen
+        name="SIGN_UP_OPTIONS_LIST_SCREEN" // TODO: rename the route to SIGN_UP_OPTIONS_LIST_SCREEN_EDUCATION_LEVEL
+        component={SignUpOptionsListScreen}
+        initialParams={{
+          source: SignUpOptionsListVersion.HIGHEST_EDUCATION_LEVEL,
+        }}
+      />
+      <Stack.Screen
+        name="SIGN_UP_OPTIONS_LIST_SCREEN_MASS"
+        component={SignUpOptionsListScreen}
+        initialParams={{
+          source: SignUpOptionsListVersion.MASS_ATTENDANCE,
+        }}
+      />
+      <Stack.Screen
+        name="SIGN_UP_OPTIONS_LIST_SCREEN_CHURCH_TEACHING"
+        component={SignUpOptionsListScreen}
+        initialParams={{
+          source: SignUpOptionsListVersion.CHURCH_TEACHINGS,
+        }}
+      />
+      <Stack.Screen
+        name="SIGN_UP_OPTIONS_LIST_SCREEN_DATING_INTENTION"
+        component={SignUpOptionsListScreen}
+        initialParams={{
+          source: SignUpOptionsListVersion.DATING_INTENTIONS,
+        }}
+      />
+
       <Stack.Screen name="SIGN_UP_WELCOME_SCREEN" component={WelcomeScreen} />
     </Stack.Navigator>
   )

@@ -22,7 +22,6 @@ export const ProfileDetailsCardContainer = styled.View`
 
 export const ProfileDetailsContentContainer = styled.View`
   flex-direction: row;
-  width: ${ITEM_WIDTH}px;
 `
 export const ProfileDetailsWorkContent = styled.View`
   flex-direction: row;
@@ -39,10 +38,11 @@ export const ProfileDetailsVerticalDivider = styled.View`
   margin-right: 5px;
 `
 export const ProfileDetailsHorizontalDivider = styled.View`
-  height: 1.2px;
-  width: 100%;
+  height: 1px;
+  width: 108%;
   margin-vertical: 10px;
   background-color: ${({ theme }) => theme.colors.divider};
+  margin-left: -10px;
 `
 
 export const ProfileDetailsIcon = styled(FastImage)`
@@ -53,18 +53,19 @@ export const ProfileDetailsIcon = styled(FastImage)`
 export const styles = StyleSheet.create({
   ageContainer: {
     flexDirection: 'row',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     alignItems: 'center',
-    flex: 1,
+    // flex: ,
   },
   detail: {
     fontSize: INFO_FONT_SIZE,
+    // marginLeft: 5
   },
   locationContainer: {
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    flex: 7,
+    // flex: ,
     paddingRight: spacing['tiny'],
   },
   shadowStyle: {
@@ -74,12 +75,24 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.16,
   },
   elevationStyle: { elevation: 8 },
-  profileDetailsIcon: { width: 20, height: 20, marginHorizontal: 5 },
+  profileDetailsIcon: { width: 30, height: 30 },
   profileLocationIcon: {
     marginRight: 5,
-    width: 18,
-    height: 18,
+    width: 25,
+    height: 25,
   },
-  workIconStyle: { marginRight: 10, width: 18, height: 18 },
+  workIconStyle: { marginLeft: 2, width: 25, height: 25 },
   educationIconStyle: { marginLeft: -7, width: 28, height: 28, marginRight: 5 },
+  ageText: { fontSize: INFO_FONT_SIZE, marginLeft: 5 },
+  workJobText: { fontSize: INFO_FONT_SIZE, marginLeft: 5 },
+  schoolIconStyle: { width: 30, height: 30 },
+  massIconStyle: { width: 25, height: 25, marginLeft: 2 },
+  churchText: { fontSize: INFO_FONT_SIZE, marginLeft: 6 },
+  dividerHorizontal: { marginVertical: 15 },
+  profileDetailsContentContainer: { flex: 1, justifyContent: 'flex-start' },
+  goto_mass: {
+    fontSize: INFO_FONT_SIZE,
+    marginLeft: 5,
+    textTransform: 'capitalize',
+  },
 })

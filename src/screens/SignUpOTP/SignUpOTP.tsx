@@ -40,6 +40,7 @@ import { AppDispatch, updateReferAward } from '../../store'
 import { ampli } from '../../ampli'
 import { CommonActions } from '@react-navigation/native'
 import { captureException } from '@sentry/react-native'
+import { SignUpWelcomeVersion } from '../SignUpWelcomeScreen'
 
 const CELL_COUNT = 6
 
@@ -173,7 +174,10 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             AppEventsLogger.logEvent('Start Signup')
 
             navigation.navigate(
-              response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'
+              response.pending_signup_step || 'SIGN_UP_NEW_WELCOME_SCREEN',
+              {
+                version: SignUpWelcomeVersion.WELCOME,
+              }
             )
           }
         },

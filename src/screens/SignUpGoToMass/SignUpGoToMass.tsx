@@ -37,7 +37,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
     (body: TUserUpdateRequest) =>
       updateUserProfile({
         ...body,
-        pending_signup_step: 'SIGN_UP_MODE_SCREEN',
+        pending_signup_step: 'SIGN_UP_PHOTOS_SCREEN',
       }),
     {
       onSuccess: (response: TUser) => {
@@ -45,7 +45,7 @@ const SignUpGoToMassScreen = ({ navigation }: SignUpGoToMassProps) => {
         ampli.identify(undefined, { mass_attendance: selectedGoToMass })
 
         navigation.navigate(
-          response.pending_signup_step || 'SIGN_UP_MODE_SCREEN'
+          response.pending_signup_step || 'SIGN_UP_PHOTOS_SCREEN'
         )
       },
     }

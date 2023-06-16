@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react'
-import { Modal, View, Platform } from 'react-native'
+import { Modal, View, Platform, TouchableOpacity } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 
 import {
@@ -8,9 +8,6 @@ import {
   SettingsContainerUserItem,
   SettingsContainerItemIcon,
   SettingsUserNameContainer,
-  Header,
-  HeaderButton,
-  IconButton,
   VersionText,
   SubscribeContainer,
   SubscribeText,
@@ -18,27 +15,23 @@ import {
   AVATAR_WIDTH,
 } from './Settings.styled'
 import Text from '../../components/Text'
-import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 import AccountModal from '../../components/AccountModal'
 import SettingIcon from '../../assets/icons/settings.png'
 import PenIcon from '../../assets/icons/pen.png'
 import HandIcon from '../../assets/icons/hand-wave.png'
 import PreferenceIcon from '../../assets/icons/preference.png'
-import SettingsMode from './components/SettingsMode'
+import EditIcon from '../../assets/icons/editPen.png'
 import { SettingsProps } from '.'
 import WebViewModal from '../../components/WebViewModal'
 import { Url } from '../../constants/urls'
-import { typography } from '../../theme'
+import { palette, typography } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
 import app from '../../../app.json'
 
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
-import LeftIcon from '../../assets/icons/left-icon.png'
 import Image from '../../components/Image'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { getVersion } from '../../utils/version'
 import { Subscription } from './SubscriptionModal'
-import { Color } from '../../theme/color'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../store'
 import useSubscription from '../../hooks/use-subscription'
@@ -48,6 +41,9 @@ import { getAvatarImage, getAvatarUrl } from '../../utils/media'
 import { useDispatch } from 'react-redux'
 import { setOpenEmailSettings } from '../../store/navigation'
 import { EmptySectionContainer } from '../../components/EmptySection/EmptySection.styled'
+import { RestyleText } from '../../components/ReStyleText'
+import { Box } from '../../components/Box'
+import { dynamicSpace } from '../../utils/styleUtils'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { to } = props.params
@@ -57,17 +53,12 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   )
   const dispatch = useDispatch<AppDispatch>()
   const [showProfileModal, setShowProfileModal] = useState<boolean>(false)
-  const [showModeModal, setShowModeModal] = useState<boolean>(false)
   const [showPreferencesModal, setShowPreferencesModal] =
     useState<boolean>(false)
   const [showHelpModal, setShowHelpModal] = useState<boolean>(false)
   const [showAccountModal, setShowAccountModal] = useState<boolean>(false)
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
-  const toCapitalizeFirstLetter = (mode: string): string => {
-    const _mode = `${mode}`
-    return `${_mode.charAt(0).toUpperCase()}${_mode.slice(1).toLowerCase()}`
-  }
 
   const version = useMemo(() => {
     const version = getVersion()
@@ -131,23 +122,13 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
         ) : (
           <EmptySectionContainer />
         )}
-
-        <SettingsContainerItem onPress={() => setShowModeModal(true)}>
-          <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
-            {translate('settings.mode')}
+        <SettingsContainerItem onPress={() => setShowProfileModal(true)}>
+          <Text size={22} style={styles.locationLabel}>
+            {translate('settings.editProfile')}
           </Text>
-          <View style={styles.rowCenter}>
-            <Text size={18} style={styles.modeTextStyle}>
-              {user?.match_mode
-                ? toCapitalizeFirstLetter(user?.match_mode)
-                : translate('settings.selectMode')}
-            </Text>
-            <SettingsContainerItemIcon
-              source={ArrowRightIcon}
-              style={styles.arrowRightIcon}
-            />
-          </View>
+          <SettingsContainerItemIcon source={EditIcon} />
         </SettingsContainerItem>
+
         <SettingsContainerItem onPress={() => setShowPreferencesModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
             {translate('settings.preferences')}
@@ -169,27 +150,6 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             style={styles.iconStyle}
           />
         </SettingsContainerItem>
-        <SettingsContainerItem
-          onPress={() =>
-            navigation.navigate('SIGN_UP_LOCATION_SCREEN', { from: 'settings' })
-          }>
-          <Text size={22} style={styles.locationLabel}>
-            {translate('settings.location')}
-          </Text>
-          <View style={styles.rowCenter}>
-            <Text
-              size={18}
-              style={styles.locationText}
-              numberOfLines={1}
-              ellipsizeMode="tail">
-              {user?.location}
-            </Text>
-            <SettingsContainerItemIcon
-              source={ArrowRightIcon}
-              style={styles.arrowRightIcon}
-            />
-          </View>
-        </SettingsContainerItem>
         <SettingsContainerItem>
           <VersionText>
             {`Version: ${version} ${Config.TARGET_NAME}`}
@@ -200,35 +160,38 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           animationType="slide"
           transparent={false}
           visible={showProfileModal}>
-          <SafeAreaView>
-            <Header>
-              <Text
-                size={Platform.OS === 'ios' ? 22 : 20}
-                align="center"
-                weight="bold"
-                font="alata"
-                color={Color.PURPLE}>
-                {translate('common.gather')}
-              </Text>
-              <HeaderButton
+          <>
+            <View style={styles.modalHeader}>
+              <View style={dynamicSpace(0.33).flex} />
+              <View style={styles.modalFirstName}>
+                <Text
+                  size={Platform.OS === 'ios' ? 22 : 20}
+                  align="center"
+                  weight="bold"
+                  font="alata"
+                  color={palette.black}>
+                  {user?.first_name}
+                </Text>
+              </View>
+              <TouchableOpacity
+                style={styles.doneAction}
                 hitSlop={{ top: 15, left: 15, bottom: 15, right: 15 }}
                 onPress={() => setShowProfileModal(false)}>
-                <IconButton source={LeftIcon} />
-              </HeaderButton>
-            </Header>
-          </SafeAreaView>
+                <Box alignSelf="center">
+                  <RestyleText
+                    fontFamily="Poppins-Medium"
+                    fontWeight="600"
+                    fontSize={15}
+                    color="primary">
+                    {translate('common.done')}
+                  </RestyleText>
+                </Box>
+              </TouchableOpacity>
+            </View>
+          </>
           <SettingsNavigator />
         </Modal>
 
-        <Modal
-          animationType="slide"
-          transparent={false}
-          visible={showModeModal}>
-          <SettingsMode
-            onSuccess={() => setShowModeModal(false)}
-            onCancel={() => setShowModeModal(false)}
-          />
-        </Modal>
         <AccountModal
           visible={showAccountModal}
           expandEmailSettings={!!openEmailSettings}

@@ -29,3 +29,55 @@ export const navigateToChatScreen = async (channelId: string | null) => {
     captureException(error as Error, '', '')
   }
 }
+
+export const onboardingProgress = (
+  screenName: string,
+  completedPage: boolean,
+  version?: number
+) => {
+  let currentProgress = 0
+  switch (screenName) {
+    case 'SIGN_UP_NAME_SCREEN':
+      currentProgress = 1
+      break
+    case 'SIGN_UP_EMAIL_SCREEN':
+      currentProgress = 2
+      break
+    case 'SIGN_UP_BIRTHDAY_SCREEN':
+      currentProgress = 3
+      break
+    case 'SIGN_UP_NOTIFICATION_SCREEN':
+      currentProgress = 4
+      break
+    case 'SIGN_UP_LOCATION_SCREEN':
+      currentProgress = 5
+      break
+    case 'SIGN_UP_GENDER_SCREEN':
+      currentProgress = 6
+      break
+    case 'SIGN_UP_HEIGHT_SCREEN':
+      currentProgress = 7
+      break
+    case 'SIGN_UP_SINGLE_ANSWER':
+      currentProgress = 8 + (version ? version : 0)
+      break
+    case 'SIGN_UP_OPTIONS_LIST_SCREEN':
+      currentProgress = 11 + (version ? version : 0)
+      break
+    case 'SIGN_UP_DATING_INTENTIONS_SCREEN':
+      currentProgress = 14
+      break
+    case 'SIGN_UP_PHOTOS_SCREEN':
+      currentProgress = 15
+      break
+    case 'SIGN_UP_PROFILE_ANSWERS_SCREEN':
+      currentProgress = 16
+      break
+  }
+
+  if (!completedPage) {
+    currentProgress -= 1
+  }
+
+  return currentProgress / 17.0
+}

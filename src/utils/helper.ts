@@ -67,3 +67,25 @@ export const mergeRecommendations = (
   const updated = _.unionBy(source, latest, 'id')
   return updated
 }
+
+const usPhoneNumberRegex =
+  /(\+?1\s*[-.\s]?)?\(?(\d{3})\)?[-.\s]?(\d{3})[-.\s]?(\d{4})/
+const foreignPhoneNumberRegex = /((\+|00)\d{1,3}|[^\d+])+(\d{5,14})/
+
+export const domesticPhoneNumberContained = (message: string) => {
+  const match = usPhoneNumberRegex.exec(message)
+
+  return match ? match[0] : null
+}
+
+export const foreignPhoneNumberContained = (message: string) => {
+  const domesticPhoneNumber = usPhoneNumberRegex.test(message)
+  if (domesticPhoneNumber) {
+    // this is a US phone number, so we should ignore it for this function's purpose
+    return null
+  }
+
+  const match = foreignPhoneNumberRegex.exec(message)
+
+  return match ? match[0] : null
+}

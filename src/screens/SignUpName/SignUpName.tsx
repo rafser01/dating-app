@@ -15,10 +15,13 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
+import { onboardingProgress } from '../../service/helper'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const [name, setName] = useState('')
-  const [progress, setProgress] = useState(0.5)
+  const [progress, setProgress] = useState(
+    onboardingProgress('SIGN_UP_NAME_SCREEN', false)
+  )
   const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
@@ -27,7 +30,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
     (body: TUserUpdateRequest) =>
       updateUserProfile({
         ...body,
-        pending_signup_step: 'SIGN_UP_BIRTHDAY_SCREEN',
+        pending_signup_step: 'SIGN_UP_EMAIL_SCREEN',
       }),
     {
       onSuccess: (response: TUser) => {
@@ -35,16 +38,14 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
         ampli.identify(undefined, { name })
         ampli.fillName()
         navigation.navigate(
-          response.pending_signup_step || 'SIGN_UP_BIRTHDAY_SCREEN'
+          response.pending_signup_step || 'SIGN_UP_EMAIL_SCREEN'
         )
       },
     }
   )
 
   useEffect(() => {
-    if (name && progress < 1) {
-      setProgress(progress + 1)
-    }
+    setProgress(onboardingProgress('SIGN_UP_NAME_SCREEN', !!name))
   }, [name])
 
   const handleNextPress = async () => {
@@ -60,6 +61,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
         disabled={name.trim().length < 3}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNextPress}
+        closeIcon={false}
         subtext={translate('signupName.whatShouldYourMatchesCallYou')}>
         <SignUpPhoneNameContainer>
           <Input

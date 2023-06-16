@@ -2,7 +2,7 @@ import { useNavigation } from '@react-navigation/native'
 import React from 'react'
 import { useState } from 'react'
 import { useEffect } from 'react'
-import { Keyboard } from 'react-native'
+import { Keyboard, Platform, StyleSheet } from 'react-native'
 import { ActivityIndicator, IconButton } from 'react-native-paper'
 import { testAutomationIds } from '../../constants'
 
@@ -56,7 +56,9 @@ const SignUpTemplate = ({
           <SignUpTemplateView>
             <SignUpTemplateImage source={icon} resizeMode="contain" />
           </SignUpTemplateView>
-          <SignUpTemplateTitle>{title}</SignUpTemplateTitle>
+          <SignUpTemplateTitle style={styles.title}>
+            {title}
+          </SignUpTemplateTitle>
           {children}
           <SignUpTemplateSubText>{subtext}</SignUpTemplateSubText>
         </SignUpTemplateContent>
@@ -86,3 +88,10 @@ const SignUpTemplate = ({
 }
 
 export default SignUpTemplate
+
+const styles = StyleSheet.create({
+  title: {
+    fontWeight: Platform.OS == 'ios' ? 'bold' : '500',
+    fontSize: Platform.OS == 'ios' ? 32 : 30,
+  },
+})

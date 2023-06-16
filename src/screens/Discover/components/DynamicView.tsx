@@ -7,8 +7,8 @@ type Props = {
   isLikesDecisionVisible: boolean
   setLikesDecisionVisible: (v: boolean) => void
 }
-
-export const DynamicView: React.FC<Props> = forwardRef(({ children }) => {
+// eslint-disable-next-line
+export const DynamicView: React.FC<Props> = forwardRef(({ children }, ref) => {
   const { white, gradientGray1, gradientGray2, gradientGray3 } = theme.colors
   return (
     <LinearGradient

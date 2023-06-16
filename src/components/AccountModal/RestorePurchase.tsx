@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Alert, Platform, View } from 'react-native'
+import { Alert, Platform, TouchableOpacity, View } from 'react-native'
 import { Divider } from 'react-native-paper'
 import { getAvailablePurchases } from 'react-native-iap'
 import * as Sentry from '@sentry/react-native'
@@ -23,7 +23,6 @@ import { Color } from '../../theme/color'
 import { useDispatch } from 'react-redux'
 import { AppDispatch } from '../../store'
 import { getUserThunk, setUser } from '../../store/user'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 import { translate } from '../../i18n'
 import { captureException } from '../../utils/sentry'
 
@@ -41,7 +40,7 @@ export const RestorePurchase: React.FC = () => {
         timeOutId = setInterval(async () => {
           const user = await getMe()
           if (user?.subscription) {
-            dispatch(getUserThunk)
+            dispatch(getUserThunk())
             dispatch(setUser(user))
             clearInterval(timeOutId)
             setLoading(false)

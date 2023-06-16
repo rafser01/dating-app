@@ -28,7 +28,6 @@ function ProfileAnswerCard({
     <ProfileAnswerCardContainer style={[dynamicStyles, animateStyle]}>
       <Text style={styles.question}>{question}</Text>
       <Text numberOfLines={8} ellipsizeMode="tail" style={styles.answer}>
-        {' '}
         {answer}
       </Text>
       {loading && (

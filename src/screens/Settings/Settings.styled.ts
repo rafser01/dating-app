@@ -65,7 +65,7 @@ export const IconButton = styled.Image`
 export const SettingTitleText = styled(Text)`
   font-size: 16px;
   margin-top: 20px;
-  margin-left: 10px;
+
   font-weight: bold;
   color: ${({ theme }) => theme.colors.paragraph};
 `
@@ -161,4 +161,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignContent: 'center',
   },
+  modalHeader: {
+    marginTop: 60,
+    paddingHorizontal: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  doneAction: { justifyContent: 'flex-end', flexDirection: 'row', flex: 0.33 },
+  modalFirstName: { justifyContent: 'center', flex: 0.33 },
 })
