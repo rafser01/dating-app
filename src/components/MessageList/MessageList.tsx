@@ -16,6 +16,7 @@ import { MessageListShimmer } from './Shimmer'
 import { format, isToday, isYesterday } from 'date-fns'
 import { useNetInfo } from '@react-native-community/netinfo'
 import { diff } from 'deep-object-diff'
+import KeyboardManager from 'react-native-keyboard-manager'
 
 import { registerForPushNotificationsAsync } from '../../utils/push-notifications'
 import { getUserProfile } from '../../fetchers/users'
@@ -93,6 +94,12 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
   }
 
+  useEffect(() => {
+    KeyboardManager.setEnableAutoToolbar(false)
+    return () => {
+      KeyboardManager.setEnableAutoToolbar(true)
+    }
+  }, [])
   useEffect(() => {
     if (readConversationUserData) {
       compareAndUpdate(conversationUser || {}, readConversationUserData)
