@@ -95,9 +95,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
   }
 
   useEffect(() => {
-    KeyboardManager.setEnableAutoToolbar(false)
+    KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
     return () => {
-      KeyboardManager.setEnableAutoToolbar(true)
+      KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
     }
   }, [])
   useEffect(() => {
