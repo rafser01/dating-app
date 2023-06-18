@@ -75,7 +75,7 @@ export function AuthNavigator() {
       navigation.navigate('AUTH_NAVIGATOR', {
         screen:
           user?.pending_signup_step ||
-          SIGN_UP_SCREENS.SIGN_UP_NEW_WELCOME_SCREEN,
+          SIGN_UP_SCREENS.SIGN_UP_PHONE_NUMBER_SCREEN,
       })
     }
   }, [])
