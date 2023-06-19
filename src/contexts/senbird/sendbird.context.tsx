@@ -118,9 +118,9 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
     )
   }
   const sendMessageAnalytics = async (user: TUser) => {
-    if (user.match_mode && user.location) {
+    if (user.location) {
       const eventParams = {
-        mode: user.match_mode,
+        mode: user.match_mode || 'DATE',
         location: user.location,
       }
       const sourceUser = store.getState()?.auth?.user
