@@ -5,8 +5,10 @@ import {
   Platform,
   View,
   ViewStyle,
+  TextInput,
 } from 'react-native'
-import { TextInput } from 'react-native-gesture-handler'
+import KeyboardManager from 'react-native-keyboard-manager'
+
 import * as Animatable from 'react-native-animatable'
 import { palette } from '../../../theme'
 import { styles } from '../LikesDecision.styles'
@@ -36,12 +38,24 @@ export const TextBox: React.FC<Props> = ({
       setBottomMargin && setBottomMargin(0)
     })
   }, [])
+
+  useEffect(() => {
+    KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
+
+    return () => {
+      KeyboardManager.setEnableAutoToolbar(true)
+    }
+  }, [])
   return (
     <KeyboardAvoidingView
       style={[styles.comment, style]}
       behavior={Platform.OS == 'android' ? 'height' : 'padding'}
       enabled>
       <TextInput
+        returnKeyType="done"
+        onSubmitEditing={() => {
+          Keyboard && Keyboard.dismiss()
+        }}
         maxLength={180}
         multiline={true}
         placeholder={
@@ -52,7 +66,7 @@ export const TextBox: React.FC<Props> = ({
         placeholderTextColor={palette.grey4}
         value={inputText}
         onChangeText={setInputText}
-        style={type == 'comment' ? styles.commentInput : styles.messageInput}
+        style={type == 'comment' ? styles.commentInput : styles.messageInput} // add change here
       />
       {type == 'comment' && (
         <View style={styles.doneGroup}>

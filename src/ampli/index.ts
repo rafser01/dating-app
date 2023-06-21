@@ -1,4 +1,5 @@
 /* tslint:disable */
+
 /* eslint-disable */
 /**
  * Ampli - A strong typed wrapper for your Analytics
@@ -492,7 +493,7 @@ export interface BranchOpenProperties {
 
 export interface AccountCreatedProperties {
   is_profile_completed?: any
-  phone?: any
+  phone: any
 }
 
 export interface AgreeGuidelinesProperties {
@@ -618,7 +619,7 @@ export interface FillOccupationProperties {
 }
 
 export interface FillPhoneNumberProperties {
-  phone?: any
+  phone: any
 }
 
 export interface FillSchoolProperties {
@@ -659,7 +660,7 @@ export interface LikeProperties {
 }
 
 export interface LoginProperties {
-  phone?: any
+  phone: any
 }
 
 export interface MassAttendanceProperties {
@@ -724,6 +725,14 @@ export interface ReferralFailedNotValidProperties {
   referral_link?: any
 }
 
+export interface SendDomesticPhoneNumberProperties {
+  phone: any
+}
+
+export interface SendForeignPhoneNumberProperties {
+  phone: any
+}
+
 export interface SendMessageProperties {
   location?: any
   mode?: any
@@ -768,7 +777,7 @@ export interface SurveyResponseProperties {
 }
 
 export interface VerifyPhoneNumberProperties {
-  phone?: any
+  phone: any
 }
 
 export interface WidenPreferencesProperties {
@@ -807,7 +816,7 @@ export class BranchOpen implements BaseEvent {
 export class AccountCreated implements BaseEvent {
   event_type = 'Account Created'
 
-  constructor(public event_properties?: AccountCreatedProperties) {
+  constructor(public event_properties: AccountCreatedProperties) {
     this.event_properties = event_properties
   }
 }
@@ -1037,7 +1046,7 @@ export class FillPersonalityLeadIntro implements BaseEvent {
 export class FillPhoneNumber implements BaseEvent {
   event_type = 'Fill Phone Number'
 
-  constructor(public event_properties?: FillPhoneNumberProperties) {
+  constructor(public event_properties: FillPhoneNumberProperties) {
     this.event_properties = event_properties
   }
 }
@@ -1069,7 +1078,7 @@ export class Like implements BaseEvent {
 export class Login implements BaseEvent {
   event_type = 'Login'
 
-  constructor(public event_properties?: LoginProperties) {
+  constructor(public event_properties: LoginProperties) {
     this.event_properties = event_properties
   }
 }
@@ -1156,6 +1165,22 @@ export class ReferralLink implements BaseEvent {
   event_type = 'REFERRAL_LINK'
 }
 
+export class SendDomesticPhoneNumber implements BaseEvent {
+  event_type = 'Send Domestic Phone Number'
+
+  constructor(public event_properties: SendDomesticPhoneNumberProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class SendForeignPhoneNumber implements BaseEvent {
+  event_type = 'Send Foreign Phone Number'
+
+  constructor(public event_properties: SendForeignPhoneNumberProperties) {
+    this.event_properties = event_properties
+  }
+}
+
 export class SendMessage implements BaseEvent {
   event_type = 'Send Message'
 
@@ -1187,7 +1212,7 @@ export class UploadPhotos implements BaseEvent {
 export class VerifyPhoneNumber implements BaseEvent {
   event_type = 'Verify Phone Number'
 
-  constructor(public event_properties?: VerifyPhoneNumberProperties) {
+  constructor(public event_properties: VerifyPhoneNumberProperties) {
     this.event_properties = event_properties
   }
 }
@@ -1370,7 +1395,7 @@ export class Ampli {
    * @param options Amplitude event options.
    */
   accountCreated(
-    properties?: AccountCreatedProperties,
+    properties: AccountCreatedProperties,
     options?: EventOptions,
   ) {
     return this.track(new AccountCreated(properties), options);
@@ -1978,7 +2003,7 @@ export class Ampli {
    * @param options Amplitude event options.
    */
   fillPhoneNumber(
-    properties?: FillPhoneNumberProperties,
+    properties: FillPhoneNumberProperties,
     options?: EventOptions,
   ) {
     return this.track(new FillPhoneNumber(properties), options);
@@ -2046,7 +2071,7 @@ export class Ampli {
    * @param options Amplitude event options.
    */
   login(
-    properties?: LoginProperties,
+    properties: LoginProperties,
     options?: EventOptions,
   ) {
     return this.track(new Login(properties), options);
@@ -2236,6 +2261,40 @@ export class Ampli {
   }
 
   /**
+   * Send Domestic Phone Number
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Send%20Domestic%20Phone%20Number)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param properties The event's properties (e.g. phone)
+   * @param options Amplitude event options.
+   */
+  sendDomesticPhoneNumber(
+    properties: SendDomesticPhoneNumberProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new SendDomesticPhoneNumber(properties), options);
+  }
+
+  /**
+   * Send Foreign Phone Number
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Send%20Foreign%20Phone%20Number)
+   *
+   * Owner: Rakin Afser
+   *
+   * @param properties The event's properties (e.g. phone)
+   * @param options Amplitude event options.
+   */
+  sendForeignPhoneNumber(
+    properties: SendForeignPhoneNumberProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new SendForeignPhoneNumber(properties), options);
+  }
+
+  /**
    * Send Message
    *
    * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Send%20Message)
@@ -2312,7 +2371,7 @@ export class Ampli {
    * @param options Amplitude event options.
    */
   verifyPhoneNumber(
-    properties?: VerifyPhoneNumberProperties,
+    properties: VerifyPhoneNumberProperties,
     options?: EventOptions,
   ) {
     return this.track(new VerifyPhoneNumber(properties), options);
