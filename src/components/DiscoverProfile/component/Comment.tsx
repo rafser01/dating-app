@@ -124,5 +124,5 @@ export const Comment: React.FC<Props> = forwardRef(
   }
 )
 const styles = StyleSheet.create({
-  container: { width: '90%', alignSelf: 'center' },
+  container: { width: '92%', alignSelf: 'center' },
 })
