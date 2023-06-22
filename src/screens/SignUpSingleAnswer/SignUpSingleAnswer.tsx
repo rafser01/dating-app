@@ -25,8 +25,8 @@ import { ampli } from '../../ampli'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
-  const version = route.params ? route.params.version : 0
-
+  const version = route.params?.version | 0
+  const type: 'sign_up' | 'edit' = route.params?.typeOfEdit
   const enumCount = Object.keys(SignUpSingleAnswerVersion).length / 2 // Divide by 2 to exclude reverse mapping keys
 
   let nextPage = 'SIGN_UP_SINGLE_ANSWER_SCREEN'
@@ -41,7 +41,16 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
   const [progress, setProgress] = useState(
     onboardingProgress('SIGN_UP_SINGLE_ANSWER', false)
   )
-  const [visibleOnProfile, setVisibleOnProfile] = useState(true)
+  const getDefaultVisibility = () => {
+    if (type == 'sign_up') {
+      return true
+    } else if (type == 'edit') {
+      return false
+    }
+  }
+  const [visibleOnProfile, setVisibleOnProfile] = useState(
+    getDefaultVisibility()
+  )
   const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
@@ -57,7 +66,6 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
         dispatch(setUser(response))
         // ampli.identify(undefined, { height: selectedHeight })
         //TODO: change over to identifying the right properties
-
         navigation.navigate(response.pending_signup_step || nextPage, {
           version: nextVersion,
         })
@@ -68,7 +76,7 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
   useEffect(() => {
     setProgress(onboardingProgress('SIGN_UP_SINGLE_ANSWER', true, version))
     setValue('')
-    setVisibleOnProfile(false)
+    // setVisibleOnProfile(false)
   }, [version])
 
   const handleNext = async () => {
@@ -96,7 +104,6 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
 
     await mutateUpdateUserProfile(payload)
   }
-
   let question: TxKeyPath = 'signupSingleAnswer.whereDoYouWork'
   let hint: TxKeyPath = 'signupSingleAnswer.addWorkplace'
   if (version == SignUpSingleAnswerVersion.WORK) {

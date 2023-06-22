@@ -76,6 +76,9 @@ export function AuthNavigator() {
         screen:
           user?.pending_signup_step ||
           SIGN_UP_SCREENS.SIGN_UP_PHONE_NUMBER_SCREEN,
+        params: {
+          typeOfEdit: 'sign_up',
+        },
       })
     }
   }, [])

@@ -43,7 +43,7 @@ export const TextBox: React.FC<Props> = ({
     KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
 
     return () => {
-      KeyboardManager.setEnableAutoToolbar(true)
+      KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
     }
   }, [])
   return (
