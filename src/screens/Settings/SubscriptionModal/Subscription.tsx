@@ -42,7 +42,6 @@ import WebViewModal from '../../../components/WebViewModal'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, RootState } from '../../../store'
 import { getUserThunk } from '../../../store/user'
-import useSubscription from '../../../hooks/use-subscription'
 import { useSelector } from 'react-redux'
 import { updateReceipt } from './Subscription.api'
 import { FlatList, ScrollView } from 'react-native-gesture-handler'
@@ -51,13 +50,15 @@ import { Url } from '../../../constants'
 import { SENTRY_LOG } from '../../../constants/sentryLog'
 import { translate } from '../../../i18n'
 import { ampli } from '../../../ampli'
+import { withIAPContext } from 'react-native-iap'
+import { useSubscriptionV2 } from '../../../hooks/use-subscription/useSubscription_v2'
 
 let currentSlideIndex = 0
 let timer: undefined | ReturnType<typeof setInterval> | number
 
 let carouselTimer: number | undefined = 0
 
-export const Subscription: React.FC<SubscriptionModalProps> = ({
+const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
   close,
 }) => {
@@ -70,6 +71,8 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
 
   const dispatch = useDispatch<AppDispatch>()
   const { user } = useSelector((state: RootState) => state.auth)
+  const { isSubscriptionListLoading, subscriptionProducts: packages } =
+    useSelector((state: RootState) => state.commonStore)
   const list = useRef()
   const [contentOffset, setContentOffset] = useState(null)
 
@@ -96,9 +99,14 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
       },
     }
   )
-  const { packages, requestPurchase, areProductsLoading } = useSubscription({
+
+  const { subscriptionProducts } = useSelector(
+    (state: RootState) => state.commonStore
+  )
+  const { requestPurchase } = useSubscriptionV2({
     setLoading,
     mutateReceipt,
+    subscriptionProducts,
   })
 
   useEffect(() => {
@@ -251,7 +259,7 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
           {/** packages */}
           <PackagesContainer>
             <PointerContainer>
-              {areProductsLoading && (
+              {isSubscriptionListLoading && (
                 <ActivityIndicator size={'large'} color="#842BD7" />
               )}
               {[0, 1].map((item, index) => {
@@ -341,3 +349,5 @@ export const Subscription: React.FC<SubscriptionModalProps> = ({
     </Modal>
   )
 }
+
+export const Subscription = withIAPContext(SubscriptionModal)

@@ -45,6 +45,7 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
     if (type == 'sign_up') {
       return true
     } else if (type == 'edit') {
+      // TODO: this is temporary. On edit we don't return this component. So remove else if block and test it
       return false
     }
   }

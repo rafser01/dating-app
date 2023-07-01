@@ -78,7 +78,7 @@ android {
         applicationId 'com.bauhauslabs.koin'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 263
+        versionCode 264
         versionName "3.17.1"
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
         missingDimensionStrategy 'store', 'play'
@@ -112,7 +112,8 @@ android {
                 }
             }
         }
-        resValue "string", "build_config_package", "com.bauhauslabs.koin" 
+        resValue "string", "build_config_package", "com.bauhauslabs.koin"
+        missingDimensionStrategy "store", "play"
     }
 
     if (isNewArchitectureEnabled()) {
