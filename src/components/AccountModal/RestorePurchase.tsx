@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Alert, Platform, TouchableOpacity, View } from 'react-native'
 import { Divider } from 'react-native-paper'
-import { getAvailablePurchases } from 'react-native-iap'
+import { getAvailablePurchases, useIAP, withIAPContext } from 'react-native-iap'
 import * as Sentry from '@sentry/react-native'
 
 import { SettingsContainerItemIcon } from '../../screens/Settings/Settings.styled'
@@ -13,7 +13,7 @@ import {
   MembershipDetailText,
   styles,
 } from './AccountModal.styled'
-import useSubscription from '../../hooks/use-subscription'
+
 import { useMutation } from 'react-query'
 import { updateReceipt } from '../../screens/Settings/SubscriptionModal/Subscription.api'
 import { ReceiptPostRequest } from '../../screens/Settings/SubscriptionModal/Subscription.props'
@@ -28,9 +28,9 @@ import { captureException } from '../../utils/sentry'
 
 let timeOutId: undefined | ReturnType<typeof setInterval>
 
-export const RestorePurchase: React.FC = () => {
+const RestorePurchaseComponent: React.FC = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
-  const { rniapInitialized } = useSubscription({})
+  const { connected } = useIAP()
   const dispatch = useDispatch<AppDispatch>()
 
   const { mutate: mutateReceipt } = useMutation(
@@ -78,7 +78,7 @@ export const RestorePurchase: React.FC = () => {
           style={styles.membershipBlockContainer}
           onPress={async () => {
             setLoading(true)
-            if (rniapInitialized) {
+            if (connected) {
               try {
                 const availablePurchases = await getAvailablePurchases()
                 const sortedAvailablePurchases = availablePurchases.sort(
@@ -125,3 +125,5 @@ export const RestorePurchase: React.FC = () => {
     </>
   )
 }
+
+export const RestorePurchase = withIAPContext(RestorePurchaseComponent)

@@ -29,10 +29,10 @@ import { AppDispatch, getUserThunk, RootState } from '../../store'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
 import { ActivityIndicator } from '../../components/AccountModal/AccountModal.styled'
 import { Color } from '../../theme/color'
-import useSubscription from '../../hooks/use-subscription'
 import { translate } from '../../i18n'
 import { getUserInterestedThunk } from '../../store/likes'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
+import { useIAP, withIAPContext } from 'react-native-iap'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const dispatch = useDispatch<AppDispatch>()
@@ -52,7 +52,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       setSubscription(user?.subscription)
     }
   }, [user?.subscription])
-  const { rniapInitialized } = useSubscription({})
+  const { connected } = useIAP()
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
@@ -190,7 +190,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           />
         )
       )}
-      {interestedUsersData?.length && rniapInitialized && !subscription ? (
+      {interestedUsersData?.length && connected && !subscription ? (
         <UpgradeModalContainer>
           <UpgradePrompt
             promptText={translate('likes.seeAndMatchByUpgrading')}
@@ -211,4 +211,4 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   )
 }
 
-export default LikesScreen
+export default withIAPContext(LikesScreen)

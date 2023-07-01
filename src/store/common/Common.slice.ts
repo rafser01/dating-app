@@ -6,7 +6,7 @@ import { captureException } from '../../utils/sentry'
 
 const initialState = {
   subscriptionProducts: [] as SubscriptionProduct[],
-  areProductsLoading: false as boolean,
+  isSubscriptionListLoading: false as boolean,
   isImageLoading: true as boolean,
   numberOfImagesLoading: { '0': true, '1': true, '2': true } as {
     '0': boolean
@@ -41,19 +41,19 @@ const CommonSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(getSubsCriptionProductThunk.pending, (state) => {
-      state.areProductsLoading = true
+      state.isSubscriptionListLoading = true
     }),
       builder.addCase(
         getSubsCriptionProductThunk.fulfilled,
         (state, { payload }) => {
           state.subscriptionProducts = payload
-          state.areProductsLoading = false
+          state.isSubscriptionListLoading = false
         }
       ),
       builder.addCase(
         getSubsCriptionProductThunk.rejected,
         (state, { error }) => {
-          state.areProductsLoading = false
+          state.isSubscriptionListLoading = false
           captureException(error as Error, '', '')
         }
       )

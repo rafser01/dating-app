@@ -34,7 +34,7 @@ import { getVersion } from '../../utils/version'
 import { Subscription } from './SubscriptionModal'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../store'
-import useSubscription from '../../hooks/use-subscription'
+
 import Config from 'react-native-config'
 import { translate } from '../../i18n'
 import { getAvatarImage, getAvatarUrl } from '../../utils/media'
@@ -44,8 +44,10 @@ import { EmptySectionContainer } from '../../components/EmptySection/EmptySectio
 import { RestyleText } from '../../components/ReStyleText'
 import { Box } from '../../components/Box'
 import { dynamicSpace } from '../../utils/styleUtils'
+import { useIAP, withIAPContext } from 'react-native-iap'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
+  const { connected } = useIAP()
   const { to } = props.params
   const { user } = useSelector((state: RootState) => state.auth)
   const { openEmailSettings } = useSelector(
@@ -84,8 +86,6 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
     dispatch(getUserThunk())
   }, [navigation.isFocused])
 
-  const { rniapInitialized } = useSubscription({})
-
   const avatarImage = getAvatarImage(user)
 
   return (
@@ -112,7 +112,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           </SettingsUserNameContainer>
         </SettingsContainerUserItem>
 
-        {rniapInitialized && !user?.subscription ? (
+        {connected && !user?.subscription ? (
           <SubscribeContainer
             onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
             <SubscribeText>
@@ -225,4 +225,4 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   )
 }
 
-export default SettingsScreen
+export default withIAPContext(SettingsScreen)

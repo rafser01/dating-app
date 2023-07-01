@@ -18,13 +18,17 @@ import { SENTRY_LOG } from '../../constants/sentryLog'
 import { captureException } from '../../utils/sentry'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
+import { TSubscriptionsHook } from './Subscriptions.type'
 
 type Props = {
   setLoading?: (v: boolean) => void
   mutateReceipt?: (body: ReceiptPostRequest) => void
 }
 
-const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
+const useSubscription = ({
+  setLoading,
+  mutateReceipt,
+}: Props): TSubscriptionsHook => {
   const [rniapInitialized, setIapInitialized] = useState<boolean>(false)
   const [appStoreProducts, setAppStoreproducts] = useState<AppStoreProduct[]>(
     []
@@ -33,12 +37,12 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
   const [storeSubscriptionProducts, setStoreSubscriptionProducts] = useState<
     AppStoreProduct[]
   >([])
-  const { subscriptionProducts, areProductsLoading } = useSelector(
+  const { subscriptionProducts, isSubscriptionListLoading } = useSelector(
     (state: RootState) => state.commonStore
   )
   const requestPurchase = async (sku: string) => {
     try {
-      setLoading(true)
+      setLoading && setLoading(true)
       await initConnection()
       setIapInitialized(true)
       const productIds = subscriptionProducts?.map((item) => item.product_id)
@@ -62,10 +66,10 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
             platform: Platform.OS,
           })
         } else {
-          setLoading(false)
+          setLoading && setLoading(false)
         }
       } else {
-        setLoading(false)
+        setLoading && setLoading(false)
         captureException(
           new Error(`SKU/Product id not found in getProducts api ${sku}`),
           '',
@@ -85,7 +89,7 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
           })
         )
       )
-      setLoading(false)
+      setLoading && setLoading(false)
     }
   }
   const __init__ = async () => {
@@ -138,7 +142,7 @@ const useSubscription = ({ setLoading, mutateReceipt }: Props) => {
     requestPurchase,
     rniapInitialized,
     packages: subscriptionProducts,
-    areProductsLoading,
+    isSubscriptionListLoading,
     appStoreProducts,
     storeSubscriptionProducts,
   }
