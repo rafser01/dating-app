@@ -69,7 +69,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     onSuccess: (response: TUser) => {
       dispatch(setUser(response))
       queryClient.invalidateQueries(['Me'])
-      queryClient.invalidateQueries(['UserRecommendations'])
+      queryClient.invalidateQueries({ queryKey: ['UserRecommendations'] })
     },
   })
 
