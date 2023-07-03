@@ -387,7 +387,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
     }
   )
-
   const { data: reportReasonData } = useQuery<TReportReasons>(
     [`ReportReasons`],
     () => getReportReasons()
@@ -461,8 +460,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         dispatch(setNumberOfLikesSentIncrementThunk(null))
         dispatch(updateMatchedApiResponse(response))
         dispatch(getUserThunk()) // should open survey modal or not based on updated user data
-        await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
-        await queryClient.invalidateQueries(['Counters'])
+        await queryClient.invalidateQueries({
+          queryKey: [QUERY_USER_REMAINING_LIKES],
+        })
+        await queryClient.invalidateQueries({ queryKey: ['Counters'] })
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
           if (
@@ -477,14 +478,16 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             if (response.matched_user) {
               dispatch(getConversationsThunk())
               setItsAMatchVisibility(true)
-              await queryClient.invalidateQueries(['Matches'])
+              await queryClient.invalidateQueries({ queryKey: ['Matches'] })
             }
           }
         }
       },
       // eslint-disable-next-line
       onError: async (err: any) => {
-        await queryClient.invalidateQueries([QUERY_USER_REMAINING_LIKES])
+        await queryClient.invalidateQueries({
+          queryKey: [QUERY_USER_REMAINING_LIKES],
+        })
         if (err?.response?.data?.msg === 'Out of likes') {
           await storage.setObject(IS_OUT_OF_LIKES, true)
           setOutOfLikes(true)

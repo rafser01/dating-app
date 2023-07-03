@@ -220,7 +220,9 @@ const LikesProfileScreen = ({
     {
       onSuccess: async () => {
         await refetchData()
-        await queryClient.invalidateQueries(['UserRecommendations'])
+        await queryClient.invalidateQueries({
+          queryKey: ['UserRecommendations'],
+        })
         dispatch(getUserInterestedThunk())
       },
       onMutate: async () => {
@@ -241,8 +243,8 @@ const LikesProfileScreen = ({
     dispatch(setLoader(true))
     dispatch(getConversationsThunk())
     dispatch(getUserInterestedThunk())
-    await queryClient.invalidateQueries('UserRecommendations')
-    await queryClient.invalidateQueries(['Counters'])
+    await queryClient.invalidateQueries({ queryKey: ['UserRecommendations'] })
+    await queryClient.invalidateQueries({ queryKey: ['Counters'] })
     dispatch(setLoader(false))
   }
 
