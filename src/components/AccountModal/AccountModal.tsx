@@ -6,7 +6,7 @@ import { useTheme } from 'styled-components'
 import { List } from 'react-native-paper'
 
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
-import { updateUserProfile } from '../../fetchers/users'
+import { deleteUserAccount, updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest } from '../../fetchers/users.types'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { useAuthContext } from '../../contexts/auth'
@@ -192,6 +192,25 @@ const AccountModal = ({
     }
     return title
   }
+  const { mutate: mutateDeleteAccount } = useMutation(
+    () => deleteUserAccount(),
+    {
+      onSuccess: async () => {
+        navigation.navigate('SURVEY_SCREEN' as never)
+        // logout()
+        clearMessagesFromRedux()
+        setCurrentUserRoute(null)
+        // queryClient.clear()
+        dispatch(setConversations([]))
+        dispatch(setNumberOfLikesSentIncrementThunk(0))
+        dispatch(updateLikes([]))
+        // dispatch(setUser(null))
+        sendbird.disconnect()
+        // navigation.navigate('SURVEY_SCREEN' as never)
+        // await storage.clear()
+      },
+    }
+  )
 
   return (
     <SafeAreaView>
@@ -509,9 +528,10 @@ const AccountModal = ({
           visible={showDeleteModal}
           onCloseModal={() => setShowDeleteModal(false)}
           onDelete={() => {
+            mutateDeleteAccount()
             setShowDeleteModal(false)
             if (onRequestClose) onRequestClose()
-            navigation.navigate('SURVEY_SCREEN' as never)
+            // navigation.navigate('SURVEY_SCREEN' as never)
           }}
         />
       </AccountModalContent>

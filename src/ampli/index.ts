@@ -1,6 +1,7 @@
 /* tslint:disable */
 
 /* eslint-disable */
+// @ts-nocheck
 /**
  * Ampli - A strong typed wrapper for your Analytics
  *
@@ -539,7 +540,7 @@ export interface DeleteUserProperties {
    * |---|---|
    * | Item Type | string |
    */
-  delete_reasons: string[]
+  delete_reasons?: string[]
   /**
    * | Rule | Value |
    * |---|---|

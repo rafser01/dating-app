@@ -127,6 +127,7 @@ export type TUser = {
   church_teaching_none?: boolean
   dating_intentions?: typeof DATING_INTENTIONS[number]
   dating_intentions_visible?: boolean
+  delete_reasons?: string[]
 }
 
 export type RecommendedUser = TUser & {
