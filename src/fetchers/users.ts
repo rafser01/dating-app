@@ -80,13 +80,8 @@ export const getUserProfile = async (
 
 export const deleteUserAccount = async (): // reasons: string[]
 Promise<{ message: string }> => {
-  const res = await axios.post(URL_USERS_DELETE.path(), {
-    // delete_reasons: reasons,
-  })
-  // ampli.identify(undefined, {
-  //   num_matches: res?.data?.num_matches,
-  //   delete_reasons: reasons,
-  // })
+  const res = await axios.post(URL_USERS_DELETE.path(), {})
+
   ampli.deleteUser({
     num_matches: res?.data?.num_matches,
   })

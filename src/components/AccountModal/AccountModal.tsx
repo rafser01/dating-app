@@ -197,17 +197,14 @@ const AccountModal = ({
     {
       onSuccess: async () => {
         navigation.navigate('SURVEY_SCREEN' as never)
-        // logout()
         clearMessagesFromRedux()
         setCurrentUserRoute(null)
-        // queryClient.clear()
+
         dispatch(setConversations([]))
         dispatch(setNumberOfLikesSentIncrementThunk(0))
         dispatch(updateLikes([]))
-        // dispatch(setUser(null))
+
         sendbird.disconnect()
-        // navigation.navigate('SURVEY_SCREEN' as never)
-        // await storage.clear()
       },
     }
   )
@@ -531,7 +528,6 @@ const AccountModal = ({
             mutateDeleteAccount()
             setShowDeleteModal(false)
             if (onRequestClose) onRequestClose()
-            // navigation.navigate('SURVEY_SCREEN' as never)
           }}
         />
       </AccountModalContent>
