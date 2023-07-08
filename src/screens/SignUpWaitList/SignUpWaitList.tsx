@@ -32,7 +32,10 @@ const SignUpWaitListScreen = ({ navigation }: SignUpNotificationProps) => {
   const message = translate('signupWaitList.message')
   const subject = translate('signupWaitList.subject')
 
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { data: user } = useQuery<TUser, Error>({
+    queryKey: ['Me'],
+    queryFn: () => getMe(),
+  })
   const location = user?.location
 
   useEffect(() => {

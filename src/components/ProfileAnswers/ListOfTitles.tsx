@@ -22,9 +22,10 @@ type Props = {
 }
 
 export const ListOfTitle: React.FC<Props> = ({ onClose, onSuccess }) => {
-  const { data: promptsData } = useQuery<TPrompt[], Error>(['Prompts'], () =>
-    getPrompts()
-  )
+  const { data: promptsData } = useQuery<TPrompt[], Error>({
+    queryKey: ['Prompts'],
+    queryFn: () => getPrompts(),
+  })
   const prompts = promptsData || []
   return (
     <SafeAreaView>

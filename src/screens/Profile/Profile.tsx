@@ -32,13 +32,11 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
     (member) => member?.user_id !== authUser?.id
   )
 
-  const { data: conversationUser } = useQuery<TUser, Error>(
-    ['UserProfile', conversationUserChat?.user_id],
-    () => getUserProfile(conversationUserChat?.user_id || ''),
-    {
-      enabled: !!conversationUserChat,
-    }
-  )
+  const { data: conversationUser } = useQuery<TUser, Error>({
+    queryKey: ['UserProfile', conversationUserChat?.user_id],
+    queryFn: () => getUserProfile(conversationUserChat?.user_id || ''),
+    enabled: !!conversationUserChat,
+  })
 
   const isDeleted =
     !conversationUserChat || (conversationUser && conversationUser.deleted)

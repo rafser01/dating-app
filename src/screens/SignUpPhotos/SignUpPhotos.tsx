@@ -29,10 +29,10 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
 
   const { user } = useSelector((state: RootState) => state.auth)
 
-  const { data: userImagesData } = useQuery<TUserImage[], Error>(
-    ['UserImages', user?.id],
-    () => getUserImages(user?.id)
-  )
+  const { data: userImagesData } = useQuery<TUserImage[], Error>({
+    queryKey: ['UserImages', user?.id],
+    queryFn: () => getUserImages(user?.id),
+  })
   const dispatch = useDispatch<AppDispatch>()
   const userImages =
     userImagesData?.filter((imageData) => !imageData.deleted) || []
@@ -46,7 +46,9 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const { mutate: mutateDeleteUserImage, isLoading: loadingDeleteImage } =
     useMutation(async (id: string) => await deleteUserImage(id), {
       onSuccess: async () => {
-        await queryClient.invalidateQueries(['UserImages', user?.id])
+        await queryClient.invalidateQueries({
+          queryKey: ['UserImages', user?.id],
+        })
         dispatch(getUserThunk())
 
         setLoadingCompleted(true)
@@ -103,7 +105,9 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
             showRequired={true}
             required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={async () => {
-              await queryClient.invalidateQueries(['UserImages', user?.id])
+              await queryClient.invalidateQueries({
+                queryKey: ['UserImages', user?.id],
+              })
               dispatch(getUserThunk())
             }}
             onRemove={async (images: TUserImage[]) => {

@@ -78,13 +78,11 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const { users } = useSelector((state: RootState) => state.auth)
 
   const [conversationUser, setConversationUser] = useState<TUser | null>(null)
-  const { data: readConversationUserData, isLoading } = useQuery<TUser, Error>(
-    ['UserProfile', conversationUserChat?.user_id],
-    () => getUserProfile(conversationUserChat?.user_id || ''),
-    {
-      enabled: !!conversationUserChat,
-    }
-  )
+  const { data: readConversationUserData, isLoading } = useQuery<TUser, Error>({
+    queryKey: ['UserProfile', conversationUserChat?.user_id],
+    queryFn: () => getUserProfile(conversationUserChat?.user_id || ''),
+    enabled: !!conversationUserChat,
+  })
 
   const compareAndUpdate = (origin: TUser | unknown, updated: TUser) => {
     if (origin && updated) {
@@ -118,22 +116,20 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
   }, [readConversationUserData, isLoading])
 
-  const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
-    ['UserQuotes', authUser.id],
-    () => getUserQuotes(authUser.id)
-  )
+  const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
+    queryKey: ['UserQuotes', authUser.id],
+    queryFn: () => getUserQuotes(authUser.id),
+  })
   const {
     data: matches,
     isLoading: isMatchDataLoading,
     isError: isMatchError,
     error: getMatchError,
-  } = useQuery<Matches, Error>(
-    ['Matches', conversation?.channel_url],
-    () => getMatch(conversation?.channel_url),
-    {
-      enabled: !!conversation?.channel_url,
-    }
-  )
+  } = useQuery<Matches, Error>({
+    enabled: !!conversation?.channel_url,
+    queryKey: ['Matches', conversation?.channel_url],
+    queryFn: () => getMatch(conversation?.channel_url),
+  })
 
   useEffect(() => {
     if (isMatchDataLoading || !matches) return

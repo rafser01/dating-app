@@ -234,10 +234,10 @@ const LikesProfileScreen = ({
   )
 
   // eslint-disable-next-line
-  const { data: reportReasonData } = useQuery<TReportReasons>(
-    [`ReportReasons`],
-    () => getReportReasons()
-  )
+  const { data: reportReasonData } = useQuery<TReportReasons>({
+    queryKey: [`ReportReasons`],
+    queryFn: () => getReportReasons(),
+  })
 
   const refetchData = async () => {
     dispatch(setLoader(true))
