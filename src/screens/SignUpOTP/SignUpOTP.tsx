@@ -150,7 +150,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
 
             ampli.identify(phone, { ...userProperties, otpVerification: true })
 
-            queryClient.invalidateQueries(['Me'])
+            queryClient.invalidateQueries({ queryKey: ['Me'] })
             // User will be navigated to Primary Navigator as condition in Root will be met
             await updateBadge(queryClient)
             const resetAction = CommonActions.reset({

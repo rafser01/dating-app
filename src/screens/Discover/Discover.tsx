@@ -203,15 +203,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const scrollDown = useRef(false) as MutableRefObject<boolean>
   useLocations()
 
-  const { data: remainingLikesData } = useQuery(
-    [QUERY_USER_REMAINING_LIKES, user?.id],
-    () => getUserRemainingLikes(),
-    {
-      onError: (error) => {
-        captureException(error as Error, '', '')
-      },
-    }
-  )
+  const { data: remainingLikesData } = useQuery({
+    queryKey: [QUERY_USER_REMAINING_LIKES, user?.id],
+    queryFn: () => getUserRemainingLikes(),
+    onError: (error) => {
+      captureException(error as Error, '', '')
+    },
+  })
   const isFocused = useIsFocused()
 
   useEffect(() => {
@@ -365,32 +363,31 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const {
     refetch: refetchUserRecommendations,
     isLoading: loadingUserRecommendations,
-  } = useQuery<RecommendedUser[], Error>(
-    ['UserRecommendations'],
-    () => getUserRecommendations(),
-    {
-      enabled: !!token,
-      onSuccess: async (response: RecommendedUser[]) => {
-        if (response && response.length) {
-          const updated = mergeRecommendations(recommendations, response)
-          setRecommendations(updated)
-        } else {
-          setRecommendations([])
-        }
+  } = useQuery<RecommendedUser[], Error>({
+    queryKey: ['UserRecommendations'],
+    queryFn: () => getUserRecommendations(),
+    enabled: !!token,
+    onSuccess: async (response: RecommendedUser[]) => {
+      if (response && response.length) {
+        const updated = mergeRecommendations(recommendations, response)
+        setRecommendations(updated)
+      } else {
+        setRecommendations([])
+      }
 
-        if (response?.length == 1) {
-          setCurrentRecommendationIndex(0)
-        }
-      },
-      onError: (err) => {
-        captureException(err as Error, SENTRY_LOG.RECOMMENDATION_API_ERROR, '')
-      },
-    }
-  )
-  const { data: reportReasonData } = useQuery<TReportReasons>(
-    [`ReportReasons`],
-    () => getReportReasons()
-  )
+      if (response?.length == 1) {
+        setCurrentRecommendationIndex(0)
+      }
+    },
+    onError: (err) => {
+      captureException(err as Error, SENTRY_LOG.RECOMMENDATION_API_ERROR, '')
+    },
+  })
+
+  const { data: reportReasonData } = useQuery<TReportReasons>({
+    queryKey: [`ReportReasons`],
+    queryFn: () => getReportReasons(),
+  })
 
   const recommendedUser =
     recommendations?.length > 0

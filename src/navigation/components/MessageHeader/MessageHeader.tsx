@@ -34,10 +34,10 @@ const MessageHeader = ({ onBack }: MessageHeaderProps) => {
   const navigation = useNavigation()
   const dispatch = useDispatch<AppDispatch>()
 
-  const { data: reportReasonData } = useQuery<TReportReasons>(
-    [`ReportReasons`],
-    () => getReportReasons()
-  )
+  const { data: reportReasonData } = useQuery<TReportReasons>({
+    queryKey: [`ReportReasons`],
+    queryFn: () => getReportReasons(),
+  })
 
   const [isVisibleReasons, setVisibleReasons] = useState<boolean>(false)
   const [optionText, setOptionText] = useState<string>('')

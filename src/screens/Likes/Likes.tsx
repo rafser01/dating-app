@@ -75,7 +75,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   }, [navigation.isFocused])
 
   const refetchCounters = async () => {
-    await queryClient.invalidateQueries(['Counters'])
+    await queryClient.invalidateQueries({ queryKey: ['Counters'] })
   }
 
   useOnceCall(() => {

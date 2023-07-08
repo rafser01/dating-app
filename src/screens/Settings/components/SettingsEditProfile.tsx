@@ -83,18 +83,18 @@ const SettingsEditProfile = () => {
 
   const { user } = useSelector((state: RootState) => state.auth)
 
-  const { data: userImagesData } = useQuery<TUserImage[], Error>(
-    ['UserImages', user?.id],
-    () => getUserImages(user?.id)
-  )
+  const { data: userImagesData } = useQuery<TUserImage[], Error>({
+    queryKey: ['UserImages', user?.id],
+    queryFn: () => getUserImages(user?.id),
+  })
 
   const userImages =
     userImagesData?.filter((imageData) => !imageData.deleted) || []
 
-  const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
-    ['UserQuotes', user?.id],
-    () => getUserQuotes(user?.id)
-  )
+  const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
+    queryKey: ['UserQuotes', user?.id],
+    queryFn: () => getUserQuotes(user?.id),
+  })
 
   const { mutate: mutateUpsertUserQuote } = useMutation(
     (body: TUpsertUserQuoteRequest) => upsertUserQuote(body),
@@ -109,7 +109,9 @@ const SettingsEditProfile = () => {
     async (id: string) => await deleteUserImage(id),
     {
       onSuccess: async () => {
-        await queryClient.invalidateQueries(['UserImages', user?.id])
+        await queryClient.invalidateQueries({
+          queryKey: ['UserImages', user?.id],
+        })
         setLoadingCompleted(true)
         dispatch(getUserThunk())
       },
@@ -351,7 +353,9 @@ const SettingsEditProfile = () => {
               showRequired={false}
               required={REQUIRED_PHOTOS_QUANTITY}
               onLoaded={async () => {
-                await queryClient.invalidateQueries(['UserImages', user?.id])
+                await queryClient.invalidateQueries({
+                  queryKey: ['UserImages', user?.id],
+                })
                 dispatch(getUserThunk())
               }}
               onRemove={async (images: TUserImage[]) => {

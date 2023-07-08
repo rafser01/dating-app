@@ -120,9 +120,10 @@ export const PrimaryNavigator = () => {
   const queryClient = useQueryClient()
   const { initSendBird } = useSendbirdContext()
   const navigation = useNavigation()
-  const { data: countersData } = useQuery<TCounters, Error>(['Counters'], () =>
-    getCounters()
-  )
+  const { data: countersData } = useQuery<TCounters, Error>({
+    queryKey: ['Counters'],
+    queryFn: () => getCounters(),
+  })
 
   const { isSendBirdConnected } = useSelector(
     (state: RootState) => state.matches

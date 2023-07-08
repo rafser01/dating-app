@@ -18,7 +18,10 @@ export const Splash = () => {
     data: authUser,
     isLoading,
     error,
-  } = useQuery<TUser, Error>(['Me'], () => getMe())
+  } = useQuery<TUser, Error>({
+    queryKey: ['Me'],
+    queryFn: () => getMe(),
+  })
   LogBox.ignoreAllLogs() //Ignore all log notifications
 
   const dispatch = useDispatch()

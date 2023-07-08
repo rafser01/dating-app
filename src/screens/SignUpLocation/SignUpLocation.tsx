@@ -45,10 +45,10 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   )
   const dispatch = useDispatch<AppDispatch>()
   const from = route.params ? route.params.from : 'auth'
-  const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
-    ['Me'],
-    () => getMe()
-  )
+  const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>({
+    queryKey: ['Me'],
+    queryFn: () => getMe(),
+  })
 
   useEffect(() => {
     if (user) {
@@ -68,7 +68,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
     onSuccess: (response: TUser) => {
       dispatch(setUser(response))
-      queryClient.invalidateQueries(['Me'])
+      queryClient.invalidateQueries({ queryKey: ['Me'] })
       queryClient.invalidateQueries({ queryKey: ['UserRecommendations'] })
     },
   })
