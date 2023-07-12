@@ -32,7 +32,6 @@ export const styles = StyleSheet.create({
     paddingEnd: 0,
     marginLeft: 20,
     marginRight: 10,
-    marginTop: 30,
   },
   inviteMeButtonText: {
     color: theme.colors.white,

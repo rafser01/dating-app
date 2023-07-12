@@ -784,6 +784,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
+          (isNotificationVisible() == true && !shouldRefreshLikesPromptShow) ||
           isAwardedAsReferee ||
           isAwardedAsReferrer
             ? StatusBarManager.HEIGHT
