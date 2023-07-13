@@ -67,8 +67,12 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
         dispatch(setUser(response))
         // ampli.identify(undefined, { height: selectedHeight })
         //TODO: change over to identifying the right properties
+        if (route?.params?.typeOfEdit == 'sign_up') {
+          setVisibleOnProfile(true)
+        }
         navigation.navigate(response.pending_signup_step || nextPage, {
           version: nextVersion,
+          typeOfEdit: route?.params?.typeOfEdit,
         })
       },
     }
