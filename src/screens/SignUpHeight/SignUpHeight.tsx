@@ -53,6 +53,7 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
           response.pending_signup_step || 'SIGN_UP_SINGLE_ANSWER_SCREEN',
           {
             version: SignUpSingleAnswerVersion.WORK,
+            typeOfEdit: 'sign_up',
           }
         )
       },
