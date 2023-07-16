@@ -528,8 +528,10 @@ const MessageList = ({ authUser, conversation }: Props) => {
             if (isDeleted) {
               return null
             }
+            const DynamicView =
+              Platform.OS == 'ios' ? KeyboardAvoidingView : View
             return (
-              <KeyboardAvoidingView
+              <DynamicView
                 style={dynamicSpace(1).flex}
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}>
@@ -574,7 +576,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
                     )
                   }}
                 />
-              </KeyboardAvoidingView>
+              </DynamicView>
             )
           }}
           maxComposerHeight={isDeleted ? 0 : undefined}

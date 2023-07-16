@@ -1,6 +1,6 @@
 import React, { MutableRefObject, useRef } from 'react'
 import { ReStyleTextInput } from '../../ReStyleText'
-import { TextInput } from 'react-native'
+import { Platform, TextInput } from 'react-native'
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -22,21 +22,22 @@ export const InputComposer: React.FC<Props> = ({
 }) => {
   const borderRadius = useSharedValue(30)
   const composerMinHeight = useSharedValue(50)
-  const perLineHeight = useRef(1)
+  const perLineHeight = useRef(Platform.OS == 'ios' ? 1 : 17)
+  const default_height = Platform.OS == 'ios' ? 33 : 21
   const containerStyle = useAnimatedStyle(() => ({
     borderRadius: borderRadius.value,
     borderWidth: 1,
     borderColor: palette.grey4,
     marginLeft: 24,
-    backgroundColor: 'transparent',
+    backgroundColor: palette.transparent,
     flex: 1,
     height: composerMinHeight.value,
     justifyContent: 'center',
     paddingHorizontal: 16,
     maxHeight:
-      33 + perLineHeight.current * 4 <= 50
+      default_height + perLineHeight.current * 4 <= 50
         ? 50
-        : 33 + perLineHeight.current * 4,
+        : default_height + perLineHeight.current * 4,
   }))
   return (
     <Animated.View style={containerStyle}>
@@ -46,10 +47,10 @@ export const InputComposer: React.FC<Props> = ({
         multiline={true}
         onContentSizeChange={(event) => {
           composerMinHeight.value = withTiming(
-            33 + event.nativeEvent.contentSize.height,
+            default_height + event.nativeEvent.contentSize.height,
             { duration: 500 }
           )
-          if (33 + event.nativeEvent.contentSize.height > 50) {
+          if (default_height + event.nativeEvent.contentSize.height > 50) {
             borderRadius.value = withTiming(15, { duration: 500 })
           } else {
             borderRadius.value = withTiming(30, { duration: 1000 })

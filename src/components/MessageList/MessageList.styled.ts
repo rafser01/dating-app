@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
   messageContainer: { marginTop: Platform.OS == 'ios' ? -40 : -20 },
   inputToolBarStyle: {
     borderTopWidth: 0,
-    backgroundColor: palette.transparent,
+    backgroundColor: Platform.OS == 'ios' ? palette.transparent : palette.white,
   },
   sendIcon: {
     width: 15,
