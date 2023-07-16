@@ -61,7 +61,7 @@ import {
 } from '../../utils/helper'
 import { ampli } from '../../ampli'
 import { Box } from '../Box'
-import { dynamicCSS, dynamicSpace } from '../../utils/styleUtils'
+import { dynamicSpace } from '../../utils/styleUtils'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import ArrowTopIcon from '../../assets/icons/arrow_top.png'
 import { InputComposer } from './components/InputComposer'
@@ -535,10 +535,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
                 keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}>
                 <InputToolbar
                   {...props}
-                  containerStyle={{
-                    ...dynamicSpace(0).borderTopWidth,
-                    ...dynamicCSS('backgroundColor', 'transparent'),
-                  }}
+                  containerStyle={styles.inputToolBarStyle}
                   renderSend={() => (
                     <TouchableOpacity
                       onPress={() => {
@@ -561,10 +558,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
                         }
                         borderRadius={25}>
                         <RNImage
-                          style={{
-                            ...dynamicSpace(15).width,
-                            ...dynamicSpace(25).height,
-                          }}
+                          style={styles.sendIcon}
                           source={ArrowTopIcon}
                         />
                       </Box>
