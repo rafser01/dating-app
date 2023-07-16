@@ -11,6 +11,9 @@ type Props = {
   }
   colors: typeof palette
   spacing: typeof CustomizeSpacing
+  textInputVariants: {
+    defaults: TextStyle
+  }
 }
 
 export const restyleTheme = createTheme<Props>({
@@ -19,6 +22,11 @@ export const restyleTheme = createTheme<Props>({
   },
   spacing: {
     ...CustomizeSpacing,
+  },
+  textInputVariants: {
+    defaults: {
+      padding: 'five',
+    },
   },
   textVariants: {
     header: {
