@@ -37,7 +37,11 @@ export const registerUserOrLogin = async (
     const userData = data
     delete userData.access_token
     delete userData.refresh_token
-    store?.dispatch(setUser(userData))
+    const user = { ...userData }
+    if (userData?.id && !userData.pending_signup_step) {
+      user.pending_signup_step = 'SIGN_UP_NEW_WELCOME_SCREEN'
+    }
+    store?.dispatch(setUser(user))
     store?.dispatch(setToken(access_token))
     store?.dispatch(setRefreshToken(refresh_token))
   }
