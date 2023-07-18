@@ -83,6 +83,10 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
       (body: TRegisterUserOrLoginRequest) => registerUserOrLogin(body),
       {
         onSuccess: async (response: TRegisterUserOrLoginResponse) => {
+          // if(response?.pending_signup_step == null){
+          //   console.log('response --- ', response)
+          //   dispatch(setUser({...response, pending_signup_step: 'SIGN_UP_NEW_WELCOME_SCREEN'}))
+          // }
           if (referrer) {
             await storage.setString(REFERRAL_LINK_CONSUMED, CONSUMED)
             await storage.remove(REFERRAL_LINK)
