@@ -8,7 +8,7 @@ import {
   TextInput,
 } from 'react-native'
 import { InputToolbar } from 'react-native-gifted-chat'
-import { dynamicSpace } from '../../../utils/styleUtils'
+import { dynamicCSS, dynamicSpace } from '../../../utils/styleUtils'
 import { styles } from '../MessageList.styled'
 import { Box } from '../../Box'
 import ArrowTopIcon from '../../../assets/icons/arrow_top.png'
@@ -44,6 +44,7 @@ export const CustomInputToolbar: React.FC<Props> = ({
         }
         renderSend={() => (
           <TouchableOpacity
+            style={dynamicCSS('maxWidth', 40)}
             onPress={() => {
               if (!onSend) {
                 return
@@ -53,7 +54,6 @@ export const CustomInputToolbar: React.FC<Props> = ({
             }}
             disabled={!text}>
             <Box
-              marginHorizontal={'ten'}
               marginBottom={'five'}
               width={40}
               height={40}
