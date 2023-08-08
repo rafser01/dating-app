@@ -12,7 +12,7 @@ type Props = {
   composerInputRef: MutableRefObject<TextInput>
   composerProps: unknown
   onTextChanged: (v: string) => void
-  setBottomOffset: (v: number) => void
+  setBottomOffset?: (v: number) => void
 }
 
 export const InputComposer: React.FC<Props> = ({

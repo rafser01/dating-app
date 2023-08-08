@@ -1,6 +1,5 @@
 import React from 'react'
-import { Alert, Keyboard } from 'react-native'
-import { ScrollView } from 'react-native-gesture-handler'
+import { Alert, Keyboard, ScrollView } from 'react-native'
 import { KeyboardAvoidingView, Platform, StyleSheet } from 'react-native'
 import { useQuery } from 'react-query'
 import { Text } from 'react-native-paper'
@@ -22,7 +21,8 @@ import { translate } from '../../i18n'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 import { getUserProfile } from '../../fetchers/users'
-import { SCREEN_HEIGHT } from '../../constants'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
+import { Box } from '../../components/Box'
 
 const ProfileScreen = ({ navigation }: ProfileProps) => {
   const { user: authUser } = useSelector((state: RootState) => state.auth)
@@ -102,14 +102,16 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
               />
             </ScrollView>
           </ProfileContainer>
-          <ProfileInputContainer>
-            <InputChat
-              isSendVisible={conversationUser ? true : false}
-              onSend={(message: string) => {
-                handleSend(message)
-              }}
-            />
-          </ProfileInputContainer>
+          {/* <ProfileInputContainer> */}
+
+          <InputChat
+            isSendVisible={conversationUser ? true : false}
+            onSend={(message: string) => {
+              handleSend(message)
+            }}
+          />
+
+          {/* </ProfileInputContainer> */}
         </>
       )}
     </KeyboardAvoidingView>
