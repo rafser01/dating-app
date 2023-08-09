@@ -1,19 +1,15 @@
-import React from 'react'
-import { Alert, Keyboard } from 'react-native'
-import { ScrollView } from 'react-native-gesture-handler'
+import React, { useRef } from 'react'
+import { Alert, Keyboard, ScrollView } from 'react-native'
 import { KeyboardAvoidingView, Platform, StyleSheet } from 'react-native'
 import { useQuery } from 'react-query'
 import { Text } from 'react-native-paper'
+import Animated from 'react-native-reanimated'
 
 import DiscoverProfile from '../../components/DiscoverProfile'
 import InputChat from '../../components/InputChat'
 import { useSendbirdContext } from '../../contexts/senbird'
 import { ProfileProps } from './Profile.props'
-import {
-  ProfileContainer,
-  ProfileInputContainer,
-  ProfileCenteredText,
-} from './Profile.styled'
+import { ProfileContainer, ProfileCenteredText } from './Profile.styled'
 
 import { TUser } from '../../fetchers/users.types'
 import { captureException } from '../../utils/sentry'
@@ -27,7 +23,7 @@ import { SCREEN_HEIGHT } from '../../constants'
 const ProfileScreen = ({ navigation }: ProfileProps) => {
   const { user: authUser } = useSelector((state: RootState) => state.auth)
   const { conversation } = useSelector((state: RootState) => state.matches)
-
+  const inputChatRef = useRef()
   const conversationUserChat = conversation?.members?.find(
     (member) => member?.user_id !== authUser?.id
   )
@@ -94,7 +90,14 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
       ) : (
         <>
           <ProfileContainer style={styles.profileContainer}>
-            <ScrollView showsVerticalScrollIndicator={false}>
+            <ScrollView
+              onMomentumScrollBegin={() => {
+                inputChatRef?.current?.animateOut()
+              }}
+              onMomentumScrollEnd={() => {
+                inputChatRef?.current?.animateIn()
+              }}
+              showsVerticalScrollIndicator={false}>
               <DiscoverProfile
                 user={conversationUser}
                 hideUserTitle
@@ -102,14 +105,19 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
               />
             </ScrollView>
           </ProfileContainer>
-          <ProfileInputContainer>
+          {/* <ProfileInputContainer> */}
+
+          <Animated.View>
             <InputChat
+              ref={inputChatRef}
               isSendVisible={conversationUser ? true : false}
               onSend={(message: string) => {
                 handleSend(message)
               }}
             />
-          </ProfileInputContainer>
+          </Animated.View>
+
+          {/* </ProfileInputContainer> */}
         </>
       )}
     </KeyboardAvoidingView>
