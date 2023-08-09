@@ -2,6 +2,7 @@ import branch from 'react-native-branch'
 import { REFERRAL_LINK } from '../constants'
 import { captureException } from './sentry'
 import { storage } from './storage'
+import { ampli } from '../ampli'
 
 export const getInitialAttributeFromBranch = async () => {
   const installParams = await branch.getFirstReferringParams() // params from original install
@@ -20,14 +21,19 @@ export const getInitialAttributeFromBranch = async () => {
       const utm_medium = latestReferringParams['utm_medium']
       const utm_campaign = latestReferringParams['utm_campaign']
       if (utm_source) {
-        // Log the marketing channel data or use it for further analysis
-        alert(`utm_source ${utm_source}`)
+        ampli.fillMarketingChannel({
+          utm_source: utm_source as string,
+        })
       }
       if (utm_medium) {
-        alert(`utm_medium  ${utm_medium}`)
+        ampli.fillTheMediumOfTraffic({
+          utm_medium: utm_medium as string,
+        })
       }
       if (utm_campaign) {
-        alert(`utm_campaign ${utm_campaign}`)
+        ampli.fillCampaignName({
+          utm_campaign: utm_campaign as string,
+        })
       }
     }
   } catch (error) {
