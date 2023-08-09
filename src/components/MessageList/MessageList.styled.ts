@@ -58,4 +58,9 @@ export const styles = StyleSheet.create({
     width: 15,
     height: 25,
   },
+  inputToolBarForProfile: {
+    borderTopWidth: 0,
+    backgroundColor: palette.white,
+    padding: 10,
+  },
 })

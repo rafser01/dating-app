@@ -2,18 +2,11 @@ import React, { useState, useEffect, useRef } from 'react'
 import {
   GiftedChat,
   IMessage,
-  InputToolbar,
   DayProps,
   MessageImage,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
-import {
-  Alert,
-  Platform,
-  View,
-  Image as RNImage,
-  KeyboardAvoidingView,
-} from 'react-native'
+import { Alert, Platform, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { useDispatch } from 'react-redux'
 
@@ -61,10 +54,7 @@ import {
 } from '../../utils/helper'
 import { ampli } from '../../ampli'
 import { Box } from '../Box'
-import { dynamicSpace } from '../../utils/styleUtils'
-import { TouchableOpacity } from 'react-native-gesture-handler'
-import ArrowTopIcon from '../../assets/icons/arrow_top.png'
-import { InputComposer } from './components/InputComposer'
+import { CustomInputToolbar } from './components/CustomInputToolbar'
 type Props = {
   authUser: TUser
   conversation: TConversation
@@ -528,55 +518,16 @@ const MessageList = ({ authUser, conversation }: Props) => {
             if (isDeleted) {
               return null
             }
-            const DynamicView =
-              Platform.OS == 'ios' ? KeyboardAvoidingView : View
             return (
-              <DynamicView
-                style={dynamicSpace(1).flex}
-                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}>
-                <InputToolbar
-                  {...props}
-                  containerStyle={styles.inputToolBarStyle}
-                  renderSend={() => (
-                    <TouchableOpacity
-                      onPress={() => {
-                        if (!onSend) {
-                          return
-                        }
-                        onSend([{ text: props?.text?.trim() }])
-                        props.onTextChanged('')
-                      }}
-                      disabled={!props?.text}>
-                      <Box
-                        marginHorizontal={'ten'}
-                        marginBottom={'five'}
-                        width={40}
-                        height={40}
-                        justifyContent="center"
-                        alignItems="center"
-                        backgroundColor={
-                          props?.text ? 'primary' : 'disabled_deep'
-                        }
-                        borderRadius={25}>
-                        <RNImage
-                          style={styles.sendIcon}
-                          source={ArrowTopIcon}
-                        />
-                      </Box>
-                    </TouchableOpacity>
-                  )}
-                  renderComposer={(composerProps) => {
-                    return (
-                      <InputComposer
-                        composerInputRef={composerInputRef}
-                        composerProps={composerProps}
-                        onTextChanged={props?.onTextChanged}
-                      />
-                    )
-                  }}
-                />
-              </DynamicView>
+              <CustomInputToolbar
+                composerInputRef={composerInputRef}
+                onSend={(message: string) => {
+                  onSend && onSend([{ text: message }])
+                }}
+                onTextChanged={props?.onTextChanged}
+                props={props}
+                text={props?.text}
+              />
             )
           }}
           maxComposerHeight={isDeleted ? 0 : undefined}

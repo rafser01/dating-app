@@ -7,12 +7,13 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import { palette } from '../../../theme'
+import { SCREEN_WIDTH } from '../../../constants'
 
 type Props = {
   composerInputRef: MutableRefObject<TextInput>
   composerProps: unknown
   onTextChanged: (v: string) => void
-  setBottomOffset: (v: number) => void
+  setBottomOffset?: (v: number) => void
 }
 
 export const InputComposer: React.FC<Props> = ({
@@ -28,8 +29,8 @@ export const InputComposer: React.FC<Props> = ({
     borderRadius: borderRadius.value,
     borderWidth: 1,
     borderColor: palette.grey4,
-    marginLeft: 24,
-    backgroundColor: palette.transparent,
+    marginHorizontal: 14,
+    backgroundColor: palette.white,
     flex: 1,
     height: composerMinHeight.value,
     justifyContent: 'center',
@@ -38,6 +39,7 @@ export const InputComposer: React.FC<Props> = ({
       default_height + perLineHeight.current * 4 <= 50
         ? 50
         : default_height + perLineHeight.current * 4,
+    maxWidth: SCREEN_WIDTH - SCREEN_WIDTH * 0.07 - SCREEN_WIDTH * 0.15,
   }))
   return (
     <Animated.View style={containerStyle}>
