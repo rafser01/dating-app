@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation } from 'react-query'
+import { phone } from 'phone'
 
 import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -11,7 +12,7 @@ import { SignUpOptionsListVersion } from './SignUpOptionsListProps.props'
 
 import { translate } from '../../i18n'
 import { useDispatch } from 'react-redux'
-import { AppDispatch, setUser } from '../../store'
+import { AppDispatch, RootState, setUser } from '../../store'
 
 import { TxKeyPath } from '../../i18n/i18n'
 
@@ -26,10 +27,13 @@ import {
 } from '../../constants/SettingsConstant'
 import { ampli } from '../../ampli'
 import { getDatingIntention } from '../../utils/SettingsUtils'
+import { normalizePhone } from '../../utils/normalize-phone'
+import { useSelector } from 'react-redux'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SignUpOptionsListScreen = ({ navigation, route }: any) => {
   const source: SignUpOptionsListVersion = route.params?.source
+  const { user } = useSelector((state: RootState) => state.auth)
 
   // const [typeOfComponent, setTypeOfComponent] = useState<
   // SignUpOptionsListVersion.HIGHEST_EDUCATION_LEVEL | SignUpOptionsListVersion.MASS_ATTENDANCE |
@@ -53,6 +57,18 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
       setQuestion('settings.educationLevelHeader')
     }
   }, [source])
+
+  useEffect(() => {
+    if (!user?.mobile_number) {
+      return
+    }
+    const user_id = normalizePhone(
+      user?.mobile_number?.split(
+        phone(user?.mobile_number || '')?.countryCode as string
+      )[1]
+    )
+    ampli.identify(user_id)
+  }, [])
 
   const dispatch = useDispatch<AppDispatch>()
   const {
