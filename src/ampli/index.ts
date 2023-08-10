@@ -1,5 +1,4 @@
 /* tslint:disable */
-
 /* eslint-disable */
 // @ts-nocheck
 /**
@@ -584,6 +583,10 @@ export interface DislikeProperties {
   profile_miles_away: number
 }
 
+export interface FillCampaignNameProperties {
+  utm_campaign: string
+}
+
 export interface FillChurchTeachingsProperties {
   church_teaching_none: boolean
   has_church_teachings: boolean
@@ -615,6 +618,10 @@ export interface FillJobTitleProperties {
   jobTitle: string
 }
 
+export interface FillMarketingChannelProperties {
+  utm_source: string
+}
+
 export interface FillOccupationProperties {
   occupation: string
 }
@@ -625,6 +632,10 @@ export interface FillPhoneNumberProperties {
 
 export interface FillSchoolProperties {
   school: string
+}
+
+export interface FillTheMediumOfTrafficProperties {
+  utm_medium: string
 }
 
 export interface InitiateNewConversationProperties {
@@ -976,6 +987,14 @@ export class FillBasicInfoIntro implements BaseEvent {
   event_type = 'Fill Basic Info Intro'
 }
 
+export class FillCampaignName implements BaseEvent {
+  event_type = 'Fill Campaign Name'
+
+  constructor(public event_properties: FillCampaignNameProperties) {
+    this.event_properties = event_properties
+  }
+}
+
 export class FillChurchTeachings implements BaseEvent {
   event_type = 'Fill Church Teachings'
 
@@ -1028,6 +1047,14 @@ export class FillJobTitle implements BaseEvent {
   }
 }
 
+export class FillMarketingChannel implements BaseEvent {
+  event_type = 'Fill Marketing Channel'
+
+  constructor(public event_properties: FillMarketingChannelProperties) {
+    this.event_properties = event_properties
+  }
+}
+
 export class FillName implements BaseEvent {
   event_type = 'Fill Name'
 }
@@ -1056,6 +1083,14 @@ export class FillSchool implements BaseEvent {
   event_type = 'Fill School'
 
   constructor(public event_properties: FillSchoolProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class FillTheMediumOfTraffic implements BaseEvent {
+  event_type = 'Fill The Medium of Traffic'
+
+  constructor(public event_properties: FillTheMediumOfTrafficProperties) {
     this.event_properties = event_properties
   }
 }
@@ -1830,6 +1865,23 @@ export class Ampli {
   }
 
   /**
+   * Fill Campaign Name
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Campaign%20Name)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. utm_campaign)
+   * @param options Amplitude event options.
+   */
+  fillCampaignName(
+    properties: FillCampaignNameProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new FillCampaignName(properties), options);
+  }
+
+  /**
    * Fill Church Teachings
    *
    * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Church%20Teachings)
@@ -1947,6 +1999,23 @@ export class Ampli {
   }
 
   /**
+   * Fill Marketing Channel
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Marketing%20Channel)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. utm_source)
+   * @param options Amplitude event options.
+   */
+  fillMarketingChannel(
+    properties: FillMarketingChannelProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new FillMarketingChannel(properties), options);
+  }
+
+  /**
    * Fill Name
    *
    * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20Name)
@@ -2025,6 +2094,23 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new FillSchool(properties), options);
+  }
+
+  /**
+   * Fill The Medium of Traffic
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Fill%20The%20Medium%20of%20Traffic)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. utm_medium)
+   * @param options Amplitude event options.
+   */
+  fillTheMediumOfTraffic(
+    properties: FillTheMediumOfTrafficProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new FillTheMediumOfTraffic(properties), options);
   }
 
   /**

@@ -43,6 +43,7 @@ const AppWrapper = ({ children }: Props) => {
           client: { apiKey: Config.AMPLITUDE_API_KEY },
         })
       }
+      getInitialAttributeFromBranch()
       branch.subscribe(async ({ error, uri }) => {
         if (uri) {
           handleDeepLinkAction({ path: uri })
