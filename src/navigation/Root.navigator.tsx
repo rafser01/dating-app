@@ -31,9 +31,10 @@ import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
 import { ReferNavigation } from './Refer.navigation'
 import { DefaultScreen } from '../screens/DefaultScreen'
 import { getInitialAttributeFromBranch } from '../utils/branch-sdk'
+import { PENDING_STEP } from '../fetchers/users.types'
 
 export type RootParamList = {
-  AUTH_NAVIGATOR: undefined
+  AUTH_NAVIGATOR: { screen: PENDING_STEP }
   PRIMARY_NAVIGATOR: undefined
   DELETE_ACCOUNT_LANDING_SCREEN: undefined
   Splash: undefined

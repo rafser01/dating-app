@@ -51,10 +51,11 @@ import { handleDeepLinkAction } from './src/service/DeepLink.service'
 import { ampli } from './src/ampli'
 import { LIKES_NAVIGATOR } from './src/navigation/constants/navigation.constant'
 import { restyleTheme } from './src/theme/restyle/theme'
+import { PENDING_STEP } from './src/fetchers/users.types'
 
 setup()
 export type RootParamList = {
-  AUTH_NAVIGATOR: undefined
+  AUTH_NAVIGATOR: { screen: PENDING_STEP }
   PRIMARY_NAVIGATOR: undefined
 }
 

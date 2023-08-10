@@ -72,10 +72,48 @@ export function AuthNavigator() {
       Object.keys(user).length !== 0 &&
       user?.pending_signup_step !== SIGN_UP_SCREENS.SIGN_UP_WELCOME_SCREEN
     ) {
+      if (user?.pending_signup_step) {
+        let source = -1
+        switch (user.pending_signup_step) {
+          case 'SIGN_UP_HIGHEST_EDUCATION_SCREEN':
+            source = SignUpOptionsListVersion.HIGHEST_EDUCATION_LEVEL
+            break
+          case 'SIGN_UP_GO_TO_MASS_SCREEN':
+            source = SignUpOptionsListVersion.MASS_ATTENDANCE
+            break
+          case 'SIGN_UP_CHURCH_TEACHINGS_SCREEN':
+            source = SignUpOptionsListVersion.CHURCH_TEACHINGS
+            break
+          case 'SIGN_UP_DATING_INTENTIONS_SCREEN':
+            source = SignUpOptionsListVersion.DATING_INTENTIONS
+            break
+        }
+        if (source > -1) {
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          // @ts-ignore
+          navigation.navigate('AUTH_NAVIGATOR', {
+            screen: user?.pending_signup_step,
+            params: {
+              typeOfEdit: 'sign_up',
+              source: source,
+            },
+          })
+        } else {
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          // @ts-ignore
+          navigation.navigate('AUTH_NAVIGATOR', {
+            screen: user?.pending_signup_step,
+            params: {
+              typeOfEdit: 'sign_up',
+            },
+          })
+        }
+        return
+      }
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
       navigation.navigate('AUTH_NAVIGATOR', {
-        screen:
-          user?.pending_signup_step ||
-          SIGN_UP_SCREENS.SIGN_UP_PHONE_NUMBER_SCREEN,
+        screen: SIGN_UP_SCREENS.SIGN_UP_PHONE_NUMBER_SCREEN,
         params: {
           typeOfEdit: 'sign_up',
         },
