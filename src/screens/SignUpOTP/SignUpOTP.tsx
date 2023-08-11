@@ -113,6 +113,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           }
 
           ampli.identify(phone, { otpVerification: true })
+          AppEventsLogger.setUserID(phone)
           ampli.verifyPhoneNumber({ phone })
 
           if (response.profile_completed) {
@@ -149,7 +150,14 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             }
 
             ampli.identify(phone, { ...userProperties, otpVerification: true })
-
+            AppEventsLogger.setUserData({
+              email: response?.email as string,
+              firstName: response?.first_name as string,
+              gender: response?.gender?.toLowerCase() == 'male' ? 'm' : 'f',
+              phone: phone,
+              state: response?.metro?.state,
+              city: response?.metro?.name,
+            })
             queryClient.invalidateQueries({ queryKey: ['Me'] })
             // User will be navigated to Primary Navigator as condition in Root will be met
             await updateBadge(queryClient)
