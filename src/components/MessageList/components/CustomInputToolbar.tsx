@@ -44,6 +44,7 @@ export const CustomInputToolbar: React.FC<Props> = ({
         }
         renderSend={() => (
           <TouchableOpacity
+            activeOpacity={Platform.OS == 'android' ? 0.5 : 1}
             style={dynamicCSS('maxWidth', 40)}
             onPress={() => {
               if (!onSend) {
