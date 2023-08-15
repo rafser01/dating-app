@@ -2,7 +2,6 @@ import React, { useEffect } from 'react'
 import {
   Keyboard,
   KeyboardAvoidingView,
-  Platform,
   View,
   ViewStyle,
   TextInput,
@@ -41,7 +40,6 @@ export const TextBox: React.FC<Props> = ({
 
   useEffect(() => {
     KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
-
     return () => {
       KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
     }
@@ -49,13 +47,10 @@ export const TextBox: React.FC<Props> = ({
   return (
     <KeyboardAvoidingView
       style={[styles.comment, style]}
-      behavior={Platform.OS == 'android' ? 'height' : 'padding'}
+      behavior={'padding'}
       enabled>
       <TextInput
-        returnKeyType="done"
-        onSubmitEditing={() => {
-          Keyboard && Keyboard.dismiss()
-        }}
+        returnKeyType="next"
         maxLength={180}
         multiline={true}
         placeholder={
