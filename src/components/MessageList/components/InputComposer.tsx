@@ -24,7 +24,7 @@ export const InputComposer: React.FC<Props> = ({
   const borderRadius = useSharedValue(30)
   const composerMinHeight = useSharedValue(50)
   const perLineHeight = useRef(Platform.OS == 'ios' ? 1 : 17)
-  const default_height = Platform.OS == 'ios' ? 33 : 21
+  const default_height = Platform.OS == 'ios' ? 33 : 17
   const containerStyle = useAnimatedStyle(() => ({
     borderRadius: borderRadius.value,
     borderWidth: 1,

@@ -1,4 +1,4 @@
-import React, { MutableRefObject } from 'react'
+import React, { MutableRefObject, useEffect } from 'react'
 import {
   KeyboardAvoidingView,
   Platform,
@@ -8,6 +8,8 @@ import {
   TextInput,
 } from 'react-native'
 import { InputToolbar } from 'react-native-gifted-chat'
+import { setAdjustResize, setAdjustPan } from 'rn-android-keyboard-adjust'
+
 import { dynamicCSS, dynamicSpace } from '../../../utils/styleUtils'
 import { styles } from '../MessageList.styled'
 import { Box } from '../../Box'
@@ -30,11 +32,20 @@ export const CustomInputToolbar: React.FC<Props> = ({
   source = 'chat',
 }) => {
   const DynamicView = Platform.OS == 'ios' ? KeyboardAvoidingView : View
+  useEffect(() => {
+    if (Platform.OS == 'android') {
+      setAdjustResize()
+    }
+    return () => {
+      if (Platform.OS == 'android') {
+        setAdjustPan()
+      }
+    }
+  }, [])
   return (
     <DynamicView
       style={dynamicSpace(1).flex}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}>
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <InputToolbar
         {...props}
         containerStyle={
