@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { Keyboard, Alert, StyleSheet } from 'react-native'
+import { Alert, StyleSheet, Platform, KeyboardEvent } from 'react-native'
 import { useMutation } from 'react-query'
 
 import {} from '@amplitude/analytics-react-native'
@@ -14,7 +14,6 @@ import {
   SignUpEmailContainer,
   SignUpSkipContainer,
   SignUpSkipText,
-  SignUpTemplateSubText,
   SignUpEmailText,
 } from './SignUpEmail.styled'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
@@ -27,6 +26,10 @@ import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import ProgressBar from '../../components/ProgressBar'
 import { onboardingProgress } from '../../service/helper'
+import { Box } from '../../components/Box'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { RestyleText } from '../../components/ReStyleText'
+import { useKeyboardEvent } from '../../hooks/use-keyboard-event/useKeyboardEvent'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
@@ -62,15 +65,24 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
       },
     }
   )
-
-  useEffect(() => {
-    Keyboard.addListener('keyboardWillShow', (evt) => {
-      setInputPadding(evt.endCoordinates.height)
-    })
-    Keyboard.addListener('keyboardWillHide', () => {
-      setInputPadding(0)
-    })
-  }, [])
+  useKeyboardEvent({
+    onKeyBoardWillShow: (e: KeyboardEvent) => {
+      if (Platform.OS == 'ios') {
+        setInputPadding(e.endCoordinates.height - 20)
+      }
+    },
+    onKeyboardWillHide: () => {
+      if (Platform.OS == 'ios') {
+        setInputPadding(0)
+      }
+    },
+    onKeyboardDidShow: (e: KeyboardEvent) => {
+      if (Platform.OS == 'android') setInputPadding(e.endCoordinates.height)
+    },
+    onKeyBoardDidHide: () => {
+      if (Platform.OS == 'android') setInputPadding(0)
+    },
+  })
 
   useEffect(() => {
     setProgress(onboardingProgress('SIGN_UP_EMAIL_SCREEN', !!email))
@@ -94,17 +106,19 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
         disabled={email.trim().length < 3}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNextPress}>
-        <SignUpTemplateSubText>
-          {translate('signupEmail.weuseToRecoverAccount')}
-        </SignUpTemplateSubText>
+        <Box>
+          <RestyleText marginHorizontal={'five'} fontSize={15} color="grey">
+            {translate('signupEmail.weuseToRecoverAccount')}
+          </RestyleText>
+        </Box>
         <SignUpEmailContainer>
           {(!email || email === '') && (
-            <SignUpEmailText>
+            <SignUpEmailText style={dynamicCSS('marginTop', 50)}>
               {translate('signupEmail.emailExample')}
             </SignUpEmailText>
           )}
           <Input
-            mt={24}
+            mt={45}
             textContentType="emailAddress"
             value={email}
             testID={testAutomationIds.testInputEmail}
