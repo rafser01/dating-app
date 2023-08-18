@@ -6,6 +6,7 @@ import { QueryClientProvider } from 'react-query'
 import * as Updates from 'expo-updates'
 import { StatusBar } from 'expo-status-bar'
 import { ThemeProvider as ReStyleThemeProvider } from '@shopify/restyle'
+import KeyboardManager from 'react-native-keyboard-manager'
 
 import {
   SafeAreaProvider,
@@ -89,6 +90,7 @@ const App = () => {
   }
 
   useEffect(() => {
+    KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
     if (__DEV__) {
       // For dev
     }
