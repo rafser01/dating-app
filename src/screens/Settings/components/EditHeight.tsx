@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
-import { Platform } from 'react-native'
+import { Platform, View } from 'react-native'
 import { Picker } from '@react-native-picker/picker'
+import ScrollPicker from "react-native-wheel-scrollview-picker";
 import { EditProfileContainer } from '../../../components/EditProfileComponents/EditProfileContainer'
 import {
   convertToFeetAndInches,
@@ -15,6 +16,8 @@ import { AppDispatch, getUserThunk } from '../../../store'
 import { useMutation } from 'react-query'
 import { useDispatch } from 'react-redux'
 import { AlwaysVisibleLabel } from '../../../components/EditProfileComponents/AlwaysVisibleLabel'
+import { Text } from '../../../components';
+import { palette } from '../../../theme';
 
 type Props = {
   defaultValue: number
@@ -22,10 +25,10 @@ type Props = {
 }
 
 export const EditHeight: React.FC<Props> = ({ defaultValue, backAction }) => {
+  const inches = generateRange()
   const [selectedHeight, setSelectedHeight] = useState<number>(
     defaultValue || 0
   )
-  const inches = generateRange()
   const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) =>
@@ -39,6 +42,7 @@ export const EditHeight: React.FC<Props> = ({ defaultValue, backAction }) => {
       },
     }
   )
+  console.log('default value ', defaultValue)
   return (
     <EditProfileContainer
       leftIconAction={() => {
@@ -51,7 +55,24 @@ export const EditHeight: React.FC<Props> = ({ defaultValue, backAction }) => {
         backAction && backAction()
       }}
       title={translate('settings.height')}>
-      {Platform.OS == 'ios' ? (
+        <ScrollPicker
+        dataSource={inches}
+        selectedIndex={inches.filter((item, index) => {
+          if(item == defaultValue) return index
+        })[0]}
+        renderItem={(data) => {
+          return <View><Text>{convertToFeetAndInches(data)}</Text></View>
+        }}
+        onValueChange={(data) => {
+          setSelectedHeight(data)
+        }}
+        wrapperHeight={180}
+        wrapperBackground={palette.white}
+        itemHeight={60}
+        highlightColor={palette.black2}
+        highlightBorderWidth={2}
+      />
+      {/* {Platform.OS == 'ios' ? (
         <Picker
           selectedValue={selectedHeight}
           onValueChange={(itemValue) => {
@@ -79,7 +100,7 @@ export const EditHeight: React.FC<Props> = ({ defaultValue, backAction }) => {
             itemTextSize={20}
           />
         </Box>
-      )}
+      )} */}
       <AlwaysVisibleLabel />
     </EditProfileContainer>
   )
