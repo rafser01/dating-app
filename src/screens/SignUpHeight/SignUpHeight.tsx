@@ -1,7 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation } from 'react-query'
-import ScrollPicker from "react-native-wheel-scrollview-picker";
+import ScrollPicker from 'react-native-wheel-scrollview-picker'
 
 import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -14,17 +14,16 @@ import { translate } from '../../i18n'
 // import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
-import { Picker } from '@react-native-picker/picker'
+
 import { SignUpSingleAnswerVersion } from '../SignUpSingleAnswer'
 import { onboardingProgress } from '../../service/helper'
-import { Platform, View } from 'react-native'
-import { Box } from '../../components/Box'
+import { ScrollView, View } from 'react-native'
 
-import { WheelPicker } from 'react-native-wheel-picker-android'
 import { convertToFeetAndInches, generateRange } from '../../utils/Signup.Utils'
 import { ampli } from '../../ampli'
-import { Text } from '../../components';
-import { palette } from '../../theme';
+import { Text } from '../../components'
+import { palette } from '../../theme'
+import { SCREEN_HEIGHT } from '../../constants'
 
 const minHeight = 4 * 12 // 4 feet
 const maxHeight = 7 * 12 // 7 feet
@@ -81,21 +80,27 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
         closeIcon={false}>
-        <ScrollPicker
-        dataSource={inches}
-        selectedIndex={17}
-        renderItem={(data) => {
-          return <View><Text>{convertToFeetAndInches(data)}</Text></View>
-        }}
-        onValueChange={(data) => {
-          setSelectedHeight(data)
-        }}
-        wrapperHeight={180}
-        wrapperBackground={palette.white}
-        itemHeight={60}
-        highlightColor={palette.black2}
-        highlightBorderWidth={2}
-      />
+        <ScrollView>
+          <ScrollPicker
+            dataSource={inches}
+            selectedIndex={17}
+            renderItem={(data) => {
+              return (
+                <View>
+                  <Text>{convertToFeetAndInches(data)}</Text>
+                </View>
+              )
+            }}
+            onValueChange={(data) => {
+              setSelectedHeight(data)
+            }}
+            wrapperHeight={SCREEN_HEIGHT * 0.55}
+            wrapperBackground={palette.white}
+            itemHeight={60}
+            highlightColor={palette.black2}
+            highlightBorderWidth={2}
+          />
+        </ScrollView>
       </SignUpTemplate>
 
       <ProgressBar progress={progress} />

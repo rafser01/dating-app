@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from 'react'
+import { setAdjustResize, setAdjustPan } from 'rn-android-keyboard-adjust'
 
 import { KeyboardEvent, Platform, StyleSheet } from 'react-native'
 import { ActivityIndicator, IconButton } from 'react-native-paper'
@@ -47,13 +48,17 @@ const SignUpTemplate = ({
         setInputPadding(0)
       }
     },
-    onKeyboardDidShow: (e: KeyboardEvent) => {
-      if (Platform.OS == 'android') setInputPadding(e.endCoordinates.height)
-    },
-    onKeyBoardDidHide: () => {
-      if (Platform.OS == 'android') setInputPadding(0)
-    },
   })
+  useEffect(() => {
+    if (Platform.OS == 'android') {
+      setAdjustResize()
+    }
+    return () => {
+      if (Platform.OS == 'android') {
+        setAdjustPan()
+      }
+    }
+  }, [])
 
   return (
     <SignUpTemplateContainer>

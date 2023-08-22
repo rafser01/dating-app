@@ -1,23 +1,22 @@
 import React, { useState } from 'react'
-import { Platform, View } from 'react-native'
-import { Picker } from '@react-native-picker/picker'
-import ScrollPicker from "react-native-wheel-scrollview-picker";
+import { ScrollView, View } from 'react-native'
+import ScrollPicker from 'react-native-wheel-scrollview-picker'
 import { EditProfileContainer } from '../../../components/EditProfileComponents/EditProfileContainer'
 import {
   convertToFeetAndInches,
   generateRange,
 } from '../../../utils/Signup.Utils'
 import { translate } from '../../../i18n'
-import { Box } from '../../../components/Box'
-import { WheelPicker } from 'react-native-wheel-picker-android'
+
 import { TUserUpdateRequest } from '../../../fetchers/users.types'
 import { updateUserProfile } from '../../../fetchers/users'
 import { AppDispatch, getUserThunk } from '../../../store'
 import { useMutation } from 'react-query'
 import { useDispatch } from 'react-redux'
 import { AlwaysVisibleLabel } from '../../../components/EditProfileComponents/AlwaysVisibleLabel'
-import { Text } from '../../../components';
-import { palette } from '../../../theme';
+import { Text } from '../../../components'
+import { palette } from '../../../theme'
+import { SCREEN_HEIGHT } from '../../../constants'
 
 type Props = {
   defaultValue: number
@@ -42,7 +41,6 @@ export const EditHeight: React.FC<Props> = ({ defaultValue, backAction }) => {
       },
     }
   )
-  console.log('default value ', defaultValue)
   return (
     <EditProfileContainer
       leftIconAction={() => {
@@ -55,52 +53,31 @@ export const EditHeight: React.FC<Props> = ({ defaultValue, backAction }) => {
         backAction && backAction()
       }}
       title={translate('settings.height')}>
+      <ScrollView>
         <ScrollPicker
-        dataSource={inches}
-        selectedIndex={inches.filter((item, index) => {
-          if(item == defaultValue) return index
-        })[0]}
-        renderItem={(data) => {
-          return <View><Text>{convertToFeetAndInches(data)}</Text></View>
-        }}
-        onValueChange={(data) => {
-          setSelectedHeight(data)
-        }}
-        wrapperHeight={180}
-        wrapperBackground={palette.white}
-        itemHeight={60}
-        highlightColor={palette.black2}
-        highlightBorderWidth={2}
-      />
-      {/* {Platform.OS == 'ios' ? (
-        <Picker
-          selectedValue={selectedHeight}
-          onValueChange={(itemValue) => {
-            setSelectedHeight(itemValue)
-          }}>
-          {inches.map((i) => {
+          dataSource={inches}
+          selectedIndex={
+            inches.filter((item, index) => {
+              if (item == defaultValue) return index
+            })[0]
+          }
+          renderItem={(data) => {
             return (
-              <Picker.Item
-                key={i}
-                label={convertToFeetAndInches(i)}
-                value={i}
-              />
+              <View>
+                <Text>{convertToFeetAndInches(data)}</Text>
+              </View>
             )
-          })}
-        </Picker>
-      ) : (
-        <Box flex={1} alignItems="center" marginTop={'xxxl'}>
-          <WheelPicker
-            selectedItem={2}
-            data={inches.map((i) => convertToFeetAndInches(i))}
-            onItemSelected={(i) => {
-              setSelectedHeight(inches[i])
-            }}
-            isCyclic={true}
-            itemTextSize={20}
-          />
-        </Box>
-      )} */}
+          }}
+          onValueChange={(data) => {
+            setSelectedHeight(data)
+          }}
+          wrapperHeight={SCREEN_HEIGHT * 0.55}
+          wrapperBackground={palette.white}
+          itemHeight={60}
+          highlightColor={palette.black2}
+          highlightBorderWidth={2}
+        />
+      </ScrollView>
       <AlwaysVisibleLabel />
     </EditProfileContainer>
   )
