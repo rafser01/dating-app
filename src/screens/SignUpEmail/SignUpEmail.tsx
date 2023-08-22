@@ -2,6 +2,7 @@ import React from 'react'
 import { useState, useEffect } from 'react'
 import { Alert, StyleSheet, Platform, KeyboardEvent } from 'react-native'
 import { useMutation } from 'react-query'
+import { setAdjustResize, setAdjustPan } from 'rn-android-keyboard-adjust'
 
 import {} from '@amplitude/analytics-react-native'
 
@@ -76,12 +77,6 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
         setInputPadding(0)
       }
     },
-    onKeyboardDidShow: (e: KeyboardEvent) => {
-      if (Platform.OS == 'android') setInputPadding(e.endCoordinates.height)
-    },
-    onKeyBoardDidHide: () => {
-      if (Platform.OS == 'android') setInputPadding(0)
-    },
   })
 
   useEffect(() => {
@@ -98,6 +93,17 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const handleSkipPress = async () => {
     await mutateUpdateUserProfile({})
   }
+
+  useEffect(() => {
+    if (Platform.OS == 'android') {
+      setAdjustResize()
+    }
+    return () => {
+      if (Platform.OS == 'android') {
+        setAdjustPan()
+      }
+    }
+  }, [])
 
   return (
     <>

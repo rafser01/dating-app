@@ -21,7 +21,7 @@ import { useMutation } from 'react-query'
 import { TUploadImageType, TUserImage } from '../../fetchers/user_images.types'
 import { uploadImage } from '../../fetchers/user_images'
 import { getImageUrl } from '../../utils/media'
-import { PixelRatio, StyleSheet, View } from 'react-native'
+import { Alert, PixelRatio, StyleSheet, View } from 'react-native'
 import { captureException } from '../../utils/sentry'
 import { palette } from '../../theme'
 
@@ -134,7 +134,9 @@ const ImageCard = ({
         }
       }
     } catch (error) {
-      if (!error?.message?.includes('User cancelled image selection')) {
+      if (error?.message?.includes('Cannot find image data')) {
+        Alert.alert('Permission Denied:', 'Please select another image.')
+      } else if (!error?.message?.includes('User cancelled image selection')) {
         captureException(error as Error, '', '')
       }
 
