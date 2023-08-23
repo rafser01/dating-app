@@ -1,0 +1,118 @@
+import React, { useEffect, useMemo, useState } from 'react'
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated'
+import EvilIcons from 'react-native-vector-icons/EvilIcons'
+
+import { Box } from '../Box'
+import { ReStyleTextInput, RestyleText } from '../ReStyleText'
+import { translate } from '../../i18n'
+import { SCREEN_WIDTH } from '../../constants'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { useDebounce } from 'use-debounce'
+import { TUserUpdateRequest } from '../../fetchers/users.types'
+import { updateUserProfile } from '../../fetchers/users'
+import { useMutation } from 'react-query'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, getUserThunk } from '../../store'
+type Props = {
+  defaultEmail?: string
+}
+
+export const EmailInput: React.FC<Props> = ({ defaultEmail = '' }) => {
+  const translateY = useSharedValue(-20)
+  const zIndexOfError = useSharedValue(-100)
+  const emailErrorOpacity = useSharedValue(0)
+  const emailErrorAnimation = useAnimatedStyle(() => ({
+    paddingLeft: 5,
+    transform: [
+      {
+        translateY: translateY.value,
+      },
+    ],
+    opacity: emailErrorOpacity.value,
+    zIndex: zIndexOfError.value,
+  }))
+
+  const iconViewOpacity = useSharedValue(1)
+  const iconViewAnimation = useAnimatedStyle(() => ({
+    opacity: iconViewOpacity.value,
+  }))
+  const dispatch = useDispatch<AppDispatch>()
+  const [inputEmail, setInputEmail] = useState(defaultEmail)
+  const [debounced_email] = useDebounce(inputEmail, 1000)
+
+  const validateEmail = (text: string) => {
+    const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/
+    const isValid = emailRegex.test(text)
+
+    return isValid
+  }
+
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: () => {
+        dispatch(getUserThunk())
+      },
+    }
+  )
+
+  useMemo(() => {
+    if (inputEmail?.length && iconViewOpacity.value != 0) {
+      iconViewOpacity.value = withTiming(0, { duration: 500 })
+    } else if (inputEmail?.length == 0 && iconViewOpacity.value == 0) {
+      iconViewOpacity.value = withTiming(1, { duration: 500 })
+      emailErrorOpacity.value = withTiming(0, { duration: 500 })
+    }
+    if (inputEmail?.length > 5) {
+      const isValid = validateEmail(inputEmail)
+      if (!isValid) {
+        zIndexOfError.value = withTiming(0, { duration: 500 })
+        translateY.value = withTiming(-1, { duration: 500 })
+        emailErrorOpacity.value = withTiming(1, { duration: 500 })
+      } else {
+        emailErrorOpacity.value = withTiming(0, { duration: 500 })
+      }
+    }
+  }, [inputEmail])
+
+  useEffect(() => {
+    if (validateEmail(debounced_email)) {
+      mutateUpdateUserProfile({
+        email: debounced_email,
+      })
+    }
+  }, [debounced_email])
+
+  return (
+    <Box
+      justifyContent="space-between"
+      alignItems="center"
+      flexDirection="row"
+      height={60}
+      style={dynamicCSS('paddingVertical', 16)}>
+      <Box justifyContent="flex-start">
+        <ReStyleTextInput
+          autoCapitalize="none"
+          onChangeText={setInputEmail}
+          value={inputEmail}
+          autoFocus={false}
+          maxWidth={SCREEN_WIDTH * 0.7}
+          placeholder={translate('settings.addYourEmailAddressHere')}
+        />
+
+        <Animated.View style={emailErrorAnimation}>
+          <RestyleText color="error">
+            {translate('settings.invalidEmailAddress')}
+          </RestyleText>
+        </Animated.View>
+      </Box>
+      <Animated.View style={iconViewAnimation}>
+        <EvilIcons name="exclamation" size={30} color={'red'} />
+      </Animated.View>
+    </Box>
+  )
+}
