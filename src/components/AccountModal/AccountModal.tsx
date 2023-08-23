@@ -1,10 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useQueryClient, useMutation } from 'react-query'
 import { Linking, Platform, Switch, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { useTheme } from 'styled-components'
 import { List } from 'react-native-paper'
-import EvilIcons from 'react-native-vector-icons/EvilIcons'
 
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { deleteUserAccount, updateUserProfile } from '../../fetchers/users'
@@ -39,7 +38,7 @@ import { useRouteContext } from '../../contexts/route'
 import { useSendbirdContext } from '../../contexts/senbird'
 import { ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
+import { SCREEN_HEIGHT } from '../../constants/layout'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { SubscriptionProduct } from '../../screens/Settings/SubscriptionModal/Subscription.props'
@@ -62,10 +61,6 @@ import { getSubscriptionPackages } from '../../screens/Settings/SubscriptionModa
 import { captureException } from '../../utils/sentry'
 import { sendbird } from '../../../AppWrapper'
 import { updateLikes } from '../../store/likes'
-import { Box } from '../Box'
-import { dynamicCSS } from '../../utils/styleUtils'
-import { ReStyleTextInput, RestyleText } from '../ReStyleText'
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { EmailInput } from '../EmailInput/EmailInput'
 
 const AccountModal = ({
@@ -81,7 +76,6 @@ const AccountModal = ({
   const { clearMessagesFromRedux, setUser, setConversations } =
     useSendbirdContext()
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
-  const [isEmailEditMode, setEmailEditMode] = useState(user?.email ? false : true)
   const [showLoader, setShowLoader] = useState<boolean>(false)
   const dispatch = useDispatch<AppDispatch>()
   const { conversations } = useSelector((state: RootState) => state.matches)
@@ -235,9 +229,7 @@ const AccountModal = ({
               <AccountModalCloseIcon onPress={onRequestClose} />
             </AccountModalHeader>
             <AccountModalBody>
-              <AccountModalSubHeader>{`Phone ${
-                '& Email'
-              }`}</AccountModalSubHeader>
+              <AccountModalSubHeader>{`Phone ${'& Email'}`}</AccountModalSubHeader>
               <Divider />
               <AccountModalText>
                 {user &&
@@ -246,20 +238,7 @@ const AccountModal = ({
                   )}
               </AccountModalText>
               <Divider />
-              {!isEmailEditMode? (
-                <>
-                  <Box justifyContent='space-between' flexDirection='row'>
-                  <AccountModalText>{user?.email}</AccountModalText>
-                  <TouchableOpacity onPress={() => setEmailEditMode(!isEmailEditMode)} activeOpacity={Platform.OS == 'ios' ? 0 : .5} style={dynamicCSS('alignSelf', 'center')}>
-                  <SettingsContainerItemIcon
-                      source={ArrowRightIcon}
-                      style={styles.arrowIcon}
-                    />
-                  </TouchableOpacity>
-                  </Box>
-                  <Divider />
-                </>
-              ) : <EmailInput defaultEmail={user?.email as string | ""} />}
+              <EmailInput defaultEmail={user?.email as string | ''} />
 
               <AccountModalSubHeader tall={true}>
                 {translate('accountModal.notifications')}
