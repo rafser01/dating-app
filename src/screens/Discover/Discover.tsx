@@ -66,7 +66,7 @@ import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
 import DotIcon from '../../assets/icons/elipses.png'
-import { DiscoverProps } from '.'
+import { DiscoverProps, TTaskItem, TTasks } from '.'
 import TutorialModal from '../../components/TutorialModal'
 import { Subscription } from '../Settings/SubscriptionModal'
 import { useSelector } from 'react-redux'
@@ -181,6 +181,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     isAwardedAsReferee,
     isAwardedAsReferrer,
   } = useSelector((state: RootState) => state.auth)
+  const tasks = useRef([]) as MutableRefObject<TTasks>
+  const isInitializationCompleted = useRef(false) as MutableRefObject<boolean>
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
   const { isImageLoading } = useSelector(
@@ -225,33 +227,49 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [isFocused])
 
+  const showRatePopup = (sequence: number) => {
+    if (sequence == 0) {
+      setRatingVisibleType('initial')
+    } else {
+      setRatingVisibleType('fourWeeks') // update the variable to 50th match
+    }
+    setTimeout(() => {
+      setVisibleRating(true)
+    }, 3000)
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve('Done')
+      }, 4000) //we can dynamically set timeout
+    })
+  }
+
   useEffect(() => {
     if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
-      const userAccountAge = Math.floor(
-        (new Date().getTime() - new Date(user?.created_at as Date).getTime()) /
-          (24 * 60 * 60 * 1000)
-      )
-      const numberOfWeeks =
-        typeof userAccountAge === 'number' ? userAccountAge / 7 : 0
-      let visible = false
-      if (numberOfWeeks > 3 && !user?.has_seen_rating_prompt_4_weeks) {
-        visible = true
-        setRatingVisibleType('fourWeeks')
-      } else if (
-        numberOfWeeks > 1 &&
-        numberOfWeeks < 3 &&
-        !user?.has_seen_rating_prompt_2_weeks
-      ) {
-        visible = true
-        setRatingVisibleType('twoWeeks')
-      } else if (numberOfWeeks < 1 && !user?.has_seen_rating_prompt_initial) {
-        visible = true
-        setRatingVisibleType('initial')
-      }
-      if (visible) {
-        setTimeout(() => {
-          setVisibleRating(true)
-        }, 2000)
+      const numberOfConversations = conversations?.data?.length
+
+      switch (numberOfConversations) {
+        case 1:
+          if (!user?.has_seen_rating_prompt_initial) {
+            tasks.current.push({
+              type: 'RATING_PUP_UP',
+              status: 'pending',
+              payload: {
+                sequence: 0,
+              },
+            })
+          }
+          break
+        case 50:
+          if (!user?.has_seen_rating_prompt_4_weeks) {
+            tasks.current.push({
+              type: 'RATING_PUP_UP',
+              status: 'pending',
+              payload: {
+                sequence: 1,
+              },
+            })
+          }
+          break
       }
     }
   }, [conversations?.data?.length])
@@ -383,6 +401,45 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       captureException(err as Error, SENTRY_LOG.RECOMMENDATION_API_ERROR, '')
     },
   })
+
+  useEffect(() => {
+    if (!loadingUserRecommendations) {
+      if (recommendations?.length && !isImageLoading) {
+        isInitializationCompleted.current = true
+      } else if (recommendations.length == 0) {
+        isInitializationCompleted.current = true
+      }
+    }
+  }, [loadingUserRecommendations, isImageLoading, recommendations])
+
+  const runTask = (index?: number): Promise<boolean> => {
+    return new Promise((resolve) => {
+      const task: TTaskItem = tasks.current[index || 0]
+      switch (task.type) {
+        case 'RATING_PUP_UP':
+          showRatePopup(task?.payload?.sequence || 0).then(() => resolve(true))
+          break
+      }
+    })
+  }
+  async function runPromisesSequentially(
+    promises: (() => Promise<boolean>)[]
+  ): Promise<void> {
+    for (const promiseFn of promises) {
+      await promiseFn()
+    }
+  }
+
+  useEffect(() => {
+    if (isInitializationCompleted?.current) {
+      const pending_tasks = tasks.current
+        .filter((item) => item.status == 'pending')
+        .map((_, index) => {
+          return () => runTask(index)
+        })
+      runPromisesSequentially(pending_tasks)
+    }
+  }, [isInitializationCompleted?.current])
 
   const { data: reportReasonData } = useQuery<TReportReasons>({
     queryKey: [`ReportReasons`],
@@ -1169,13 +1226,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           isSubscriptionVisible={isSubscriptionVisible}
         />
       )}
-      {isVisibleRating && (
-        <Feedback
-          ratingVisibleType={ratingVisibleType}
-          isVisible={isVisibleRating}
-          setVisibleRating={setVisibleRating}
-        />
-      )}
+
+      <Feedback
+        ratingVisibleType={ratingVisibleType}
+        isVisible={isVisibleRating}
+        setVisibleRating={setVisibleRating}
+      />
+
       <ItsAMatch
         from="discover"
         isVisible={isVisibleItsAMatch}
