@@ -235,6 +235,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
     setTimeout(() => {
       setVisibleRating(true)
+      tasks.current = tasks.current.map((item, i) => {
+        if (index == i) {
+          item.status = 'done'
+          return item
+        } else {
+          return item
+        }
+      })
     }, 3000)
     return new Promise((resolve) => {
       setTimeout(() => {
