@@ -61,6 +61,7 @@ import { getSubscriptionPackages } from '../../screens/Settings/SubscriptionModa
 import { captureException } from '../../utils/sentry'
 import { sendbird } from '../../../AppWrapper'
 import { updateLikes } from '../../store/likes'
+import { EmailInput } from '../EmailInput/EmailInput'
 
 const AccountModal = ({
   visible,
@@ -228,9 +229,7 @@ const AccountModal = ({
               <AccountModalCloseIcon onPress={onRequestClose} />
             </AccountModalHeader>
             <AccountModalBody>
-              <AccountModalSubHeader>{`Phone ${
-                user?.email ? '& Email' : ''
-              }`}</AccountModalSubHeader>
+              <AccountModalSubHeader>{`Phone ${'& Email'}`}</AccountModalSubHeader>
               <Divider />
               <AccountModalText>
                 {user &&
@@ -239,12 +238,7 @@ const AccountModal = ({
                   )}
               </AccountModalText>
               <Divider />
-              {user?.email && (
-                <>
-                  <AccountModalText>{user?.email}</AccountModalText>
-                  <Divider />
-                </>
-              )}
+              <EmailInput defaultEmail={user?.email as string | ''} />
 
               <AccountModalSubHeader tall={true}>
                 {translate('accountModal.notifications')}

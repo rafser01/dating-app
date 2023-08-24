@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 import { palette, typography } from '../../theme'
 
 export const styles = StyleSheet.create({
@@ -39,8 +39,14 @@ export const styles = StyleSheet.create({
     marginVertical: 20,
   },
   doneGroup: { flex: 0.1, alignItems: 'center', justifyContent: 'center' },
-  commentInput: { flex: 0.9 },
-  messageInput: { flex: 0.9 },
+  commentInput:
+    Platform.OS == 'ios'
+      ? { flex: 0.9, lineHeight: 13 }
+      : { flex: 0.9, paddingVertical: 20, height: 80 },
+  messageInput:
+    Platform.OS == 'ios'
+      ? { flex: 0.9, lineHeight: 13 }
+      : { flex: 0.9, paddingVertical: 20, height: 80 },
   height: { height: 20 },
   superLikeAnimation: { backgroundColor: palette.white, zIndex: 1000 },
   reLikeButton: { width: '100%', height: 50 },
