@@ -6,3 +6,13 @@ export interface DiscoverProps {
   navigation: NativeStackNavigationProp<ParamListBase>
   setShowTab: Dispatch<SetStateAction<boolean>>
 }
+
+export type TTasks = TTaskItem[]
+
+export type TTaskItem = {
+  status: 'pending' | 'done'
+  type: 'RATING_PUP_UP' | 'UPGRADE_PUP_UP' | 'TUTORIAL_POP_UP'
+  payload: {
+    sequence?: number
+  }
+}
