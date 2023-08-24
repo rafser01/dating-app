@@ -30,18 +30,18 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>gather</string>
-				<string>fb3286914364971146</string>
+				<string>fb6704318392959749</string>
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>FacebookAppID</key>
-	<string>3286914364971146</string>
+	<string>6704318392959749</string>
 	<key>FacebookClientToken</key>
-	<string>ef73deea9d54639d8d964430a331c145</string>
+	<string>df2dc7cba4e7535bc48fafbc3194bf2b</string>
 	<key>FacebookDisplayName</key>
-	<string>Gontobbo</string>
+	<string>Gather</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>itms-apps</string>

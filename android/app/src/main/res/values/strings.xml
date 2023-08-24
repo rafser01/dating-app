@@ -1,5 +1,5 @@
 <resources>
-  <string name="facebook_app_id">3286914364971146</string>
-  <string name="facebook_client_token">ef73deea9d54639d8d964430a331c145</string>
-  <string name="fb_login_protocol_scheme">fb3286914364971146</string>
+  <string name="facebook_app_id">6704318392959749</string>
+  <string name="facebook_client_token">df2dc7cba4e7535bc48fafbc3194bf2b</string>
+  <string name="fb_login_protocol_scheme">fb6704318392959749</string>
 </resources>
