@@ -202,7 +202,7 @@ export type TCounters = {
 }
 
 export type TUserHistoryRequest = {
-  event: string
+  event: T_EVENT_NAME
   platform: 'ios' | 'android'
   country?: string
 }
@@ -210,3 +210,8 @@ export type TUserHistoryResponse = {
   id: string
   event: string
 }
+
+export type T_EVENT_NAME =
+  | 'profile_shown'
+  | 'account_deleted'
+  | 'profile_completed'

@@ -114,4 +114,4 @@ export const URL_REPORT_REASONS = url('/report-reasons')
 export const URL_USER_REMAINING_LIKES = url('/users/likes_remaining')
 export const URL_FEEDBACK_POST = url('/feedbacks')
 
-export const URL_USER_HISTORY = url('/user_history')
+export const URL_USER_EVENT = url('/user_events')

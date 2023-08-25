@@ -42,7 +42,7 @@ import {
   TUserUpsertPushTokenRequest,
 } from '../fetchers/users.types'
 import {
-  createUserHistory,
+  createUserEvents,
   getCounters,
   updateUserProfile,
   upsertUserPushToken,
@@ -62,7 +62,7 @@ import {
   registerFCMToken,
   requestUserPermissionForFCMNotification,
 } from '../utils/register-fcm-token'
-import { AMPLITUDE_PROFILE_SHOWN, testAutomationIds } from '../constants'
+import { testAutomationIds } from '../constants'
 import { sortMessageBy } from '../utils/format-messages'
 import { captureException } from '../utils/sentry'
 import { useNavigation } from '@react-navigation/native'
@@ -143,7 +143,7 @@ export const PrimaryNavigator = () => {
   )
 
   const { mutate: mutateUserProfileShown } = useMutation(
-    (body: TUserHistoryRequest) => createUserHistory(body),
+    (body: TUserHistoryRequest) => createUserEvents(body),
     {
       onError: (e) => {
         captureException(e as Error, '', '')
@@ -195,7 +195,7 @@ export const PrimaryNavigator = () => {
       Sentry.setExtra('userMobile', user?.mobile_number)
       Sentry.setExtra('userId', user?.id)
       mutateUserProfileShown({
-        event: AMPLITUDE_PROFILE_SHOWN,
+        event: 'profile_shown',
         platform: Platform.OS as 'ios' | 'android',
       })
     }
