@@ -13,7 +13,7 @@ import {
   URL_USER_UPDATE_PUSH_TOKEN,
   URL_USER_PUSH_NOTIFICATION_NEW_MESSAGE,
   URL_USERS_COUNTERS,
-  URL_USER_HISTORY,
+  URL_USER_EVENT,
 } from './urls'
 import {
   TUserProfileCompletedResponse,
@@ -121,9 +121,9 @@ export const getCounters = async (): Promise<TCounters> => {
   return res?.data?.data
 }
 
-export const createUserHistory = async (
+export const createUserEvents = async (
   body: TUserHistoryRequest
 ): Promise<TUserHistoryResponse> => {
-  const response = await axios.post(URL_USER_HISTORY.path(), body)
+  const response = await axios.post(URL_USER_EVENT.path(), body)
   return response?.data?.data
 }
