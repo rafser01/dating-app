@@ -36,7 +36,11 @@ import {
   REFERRAL_LINK_CONSUMED,
 } from '../../constants'
 import { useDispatch } from 'react-redux'
-import { AppDispatch, updateReferAward } from '../../store'
+import {
+  AppDispatch,
+  updateNumberOfSessionsOnCurrentWeek,
+  updateReferAward,
+} from '../../store'
 import { ampli } from '../../ampli'
 import { CommonActions } from '@react-navigation/native'
 import { captureException } from '@sentry/react-native'
@@ -161,6 +165,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             queryClient.invalidateQueries({ queryKey: ['Me'] })
             // User will be navigated to Primary Navigator as condition in Root will be met
             await updateBadge(queryClient)
+            dispatch(updateNumberOfSessionsOnCurrentWeek())
             const resetAction = CommonActions.reset({
               index: 0,
               routes: [{ name: 'PRIMARY_NAVIGATOR' }],

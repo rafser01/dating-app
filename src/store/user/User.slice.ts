@@ -7,6 +7,9 @@ import { storage } from '../../utils/storage'
 import { referrer_msg } from '../../fetchers/auth.types'
 import { STEPS } from '../../constants/staticValue'
 import { getClosest } from '../../utils/distance'
+import { isNewWeek } from './authStore.helper'
+import { startOfWeek, getWeek } from 'date-fns'
+import { ampli } from '../../ampli'
 
 const initialState = {
   user: {} as TUser | null,
@@ -27,11 +30,8 @@ const initialState = {
   preference: null as TUserPreference | null,
   users: {} as { [key: string]: TUser },
   numberOfSessionsOfTheCurrentWeek: 0 as number,
-  hasAddEmailPopUpSeen: false as boolean
+  weekStartDate: null as Date | null,
 }
-// at app start up, check is it the first day of the week.
-// if yes, reset numberOfSessionsOfTheCurrentWeek to 1 (since it's the first session of the week)
-// if false, increment 1 to numberOfSessionsOfTheCurrentWeek 
 
 export const getUserThunk = createAsyncThunk(
   `user/getMe`,
@@ -106,6 +106,8 @@ const UserSlice = createSlice({
       state.numberOfLikesSent = 0
       state.refreshTokenTry = 0
       state.isForceSignIn = false
+      state.weekStartDate = null
+      state.numberOfSessionsOfTheCurrentWeek = 0
     },
     updateRefreshNotificationVisibility: (
       state,
@@ -140,6 +142,22 @@ const UserSlice = createSlice({
     },
     setUsers: (state, { payload }: PayloadAction<TUser>) => {
       state.users = { ...state.users, [payload.id]: payload }
+    },
+    updateNumberOfSessionsOnCurrentWeek: (state) => {
+      const isNew = isNewWeek(state.weekStartDate)
+      if (isNew) {
+        ampli.weeklyTotalSessions({
+          numberOfSessions: state?.numberOfSessionsOfTheCurrentWeek || 1,
+          weeks: getWeek(new Date(), { weekStartsOn: 1 }),
+        })
+        state.numberOfSessionsOfTheCurrentWeek = 1
+        state.weekStartDate = startOfWeek(new Date(), { weekStartsOn: 1 })
+      } else {
+        if (state.numberOfSessionsOfTheCurrentWeek) {
+          const newCount = state.numberOfSessionsOfTheCurrentWeek + 1
+          state.numberOfSessionsOfTheCurrentWeek = newCount
+        }
+      }
     },
   },
   name: 'authSlice',
@@ -193,5 +211,6 @@ export const {
   updateRefreshNotificationVisibility,
   updateReferAward,
   setUsers,
+  updateNumberOfSessionsOnCurrentWeek,
 } = UserSlice.actions
 export default UserSlice.reducer

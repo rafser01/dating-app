@@ -45,7 +45,6 @@ export const EmailInput: React.FC<Props> = ({ defaultEmail = '' }) => {
   const [inputEmail, setInputEmail] = useState(defaultEmail)
   const [debounced_email] = useDebounce(inputEmail, 1000)
 
-
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
