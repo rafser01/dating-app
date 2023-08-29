@@ -89,3 +89,12 @@ export const foreignPhoneNumberContained = (message: string) => {
 
   return match ? match[0] : null
 }
+
+
+
+export const validateEmail = (text: string) => {
+  const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/
+  const isValid = emailRegex.test(text)
+
+  return isValid
+}

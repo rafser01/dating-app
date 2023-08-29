@@ -17,6 +17,7 @@ import { updateUserProfile } from '../../fetchers/users'
 import { useMutation } from 'react-query'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, getUserThunk } from '../../store'
+import { validateEmail } from '../../utils/helper'
 type Props = {
   defaultEmail?: string
 }
@@ -44,12 +45,6 @@ export const EmailInput: React.FC<Props> = ({ defaultEmail = '' }) => {
   const [inputEmail, setInputEmail] = useState(defaultEmail)
   const [debounced_email] = useDebounce(inputEmail, 1000)
 
-  const validateEmail = (text: string) => {
-    const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/
-    const isValid = emailRegex.test(text)
-
-    return isValid
-  }
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),

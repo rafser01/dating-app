@@ -70,6 +70,7 @@ const RootStack = ({ isReady }: Props) => {
 
   useEffect(() => {
     if (token && authUser?.profile_completed && isReady) {
+      // check isEmail available or not. if not -> navigate to Add Email screen
       const resetAction = CommonActions.reset({
         index: 0,
         routes: [{ name: 'PRIMARY_NAVIGATOR' }],

@@ -1,21 +1,14 @@
 import { createStackNavigator } from '@react-navigation/stack'
 import React, { Dispatch, SetStateAction } from 'react'
 
-import { TUser } from '../fetchers/users.types'
 import DiscoverScreen from '../screens/Discover'
 import { palette } from '../theme/palette'
 import MessageHeader from './components/MessageHeader'
 import { MessagesNavigator } from './Messages.navigator'
+import { HomeParamList } from './Navigation.type'
+import SignUpEmailScreen from '../screens/SignUpEmail/SignUpEmail'
+import { AddEmail } from '../screens/SignUpEmail/AddEmail'
 
-export type HomeParamList = {
-  DISCOVER_SCREEN: undefined
-  ITS_A_MATCH_SCREEN: {
-    channelUrl: string
-    conversationUser: TUser
-    from?: 'DISCOVER_SCREEN'
-  }
-  MESSAGES_NAVIGATOR: undefined
-}
 
 interface Props {
   setShowTab: Dispatch<SetStateAction<boolean>>
@@ -25,7 +18,7 @@ const Stack = createStackNavigator<HomeParamList>()
 export function HomeNavigator({ setShowTab }: Props) {
   return (
     <Stack.Navigator
-      initialRouteName="DISCOVER_SCREEN"
+      initialRouteName="ADD_EMAIL"
       screenOptions={{
         headerMode: 'screen',
         cardStyle: {
@@ -57,6 +50,16 @@ export function HomeNavigator({ setShowTab }: Props) {
             />
           ),
         }}
+      />
+      <Stack.Screen
+        name='ADD_EMAIL'
+        options={{
+          headerShown: false
+        }}
+        component={AddEmail}
+        initialParams={
+          { isProfileCompleted: true}
+        }
       />
     </Stack.Navigator>
   )

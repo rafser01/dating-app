@@ -26,7 +26,12 @@ const initialState = {
   defaultDistancePointer: 0,
   preference: null as TUserPreference | null,
   users: {} as { [key: string]: TUser },
+  numberOfSessionsOfTheCurrentWeek: 0 as number,
+  hasAddEmailPopUpSeen: false as boolean
 }
+// at app start up, check is it the first day of the week.
+// if yes, reset numberOfSessionsOfTheCurrentWeek to 1 (since it's the first session of the week)
+// if false, increment 1 to numberOfSessionsOfTheCurrentWeek 
 
 export const getUserThunk = createAsyncThunk(
   `user/getMe`,
