@@ -20,6 +20,7 @@ import {
   setMessages,
   setSendBirdConnection,
   updateConversation,
+  setConversations as setConversationAtRedux,
 } from '../../store/matches'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG, SENTRY_LOG_SENDBIRD } from '../../constants/sentryLog'
@@ -339,6 +340,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
   const clearMessagesFromRedux = () => {
     store.dispatch(setMessages({}))
     store?.dispatch(setSendBirdConnection(false))
+    store?.dispatch(setConversationAtRedux([]))
   }
   const check = (channelUrl: string): boolean => {
     if (!channelUrl) {
