@@ -7,6 +7,8 @@ import {
   ProfileAnswerCardLoader,
   styles,
 } from './ProfileAnswerCard.styles'
+import { Box } from '../Box'
+import { SCREEN_WIDTH } from '../../constants'
 
 function ProfileAnswerCard({
   question,
@@ -26,10 +28,12 @@ function ProfileAnswerCard({
     : {}
   return (
     <ProfileAnswerCardContainer style={[dynamicStyles, animateStyle]}>
-      <Text style={styles.question}>{question}</Text>
-      <Text numberOfLines={8} ellipsizeMode="tail" style={styles.answer}>
-        {answer}
-      </Text>
+      <Box width={SCREEN_WIDTH * 0.7}>
+        <Text style={styles.question}>{question}</Text>
+        <Text numberOfLines={8} ellipsizeMode="tail" style={styles.answer}>
+          {answer}
+        </Text>
+      </Box>
       {loading && (
         <ProfileAnswerCardLoader>
           <Loader />
