@@ -166,7 +166,8 @@
     "weuseToRecoverAccount": "We use this to recover your account if can't log in.",
     "emailExample": "email@example.com",
     "pleaseEnterValidEmail": "Please enter valid Email.",
-    "emailAlreadyInUse": "This email is already registered to another user"
+    "emailAlreadyInUse": "This email is already registered to another user",
+    "whatisYourEmailAddress": "What's your email address?"
   },
   "signupGender": {
     "whatIsYourGender": "What’s your gender?",

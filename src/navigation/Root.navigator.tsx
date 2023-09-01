@@ -16,7 +16,11 @@ import { StyleSheet } from 'react-native'
 import { AuthNavigator } from './Auth.navigator'
 import { PrimaryNavigator } from './Primary.navigator'
 import DeleteAccountLandingScreen from '../screens/DeleteAccountLanding'
-import { RootState } from '../store'
+import {
+  AppDispatch,
+  RootState,
+  updateNumberOfSessionsOnCurrentWeek,
+} from '../store'
 import { useSendbirdContext } from '../contexts/senbird'
 import Splash from '../screens/Splash'
 import { palette } from '../theme'
@@ -32,6 +36,7 @@ import { ReferNavigation } from './Refer.navigation'
 import { DefaultScreen } from '../screens/DefaultScreen'
 import { getInitialAttributeFromBranch } from '../utils/branch-sdk'
 import { PENDING_STEP } from '../fetchers/users.types'
+import { useDispatch } from 'react-redux'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: { screen: PENDING_STEP }
@@ -49,6 +54,7 @@ type Props = {
 
 const RootStack = ({ isReady }: Props) => {
   const navigation = useNavigation()
+  const dispatch = useDispatch<AppDispatch>()
   const { user: authUser, token } = useSelector(
     (state: RootState) => state.auth
   )
@@ -70,6 +76,7 @@ const RootStack = ({ isReady }: Props) => {
 
   useEffect(() => {
     if (token && authUser?.profile_completed && isReady) {
+      dispatch(updateNumberOfSessionsOnCurrentWeek())
       const resetAction = CommonActions.reset({
         index: 0,
         routes: [{ name: 'PRIMARY_NAVIGATOR' }],
