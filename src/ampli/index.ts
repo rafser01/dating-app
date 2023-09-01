@@ -792,6 +792,21 @@ export interface VerifyPhoneNumberProperties {
   phone: any
 }
 
+export interface WeeklyTotalSessionsProperties {
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Type | number |
+   */
+  numberOfSessions: number
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Type | number |
+   */
+  weeks: number
+}
+
 export interface WidenPreferencesProperties {
   location?: any
 }
@@ -1249,6 +1264,14 @@ export class VerifyPhoneNumber implements BaseEvent {
   event_type = 'Verify Phone Number'
 
   constructor(public event_properties: VerifyPhoneNumberProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class WeeklyTotalSessions implements BaseEvent {
+  event_type = 'Weekly Total Sessions'
+
+  constructor(public event_properties: WeeklyTotalSessionsProperties) {
     this.event_properties = event_properties
   }
 }
@@ -2462,6 +2485,23 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new VerifyPhoneNumber(properties), options);
+  }
+
+  /**
+   * Weekly Total Sessions
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Weekly%20Total%20Sessions)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. numberOfSessions)
+   * @param options Amplitude event options.
+   */
+  weeklyTotalSessions(
+    properties: WeeklyTotalSessionsProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new WeeklyTotalSessions(properties), options);
   }
 
   /**

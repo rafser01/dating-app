@@ -1,21 +1,14 @@
 import { createStackNavigator } from '@react-navigation/stack'
 import React, { Dispatch, SetStateAction } from 'react'
 
-import { TUser } from '../fetchers/users.types'
 import DiscoverScreen from '../screens/Discover'
 import { palette } from '../theme/palette'
 import MessageHeader from './components/MessageHeader'
 import { MessagesNavigator } from './Messages.navigator'
-
-export type HomeParamList = {
-  DISCOVER_SCREEN: undefined
-  ITS_A_MATCH_SCREEN: {
-    channelUrl: string
-    conversationUser: TUser
-    from?: 'DISCOVER_SCREEN'
-  }
-  MESSAGES_NAVIGATOR: undefined
-}
+import { HomeParamList } from './Navigation.type'
+import { AddEmail } from '../screens/SignUpEmail/AddEmail'
+import { useSelector } from 'react-redux'
+import { RootState } from '../store'
 
 interface Props {
   setShowTab: Dispatch<SetStateAction<boolean>>
@@ -23,13 +16,25 @@ interface Props {
 
 const Stack = createStackNavigator<HomeParamList>()
 export function HomeNavigator({ setShowTab }: Props) {
+  const { user, numberOfSessionsOfTheCurrentWeek } = useSelector(
+    (state: RootState) => state.auth
+  )
+  const initialRouteName = user?.email
+    ? 'DISCOVER_SCREEN'
+    : numberOfSessionsOfTheCurrentWeek == 1
+    ? 'ADD_EMAIL'
+    : 'DISCOVER_SCREEN'
   return (
     <Stack.Navigator
-      initialRouteName="DISCOVER_SCREEN"
+      initialRouteName={initialRouteName}
       screenOptions={{
         headerMode: 'screen',
         cardStyle: {
           backgroundColor: palette.background,
+        },
+        transitionSpec: {
+          open: { animation: 'timing', config: { duration: 300 } },
+          close: { animation: 'timing', config: { duration: 300 } },
         },
       }}>
       <Stack.Screen
@@ -39,13 +44,6 @@ export function HomeNavigator({ setShowTab }: Props) {
         )}
         options={{ headerShown: false }}
       />
-      {/* 
-      TODO: The following lines will be obsolete after April 02 and can be removed
-      <Stack.Screen
-        name="ITS_A_MATCH_SCREEN"
-        component={ItsAMatchScreen}
-        options={{ headerShown: false }}
-      /> */}
       <Stack.Screen
         name="MESSAGES_NAVIGATOR"
         component={MessagesNavigator}
@@ -57,6 +55,14 @@ export function HomeNavigator({ setShowTab }: Props) {
             />
           ),
         }}
+      />
+      <Stack.Screen
+        name="ADD_EMAIL"
+        options={{
+          headerShown: false,
+        }}
+        component={AddEmail}
+        initialParams={{ isProfileCompleted: true }}
       />
     </Stack.Navigator>
   )
