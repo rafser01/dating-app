@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import {
   KeyboardAvoidingView,
+  KeyboardEvent,
   Platform,
   StyleSheet,
   TouchableOpacity,
@@ -22,21 +23,49 @@ import Animated, {
   useSharedValue,
   Easing,
 } from 'react-native-reanimated'
-import { validateEmail } from '../../utils/helper'
+import { isIOS, validateEmail } from '../../utils/helper'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, getUserThunk } from '../../store'
 import { useMutation } from 'react-query'
 import { TUserUpdateRequest } from '../../fetchers/users.types'
 import { updateUserProfile } from '../../fetchers/users'
+import { useKeyboardEvent } from '../../hooks/use-keyboard-event/useKeyboardEvent'
 
 type Props = {
   navigation: AddEmailScreenNavigationProp
+  setShowTab: (v: boolean) => void
 }
 
-export const AddEmail: React.FC<Props> = ({ navigation }) => {
+export const AddEmail: React.FC<Props> = ({ navigation, setShowTab }) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [inputEmail, setInputEmail] = useState('')
   const score = useSharedValue(0)
+  const bottomMargin = useSharedValue(10)
+
+  const onKeyboardHide = () => {
+    if (!isIOS()) {
+      bottomMargin.value = withTiming(10, { duration: 500 })
+    }
+  }
+
+  const onKeyBoardShow = (e: KeyboardEvent) => {
+    if (!isIOS()) {
+      bottomMargin.value = withTiming(
+        Math.round(e.endCoordinates.height) + 10,
+        { duration: 500 }
+      )
+    }
+  }
+
+  useKeyboardEvent({
+    onKeyBoardDidHide: onKeyboardHide,
+    onKeyboardDidShow: onKeyBoardShow,
+  })
+  const showTab = () => {
+    if (!isIOS()) {
+      setShowTab(true)
+    }
+  }
 
   useEffect(() => {
     if (inputEmail?.length > 5) {
@@ -69,12 +98,14 @@ export const AddEmail: React.FC<Props> = ({ navigation }) => {
         setLoading(false)
         dispatch(getUserThunk())
         navigation.navigate('DISCOVER_SCREEN')
+        showTab()
       },
       onMutate: () => setLoading(true),
       onError: () => {
         setLoading(false)
         dispatch(getUserThunk())
         navigation.navigate('DISCOVER_SCREEN')
+        showTab()
       },
     }
   )
@@ -82,7 +113,7 @@ export const AddEmail: React.FC<Props> = ({ navigation }) => {
   const nextButtonStyle = useAnimatedStyle(() => ({
     padding: 10,
     right: 20,
-    bottom: 10,
+    bottom: bottomMargin.value,
     position: 'absolute',
     alignItems: 'center',
     justifyContent: 'center',
@@ -107,6 +138,7 @@ export const AddEmail: React.FC<Props> = ({ navigation }) => {
           style={styles.closeIconPressAble}
           onPress={() => {
             navigation.navigate('DISCOVER_SCREEN')
+            showTab()
           }}>
           <EvilIcons
             style={styles.closeIcon}

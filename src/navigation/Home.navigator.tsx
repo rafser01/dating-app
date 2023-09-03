@@ -9,6 +9,7 @@ import { HomeParamList } from './Navigation.type'
 import { AddEmail } from '../screens/SignUpEmail/AddEmail'
 import { useSelector } from 'react-redux'
 import { RootState } from '../store'
+import { isIOS } from '../utils/helper'
 
 interface Props {
   setShowTab: Dispatch<SetStateAction<boolean>>
@@ -61,8 +62,17 @@ export function HomeNavigator({ setShowTab }: Props) {
         options={{
           headerShown: false,
         }}
-        component={AddEmail}
+        children={({ navigation }) => (
+          <AddEmail setShowTab={setShowTab} navigation={navigation} />
+        )}
         initialParams={{ isProfileCompleted: true }}
+        listeners={{
+          focus: () => {
+            if (!isIOS()) {
+              setShowTab(false)
+            }
+          },
+        }}
       />
     </Stack.Navigator>
   )
