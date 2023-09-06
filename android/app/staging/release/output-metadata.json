@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "artifactType": {
+    "type": "APK",
+    "kind": "Directory"
+  },
+  "applicationId": "com.bauhauslabs.koin.staging",
+  "variantName": "stagingRelease",
+  "elements": [
+    {
+      "type": "SINGLE",
+      "filters": [],
+      "attributes": [],
+      "versionCode": 278,
+      "versionName": "3.17.9",
+      "outputFile": "app-staging-release.apk"
+    }
+  ],
+  "elementType": "File"
+}

@@ -5,6 +5,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import EvilIcons from 'react-native-vector-icons/EvilIcons'
+import AntDesign from 'react-native-vector-icons/AntDesign'
 
 import { Box } from '../Box'
 import { ReStyleTextInput, RestyleText } from '../ReStyleText'
@@ -18,6 +19,7 @@ import { useMutation } from 'react-query'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, getUserThunk } from '../../store'
 import { validateEmail } from '../../utils/helper'
+import { Platform } from 'react-native'
 type Props = {
   defaultEmail?: string
 }
@@ -105,7 +107,16 @@ export const EmailInput: React.FC<Props> = ({ defaultEmail = '' }) => {
         </Animated.View>
       </Box>
       <Animated.View style={iconViewAnimation}>
-        <EvilIcons name="exclamation" size={30} color={'red'} />
+        {Platform.OS == 'ios' ? (
+          <EvilIcons name="exclamation" size={30} color={'red'} />
+        ) : (
+          <AntDesign
+            style={dynamicCSS('marginBottom', 2)}
+            name="exclamationcircleo"
+            size={25}
+            color={'red'}
+          />
+        )}
       </Animated.View>
     </Box>
   )
