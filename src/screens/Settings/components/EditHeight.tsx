@@ -37,10 +37,11 @@ export const EditHeight: React.FC<Props> = ({ defaultValue, backAction }) => {
     {
       onSuccess: () => {
         dispatch(getUserThunk())
-        // ampli.identify(undefined, { height: selectedHeight })
       },
     }
   )
+  const selectedIndex = inches.indexOf(defaultValue)
+
   return (
     <EditProfileContainer
       leftIconAction={() => {
@@ -56,11 +57,7 @@ export const EditHeight: React.FC<Props> = ({ defaultValue, backAction }) => {
       <ScrollView>
         <ScrollPicker
           dataSource={inches}
-          selectedIndex={
-            inches.filter((item, index) => {
-              if (item == defaultValue) return index
-            })[0]
-          }
+          selectedIndex={selectedIndex}
           renderItem={(data) => {
             return (
               <View>
