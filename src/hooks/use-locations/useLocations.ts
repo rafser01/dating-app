@@ -11,6 +11,7 @@ import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
 import { AppDispatch, setUser } from '../../store'
 import { PermissionHandler } from '../../utils/permission-handler'
 import * as Location from 'expo-location'
+import { Platform } from 'react-native'
 
 export const useLocations = () => {
   const [isUpdated, setUpdated] = useState<boolean>(false)
@@ -43,7 +44,13 @@ export const useLocations = () => {
   )
   useEffect(() => {
     if (!isUpdated) {
-      updateLocations()
+      if (Platform.OS == 'android') {
+        setTimeout(() => {
+          updateLocations()
+        }, 1000)
+      } else {
+        updateLocations()
+      }
     }
   }, [])
   const updateLocations = async () => {

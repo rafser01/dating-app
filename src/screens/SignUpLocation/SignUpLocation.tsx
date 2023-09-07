@@ -117,25 +117,22 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const openAppSettings = () => {
     if (Platform.OS === 'ios') {
       Linking.openURL('app-settings:')
-    }
-  }
-
-  const handleUserLocation = async () => {
-    const { status } = await Location.requestForegroundPermissionsAsync()
-    if (status !== 'granted') {
-      openAppSettings()
-      return
     } else {
       // TODO: for android use following code
       // IntentLauncher.startActivityAsync(IntentLauncher.ACTION_APPLICATION_DETAILS_SETTINGS, {
       //   data: 'package:' + Constants.manifest.android.package,
       // });
     }
+  }
+
+  const handleUserLocation = async () => {
+    const status = await PermissionHandler.requestLocationPermission()
+    if (!status) {
+      openAppSettings()
+      return
+    }
     setLoading(true)
-    if (
-      status == 'granted' ||
-      (await PermissionHandler.requestLocationPermission())
-    ) {
+    if (status) {
       const location = await Location.getCurrentPositionAsync({
         accuracy: Location.Accuracy.Balanced,
       })

@@ -44,7 +44,6 @@ import {
 } from '../../fetchers/grades.types'
 
 import PreferenceModal from '../../components/PreferenceModal'
-import { PermissionHandler } from '../../utils/permission-handler'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
 import {
   DiscoverEmptyContainer,
@@ -134,6 +133,7 @@ import {
 import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
 import { mergeRecommendations } from '../../utils/helper'
 import { useIsFocused } from '@react-navigation/native'
+import { PermissionHandler } from '../../utils/permission-handler'
 let prevOffset = 0
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -693,13 +693,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     scrollDown.current = !!isScrollDown
     scrollY.current = e?.nativeEvent?.contentOffset?.y
   }
-
   useEffect(() => {
     async function updateLocation() {
       const permission = await PermissionHandler.requestLocationPermission()
       setIsLocationEnabled(permission)
     }
-    updateLocation()
+    if (Platform.OS == 'android') {
+      setTimeout(() => {
+        updateLocation()
+      }, 2000)
+    } else {
+      updateLocation()
+    }
   }, [])
 
   useEffect(() => {
