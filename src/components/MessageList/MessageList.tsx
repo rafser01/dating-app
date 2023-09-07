@@ -1,14 +1,12 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import {
   GiftedChat,
   IMessage,
-  InputToolbar,
   DayProps,
   MessageImage,
-  Composer,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
-import { Alert, Platform, View, Image as RNImage } from 'react-native'
+import { Alert, Platform, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { useDispatch } from 'react-redux'
 
@@ -16,6 +14,7 @@ import { MessageListShimmer } from './Shimmer'
 import { format, isToday, isYesterday } from 'date-fns'
 import { useNetInfo } from '@react-native-community/netinfo'
 import { diff } from 'deep-object-diff'
+import KeyboardManager from 'react-native-keyboard-manager'
 
 import { registerForPushNotificationsAsync } from '../../utils/push-notifications'
 import { getUserProfile } from '../../fetchers/users'
@@ -28,13 +27,7 @@ import {
 } from '../../contexts/senbird'
 import formatMessages, { sortMessageBy } from '../../utils/format-messages'
 import Image from '../../components/Image'
-import {
-  DateView,
-  DayText,
-  MessageListContainer,
-  TimeText,
-  styles,
-} from './MessageList.styled'
+import { DateView, DayText, TimeText, styles } from './MessageList.styled'
 import { TConversation } from '../../fetchers/conversations.types'
 
 import NotificationAlert from './components/NotificationAlert'
@@ -61,35 +54,31 @@ import {
 } from '../../utils/helper'
 import { ampli } from '../../ampli'
 import { Box } from '../Box'
-import { dynamicSpace } from '../../utils/styleUtils'
-import { TouchableOpacity } from 'react-native-gesture-handler'
-import ArrowTopIcon from '../../assets/icons/arrow_top.png'
+import { CustomInputToolbar } from './components/CustomInputToolbar'
 type Props = {
   authUser: TUser
   conversation: TConversation
 }
 
 const MessageList = ({ authUser, conversation }: Props) => {
+  const composerInputRef = useRef(null)
   const pushToken = registerForPushNotificationsAsync()
   const [showNotifation, setShowNotification] = useState<boolean>(false)
   const [isLoadingEarlierMessage, setLoadingEarlierMessage] =
     useState<boolean>(false)
   const [hasMoreMessages, setNoMoreMessages] = useState<boolean>(true)
   const netInfo = useNetInfo()
-  const [composerMinHeight, setComposerMinHeight] = useState(undefined)
   const conversationUserChat = conversation?.members?.find(
     (member) => member?.user_id !== authUser?.id
   )
   const { users } = useSelector((state: RootState) => state.auth)
 
   const [conversationUser, setConversationUser] = useState<TUser | null>(null)
-  const { data: readConversationUserData, isLoading } = useQuery<TUser, Error>(
-    ['UserProfile', conversationUserChat?.user_id],
-    () => getUserProfile(conversationUserChat?.user_id || ''),
-    {
-      enabled: !!conversationUserChat,
-    }
-  )
+  const { data: readConversationUserData, isLoading } = useQuery<TUser, Error>({
+    queryKey: ['UserProfile', conversationUserChat?.user_id],
+    queryFn: () => getUserProfile(conversationUserChat?.user_id || ''),
+    enabled: !!conversationUserChat,
+  })
 
   const compareAndUpdate = (origin: TUser | unknown, updated: TUser) => {
     if (origin && updated) {
@@ -99,6 +88,12 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
   }
 
+  useEffect(() => {
+    KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
+    return () => {
+      KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
+    }
+  }, [])
   useEffect(() => {
     if (readConversationUserData) {
       compareAndUpdate(conversationUser || {}, readConversationUserData)
@@ -117,22 +112,20 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
   }, [readConversationUserData, isLoading])
 
-  const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
-    ['UserQuotes', authUser.id],
-    () => getUserQuotes(authUser.id)
-  )
+  const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
+    queryKey: ['UserQuotes', authUser.id],
+    queryFn: () => getUserQuotes(authUser.id),
+  })
   const {
     data: matches,
     isLoading: isMatchDataLoading,
     isError: isMatchError,
     error: getMatchError,
-  } = useQuery<Matches, Error>(
-    ['Matches', conversation?.channel_url],
-    () => getMatch(conversation?.channel_url),
-    {
-      enabled: !!conversation?.channel_url,
-    }
-  )
+  } = useQuery<Matches, Error>({
+    enabled: !!conversation?.channel_url,
+    queryKey: ['Matches', conversation?.channel_url],
+    queryFn: () => getMatch(conversation?.channel_url),
+  })
 
   useEffect(() => {
     if (isMatchDataLoading || !matches) return
@@ -389,7 +382,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
   }
   return (
-    <MessageListContainer>
+    <Box marginBottom={'xxxl'} flex={1}>
       {showNotifation && conversationUser && !pushToken ? (
         <NotificationAlert
           onClose={() => setShowNotification(false)}
@@ -415,6 +408,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
               await handleSend(message.text)
               setShowNotification(false)
             })
+            composerInputRef?.current?.clear()
           }}
           messages={
             initialLoader
@@ -525,88 +519,22 @@ const MessageList = ({ authUser, conversation }: Props) => {
               return null
             }
             return (
-              <InputToolbar
-                {...props}
-                containerStyle={dynamicSpace(0).borderTopWidth}
-                renderSend={() => (
-                  <TouchableOpacity
-                    onPress={() => {
-                      if (!onSend) {
-                        return
-                      }
-                      onSend([{ text: props?.text?.trim() }])
-                      props.onTextChanged('')
-                    }}
-                    disabled={!props?.text}>
-                    <Box
-                      marginHorizontal={'ten'}
-                      marginBottom={'five'}
-                      width={40}
-                      height={40}
-                      justifyContent="center"
-                      alignItems="center"
-                      backgroundColor={
-                        props?.text ? 'primary' : 'disabled_deep'
-                      }
-                      borderRadius={25}>
-                      <RNImage
-                        style={{
-                          ...dynamicSpace(15).width,
-                          ...dynamicSpace(25).height,
-                        }}
-                        source={ArrowTopIcon}
-                      />
-                    </Box>
-                  </TouchableOpacity>
-                )}
-                renderComposer={(composerProps) => {
-                  return (
-                    <Box
-                      flexDirection="row"
-                      alignItems="center"
-                      flex={1}
-                      paddingTop={'ten'}>
-                      <Box
-                        borderWidth={1}
-                        borderColor="grey4"
-                        marginLeft={'xl'}
-                        borderRadius={20}
-                        alignSelf="center"
-                        flex={1}
-                        height={composerMinHeight > 50 ? composerMinHeight : 50}
-                        paddingTop={'five'}>
-                        <Composer
-                          {...composerProps}
-                          multiline={true}
-                          onTextChanged={(text) => {
-                            if (
-                              text &&
-                              text.length % 35 == 0 &&
-                              text.length / 35 <= 10
-                            ) {
-                              setComposerMinHeight(30 + 10 * (text.length / 35))
-                            }
-                            if (text.length == 0) {
-                              setComposerMinHeight(undefined)
-                            }
-                            props.onTextChanged(text)
-                          }}
-                          textInputStyle={dynamicSpace(17).fontSize}
-                          composerHeight={composerMinHeight}
-                        />
-                      </Box>
-                    </Box>
-                  )
+              <CustomInputToolbar
+                composerInputRef={composerInputRef}
+                onSend={(message: string) => {
+                  onSend && onSend([{ text: message }])
                 }}
+                onTextChanged={props?.onTextChanged}
+                props={props}
+                text={props?.text}
               />
             )
           }}
-          minComposerHeight={isDeleted ? 0 : composerMinHeight}
           maxComposerHeight={isDeleted ? 0 : undefined}
           minInputToolbarHeight={isDeleted ? 0 : undefined}
         />
       )}
-    </MessageListContainer>
+    </Box>
   )
 }
 

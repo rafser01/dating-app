@@ -1,4 +1,4 @@
-#import "Firebase.h"
+  #import "Firebase.h"
 #import "AppDelegate.h"
 
 #import <React/RCTBridge.h>
@@ -64,6 +64,7 @@
   [super application:application didFinishLaunchingWithOptions:launchOptions];
   [RNBranch.branch setRequestMetadataKey:@"$insert_user_id" value: @"d7f9391727fb61aa24fe2aab907bef74"];
   [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
+  NSURL *jsCodeLocation;
   return YES;
 }
 
@@ -92,15 +93,23 @@
   if ([RCTLinkingManager application:app openURL:url options:options]) {
     return YES;
   }
+  if ([RNBranch application:app openURL:url options:options]) {
+    return YES;
+  }
+    
 
   return NO;
 }
 
+
+
 // Universal Links
 - (BOOL)application:(UIApplication *)application continueUserActivity:(nonnull NSUserActivity *)userActivity restorationHandler:(nonnull void (^)(NSArray<id<UIUserActivityRestoring>> * _Nullable))restorationHandler {
   BOOL result = [RCTLinkingManager application:application continueUserActivity:userActivity restorationHandler:restorationHandler];
+  [RNBranch continueUserActivity:userActivity];
   return [super application:application continueUserActivity:userActivity restorationHandler:restorationHandler] || result;
 }
+
 
 // Explicitly define remote notification delegates to ensure compatibility with some third-party libraries
 - (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken

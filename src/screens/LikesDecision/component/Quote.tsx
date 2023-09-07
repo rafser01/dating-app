@@ -13,10 +13,10 @@ import { updateFriendQuotes } from '../../../store/likes'
 import { Props } from '../type'
 
 export const Quote: React.FC<Props> = ({ id, source, isAnimate, friend }) => {
-  const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
-    ['UserQuotes', friend.id],
-    () => getUserQuotes(friend.id)
-  )
+  const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
+    queryKey: ['UserQuotes', friend.id],
+    queryFn: () => getUserQuotes(friend.id),
+  })
   const dispatch = useDispatch<AppDispatch>()
   const { friendQuotes } = useSelector((state: RootState) => state.likes)
 

@@ -20,6 +20,11 @@ import {
 } from './Survey.styled'
 import { theme } from '../../theme'
 import { translate } from '../../i18n'
+import { updateUserProfile } from '../../fetchers/users'
+import { TUserUpdateRequest } from '../../fetchers/users.types'
+import { useMutation, useQueryClient } from 'react-query'
+
+import { ampli } from '../../ampli'
 
 const SurveyScreen = ({ navigation }: SurveyProps) => {
   const [surveyList, setSurveyList] = useState<SurveyCheckbox[]>(SURVEY_LIST)
@@ -32,8 +37,21 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
     list[index] = { ...list[index], checked: checkbox.checked }
     setSurveyList(list)
   }
+  const queryClient = useQueryClient()
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: async (response, variables) => {
+        queryClient.clear()
+        ampli.deleteUser({
+          delete_reasons: variables.delete_reasons,
+        })
+        navigation.navigate('DELETE_ACCOUNT_LANDING_SCREEN')
+      },
+    }
+  )
 
-  const handleDeleteAccount = async () => {
+  const handleSurveySubmission = async () => {
     const reasonsList = surveyList.filter((item) => item.checked)
     if (reasonsList.length > 0) {
       const reasons: string[] = reasonsList.map((item) => {
@@ -44,9 +62,7 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
       })
       if (reasons.length > 0) {
         reasons.push(other)
-        navigation.navigate('DELETE_ACCOUNT_LANDING_SCREEN', {
-          reasons,
-        })
+        mutateUpdateUserProfile({ delete_reasons: reasons })
       }
     }
   }
@@ -118,7 +134,7 @@ const SurveyScreen = ({ navigation }: SurveyProps) => {
           ListFooterComponent={
             <>
               <SurveyButtonContainer>
-                <SurveyButton text="Submit" onPress={handleDeleteAccount} />
+                <SurveyButton text="Submit" onPress={handleSurveySubmission} />
               </SurveyButtonContainer>
             </>
           }

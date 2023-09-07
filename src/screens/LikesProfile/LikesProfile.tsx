@@ -220,7 +220,9 @@ const LikesProfileScreen = ({
     {
       onSuccess: async () => {
         await refetchData()
-        await queryClient.invalidateQueries(['UserRecommendations'])
+        await queryClient.invalidateQueries({
+          queryKey: ['UserRecommendations'],
+        })
         dispatch(getUserInterestedThunk())
       },
       onMutate: async () => {
@@ -232,17 +234,17 @@ const LikesProfileScreen = ({
   )
 
   // eslint-disable-next-line
-  const { data: reportReasonData } = useQuery<TReportReasons>(
-    [`ReportReasons`],
-    () => getReportReasons()
-  )
+  const { data: reportReasonData } = useQuery<TReportReasons>({
+    queryKey: [`ReportReasons`],
+    queryFn: () => getReportReasons(),
+  })
 
   const refetchData = async () => {
     dispatch(setLoader(true))
     dispatch(getConversationsThunk())
     dispatch(getUserInterestedThunk())
-    await queryClient.invalidateQueries('UserRecommendations')
-    await queryClient.invalidateQueries(['Counters'])
+    await queryClient.invalidateQueries({ queryKey: ['UserRecommendations'] })
+    await queryClient.invalidateQueries({ queryKey: ['Counters'] })
     dispatch(setLoader(false))
   }
 

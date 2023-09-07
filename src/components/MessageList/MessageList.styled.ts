@@ -1,7 +1,7 @@
 import styled from 'styled-components/native'
 import { Color } from '../../theme/color'
 import { Platform, StyleSheet } from 'react-native'
-import { typography } from '../../theme'
+import { palette, typography } from '../../theme'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 
 export const MessageListContainer = styled.View`
@@ -50,4 +50,17 @@ export const styles = StyleSheet.create({
     height: SCREEN_HEIGHT * 0.26,
   },
   messageContainer: { marginTop: Platform.OS == 'ios' ? -40 : -20 },
+  inputToolBarStyle: {
+    borderTopWidth: 0,
+    backgroundColor: Platform.OS == 'ios' ? palette.transparent : palette.white,
+  },
+  sendIcon: {
+    width: 15,
+    height: 25,
+  },
+  inputToolBarForProfile: {
+    borderTopWidth: 0,
+    backgroundColor: palette.white,
+    padding: 10,
+  },
 })

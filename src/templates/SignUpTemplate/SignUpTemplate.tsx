@@ -1,8 +1,9 @@
 import { useNavigation } from '@react-navigation/native'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from 'react'
-import { useEffect } from 'react'
-import { Keyboard, Platform, StyleSheet } from 'react-native'
+import { setAdjustResize, setAdjustPan } from 'rn-android-keyboard-adjust'
+
+import { KeyboardEvent, Platform, StyleSheet } from 'react-native'
 import { ActivityIndicator, IconButton } from 'react-native-paper'
 import { testAutomationIds } from '../../constants'
 
@@ -21,6 +22,7 @@ import {
   SignUpTemplateCloseIcon,
   SignUpTemplateDuIcon,
 } from './SignUpTemplate.styled'
+import { useKeyboardEvent } from '../../hooks/use-keyboard-event/useKeyboardEvent'
 
 const SignUpTemplate = ({
   children,
@@ -35,13 +37,27 @@ const SignUpTemplate = ({
   const [inputPadding, setInputPadding] = useState(0)
   const navigation = useNavigation()
 
+  useKeyboardEvent({
+    onKeyBoardWillShow: (e: KeyboardEvent) => {
+      if (Platform.OS == 'ios') {
+        setInputPadding(e.endCoordinates.height - 20)
+      }
+    },
+    onKeyboardWillHide: () => {
+      if (Platform.OS == 'ios') {
+        setInputPadding(0)
+      }
+    },
+  })
   useEffect(() => {
-    Keyboard.addListener('keyboardWillShow', (evt) => {
-      setInputPadding(evt.endCoordinates.height)
-    })
-    Keyboard.addListener('keyboardWillHide', () => {
-      setInputPadding(0)
-    })
+    if (Platform.OS == 'android') {
+      setAdjustResize()
+    }
+    return () => {
+      if (Platform.OS == 'android') {
+        setAdjustPan()
+      }
+    }
   }, [])
 
   return (

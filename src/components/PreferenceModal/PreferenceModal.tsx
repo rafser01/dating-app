@@ -86,7 +86,7 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
     (body: TUserPreference) => updateUserPreference(body),
     {
       onSuccess: () => {
-        queryClient.invalidateQueries(['UserRecommendations'])
+        queryClient.invalidateQueries({ queryKey: ['UserRecommendations'] })
         dispatch(getUserPreferenceThunk())
         ampli.widenPreferences({ location: user?.location })
         setModalChange(false)

@@ -5,7 +5,6 @@ import { Text, IconButton } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { typography } from '../../theme'
-import { scale } from '../../utils/media'
 export const ICON_OFFSET = SCREEN_WIDTH * 0.05
 
 export const SignUpTemplateContainer = styled(SafeAreaView)`
@@ -80,6 +79,4 @@ export const SignUpTemplateIcon = styled.TouchableOpacity`
   align-items: center;
   position: absolute;
   right: ${ICON_OFFSET}px;
-  margin-bottom: ${({ isLoaction }) =>
-    isLoaction === 'Location' ? scale(80) : 10}px;
 `

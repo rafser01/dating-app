@@ -32,10 +32,10 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
     onboardingProgress('SIGN_UP_NOTIFICATION_SCREEN', false)
   )
   const dispatch = useDispatch<AppDispatch>()
-  const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
-    ['Me'],
-    () => getMe()
-  )
+  const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>({
+    queryKey: ['Me'],
+    queryFn: () => getMe(),
+  })
 
   const {
     mutate: mutateUpdateUserProfile,

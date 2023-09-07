@@ -29,7 +29,10 @@ const SignUpProfileAnswersScreen = ({
   const queryClient = useQueryClient()
   const [progress, setProgress] = useState(6)
 
-  const { data: user } = useQuery<TUser, Error>(['Me'], () => getMe())
+  const { data: user } = useQuery<TUser, Error>({
+    queryKey: ['Me'],
+    queryFn: () => getMe(),
+  })
 
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
     ['UserQuotes'],
@@ -61,7 +64,7 @@ const SignUpProfileAnswersScreen = ({
   const { mutate: mutateUpsertUserQuote, isLoading: loadingUpsertUserQuote } =
     useMutation((body: TUpsertUserQuoteRequest) => upsertUserQuote(body), {
       onSuccess: async () => {
-        queryClient.invalidateQueries(['UserQuotes'])
+        queryClient.invalidateQueries({ queryKey: ['UserQuotes'] })
       },
     })
 

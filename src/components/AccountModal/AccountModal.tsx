@@ -6,7 +6,7 @@ import { useTheme } from 'styled-components'
 import { List } from 'react-native-paper'
 
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
-import { updateUserProfile } from '../../fetchers/users'
+import { deleteUserAccount, updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest } from '../../fetchers/users.types'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { useAuthContext } from '../../contexts/auth'
@@ -61,6 +61,7 @@ import { getSubscriptionPackages } from '../../screens/Settings/SubscriptionModa
 import { captureException } from '../../utils/sentry'
 import { sendbird } from '../../../AppWrapper'
 import { updateLikes } from '../../store/likes'
+import { EmailInput } from '../EmailInput/EmailInput'
 
 const AccountModal = ({
   visible,
@@ -192,6 +193,22 @@ const AccountModal = ({
     }
     return title
   }
+  const { mutate: mutateDeleteAccount } = useMutation(
+    () => deleteUserAccount(),
+    {
+      onSuccess: async () => {
+        navigation.navigate('SURVEY_SCREEN' as never)
+        clearMessagesFromRedux()
+        setCurrentUserRoute(null)
+
+        dispatch(setConversations([]))
+        dispatch(setNumberOfLikesSentIncrementThunk(0))
+        dispatch(updateLikes([]))
+
+        sendbird.disconnect()
+      },
+    }
+  )
 
   return (
     <SafeAreaView>
@@ -212,9 +229,7 @@ const AccountModal = ({
               <AccountModalCloseIcon onPress={onRequestClose} />
             </AccountModalHeader>
             <AccountModalBody>
-              <AccountModalSubHeader>{`Phone ${
-                user?.email ? '& Email' : ''
-              }`}</AccountModalSubHeader>
+              <AccountModalSubHeader>{`Phone ${'& Email'}`}</AccountModalSubHeader>
               <Divider />
               <AccountModalText>
                 {user &&
@@ -223,12 +238,7 @@ const AccountModal = ({
                   )}
               </AccountModalText>
               <Divider />
-              {user?.email && (
-                <>
-                  <AccountModalText>{user?.email}</AccountModalText>
-                  <Divider />
-                </>
-              )}
+              <EmailInput defaultEmail={user?.email as string | ''} />
 
               <AccountModalSubHeader tall={true}>
                 {translate('accountModal.notifications')}
@@ -509,9 +519,9 @@ const AccountModal = ({
           visible={showDeleteModal}
           onCloseModal={() => setShowDeleteModal(false)}
           onDelete={() => {
+            mutateDeleteAccount()
             setShowDeleteModal(false)
             if (onRequestClose) onRequestClose()
-            navigation.navigate('SURVEY_SCREEN' as never)
           }}
         />
       </AccountModalContent>

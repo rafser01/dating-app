@@ -21,7 +21,13 @@ import {
   SignUpLocationText,
 } from './SignUpLocation.styled'
 import { PermissionHandler } from '../../utils/permission-handler'
-import { ActivityIndicator, StyleProp, ViewStyle } from 'react-native'
+import {
+  ActivityIndicator,
+  Linking,
+  Platform,
+  StyleProp,
+  ViewStyle,
+} from 'react-native'
 import { palette } from '../../theme'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { IS_IOS } from '../../constants/breakpoint'
@@ -45,10 +51,10 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   )
   const dispatch = useDispatch<AppDispatch>()
   const from = route.params ? route.params.from : 'auth'
-  const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>(
-    ['Me'],
-    () => getMe()
-  )
+  const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>({
+    queryKey: ['Me'],
+    queryFn: () => getMe(),
+  })
 
   useEffect(() => {
     if (user) {
@@ -68,8 +74,8 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
     onSuccess: (response: TUser) => {
       dispatch(setUser(response))
-      queryClient.invalidateQueries(['Me'])
-      queryClient.invalidateQueries(['UserRecommendations'])
+      queryClient.invalidateQueries({ queryKey: ['Me'] })
+      queryClient.invalidateQueries({ queryKey: ['UserRecommendations'] })
     },
   })
 
@@ -108,15 +114,30 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       setEnabledLocation(true)
     }
   }, !!user)
+  const openAppSettings = () => {
+    if (Platform.OS === 'ios') {
+      Linking.openURL('app-settings:')
+    }
+  }
 
   const handleUserLocation = async () => {
+    const { status } = await Location.requestForegroundPermissionsAsync()
+    if (status !== 'granted') {
+      openAppSettings()
+      return
+    } else {
+      // TODO: for android use following code
+      // IntentLauncher.startActivityAsync(IntentLauncher.ACTION_APPLICATION_DETAILS_SETTINGS, {
+      //   data: 'package:' + Constants.manifest.android.package,
+      // });
+    }
     setLoading(true)
     if (
-      enabledLocation ||
+      status == 'granted' ||
       (await PermissionHandler.requestLocationPermission())
     ) {
       const location = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.High,
+        accuracy: Location.Accuracy.Balanced,
       })
       await mutateGetLocationName({
         lat: location.coords.latitude.toString(),

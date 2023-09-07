@@ -36,11 +36,16 @@ import {
   REFERRAL_LINK_CONSUMED,
 } from '../../constants'
 import { useDispatch } from 'react-redux'
-import { AppDispatch, updateReferAward } from '../../store'
+import {
+  AppDispatch,
+  updateNumberOfSessionsOnCurrentWeek,
+  updateReferAward,
+} from '../../store'
 import { ampli } from '../../ampli'
 import { CommonActions } from '@react-navigation/native'
 import { captureException } from '@sentry/react-native'
 import { SignUpWelcomeVersion } from '../SignUpWelcomeScreen'
+import { updateUserProfile } from '../../fetchers/users'
 
 const CELL_COUNT = 6
 
@@ -112,6 +117,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           }
 
           ampli.identify(phone, { otpVerification: true })
+          AppEventsLogger.setUserID(phone)
           ampli.verifyPhoneNumber({ phone })
 
           if (response.profile_completed) {
@@ -148,10 +154,18 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             }
 
             ampli.identify(phone, { ...userProperties, otpVerification: true })
-
-            queryClient.invalidateQueries(['Me'])
+            AppEventsLogger.setUserData({
+              email: response?.email as string,
+              firstName: response?.first_name as string,
+              gender: response?.gender?.toLowerCase() == 'male' ? 'm' : 'f',
+              phone: phone,
+              state: response?.metro?.state,
+              city: response?.metro?.name,
+            })
+            queryClient.invalidateQueries({ queryKey: ['Me'] })
             // User will be navigated to Primary Navigator as condition in Root will be met
             await updateBadge(queryClient)
+            dispatch(updateNumberOfSessionsOnCurrentWeek())
             const resetAction = CommonActions.reset({
               index: 0,
               routes: [{ name: 'PRIMARY_NAVIGATOR' }],
@@ -172,7 +186,11 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
               }
             )
             AppEventsLogger.logEvent('Start Signup')
-
+            if (!response.pending_signup_step) {
+              updateUserProfile({
+                pending_signup_step: 'SIGN_UP_NEW_WELCOME_SCREEN',
+              })
+            }
             navigation.navigate(
               response.pending_signup_step || 'SIGN_UP_NEW_WELCOME_SCREEN',
               {

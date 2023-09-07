@@ -42,27 +42,7 @@ export type TUser = {
   want_family?: null | string
   // sign up
   verified: boolean
-  pending_signup_step?:
-    | 'SIGN_IN_SCREEN'
-    | 'SIGN_UP_PHONE_NUMBER_SCREEN'
-    | 'SIGN_UP_OTP_SCREEN'
-    | 'SIGN_UP_EMAIL_SCREEN'
-    | 'SIGN_UP_LOCATION_SCREEN'
-    | 'SIGN_UP_NOTIFICATION_SCREEN'
-    | 'SIGN_UP_WAITLIST_SCREEN'
-    | 'SIGN_UP_NAME_SCREEN'
-    | 'SIGN_UP_BIRTHDAY_SCREEN'
-    | 'SIGN_UP_GENDER_SCREEN'
-    | 'SIGN_UP_GO_TO_MASS_SCREEN'
-    | 'SIGN_UP_PHOTOS_SCREEN'
-    | 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
-    | 'SIGN_UP_WELCOME_SCREEN'
-    | 'SIGN_UP_HEIGHT_SCREEN'
-    | 'SIGN_UP_SINGLE_ANSWER'
-    | 'SIGN_UP_HIGHEST_EDUCATION_SCREEN'
-    | 'SIGN_UP_MASS_SCREEN'
-    | 'SIGN_UP_CHURCH_TEACHINGS_SCREEN'
-    | 'SIGN_UP_DATING_INTENTIONS_SCREEN'
+  pending_signup_step?: PENDING_STEP
 
   //account
   deleted?: null | boolean
@@ -127,8 +107,30 @@ export type TUser = {
   church_teaching_none?: boolean
   dating_intentions?: typeof DATING_INTENTIONS[number]
   dating_intentions_visible?: boolean
+  delete_reasons?: string[]
 }
-
+export type PENDING_STEP =
+  | 'SIGN_IN_SCREEN'
+  | 'SIGN_UP_PHONE_NUMBER_SCREEN'
+  | 'SIGN_UP_OTP_SCREEN'
+  | 'SIGN_UP_EMAIL_SCREEN'
+  | 'SIGN_UP_LOCATION_SCREEN'
+  | 'SIGN_UP_NOTIFICATION_SCREEN'
+  | 'SIGN_UP_WAITLIST_SCREEN'
+  | 'SIGN_UP_NAME_SCREEN'
+  | 'SIGN_UP_BIRTHDAY_SCREEN'
+  | 'SIGN_UP_GENDER_SCREEN'
+  | 'SIGN_UP_GO_TO_MASS_SCREEN'
+  | 'SIGN_UP_PHOTOS_SCREEN'
+  | 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
+  | 'SIGN_UP_WELCOME_SCREEN'
+  | 'SIGN_UP_HEIGHT_SCREEN'
+  | 'SIGN_UP_SINGLE_ANSWER'
+  | 'SIGN_UP_HIGHEST_EDUCATION_SCREEN'
+  | 'SIGN_UP_MASS_SCREEN'
+  | 'SIGN_UP_CHURCH_TEACHINGS_SCREEN'
+  | 'SIGN_UP_DATING_INTENTIONS_SCREEN'
+  | 'SIGN_UP_NEW_WELCOME_SCREEN'
 export type RecommendedUser = TUser & {
   interested: boolean // for recommendations api
   comment: string | null
@@ -200,7 +202,7 @@ export type TCounters = {
 }
 
 export type TUserHistoryRequest = {
-  event: string
+  event: T_EVENT_NAME
   platform: 'ios' | 'android'
   country?: string
 }
@@ -208,3 +210,8 @@ export type TUserHistoryResponse = {
   id: string
   event: string
 }
+
+export type T_EVENT_NAME =
+  | 'profile_shown'
+  | 'account_deleted'
+  | 'profile_completed'

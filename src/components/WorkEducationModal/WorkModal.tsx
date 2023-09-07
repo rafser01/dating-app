@@ -38,7 +38,7 @@ const WorkModal = () => {
     {
       onSuccess: () => {
         setShowModal(false)
-        queryClient.invalidateQueries(['UserProfile', user?.id])
+        queryClient.invalidateQueries({ queryKey: ['UserProfile', user?.id] })
         dispatch(getUserThunk())
       },
     }

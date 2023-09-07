@@ -85,7 +85,7 @@ const SettingsMode = ({ onCancel, onSuccess }: SettingsModeProps) => {
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
     onSuccess: () => {
       dispatch(getUserThunk())
-      queryClient.invalidateQueries(['UserRecommendations'])
+      queryClient.invalidateQueries({ queryKey: ['UserRecommendations'] })
       ampli.identify(undefined, { mode: selectedMode })
       ampli.changeMode({
         location: user?.location,

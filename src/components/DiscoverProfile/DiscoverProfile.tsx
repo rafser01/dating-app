@@ -105,10 +105,10 @@ const DiscoverProfile = forwardRef(
     const { user: authUser } = useSelector((state: RootState) => state.auth)
 
     const [isMatch, setMatch] = useState<boolean>(false)
-    const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
-      ['UserQuotes', user.id],
-      () => getUserQuotes(user.id)
-    )
+    const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
+      queryKey: ['UserQuotes', user.id],
+      queryFn: () => getUserQuotes(user.id),
+    })
 
     const { calculate, marginTopOfTitle, marginTopOfComment } =
       useAnimationUtilities({ component: { width: 0, height: 0 } })

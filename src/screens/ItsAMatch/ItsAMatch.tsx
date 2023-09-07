@@ -59,13 +59,11 @@ const ItsAMatch = ({
     isError,
     error,
     refetch,
-  } = useQuery<TConversation | null, Error>(
-    ['Conversation', channelUrl],
-    () => (channelUrl ? getConversation(channelUrl) : null), // while enabled false, still it sends request. So disable like this way
-    {
-      enabled: !!channelUrl,
-    }
-  )
+  } = useQuery<TConversation | null, Error>({
+    enabled: !!channelUrl,
+    queryKey: ['Conversation', channelUrl],
+    queryFn: () => (channelUrl ? getConversation(channelUrl) : null),
+  })
 
   const fetchAgain = async () => {
     setLoader(true)

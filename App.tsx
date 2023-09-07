@@ -6,6 +6,7 @@ import { QueryClientProvider } from 'react-query'
 import * as Updates from 'expo-updates'
 import { StatusBar } from 'expo-status-bar'
 import { ThemeProvider as ReStyleThemeProvider } from '@shopify/restyle'
+import KeyboardManager from 'react-native-keyboard-manager'
 
 import {
   SafeAreaProvider,
@@ -51,10 +52,11 @@ import { handleDeepLinkAction } from './src/service/DeepLink.service'
 import { ampli } from './src/ampli'
 import { LIKES_NAVIGATOR } from './src/navigation/constants/navigation.constant'
 import { restyleTheme } from './src/theme/restyle/theme'
+import { PENDING_STEP } from './src/fetchers/users.types'
 
 setup()
 export type RootParamList = {
-  AUTH_NAVIGATOR: undefined
+  AUTH_NAVIGATOR: { screen: PENDING_STEP }
   PRIMARY_NAVIGATOR: undefined
 }
 
@@ -88,6 +90,7 @@ const App = () => {
   }
 
   useEffect(() => {
+    KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
     if (__DEV__) {
       // For dev
     }

@@ -40,7 +40,7 @@ const EducationModal = () => {
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: () => {
-        queryClient.invalidateQueries(['UserProfile', user?.id])
+        queryClient.invalidateQueries({ queryKey: ['UserProfile', user?.id] })
         dispatch(getUserThunk())
         setShowModal(false)
       },

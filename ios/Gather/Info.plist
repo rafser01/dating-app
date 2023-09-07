@@ -30,15 +30,16 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>gather</string>
+				<string>fb6704318392959749</string>
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>FacebookAppID</key>
-	<string>377196447117657</string>
+	<string>6704318392959749</string>
 	<key>FacebookClientToken</key>
-	<string>4f7225c8fc4683c65a30fa441e223221</string>
+	<string>df2dc7cba4e7535bc48fafbc3194bf2b</string>
 	<key>FacebookDisplayName</key>
 	<string>Gather</string>
 	<key>LSApplicationQueriesSchemes</key>
