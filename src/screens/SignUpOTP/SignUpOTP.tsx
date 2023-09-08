@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
-import { TouchableOpacity, StyleSheet, View } from 'react-native'
+import { TouchableOpacity, StyleSheet, View, Platform } from 'react-native'
 import { useActionSheet } from '@expo/react-native-action-sheet'
 import {
   CodeField,
@@ -305,7 +305,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
                 isFocused && styles.inputCellHighLighted,
               ]}>
               <Text
-                size={26}
+                size={Platform.OS == 'ios' ? 26 : 24}
                 weight="400"
                 align="center"
                 onLayout={getCellOnLayoutHandler(index)}>
