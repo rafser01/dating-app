@@ -1,8 +1,8 @@
 import React from 'react'
 import { createStackNavigator } from '@react-navigation/stack'
-import { ReferInro } from '../screens/Refer/ReferIntro/ReferIntro'
-import { NotQualifyForRefer } from '../screens/Refer/NotQualifyForRefer/NotQualifyForRefer'
-import { Referrer } from '../screens/Refer/Referrer/Referrer'
+import { ReferInro } from '../screens/Referral/ReferIntro/ReferIntro'
+import { NotQualifyForRefer } from '../screens/Referral/NotQualifyForRefer/NotQualifyForRefer'
+import { Referrer } from '../screens/Referral/Referrer/Referrer'
 
 export type TReferNavigation = {
   ReferIntro: undefined

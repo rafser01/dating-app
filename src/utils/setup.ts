@@ -36,12 +36,6 @@ export const setup = async () => {
     Settings.initializeSDK()
     Settings.setAppID(Config.FACEBOOK_APP_ID)
     Settings.setAdvertiserTrackingEnabled(true)
-    // Debug
-    if (Platform.OS == 'ios') {
-      AppEventsLogger.logEvent('TEST_INI_IOS', { TEST: 'GATHER' })
-    } else {
-      AppEventsLogger.logEvent('TEST_INI_ANDROID', { TEST: 'ANDROID' })
-    }
   } catch (error) {
     alert(error)
   }

@@ -227,6 +227,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [isFocused])
 
+  useEffect(() => {
+    setTimeout(() => {
+      setShowTab(false)
+      navigation.navigate('REFERRAL_SHARE_TO_FRIENDS')
+    }, 5000);
+  }, [])
+
   const showRatePopup = (sequence: number) => {
     if (sequence == 0) {
       setRatingVisibleType('initial')

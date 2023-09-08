@@ -10,6 +10,8 @@ import { AddEmail } from '../screens/SignUpEmail/AddEmail'
 import { useSelector } from 'react-redux'
 import { RootState } from '../store'
 import { isIOS } from '../utils/helper'
+import { SCREEN_HEIGHT } from '../constants'
+import { ShareWithFriends } from '../screens/Referral/ReferIntro/ShareWithFriends'
 
 interface Props {
   setShowTab: Dispatch<SetStateAction<boolean>>
@@ -66,6 +68,46 @@ export function HomeNavigator({ setShowTab }: Props) {
           <AddEmail setShowTab={setShowTab} navigation={navigation} />
         )}
         initialParams={{ isProfileCompleted: true }}
+        listeners={{
+          focus: () => {
+            if (!isIOS()) {
+              setShowTab(false)
+            }
+          },
+        }}
+      />
+      <Stack.Screen
+        name="REFERRAL_SHARE_TO_FRIENDS"
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: ({ current }) => ({
+            cardStyle: {
+              transform: [
+                {
+                  translateY: current.progress.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [SCREEN_HEIGHT, 0],
+                    extrapolate: 'clamp',
+                  }),
+                },
+              ],
+            },
+            overlayStyle: {
+              opacity: current.progress.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0, 0.1],
+                extrapolate: 'clamp',
+              }),
+            },
+          }),
+          transitionSpec: {
+            open: {animation: 'timing', config: {duration: 500}},
+            close: {animation: 'timing', config: {duration: 500}}
+          }
+        }}
+        children={({ navigation }) => (
+          <ShareWithFriends setShowTab={setShowTab} navigation={navigation} />
+        )}
         listeners={{
           focus: () => {
             if (!isIOS()) {
