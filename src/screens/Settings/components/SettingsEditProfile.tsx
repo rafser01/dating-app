@@ -331,7 +331,7 @@ const SettingsEditProfile = () => {
     new Date(2023, 5, 30).getTime() - new Date().getTime()
   const requiredPhotosViewHeight = useSharedValue(0)
   const requiredPhotosStyle = useAnimatedStyle(() => ({
-    maxHeight: interpolate(requiredPhotosViewHeight.value, [0, 1], [0, 56]),
+    height: interpolate(requiredPhotosViewHeight.value, [0, 1], [0, 56]),
     opacity: interpolate(requiredPhotosViewHeight.value, [0, 1], [0, 1]),
     marginTop: 10,
   }))
@@ -385,13 +385,13 @@ const SettingsEditProfile = () => {
                 if (v) {
                   runOnJS(
                     (requiredPhotosViewHeight.value = withTiming(1, {
-                      duration: 500,
+                      duration: 1000,
                     }))
                   )()
                 } else {
                   runOnJS(
                     (requiredPhotosViewHeight.value = withTiming(0, {
-                      duration: 500,
+                      duration: 1000,
                     }))
                   )()
                 }
