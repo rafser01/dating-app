@@ -62,9 +62,7 @@ const UploadImage = ({
 
     if (userImages.length < 4) {
       showActionSheet()
-      setTimeout(() => {
-        setAlertImagesRequirement && setAlertImagesRequirement(true)
-      }, 1000)
+      setAlertImagesRequirement && setAlertImagesRequirement(true)
     } else {
       if (onRemove) onRemove([photo])
     }
@@ -200,14 +198,9 @@ const UploadImage = ({
             } else {
               getImageRef(index)?.current?.onUpdatePress()
             }
-            setTimeout(() => {
-              setAlertImagesRequirement && setAlertImagesRequirement(false)
-            }, 300)
+            setAlertImagesRequirement && setAlertImagesRequirement(false)
           } else if (index == 1) {
-            // cancel
-            setTimeout(() => {
-              setAlertImagesRequirement && setAlertImagesRequirement(false)
-            }, 1000)
+            setAlertImagesRequirement && setAlertImagesRequirement(false)
           }
         }}
       />

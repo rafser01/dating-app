@@ -90,7 +90,10 @@ const SettingsEditProfile = () => {
 
   const { user } = useSelector((state: RootState) => state.auth)
 
-  const { data: userImagesData } = useQuery<TUserImage[], Error>({
+  const { data: userImagesData, isLoading: isLoadingImageData } = useQuery<
+    TUserImage[],
+    Error
+  >({
     queryKey: ['UserImages', user?.id],
     queryFn: () => getUserImages(user?.id),
   })
@@ -340,16 +343,17 @@ const SettingsEditProfile = () => {
     <SafeAreaView style={{ backgroundColor: palette.white }}>
       <ScrollView>
         <Content>
-          {(userImages.length < REQUIRED_PHOTOS_QUANTITY ||
-            (userQuotesData &&
-              userQuotesData.length < REQUIRED_ANSWERS_QUANTITY)) && (
-            <StyledText size={12} align="center" color="font">
-              {translate('settings.requiresImagesAndResponse', {
-                REQUIRED_PHOTOS_QUANTITY_TEXT,
-                REQUIRED_ANSWERS_QUANTITY_TEXT,
-              })}
-            </StyledText>
-          )}
+          {!isLoadingImageData &&
+            (userImages.length < REQUIRED_PHOTOS_QUANTITY ||
+              (userQuotesData &&
+                userQuotesData.length < REQUIRED_ANSWERS_QUANTITY)) && (
+              <StyledText size={12} align="center" color="font">
+                {translate('settings.requiresImagesAndResponse', {
+                  REQUIRED_PHOTOS_QUANTITY_TEXT,
+                  REQUIRED_ANSWERS_QUANTITY_TEXT,
+                })}
+              </StyledText>
+            )}
           {
             <Animated.View style={requiredPhotosStyle}>
               <RestyleText color="font" fontSize={12} textAlign="center">
