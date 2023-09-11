@@ -389,13 +389,13 @@ const SettingsEditProfile = () => {
                 if (v) {
                   runOnJS(
                     (requiredPhotosViewHeight.value = withTiming(1, {
-                      duration: 1000,
+                      duration: 500,
                     }))
                   )()
                 } else {
                   runOnJS(
                     (requiredPhotosViewHeight.value = withTiming(0, {
-                      duration: 1000,
+                      duration: 500,
                     }))
                   )()
                 }
