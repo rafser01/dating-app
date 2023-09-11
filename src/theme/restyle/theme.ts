@@ -32,9 +32,7 @@ export const restyleTheme = createTheme<Props>({
     },
   },
   buttonContainerVariants: {
-    defaults: {
-      
-    }
+    defaults: {},
   },
   textVariants: {
     header: {

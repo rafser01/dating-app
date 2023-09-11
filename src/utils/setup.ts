@@ -1,6 +1,6 @@
-import { Settings, AppEventsLogger } from 'react-native-fbsdk-next'
+import { Settings } from 'react-native-fbsdk-next'
 import { enableScreens } from 'react-native-screens'
-import { LogBox, Platform } from 'react-native'
+import { LogBox } from 'react-native'
 import Config from 'react-native-config'
 
 import { initAxiosInterceptor } from '../fetchers/axios'

@@ -410,7 +410,8 @@
     "congrats_as_referrer": "Congrats! You and your friend just earned 10 Super Likes — use them well!",
     "doYouHaveFriendsIn": "Do you have friends in %{places}?",
     "giveThemOneMonthSubscription": "For a limited time, give them a free one-month subscription to Gather Premium!",
-    "helpMyFriends": "HELP MY FRIENDS"
+    "helpMyFriends": "HELP MY FRIENDS",
+    "upgrade_now": "UPGRADE NOW"
   },
   "likesDecision": {
     "send_like": "Send Like",
