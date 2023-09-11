@@ -13,6 +13,7 @@ export type HomeParamList = {
   ADD_EMAIL: {
     isProfileCompleted?: boolean
   }
+  REFERRAL_SHARE_TO_FRIENDS: undefined
 }
 
 export type DiscoverScreenNavigationProp = StackNavigationProp<

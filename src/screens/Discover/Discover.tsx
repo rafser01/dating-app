@@ -226,7 +226,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }, 1000)
     }
   }, [isFocused])
-
   const showRatePopup = (sequence: number) => {
     if (sequence == 0) {
       setRatingVisibleType('initial')
