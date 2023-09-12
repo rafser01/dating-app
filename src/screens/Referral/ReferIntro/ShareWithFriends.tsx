@@ -10,11 +10,39 @@ import { ReStyleButtonContainer } from '../../../components/ButtonContainer/Butt
 import { typography } from '../../../theme'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/typescript/src/types'
 import { TReferNavigation } from '../../../navigation/Referral.navigation'
+import branch from 'react-native-branch'
 
 type Props = {
   navigation: NativeStackNavigationProp<TReferNavigation>
 }
 export const ShareWithFriends: React.FC<Props> = ({ navigation }) => {
+  const share = async () => {
+    const shareOptions = {
+      messageHeader: translate('refer.wantToDate'),
+      messageBody: translate('refer.wantToDate'),
+    }
+    const linkProperties = {
+      feature: 'sharing',
+      channel: 'chicago_dc',
+    }
+
+    const controlParams = {
+      $desktop_url: 'http://example.com/home', // TODO: Update desktop url
+      $ios_url: 'http://example.com/ios', // TODO: Update ios url
+      $android_url: 'http://example.com/ios', // TODO: Update android url
+    }
+    const buo = await branch.createBranchUniversalObject('content/test', {
+      // TODO: This is the unique identifier for content that will help Branch dedupe across many instances of the same thing. Suitable options: a website with pathing, or a database with identifiers for entities
+      title: translate('refer.wantToDate'),
+      contentDescription: translate('refer.wantToDate'),
+    })
+    // eslint-disable-next-line
+    const { channel, completed, error } = await buo.showShareSheet(
+      shareOptions,
+      linkProperties,
+      controlParams
+    )
+  }
   return (
     <Box backgroundColor="black">
       <ImageBackground
@@ -42,9 +70,10 @@ export const ShareWithFriends: React.FC<Props> = ({ navigation }) => {
             </RestyleText>
           </Box>
           <ReStyleButtonContainer
+            onPress={share}
             backgroundColor="white"
             marginHorizontal={'xxxl'}
-            paddingHorizontal={'xxl'}
+            paddingHorizontal={'xl'}
             style={styles.helpButtonContainer}>
             <RestyleText fontSize={22}>
               {translate('refer.helpMyFriends')}
