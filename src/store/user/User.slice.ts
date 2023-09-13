@@ -31,6 +31,8 @@ const initialState = {
   users: {} as { [key: string]: TUser },
   numberOfSessionsOfTheCurrentWeek: 0 as number,
   weekStartDate: null as Date | null,
+  numberOfProfilesExplored: [] as string[],
+  seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile: 0 as number,
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -108,6 +110,8 @@ const UserSlice = createSlice({
       state.isForceSignIn = false
       state.weekStartDate = null
       state.numberOfSessionsOfTheCurrentWeek = 0
+      state.numberOfProfilesExplored = []
+      state.seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile = 0
     },
     updateRefreshNotificationVisibility: (
       state,
@@ -158,6 +162,29 @@ const UserSlice = createSlice({
           state.numberOfSessionsOfTheCurrentWeek = newCount
         }
       }
+    },
+    updateNumberOfProfilesExplored: (
+      state,
+      { payload }: PayloadAction<{ type: 'increment' | 'reset'; id: string }>
+    ) => {
+      if (payload.type == 'increment') {
+        if (!state?.numberOfProfilesExplored) {
+          state.numberOfProfilesExplored = [payload.id]
+          return
+        }
+        if (state?.numberOfProfilesExplored?.indexOf(payload.id) == -1) {
+          state.numberOfProfilesExplored = [
+            ...state.numberOfProfilesExplored,
+            payload.id,
+          ]
+        }
+      } else if (payload.type == 'reset') {
+        state.numberOfProfilesExplored = []
+      }
+    },
+    updateReferralShareScreenSeen: (state) => {
+      state.seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile =
+        state.numberOfProfilesExplored.length
     },
   },
   name: 'authSlice',
@@ -212,5 +239,7 @@ export const {
   updateReferAward,
   setUsers,
   updateNumberOfSessionsOnCurrentWeek,
+  updateNumberOfProfilesExplored,
+  updateReferralShareScreenSeen,
 } = UserSlice.actions
 export default UserSlice.reducer

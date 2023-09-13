@@ -36,7 +36,12 @@ import {
 import { TUserImage } from '../../fetchers/user_images.types'
 import { getImageUrl } from '../../utils/media'
 import { useSelector } from 'react-redux'
-import { AppDispatch, RootState } from '../../store'
+import {
+  AppDispatch,
+  RootState,
+  updateNumberOfProfilesExplored,
+  updateReferralShareScreenSeen,
+} from '../../store'
 import { useDispatch } from 'react-redux'
 import { updateFriendQuotes, updateSelectedElement } from '../../store/likes'
 import Animated, {
@@ -69,6 +74,8 @@ import { Comment } from './component/Comment'
 import { ReportIcon } from '../../screens/Discover/Discover.styled'
 import DotIcon from '../../assets/icons/elipses.png'
 import { updateImageLoader } from '../../store/common'
+import { SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF } from '../../constants/staticValue'
+import { useNavigation } from '@react-navigation/native'
 
 const DiscoverProfile = forwardRef(
   (
@@ -102,7 +109,12 @@ const DiscoverProfile = forwardRef(
     }: DiscoverProfileProps,
     ref
   ) => {
-    const { user: authUser } = useSelector((state: RootState) => state.auth)
+    const {
+      user: authUser,
+      numberOfProfilesExplored,
+      seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile,
+    } = useSelector((state: RootState) => state.auth)
+    const navigation = useNavigation()
 
     const [isMatch, setMatch] = useState<boolean>(false)
     const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
@@ -152,6 +164,13 @@ const DiscoverProfile = forwardRef(
         dispatch(updateFriendQuotes(userQuotesData))
       }
     }, [user?.id, userQuotesData])
+    useEffect(() => {
+      if (user?.id) {
+        dispatch(
+          updateNumberOfProfilesExplored({ type: 'increment', id: user?.id })
+        )
+      }
+    }, [user?.id])
 
     useImperativeHandle(ref, () => ({
       onMessageIconPress() {
@@ -606,6 +625,28 @@ const DiscoverProfile = forwardRef(
         titleViewGroupOpacity.value = withTiming(0, { duration: DURATION_D })
       }
     }, [hideUserTitle])
+
+    useEffect(() => {
+      if (
+        typeof seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile == 'undefined'
+      ) {
+        dispatch(updateReferralShareScreenSeen())
+      }
+      if (
+        from == 'discover' &&
+        numberOfProfilesExplored.length > 0 &&
+        seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile !=
+          numberOfProfilesExplored.length
+      ) {
+        const is10thProfile =
+          numberOfProfilesExplored.length %
+            SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF ==
+          0
+        if (is10thProfile) {
+          navigation.navigate('REFER', { screen: 'REFERRAL_SHARE_TO_FRIENDS' })
+        }
+      }
+    }, [numberOfProfilesExplored])
 
     const titleViewGroupOpacity = useSharedValue(1)
     const titleViewGroup = useAnimatedStyle(() => ({
