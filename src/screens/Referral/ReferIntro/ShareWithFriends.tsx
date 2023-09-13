@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Box } from '../../../components/Box'
 import { ImageBackground, StyleSheet } from 'react-native'
 import HelpYourFriendsFullScreenUri from '../../../assets/images/HelpYourFriendsFullScreen.png'
@@ -11,11 +11,14 @@ import { typography } from '../../../theme'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/typescript/src/types'
 import { TReferNavigation } from '../../../navigation/Referral.navigation'
 import branch from 'react-native-branch'
+import { AppDispatch, updateReferralShareScreenSeen } from '../../../store'
+import { useDispatch } from 'react-redux'
 
 type Props = {
   navigation: NativeStackNavigationProp<TReferNavigation>
 }
 export const ShareWithFriends: React.FC<Props> = ({ navigation }) => {
+  const dispatch = useDispatch<AppDispatch>()
   const share = async () => {
     const shareOptions = {
       messageHeader: translate('refer.wantToDate'),
@@ -38,11 +41,16 @@ export const ShareWithFriends: React.FC<Props> = ({ navigation }) => {
     })
     // eslint-disable-next-line
     const { channel, completed, error } = await buo.showShareSheet(
+      // TODO: save in amplitude the status of completed, channel or error
       shareOptions,
       linkProperties,
       controlParams
     )
   }
+
+  useEffect(() => {
+    dispatch(updateReferralShareScreenSeen())
+  }, [])
   return (
     <Box backgroundColor="black">
       <ImageBackground
