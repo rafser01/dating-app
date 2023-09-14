@@ -1,9 +1,10 @@
 import branch from 'react-native-branch'
+import {captureMessage} from '@sentry/react-native'
 import { REFERRAL_LINK } from '../constants'
 import { captureException } from './sentry'
 import { storage } from './storage'
 import { ampli } from '../ampli'
-
+import referral_data from '../../data/dumy/referral.json'
 export const getInitialAttributeFromBranch = async () => {
   const installParams = await branch.getFirstReferringParams() // params from original install
   try {
@@ -12,7 +13,25 @@ export const getInitialAttributeFromBranch = async () => {
       const referral_link = raw[raw.length - 1]
       await storage.setString(REFERRAL_LINK, referral_link)
     }
-    const latestReferringParams = await branch.getLatestReferringParams()
+    const latestReferringParams: typeof referral_data = await branch.getLatestReferringParams()
+    // console.log('latestReferringParams ', latestReferringParams)
+   
+    // if(latestReferringParams['$canonical_identifier']){
+    //   const identifier = latestReferringParams['$canonical_identifier'].split(":")
+    //   if(identifier.length > 1){
+    //     await storage.setString(REFERRAL_LINK, identifier[0])
+    //   }
+      
+    //   captureMessage(JSON.stringify(identifier)) // TODO: Debug
+    // }
+    // if(latestReferringParams['~channel']){
+    //   captureMessage(latestReferringParams['~channel']) // TODO: Debug
+    // }
+    
+    // if(latestReferringParams['~referring_link']){
+    //   captureMessage(latestReferringParams['~referring_link']) // TODO: Debug
+    // }
+
     if (
       latestReferringParams &&
       latestReferringParams['+clicked_branch_link']

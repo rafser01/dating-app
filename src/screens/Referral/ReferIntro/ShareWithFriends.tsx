@@ -11,41 +11,40 @@ import { typography } from '../../../theme'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/typescript/src/types'
 import { TReferNavigation } from '../../../navigation/Referral.navigation'
 import branch from 'react-native-branch'
-import { AppDispatch, updateReferralShareScreenSeen } from '../../../store'
+import { AppDispatch, RootState, updateReferralShareScreenSeen } from '../../../store'
 import { useDispatch } from 'react-redux'
+import { GATHER_HOME_PAGE } from '../../../constants/staticValue'
+import { useSelector } from 'react-redux'
 
 type Props = {
   navigation: NativeStackNavigationProp<TReferNavigation>
 }
 export const ShareWithFriends: React.FC<Props> = ({ navigation }) => {
+  const {user} = useSelector((state: RootState) => state.auth)
   const dispatch = useDispatch<AppDispatch>()
   const share = async () => {
-    const shareOptions = {
-      messageHeader: translate('refer.wantToDate'),
-      messageBody: translate('refer.wantToDate'),
-    }
-    const linkProperties = {
-      feature: 'sharing',
-      channel: 'chicago_dc',
-    }
-
-    const controlParams = {
-      $desktop_url: 'http://example.com/home', // TODO: Update desktop url
-      $ios_url: 'http://example.com/ios', // TODO: Update ios url
-      $android_url: 'http://example.com/ios', // TODO: Update android url
-    }
-    const buo = await branch.createBranchUniversalObject('content/test', {
+     
+    const buo = await branch.createBranchUniversalObject(`${user?.id}:chicago_dc`, { // TODO: we can use the user id or referral code here
       // TODO: This is the unique identifier for content that will help Branch dedupe across many instances of the same thing. Suitable options: a website with pathing, or a database with identifiers for entities
       title: translate('refer.wantToDate'),
       contentDescription: translate('refer.wantToDate'),
+      canonicalUrl: GATHER_HOME_PAGE,
+      contentImageUrl: 'https://res.cloudinary.com/comegather/image/upload/v1694698517/public/Untitled_400_x_400_px_coxafg.png',
     })
+ 
     // eslint-disable-next-line
     const { channel, completed, error } = await buo.showShareSheet(
       // TODO: save in amplitude the status of completed, channel or error
-      shareOptions,
-      linkProperties,
-      controlParams
+      {messageHeader:  translate('refer.wantToDate'), 'messageBody': translate('refer.wantToDate'), 'emailSubject': translate('refer.getOneFreeMonthOfGather')},
+      {feature: 'sharing', channel: 'chicago_dc'},
+      {
+        $desktop_url: 'https://www.comegather.app',
+        $ios_url: 'https://apps.apple.com/us/app/gather-catholic-dating-app/id1489387099?platform=iphone',
+        $android_url: 'https://play.google.com/store/apps/details?id=com.bauhauslabs.koin&hl=en_US',
+      }
     )
+    // channel -> mail or whats app etc
+    // completed -> boolean, true or false
   }
 
   useEffect(() => {
@@ -60,7 +59,7 @@ export const ShareWithFriends: React.FC<Props> = ({ navigation }) => {
           <Box justifyContent="center" alignItems="center">
             <RestyleText
               fontFamily={typography.nats}
-              fontSize={24}
+              fontSize={22}
               color="white">
               {translate('refer.doYouHaveFriendsIn', {
                 places: 'DC or Chicago',
