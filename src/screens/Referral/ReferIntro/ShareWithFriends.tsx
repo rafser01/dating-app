@@ -42,10 +42,19 @@ export const ShareWithFriends: React.FC<Props> = ({ navigation }) => {
     // eslint-disable-next-line
     const { channel, completed, error } = await buo.showShareSheet(
       // TODO: save in amplitude the status of completed, channel or error
-      shareOptions,
+      {
+        messageHeader: translate('refer.wantToDate'),
+        messageBody: translate('refer.wantToDate'),
+        emailSubject: 'Get one free month of Gather'
+      },
       linkProperties,
       controlParams
     )
+
+    // DEMO
+    if(completed){
+      navigation.navigate('Expire30DayTrial')
+    }
   }
 
   useEffect(() => {

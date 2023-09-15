@@ -31,7 +31,10 @@ export const Expire30DayTrial: React.FC<Props> = ({ navigation }) => {
           </ReStyleButtonContainer>
           <ReStyleButtonContainer
             style={styles.laterButtonContainer}
-            onPress={() => navigation.goBack()}>
+            onPress={() => {
+              // navigation.goBack()
+              navigation.navigate('REFERRAL_RESPONSE', {type: 'success'})
+            }}>
             <RestyleText
               fontFamily={typography.nats}
               color="white"
