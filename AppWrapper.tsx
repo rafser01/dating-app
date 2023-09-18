@@ -44,18 +44,35 @@ const AppWrapper = ({ children }: Props) => {
         })
       }
       getInitialAttributeFromBranch()
-      branch.subscribe(async ({ error, uri }) => {
-        if (uri) {
-          handleDeepLinkAction({ path: uri })
-        }
-        if (!user) {
-          await getInitialAttributeFromBranch()
-        }
+      // branch.subscribe(async ({ error, uri }) => {
+      //   if (uri) {
+      //     handleDeepLinkAction({ path: uri })
+      //   }
+      //   if (!user) {
+      //     await getInitialAttributeFromBranch()
+      //   }
 
-        if (error) {
-          captureException(new Error(error), '', '')
-          return
+      //   if (error) {
+      //     captureException(new Error(error), '', '')
+      //     return
+      //   }
+      // })
+      branch.subscribe({
+        onOpenStart: ({uri, cachedInitialEvent}) => {
+          
+        },
+        onOpenComplete: ({
+          error,
+          params,
+          uri
+      }) => {
+        if(params && params['$deeplink_path']){
+          console.log('deep link ', params['$deeplink_path']) // subscribe?type=one_month_trail_expire
         }
+        // console.log('erin completeror ', error)
+        // console.log('in params',params)
+        // console.log('in uri',uri)
+      }
       })
       // Following variables will be used in api in referral
       // const latestParams = await branch.getLatestReferringParams() // params from last open
