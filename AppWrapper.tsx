@@ -16,6 +16,7 @@ import { palette } from './src/theme'
 import { useSelector } from 'react-redux'
 import store, { RootState } from './src/store'
 import { setSubscriptionVisibility } from './src/store/common'
+import { handleDeepLinkAction } from './src/service/DeepLink.service'
 
 type Props = {
   children: ReactNode
@@ -43,24 +44,41 @@ const AppWrapper = ({ children }: Props) => {
           client: { apiKey: Config.AMPLITUDE_API_KEY },
         })
       }
-      getInitialAttributeFromBranch()
-      // branch.subscribe(async ({ error, uri }) => {
-      //   if (uri) {
-      //     handleDeepLinkAction({ path: uri })
-      //   }
-      //   if (!user) {
-      //     await getInitialAttributeFromBranch()
-      //   }
+      if (!user) {
+        getInitialAttributeFromBranch()
+      }
 
-      //   if (error) {
-      //     captureException(new Error(error), '', '')
-      //     return
-      //   }
-      // })
+      // utm_source, -> marketing channel (where)
+      // utm_campaign -> campaign name, (name of the campaign)
+      // utm_medium -> type of promotion like social_media, cpc,
+      const latestReferringParams = await branch.getLatestReferringParams()
+      if (
+        latestReferringParams &&
+        latestReferringParams['+clicked_branch_link']
+      ) {
+        const utm_source = latestReferringParams['utm_source'] // Replace this with the actual parameter name used in your deep link
+        const utm_medium = latestReferringParams['utm_medium']
+        const utm_campaign = latestReferringParams['utm_campaign']
+        if (utm_source) {
+          ampli.fillMarketingChannel({
+            utm_source: utm_source as string,
+          })
+        }
+        if (utm_medium) {
+          ampli.fillTheMediumOfTraffic({
+            utm_medium: utm_medium as string,
+          })
+        }
+        if (utm_campaign) {
+          ampli.fillCampaignName({
+            utm_campaign: utm_campaign as string,
+          })
+        }
+      }
       branch.subscribe({
         // eslint-disable-next-line
         onOpenStart: ({ uri, cachedInitialEvent }) => {},
-        onOpenComplete: ({ error, params }) => {
+        onOpenComplete: ({ error, params, uri }) => {
           if (error) {
             captureException(new Error(error), 'DEEP_LINK', '')
           }
@@ -81,10 +99,9 @@ const AppWrapper = ({ children }: Props) => {
               // 3 update subscription event in amplitude -> Done
               // add optional property isSubscribedFromEmailLink
             }
+          } else if (uri) {
+            handleDeepLinkAction({ path: uri })
           }
-          // console.log('erin completeror ', error)
-          // console.log('in params',params)
-          // console.log('in uri',uri)
         },
       })
       // Following variables will be used in api in referral
