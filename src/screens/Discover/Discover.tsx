@@ -134,6 +134,7 @@ import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
 import { mergeRecommendations } from '../../utils/helper'
 import { useIsFocused } from '@react-navigation/native'
 import { PermissionHandler } from '../../utils/permission-handler'
+import { setSubscriptionVisibility } from '../../store/common'
 let prevOffset = 0
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -185,7 +186,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const isInitializationCompleted = useRef(false) as MutableRefObject<boolean>
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
-  const { isImageLoading } = useSelector(
+  const { isImageLoading, isSubscriptionVisibleFromEmail } = useSelector(
     (state: RootState) => state.commonStore
   )
   const { temp_recommendations, temp_currentRecommendationIndex } = useSelector(
@@ -782,6 +783,25 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [isOutOfLikes])
 
+  useEffect(() => {
+    if (isSubscriptionVisibleFromEmail && user?.subscription) {
+      Alert.alert(
+        'Subscription',
+        'You are already enrolled as a premium user.',
+        [
+          {
+            text: 'OK',
+            onPress: () => dispatch(setSubscriptionVisibility(false)),
+          },
+        ]
+      )
+      return
+    }
+    if (isSubscriptionVisibleFromEmail && !user?.subscription) {
+      setIsSubscriptionVisible(true)
+    }
+  }, [isSubscriptionVisibleFromEmail])
+
   const showActionSheet = async () => {
     if (!recommendedUser) {
       return
@@ -1234,7 +1254,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       />
       {isSubscriptionVisible && (
         <Subscription
-          close={() => setIsSubscriptionVisible(false)}
+          close={() => {
+            setIsSubscriptionVisible(false)
+            dispatch(setSubscriptionVisibility(false))
+          }}
           isSubscriptionVisible={isSubscriptionVisible}
         />
       )}

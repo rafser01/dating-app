@@ -17,20 +17,20 @@
  * [Full Setup Instructions](https://data.amplitude.com/linkedlist/Gather%20-%20Production/implementation/react-native)
  */
 
-import * as amplitude from '@amplitude/analytics-react-native';
+import * as amplitude from '@amplitude/analytics-react-native'
 
-export type ReactNativeClient = amplitude.Types.ReactNativeClient;
-export type BaseEvent = amplitude.Types.BaseEvent;
-export type Event = amplitude.Types.Event;
-export type EventOptions = amplitude.Types.EventOptions;
-export type Result = amplitude.Types.Result;
-export type ReactNativeOptions = amplitude.Types.ReactNativeOptions;
+export type ReactNativeClient = amplitude.Types.ReactNativeClient
+export type BaseEvent = amplitude.Types.BaseEvent
+export type Event = amplitude.Types.Event
+export type EventOptions = amplitude.Types.EventOptions
+export type Result = amplitude.Types.Result
+export type ReactNativeOptions = amplitude.Types.ReactNativeOptions
 
-export type Environment = 'production';
+export type Environment = 'production'
 
 export const ApiKey: Record<Environment, string> = {
-  production: 'd7f9391727fb61aa24fe2aab907bef74'
-};
+  production: 'd7f9391727fb61aa24fe2aab907bef74',
+}
 
 /**
  * Default Amplitude configuration options. Contains tracking plan information.
@@ -40,458 +40,470 @@ export const DefaultConfiguration: ReactNativeOptions = {
     version: '36',
     branch: 'main',
     source: 'react-native',
-    versionId: '42a9232b-4524-4ed1-8a06-0bcd06edffb3'
+    versionId: '42a9232b-4524-4ed1-8a06-0bcd06edffb3',
   },
   ...{
     ingestionMetadata: {
       sourceName: 'react-native-typescript-ampli',
-      sourceVersion: '2.0.0'
-    }
-  }
-};
+      sourceVersion: '2.0.0',
+    },
+  },
+}
 
-export interface LoadOptionsBase { disabled?: boolean }
+export interface LoadOptionsBase {
+  disabled?: boolean
+}
 
-export type LoadOptionsWithEnvironment = LoadOptionsBase & { environment: Environment; client?: { configuration?: ReactNativeOptions; }; };
-export type LoadOptionsWithApiKey = LoadOptionsBase & { client: { apiKey: string; configuration?: ReactNativeOptions; } };
-export type LoadOptionsWithClientInstance = LoadOptionsBase & { client: { instance: ReactNativeClient; } };
+export type LoadOptionsWithEnvironment = LoadOptionsBase & {
+  environment: Environment
+  client?: { configuration?: ReactNativeOptions }
+}
+export type LoadOptionsWithApiKey = LoadOptionsBase & {
+  client: { apiKey: string; configuration?: ReactNativeOptions }
+}
+export type LoadOptionsWithClientInstance = LoadOptionsBase & {
+  client: { instance: ReactNativeClient }
+}
 
-export type LoadOptions = LoadOptionsWithEnvironment | LoadOptionsWithApiKey | LoadOptionsWithClientInstance;
+export type LoadOptions =
+  | LoadOptionsWithEnvironment
+  | LoadOptionsWithApiKey
+  | LoadOptionsWithClientInstance
 
 export interface IdentifyProperties {
-  "[Branch] campaign"?: any;
-  "[Branch] channel"?: any;
-  "[Branch] feature"?: any;
-  "[Branch] tags"?: any;
-  Age?: any;
-  delete_reasons?: any;
-  dob?: any;
-  email?: any;
-  gender?: any;
-  is_profile_completed?: any;
-  isWithin25MilesDC?: any;
-  location?: any;
-  mass_attendance?: any;
-  metro?: any;
-  mode?: any;
-  name?: any;
-  notifications?: any;
-  num_matches?: any;
-  otpVerification?: any;
-  yob?: any;
+  '[Branch] campaign'?: any
+  '[Branch] channel'?: any
+  '[Branch] feature'?: any
+  '[Branch] tags'?: any
+  Age?: any
+  delete_reasons?: any
+  dob?: any
+  email?: any
+  gender?: any
+  is_profile_completed?: any
+  isWithin25MilesDC?: any
+  location?: any
+  mass_attendance?: any
+  metro?: any
+  mode?: any
+  name?: any
+  notifications?: any
+  num_matches?: any
+  otpVerification?: any
+  yob?: any
 }
 
 export interface BranchInstallProperties {
-  _height?: any;
-  _i?: any;
-  _width?: any;
+  _height?: any
+  _i?: any
+  _width?: any
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+alias"?: string;
+  '+alias'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+click_timestamp": string;
+  '+click_timestamp': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+device_brand_model": string;
+  '+device_brand_model': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+device_brand_name": string;
+  '+device_brand_name': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+device_os": string;
+  '+device_os': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+device_os_version": string;
+  '+device_os_version': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+domain": string;
+  '+domain': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+geo_country_code": string;
+  '+geo_country_code': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+referrer": string;
+  '+referrer': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+touch_id": string;
+  '+touch_id': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+url": string;
+  '+url': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+user_data_ip": string;
+  '+user_data_ip': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+user_data_user_agent": string;
+  '+user_data_user_agent': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~campaign"?: string;
+  '~campaign'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~channel": string;
+  '~channel': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~click_browser_fingerprint_browser": string;
+  '~click_browser_fingerprint_browser': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~click_browser_fingerprint_browser_version"?: string;
+  '~click_browser_fingerprint_browser_version'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~click_browser_fingerprint_is_mobile": string;
+  '~click_browser_fingerprint_is_mobile': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~creation_source": string;
+  '~creation_source': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~feature": string;
+  '~feature': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~id": string;
+  '~id': string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~link_type"?: string;
-  "~marketing": boolean;
+  '~link_type'?: string
+  '~marketing': boolean
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $canonical_url: string;
-  $channel_id?: any;
-  $deeplink_path?: any;
+  $canonical_url: string
+  $channel_id?: any
+  $deeplink_path?: any
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $desktop_url: string;
+  $desktop_url: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $marketing_title: string;
+  $marketing_title: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $matching_ttl_s: string;
+  $matching_ttl_s: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $og_description: string;
+  $og_description: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $og_image_url: string;
+  $og_image_url: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $og_title: string;
-  $og_type?: any;
-  $one_time_use: boolean;
-  $referral?: any;
+  $og_title: string
+  $og_type?: any
+  $one_time_use: boolean
+  $referral?: any
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  fbclid?: string;
+  fbclid?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  nl_opt_in: string;
-  nl_opt_out?: any;
+  nl_opt_in: string
+  nl_opt_out?: any
 }
 
 export interface BranchOpenProperties {
-  _height?: any;
-  _i?: any;
-  _width?: any;
+  _height?: any
+  _i?: any
+  _width?: any
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+alias"?: string;
+  '+alias'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+click_timestamp"?: string;
+  '+click_timestamp'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+device_brand_model"?: string;
+  '+device_brand_model'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+device_brand_name"?: string;
+  '+device_brand_name'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+device_os"?: string;
+  '+device_os'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+device_os_version"?: string;
+  '+device_os_version'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+domain"?: string;
+  '+domain'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+geo_country_code"?: string;
+  '+geo_country_code'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+referrer"?: string;
+  '+referrer'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+touch_id"?: string;
+  '+touch_id'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+url"?: string;
+  '+url'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+user_data_ip"?: string;
+  '+user_data_ip'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "+user_data_user_agent"?: string;
+  '+user_data_user_agent'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~campaign"?: string;
+  '~campaign'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~channel"?: string;
+  '~channel'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~click_browser_fingerprint_browser"?: string;
+  '~click_browser_fingerprint_browser'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~click_browser_fingerprint_browser_version"?: string;
+  '~click_browser_fingerprint_browser_version'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~click_browser_fingerprint_is_mobile"?: string;
+  '~click_browser_fingerprint_is_mobile'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~creation_source"?: string;
+  '~creation_source'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~feature"?: string;
+  '~feature'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~id"?: string;
+  '~id'?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  "~link_type"?: string;
-  "~marketing"?: boolean;
+  '~link_type'?: string
+  '~marketing'?: boolean
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $canonical_url?: string;
-  $channel_id?: any;
-  $deeplink_path?: any;
+  $canonical_url?: string
+  $channel_id?: any
+  $deeplink_path?: any
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $desktop_url?: string;
+  $desktop_url?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $marketing_title?: string;
+  $marketing_title?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $matching_ttl_s?: string;
+  $matching_ttl_s?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $og_description?: string;
+  $og_description?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $og_image_url?: string;
+  $og_image_url?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $og_title?: string;
-  $og_type?: any;
-  $one_time_use?: boolean;
-  $referral?: any;
+  $og_title?: string
+  $og_type?: any
+  $one_time_use?: boolean
+  $referral?: any
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  fbclid?: string;
+  fbclid?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  nl_opt_in?: string;
-  nl_opt_out?: any;
+  nl_opt_in?: string
+  nl_opt_out?: any
 }
 
 export interface AccountCreatedProperties {
-  is_profile_completed?: any;
-  phone: any;
+  is_profile_completed?: any
+  phone: any
 }
 
 export interface AgreeGuidelinesProperties {
-  is_porfile_completed?: any;
-  is_profile_completed?: any;
+  is_porfile_completed?: any
+  is_profile_completed?: any
 }
 
 export interface ChangeModeProperties {
-  location?: any;
-  mode?: any;
+  location?: any
+  mode?: any
 }
 
 export interface ClickEmailLinkProperties {
@@ -500,34 +512,34 @@ export interface ClickEmailLinkProperties {
    * |---|---|
    * | Enum Values | one_month_trial, one_month_trial_expire |
    */
-  type: "one_month_trial" | "one_month_trial_expire";
+  type: 'one_month_trial' | 'one_month_trial_expire'
 }
 
 export interface ClickEnableMyLocationProperties {
-  location?: any;
+  location?: any
 }
 
 export interface ClickMatchPushNotificationProperties {
-  platform: string;
+  platform: string
 }
 
 export interface ClickReceiveLikePushNotificationProperties {
-  platform: string;
+  platform: string
 }
 
 export interface ClickReceiveMessagePushNotificationProperties {
-  platform: string;
+  platform: string
 }
 
 export interface ClickReceiveReferralSuperLikeProperties {
-  platform: string;
+  platform: string
 }
 
 export interface ConversationProperties {
-  location?: any;
-  mode?: any;
-  sourceUserId: any;
-  targetUserId: any;
+  location?: any
+  mode?: any
+  sourceUserId: any
+  targetUserId: any
 }
 
 export interface DeleteUserProperties {
@@ -536,70 +548,70 @@ export interface DeleteUserProperties {
    * |---|---|
    * | Item Type | string |
    */
-  delete_reasons?: string[];
+  delete_reasons?: string[]
   /**
    * | Rule | Value |
    * |---|---|
    * | Type | number |
    */
-  num_matches: number;
+  num_matches: number
 }
 
 export interface DislikeProperties {
-  location?: any;
-  mode?: any;
+  location?: any
+  mode?: any
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  preference_age_range_high: string;
+  preference_age_range_high: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  preference_age_range_low: string;
+  preference_age_range_low: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  preference_distance: string;
+  preference_distance: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Type | number |
    */
-  profile_age: number;
+  profile_age: number
   /**
    * | Rule | Value |
    * |---|---|
    * | Type | number |
    */
-  profile_miles_away: number;
+  profile_miles_away: number
 }
 
 export interface FillCampaignNameProperties {
-  utm_campaign: string;
+  utm_campaign: string
 }
 
 export interface FillChurchTeachingsProperties {
-  church_teaching_none: boolean;
-  has_church_teachings: boolean;
+  church_teaching_none: boolean
+  has_church_teachings: boolean
 }
 
 export interface FillDateOfBirthProperties {
-  dob?: any;
-  yob?: any;
+  dob?: any
+  yob?: any
 }
 
 export interface FillDatingIntentionsProperties {
-  intentions: string;
+  intentions: string
 }
 
 export interface FillEducationLevelProperties {
-  level: string;
+  level: string
 }
 
 export interface FillHeightProperties {
@@ -608,31 +620,31 @@ export interface FillHeightProperties {
    * |---|---|
    * | Type | number |
    */
-  height: number;
+  height: number
 }
 
 export interface FillJobTitleProperties {
-  jobTitle: string;
+  jobTitle: string
 }
 
 export interface FillMarketingChannelProperties {
-  utm_source: string;
+  utm_source: string
 }
 
 export interface FillOccupationProperties {
-  occupation: string;
+  occupation: string
 }
 
 export interface FillPhoneNumberProperties {
-  phone: any;
+  phone: any
 }
 
 export interface FillSchoolProperties {
-  school: string;
+  school: string
 }
 
 export interface FillTheMediumOfTrafficProperties {
-  utm_medium: string;
+  utm_medium: string
 }
 
 export interface InitiateNewConversationProperties {
@@ -641,88 +653,88 @@ export interface InitiateNewConversationProperties {
    * |---|---|
    * | Regex |  |
    */
-  location: string;
+  location: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  mode: string;
-  sourceUserId: any;
-  targetUserId: any;
+  mode: string
+  sourceUserId: any
+  targetUserId: any
 }
 
 export interface InstalledViaAReferralLinkProperties {
-  phone: any;
-  referrerPhone?: string;
+  phone: any
+  referrerPhone?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Enum Values | one_month_trial, one_month_trial_expire |
    */
-  type: "one_month_trial" | "one_month_trial_expire";
+  type: 'one_month_trial' | 'one_month_trial_expire'
 }
 
 export interface LikeProperties {
-  location?: any;
-  mode?: any;
-  preference_age_range_high?: any;
-  preference_age_range_low?: any;
-  preference_distance?: any;
-  profile_age?: any;
+  location?: any
+  mode?: any
+  preference_age_range_high?: any
+  preference_age_range_low?: any
+  preference_distance?: any
+  profile_age?: any
   /**
    * | Rule | Value |
    * |---|---|
    * | Type | number |
    */
-  profile_miles_away?: number;
-  sourceUserId?: any;
+  profile_miles_away?: number
+  sourceUserId?: any
 }
 
 export interface LoginProperties {
-  phone: any;
+  phone: any
 }
 
 export interface MassAttendanceProperties {
-  mass_attendance?: any;
+  mass_attendance?: any
 }
 
 export interface MatchProperties {
-  location?: any;
-  mode?: any;
-  preference_age_range_high?: any;
-  preference_age_range_low?: any;
-  preference_distance?: any;
-  profile_age?: any;
-  profile_miles_away?: any;
-  sourceUserId: any;
+  location?: any
+  mode?: any
+  preference_age_range_high?: any
+  preference_age_range_low?: any
+  preference_distance?: any
+  profile_age?: any
+  profile_miles_away?: any
+  sourceUserId: any
 }
 
 export interface PickGenderProperties {
-  gender?: any;
+  gender?: any
 }
 
 export interface PickModeProperties {
-  mode?: any;
+  mode?: any
 }
 
 export interface PickNotificationPreferenceProperties {
-  notifications?: any;
+  notifications?: any
 }
 
 export interface ProfileShownProperties {
-  location?: any;
-  mode?: any;
-  preference_age_range_high?: any;
-  preference_age_range_low?: any;
-  preference_distance?: any;
-  profile_age?: any;
-  profile_miles_away?: any;
+  location?: any
+  mode?: any
+  preference_age_range_high?: any
+  preference_age_range_low?: any
+  preference_distance?: any
+  profile_age?: any
+  profile_miles_away?: any
 }
 
 export interface ReferralAwardedAsRefereeProperties {
-  referee_mobile_number?: any;
-  referral_link?: any;
+  referee_mobile_number?: any
+  referral_link?: any
 }
 
 export interface ReferralFailedNoReferrerFoundProperties {
@@ -731,33 +743,33 @@ export interface ReferralFailedNoReferrerFoundProperties {
    * |---|---|
    * | Regex |  |
    */
-  referee_mobile_number?: string;
+  referee_mobile_number?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  referral_link?: string;
+  referral_link?: string
 }
 
 export interface ReferralFailedNotValidProperties {
-  referee_mobile_number?: any;
-  referral_link?: any;
+  referee_mobile_number?: any
+  referral_link?: any
 }
 
 export interface SendDomesticPhoneNumberProperties {
-  phone: any;
+  phone: any
 }
 
 export interface SendForeignPhoneNumberProperties {
-  phone: any;
+  phone: any
 }
 
 export interface SendMessageProperties {
-  location?: any;
-  mode?: any;
-  sourceUserId: any;
-  targetUserId: any;
+  location?: any
+  mode?: any
+  sourceUserId: any
+  targetUserId: any
 }
 
 export interface ShareReferralProperties {
@@ -766,15 +778,15 @@ export interface ShareReferralProperties {
    * |---|---|
    * | Enum Values | campaign, chicago_dc |
    */
-  campaign: "campaign" | "chicago_dc";
-  channel?: string;
-  referrerPhone?: string;
+  campaign: 'campaign' | 'chicago_dc'
+  channel?: string
+  referrerPhone?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Enum Values | one_month_trial, one_month_trial_expire |
    */
-  type: "one_month_trial" | "one_month_trial_expire";
+  type: 'one_month_trial' | 'one_month_trial_expire'
 }
 
 export interface SubscriptionProperties {
@@ -783,25 +795,26 @@ export interface SubscriptionProperties {
    * |---|---|
    * | Type | number |
    */
-  $price?: number;
+  $price?: number
   /**
    * | Rule | Value |
    * |---|---|
    * | Regex |  |
    */
-  $productId?: string;
+  $productId?: string
   /**
    * | Rule | Value |
    * |---|---|
    * | Type | number |
    */
-  $quantity?: number;
+  $quantity?: number
   /**
    * | Rule | Value |
    * |---|---|
    * | Type | number |
    */
-  duration?: number;
+  duration?: number
+  isSubscribedFromEmailLink?: boolean
 }
 
 export interface SurveyResponseProperties {
@@ -810,11 +823,11 @@ export interface SurveyResponseProperties {
    * |---|---|
    * | Regex |  |
    */
-  media: string;
+  media: string
 }
 
 export interface VerifyPhoneNumberProperties {
-  phone: any;
+  phone: any
 }
 
 export interface WeeklyTotalSessionsProperties {
@@ -823,619 +836,527 @@ export interface WeeklyTotalSessionsProperties {
    * |---|---|
    * | Type | number |
    */
-  numberOfSessions: number;
+  numberOfSessions: number
   /**
    * | Rule | Value |
    * |---|---|
    * | Type | number |
    */
-  weeks: number;
+  weeks: number
 }
 
 export interface WidenPreferencesProperties {
-  location?: any;
+  location?: any
 }
 
 export interface YouAreOutOfUsersProperties {
-  metro: string;
-  state: string;
+  metro: string
+  state: string
 }
 
 export class Identify implements BaseEvent {
-  event_type = amplitude.Types.SpecialEventType.IDENTIFY;
+  event_type = amplitude.Types.SpecialEventType.IDENTIFY
 
-  constructor(
-    public event_properties?: IdentifyProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: IdentifyProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class BranchInstall implements BaseEvent {
-  event_type = '[Branch] INSTALL';
+  event_type = '[Branch] INSTALL'
 
-  constructor(
-    public event_properties: BranchInstallProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: BranchInstallProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class BranchOpen implements BaseEvent {
-  event_type = '[Branch] OPEN';
+  event_type = '[Branch] OPEN'
 
-  constructor(
-    public event_properties?: BranchOpenProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: BranchOpenProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class AccountCreated implements BaseEvent {
-  event_type = 'Account Created';
+  event_type = 'Account Created'
 
-  constructor(
-    public event_properties: AccountCreatedProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: AccountCreatedProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class AgreeGuidelines implements BaseEvent {
-  event_type = 'Agree Guidelines';
+  event_type = 'Agree Guidelines'
 
-  constructor(
-    public event_properties?: AgreeGuidelinesProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: AgreeGuidelinesProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class ChangeMode implements BaseEvent {
-  event_type = 'Change Mode';
+  event_type = 'Change Mode'
 
-  constructor(
-    public event_properties?: ChangeModeProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: ChangeModeProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class ClickCloseSendLikes implements BaseEvent {
-  event_type = 'Click CLOSE & SEND LIKES';
+  event_type = 'Click CLOSE & SEND LIKES'
 }
 
 export class ClickConfirmDelete implements BaseEvent {
-  event_type = 'Click Confirm delete';
+  event_type = 'Click Confirm delete'
 }
 
 export class ClickCreateAccount implements BaseEvent {
-  event_type = 'Click Create account';
+  event_type = 'Click Create account'
 }
 
 export class ClickEmailLink implements BaseEvent {
-  event_type = 'Click Email Link';
+  event_type = 'Click Email Link'
 
-  constructor(
-    public event_properties: ClickEmailLinkProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: ClickEmailLinkProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class ClickEnableMyLocation implements BaseEvent {
-  event_type = 'Click Enable my location';
+  event_type = 'Click Enable my location'
 
-  constructor(
-    public event_properties?: ClickEnableMyLocationProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: ClickEnableMyLocationProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class ClickEnableNotifications implements BaseEvent {
-  event_type = 'Click Enable notifications';
+  event_type = 'Click Enable notifications'
 }
 
 export class ClickGetRewards implements BaseEvent {
-  event_type = 'Click GET REWARDS';
+  event_type = 'Click GET REWARDS'
 }
 
 export class ClickInviteContacts implements BaseEvent {
-  event_type = 'Click INVITE CONTACTS';
+  event_type = 'Click INVITE CONTACTS'
 }
 
 export class ClickKeepMatching implements BaseEvent {
-  event_type = 'Click Keep Matching';
+  event_type = 'Click Keep Matching'
 }
 
 export class ClickMatchPushNotification implements BaseEvent {
-  event_type = 'Click Match Push Notification';
+  event_type = 'Click Match Push Notification'
 
-  constructor(
-    public event_properties: ClickMatchPushNotificationProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: ClickMatchPushNotificationProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class ClickNotNow implements BaseEvent {
-  event_type = 'Click Not Now';
+  event_type = 'Click Not Now'
 }
 
 export class ClickReceiveLikePushNotification implements BaseEvent {
-  event_type = 'Click Receive Like Push Notification';
+  event_type = 'Click Receive Like Push Notification'
 
   constructor(
-    public event_properties: ClickReceiveLikePushNotificationProperties,
+    public event_properties: ClickReceiveLikePushNotificationProperties
   ) {
-    this.event_properties = event_properties;
+    this.event_properties = event_properties
   }
 }
 
 export class ClickReceiveMessagePushNotification implements BaseEvent {
-  event_type = 'Click Receive Message Push Notification';
+  event_type = 'Click Receive Message Push Notification'
 
   constructor(
-    public event_properties: ClickReceiveMessagePushNotificationProperties,
+    public event_properties: ClickReceiveMessagePushNotificationProperties
   ) {
-    this.event_properties = event_properties;
+    this.event_properties = event_properties
   }
 }
 
 export class ClickReceiveReferralSuperLike implements BaseEvent {
-  event_type = 'Click Receive Referral Super Like';
+  event_type = 'Click Receive Referral Super Like'
 
   constructor(
-    public event_properties: ClickReceiveReferralSuperLikeProperties,
+    public event_properties: ClickReceiveReferralSuperLikeProperties
   ) {
-    this.event_properties = event_properties;
+    this.event_properties = event_properties
   }
 }
 
 export class ClickSendLike implements BaseEvent {
-  event_type = 'Click Send Like';
+  event_type = 'Click Send Like'
 }
 
 export class ClickSignIn implements BaseEvent {
-  event_type = 'Click Sign In';
+  event_type = 'Click Sign In'
 }
 
 export class ClickSubmit implements BaseEvent {
-  event_type = 'Click Submit';
+  event_type = 'Click Submit'
 }
 
 export class ClickUpdateMyLocation implements BaseEvent {
-  event_type = 'Click Update my location';
+  event_type = 'Click Update my location'
 }
 
 export class ClickUpdateBirthdayDate implements BaseEvent {
-  event_type = 'Click Update, birthday date';
+  event_type = 'Click Update, birthday date'
 }
 
 export class Conversation implements BaseEvent {
-  event_type = 'Conversation';
+  event_type = 'Conversation'
 
-  constructor(
-    public event_properties: ConversationProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: ConversationProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class DeleteUser implements BaseEvent {
-  event_type = 'Delete user';
+  event_type = 'Delete user'
 
-  constructor(
-    public event_properties: DeleteUserProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: DeleteUserProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class Dislike implements BaseEvent {
-  event_type = 'Dislike';
+  event_type = 'Dislike'
 
-  constructor(
-    public event_properties: DislikeProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: DislikeProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class EnableLocation implements BaseEvent {
-  event_type = 'Enable Location';
+  event_type = 'Enable Location'
 }
 
 export class FillWelcome implements BaseEvent {
-  event_type = 'Fill  Welcome';
+  event_type = 'Fill  Welcome'
 }
 
 export class FillAllPrompts implements BaseEvent {
-  event_type = 'Fill All Prompts';
+  event_type = 'Fill All Prompts'
 }
 
 export class FillBasicInfoIntro implements BaseEvent {
-  event_type = 'Fill Basic Info Intro';
+  event_type = 'Fill Basic Info Intro'
 }
 
 export class FillCampaignName implements BaseEvent {
-  event_type = 'Fill Campaign Name';
+  event_type = 'Fill Campaign Name'
 
-  constructor(
-    public event_properties: FillCampaignNameProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: FillCampaignNameProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class FillChurchTeachings implements BaseEvent {
-  event_type = 'Fill Church Teachings';
+  event_type = 'Fill Church Teachings'
 
-  constructor(
-    public event_properties: FillChurchTeachingsProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: FillChurchTeachingsProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class FillDateOfBirth implements BaseEvent {
-  event_type = 'Fill Date of Birth';
+  event_type = 'Fill Date of Birth'
 
-  constructor(
-    public event_properties?: FillDateOfBirthProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: FillDateOfBirthProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class FillDatingIntentions implements BaseEvent {
-  event_type = 'Fill Dating Intentions';
+  event_type = 'Fill Dating Intentions'
 
-  constructor(
-    public event_properties: FillDatingIntentionsProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: FillDatingIntentionsProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class FillEducationLevel implements BaseEvent {
-  event_type = 'Fill Education Level';
+  event_type = 'Fill Education Level'
 
-  constructor(
-    public event_properties: FillEducationLevelProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: FillEducationLevelProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class FillEmailAddress implements BaseEvent {
-  event_type = 'Fill Email Address';
+  event_type = 'Fill Email Address'
 }
 
 export class FillHeight implements BaseEvent {
-  event_type = 'Fill Height';
+  event_type = 'Fill Height'
 
-  constructor(
-    public event_properties: FillHeightProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: FillHeightProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class FillJobTitle implements BaseEvent {
-  event_type = 'Fill Job Title';
+  event_type = 'Fill Job Title'
 
-  constructor(
-    public event_properties: FillJobTitleProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: FillJobTitleProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class FillMarketingChannel implements BaseEvent {
-  event_type = 'Fill Marketing Channel';
+  event_type = 'Fill Marketing Channel'
 
-  constructor(
-    public event_properties: FillMarketingChannelProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: FillMarketingChannelProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class FillName implements BaseEvent {
-  event_type = 'Fill Name';
+  event_type = 'Fill Name'
 }
 
 export class FillOccupation implements BaseEvent {
-  event_type = 'Fill Occupation';
+  event_type = 'Fill Occupation'
 
-  constructor(
-    public event_properties: FillOccupationProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: FillOccupationProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class FillPersonalityLeadIntro implements BaseEvent {
-  event_type = 'Fill Personality Lead Intro';
+  event_type = 'Fill Personality Lead Intro'
 }
 
 export class FillPhoneNumber implements BaseEvent {
-  event_type = 'Fill Phone Number';
+  event_type = 'Fill Phone Number'
 
-  constructor(
-    public event_properties: FillPhoneNumberProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: FillPhoneNumberProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class FillSchool implements BaseEvent {
-  event_type = 'Fill School';
+  event_type = 'Fill School'
 
-  constructor(
-    public event_properties: FillSchoolProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: FillSchoolProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class FillTheMediumOfTraffic implements BaseEvent {
-  event_type = 'Fill The Medium of Traffic';
+  event_type = 'Fill The Medium of Traffic'
 
-  constructor(
-    public event_properties: FillTheMediumOfTrafficProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: FillTheMediumOfTrafficProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class InitiateNewConversation implements BaseEvent {
-  event_type = 'Initiate New Conversation';
+  event_type = 'Initiate New Conversation'
 
-  constructor(
-    public event_properties: InitiateNewConversationProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: InitiateNewConversationProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class InstalledViaAReferralLink implements BaseEvent {
-  event_type = 'InstalledViaAReferralLink';
+  event_type = 'InstalledViaAReferralLink'
 
-  constructor(
-    public event_properties: InstalledViaAReferralLinkProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: InstalledViaAReferralLinkProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class Like implements BaseEvent {
-  event_type = 'Like';
+  event_type = 'Like'
 
-  constructor(
-    public event_properties?: LikeProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: LikeProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class Login implements BaseEvent {
-  event_type = 'Login';
+  event_type = 'Login'
 
-  constructor(
-    public event_properties: LoginProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: LoginProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class Logout implements BaseEvent {
-  event_type = 'Logout';
+  event_type = 'Logout'
 }
 
 export class MassAttendance implements BaseEvent {
-  event_type = 'Mass Attendance';
+  event_type = 'Mass Attendance'
 
-  constructor(
-    public event_properties?: MassAttendanceProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: MassAttendanceProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class Match implements BaseEvent {
-  event_type = 'Match';
+  event_type = 'Match'
 
-  constructor(
-    public event_properties: MatchProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: MatchProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class PickGender implements BaseEvent {
-  event_type = 'Pick Gender';
+  event_type = 'Pick Gender'
 
-  constructor(
-    public event_properties?: PickGenderProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: PickGenderProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class PickMode implements BaseEvent {
-  event_type = 'Pick Mode';
+  event_type = 'Pick Mode'
 
-  constructor(
-    public event_properties?: PickModeProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: PickModeProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class PickNotificationPreference implements BaseEvent {
-  event_type = 'Pick Notification Preference';
+  event_type = 'Pick Notification Preference'
 
-  constructor(
-    public event_properties?: PickNotificationPreferenceProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: PickNotificationPreferenceProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class ProfileShown implements BaseEvent {
-  event_type = 'Profile Shown';
+  event_type = 'Profile Shown'
 
-  constructor(
-    public event_properties?: ProfileShownProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: ProfileShownProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class ReferralAwardedAsReferee implements BaseEvent {
-  event_type = 'REFERRAL_AWARDED_AS_REFEREE';
+  event_type = 'REFERRAL_AWARDED_AS_REFEREE'
 
-  constructor(
-    public event_properties?: ReferralAwardedAsRefereeProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: ReferralAwardedAsRefereeProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class ReferralFailedNoReferrerFound implements BaseEvent {
-  event_type = 'REFERRAL_FAILED_NO_REFERRER_FOUND';
+  event_type = 'REFERRAL_FAILED_NO_REFERRER_FOUND'
 
   constructor(
-    public event_properties?: ReferralFailedNoReferrerFoundProperties,
+    public event_properties?: ReferralFailedNoReferrerFoundProperties
   ) {
-    this.event_properties = event_properties;
+    this.event_properties = event_properties
   }
 }
 
 export class ReferralFailedNotValid implements BaseEvent {
-  event_type = 'REFERRAL_FAILED_NOT_VALID';
+  event_type = 'REFERRAL_FAILED_NOT_VALID'
 
-  constructor(
-    public event_properties?: ReferralFailedNotValidProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: ReferralFailedNotValidProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class ReferralLink implements BaseEvent {
-  event_type = 'REFERRAL_LINK';
+  event_type = 'REFERRAL_LINK'
 }
 
 export class SendDomesticPhoneNumber implements BaseEvent {
-  event_type = 'Send Domestic Phone Number';
+  event_type = 'Send Domestic Phone Number'
 
-  constructor(
-    public event_properties: SendDomesticPhoneNumberProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: SendDomesticPhoneNumberProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class SendForeignPhoneNumber implements BaseEvent {
-  event_type = 'Send Foreign Phone Number';
+  event_type = 'Send Foreign Phone Number'
 
-  constructor(
-    public event_properties: SendForeignPhoneNumberProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: SendForeignPhoneNumberProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class SendMessage implements BaseEvent {
-  event_type = 'Send Message';
+  event_type = 'Send Message'
 
-  constructor(
-    public event_properties: SendMessageProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: SendMessageProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class ShareReferral implements BaseEvent {
-  event_type = 'Share Referral';
+  event_type = 'Share Referral'
 
-  constructor(
-    public event_properties: ShareReferralProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: ShareReferralProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class Subscription implements BaseEvent {
-  event_type = 'Subscription';
+  event_type = 'Subscription'
 
-  constructor(
-    public event_properties?: SubscriptionProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: SubscriptionProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class SurveyResponse implements BaseEvent {
-  event_type = 'Survey Response';
+  event_type = 'Survey Response'
 
-  constructor(
-    public event_properties: SurveyResponseProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: SurveyResponseProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class UploadPhotos implements BaseEvent {
-  event_type = 'Upload Photos';
+  event_type = 'Upload Photos'
 }
 
 export class VerifyPhoneNumber implements BaseEvent {
-  event_type = 'Verify Phone Number';
+  event_type = 'Verify Phone Number'
 
-  constructor(
-    public event_properties: VerifyPhoneNumberProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: VerifyPhoneNumberProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class WeeklyTotalSessions implements BaseEvent {
-  event_type = 'Weekly Total Sessions';
+  event_type = 'Weekly Total Sessions'
 
-  constructor(
-    public event_properties: WeeklyTotalSessionsProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: WeeklyTotalSessionsProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class WidenPreferences implements BaseEvent {
-  event_type = 'Widen Preferences';
+  event_type = 'Widen Preferences'
 
-  constructor(
-    public event_properties?: WidenPreferencesProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties?: WidenPreferencesProperties) {
+    this.event_properties = event_properties
   }
 }
 
 export class YouAreOutOfUsers implements BaseEvent {
-  event_type = 'You Are Out Of Users';
+  event_type = 'You Are Out Of Users'
 
-  constructor(
-    public event_properties: YouAreOutOfUsersProperties,
-  ) {
-    this.event_properties = event_properties;
+  constructor(public event_properties: YouAreOutOfUsersProperties) {
+    this.event_properties = event_properties
   }
 }
 
-export type PromiseResult<T> = { promise: Promise<T | void> };
+export type PromiseResult<T> = { promise: Promise<T | void> }
 
-const getVoidPromiseResult = () => ({ promise: Promise.resolve() });
+const getVoidPromiseResult = () => ({ promise: Promise.resolve() })
 
 // prettier-ignore
 export class Ampli {
@@ -2731,4 +2652,4 @@ export class Ampli {
   }
 }
 
-export const ampli = new Ampli();
+export const ampli = new Ampli()
