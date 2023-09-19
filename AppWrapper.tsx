@@ -58,6 +58,7 @@ const AppWrapper = ({ children }: Props) => {
       //   }
       // })
       branch.subscribe({
+        // eslint-disable-next-line
         onOpenStart: ({uri, cachedInitialEvent}) => {
           
         },
@@ -66,7 +67,26 @@ const AppWrapper = ({ children }: Props) => {
           params,
           uri
       }) => {
+        if(error){
+          captureException(new Error(error), 'DEEP_LINK', '')
+        }
         if(params && params['$deeplink_path']){
+          const deep_link_path = params['$deeplink_path'].toString()
+          if(deep_link_path.includes('subscribe')){
+            if(deep_link_path.includes('one_month_trail_expire')){
+              ampli.clickEmailLink({type: 'one_month_trial_expire'})
+            }
+            
+            //1 navigate to subscribe screen
+              // if user is logged in, if yes, show subscribe popup
+                // create a new navigation option and render subscribe component there or open through modal
+            //2 save data in amplitude
+              // referral shared : type -> one_month_trial, campaign: chicago_dc, referrer -> phone number, channel -> whatsapp or email etc
+                // referral installation -> type -> one_month_trial, referrer -> phone number, user_phone -> phone number
+                  // click_email_link -> type: one_month_trial_expire
+
+            
+          }
           console.log('deep link ', params['$deeplink_path']) // subscribe?type=one_month_trail_expire
         }
         // console.log('erin completeror ', error)
