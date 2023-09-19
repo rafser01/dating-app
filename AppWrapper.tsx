@@ -44,9 +44,6 @@ const AppWrapper = ({ children }: Props) => {
           client: { apiKey: Config.AMPLITUDE_API_KEY },
         })
       }
-      if (!user) {
-        getInitialAttributeFromBranch()
-      }
 
       // utm_source, -> marketing channel (where)
       // utm_campaign -> campaign name, (name of the campaign)
