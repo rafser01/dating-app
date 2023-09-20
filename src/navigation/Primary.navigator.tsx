@@ -32,6 +32,7 @@ import store, {
   getUserPreferenceThunk,
   getUserThunk,
   RootState,
+  updateCheckScreens,
   updateReferAward,
 } from '../store'
 
@@ -42,6 +43,7 @@ import {
   TUserUpsertPushTokenRequest,
 } from '../fetchers/users.types'
 import {
+  checkScreens,
   createUserEvents,
   getCounters,
   updateUserProfile,
@@ -343,6 +345,16 @@ export const PrimaryNavigator = () => {
     }
 
     setUserDataInCrashReport()
+  }, [])
+
+  useEffect(() => {
+    checkScreens()
+      .then((response) => {
+        dispatch(updateCheckScreens(response))
+      })
+      .catch((e) => {
+        captureException(e as Error, '', '')
+      })
   }, [])
 
   const setUserDataInCrashReport = async () => {

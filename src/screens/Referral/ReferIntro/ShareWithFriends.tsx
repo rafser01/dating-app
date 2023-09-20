@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { Box } from '../../../components/Box'
-import { ImageBackground, StyleSheet } from 'react-native'
+import { ImageBackground, Platform, StyleSheet } from 'react-native'
+import Share from 'react-native-share'
 import HelpYourFriendsFullScreenUri from '../../../assets/images/HelpYourFriendsFullScreen.png'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants'
 import { RestyleText } from '../../../components/ReStyleText'
@@ -10,41 +11,69 @@ import { ReStyleButtonContainer } from '../../../components/ButtonContainer/Butt
 import { typography } from '../../../theme'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack/lib/typescript/src/types'
 import { TReferNavigation } from '../../../navigation/Referral.navigation'
-import branch from 'react-native-branch'
-import { AppDispatch, RootState, updateReferralShareScreenSeen } from '../../../store'
+
+import {
+  AppDispatch,
+  RootState,
+  updateReferralShareScreenSeen,
+} from '../../../store'
 import { useDispatch } from 'react-redux'
-import { GATHER_HOME_PAGE } from '../../../constants/staticValue'
+
 import { useSelector } from 'react-redux'
+import { ampli } from '../../../ampli'
+import { useMutation } from 'react-query'
+import { TUserHistoryRequest } from '../../../fetchers/users.types'
+import { createUserEvents } from '../../../fetchers/users'
+import { captureException } from '../../../utils/sentry'
 
 type Props = {
   navigation: NativeStackNavigationProp<TReferNavigation>
 }
 export const ShareWithFriends: React.FC<Props> = ({ navigation }) => {
-  const {user} = useSelector((state: RootState) => state.auth)
+  const { user } = useSelector((state: RootState) => state.auth)
   const dispatch = useDispatch<AppDispatch>()
+  const { mutate: mutateUserProfileShown } = useMutation(
+    (body: TUserHistoryRequest) => createUserEvents(body),
+    {
+      onError: (e) => {
+        captureException(e as Error, '', '')
+      },
+    }
+  )
   const share = async () => {
-     
-    const buo = await branch.createBranchUniversalObject(`${user?.id}:chicago_dc`, { // TODO: we can use the user id or referral code here
-      // TODO: This is the unique identifier for content that will help Branch dedupe across many instances of the same thing. Suitable options: a website with pathing, or a database with identifiers for entities
+    Share.open({
+      subject: translate('refer.getOneFreeMonthOfGather'),
+      message:
+        Platform.OS == 'android'
+          ? `${translate('refer.wantToDate')} \n ${
+              user?.referral_link_premium1
+            }`
+          : translate('refer.wantToDate'),
       title: translate('refer.wantToDate'),
-      contentDescription: translate('refer.wantToDate'),
-      canonicalUrl: GATHER_HOME_PAGE,
-      contentImageUrl: 'https://res.cloudinary.com/comegather/image/upload/v1694698517/public/Untitled_400_x_400_px_coxafg.png',
+      url: user?.referral_link_premium1 || '',
     })
- 
-    // eslint-disable-next-line
-    const { channel, completed, error } = await buo.showShareSheet(
-      // TODO: save in amplitude the status of completed, channel or error
-      {messageHeader:  translate('refer.wantToDate'), 'messageBody': translate('refer.wantToDate'), 'emailSubject': translate('refer.getOneFreeMonthOfGather')},
-      {feature: 'sharing', channel: 'chicago_dc'},
-      {
-        $desktop_url: 'https://www.comegather.app',
-        $ios_url: 'https://apps.apple.com/us/app/gather-catholic-dating-app/id1489387099?platform=iphone',
-        $android_url: 'https://play.google.com/store/apps/details?id=com.bauhauslabs.koin&hl=en_US',
-      }
-    )
-    // channel -> mail or whats app etc
-    // completed -> boolean, true or false
+      .then((res) => {
+        // call user events
+        mutateUserProfileShown({
+          event: 'referral_link_shared',
+          channel: res.message,
+          platform: Platform.OS == 'android' ? 'android' : 'ios',
+        })
+        ampli.shareReferral({
+          campaign: 'chicago_dc',
+          type: 'one_month_trial',
+          channel: res.message,
+          referrerPhone: user?.mobile_number,
+        })
+      })
+      .catch((e) => {
+        ampli.shareReferral({
+          error: JSON.stringify(e),
+          campaign: 'chicago_dc',
+          type: 'one_month_trial',
+          referrerPhone: user?.mobile_number,
+        })
+      })
   }
 
   useEffect(() => {

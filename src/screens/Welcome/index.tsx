@@ -19,13 +19,19 @@ import LandingLogo from '../../assets/icons/gather_logo_v2_deep_purple.png'
 
 import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
 import { getUserThunk } from '../../store/user/User.slice'
-import { AppDispatch } from '../../store'
+import { AppDispatch, RootState } from '../../store'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { useSelector } from 'react-redux'
+import { storage } from '../../utils'
+import { REFERRAL_LINK, REFERRAL_LINK_PREMIUM_1 } from '../../constants'
+import { useNavigation } from '@react-navigation/native'
 
 const WelcomeScreen = () => {
+  const navigation = useNavigation()
+  const { user } = useSelector((state: RootState) => state.auth)
   const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateValidateUserProfile } = useMutation(
     () => validateUserProfile(),
@@ -40,6 +46,47 @@ const WelcomeScreen = () => {
         ampli.agreeGuidelines({
           is_profile_completed: response.profile_completed,
         })
+        if (response.referral_premium1) {
+          setTimeout(() => {
+            navigation.navigate('REFER', {
+              screen: 'REFERRAL_RESPONSE',
+              params: {
+                type: 'success',
+              },
+            })
+          }, 500)
+          const premium_referral_deeplink = await storage.getString(
+            REFERRAL_LINK_PREMIUM_1
+          )
+          let referrer_phone = ''
+          if (
+            premium_referral_deeplink &&
+            premium_referral_deeplink.includes('from')
+          ) {
+            referrer_phone = premium_referral_deeplink.split('from=')[1]
+          }
+          ampli.installedViaAReferralLink({
+            type: 'one_month_trial',
+            phone: user?.mobile_number,
+            referrerPhone: referrer_phone || '', // add referrer phone // TODO:
+          })
+        } else {
+          const premium1_applied = await storage.getString(
+            REFERRAL_LINK_PREMIUM_1
+          )
+          if (premium1_applied) {
+            setTimeout(() => {
+              navigation.navigate('REFER', {
+                screen: 'REFERRAL_RESPONSE',
+                params: {
+                  type: 'fail',
+                },
+              })
+            }, 500)
+          }
+        }
+        await storage.remove(REFERRAL_LINK)
+        await storage.remove(REFERRAL_LINK_PREMIUM_1)
       },
     }
   )

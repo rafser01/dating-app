@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Box } from '../../../components/Box'
 import { ImageBackground, StyleSheet } from 'react-native'
 import Expire_30_day_trail from '../../../assets/images/Expire_30_day_trail.png'
@@ -9,11 +9,31 @@ import { ReStyleButtonContainer } from '../../../components/ButtonContainer/Butt
 import { typography } from '../../../theme'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { TReferNavigation } from '../../../navigation/Referral.navigation'
+import { useMutation } from 'react-query'
+import { TUserUpdateRequest } from '../../../fetchers/users.types'
+import { updateUserProfile } from '../../../fetchers/users'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, getUserThunk } from '../../../store'
+import { setSubscriptionVisibility } from '../../../store/common'
 
 type Props = {
   navigation: NativeStackNavigationProp<TReferNavigation>
 }
 export const Expire30DayTrial: React.FC<Props> = ({ navigation }) => {
+  const dispatch = useDispatch<AppDispatch>()
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: () => {
+        dispatch(getUserThunk())
+      },
+    }
+  )
+  useEffect(() => {
+    mutateUpdateUserProfile({
+      has_seen_referral_premium1_expired: true,
+    })
+  }, [])
   return (
     <Box backgroundColor="black">
       <ImageBackground
@@ -21,6 +41,12 @@ export const Expire30DayTrial: React.FC<Props> = ({ navigation }) => {
         source={Expire_30_day_trail}>
         <Box style={styles.container}>
           <ReStyleButtonContainer
+            onPress={() => {
+              navigation.goBack()
+              setTimeout(() => {
+                dispatch(setSubscriptionVisibility(true))
+              }, 500)
+            }}
             backgroundColor="white"
             marginHorizontal={'xxxl'}
             paddingHorizontal={'xxl'}

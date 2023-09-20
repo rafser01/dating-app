@@ -11,7 +11,11 @@ export type TTasks = TTaskItem[]
 
 export type TTaskItem = {
   status: 'pending' | 'done'
-  type: 'RATING_PUP_UP' | 'UPGRADE_PUP_UP' | 'TUTORIAL_POP_UP'
+  type:
+    | 'RATING_PUP_UP'
+    | 'UPGRADE_PUP_UP'
+    | 'TUTORIAL_POP_UP'
+    | 'referral_premium1_expired'
   payload: {
     sequence?: number
   }

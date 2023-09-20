@@ -33,6 +33,7 @@ const initialState = {
   weekStartDate: null as Date | null,
   numberOfProfilesExplored: [] as string[],
   seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile: 0 as number,
+  check_screens: [] as string[],
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -186,6 +187,9 @@ const UserSlice = createSlice({
       state.seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile =
         state.numberOfProfilesExplored.length
     },
+    updateCheckScreens: (state, { payload }: PayloadAction<string[]>) => {
+      state.check_screens = payload
+    },
   },
   name: 'authSlice',
   extraReducers: (builder) => {
@@ -241,5 +245,6 @@ export const {
   updateNumberOfSessionsOnCurrentWeek,
   updateNumberOfProfilesExplored,
   updateReferralShareScreenSeen,
+  updateCheckScreens,
 } = UserSlice.actions
 export default UserSlice.reducer

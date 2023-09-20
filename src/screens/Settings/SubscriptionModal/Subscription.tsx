@@ -71,6 +71,9 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
 
   const dispatch = useDispatch<AppDispatch>()
   const { user } = useSelector((state: RootState) => state.auth)
+  const { isSubscriptionVisibleFromEmail } = useSelector(
+    (state: RootState) => state.commonStore
+  )
   const { isSubscriptionListLoading, subscriptionProducts: packages } =
     useSelector((state: RootState) => state.commonStore)
   const list = useRef()
@@ -131,6 +134,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
         $productId: user.subscription.product_id,
         duration: user.subscription.duration,
         $price: user.subscription.price,
+        isSubscribedFromEmailLink: isSubscriptionVisibleFromEmail,
       })
 
       // FB event log

@@ -134,6 +134,7 @@ import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
 import { mergeRecommendations } from '../../utils/helper'
 import { useIsFocused } from '@react-navigation/native'
 import { PermissionHandler } from '../../utils/permission-handler'
+import { setSubscriptionVisibility } from '../../store/common'
 let prevOffset = 0
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -180,12 +181,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     shouldRefreshLikesPromptShow,
     isAwardedAsReferee,
     isAwardedAsReferrer,
+    check_screens,
   } = useSelector((state: RootState) => state.auth)
   const tasks = useRef([]) as MutableRefObject<TTasks>
   const isInitializationCompleted = useRef(false) as MutableRefObject<boolean>
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
-  const { isImageLoading } = useSelector(
+  const { isImageLoading, isSubscriptionVisibleFromEmail } = useSelector(
     (state: RootState) => state.commonStore
   )
   const { temp_recommendations, temp_currentRecommendationIndex } = useSelector(
@@ -249,6 +251,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }, 4000) //we can dynamically set timeout
     })
   }
+
+  useEffect(() => {
+    if (check_screens.length) {
+      tasks.current.push({
+        type: 'referral_premium1_expired',
+        status: 'pending',
+        payload: {
+          sequence: tasks.current.length,
+        },
+      })
+    }
+  }, [check_screens])
 
   useEffect(() => {
     if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
@@ -425,6 +439,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       switch (task.type) {
         case 'RATING_PUP_UP':
           showRatePopup(task?.payload?.sequence || 0).then(() => resolve(true))
+          break
+        case 'referral_premium1_expired':
+          navigation.navigate('REFER', { screen: 'Expire30DayTrial' })
+          resolve(true)
           break
       }
     })
@@ -781,6 +799,25 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       dispatch(updateRefreshNotificationVisibility(true))
     }
   }, [isOutOfLikes])
+
+  useEffect(() => {
+    if (isSubscriptionVisibleFromEmail && user?.subscription) {
+      Alert.alert(
+        'Subscription',
+        'You are already enrolled as a premium user.',
+        [
+          {
+            text: 'OK',
+            onPress: () => dispatch(setSubscriptionVisibility(false)),
+          },
+        ]
+      )
+      return
+    }
+    if (isSubscriptionVisibleFromEmail && !user?.subscription) {
+      setIsSubscriptionVisible(true)
+    }
+  }, [isSubscriptionVisibleFromEmail])
 
   const showActionSheet = async () => {
     if (!recommendedUser) {
@@ -1234,7 +1271,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       />
       {isSubscriptionVisible && (
         <Subscription
-          close={() => setIsSubscriptionVisible(false)}
+          close={() => {
+            setIsSubscriptionVisible(false)
+            dispatch(setSubscriptionVisibility(false))
+          }}
           isSubscriptionVisible={isSubscriptionVisible}
         />
       )}
