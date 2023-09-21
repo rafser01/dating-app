@@ -43,7 +43,13 @@ const SignUpPhoneNumberScreen = ({
           login: route.params ? route.params.login : false,
         })
       },
-      onError: () => {
+      onError: (e) => {
+        if (phone && phone.length > 8) {
+          ampli.errorInOtpSent({
+            phone: phone,
+            error: JSON.stringify(e),
+          })
+        }
         setShowError(true)
       },
     }

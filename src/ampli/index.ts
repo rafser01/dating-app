@@ -506,6 +506,15 @@ export interface ChangeModeProperties {
   mode?: any
 }
 
+export interface ClickEmailLinkProperties {
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Enum Values | one_month_trial, one_month_trial_expire |
+   */
+  type: 'one_month_trial' | 'one_month_trial_expire'
+}
+
 export interface ClickEnableMyLocationProperties {
   location?: any
 }
@@ -583,6 +592,11 @@ export interface DislikeProperties {
   profile_miles_away: number
 }
 
+export interface ErrorInOtpSentProperties {
+  error?: string
+  phone: any
+}
+
 export interface FillCampaignNameProperties {
   utm_campaign: string
 }
@@ -653,6 +667,17 @@ export interface InitiateNewConversationProperties {
   mode: string
   sourceUserId: any
   targetUserId: any
+}
+
+export interface InstalledViaAReferralLinkProperties {
+  phone: any
+  referrerPhone?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Enum Values | one_month_trial, one_month_trial_expire |
+   */
+  type: 'one_month_trial' | 'one_month_trial_expire'
 }
 
 export interface LikeProperties {
@@ -752,6 +777,24 @@ export interface SendMessageProperties {
   targetUserId: any
 }
 
+export interface ShareReferralProperties {
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Enum Values | campaign, chicago_dc |
+   */
+  campaign: 'campaign' | 'chicago_dc'
+  channel?: string
+  error?: string
+  referrerPhone?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Enum Values | one_month_trial, one_month_trial_expire |
+   */
+  type: 'one_month_trial' | 'one_month_trial_expire'
+}
+
 export interface SubscriptionProperties {
   /**
    * | Rule | Value |
@@ -777,6 +820,7 @@ export interface SubscriptionProperties {
    * | Type | number |
    */
   duration?: number
+  isSubscribedFromEmailLink?: boolean
 }
 
 export interface SurveyResponseProperties {
@@ -874,6 +918,14 @@ export class ClickConfirmDelete implements BaseEvent {
 
 export class ClickCreateAccount implements BaseEvent {
   event_type = 'Click Create account'
+}
+
+export class ClickEmailLink implements BaseEvent {
+  event_type = 'Click Email Link'
+
+  constructor(public event_properties: ClickEmailLinkProperties) {
+    this.event_properties = event_properties
+  }
 }
 
 export class ClickEnableMyLocation implements BaseEvent {
@@ -988,6 +1040,14 @@ export class Dislike implements BaseEvent {
 
 export class EnableLocation implements BaseEvent {
   event_type = 'Enable Location'
+}
+
+export class ErrorInOtpSent implements BaseEvent {
+  event_type = 'Error In OTP Sent'
+
+  constructor(public event_properties: ErrorInOtpSentProperties) {
+    this.event_properties = event_properties
+  }
 }
 
 export class FillWelcome implements BaseEvent {
@@ -1118,6 +1178,14 @@ export class InitiateNewConversation implements BaseEvent {
   }
 }
 
+export class InstalledViaAReferralLink implements BaseEvent {
+  event_type = 'InstalledViaAReferralLink'
+
+  constructor(public event_properties: InstalledViaAReferralLinkProperties) {
+    this.event_properties = event_properties
+  }
+}
+
 export class Like implements BaseEvent {
   event_type = 'Like'
 
@@ -1236,6 +1304,14 @@ export class SendMessage implements BaseEvent {
   event_type = 'Send Message'
 
   constructor(public event_properties: SendMessageProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class ShareReferral implements BaseEvent {
+  event_type = 'Share Referral'
+
+  constructor(public event_properties: ShareReferralProperties) {
     this.event_properties = event_properties
   }
 }
@@ -1542,6 +1618,23 @@ export class Ampli {
   }
 
   /**
+   * Click Email Link
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Email%20Link)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. type)
+   * @param options Amplitude event options.
+   */
+  clickEmailLink(
+    properties: ClickEmailLinkProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ClickEmailLink(properties), options);
+  }
+
+  /**
    * Click Enable my location
    *
    * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Click%20Enable%20my%20location)
@@ -1840,6 +1933,23 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new EnableLocation(), options);
+  }
+
+  /**
+   * Error In OTP Sent
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Error%20In%20OTP%20Sent)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. error)
+   * @param options Amplitude event options.
+   */
+  errorInOtpSent(
+    properties: ErrorInOtpSentProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ErrorInOtpSent(properties), options);
   }
 
   /**
@@ -2154,6 +2264,23 @@ export class Ampli {
   }
 
   /**
+   * InstalledViaAReferralLink
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/InstalledViaAReferralLink)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. phone)
+   * @param options Amplitude event options.
+   */
+  installedViaAReferralLink(
+    properties: InstalledViaAReferralLinkProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new InstalledViaAReferralLink(properties), options);
+  }
+
+  /**
    * Like
    *
    * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Like)
@@ -2419,6 +2546,23 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new SendMessage(properties), options);
+  }
+
+  /**
+   * Share Referral
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Share%20Referral)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. campaign)
+   * @param options Amplitude event options.
+   */
+  shareReferral(
+    properties: ShareReferralProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ShareReferral(properties), options);
   }
 
   /**
