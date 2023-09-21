@@ -18,6 +18,7 @@ import { setSubscriptionVisibility } from './src/store/common'
 import { handleDeepLinkAction } from './src/service/DeepLink.service'
 import { storage } from './src/utils'
 import { REFERRAL_LINK, REFERRAL_LINK_PREMIUM_1 } from './src/constants'
+import { captureMessage } from '@sentry/react-native'
 
 type Props = {
   children: ReactNode
@@ -80,6 +81,9 @@ const AppWrapper = ({ children }: Props) => {
             captureException(new Error(error), 'DEEP_LINK', '')
           }
           if (params && params['$deeplink_path']) {
+            captureMessage(
+              `ShareContent ${params['$deeplink_path']} - ${params['~referring_link']}`
+            )
             const deep_link_path = params['$deeplink_path'].toString()
             if (deep_link_path.includes('subscribe')) {
               if (deep_link_path.includes('one_month_trail_has_expired')) {
