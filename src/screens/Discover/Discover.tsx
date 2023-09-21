@@ -134,6 +134,7 @@ import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
 import { mergeRecommendations } from '../../utils/helper'
 import { useIsFocused } from '@react-navigation/native'
 import { PermissionHandler } from '../../utils/permission-handler'
+import { Box } from '../../components/Box'
 let prevOffset = 0
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -1060,6 +1061,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     }
                   />
                 )}
+                {recommendedUser?.interested &&
+                  !recommendedUser.liked_image_id && <Box height={25}></Box>}
                 <DiscoverProfile
                   setScrollEnabled={setScrollEnabled}
                   mutateUpsertGrade={mutateUpsertGrade}
