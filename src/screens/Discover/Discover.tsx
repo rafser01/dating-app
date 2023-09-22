@@ -253,7 +253,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   useEffect(() => {
-    if (check_screens.length) {
+    if (check_screens?.length) {
       tasks.current.push({
         type: 'referral_premium1_expired',
         status: 'pending',

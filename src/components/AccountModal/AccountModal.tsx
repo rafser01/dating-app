@@ -201,7 +201,7 @@ const AccountModal = ({
         clearMessagesFromRedux()
         setCurrentUserRoute(null)
 
-        dispatch(setConversations([]))
+        dispatch(setConversationsAtStore([]))
         dispatch(setNumberOfLikesSentIncrementThunk(0))
         dispatch(updateLikes([]))
 

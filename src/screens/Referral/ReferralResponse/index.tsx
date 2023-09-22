@@ -16,7 +16,7 @@ import { ReStyleButtonContainer } from '../../../components/ButtonContainer/Butt
 type Props = {
   navigation: NativeStackNavigationProp<TReferNavigation>
 }
-export const ReferralResponse: React.FC<Props> = () => {
+export const ReferralResponse: React.FC<Props> = ({ navigation }) => {
   const route = useRoute()
   const { type }: { type: 'success' | 'fail' } = route.params
 
@@ -71,6 +71,7 @@ export const ReferralResponse: React.FC<Props> = () => {
       </Box>
 
       <ReStyleButtonContainer
+        onPress={() => navigation.goBack()}
         backgroundColor="primary"
         style={styles.continueButton}>
         <RestyleText fontSize={18} color="white">

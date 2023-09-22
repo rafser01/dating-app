@@ -239,7 +239,6 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     )
     const referrerUserName =
       regular_referral || ONE_MONTH_FREE_TRIAL_REFERRAL || null
-    alert(referrerUserName)
     if (regular_referral) setTypeOfReferralProgram('regular')
     if (ONE_MONTH_FREE_TRIAL_REFERRAL) setTypeOfReferralProgram('premium1')
     if (referrerUserName) {
