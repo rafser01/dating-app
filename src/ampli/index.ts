@@ -592,6 +592,11 @@ export interface DislikeProperties {
   profile_miles_away: number
 }
 
+export interface ErrorInOtpSentProperties {
+  error?: string
+  phone: any
+}
+
 export interface FillCampaignNameProperties {
   utm_campaign: string
 }
@@ -1035,6 +1040,14 @@ export class Dislike implements BaseEvent {
 
 export class EnableLocation implements BaseEvent {
   event_type = 'Enable Location'
+}
+
+export class ErrorInOtpSent implements BaseEvent {
+  event_type = 'Error In OTP Sent'
+
+  constructor(public event_properties: ErrorInOtpSentProperties) {
+    this.event_properties = event_properties
+  }
 }
 
 export class FillWelcome implements BaseEvent {
@@ -1920,6 +1933,23 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new EnableLocation(), options);
+  }
+
+  /**
+   * Error In OTP Sent
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Error%20In%20OTP%20Sent)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. error)
+   * @param options Amplitude event options.
+   */
+  errorInOtpSent(
+    properties: ErrorInOtpSentProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ErrorInOtpSent(properties), options);
   }
 
   /**
