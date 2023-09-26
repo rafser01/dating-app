@@ -16,6 +16,9 @@ export type TTaskItem = {
     | 'UPGRADE_PUP_UP'
     | 'TUTORIAL_POP_UP'
     | 'referral_premium1_expired'
+    | 'premium1'
+    | 'regular'
+    | 'premium1_failed'
   payload: {
     sequence?: number
   }

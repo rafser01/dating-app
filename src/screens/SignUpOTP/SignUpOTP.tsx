@@ -39,6 +39,7 @@ import {
 import { useDispatch } from 'react-redux'
 import {
   AppDispatch,
+  updateAwards,
   updateNumberOfSessionsOnCurrentWeek,
   updateReferAward,
 } from '../../store'
@@ -117,8 +118,12 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
               }
               if (typeOfReferralProgram == 'regular') {
                 dispatch(updateReferAward(response.referrer_msg))
+                dispatch(updateAwards('regular'))
               }
-            } else if (response.referrer_msg == 'Awarded') {
+            } else if (
+              response.referrer_msg == 'Awarded' &&
+              typeOfReferralProgram != 'premium1'
+            ) {
               // amplitude event
               ampli.referralAwardedAsReferee({
                 referral_link: referrer,
@@ -239,8 +244,12 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     )
     const referrerUserName =
       regular_referral || ONE_MONTH_FREE_TRIAL_REFERRAL || null
-    if (regular_referral) setTypeOfReferralProgram('regular')
-    if (ONE_MONTH_FREE_TRIAL_REFERRAL) setTypeOfReferralProgram('premium1')
+    if (regular_referral) {
+      setTypeOfReferralProgram('regular')
+    }
+    if (ONE_MONTH_FREE_TRIAL_REFERRAL) {
+      setTypeOfReferralProgram('premium1')
+    }
     if (referrerUserName) {
       setReferrer(referrerUserName)
       const requestData = {
@@ -249,6 +258,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         referrer: referrerUserName,
       }
       mutateConfirmOTP(requestData)
+      alert(referrerUserName)
     } else {
       mutateConfirmOTP({
         requestId: requestIdCode,

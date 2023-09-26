@@ -18,7 +18,7 @@ import CheckIcon from '../../assets/icons/checkmark_v2.png'
 import LandingLogo from '../../assets/icons/gather_logo_v2_deep_purple.png'
 
 import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
-import { getUserThunk } from '../../store/user/User.slice'
+import { getUserThunk, updateAwards } from '../../store/user/User.slice'
 import { AppDispatch, RootState } from '../../store'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
@@ -27,10 +27,8 @@ import { ampli } from '../../ampli'
 import { useSelector } from 'react-redux'
 import { storage } from '../../utils'
 import { REFERRAL_LINK, REFERRAL_LINK_PREMIUM_1 } from '../../constants'
-import { useNavigation } from '@react-navigation/native'
 
 const WelcomeScreen = () => {
-  const navigation = useNavigation()
   const { user } = useSelector((state: RootState) => state.auth)
   const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateValidateUserProfile } = useMutation(
@@ -46,15 +44,12 @@ const WelcomeScreen = () => {
         ampli.agreeGuidelines({
           is_profile_completed: response.profile_completed,
         })
-        if (response.referral_premium1) {
-          setTimeout(() => {
-            navigation.navigate('REFER', {
-              screen: 'REFERRAL_RESPONSE',
-              params: {
-                type: 'success',
-              },
-            })
-          }, 500)
+        if (
+          response.referral_premium1 &&
+          typeof response.referral_premium1 == 'string' &&
+          response.referral_premium1.toLocaleLowerCase().includes('applied')
+        ) {
+          dispatch(updateAwards('premium1'))
           const premium_referral_deeplink = await storage.getString(
             REFERRAL_LINK_PREMIUM_1
           )
@@ -70,19 +65,16 @@ const WelcomeScreen = () => {
             phone: user?.mobile_number,
             referrerPhone: referrer_phone || '', // add referrer phone // TODO:
           })
-        } else {
+        } else if (
+          response.referral_premium1 &&
+          typeof response.referral_premium1 == 'string' &&
+          response.referral_premium1.toLocaleLowerCase().includes('denied')
+        ) {
           const premium1_applied = await storage.getString(
             REFERRAL_LINK_PREMIUM_1
           )
           if (premium1_applied) {
-            setTimeout(() => {
-              navigation.navigate('REFER', {
-                screen: 'REFERRAL_RESPONSE',
-                params: {
-                  type: 'fail',
-                },
-              })
-            }, 500)
+            dispatch(updateAwards('premium1_failed'))
           }
         }
         await storage.remove(REFERRAL_LINK)

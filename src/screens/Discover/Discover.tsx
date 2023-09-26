@@ -135,6 +135,7 @@ import { mergeRecommendations } from '../../utils/helper'
 import { useIsFocused } from '@react-navigation/native'
 import { PermissionHandler } from '../../utils/permission-handler'
 import { setSubscriptionVisibility } from '../../store/common'
+import { Box } from '../../components/Box'
 let prevOffset = 0
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -182,6 +183,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     isAwardedAsReferee,
     isAwardedAsReferrer,
     check_screens,
+    awards,
   } = useSelector((state: RootState) => state.auth)
   const tasks = useRef([]) as MutableRefObject<TTasks>
   const isInitializationCompleted = useRef(false) as MutableRefObject<boolean>
@@ -442,6 +444,24 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           break
         case 'referral_premium1_expired':
           navigation.navigate('REFER', { screen: 'Expire30DayTrial' })
+          resolve(true)
+          break
+        case 'premium1':
+          navigation.navigate('REFER', {
+            screen: 'REFERRAL_RESPONSE',
+            params: {
+              type: 'success',
+            },
+          })
+          resolve(true)
+          break
+        case 'premium1_failed':
+          navigation.navigate('REFER', {
+            screen: 'REFERRAL_RESPONSE',
+            params: {
+              type: 'fail',
+            },
+          })
           resolve(true)
           break
       }
@@ -818,6 +838,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       setIsSubscriptionVisible(true)
     }
   }, [isSubscriptionVisibleFromEmail])
+  useEffect(() => {
+    if (!awards) {
+      return
+    }
+    if (awards) {
+      tasks.current.push({
+        type: awards,
+        status: 'pending',
+        payload: {
+          sequence: tasks.current.length,
+        },
+      })
+    }
+  }, [awards])
 
   const showActionSheet = async () => {
     if (!recommendedUser) {
@@ -1096,6 +1130,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     }
                   />
                 )}
+                {recommendedUser?.interested &&
+                  !recommendedUser.liked_image_id && <Box height={25}></Box>}
                 <DiscoverProfile
                   setScrollEnabled={setScrollEnabled}
                   mutateUpsertGrade={mutateUpsertGrade}
