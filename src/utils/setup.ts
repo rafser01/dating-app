@@ -5,7 +5,7 @@ import Config from 'react-native-config'
 
 import { initAxiosInterceptor } from '../fetchers/axios'
 import { setNotificationHandler } from '../utils/push-notifications'
-import { initSentry } from '../utils/sentry'
+import { captureException, initSentry } from '../utils/sentry'
 
 export const setup = async () => {
   initAxiosInterceptor()
@@ -37,7 +37,7 @@ export const setup = async () => {
     Settings.setAppID(Config.FACEBOOK_APP_ID)
     Settings.setAdvertiserTrackingEnabled(true)
   } catch (error) {
-    alert(error)
+    captureException(error as Error, '', '')
   }
 
   enableScreens()

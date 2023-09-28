@@ -10,6 +10,7 @@ import { getClosest } from '../../utils/distance'
 import { isNewWeek } from './authStore.helper'
 import { startOfWeek, getWeek } from 'date-fns'
 import { ampli } from '../../ampli'
+import { TAwards } from './User.type'
 
 const initialState = {
   user: {} as TUser | null,
@@ -33,6 +34,8 @@ const initialState = {
   weekStartDate: null as Date | null,
   numberOfProfilesExplored: [] as string[],
   seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile: 0 as number,
+  check_screens: [] as string[],
+  awards: null as TAwards,
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -186,6 +189,12 @@ const UserSlice = createSlice({
       state.seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile =
         state.numberOfProfilesExplored.length
     },
+    updateCheckScreens: (state, { payload }: PayloadAction<string[]>) => {
+      state.check_screens = payload
+    },
+    updateAwards: (state, { payload }: PayloadAction<TAwards>) => {
+      state.awards = payload
+    },
   },
   name: 'authSlice',
   extraReducers: (builder) => {
@@ -241,5 +250,7 @@ export const {
   updateNumberOfSessionsOnCurrentWeek,
   updateNumberOfProfilesExplored,
   updateReferralShareScreenSeen,
+  updateCheckScreens,
+  updateAwards,
 } = UserSlice.actions
 export default UserSlice.reducer

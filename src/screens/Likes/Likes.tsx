@@ -33,6 +33,7 @@ import { translate } from '../../i18n'
 import { getUserInterestedThunk } from '../../store/likes'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { useIAP, withIAPContext } from 'react-native-iap'
+import { ampli } from '../../ampli'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const dispatch = useDispatch<AppDispatch>()
@@ -194,9 +195,12 @@ const LikesScreen = ({ navigation }: LikesProps) => {
         <UpgradeModalContainer>
           <UpgradePrompt
             promptText={translate('likes.seeAndMatchByUpgrading')}
-            onPressUpgrade={() =>
+            onPressUpgrade={() => {
               setIsSubscriptionVisible(!isSubscriptionVisible)
-            }
+              ampli.openSubscriptionPopUp({
+                source: 'likes_you',
+              })
+            }}
           />
         </UpgradeModalContainer>
       ) : null}

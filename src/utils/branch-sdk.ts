@@ -1,4 +1,5 @@
 import branch from 'react-native-branch'
+
 import { REFERRAL_LINK } from '../constants'
 import { captureException } from './sentry'
 import { storage } from './storage'

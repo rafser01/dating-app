@@ -135,6 +135,7 @@ import { mergeRecommendations } from '../../utils/helper'
 import { useIsFocused } from '@react-navigation/native'
 import { PermissionHandler } from '../../utils/permission-handler'
 import { setSubscriptionVisibility } from '../../store/common'
+import { Box } from '../../components/Box'
 let prevOffset = 0
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -181,6 +182,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     shouldRefreshLikesPromptShow,
     isAwardedAsReferee,
     isAwardedAsReferrer,
+    check_screens,
+    awards,
   } = useSelector((state: RootState) => state.auth)
   const tasks = useRef([]) as MutableRefObject<TTasks>
   const isInitializationCompleted = useRef(false) as MutableRefObject<boolean>
@@ -250,6 +253,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }, 4000) //we can dynamically set timeout
     })
   }
+
+  useEffect(() => {
+    if (check_screens?.length) {
+      tasks.current.push({
+        type: 'referral_premium1_expired',
+        status: 'pending',
+        payload: {
+          sequence: tasks.current.length,
+        },
+      })
+    }
+  }, [check_screens])
 
   useEffect(() => {
     if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
@@ -427,6 +442,28 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         case 'RATING_PUP_UP':
           showRatePopup(task?.payload?.sequence || 0).then(() => resolve(true))
           break
+        case 'referral_premium1_expired':
+          navigation.navigate('REFER', { screen: 'Expire30DayTrial' })
+          resolve(true)
+          break
+        case 'premium1':
+          navigation.navigate('REFER', {
+            screen: 'REFERRAL_RESPONSE',
+            params: {
+              type: 'success',
+            },
+          })
+          resolve(true)
+          break
+        case 'premium1_failed':
+          navigation.navigate('REFER', {
+            screen: 'REFERRAL_RESPONSE',
+            params: {
+              type: 'fail',
+            },
+          })
+          resolve(true)
+          break
       }
     })
   }
@@ -528,20 +565,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         await queryClient.invalidateQueries({ queryKey: ['Counters'] })
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
-          if (
-            remainingLikesData &&
-            remainingLikesData?.regular == 2 &&
-            !response?.matched_user
-          ) {
-            setTimeout(() => {
-              navigation.navigate('REFER', { screen: 'ReferIntro' })
-            }, 4000)
-          } else {
-            if (response.matched_user) {
-              dispatch(getConversationsThunk())
-              setItsAMatchVisibility(true)
-              await queryClient.invalidateQueries({ queryKey: ['Matches'] })
-            }
+          if (response.matched_user) {
+            dispatch(getConversationsThunk())
+            setItsAMatchVisibility(true)
+            await queryClient.invalidateQueries({ queryKey: ['Matches'] })
           }
         }
       },
@@ -801,6 +828,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       setIsSubscriptionVisible(true)
     }
   }, [isSubscriptionVisibleFromEmail])
+  useEffect(() => {
+    if (!awards) {
+      return
+    }
+    if (awards) {
+      tasks.current.push({
+        type: awards,
+        status: 'pending',
+        payload: {
+          sequence: tasks.current.length,
+        },
+      })
+    }
+  }, [awards])
 
   const showActionSheet = async () => {
     if (!recommendedUser) {
@@ -945,9 +986,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           <UpgradeModalContainer style={styles.upgradeModal}>
             <UpgradePrompt
               promptText={translate('discover.noMoreLikesToday')}
-              onPressUpgrade={() =>
+              onPressUpgrade={() => {
                 setIsSubscriptionVisible(!isSubscriptionVisible)
-              }
+                ampli.openSubscriptionPopUp({
+                  source: 'discover',
+                  isOutOfLikes: isOutOfLikes,
+                })
+              }}
               buttonText="Upgrade"
             />
           </UpgradeModalContainer>
@@ -1079,6 +1124,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     }
                   />
                 )}
+                {recommendedUser?.interested &&
+                  !recommendedUser.liked_image_id && <Box height={25}></Box>}
                 <DiscoverProfile
                   setScrollEnabled={setScrollEnabled}
                   mutateUpsertGrade={mutateUpsertGrade}

@@ -634,7 +634,7 @@ const DiscoverProfile = forwardRef(
       }
       if (
         from == 'discover' &&
-        numberOfProfilesExplored.length > 0 &&
+        numberOfProfilesExplored?.length > 0 &&
         seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile !=
           numberOfProfilesExplored.length
       ) {

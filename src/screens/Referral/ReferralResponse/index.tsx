@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Image, StyleSheet } from 'react-native'
 
 import { Box } from '../../../components/Box'
@@ -12,14 +12,23 @@ import ReferralSuccess from '../../../assets/images/refer_success.png'
 import ReferralFail from '../../../assets/images/refer_failer.png'
 import { typography } from '../../../theme'
 import { ReStyleButtonContainer } from '../../../components/ButtonContainer/ButtonContainer'
+import { useSelector } from 'react-redux'
+import { AppDispatch, RootState, updateAwards } from '../../../store'
+import { useDispatch } from 'react-redux'
 
 type Props = {
   navigation: NativeStackNavigationProp<TReferNavigation>
 }
-export const ReferralResponse: React.FC<Props> = () => {
+export const ReferralResponse: React.FC<Props> = ({ navigation }) => {
   const route = useRoute()
   const { type }: { type: 'success' | 'fail' } = route.params
-
+  const { awards } = useSelector((state: RootState) => state.auth)
+  const dispatch = useDispatch<AppDispatch>()
+  useEffect(() => {
+    if (awards == 'premium1' || awards == 'premium1_failed') {
+      dispatch(updateAwards(null))
+    }
+  }, [awards])
   const getHeader = () => {
     return (
       <Box justifyContent="center" alignItems="center">
@@ -71,6 +80,7 @@ export const ReferralResponse: React.FC<Props> = () => {
       </Box>
 
       <ReStyleButtonContainer
+        onPress={() => navigation.goBack()}
         backgroundColor="primary"
         style={styles.continueButton}>
         <RestyleText fontSize={18} color="white">

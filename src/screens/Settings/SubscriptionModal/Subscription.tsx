@@ -136,7 +136,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
         $price: user.subscription.price,
         isSubscribedFromEmailLink: isSubscriptionVisibleFromEmail,
       })
-
       // FB event log
       AppEventsLogger.logPurchase(user.subscription.price, 'USD', {
         $productId: user.subscription.product_id,

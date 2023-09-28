@@ -34,10 +34,12 @@ import {
   CONSUMED,
   REFERRAL_LINK,
   REFERRAL_LINK_CONSUMED,
+  REFERRAL_LINK_PREMIUM_1,
 } from '../../constants'
 import { useDispatch } from 'react-redux'
 import {
   AppDispatch,
+  updateAwards,
   updateNumberOfSessionsOnCurrentWeek,
   updateReferAward,
 } from '../../store'
@@ -59,6 +61,9 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
   const ref = useBlurOnFulfill({ value: code, cellCount: CELL_COUNT })
   const [referrer, setReferrer] = useState<string | null>(null)
+  const [typeOfReferralProgram, setTypeOfReferralProgram] = useState<
+    'regular' | 'premium1' | null
+  >(null)
   const dispatch = useDispatch<AppDispatch>()
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     value: code,
@@ -89,7 +94,13 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         onSuccess: async (response: TRegisterUserOrLoginResponse) => {
           if (referrer) {
             await storage.setString(REFERRAL_LINK_CONSUMED, CONSUMED)
-            await storage.remove(REFERRAL_LINK)
+            if (typeOfReferralProgram == 'premium1') {
+              // await storage.remove(REFERRAL_LINK_PREMIUM_1)
+              // TODO: store into amplitude (referrer phone, code/link, referee phone etc)
+            } else if (typeOfReferralProgram == 'regular') {
+              // await storage.remove(REFERRAL_LINK)
+            }
+
             if (
               response?.referrer_msg == 'No referrer found' ||
               response?.referrer_msg == 'Not valid'
@@ -105,8 +116,14 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
                   referral_link: referrer,
                 })
               }
-              dispatch(updateReferAward(response.referrer_msg))
-            } else if (response.referrer_msg == 'Awarded') {
+              if (typeOfReferralProgram == 'regular') {
+                dispatch(updateReferAward(response.referrer_msg))
+                dispatch(updateAwards('regular'))
+              }
+            } else if (
+              response.referrer_msg == 'Awarded' &&
+              typeOfReferralProgram != 'premium1'
+            ) {
               // amplitude event
               ampli.referralAwardedAsReferee({
                 referral_link: referrer,
@@ -202,8 +219,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         onError: async (error) => {
           captureException(error)
           if (referrer) {
-            await storage.setString(REFERRAL_LINK_CONSUMED, CONSUMED)
-            await storage.remove(REFERRAL_LINK)
+            // await storage.setString(REFERRAL_LINK_CONSUMED, CONSUMED)
+            // await storage.remove(REFERRAL_LINK)
           }
           messageHandler.danger('Invalid OTP', false)
         },
@@ -220,9 +237,20 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     if (!code) {
       return
     }
-    const referrerUserName = await storage.getString(REFERRAL_LINK)
-    const referral_consumed = await storage.getString(REFERRAL_LINK_CONSUMED)
-    if (referrerUserName && !referral_consumed) {
+    const regular_referral = await storage.getString(REFERRAL_LINK)
+    // const referral_consumed = await storage.getString(REFERRAL_LINK_CONSUMED)
+    const ONE_MONTH_FREE_TRIAL_REFERRAL = await storage.getString(
+      REFERRAL_LINK_PREMIUM_1
+    )
+    const referrerUserName =
+      regular_referral || ONE_MONTH_FREE_TRIAL_REFERRAL || null
+    if (regular_referral) {
+      setTypeOfReferralProgram('regular')
+    }
+    if (ONE_MONTH_FREE_TRIAL_REFERRAL) {
+      setTypeOfReferralProgram('premium1')
+    }
+    if (referrerUserName) {
       setReferrer(referrerUserName)
       const requestData = {
         requestId: requestIdCode,

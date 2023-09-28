@@ -14,6 +14,7 @@ import {
   URL_USER_PUSH_NOTIFICATION_NEW_MESSAGE,
   URL_USERS_COUNTERS,
   URL_USER_EVENT,
+  CHECK_SCREENS_API_END_POINT,
 } from './urls'
 import {
   TUserProfileCompletedResponse,
@@ -27,6 +28,7 @@ import {
   TUserHistoryResponse,
   TUserHistoryRequest,
   RecommendedUser,
+  TUserCheckScreens,
 } from './users.types'
 
 import { ampli } from '../ampli'
@@ -126,4 +128,9 @@ export const createUserEvents = async (
 ): Promise<TUserHistoryResponse> => {
   const response = await axios.post(URL_USER_EVENT.path(), body)
   return response?.data?.data
+}
+
+export const checkScreens = async (): Promise<TUserCheckScreens> => {
+  const res = await axios.get(CHECK_SCREENS_API_END_POINT.path())
+  return res?.data?.data
 }

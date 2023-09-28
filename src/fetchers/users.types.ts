@@ -108,6 +108,9 @@ export type TUser = {
   dating_intentions?: typeof DATING_INTENTIONS[number]
   dating_intentions_visible?: boolean
   delete_reasons?: string[]
+  has_seen_referral_premium1_expired?: boolean
+  referral_link_10_super_likes?: string
+  referral_link_premium1?: string
 }
 export type PENDING_STEP =
   | 'SIGN_IN_SCREEN'
@@ -171,6 +174,7 @@ export type TUserProfileResponse = TUser & {
 
 export type TUserProfileCompletedResponse = {
   profile_completed: boolean
+  referral_premium1?: string | null
 }
 
 export type TUserPreference = {
@@ -205,6 +209,7 @@ export type TUserHistoryRequest = {
   event: T_EVENT_NAME
   platform: 'ios' | 'android'
   country?: string
+  channel?: string
 }
 export type TUserHistoryResponse = {
   id: string
@@ -215,3 +220,6 @@ export type T_EVENT_NAME =
   | 'profile_shown'
   | 'account_deleted'
   | 'profile_completed'
+  | 'referral_link_shared'
+
+export type TUserCheckScreens = string[]

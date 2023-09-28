@@ -501,6 +501,10 @@ export interface AgreeGuidelinesProperties {
   is_profile_completed?: any
 }
 
+export interface AwardDeniedProperties {
+  referral_link?: any
+}
+
 export interface ChangeModeProperties {
   location?: any
   mode?: any
@@ -590,6 +594,15 @@ export interface DislikeProperties {
    * | Type | number |
    */
   profile_miles_away: number
+}
+
+export interface ErrorInOtpSentProperties {
+  error?: string
+  phone: any
+}
+
+export interface Expired30DaysPopUpSeenProperties {
+  phone: any
 }
 
 export interface FillCampaignNameProperties {
@@ -710,6 +723,16 @@ export interface MatchProperties {
   sourceUserId: any
 }
 
+export interface OpenSubscriptionPopUpProperties {
+  isOutOfLikes?: boolean
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Enum Values | discover, likes_you |
+   */
+  source: 'discover' | 'likes_you'
+}
+
 export interface PickGenderProperties {
   gender?: any
 }
@@ -780,6 +803,7 @@ export interface ShareReferralProperties {
    */
   campaign: 'campaign' | 'chicago_dc'
   channel?: string
+  error?: string
   referrerPhone?: string
   /**
    * | Rule | Value |
@@ -787,6 +811,10 @@ export interface ShareReferralProperties {
    * | Enum Values | one_month_trial, one_month_trial_expire |
    */
   type: 'one_month_trial' | 'one_month_trial_expire'
+}
+
+export interface SubscribedFromEmailPopUpProperties {
+  phone: any
 }
 
 export interface SubscriptionProperties {
@@ -890,6 +918,14 @@ export class AgreeGuidelines implements BaseEvent {
   event_type = 'Agree Guidelines'
 
   constructor(public event_properties?: AgreeGuidelinesProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class AwardDenied implements BaseEvent {
+  event_type = 'Award Denied'
+
+  constructor(public event_properties?: AwardDeniedProperties) {
     this.event_properties = event_properties
   }
 }
@@ -1034,6 +1070,22 @@ export class Dislike implements BaseEvent {
 
 export class EnableLocation implements BaseEvent {
   event_type = 'Enable Location'
+}
+
+export class ErrorInOtpSent implements BaseEvent {
+  event_type = 'Error In OTP Sent'
+
+  constructor(public event_properties: ErrorInOtpSentProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class Expired30DaysPopUpSeen implements BaseEvent {
+  event_type = 'Expired 30 Days PopUp Seen'
+
+  constructor(public event_properties: Expired30DaysPopUpSeenProperties) {
+    this.event_properties = event_properties
+  }
 }
 
 export class FillWelcome implements BaseEvent {
@@ -1208,6 +1260,14 @@ export class Match implements BaseEvent {
   }
 }
 
+export class OpenSubscriptionPopUp implements BaseEvent {
+  event_type = 'Open Subscription PopUp'
+
+  constructor(public event_properties: OpenSubscriptionPopUpProperties) {
+    this.event_properties = event_properties
+  }
+}
+
 export class PickGender implements BaseEvent {
   event_type = 'Pick Gender'
 
@@ -1298,6 +1358,14 @@ export class ShareReferral implements BaseEvent {
   event_type = 'Share Referral'
 
   constructor(public event_properties: ShareReferralProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class SubscribedFromEmailPopUp implements BaseEvent {
+  event_type = 'Subscribed From Email PopUp'
+
+  constructor(public event_properties: SubscribedFromEmailPopUpProperties) {
     this.event_properties = event_properties
   }
 }
@@ -1539,6 +1607,23 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new AgreeGuidelines(properties), options);
+  }
+
+  /**
+   * Award Denied
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Award%20Denied)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. referral_link)
+   * @param options Amplitude event options.
+   */
+  awardDenied(
+    properties?: AwardDeniedProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new AwardDenied(properties), options);
   }
 
   /**
@@ -1919,6 +2004,40 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new EnableLocation(), options);
+  }
+
+  /**
+   * Error In OTP Sent
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Error%20In%20OTP%20Sent)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. error)
+   * @param options Amplitude event options.
+   */
+  errorInOtpSent(
+    properties: ErrorInOtpSentProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new ErrorInOtpSent(properties), options);
+  }
+
+  /**
+   * Expired 30 Days PopUp Seen
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Expired%2030%20Days%20PopUp%20Seen)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. phone)
+   * @param options Amplitude event options.
+   */
+  expired30DaysPopUpSeen(
+    properties: Expired30DaysPopUpSeenProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new Expired30DaysPopUpSeen(properties), options);
   }
 
   /**
@@ -2333,6 +2452,23 @@ export class Ampli {
   }
 
   /**
+   * Open Subscription PopUp
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Open%20Subscription%20PopUp)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. isOutOfLikes)
+   * @param options Amplitude event options.
+   */
+  openSubscriptionPopUp(
+    properties: OpenSubscriptionPopUpProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new OpenSubscriptionPopUp(properties), options);
+  }
+
+  /**
    * Pick Gender
    *
    * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Pick%20Gender)
@@ -2532,6 +2668,23 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new ShareReferral(properties), options);
+  }
+
+  /**
+   * Subscribed From Email PopUp
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/Subscribed%20From%20Email%20PopUp)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. phone)
+   * @param options Amplitude event options.
+   */
+  subscribedFromEmailPopUp(
+    properties: SubscribedFromEmailPopUpProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new SubscribedFromEmailPopUp(properties), options);
   }
 
   /**
