@@ -565,20 +565,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         await queryClient.invalidateQueries({ queryKey: ['Counters'] })
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
-          if (
-            remainingLikesData &&
-            remainingLikesData?.regular == 2 &&
-            !response?.matched_user
-          ) {
-            setTimeout(() => {
-              navigation.navigate('REFER', { screen: 'ReferIntro' })
-            }, 4000)
-          } else {
-            if (response.matched_user) {
-              dispatch(getConversationsThunk())
-              setItsAMatchVisibility(true)
-              await queryClient.invalidateQueries({ queryKey: ['Matches'] })
-            }
+          if (response.matched_user) {
+            dispatch(getConversationsThunk())
+            setItsAMatchVisibility(true)
+            await queryClient.invalidateQueries({ queryKey: ['Matches'] })
           }
         }
       },

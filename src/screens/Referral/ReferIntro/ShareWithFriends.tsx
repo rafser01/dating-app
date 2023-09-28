@@ -32,7 +32,7 @@ type Props = {
 export const ShareWithFriends: React.FC<Props> = ({ navigation }) => {
   const { user } = useSelector((state: RootState) => state.auth)
   const dispatch = useDispatch<AppDispatch>()
-  const { mutate: mutateUserProfileShown } = useMutation(
+  const { mutate: mutateUserEvents } = useMutation(
     (body: TUserHistoryRequest) => createUserEvents(body),
     {
       onError: (e) => {
@@ -54,7 +54,7 @@ export const ShareWithFriends: React.FC<Props> = ({ navigation }) => {
     })
       .then((res) => {
         // call user events
-        mutateUserProfileShown({
+        mutateUserEvents({
           event: 'referral_link_shared',
           channel: res.message,
           platform: Platform.OS == 'android' ? 'android' : 'ios',
