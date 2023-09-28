@@ -986,9 +986,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           <UpgradeModalContainer style={styles.upgradeModal}>
             <UpgradePrompt
               promptText={translate('discover.noMoreLikesToday')}
-              onPressUpgrade={() =>
+              onPressUpgrade={() => {
                 setIsSubscriptionVisible(!isSubscriptionVisible)
-              }
+                ampli.openSubscriptionPopUp({
+                  source: 'discover',
+                  isOutOfLikes: isOutOfLikes,
+                })
+              }}
               buttonText="Upgrade"
             />
           </UpgradeModalContainer>

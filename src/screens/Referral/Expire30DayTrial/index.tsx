@@ -13,14 +13,17 @@ import { useMutation } from 'react-query'
 import { TUserUpdateRequest } from '../../../fetchers/users.types'
 import { updateUserProfile } from '../../../fetchers/users'
 import { useDispatch } from 'react-redux'
-import { AppDispatch, getUserThunk } from '../../../store'
+import { AppDispatch, RootState, getUserThunk } from '../../../store'
 import { setSubscriptionVisibility } from '../../../store/common'
+import { ampli } from '../../../ampli'
+import { useSelector } from 'react-redux'
 
 type Props = {
   navigation: NativeStackNavigationProp<TReferNavigation>
 }
 export const Expire30DayTrial: React.FC<Props> = ({ navigation }) => {
   const dispatch = useDispatch<AppDispatch>()
+  const { user } = useSelector((state: RootState) => state.auth)
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
@@ -32,6 +35,9 @@ export const Expire30DayTrial: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     mutateUpdateUserProfile({
       has_seen_referral_premium1_expired: true,
+    })
+    ampli.expired30DaysPopUpSeen({
+      phone: user?.mobile_number,
     })
   }, [])
   return (

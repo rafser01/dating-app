@@ -258,7 +258,6 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         referrer: referrerUserName,
       }
       mutateConfirmOTP(requestData)
-      alert(referrerUserName)
     } else {
       mutateConfirmOTP({
         requestId: requestIdCode,

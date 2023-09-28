@@ -76,6 +76,12 @@ const WelcomeScreen = () => {
           if (premium1_applied) {
             dispatch(updateAwards('premium1_failed'))
           }
+          const premium_referral_link = await storage.getString(
+            REFERRAL_LINK_PREMIUM_1
+          )
+          ampli.awardDenied({
+            referral_link: premium_referral_link,
+          })
         }
         await storage.remove(REFERRAL_LINK)
         await storage.remove(REFERRAL_LINK_PREMIUM_1)
