@@ -39,9 +39,7 @@ export const Photo: React.FC<Props> = ({
           style={[
             styles.photoComment,
             {
-              backgroundColor: isSuperLike
-                ? palette.lightYellow
-                : palette.yellow1,
+              backgroundColor: palette.yellow1
             },
             {
               maxHeight: maxHeight,
