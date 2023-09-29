@@ -1,4 +1,10 @@
-import React, { useState, useEffect, useRef, MutableRefObject } from 'react'
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  MutableRefObject,
+  useMemo,
+} from 'react'
 import {
   Animated,
   NativeScrollEvent,
@@ -255,7 +261,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   useEffect(() => {
-    if (check_screens?.length) {
+    if (
+      check_screens?.length &&
+      check_screens.includes('referral_premium1_expired')
+    ) {
       tasks.current.push({
         type: 'referral_premium1_expired',
         status: 'pending',
@@ -444,7 +453,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           break
         case 'referral_premium1_expired':
           navigation.navigate('REFER', { screen: 'Expire30DayTrial' })
-          resolve(true)
+          setTimeout(() => {
+            resolve(true)
+          }, 3000)
           break
         case 'premium1':
           navigation.navigate('REFER', {
@@ -453,7 +464,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               type: 'success',
             },
           })
-          resolve(true)
+          setTimeout(() => {
+            resolve(true)
+          }, 3000)
           break
         case 'premium1_failed':
           navigation.navigate('REFER', {
@@ -462,7 +475,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               type: 'fail',
             },
           })
-          resolve(true)
+          setTimeout(() => {
+            resolve(true)
+          }, 3000)
           break
       }
     })
@@ -828,7 +843,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       setIsSubscriptionVisible(true)
     }
   }, [isSubscriptionVisibleFromEmail])
-  useEffect(() => {
+  useMemo(() => {
     if (!awards) {
       return
     }
