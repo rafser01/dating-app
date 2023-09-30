@@ -94,12 +94,6 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         onSuccess: async (response: TRegisterUserOrLoginResponse) => {
           if (referrer) {
             await storage.setString(REFERRAL_LINK_CONSUMED, CONSUMED)
-            if (typeOfReferralProgram == 'premium1') {
-              // await storage.remove(REFERRAL_LINK_PREMIUM_1)
-              // TODO: store into amplitude (referrer phone, code/link, referee phone etc)
-            } else if (typeOfReferralProgram == 'regular') {
-              // await storage.remove(REFERRAL_LINK)
-            }
 
             if (
               response?.referrer_msg == 'No referrer found' ||
@@ -120,16 +114,6 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
                 dispatch(updateReferAward(response.referrer_msg))
                 dispatch(updateAwards('regular'))
               }
-            } else if (
-              response.referrer_msg == 'Awarded' &&
-              typeOfReferralProgram != 'premium1'
-            ) {
-              // amplitude event
-              ampli.referralAwardedAsReferee({
-                referral_link: referrer,
-                referee_mobile_number: response?.mobile_number,
-              })
-              dispatch(updateReferAward('referee'))
             }
           }
 

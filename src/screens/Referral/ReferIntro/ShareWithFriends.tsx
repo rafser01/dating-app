@@ -43,12 +43,7 @@ export const ShareWithFriends: React.FC<Props> = ({ navigation }) => {
   const share = async () => {
     Share.open({
       subject: translate('refer.getOneFreeMonthOfGather'),
-      message:
-        Platform.OS == 'android'
-          ? `${translate('refer.wantToDate')} \n ${
-              user?.referral_link_premium1
-            }`
-          : translate('refer.wantToDate'),
+      message: translate('refer.wantToDate'),
       title: translate('refer.wantToDate'),
       url: user?.referral_link_premium1 || '',
     })

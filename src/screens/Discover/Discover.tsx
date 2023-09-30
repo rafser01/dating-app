@@ -844,15 +844,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [isSubscriptionVisibleFromEmail])
   useMemo(() => {
-    if (!awards) {
-      return
-    }
-    if (awards) {
-      tasks.current.push({
-        type: awards,
-        status: 'pending',
-        payload: {
-          sequence: tasks.current.length,
+    if (awards == 'premium1') {
+      navigation.navigate('REFER', {
+        screen: 'REFERRAL_RESPONSE',
+        params: {
+          type: 'success',
+        },
+      })
+    } else if (awards == 'premium1_failed') {
+      navigation.navigate('REFER', {
+        screen: 'REFERRAL_RESPONSE',
+        params: {
+          type: 'fail',
         },
       })
     }
