@@ -358,13 +358,16 @@ export const PrimaryNavigator = () => {
       .catch((e) => {
         captureException(e as Error, '', '')
       })
-    getFeatureFlags().then((response) => {
-      dispatch(
-        updateFeatureFlags({
-          feature_dc_chicago_campaign: response.feature_dc_chicago_campaign,
-        })
-      )
-    })
+    getFeatureFlags()
+      .then((response) => {
+        dispatch(
+          updateFeatureFlags({
+            feature_dc_chicago_campaign:
+              response?.feature_dc_chicago_campaign || false,
+          })
+        )
+      })
+      .catch((e) => captureException(e as Error, '', ''))
   }, [])
 
   const setUserDataInCrashReport = async () => {
