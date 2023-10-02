@@ -116,3 +116,5 @@ export const URL_FEEDBACK_POST = url('/feedbacks')
 
 export const URL_USER_EVENT = url('/user_events')
 export const CHECK_SCREENS_API_END_POINT = url('/users/screens')
+
+export const URL_FEATURE_FLAGS = url('/feature-flags')

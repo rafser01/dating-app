@@ -59,7 +59,10 @@ import { useSelector } from 'react-redux'
 import { registerForPushNotificationsAsync } from '../utils'
 import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useSendbirdContext } from '../contexts/senbird'
-import { getSubsCriptionProductThunk } from '../store/common'
+import {
+  getSubsCriptionProductThunk,
+  updateFeatureFlags,
+} from '../store/common'
 import {
   registerFCMToken,
   requestUserPermissionForFCMNotification,
@@ -69,6 +72,7 @@ import { sortMessageBy } from '../utils/format-messages'
 import { captureException } from '../utils/sentry'
 import { normalizePhone } from '../utils/normalize-phone'
 import { ampli } from '../ampli'
+import { getFeatureFlags } from '../fetchers/helper-api'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -354,6 +358,13 @@ export const PrimaryNavigator = () => {
       .catch((e) => {
         captureException(e as Error, '', '')
       })
+    getFeatureFlags().then((response) => {
+      dispatch(
+        updateFeatureFlags({
+          feature_dc_chicago_campaign: response.feature_dc_chicago_campaign,
+        })
+      )
+    })
   }, [])
 
   const setUserDataInCrashReport = async () => {

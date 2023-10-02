@@ -114,6 +114,9 @@ const DiscoverProfile = forwardRef(
       numberOfProfilesExplored,
       seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile,
     } = useSelector((state: RootState) => state.auth)
+    const { feature_dc_chicago_campaign } = useSelector(
+      (state: RootState) => state.commonStore
+    )
     const navigation = useNavigation()
 
     const [isMatch, setMatch] = useState<boolean>(false)
@@ -642,7 +645,7 @@ const DiscoverProfile = forwardRef(
           numberOfProfilesExplored.length %
             SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF ==
           0
-        if (is10thProfile) {
+        if (is10thProfile && feature_dc_chicago_campaign) {
           navigation.navigate('REFER', { screen: 'REFERRAL_SHARE_TO_FRIENDS' })
         }
       }
