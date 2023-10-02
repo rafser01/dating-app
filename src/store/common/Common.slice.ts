@@ -3,6 +3,7 @@ import { Platform } from 'react-native'
 import { getSubscriptionPackages } from '../../screens/Settings/SubscriptionModal/Subscription.api'
 import { SubscriptionProduct } from '../../screens/Settings/SubscriptionModal/Subscription.props'
 import { captureException } from '../../utils/sentry'
+import { TFeatureFlagsResponse } from '../../fetchers/types/THelperApi'
 
 const initialState = {
   subscriptionProducts: [] as SubscriptionProduct[],
@@ -15,6 +16,7 @@ const initialState = {
   },
   log: {},
   isSubscriptionVisibleFromEmail: false as boolean,
+  feature_dc_chicago_campaign: false as boolean,
 }
 export const getSubsCriptionProductThunk = createAsyncThunk(
   'common/getSubscriptionPackages',
@@ -49,6 +51,12 @@ const CommonSlice = createSlice({
     setSubscriptionVisibility: (state, { payload }: PayloadAction<boolean>) => {
       state.isSubscriptionVisibleFromEmail = payload
     },
+    updateFeatureFlags: (
+      state,
+      { payload }: PayloadAction<TFeatureFlagsResponse>
+    ) => {
+      state.feature_dc_chicago_campaign = payload.feature_dc_chicago_campaign
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(getSubsCriptionProductThunk.pending, (state) => {
@@ -70,6 +78,10 @@ const CommonSlice = createSlice({
       )
   },
 })
-export const { updateImageLoader, addLog, setSubscriptionVisibility } =
-  CommonSlice.actions
+export const {
+  updateImageLoader,
+  addLog,
+  setSubscriptionVisibility,
+  updateFeatureFlags,
+} = CommonSlice.actions
 export default CommonSlice.reducer
