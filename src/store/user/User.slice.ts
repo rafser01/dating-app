@@ -36,6 +36,7 @@ const initialState = {
   seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile: 0 as number,
   check_screens: [] as string[],
   awards: null as TAwards,
+  isSubscriptionAwarded: true as boolean,
 }
 
 export const getUserThunk = createAsyncThunk(

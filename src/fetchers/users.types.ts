@@ -161,6 +161,7 @@ export interface UserSubscription {
   duration: number
   platform: 'ios' | 'android'
   price: number
+  from_award: boolean
 }
 export type TUserUpdateRequest = Omit<
   TUser,

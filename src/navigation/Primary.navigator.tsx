@@ -67,7 +67,6 @@ import {
 import { testAutomationIds } from '../constants'
 import { sortMessageBy } from '../utils/format-messages'
 import { captureException } from '../utils/sentry'
-import { useNavigation } from '@react-navigation/native'
 import { normalizePhone } from '../utils/normalize-phone'
 import { ampli } from '../ampli'
 
@@ -121,7 +120,6 @@ export const PrimaryNavigator = () => {
   const { updateBadge } = useNotificationBadge()
   const queryClient = useQueryClient()
   const { initSendBird } = useSendbirdContext()
-  const navigation = useNavigation()
   const { data: countersData } = useQuery<TCounters, Error>({
     queryKey: ['Counters'],
     queryFn: () => getCounters(),
@@ -212,7 +210,8 @@ export const PrimaryNavigator = () => {
   }, [])
   useEffect(() => {
     if (isAwardFailed) {
-      navigation.navigate('REFER', { screen: 'NotQualifyForRefer' })
+      // TODO: commended regular referral award
+      // navigation.navigate('REFER', { screen: 'NotQualifyForRefer' })
       dispatch(updateReferAward('reset'))
     }
   }, [isAwardFailed])
