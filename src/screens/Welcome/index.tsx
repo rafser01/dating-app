@@ -18,14 +18,18 @@ import CheckIcon from '../../assets/icons/checkmark_v2.png'
 import LandingLogo from '../../assets/icons/gather_logo_v2_deep_purple.png'
 
 import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
-import { getUserThunk } from '../../store/user/User.slice'
-import { AppDispatch } from '../../store'
+import { getUserThunk, updateAwards } from '../../store/user/User.slice'
+import { AppDispatch, RootState } from '../../store'
 import { Color } from '../../theme/color'
 import { theme } from '../../theme'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { useSelector } from 'react-redux'
+import { storage } from '../../utils'
+import { REFERRAL_LINK, REFERRAL_LINK_PREMIUM_1 } from '../../constants'
 
 const WelcomeScreen = () => {
+  const { user } = useSelector((state: RootState) => state.auth)
   const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateValidateUserProfile } = useMutation(
     () => validateUserProfile(),
@@ -40,6 +44,47 @@ const WelcomeScreen = () => {
         ampli.agreeGuidelines({
           is_profile_completed: response.profile_completed,
         })
+        if (
+          response.referral_premium1 &&
+          typeof response.referral_premium1 == 'string' &&
+          response.referral_premium1.toLocaleLowerCase().includes('applied')
+        ) {
+          dispatch(updateAwards('premium1'))
+          const premium_referral_deeplink = await storage.getString(
+            REFERRAL_LINK_PREMIUM_1
+          )
+          let referrer_phone = ''
+          if (
+            premium_referral_deeplink &&
+            premium_referral_deeplink.includes('from')
+          ) {
+            referrer_phone = premium_referral_deeplink.split('from=')[1]
+          }
+          ampli.installedViaAReferralLink({
+            type: 'one_month_trial',
+            phone: user?.mobile_number,
+            referrerPhone: referrer_phone || '', // add referrer phone // TODO:
+          })
+        } else if (
+          response.referral_premium1 &&
+          typeof response.referral_premium1 == 'string' &&
+          response.referral_premium1.toLocaleLowerCase().includes('denied')
+        ) {
+          const premium1_applied = await storage.getString(
+            REFERRAL_LINK_PREMIUM_1
+          )
+          if (premium1_applied) {
+            dispatch(updateAwards('premium1_failed'))
+          }
+          const premium_referral_link = await storage.getString(
+            REFERRAL_LINK_PREMIUM_1
+          )
+          ampli.awardDenied({
+            referral_link: premium_referral_link,
+          })
+        }
+        await storage.remove(REFERRAL_LINK)
+        await storage.remove(REFERRAL_LINK_PREMIUM_1)
       },
     }
   )
