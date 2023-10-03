@@ -45,4 +45,5 @@ export const palette = {
   superLikeButtonColor: '#BDA6C1',
   mostPopularColor: '#FFBC00',
   disabled_deep: '#898989',
+  deepGray: '#767676',
 }

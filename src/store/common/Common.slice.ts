@@ -1,8 +1,9 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+import { PayloadAction, createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { Platform } from 'react-native'
 import { getSubscriptionPackages } from '../../screens/Settings/SubscriptionModal/Subscription.api'
 import { SubscriptionProduct } from '../../screens/Settings/SubscriptionModal/Subscription.props'
 import { captureException } from '../../utils/sentry'
+import { TFeatureFlagsResponse } from '../../fetchers/types/THelperApi'
 
 const initialState = {
   subscriptionProducts: [] as SubscriptionProduct[],
@@ -13,6 +14,9 @@ const initialState = {
     '1': boolean
     '2': boolean
   },
+  log: {},
+  isSubscriptionVisibleFromEmail: false as boolean,
+  feature_dc_chicago_campaign: false as boolean,
 }
 export const getSubsCriptionProductThunk = createAsyncThunk(
   'common/getSubscriptionPackages',
@@ -37,6 +41,21 @@ const CommonSlice = createSlice({
       ) {
         state.isImageLoading = false
       }
+    }, // Log on development mode.
+    addLog: (
+      state,
+      { payload }: PayloadAction<{ key: string; value: unknown }>
+    ) => {
+      state.log[payload.key] = payload.value
+    },
+    setSubscriptionVisibility: (state, { payload }: PayloadAction<boolean>) => {
+      state.isSubscriptionVisibleFromEmail = payload
+    },
+    updateFeatureFlags: (
+      state,
+      { payload }: PayloadAction<TFeatureFlagsResponse>
+    ) => {
+      state.feature_dc_chicago_campaign = payload.feature_dc_chicago_campaign
     },
   },
   extraReducers: (builder) => {
@@ -59,5 +78,10 @@ const CommonSlice = createSlice({
       )
   },
 })
-export const { updateImageLoader } = CommonSlice.actions
+export const {
+  updateImageLoader,
+  addLog,
+  setSubscriptionVisibility,
+  updateFeatureFlags,
+} = CommonSlice.actions
 export default CommonSlice.reducer

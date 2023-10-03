@@ -1,4 +1,10 @@
-import React, { useState, useEffect, useRef, MutableRefObject } from 'react'
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  MutableRefObject,
+  useMemo,
+} from 'react'
 import {
   Animated,
   NativeScrollEvent,
@@ -134,6 +140,7 @@ import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
 import { mergeRecommendations } from '../../utils/helper'
 import { useIsFocused } from '@react-navigation/native'
 import { PermissionHandler } from '../../utils/permission-handler'
+import { setSubscriptionVisibility } from '../../store/common'
 import { Box } from '../../components/Box'
 let prevOffset = 0
 
@@ -181,12 +188,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     shouldRefreshLikesPromptShow,
     isAwardedAsReferee,
     isAwardedAsReferrer,
+    check_screens,
+    awards,
   } = useSelector((state: RootState) => state.auth)
   const tasks = useRef([]) as MutableRefObject<TTasks>
   const isInitializationCompleted = useRef(false) as MutableRefObject<boolean>
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
-  const { isImageLoading } = useSelector(
+  const { isImageLoading, isSubscriptionVisibleFromEmail } = useSelector(
     (state: RootState) => state.commonStore
   )
   const { temp_recommendations, temp_currentRecommendationIndex } = useSelector(
@@ -227,7 +236,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }, 1000)
     }
   }, [isFocused])
-
   const showRatePopup = (sequence: number) => {
     if (sequence == 0) {
       setRatingVisibleType('initial')
@@ -251,6 +259,21 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }, 4000) //we can dynamically set timeout
     })
   }
+
+  useEffect(() => {
+    if (
+      check_screens?.length &&
+      check_screens.includes('referral_premium1_expired')
+    ) {
+      tasks.current.push({
+        type: 'referral_premium1_expired',
+        status: 'pending',
+        payload: {
+          sequence: tasks.current.length,
+        },
+      })
+    }
+  }, [check_screens])
 
   useEffect(() => {
     if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
@@ -428,6 +451,34 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         case 'RATING_PUP_UP':
           showRatePopup(task?.payload?.sequence || 0).then(() => resolve(true))
           break
+        case 'referral_premium1_expired':
+          navigation.navigate('REFER', { screen: 'Expire30DayTrial' })
+          setTimeout(() => {
+            resolve(true)
+          }, 3000)
+          break
+        case 'premium1':
+          navigation.navigate('REFER', {
+            screen: 'REFERRAL_RESPONSE',
+            params: {
+              type: 'success',
+            },
+          })
+          setTimeout(() => {
+            resolve(true)
+          }, 3000)
+          break
+        case 'premium1_failed':
+          navigation.navigate('REFER', {
+            screen: 'REFERRAL_RESPONSE',
+            params: {
+              type: 'fail',
+            },
+          })
+          setTimeout(() => {
+            resolve(true)
+          }, 3000)
+          break
       }
     })
   }
@@ -529,21 +580,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         await queryClient.invalidateQueries({ queryKey: ['Counters'] })
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
-          // if (
-          //   remainingLikesData &&
-          //   remainingLikesData?.regular == 2 &&
-          //   !response?.matched_user
-          // ) {
-          //   setTimeout(() => {
-          //     navigation.navigate('REFER', { screen: 'ReferIntro' })
-          //   }, 4000)
-          // } else {
           if (response.matched_user) {
             dispatch(getConversationsThunk())
             setItsAMatchVisibility(true)
             await queryClient.invalidateQueries({ queryKey: ['Matches'] })
           }
-          // }
         }
       },
       // eslint-disable-next-line
@@ -784,6 +825,42 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [isOutOfLikes])
 
+  useEffect(() => {
+    if (isSubscriptionVisibleFromEmail && user?.subscription) {
+      Alert.alert(
+        'Subscription',
+        'You are already enrolled as a premium user.',
+        [
+          {
+            text: 'OK',
+            onPress: () => dispatch(setSubscriptionVisibility(false)),
+          },
+        ]
+      )
+      return
+    }
+    if (isSubscriptionVisibleFromEmail && !user?.subscription) {
+      setIsSubscriptionVisible(true)
+    }
+  }, [isSubscriptionVisibleFromEmail])
+  useMemo(() => {
+    if (awards == 'premium1') {
+      navigation.navigate('REFER', {
+        screen: 'REFERRAL_RESPONSE',
+        params: {
+          type: 'success',
+        },
+      })
+    } else if (awards == 'premium1_failed') {
+      navigation.navigate('REFER', {
+        screen: 'REFERRAL_RESPONSE',
+        params: {
+          type: 'fail',
+        },
+      })
+    }
+  }, [awards])
+
   const showActionSheet = async () => {
     if (!recommendedUser) {
       return
@@ -927,9 +1004,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           <UpgradeModalContainer style={styles.upgradeModal}>
             <UpgradePrompt
               promptText={translate('discover.noMoreLikesToday')}
-              onPressUpgrade={() =>
+              onPressUpgrade={() => {
                 setIsSubscriptionVisible(!isSubscriptionVisible)
-              }
+                ampli.openSubscriptionPopUp({
+                  source: 'discover',
+                  isOutOfLikes: isOutOfLikes,
+                })
+              }}
               buttonText="Upgrade"
             />
           </UpgradeModalContainer>
@@ -1238,7 +1319,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       />
       {isSubscriptionVisible && (
         <Subscription
-          close={() => setIsSubscriptionVisible(false)}
+          close={() => {
+            setIsSubscriptionVisible(false)
+            dispatch(setSubscriptionVisibility(false))
+          }}
           isSubscriptionVisible={isSubscriptionVisible}
         />
       )}

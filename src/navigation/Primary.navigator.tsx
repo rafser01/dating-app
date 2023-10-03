@@ -32,6 +32,7 @@ import store, {
   getUserPreferenceThunk,
   getUserThunk,
   RootState,
+  updateCheckScreens,
   updateReferAward,
 } from '../store'
 
@@ -42,6 +43,7 @@ import {
   TUserUpsertPushTokenRequest,
 } from '../fetchers/users.types'
 import {
+  checkScreens,
   createUserEvents,
   getCounters,
   updateUserProfile,
@@ -57,7 +59,10 @@ import { useSelector } from 'react-redux'
 import { registerForPushNotificationsAsync } from '../utils'
 import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useSendbirdContext } from '../contexts/senbird'
-import { getSubsCriptionProductThunk } from '../store/common'
+import {
+  getSubsCriptionProductThunk,
+  updateFeatureFlags,
+} from '../store/common'
 import {
   registerFCMToken,
   requestUserPermissionForFCMNotification,
@@ -65,9 +70,9 @@ import {
 import { testAutomationIds } from '../constants'
 import { sortMessageBy } from '../utils/format-messages'
 import { captureException } from '../utils/sentry'
-import { useNavigation } from '@react-navigation/native'
 import { normalizePhone } from '../utils/normalize-phone'
 import { ampli } from '../ampli'
+import { getFeatureFlags } from '../fetchers/helper-api'
 
 const Image = styled.Image<{ focused: boolean; size?: number }>`
   width: 24px;
@@ -119,7 +124,6 @@ export const PrimaryNavigator = () => {
   const { updateBadge } = useNotificationBadge()
   const queryClient = useQueryClient()
   const { initSendBird } = useSendbirdContext()
-  const navigation = useNavigation()
   const { data: countersData } = useQuery<TCounters, Error>({
     queryKey: ['Counters'],
     queryFn: () => getCounters(),
@@ -210,7 +214,8 @@ export const PrimaryNavigator = () => {
   }, [])
   useEffect(() => {
     if (isAwardFailed) {
-      navigation.navigate('REFER', { screen: 'NotQualifyForRefer' })
+      // TODO: commended regular referral award
+      // navigation.navigate('REFER', { screen: 'NotQualifyForRefer' })
       dispatch(updateReferAward('reset'))
     }
   }, [isAwardFailed])
@@ -343,6 +348,26 @@ export const PrimaryNavigator = () => {
     }
 
     setUserDataInCrashReport()
+  }, [])
+
+  useEffect(() => {
+    checkScreens()
+      .then((response) => {
+        dispatch(updateCheckScreens(response))
+      })
+      .catch((e) => {
+        captureException(e as Error, '', '')
+      })
+    getFeatureFlags()
+      .then((response) => {
+        dispatch(
+          updateFeatureFlags({
+            feature_dc_chicago_campaign:
+              response?.feature_dc_chicago_campaign || false,
+          })
+        )
+      })
+      .catch((e) => captureException(e as Error, '', ''))
   }, [])
 
   const setUserDataInCrashReport = async () => {

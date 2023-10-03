@@ -32,7 +32,7 @@ import { handleDeepLinkAction } from '../service/DeepLink.service'
 import { useInitApp } from '../hooks/use-init-app/use-init-app'
 import { ForceUpdate } from './components/ForceUpdate/ForceUpdate.component'
 
-import { ReferNavigation } from './Refer.navigation'
+import { ReferNavigation } from './Referral.navigation'
 import { DefaultScreen } from '../screens/DefaultScreen'
 import { getInitialAttributeFromBranch } from '../utils/branch-sdk'
 import { PENDING_STEP } from '../fetchers/users.types'

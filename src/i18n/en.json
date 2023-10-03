@@ -33,7 +33,8 @@
     "none": "None",
     "noneOfTheAbove": "None of the above",
     "hiddenOnProfile": "Hidden on profile",
-    "alwaysVisibleOnProfile": "Always visible on profile"
+    "alwaysVisibleOnProfile": "Always visible on profile",
+    "exclamatory_sign": "!"
   },
   "landing": {
     "signupAgree": "By signing up, you agree to our ",
@@ -407,7 +408,19 @@
     "refer_message": "I'm referring you to Gather, the Catholic friending & dating app. If you sign up we'll both unlock in-app rewards!",
     "subject": "Get 10 Free Super Likes",
     "congrats_as_referee": "Congrats! You and your friend just earned 10 Super Likes — use them well!",
-    "congrats_as_referrer": "Congrats! You and your friend just earned 10 Super Likes — use them well!"
+    "congrats_as_referrer": "Congrats! You and your friend just earned 10 Super Likes — use them well!",
+    "doYouHaveFriendsIn": "Do you have friends in %{places}?",
+    "giveThemOneMonthSubscription": "For a limited time, give them a free one-month subscription to Gather Premium!",
+    "helpMyFriends": "HELP MY FRIENDS",
+    "upgrade_now": "UPGRADE NOW",
+    "wantToDate": "Want to date Catholics? Here's a free month of Gather Premium",
+    "getOneFreeMonthOfGather": "Get one free month of Gather",
+    "promotionApplied": "Promotion applied",
+    "successfully": "successfully",
+    "promotionNot": "Promotion not",
+    "applied": "applied :/",
+    "weHopeYouEnjoyYourFreeOneMonthGatherPremium": "We hope you enjoy your free one-month of Gather Premium :)",
+    "EitherYouAreNotANewUserOrAreNotInChicagoOrDC": "Either you’re not a new user or aren’t in Chicago or DC...sorry :("
   },
   "likesDecision": {
     "send_like": "Send Like",
