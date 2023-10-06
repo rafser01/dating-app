@@ -167,6 +167,7 @@ export const CommentedPrompt: React.FC<Props> = forwardRef(({ comment, recommend
                     <TitleBar friend={recommend_user} hasStar={false} />
                 </Animated.View>
                 {/** Prompt */}
+                <>
                 <Animated.View style={promptContainerStyle}>
                     <Animated.Text style={questionTextStyle}>{prompt.prompt.text}</Animated.Text>
                     <AnimatedText ellipsizeMode={'tail'} style={questionAnswer}>{prompt.quote}</AnimatedText>
@@ -187,6 +188,7 @@ export const CommentedPrompt: React.FC<Props> = forwardRef(({ comment, recommend
                 <Animated.View style={commentViewTriAngle}>
 
                 </Animated.View>
+                </>
                 <Animated.View style={actionStyle}>
                     <TextBox inputText={inputText}
                         setInputText={setInputText}
