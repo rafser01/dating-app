@@ -1,13 +1,12 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { BlurView } from '@react-native-community/blur'
+
 import Animated, { interpolate, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { TouchableOpacity, Text, Platform } from 'react-native'
-import { BlurView as ExpoBlurView } from 'expo-blur'
 
-import { Box } from '../Box'
+
 import { RestyleText } from '../ReStyleText'
 import { translate } from '../../i18n'
-import { RecommendedUser, TUser } from '../../fetchers/users.types'
+import { RecommendedUser } from '../../fetchers/users.types'
 import { useQuery, useQueryClient } from 'react-query'
 import { TUserQuote } from '../../fetchers/user_quotes.types'
 import { getUserQuotes } from '../../fetchers/user_quotes'
@@ -18,6 +17,8 @@ import { palette, typography } from '../../theme'
 import { spacing } from '../../theme/spacing'
 import { TitleBar } from '../../screens/LikesDecision/component/TitleBar'
 import { Action } from '../../screens/LikesDecision/component/Action'
+import { TextBox } from '../../screens/LikesDecision/component/TextBox'
+import { Box } from '../Box'
 
 
 type Props = {
@@ -28,6 +29,7 @@ type Props = {
     onMinimize: () => void
 }
 export const CommentedPrompt: React.FC<Props> = forwardRef(({ comment, recommend_user, onExtend }, ref) => {
+    const [inputText, setInputText] = useState<string>('')
     const { user } = useSelector((state: RootState) => state.auth)
     const width_height_of_element = Math.round(SCREEN_WIDTH * .8)
     const queryClient = useQueryClient()
@@ -49,12 +51,34 @@ export const CommentedPrompt: React.FC<Props> = forwardRef(({ comment, recommend
         maxWidth: SCREEN_WIDTH * .83,
         opacity: commentShortViewOpacity.value,
     }))
+    const commentViewTriAngle = useAnimatedStyle(() => (
+        {
+            width: 0,
+            marginTop: -7,
+            marginLeft: -5,
+            height: 0,
+            backgroundColor: "transparent",
+            borderStyle: "solid",
+            borderLeftWidth: 5,
+            borderRightWidth: 10,
+            borderBottomWidth: 15,
+            borderLeftColor: "transparent",
+            borderRightColor: "transparent",
+            borderBottomColor: palette.yellow1,
+            transform: [{
+                rotate: "206deg"
+            }],
+            opacity: commentShortViewOpacity.value
+
+        }
+    ))
     const containerHeight = useSharedValue(0)
     const containerStyle = useAnimatedStyle(() => ({
         maxWidth: SCREEN_WIDTH * .9,
         marginTop: containerHeight.value + 40,
         height: containerHeight.value,
         opacity: containerShortViewOpacity.value,
+        marginBottom: 10
     }))
 
     const prompt = prompts || userQuotesData?.find((prompt: TUserQuote) => prompt.id == recommend_user.liked_quote_id)
@@ -70,10 +94,10 @@ export const CommentedPrompt: React.FC<Props> = forwardRef(({ comment, recommend
     }, [prompt])
     useImperativeHandle(ref, () => ({
         onExtend: (height: number, width: number, translateTo: number) => {
-            isExpanding.value = withTiming(1, {duration: 500})
+            isExpanding.value = withTiming(1, { duration: 500 })
         },
         onClose: () => {
-            isExpanding.value = withTiming(0, {duration: 500})
+            isExpanding.value = withTiming(0, { duration: 500 })
         }
     }))
     const isExpanding = useSharedValue(0)
@@ -84,11 +108,11 @@ export const CommentedPrompt: React.FC<Props> = forwardRef(({ comment, recommend
         paddingRight: spacing.xxl,
         paddingTop: spacing.medium,
         paddingBottom: spacing.xxxl,
-        height: interpolate(isExpanding.value, [0,1], [150, width_height_of_element]),
+        height: interpolate(isExpanding.value, [0, 1], [150, width_height_of_element]),
         alignSelf: 'center',
         justifyContent: 'center',
         width: SCREEN_WIDTH * .9,
-        borderWidth: interpolate(isExpanding.value, [0,1], [0, 1]),
+        borderWidth: interpolate(isExpanding.value, [0, 1], [0, 1]),
         borderColor: palette.paragraph
         // position: 'absolute'
     }))
@@ -106,21 +130,21 @@ export const CommentedPrompt: React.FC<Props> = forwardRef(({ comment, recommend
         lineHeight: 35,
         fontWeight: '700',
         fontFamily: typography.sourceSerif4,
-        numberOfLines: interpolate(isExpanding.value, [0,1], [2,4]),
-        marginTop: interpolate(isExpanding.value, [0,1], [0, 20]),
+        numberOfLines: interpolate(isExpanding.value, [0, 1], [2, 4]),
+        marginTop: interpolate(isExpanding.value, [0, 1], [0, 20]),
     }))
 
     const titleStyle = useAnimatedStyle(() => ({
-        opacity: interpolate(isExpanding.value, [0,1], [0, 1]),
-        height: interpolate(isExpanding.value, [0,1], [0, 40]),
+        opacity: interpolate(isExpanding.value, [0, 1], [0, 1]),
+        height: interpolate(isExpanding.value, [0, 1], [0, 40]),
         transform: [{
-            translateY: interpolate(isExpanding.value, [0,1], [0, -10])
+            translateY: interpolate(isExpanding.value, [0, 1], [0, -10])
         }]
     }))
 
     const actionStyle = useAnimatedStyle(() => ({
-        opacity: interpolate(isExpanding.value, [0,1], [0,1]),
-        marginTop: interpolate(isExpanding.value, [0,1], [-50,20]),
+        opacity: interpolate(isExpanding.value, [0, 1], [0, 1]),
+        marginTop: interpolate(isExpanding.value, [0, 1], [-50, 20]),
     }))
     if (!prompts || !userQuotesData) {
         return null
@@ -129,74 +153,77 @@ export const CommentedPrompt: React.FC<Props> = forwardRef(({ comment, recommend
 
     const TouchableAnimatedView = Animated.createAnimatedComponent(TouchableOpacity)
     const AnimatedText = Animated.createAnimatedComponent(Text)
-    const AnimatedBlurView = Animated.createAnimatedComponent(
-        Platform.OS == 'ios' ? BlurView : ExpoBlurView
-      )
     return (
-        <> 
-        <TouchableAnimatedView
-            activeOpacity={.9}
-            onPress={() => {
-                onExtend()
-                isExpanding.value = withTiming(1, {duration: 500})
-            }}
-            style={containerStyle}>
-                {/** Title */}
-            <Animated.View style={titleStyle}>
-                <TitleBar friend={user} hasStar={false}  />
-            </Animated.View>
-            {/** Prompt */}
-            <Animated.View style={promptContainerStyle}>
-                <Animated.Text style={questionTextStyle}>{prompt.prompt.text}</Animated.Text>
-                <AnimatedText ellipsizeMode={'tail'} style={questionAnswer}>{prompt.quote}</AnimatedText>
-            </Animated.View >
-            {/** Comment */}
-            <Animated.View
-                onLayout={(event) => {
-
-                    if (event?.nativeEvent?.layout?.height) {
-                        // commentMarginTopForShortView.value= event?.nativeEvent?.layout?.height
-
-                        commentMarginTopForShortView.value = event?.nativeEvent?.layout?.height * .6
-                    }
+        <>
+            <TouchableAnimatedView
+                activeOpacity={.9}
+                onPress={() => {
+                    onExtend()
+                    isExpanding.value = withTiming(1, { duration: 500 })
                 }}
-                style={commentShortView} >
-                <RestyleText lineHeight={comment?.length > 60 ? 28 : 40} fontWeight='700' fontSize={22} fontFamily={typography.nats} numberOfLines={2} ellipsizeMode='tail'>{comment || translate('likesDecision.liked_your_prompt', { name: recommend_user.first_name })}</RestyleText>
-            </Animated.View >
-            <Animated.View style={actionStyle}>
-            <Action
-          close={() => {}}
-          cancelText={translate('common.cancel')}
-          hasSuperLikeFunc={false}
-          likesText={
-            `${translate('likesDecision.matchWith')} ${recommend_user?.first_name}`
-          }
-          sendLike={() => {
-            // sendLike()
-            // ampli.clickSendLike()
-            // const payload: TUpsertGradeRequest = {
-            //   recipient_user_id: friend.id,
-            //   liked: true,
-            //   source: from,
-            // }
-            // if (type == 'image') {
-            //   payload.image_id = id
-            // } else {
-            //   payload.quote_id = id
-            // }
-            // if (inputText?.length) {
-            //   if (isMatch) {
-            //     payload.message = inputText
-            //   } else {
-            //     payload.comment = inputText
-            //   }
-            // }
+                style={containerStyle}>
+                {/** Title */}
+                <Animated.View style={titleStyle}>
+                    <TitleBar friend={recommend_user} hasStar={false} />
+                </Animated.View>
+                {/** Prompt */}
+                <Animated.View style={promptContainerStyle}>
+                    <Animated.Text style={questionTextStyle}>{prompt.prompt.text}</Animated.Text>
+                    <AnimatedText ellipsizeMode={'tail'} style={questionAnswer}>{prompt.quote}</AnimatedText>
+                </Animated.View >
+                {/** Comment */}
+                <Animated.View
+                    onLayout={(event) => {
 
-            // mutateUpsertGrade(payload)
-          }}
-        />
-            </Animated.View>
-        </TouchableAnimatedView>
+                        if (event?.nativeEvent?.layout?.height) {
+                            // commentMarginTopForShortView.value= event?.nativeEvent?.layout?.height
+
+                            commentMarginTopForShortView.value = event?.nativeEvent?.layout?.height * .6
+                        }
+                    }}
+                    style={commentShortView} >
+                    <RestyleText lineHeight={comment?.length > 60 ? 28 : 40} fontWeight='700' fontSize={22} fontFamily={typography.nats} numberOfLines={2} ellipsizeMode='tail'>{comment || translate('likesDecision.liked_your_prompt', { name: recommend_user.first_name })}</RestyleText>
+                </Animated.View >
+                <Animated.View style={commentViewTriAngle}>
+
+                </Animated.View>
+                <Animated.View style={actionStyle}>
+                    <TextBox inputText={inputText}
+                        setInputText={setInputText}
+                        type={'message'} style={{ backgroundColor: palette.white }} />
+                    <Action
+                        close={() => { }}
+                        cancelText={translate('common.cancel')}
+                        hasSuperLikeFunc={false}
+                        likesText={
+                            `${translate('likesDecision.matchWith')} ${recommend_user?.first_name}`
+                        }
+                        sendLike={() => {
+                            // sendLike()
+                            // ampli.clickSendLike()
+                            // const payload: TUpsertGradeRequest = {
+                            //   recipient_user_id: friend.id,
+                            //   liked: true,
+                            //   source: from,
+                            // }
+                            // if (type == 'image') {
+                            //   payload.image_id = id
+                            // } else {
+                            //   payload.quote_id = id
+                            // }
+                            // if (inputText?.length) {
+                            //   if (isMatch) {
+                            //     payload.message = inputText
+                            //   } else {
+                            //     payload.comment = inputText
+                            //   }
+                            // }
+
+                            // mutateUpsertGrade(payload)
+                        }}
+                    />
+                </Animated.View>
+            </TouchableAnimatedView>
         </>
     )
 
