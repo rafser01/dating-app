@@ -121,7 +121,7 @@ const DiscoverProfile = forwardRef(
 
     const [isMatch, setMatch] = useState<boolean>(false)
     const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
-      queryKey: ['UserQuotes', user.id],
+      queryKey: [`UserQuotes${user?.id}`],
       queryFn: () => getUserQuotes(user.id),
     })
 

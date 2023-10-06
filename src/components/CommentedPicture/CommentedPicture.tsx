@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { forwardRef, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 import { RecommendedUser } from '../../fetchers/users.types'
 import { Photo } from '../ProfilePhoto/Photo'
@@ -13,13 +13,13 @@ type Props = {
   paddingHorizontal: number
   isSuperLike: boolean
 }
-export const CommentedPicture: React.FC<Props> = ({
+export const CommentedPicture: React.FC<Props> = forwardRef(({
   me,
   liked_image_id,
   comment,
   paddingHorizontal,
   isSuperLike,
-}) => {
+}, ref) => {
   const isOpenContent = useRef(0)
   const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity)
   const containerTranslateYValue = useSharedValue(0)
@@ -29,6 +29,9 @@ export const CommentedPicture: React.FC<Props> = ({
     transform: [{
       translateY: containerTranslateYValue.value
     }]
+  }))
+  useImperativeHandle(ref, () => ({
+    test: () => alert('-')
   }))
   return (
     <AnimatedTouchable onPress={() => {
@@ -46,4 +49,4 @@ export const CommentedPicture: React.FC<Props> = ({
       />
     </AnimatedTouchable>
   )
-}
+})
