@@ -1,0 +1,48 @@
+import React, { forwardRef, useImperativeHandle } from 'react'
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated'
+import { useAnimationUtilities } from '../../../../hooks/use-animation-utilities/useAnimationUtilities'
+import { SelectedComponent } from '../../../../hooks/use-animation-utilities/TAnimationsUtilities'
+import { RecommendedUser } from '../../../../fetchers/users.types'
+
+type Props = {
+  recommended_user: RecommendedUser
+}
+export const ElementWithCommentsWrapper: React.FC<Props> = forwardRef(
+  ({ children, recommended_user }, ref) => {
+    const type = recommended_user?.liked_image_id ? 'image' : 'quote'
+    const { calculate } = useAnimationUtilities({ width: 0, height: 0 })
+    const containerTranslateY = useSharedValue(0)
+    const containerOpacity = useSharedValue(1)
+    const containerStyle = useAnimatedStyle(() => ({
+      transform: [
+        {
+          translateY: containerTranslateY.value,
+        },
+      ],
+      opacity: containerOpacity.value,
+      zIndex: 10000,
+      marginBottom: type == 'image' ? 30 : 0,
+    }))
+    useImperativeHandle(ref, () => ({
+      animateToCenter: (component: SelectedComponent) => {
+        const value =
+          calculate({ ...component, py: 10 }).animateTo({
+            ...component,
+            py: 10,
+          }) - 50
+        containerTranslateY.value = withTiming(value, { duration: 500 })
+        // containerOpacity.value =  withTiming(0, {duration: 500})
+      },
+      backToTop: () => {
+        containerTranslateY.value = withTiming(0, { duration: 500 })
+        containerOpacity.value = withTiming(1, { duration: 500 })
+      },
+    }))
+
+    return <Animated.View style={containerStyle}>{children}</Animated.View>
+  }
+)

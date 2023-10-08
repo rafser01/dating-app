@@ -39,7 +39,7 @@ export const Photo: React.FC<Props> = ({
           style={[
             styles.photoComment,
             {
-              backgroundColor: palette.yellow1
+              backgroundColor: palette.yellow1,
             },
             {
               maxHeight: maxHeight,

@@ -24,7 +24,6 @@ import { useMutation, useQuery, useQueryClient } from 'react-query'
 
 import Reanimated, {
   interpolate,
-  interpolateColor,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
@@ -115,7 +114,6 @@ import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
 import { NotifyMe } from './components/NotifyMe.prompt'
 import { Feedback } from '../../components/Feedback/Feedback'
 
-import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
 import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
 import { ampli } from '../../ampli'
 import {
@@ -143,8 +141,8 @@ import { useIsFocused } from '@react-navigation/native'
 import { PermissionHandler } from '../../utils/permission-handler'
 import { setSubscriptionVisibility } from '../../store/common'
 import { Box } from '../../components/Box'
-import { CommentedPrompt } from '../../components/CommentedPrompt/CommentedPrompt'
-import { ElementWithCommentsWrapper } from './components/ElementWithComments'
+import { CommentedElement } from '../../components/CommentedElement/index'
+import { ElementWithCommentsWrapper } from './components/ElementWithCommentsWrapper'
 let prevOffset = 0
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -706,7 +704,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   const scrollPercentRef = useRef(0)
-  const elementWithCommentsWrapper = useRef()
+  const elementWithCommentsWrapperRef = useRef()
   useEffect(() => {
     if (Platform.OS == 'android') {
       if (scrollPercentRef?.current > 4 && scrolled?.current) {
@@ -924,35 +922,36 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const refreshNotificationMessage = isAwardedAsReferee
     ? translate('refer.congrats_as_referee')
     : isAwardedAsReferrer
-      ? translate('refer.congrats_as_referrer')
-      : translate('discover.willNotifyWhenLikeRefresh')
+    ? translate('refer.congrats_as_referrer')
+    : translate('discover.willNotifyWhenLikeRefresh')
   const discoverStyleOpacity = useSharedValue(1)
   const discoverStyleContainerStyle = useAnimatedStyle(() => ({
     opacity: discoverStyleOpacity.value,
-    position: discoverStyleOpacity.value < 1 ? 'absolute' : 'relative',
+    // position: discoverStyleOpacity.value < 1 ? 'absolute' : 'relative',
   }))
   const commentedElementRef = useRef()
   const onExtend = () => {
-    // discoverProfileRef?.current?.getImageComponentMeasureMent().then(v => {
+    const width = Math.round(SCREEN_WIDTH * 0.9)
+    elementWithCommentsWrapperRef?.current?.animateToCenter({
+      width,
+      height: width,
+      py: SCROLL_VIEW_TOP_DISCOVER,
+    })
 
-    const width = Math.round(SCREEN_WIDTH * .9)
-    discoverStyleOpacity.value = withTiming(.02, { duration: 500 })
+    discoverStyleOpacity.value = withTiming(0.02, { duration: 500 })
     setLikesDecisionVisible(true)
     setShowTab(false)
-    elementWithCommentsWrapper?.current?.animateToCenter({ width, height: width, py: SCROLL_VIEW_TOP_DISCOVER })
+
     commentedElementRef?.current?.onExtend(width, 0, 0)
-    // })
-
-
 
     // temp
     setTimeout(() => {
-      elementWithCommentsWrapper?.current?.backToTop()
+      elementWithCommentsWrapperRef?.current?.backToTop()
       commentedElementRef?.current?.onClose()
       discoverStyleOpacity.value = withTiming(1, { duration: 500 })
       setLikesDecisionVisible(false)
       setShowTab(true)
-    }, 5000);
+    }, 5000)
   }
   return (
     <DynamicView
@@ -963,16 +962,16 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
-            (isNotificationVisible() == true && !shouldRefreshLikesPromptShow) ||
-            isAwardedAsReferee ||
-            isAwardedAsReferrer
+          (isNotificationVisible() == true && !shouldRefreshLikesPromptShow) ||
+          isAwardedAsReferee ||
+          isAwardedAsReferrer
             ? StatusBarManager.HEIGHT
             : 0
         }
         backgroundColor={
           (isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
-            isAwardedAsReferee ||
-            isAwardedAsReferrer
+          isAwardedAsReferee ||
+          isAwardedAsReferrer
             ? Color.PURPLE
             : Color.WHITE
         }></MyStatusBar>
@@ -1018,8 +1017,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         isThankYou={isThankYou}
       />
       {(isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
-        isAwardedAsReferee ||
-        isAwardedAsReferrer ? ( // test the congrats design first
+      isAwardedAsReferee ||
+      isAwardedAsReferrer ? ( // test the congrats design first
         <RefreshNotification
           hasIcon={isAwardedAsReferee || isAwardedAsReferrer ? false : true}
           message={refreshNotificationMessage}
@@ -1158,8 +1157,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     ],
                   },
                 ]}>
-                <ElementWithCommentsWrapper ref={elementWithCommentsWrapper}>
-                  {recommendedUser?.liked_image_id && (
+                <ElementWithCommentsWrapper
+                  recommended_user={recommendedUser}
+                  ref={elementWithCommentsWrapperRef}>
+                  {/* {recommendedUser?.liked_image_id && (
                     <CommentedPicture
                       paddingHorizontal={0}
                       me={user as RecommendedUser}
@@ -1173,19 +1174,17 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                         ''
                       }
                     />
-                  )}
-                  {recommendedUser?.liked_quote_id && (
-                    <CommentedPrompt
+                  )} */}
+                  {recommendedUser?.liked_quote_id ||
+                  recommendedUser?.liked_image_id ? (
+                    <CommentedElement
                       ref={commentedElementRef}
-                      comment={
-                        "" ||
-                        null
-                      }
+                      comment={'' || null}
                       isShortView={true}
                       recommend_user={recommendedUser}
                       onExtend={onExtend}
                     />
-                  )}
+                  ) : null}
                 </ElementWithCommentsWrapper>
                 {recommendedUser?.interested &&
                   !recommendedUser.liked_image_id && <Box height={25}></Box>}
@@ -1402,8 +1401,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         }}
       />
       {loadingUserRecommendations ||
-        (recommendations?.length && isImageLoading) ||
-        temp_recommendations?.length ? (
+      (recommendations?.length && isImageLoading) ||
+      temp_recommendations?.length ? (
         <MainContainer style={styles.loaderAnimationStyle}>
           <GatherAnimationLogo />
         </MainContainer>
