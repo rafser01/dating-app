@@ -1,4 +1,4 @@
-import React, { forwardRef, useImperativeHandle } from 'react'
+import React, { forwardRef, useImperativeHandle, useRef } from 'react'
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -13,6 +13,7 @@ type Props = {
 }
 export const ElementWithCommentsWrapper: React.FC<Props> = forwardRef(
   ({ children, recommended_user }, ref) => {
+    const viewRef = useRef()
     const type = recommended_user?.liked_image_id ? 'image' : 'quote'
     const { calculate } = useAnimationUtilities({ width: 0, height: 0 })
     const containerTranslateY = useSharedValue(0)
@@ -41,8 +42,30 @@ export const ElementWithCommentsWrapper: React.FC<Props> = forwardRef(
         containerTranslateY.value = withTiming(0, { duration: 500 })
         containerOpacity.value = withTiming(1, { duration: 500 })
       },
+      hide: () => {
+        containerTranslateY.value = withTiming(
+          -viewRef?.current?.height || 150,
+          { duration: 500 }
+        )
+      },
+      show: () => {
+        containerTranslateY.value = withTiming(0, { duration: 500 })
+      },
     }))
 
-    return <Animated.View style={containerStyle}>{children}</Animated.View>
+    return (
+      <Animated.View
+        onLayout={(event) => {
+          if (event?.nativeEvent?.layout?.height) {
+            // commentMarginTopForShortView.value= event?.nativeEvent?.layout?.height
+            if (event?.nativeEvent?.layout) {
+              viewRef.current = event?.nativeEvent?.layout
+            }
+          }
+        }}
+        style={containerStyle}>
+        {children}
+      </Animated.View>
+    )
   }
 )

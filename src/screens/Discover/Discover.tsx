@@ -1248,6 +1248,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     getUpdateData={() => {
                       return { isScrolling: isScrolling.current }
                     }}
+                    show={() => {
+                      if (
+                        recommendedUser?.interested &&
+                        (recommendedUser?.liked_image_id ||
+                          recommendedUser?.liked_quote_id)
+                      ) {
+                        elementWithCommentsWrapperRef?.current?.show()
+                      }
+                    }}
                   />
                 </Reanimated.View>
               </Animated.View>
@@ -1337,6 +1346,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 shadowBackground
                 padding={14}
                 onPress={() => {
+                  if (recommendedUser.interested) {
+                    elementWithCommentsWrapperRef?.current?.hide()
+                  }
                   if (isScrolling?.current) {
                     topRef.current?.scrollTo({
                       y: contentScrollY,

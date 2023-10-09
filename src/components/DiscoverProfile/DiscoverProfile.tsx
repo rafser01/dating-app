@@ -106,6 +106,7 @@ const DiscoverProfile = forwardRef(
       onAnimateStart,
       onAnimateStop,
       getUpdateData,
+      show,
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -327,10 +328,11 @@ const DiscoverProfile = forwardRef(
     }
     const commentEngine = (isOpen: boolean, component: SelectedComponent) => {
       if (isOpen) {
-        const marginTopForComment = marginTopOfComment(
-          component,
-          contentScrollY - SCROLL_VIEW_TOP
-        )
+        const marginTopForComment =
+          marginTopOfComment(component, contentScrollY - SCROLL_VIEW_TOP) -
+          (user?.interested && (user?.liked_image_id || user?.liked_quote_id)
+            ? 160
+            : 0)
         commentMarginTop.value = withTiming(marginTopForComment, {
           duration: DURATION_C,
         })
@@ -392,7 +394,9 @@ const DiscoverProfile = forwardRef(
       if (!elementPosition || !elementZIndex) {
         return
       }
-
+      if (show) {
+        show()
+      }
       onAnimateStop && onAnimateStop()
       setElementSelection(false)
       setMatch(false)
