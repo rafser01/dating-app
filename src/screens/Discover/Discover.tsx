@@ -373,7 +373,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         refetchUserRecommendations()
       }
       setCurrentRecommendationIndex(currentRecommendationIndex + 1)
-      if (isMatch && !isVisibleItsAMatch) {
+      // console.log(isMatch && !isVisibleItsAMatch, isMatch, isVisibleItsAMatch)
+      if (type == 'match' || (isMatch && !isVisibleItsAMatch)) {
         setItsAMatchVisibility(true)
       }
       Animated.sequence(animations).start(() => {
@@ -943,15 +944,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     setShowTab(false)
 
     commentedElementRef?.current?.onExtend(width, 0, 0)
-
-    // temp
-    setTimeout(() => {
-      elementWithCommentsWrapperRef?.current?.backToTop()
-      commentedElementRef?.current?.onClose()
-      discoverStyleOpacity.value = withTiming(1, { duration: 500 })
-      setLikesDecisionVisible(false)
-      setShowTab(true)
-    }, 5000)
+  }
+  const onCloseCommentedElement = () => {
+    elementWithCommentsWrapperRef?.current?.backToTop()
+    commentedElementRef?.current?.onClose()
+    discoverStyleOpacity.value = withTiming(1, { duration: 500 })
+    setLikesDecisionVisible(false)
+    setShowTab(true)
   }
   return (
     <DynamicView
@@ -1178,11 +1177,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   {recommendedUser?.liked_quote_id ||
                   recommendedUser?.liked_image_id ? (
                     <CommentedElement
+                      mutateUpsertGrade={mutateUpsertGrade}
+                      onMinimize={onCloseCommentedElement}
                       ref={commentedElementRef}
-                      comment={'' || null}
+                      comment={recommendedUser.comment || null}
                       isShortView={true}
                       recommend_user={recommendedUser}
                       onExtend={onExtend}
+                      onMatch={() => {
+                        discoverStyleOpacity.value = withTiming(1, {
+                          duration: 1000,
+                        })
+                      }}
                     />
                   ) : null}
                 </ElementWithCommentsWrapper>

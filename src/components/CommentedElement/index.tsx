@@ -31,17 +31,30 @@ import { Action } from '../../screens/LikesDecision/component/Action'
 import { TextBox } from '../../screens/LikesDecision/component/TextBox'
 import { getImageUrl } from '../../utils/media'
 import FastImage from 'react-native-fast-image'
+import { TUpsertGradeRequest } from '../../fetchers/grades.types'
+import { ampli } from '../../ampli'
 
 type Props = {
   comment: string | null
   recommend_user: RecommendedUser
   onExtend: () => void
   onMinimize: () => void
+  mutateUpsertGrade: (v: TUpsertGradeRequest) => void
+  onMatch: () => void
 }
 export const CommentedElement: React.FC<Props> = forwardRef(
-  ({ comment, recommend_user, onExtend }, ref) => {
+  (
+    {
+      comment,
+      recommend_user,
+      onExtend,
+      onMinimize,
+      mutateUpsertGrade,
+      onMatch,
+    },
+    ref
+  ) => {
     const type = recommend_user?.liked_image_id ? 'image' : 'quote'
-
     const isExpandedRef = useRef(0)
     const [inputText, setInputText] = useState<string>('')
     const { user } = useSelector((state: RootState) => state.auth)
@@ -296,34 +309,24 @@ export const CommentedElement: React.FC<Props> = forwardRef(
               style={{ backgroundColor: palette.white }}
             />
             <Action
-              // eslint-disable-next-line
-              close={() => {}}
+              close={onMinimize}
               cancelText={translate('common.cancel')}
               hasSuperLikeFunc={false}
               likesText={`${translate('likesDecision.matchWith')} ${
                 recommend_user?.first_name
               }`}
               sendLike={() => {
-                // sendLike()
-                // ampli.clickSendLike()
-                // const payload: TUpsertGradeRequest = {
-                //   recipient_user_id: friend.id,
-                //   liked: true,
-                //   source: from,
-                // }
-                // if (type == 'image') {
-                //   payload.image_id = id
-                // } else {
-                //   payload.quote_id = id
-                // }
-                // if (inputText?.length) {
-                //   if (isMatch) {
-                //     payload.message = inputText
-                //   } else {
-                //     payload.comment = inputText
-                //   }
-                // }
-                // mutateUpsertGrade(payload)
+                ampli.clickSendLike()
+                const payload: TUpsertGradeRequest = {
+                  recipient_user_id: recommend_user.id,
+                  liked: true,
+                  source: 'discover',
+                }
+                if (inputText?.length) {
+                  payload.message = inputText
+                }
+                mutateUpsertGrade(payload)
+                onMatch()
               }}
             />
           </Animated.View>
