@@ -84,7 +84,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
     }))
     const commentViewTriAngle = useAnimatedStyle(() => ({
       width: 0,
-      marginTop: -7,
+      marginTop: -10,
       marginLeft: -5,
       height: 0,
       backgroundColor: 'transparent',
@@ -97,11 +97,12 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       borderBottomColor: palette.yellow1,
       transform: [
         {
-          rotate: '206deg',
+          rotate: '213deg',
         },
       ],
       opacity: commentShortViewOpacity.value,
     }))
+
     const containerHeight = useSharedValue(0)
     const containerStyle = useAnimatedStyle(() => ({
       maxWidth: SCREEN_WIDTH * 0.9,
