@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { StyleSheet } from 'react-native'
+
 import {
   LandingContainer,
   LandingSafeArea,
@@ -17,6 +18,7 @@ import { theme } from '../../theme'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import FastImage from 'react-native-fast-image'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
@@ -83,6 +85,11 @@ const LandingScreen = ({ navigation }: LandingProps) => {
               color: Color.PURPLE,
             }}
             onPress={() => {
+              addAuthBreadCrumbs(
+                'LANDING_SCREEN',
+                'click',
+                'Click Create account'
+              )
               ampli.clickCreateAccount()
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN')
             }}
@@ -94,6 +101,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             variant="text"
             testID={testAutomationIds.testSignIn}
             onPress={() => {
+              addAuthBreadCrumbs('LANDING_SCREEN', 'click', 'Click Sign In')
               ampli.clickSignIn()
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN', { login: true })
             }}

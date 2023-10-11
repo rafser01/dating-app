@@ -68,6 +68,17 @@ const ImageCard = forwardRef(
           height: 600,
           compressImageQuality: 1,
           mediaType: 'photo',
+          smartAlbums: [
+            'UserLibrary',
+            'Videos',
+            'PhotoStream',
+            'Panoramas',
+            'Bursts',
+            'Favorites',
+            'Generic',
+            'Imported',
+            'Regular',
+          ],
         })
         setImage(undefined)
         setLoading(true)

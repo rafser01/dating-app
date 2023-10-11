@@ -23,6 +23,7 @@ import { ampli } from '../../ampli'
 import { Box } from '../../components/Box'
 import { HeightPicker } from '../../components/WheelPicker'
 import { AlwaysVisibleLabel } from '../../components/EditProfileComponents/AlwaysVisibleLabel'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
   const [disabled] = useState(false)
@@ -45,6 +46,9 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
         dispatch(setUser(response))
         // ampli.identify(undefined, { height: selectedHeight })
         ampli.fillHeight({ height: selectedHeight })
+        addAuthBreadCrumbs('SIGN_UP_HEIGHT_SCREEN', 'click', 'Fill Height', {
+          click: selectedHeight,
+        })
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_SINGLE_ANSWER_SCREEN',
           {
