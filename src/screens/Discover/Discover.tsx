@@ -801,23 +801,23 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
-  useOnceCall(() => {
-    if (!user?.tutorial_watched) {
-      if (
-        shouldRefreshLikesPromptShow ||
-        isAwardedAsReferee ||
-        isAwardedAsReferrer
-      ) {
-        setTimeout(() => {
-          setShowTutorialModal(true)
-        }, 5000)
-      } else {
-        setTimeout(() => {
-          setShowTutorialModal(true)
-        }, 1500)
-      }
-    }
-  }, !!user)
+  // useOnceCall(() => {
+  //   if (!user?.tutorial_watched) {
+  //     if (
+  //       shouldRefreshLikesPromptShow ||
+  //       isAwardedAsReferee ||
+  //       isAwardedAsReferrer
+  //     ) {
+  //       setTimeout(() => {
+  //         setShowTutorialModal(true)
+  //       }, 5000)
+  //     } else {
+  //       setTimeout(() => {
+  //         setShowTutorialModal(true)
+  //       }, 1500)
+  //     }
+  //   }
+  // }, !!user)
 
   useEffect(() => {
     if (isOutOfLikes && !shouldRefreshLikesPromptShow) {

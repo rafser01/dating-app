@@ -46,6 +46,7 @@ import { useDispatch } from 'react-redux'
 import { updateFriendQuotes, updateSelectedElement } from '../../store/likes'
 import Animated, {
   interpolate,
+  interpolateColor,
   runOnJS,
   useAnimatedStyle,
   useSharedValue,
@@ -76,6 +77,9 @@ import DotIcon from '../../assets/icons/elipses.png'
 import { updateImageLoader } from '../../store/common'
 import { SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF } from '../../constants/staticValue'
 import { useNavigation } from '@react-navigation/native'
+import useOnceCall from '../../hooks/use-one-call/use-one-call'
+import { palette } from '../../theme'
+import { SCREEN_WIDTH } from '../../constants'
 
 const DiscoverProfile = forwardRef(
   (
@@ -681,6 +685,32 @@ const DiscoverProfile = forwardRef(
         )
       }
     }
+    const isExpandingTutorial = useSharedValue(0)
+    const tutorialStyle = useAnimatedStyle(() => ({
+      backgroundColor: interpolateColor(isExpandingTutorial.value, [0,1], ['transparent', palette.white]),
+      position: 'absolute',
+      bottom: 35, right: 30,
+      width: SCREEN_WIDTH * .7,
+      height: 220,
+      transform: [{
+        scaleX: interpolate(isExpandingTutorial.value, [0, 1], [0, 1]),
+        
+      }, 
+      
+      // {scaleY: interpolate(isExpandingTutorial.value, [0, 1], [1, 60]),}
+    ],
+    overflow: 'hidden',
+    borderWidth: 10,
+    borderColor: 'transparent'
+    }))
+    useOnceCall(() => {
+    if (!authUser?.tutorial_watched && from =='discover') {
+      setTimeout(() => {
+        isExpandingTutorial.value = withTiming(1, {duration: 500})
+      }, 3000);
+      // 
+    }
+  }, !!authUser)
 
     const [intenSityState, setIntenSity] = useState<number>(0)
     return (
@@ -716,7 +746,7 @@ const DiscoverProfile = forwardRef(
         {/* pic 1 */}
         {imageUrls[0] && (
           <ChildBlurView style={image1Style}>
-            <Animated.View ref={pic1ViewRef} collapsable={false}>
+            <Animated.View ref={pic1ViewRef} collapsable={false}>        
               <PhotoCard
                 onLoadEnd={() =>
                   dispatch(updateImageLoader({ key: '0', value: false }))
@@ -724,7 +754,13 @@ const DiscoverProfile = forwardRef(
                 imageUrl={imageUrls[0]}
               />
               {!showHideHeartIcon && (
-                <DiscoverProfileLikeContainer>
+                <Animated.View>
+                  {/** Tutorial Modal */}
+                  <Animated.View style={tutorialStyle}>
+                    <Text>If you like someone, pick one thing to like</Text>
+                  </Animated.View>
+                  <Animated.View style={{ borderWidth: 5, borderRadius: 33, borderColor: 'transparent',
+                   position: 'absolute', right: 7, bottom: 15, zIndex: 1000}}>
                   <HeartButton
                     hide={hideLikeButton}
                     userId={user.id}
@@ -755,7 +791,9 @@ const DiscoverProfile = forwardRef(
                     }}
                     disabled={isOutOfLikes}
                   />
-                </DiscoverProfileLikeContainer>
+                  
+                    </Animated.View>
+                </Animated.View>
               )}
             </Animated.View>
           </ChildBlurView>
