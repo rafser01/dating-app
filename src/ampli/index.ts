@@ -501,6 +501,15 @@ export interface AgreeGuidelinesProperties {
   is_profile_completed?: any
 }
 
+export interface AppBackgroundProperties {
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Type | number |
+   */
+  sessionLength: number
+}
+
 export interface AwardDeniedProperties {
   referral_link?: any
 }
@@ -920,6 +929,18 @@ export class AgreeGuidelines implements BaseEvent {
   constructor(public event_properties?: AgreeGuidelinesProperties) {
     this.event_properties = event_properties
   }
+}
+
+export class AppBackground implements BaseEvent {
+  event_type = 'App Background'
+
+  constructor(public event_properties: AppBackgroundProperties) {
+    this.event_properties = event_properties
+  }
+}
+
+export class AppForeground implements BaseEvent {
+  event_type = 'App Foreground'
 }
 
 export class AwardDenied implements BaseEvent {
@@ -1607,6 +1628,38 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new AgreeGuidelines(properties), options);
+  }
+
+  /**
+   * App Background
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/App%20Background)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. sessionLength)
+   * @param options Amplitude event options.
+   */
+  appBackground(
+    properties: AppBackgroundProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new AppBackground(properties), options);
+  }
+
+  /**
+   * App Foreground
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/App%20Foreground)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param options Amplitude event options.
+   */
+  appForeground(
+    options?: EventOptions,
+  ) {
+    return this.track(new AppForeground(), options);
   }
 
   /**
