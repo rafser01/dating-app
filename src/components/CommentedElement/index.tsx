@@ -118,19 +118,12 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         (prompt: TUserQuote) => prompt.id == recommend_user.liked_quote_id
       )
     useEffect(() => {
-      if (type == 'quote' && prompt) {
-        setTimeout(() => {
-          containerHeight.value = withTiming(150, { duration: 500 }, () => {
-            commentShortViewOpacity.value = withTiming(1, { duration: 800 })
-          })
-          containerShortViewOpacity.value = withTiming(1, { duration: 500 })
-        }, 1000)
-      } else if (type == 'image') {
+      setTimeout(() => {
         containerHeight.value = withTiming(150, { duration: 500 }, () => {
           commentShortViewOpacity.value = withTiming(1, { duration: 800 })
         })
         containerShortViewOpacity.value = withTiming(1, { duration: 500 })
-      }
+      }, 1000)
     }, [prompt])
     useImperativeHandle(ref, () => ({
       onExtend: () => {
