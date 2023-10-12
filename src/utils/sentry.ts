@@ -57,3 +57,13 @@ export const addAuthBreadCrumbs = (
     })
   }
 }
+
+type type = 'foreground' | 'background'
+export const addAppStateBreadCrumbs = (type: type, length?: number) => {
+  Sentry.addBreadcrumb({
+    level: Sentry.Severity.Info,
+    category: 'appState',
+    message:
+      type == 'background' ? `${type}: Duration ${length}` : 'Foreground',
+  })
+}
