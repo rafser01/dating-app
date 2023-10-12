@@ -16,6 +16,7 @@ import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import { onboardingProgress } from '../../service/helper'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const [name, setName] = useState('')
@@ -49,6 +50,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   }, [name])
 
   const handleNextPress = async () => {
+    addAuthBreadCrumbs('SIGN_UP_NAME_SCREEN', 'click', 'NEXT')
     await mutateUpdateUserProfile({
       first_name: name,
     })
@@ -70,6 +72,9 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
             value={name}
             onChangeText={(name: string) => {
               setName(name)
+              addAuthBreadCrumbs('SIGN_UP_NAME_SCREEN', 'input', 'Fill Name', {
+                input: name,
+              })
             }}
             style={styles.inputStyle}
             autoFocus

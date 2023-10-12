@@ -47,7 +47,7 @@ import { getUserInterestedThunk } from './src/store/likes'
 import { QUERY_USER_REMAINING_LIKES } from './src/constants/queries'
 import { NotificationType } from './src/types'
 import { navigationRef } from './src/navigation/utils/Linking.navigation'
-import { captureException } from './src/utils/sentry'
+import { addAppStateBreadCrumbs, captureException } from './src/utils/sentry'
 import { handleDeepLinkAction } from './src/service/DeepLink.service'
 import { ampli } from './src/ampli'
 import { LIKES_NAVIGATOR } from './src/navigation/constants/navigation.constant'
@@ -181,6 +181,7 @@ const App = () => {
         if (nextAppState === 'active') {
           setTime()
           ampli.appForeground()
+          addAppStateBreadCrumbs('foreground')
           // TODO: For iOS, Background service (remote notification) not trigged in task-manager, so once app is foregrounded, fetch counters, likes and messages
           if (Platform.OS == 'ios') {
             store?.dispatch(getConversationsThunk())
@@ -192,6 +193,7 @@ const App = () => {
           ampli.appBackground({
             sessionLength: Math.round(diff),
           })
+          addAppStateBreadCrumbs('background', Math.round(diff) || 0)
         }
       }
     )

@@ -24,6 +24,7 @@ import { AppDispatch, setUser } from '../../store'
 import { SignUpWelcomeVersion } from '../SignUpWelcomeScreen'
 import ProgressBar from '../../components/ProgressBar'
 import { onboardingProgress } from '../../service/helper'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
@@ -43,9 +44,13 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   } = useMutation((body: TUserUpdateRequest) => updateUserProfile(body), {
     onSuccess: (response: TUser) => {
       dispatch(setUser(response))
-      // ampli.identify(undefined, { notifications: isEnabled })
-      ampli.pickNotificationPreference({ notifications: isEnabled })
 
+      ampli.pickNotificationPreference({ notifications: isEnabled })
+      addAuthBreadCrumbs(
+        'SIGN_UP_NOTIFICATION_SCREEN',
+        'click',
+        'Pick Notification Preference'
+      )
       navigation.navigate('SIGN_UP_ADDING_BASIC_INFO_SCREEN', {
         version: SignUpWelcomeVersion.ADDING_BASIC_INFO,
       })

@@ -27,6 +27,7 @@ import { ampli } from '../../ampli'
 import { useSelector } from 'react-redux'
 import { storage } from '../../utils'
 import { REFERRAL_LINK, REFERRAL_LINK_PREMIUM_1 } from '../../constants'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const WelcomeScreen = () => {
   const { user } = useSelector((state: RootState) => state.auth)
@@ -91,6 +92,7 @@ const WelcomeScreen = () => {
 
   const handleLogin = async () => {
     mutateValidateUserProfile()
+    addAuthBreadCrumbs('SIGN_UP_WELCOME_SCREEN', 'click', 'Finish Onboarding')
   }
 
   return (

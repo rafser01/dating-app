@@ -31,6 +31,7 @@ import { Box } from '../../components/Box'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { RestyleText } from '../../components/ReStyleText'
 import { useKeyboardEvent } from '../../hooks/use-keyboard-event/useKeyboardEvent'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
@@ -61,7 +62,10 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
           { from: 'auth' }
         )
       },
-      onError: () => {
+      onError: (e) => {
+        addAuthBreadCrumbs('SIGN_UP_EMAIL_SCREEN', 'error', 'api response', {
+          error: e,
+        })
         return Alert.alert(translate('signupEmail.emailAlreadyInUse'))
       },
     }
@@ -128,7 +132,15 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
             textContentType="emailAddress"
             value={email}
             testID={testAutomationIds.testInputEmail}
-            onChangeText={setEmail}
+            onChangeText={(text) => {
+              setEmail(text)
+              addAuthBreadCrumbs(
+                'SIGN_UP_EMAIL_SCREEN',
+                'input',
+                'Fill Email Address',
+                { input: text }
+              )
+            }}
             autoCapitalize="none"
             style={styles.inputStyle}
             autoFocus
