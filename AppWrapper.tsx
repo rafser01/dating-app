@@ -38,7 +38,6 @@ const AppWrapper = ({ children }: Props) => {
   })
 
   useEffect(() => {
-    /** Initialize branch */
     const init = async () => {
       if (!ampli.isLoaded) {
         await ampli.load({
