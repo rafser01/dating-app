@@ -29,6 +29,7 @@ import { ampli } from '../../ampli'
 import { getDatingIntention } from '../../utils/SettingsUtils'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { useSelector } from 'react-redux'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SignUpOptionsListScreen = ({ navigation, route }: any) => {
@@ -136,6 +137,12 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
               ampli.fillEducationLevel({
                 level,
               })
+              addAuthBreadCrumbs(
+                'SIGN_UP_OPTIONS_LIST_SCREEN',
+                'click',
+                'Fill Education Level',
+                { click: level }
+              )
             }}
           />
         )
@@ -156,6 +163,12 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
               ampli.massAttendance({
                 mass_attendance: mass_attendance,
               })
+              addAuthBreadCrumbs(
+                'SIGN_UP_OPTIONS_LIST_SCREEN',
+                'click',
+                'Mass Attendance',
+                { click: mass_attendance }
+              )
             }}
             defaultVisibility={true}
           />
@@ -198,6 +211,12 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
               ampli.fillDatingIntentions({
                 intentions: value,
               })
+              addAuthBreadCrumbs(
+                'SIGN_UP_OPTIONS_LIST_SCREEN',
+                'click',
+                'Fill Dating Intentions',
+                { click: value }
+              )
             }}
             defaultVisibility={true}
           />

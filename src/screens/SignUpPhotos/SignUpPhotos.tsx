@@ -21,6 +21,7 @@ import { AppDispatch, getUserThunk, RootState, setUser } from '../../store'
 import { useDispatch } from 'react-redux'
 import { useSelector } from 'react-redux'
 import { ampli } from '../../ampli'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const queryClient = useQueryClient()
@@ -108,12 +109,23 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
               await queryClient.invalidateQueries({
                 queryKey: ['UserImages', user?.id],
               })
+              addAuthBreadCrumbs(
+                'SIGN_UP_PHOTOS_SCREEN',
+                'upload',
+                'Upload Photos'
+              )
               dispatch(getUserThunk())
             }}
             onRemove={async (images: TUserImage[]) => {
               setLoadingCompleted(false)
               for (const image of images) {
                 await mutateDeleteUserImage(image.id)
+                addAuthBreadCrumbs(
+                  'SIGN_UP_PHOTOS_SCREEN',
+                  'remove',
+                  'Upload Photos',
+                  { image_id: image.id }
+                )
               }
             }}
             userImages={userImages}

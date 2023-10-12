@@ -22,6 +22,7 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const SignUpProfileAnswersScreen = ({
   navigation,
@@ -76,6 +77,7 @@ const SignUpProfileAnswersScreen = ({
 
   const handleNext = async () => {
     await mutateUpdateUserProfile({})
+    addAuthBreadCrumbs('SIGN_UP_PROFILE_ANSWERS_SCREEN', 'click', 'NEXT')
   }
 
   return (
@@ -90,6 +92,12 @@ const SignUpProfileAnswersScreen = ({
             answers={userQuotes}
             onUserQuotesChange={async (quote: TUpsertUserQuoteRequest) => {
               await mutateUpsertUserQuote(quote)
+              addAuthBreadCrumbs(
+                'SIGN_UP_PROFILE_ANSWERS_SCREEN',
+                'input',
+                'Fill Prompts',
+                { input: quote?.quote }
+              )
             }}
           />
         </SignUpProfileAnswersContainer>

@@ -1,11 +1,5 @@
 import React, { useState } from 'react'
-import { ScrollView, View } from 'react-native'
-import ScrollPicker from 'react-native-wheel-scrollview-picker'
 import { EditProfileContainer } from '../../../components/EditProfileComponents/EditProfileContainer'
-import {
-  convertToFeetAndInches,
-  generateRange,
-} from '../../../utils/Signup.Utils'
 import { translate } from '../../../i18n'
 
 import { TUserUpdateRequest } from '../../../fetchers/users.types'
@@ -14,9 +8,9 @@ import { AppDispatch, getUserThunk } from '../../../store'
 import { useMutation } from 'react-query'
 import { useDispatch } from 'react-redux'
 import { AlwaysVisibleLabel } from '../../../components/EditProfileComponents/AlwaysVisibleLabel'
-import { Text } from '../../../components'
-import { palette } from '../../../theme'
-import { SCREEN_HEIGHT } from '../../../constants'
+
+import { HeightPicker } from '../../../components/WheelPicker'
+import { Box } from '../../../components/Box'
 
 type Props = {
   defaultValue: number
@@ -24,7 +18,6 @@ type Props = {
 }
 
 export const EditHeight: React.FC<Props> = ({ defaultValue, backAction }) => {
-  const inches = generateRange()
   const [selectedHeight, setSelectedHeight] = useState<number>(
     defaultValue || 0
   )
@@ -40,7 +33,6 @@ export const EditHeight: React.FC<Props> = ({ defaultValue, backAction }) => {
       },
     }
   )
-  const selectedIndex = inches.indexOf(defaultValue)
 
   return (
     <EditProfileContainer
@@ -54,27 +46,14 @@ export const EditHeight: React.FC<Props> = ({ defaultValue, backAction }) => {
         backAction && backAction()
       }}
       title={translate('settings.height')}>
-      <ScrollView>
-        <ScrollPicker
-          dataSource={inches}
-          selectedIndex={selectedIndex}
-          renderItem={(data) => {
-            return (
-              <View>
-                <Text>{convertToFeetAndInches(data)}</Text>
-              </View>
-            )
-          }}
-          onValueChange={(data) => {
-            setSelectedHeight(data)
-          }}
-          wrapperHeight={SCREEN_HEIGHT * 0.55}
-          wrapperBackground={palette.white}
-          itemHeight={60}
-          highlightColor={palette.black2}
-          highlightBorderWidth={2}
+      <Box marginBottom={'xxxl'}>
+        <HeightPicker
+          isPostEdit={true}
+          selectedValue={defaultValue}
+          onValueChange={(item) => setSelectedHeight(item)}
         />
-      </ScrollView>
+      </Box>
+      {/* </ScrollView> */}
       <AlwaysVisibleLabel />
     </EditProfileContainer>
   )

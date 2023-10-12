@@ -22,6 +22,7 @@ import { Divider } from '../../components'
 import { EditProfileCheckboxVisibility } from '../../components/EditProfileComponents/EditProfileCheckboxVisibility'
 import { EditProfileTextInput } from '../../components/EditProfileComponents/EditProfileTextInput'
 import { ampli } from '../../ampli'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
@@ -93,18 +94,36 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
         occupation_visible: visibleOnProfile,
       }
       ampli.fillOccupation({ occupation: value })
+      addAuthBreadCrumbs(
+        'SIGN_UP_SINGLE_ANSWER_SCREEN',
+        'input',
+        'Fill Occupation',
+        { input: value }
+      )
     } else if (version == SignUpSingleAnswerVersion.JOB_TITLE) {
       payload = {
         job_title: value,
         job_title_visible: visibleOnProfile,
       }
       ampli.fillJobTitle({ jobTitle: value })
+      addAuthBreadCrumbs(
+        'SIGN_UP_SINGLE_ANSWER_SCREEN',
+        'input',
+        'Fill Job Title',
+        { input: value }
+      )
     } else if (version == SignUpSingleAnswerVersion.SCHOOL) {
       payload = {
         school: value,
         school_visible: visibleOnProfile,
       }
       ampli.fillSchool({ school: value })
+      addAuthBreadCrumbs(
+        'SIGN_UP_SINGLE_ANSWER_SCREEN',
+        'input',
+        'Fill School',
+        { input: value }
+      )
     }
 
     await mutateUpdateUserProfile(payload)

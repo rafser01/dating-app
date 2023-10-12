@@ -41,6 +41,7 @@ import { onboardingProgress } from '../../service/helper'
 import { AgeComponent } from '../../components/Age/age'
 
 import { RestyleText } from '../../components/ReStyleText'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false)
@@ -73,7 +74,6 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
           : 'unknown'
         ampli.identify(undefined, { dob: response.birth_date, yob })
         ampli.fillDateOfBirth({ dob: response.birth_date, yob })
-
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_NOTIFICATION_SCREEN'
         )
@@ -87,12 +87,22 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
 
   const handleBirthdayChange = (event: { type: string }, date?: Date) => {
     if (event?.type == 'dismissed' && age < 18 && !date) {
+      addAuthBreadCrumbs(
+        'SIGN_UP_BIRTHDAY_SCREEN',
+        'click',
+        'Fill Date of Birth -> age less than 18'
+      )
       setShowDatePicker(false)
       setValid(false)
       return
     }
     if (event?.type == 'dismissed') {
       setShowDatePicker(false)
+      addAuthBreadCrumbs(
+        'SIGN_UP_BIRTHDAY_SCREEN',
+        'click',
+        'Fill Date of Birth -> dismissed'
+      )
       return
     }
     if (date) {
@@ -100,6 +110,12 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
       setBirthdate(date)
       setAge(getAge(date))
       setValid(true)
+      addAuthBreadCrumbs(
+        'SIGN_UP_BIRTHDAY_SCREEN',
+        'click',
+        'Fill Date of Birth',
+        { select: date }
+      )
     }
   }
 
@@ -124,6 +140,11 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const handleConfirm = () => {
     setConfirmInfoModalOpen(false)
     setConfirmedInfo(true)
+    addAuthBreadCrumbs(
+      'SIGN_UP_BIRTHDAY_SCREEN',
+      'click',
+      'Fill Date of Birth -> confirm'
+    )
   }
 
   useEffect(() => {

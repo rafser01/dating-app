@@ -9,6 +9,7 @@ import { SignUpWelcomeVersion } from './SignUpWelcomeScreen.props'
 import { TxKeyPath } from '../../i18n/i18n'
 import { Color } from '../../theme/color'
 import { ampli } from '../../ampli'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const styles = StyleSheet.create({
   welcomeContainer: {
@@ -81,10 +82,21 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
   const onPressContinue = () => {
     if (nextScreen == 'SIGN_UP_NAME_SCREEN') {
       ampli.fillWelcome()
+      addAuthBreadCrumbs('SIGN_UP_NEW_WELCOME_SCREEN', 'click', 'Fill  Welcome')
     } else if (nextScreen == 'SIGN_UP_LOCATION_SCREEN') {
       ampli.fillBasicInfoIntro()
+      addAuthBreadCrumbs(
+        'SIGN_UP_NEW_WELCOME_SCREEN',
+        'click',
+        'Fill Basic Info Intro'
+      )
     } else if (nextScreen == 'SIGN_UP_PHOTOS_SCREEN') {
       ampli.fillPersonalityLeadIntro()
+      addAuthBreadCrumbs(
+        'SIGN_UP_NEW_WELCOME_SCREEN',
+        'click',
+        'Fill Personality Lead Intro'
+      )
     }
     navigation.navigate(nextScreen)
   }
