@@ -1158,21 +1158,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 <ElementWithCommentsWrapper
                   recommended_user={recommendedUser}
                   ref={elementWithCommentsWrapperRef}>
-                  {/* {recommendedUser?.liked_image_id && (
-                    <CommentedPicture
-                      paddingHorizontal={0}
-                      me={user as RecommendedUser}
-                      liked_image_id={recommendedUser?.liked_image_id}
-                      isSuperLike={recommendedUser?.super_like}
-                      comment={
-                        recommendedUser.comment ||
-                        (recommendedUser?.super_like
-                          ? translate('likesDecision.sent_You_A_superlike')
-                          : translate('likesDecision.liked_your_photo')) ||
-                        ''
-                      }
-                    />
-                  )} */}
                   {recommendedUser?.liked_quote_id ||
                   recommendedUser?.liked_image_id ? (
                     <CommentedElement
@@ -1188,6 +1173,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                           duration: 1000,
                         })
                       }}
+                      onKeyboardOpen={() => {
+                        elementWithCommentsWrapperRef?.current?.onKeyboardOpen()
+                      }}
+                      onKeyboardClose={() =>
+                        elementWithCommentsWrapperRef?.current?.onKeyboardClose()
+                      }
                     />
                   ) : null}
                 </ElementWithCommentsWrapper>

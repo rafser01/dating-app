@@ -51,6 +51,12 @@ export const ElementWithCommentsWrapper: React.FC<Props> = forwardRef(
       show: () => {
         containerTranslateY.value = withTiming(0, { duration: 500 })
       },
+      onKeyboardOpen: () => {
+        containerTranslateY.value = withTiming(-100, { duration: 500 })
+      },
+      onKeyboardClose: () => {
+        containerTranslateY.value = withTiming(100, { duration: 500 })
+      },
     }))
 
     return (

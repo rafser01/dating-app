@@ -46,6 +46,8 @@ type Props = {
   onMinimize: () => void
   mutateUpsertGrade: (v: TUpsertGradeRequest) => void
   onMatch: () => void
+  onKeyboardOpen: () => void
+  onKeyboardClose: () => void
 }
 let inputValue = ''
 export const CommentedElement: React.FC<Props> = forwardRef(
@@ -57,6 +59,8 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       onMinimize,
       mutateUpsertGrade,
       onMatch,
+      onKeyboardOpen,
+      onKeyboardClose,
     },
     ref
   ) => {
@@ -132,22 +136,12 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       }, 1000)
     }, [prompt])
     useEffect(() => {
-      Keyboard.addListener('keyboardDidShow', (evt) => {
-        if (Platform.OS == 'ios') {
-          actionViewRef?.current?.measure((fx, fy, width, height, px, py) => {
-            const overLap = py - evt?.endCoordinates?.screenY
-            const overlapWithCommentBox = 60 + overLap
-            actionContainerTranslateY.value = withTiming(
-              -overlapWithCommentBox,
-              { duration: 500 }
-            )
-            isKeyboardOpen.value = withTiming(1, { duration: 500 })
-          })
-        }
+      Keyboard.addListener('keyboardDidShow', () => {
+        onKeyboardOpen && onKeyboardOpen()
       })
-      Keyboard.addListener('keyboardWillHide', () => {
-        actionContainerTranslateY.value = withTiming(0, { duration: 500 })
-        isKeyboardOpen.value = withTiming(0, { duration: 500 })
+
+      Keyboard.addListener('keyboardDidHide', () => {
+        onKeyboardClose && onKeyboardClose()
       })
     }, [])
     useImperativeHandle(ref, () => ({
@@ -267,7 +261,6 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
       }
     }, [])
-
     const AnimatedImage = Animated.createAnimatedComponent(FastImage)
     const renderImageView = () => {
       return (
