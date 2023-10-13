@@ -32,7 +32,13 @@ export const captureException = (
 ) => {
   Sentry.withScope((scope: Sentry.Scope) => {
     scope.setExtra(type, extraValue)
-    Sentry.captureException(error)
+    Sentry.captureException(
+      typeof error == 'string'
+        ? error
+        : typeof error == 'object'
+        ? JSON.stringify(error)
+        : ''
+    )
   })
 }
 
