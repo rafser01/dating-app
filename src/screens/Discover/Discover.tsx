@@ -938,7 +938,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       py: SCROLL_VIEW_TOP_DISCOVER,
     })
 
-    discoverStyleOpacity.value = withTiming(0.02, { duration: 500 })
+    discoverStyleOpacity.value = withTiming(Platform.OS == 'ios' ? 0.02 : 0, {
+      duration: 500,
+    })
     setLikesDecisionVisible(true)
     setShowTab(false)
 
