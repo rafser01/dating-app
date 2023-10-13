@@ -102,7 +102,7 @@ const SettingsEditProfile = () => {
     userImagesData?.filter((imageData) => !imageData.deleted) || []
 
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
-    queryKey: ['UserQuotes', user?.id],
+    queryKey: [`UserQuotes${user?.id}`],
     queryFn: () => getUserQuotes(user?.id),
   })
 

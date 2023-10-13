@@ -428,6 +428,7 @@
     "matchWith": "Match with",
     "writeAMessage": "Write a message",
     "liked_your_photo": "Liked your photo",
-    "sent_You_A_superlike": "Sent you a Superlike"
+    "sent_You_A_superlike": "Sent you a Superlike",
+    "liked_your_prompt": "%{name} liked your prompt"
   }
 }
