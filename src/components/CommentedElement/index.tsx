@@ -3,7 +3,6 @@ import React, {
   useEffect,
   useImperativeHandle,
   useRef,
-  useState,
 } from 'react'
 
 import Animated, {
@@ -13,9 +12,16 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
-import { TouchableOpacity, Text } from 'react-native'
+import {
+  TouchableOpacity,
+  Text,
+  Keyboard,
+  Platform,
+  StyleSheet,
+} from 'react-native'
+import KeyboardManager from 'react-native-keyboard-manager'
 
-import { RestyleText } from '../ReStyleText'
+import { ReStyleTextInput, RestyleText } from '../ReStyleText'
 import { translate } from '../../i18n'
 import { RecommendedUser } from '../../fetchers/users.types'
 import { useQuery, useQueryClient } from 'react-query'
@@ -28,7 +34,6 @@ import { palette, typography } from '../../theme'
 import { spacing } from '../../theme/spacing'
 import { TitleBar } from '../../screens/LikesDecision/component/TitleBar'
 import { Action } from '../../screens/LikesDecision/component/Action'
-import { TextBox } from '../../screens/LikesDecision/component/TextBox'
 import { getImageUrl } from '../../utils/media'
 import FastImage from 'react-native-fast-image'
 import { TUpsertGradeRequest } from '../../fetchers/grades.types'
@@ -42,6 +47,7 @@ type Props = {
   mutateUpsertGrade: (v: TUpsertGradeRequest) => void
   onMatch: () => void
 }
+let inputValue = ''
 export const CommentedElement: React.FC<Props> = forwardRef(
   (
     {
@@ -56,7 +62,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
   ) => {
     const type = recommend_user?.liked_image_id ? 'image' : 'quote'
     const isExpandedRef = useRef(0)
-    const [inputText, setInputText] = useState<string>('')
+    const actionViewRef = useRef()
     const { user } = useSelector((state: RootState) => state.auth)
     const width_height_of_element = Math.round(SCREEN_WIDTH * 0.8)
     const queryClient = useQueryClient()
@@ -125,6 +131,25 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         containerShortViewOpacity.value = withTiming(1, { duration: 500 })
       }, 1000)
     }, [prompt])
+    useEffect(() => {
+      Keyboard.addListener('keyboardDidShow', (evt) => {
+        if (Platform.OS == 'ios') {
+          actionViewRef?.current?.measure((fx, fy, width, height, px, py) => {
+            const overLap = py - evt?.endCoordinates?.screenY
+            const overlapWithCommentBox = 60 + overLap
+            actionContainerTranslateY.value = withTiming(
+              -overlapWithCommentBox,
+              { duration: 500 }
+            )
+            isKeyboardOpen.value = withTiming(1, { duration: 500 })
+          })
+        }
+      })
+      Keyboard.addListener('keyboardWillHide', () => {
+        actionContainerTranslateY.value = withTiming(0, { duration: 500 })
+        isKeyboardOpen.value = withTiming(0, { duration: 500 })
+      })
+    }, [])
     useImperativeHandle(ref, () => ({
       onExtend: () => {
         isExpanding.value = withTiming(1, { duration: 500 })
@@ -186,9 +211,15 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       ],
     }))
 
+    const actionContainerTranslateY = useSharedValue(0)
     const actionStyle = useAnimatedStyle(() => ({
       opacity: interpolate(isExpanding.value, [0, 1], [0, 1]),
       marginTop: interpolate(isExpanding.value, [0, 1], [-50, 20]),
+      transform: [
+        {
+          translateY: actionContainerTranslateY.value,
+        },
+      ],
     }))
     const imageCardStyle = useAnimatedStyle(() => ({
       height: interpolate(
@@ -230,6 +261,12 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         </Animated.View>
       )
     }
+    useEffect(() => {
+      KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
+      return () => {
+        KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
+      }
+    }, [])
 
     const AnimatedImage = Animated.createAnimatedComponent(FastImage)
     const renderImageView = () => {
@@ -250,6 +287,24 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         </Animated.View>
       )
     }
+    const isKeyboardOpen = useSharedValue(0)
+    const inputGroupStyle = useAnimatedStyle(() => ({
+      width: '100%',
+      height: 60,
+      borderWidth: 2,
+      borderColor: palette.grey5,
+      borderRadius: 10,
+      justifyContent: 'center',
+      paddingHorizontal: 10,
+      marginBottom: 15,
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: interpolateColor(
+        isKeyboardOpen.value,
+        [0, 1],
+        ['transparent', palette.white]
+      ),
+    }))
 
     return (
       <>
@@ -295,13 +350,22 @@ export const CommentedElement: React.FC<Props> = forwardRef(
             </Animated.View>
             <Animated.View style={commentViewTriAngle}></Animated.View>
           </>
-          <Animated.View style={actionStyle}>
-            <TextBox
-              inputText={inputText}
-              setInputText={setInputText}
-              type={'message'}
-              style={{ backgroundColor: palette.white }}
-            />
+          <Animated.View ref={actionViewRef} style={actionStyle}>
+            <Animated.View style={inputGroupStyle}>
+              <ReStyleTextInput
+                returnKeyType="next"
+                maxLength={180}
+                multiline={true}
+                placeholder={translate('likesDecision.writeAMessage')}
+                placeholderTextColor={palette.grey4}
+                onChangeText={(text) => (inputValue = text)}
+                style={
+                  Platform.OS == 'ios'
+                    ? styles.inputTextiOS
+                    : styles.inputTextAndroid
+                }
+              />
+            </Animated.View>
             <Action
               close={onMinimize}
               cancelText={translate('common.cancel')}
@@ -316,11 +380,12 @@ export const CommentedElement: React.FC<Props> = forwardRef(
                   liked: true,
                   source: 'discover',
                 }
-                if (inputText?.length) {
-                  payload.message = inputText
+                if (inputValue?.length) {
+                  payload.message = inputValue
                 }
                 mutateUpsertGrade(payload)
                 onMatch()
+                onMinimize()
               }}
             />
           </Animated.View>
@@ -329,3 +394,8 @@ export const CommentedElement: React.FC<Props> = forwardRef(
     )
   }
 )
+
+const styles = StyleSheet.create({
+  inputTextiOS: { flex: 0.9, lineHeight: 13 },
+  inputTextAndroid: { flex: 0.9, paddingVertical: 20, height: 80 },
+})

@@ -66,7 +66,6 @@ import { DiscoverContent } from './Discover.styled'
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
 import MessageIconRegular from '../../assets/icons/Message_v2_icon.png'
-import MessageIconSuperLike from '../../assets/icons/message-superlike.png'
 import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
@@ -1336,9 +1335,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             {recommendedUser.interested && (
               <RoundButton
                 image={
-                  recommendedUser?.super_like
-                    ? MessageIconSuperLike
-                    : MessageIconRegular
+                  MessageIconRegular
+                  // recommendedUser?.super_like // TODO: for superlike
+                  //   ? MessageIconSuperLike
+                  //   : MessageIconRegular
                 }
                 size={25}
                 disabled={isOutOfLikes}
