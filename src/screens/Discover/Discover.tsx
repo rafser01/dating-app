@@ -1178,9 +1178,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                       onKeyboardOpen={() => {
                         elementWithCommentsWrapperRef?.current?.onKeyboardOpen()
                       }}
-                      onKeyboardClose={() =>
+                      onKeyboardClose={() => {
                         elementWithCommentsWrapperRef?.current?.onKeyboardClose()
-                      }
+                      }}
                     />
                   ) : null}
                 </ElementWithCommentsWrapper>

@@ -47,9 +47,12 @@ export const ElementWithCommentsWrapper: React.FC<Props> = forwardRef(
           -viewRef?.current?.height || 150,
           { duration: 500 }
         )
+        containerOpacity.value = withTiming(0, { duration: 500 })
       },
       show: () => {
-        containerTranslateY.value = withTiming(0, { duration: 500 })
+        containerTranslateY.value = withTiming(0, { duration: 500 }, () => {
+          containerOpacity.value = withTiming(1, { duration: 500 })
+        })
       },
       onKeyboardOpen: () => {
         containerTranslateY.value = withTiming(-100, { duration: 500 })
