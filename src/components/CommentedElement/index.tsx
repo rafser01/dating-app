@@ -332,7 +332,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
               <RestyleText
                 lineHeight={comment?.length > 60 ? 28 : 40}
                 fontWeight="700"
-                fontSize={22}
+                fontSize={Platform.OS == 'ios' ? 22 : 16}
                 fontFamily={typography.nats}
                 numberOfLines={2}
                 ellipsizeMode="tail"
