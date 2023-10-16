@@ -207,6 +207,11 @@ const App = () => {
    * Define Task in TaskManager for background service
    */
   useEffect(() => {
+    if (!ampli.isLoaded) {
+      ampli.load({
+        client: { apiKey: Config.AMPLITUDE_API_KEY },
+      })
+    }
     // This is works on android.
     TaskManager.defineTask(BACKGROUND_NOTIFICATION_TASK, async () => {
       store?.dispatch(getConversationsThunk())

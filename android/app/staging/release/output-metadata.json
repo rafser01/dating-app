@@ -11,8 +11,8 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 278,
-      "versionName": "3.17.9",
+      "versionCode": 282,
+      "versionName": "3.18.3",
       "outputFile": "app-staging-release.apk"
     }
   ],

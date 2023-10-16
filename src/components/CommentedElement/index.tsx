@@ -38,6 +38,7 @@ import { getImageUrl } from '../../utils/media'
 import FastImage from 'react-native-fast-image'
 import { TUpsertGradeRequest } from '../../fetchers/grades.types'
 import { ampli } from '../../ampli'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 type Props = {
   comment: string | null
@@ -331,10 +332,11 @@ export const CommentedElement: React.FC<Props> = forwardRef(
               <RestyleText
                 lineHeight={comment?.length > 60 ? 28 : 40}
                 fontWeight="700"
-                fontSize={22}
+                fontSize={Platform.OS == 'ios' ? 22 : 16}
                 fontFamily={typography.nats}
                 numberOfLines={2}
-                ellipsizeMode="tail">
+                ellipsizeMode="tail"
+                style={dynamicCSS('marginTop', Platform.OS == 'ios' ? 0 : -10)}>
                 {comment ||
                   translate('likesDecision.liked_your_prompt', {
                     name: recommend_user.first_name,

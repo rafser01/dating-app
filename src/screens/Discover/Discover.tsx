@@ -135,7 +135,7 @@ import {
   Z_INDEX_DISCOVER_FULL_SCREEN_LOADER,
 } from '../../constants/animation'
 import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
-import { mergeRecommendations } from '../../utils/helper'
+import { isIOS, mergeRecommendations } from '../../utils/helper'
 import { useIsFocused } from '@react-navigation/native'
 import { PermissionHandler } from '../../utils/permission-handler'
 import { setSubscriptionVisibility } from '../../store/common'
@@ -931,27 +931,52 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }))
   const commentedElementRef = useRef()
   const onExtend = () => {
-    const width = Math.round(SCREEN_WIDTH * 0.9)
-    elementWithCommentsWrapperRef?.current?.animateToCenter({
-      width,
-      height: width,
-      py: SCROLL_VIEW_TOP_DISCOVER,
-    })
+    const action = () => {
+      const width = Math.round(SCREEN_WIDTH * 0.9)
+      elementWithCommentsWrapperRef?.current?.animateToCenter({
+        width,
+        height: width,
+        py: SCROLL_VIEW_TOP_DISCOVER,
+      })
 
-    discoverStyleOpacity.value = withTiming(Platform.OS == 'ios' ? 0.02 : 0, {
-      duration: 500,
-    })
-    setLikesDecisionVisible(true)
-    setShowTab(false)
-
-    commentedElementRef?.current?.onExtend(width, 0, 0)
+      discoverStyleOpacity.value = withTiming(Platform.OS == 'ios' ? 0.02 : 0, {
+        duration: 500,
+      })
+      if (Platform.OS == 'ios') {
+        hideOnExtendingElements(true)
+      }
+      commentedElementRef?.current?.onExtend(width, 0, 0)
+    }
+    if (Platform.OS == 'android') {
+      hideOnExtendingElements(true)
+      setTimeout(() => {
+        action()
+      }, 100)
+    } else {
+      action()
+    }
+  }
+  const hideOnExtendingElements = (value: boolean) => {
+    setLikesDecisionVisible(value)
+    setShowTab(!value)
   }
   const onCloseCommentedElement = () => {
-    elementWithCommentsWrapperRef?.current?.backToTop()
-    commentedElementRef?.current?.onClose()
-    discoverStyleOpacity.value = withTiming(1, { duration: 500 })
-    setLikesDecisionVisible(false)
-    setShowTab(true)
+    const action = () => {
+      elementWithCommentsWrapperRef?.current?.backToTop()
+      commentedElementRef?.current?.onClose()
+      discoverStyleOpacity.value = withTiming(1, { duration: 500 })
+      if (isIOS()) {
+        hideOnExtendingElements(false)
+      }
+    }
+    if (!isIOS()) {
+      hideOnExtendingElements(false)
+      setTimeout(() => {
+        action()
+      }, 100)
+    } else {
+      action()
+    }
   }
   return (
     <DynamicView
@@ -1178,9 +1203,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                       onKeyboardOpen={() => {
                         elementWithCommentsWrapperRef?.current?.onKeyboardOpen()
                       }}
-                      onKeyboardClose={() =>
+                      onKeyboardClose={() => {
                         elementWithCommentsWrapperRef?.current?.onKeyboardClose()
-                      }
+                      }}
                     />
                   ) : null}
                 </ElementWithCommentsWrapper>
