@@ -76,6 +76,8 @@ import { updateImageLoader } from '../../store/common'
 import { SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF } from '../../constants/staticValue'
 import { useNavigation } from '@react-navigation/native'
 import { SCREEN_HEIGHT } from '../../constants'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { palette } from '../../theme'
 
 const DiscoverProfile = forwardRef(
   (
@@ -705,6 +707,7 @@ const DiscoverProfile = forwardRef(
             styles.marginHorizontal20,
             rootBlurViewStyle,
             { marginTop: -SCREEN_HEIGHT },
+            dynamicCSS('backgroundColor', palette.white),
           ]}
         />
         {user && ( // Non scrolled title
