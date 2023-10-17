@@ -20,7 +20,7 @@ import { TUser } from '../../fetchers/users.types'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import Text from '../../components/Text'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import { palette, theme } from '../../theme'
+import { palette, theme, typography } from '../../theme'
 import ShieldIcon from '../../assets/icons/ShieldIcon.png'
 import messageHandler from '../../utils/message-handler'
 
@@ -49,6 +49,8 @@ import { captureException } from '@sentry/react-native'
 import { SignUpWelcomeVersion } from '../SignUpWelcomeScreen'
 import { updateUserProfile } from '../../fetchers/users'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { Box } from '../../components/Box'
+import { RestyleText } from '../../components/ReStyleText'
 
 const CELL_COUNT = 6
 
@@ -297,13 +299,29 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         disabled={code.length < 6}
         loading={loadingConfirmOTP || loadingCreateOTP}
         onNextPress={handleConfirmOTP}>
-        <Text color="paragraph">
-          Sent to {phone.replace(/\(|\)/g, '').replace('-', ' ')}
-          <Text color="primary" onPress={() => navigation.goBack()}>
+        <Box flexDirection="row">
+          <Text font={'poppins'} color={palette.grey8}>
+            Sent to {phone.replace(/\(|\)/g, '').replace('-', ' ')}
+          </Text>
+          <Box
+            marginHorizontal={'tiny'}
+            justifyContent="center"
+            alignSelf="center"
+            width={4}
+            height={4}
+            borderRadius={2}
+            backgroundColor="grey8">
+            {/* <Text color={palette.grey8} size={24}>{} .</Text> */}
+          </Box>
+          <RestyleText
+            fontFamily={'Poppins-SemiBold'}
+            fontSize={14}
+            color="primary"
+            onPress={() => navigation.goBack()}>
             {' '}
             {translate('signupOtp.edit')}
-          </Text>
-        </Text>
+          </RestyleText>
+        </Box>
         <CodeField
           ref={ref}
           {...props}
@@ -327,6 +345,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
                 isFocused && styles.inputCellHighLighted,
               ]}>
               <Text
+                style={styles.inputCode}
                 size={Platform.OS == 'ios' ? 26 : 24}
                 weight="400"
                 align="center"
@@ -337,7 +356,12 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           )}
         />
         <TouchableOpacity onPress={handleShowActionSheetWithOptions}>
-          <Text color="primary">{translate('signupOtp.didntGetCode')}</Text>
+          <RestyleText
+            fontFamily={'Poppins-SemiBold'}
+            fontSize={14}
+            color="primary">
+            {translate('signupOtp.didntGetCode')}
+          </RestyleText>
         </TouchableOpacity>
       </SignUpTemplate>
     </>
@@ -359,6 +383,7 @@ const styles = StyleSheet.create({
   inputCellHighLighted: {
     borderBottomColor: palette.primary,
   },
+  inputCode: { fontFamily: typography['poppins-semibold'], height: 40 },
 })
 
 export default SignUpOTPScreen
