@@ -193,8 +193,8 @@
     "everyNowAndThen": "Every now and then"
   },
   "signupWelcomeScreen": {
-    "title_1": "Welcome to Gather.",
-    "continue_1": "Continue",
+    "title_1": "You're one of a kind. \nMake your profile \nthat way, too.",
+    "continue_1": "Enter Basic Info",
     "title_2": "Adding basic info leads to better matches.",
     "continue_2": "Enter basic information",
     "profilesWithPersonalityLeadToBetterConvos": "Profiles with personality lead to better convos.",
@@ -265,8 +265,8 @@
   "signupPhoneNumber": {
     "errorReported": "Error Reported",
     "thanksForReportingError": "Thanks for reporting this error.",
-    "whatIsYourCell": "What’s your cell phone number?",
-    "willSendYouTextVerification": "We'll send you a text with a verification code to make sure you're real. Message and data rates may apply.",
+    "whatIsYourCell": "What's your phone number?",
+    "willSendYouTextVerification": "Gather will send you a text with a verification code. \nMessage and data rates may apply.",
     "hmm": "Hmm..."
   },
   "signupPhotos": {

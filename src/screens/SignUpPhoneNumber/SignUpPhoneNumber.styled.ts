@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     width: '65%',
     fontSize: 34,
     paddingBottom: 10,
-    letterSpacing: 2,
+    letterSpacing: 1,
     fontFamily: typography['poppins-semibold'],
     height: 40,
     marginTop: 17,

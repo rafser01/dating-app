@@ -3,13 +3,14 @@ import { translate } from '../../i18n'
 // import { ampli } from '../../ampli'
 import { StyleSheet, View, Text, Image, TouchableOpacity } from 'react-native'
 import GrapeFadedImage from '../../assets/images/grapes-faded-bg.png'
-import { theme } from '../../theme'
+import { theme, typography } from '../../theme'
 import { scale } from '../../utils/media'
 import { SignUpWelcomeVersion } from './SignUpWelcomeScreen.props'
 import { TxKeyPath } from '../../i18n/i18n'
 import { Color } from '../../theme/color'
 import { ampli } from '../../ampli'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { Box } from '../../components/Box'
 
 const styles = StyleSheet.create({
   welcomeContainer: {
@@ -26,14 +27,14 @@ const styles = StyleSheet.create({
     marginHorizontal: 5,
   },
   welcomeText: {
-    fontWeight: 'bold',
+    fontWeight: '800',
     color: Color.BLACK,
     letterSpacing: -1.57,
-    fontSize: 32,
+    fontSize: 38,
     marginBottom: 42,
     marginLeft: 8,
     marginRight: 8,
-    fontFamily: 'Times-Bold',
+    fontFamily: typography.sourceSerif4,
   },
   welcomeGrapeImage: {
     height: 200,
@@ -51,7 +52,7 @@ const styles = StyleSheet.create({
     fontStyle: 'normal',
     fontWeight: 'bold',
     color: Color.WHITE,
-    fontSize: 14,
+    fontSize: 16,
   },
 })
 
@@ -106,7 +107,9 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
       <View style={styles.welcomeContainer}>
         <View style={styles.welcomeInnerContainer}>
           <Text style={styles.welcomeText}>{translate(titleText)}</Text>
-          <Image style={styles.welcomeGrapeImage} source={GrapeFadedImage} />
+          <Box justifyContent="center" alignItems="center" marginTop={'xxl'}>
+            <Image style={styles.welcomeGrapeImage} source={GrapeFadedImage} />
+          </Box>
         </View>
 
         <TouchableOpacity
