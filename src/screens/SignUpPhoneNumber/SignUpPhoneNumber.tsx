@@ -112,7 +112,7 @@ const SignUpPhoneNumberScreen = ({
         loading={loadingCreateOTP}
         onNextPress={handleNextPress}>
         <SignUpPhoneNumberContainer>
-          <SignUpPhoneNumberCountryCode />
+          <SignUpPhoneNumberCountryCode style={styles.countryCode} />
           <Input
             ref={input}
             value={phone}
@@ -121,6 +121,7 @@ const SignUpPhoneNumberScreen = ({
             style={styles.inputStyle}
             keyboardType="numeric"
             maxLength={12}
+            size
           />
         </SignUpPhoneNumberContainer>
       </SignUpTemplate>

@@ -17,4 +17,6 @@ export const typography: Record<Fonts, string> = {
   timesBold: 'Times-Bold',
   sourceSerif4: 'Source Serif 4',
   poppins: 'Poppins',
+  'poppins-medium': 'Poppins-Medium',
+  'poppins-semibold': 'Poppins-SemiBold',
 }

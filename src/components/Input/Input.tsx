@@ -3,8 +3,9 @@ import { palette } from '../../theme/palette'
 import { typography } from '../../theme/typography'
 import { margin } from '../Margin/Margin'
 import { InputProps } from './Input.props'
+import { TextInput } from 'react-native'
 
-const Input = styled.TextInput.attrs({
+const Input = styled(TextInput).attrs({
   selectionColor: palette.accent,
 })<InputProps>`
   font-family: ${typography.alata};
