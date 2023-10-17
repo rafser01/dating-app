@@ -37,14 +37,15 @@
     "exclamatory_sign": "!"
   },
   "landing": {
-    "signupAgree": "By signing up, you agree to our ",
+    "signupAgree": "By tapping ‘Sign in’ / Create account’, you agree to our ",
     "terms": "Terms of Service",
     "learnHowWeProcessYourData": ". Learn how we process your data in our ",
     "privacyPolicy": "Privacy Policy",
     "and": " and ",
     "cookiePolicy": "Cookie Policy",
     "createAccount": "Create account",
-    "signIn": "Sign In"
+    "signIn": "Sign In",
+    "funInternationalCatholic": "Fun. Intentional. Catholic."
   },
   "deleteAccountLanding": {
     "thanksForSpendingTime": "Thanks for spending time with us :)",
