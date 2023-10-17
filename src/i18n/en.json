@@ -250,7 +250,8 @@
   },
   "signupName": {
     "whatIsYourName": "What's your name?",
-    "whatShouldYourMatchesCallYou": "What should your matches call you?"
+    "whatShouldYourMatchesCallYou": "What should your matches call you?",
+    "firstNameRequired": "First name (required)"
   },
   "signupNotfications": {
     "neverMissAMesasge": "Never miss a message from someone great",

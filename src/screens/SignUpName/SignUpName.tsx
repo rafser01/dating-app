@@ -9,7 +9,7 @@ import { SignUpNameProps } from './SignUpName.props'
 import Input from '../../components/Input'
 import { SignUpPhoneNameContainer } from './SignUpName.styled'
 import ProgressBar from '../../components/ProgressBar'
-import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+
 import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
@@ -76,7 +76,8 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
                 input: name,
               })
             }}
-            style={styles.inputStyle}
+            placeholder={translate('signupName.firstNameRequired')}
+            style={styles.inputStyle(name)}
             autoFocus
           />
         </SignUpPhoneNameContainer>
@@ -90,5 +91,9 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
 export default SignUpNameScreen
 
 const styles = StyleSheet.create({
-  inputStyle: { flex: 1, fontSize: IS_BIG_SCREEN ? 38 : 34 },
+  inputStyle: (name: string) => ({
+    flex: 1,
+    fontSize: name?.length ? 30 : 24,
+    fontStyle: name?.length ? 'normal' : 'italic',
+  }),
 })
