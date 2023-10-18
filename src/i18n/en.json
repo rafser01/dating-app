@@ -245,9 +245,10 @@
     "figuringOutDatingGoals": "Figuring out my dating goals"
   },
   "signupLocation": {
-    "youWillNeedToEnableLocation": "You'll need to enable your location in order to use Gather",
+    "youWillNeedToEnableLocation": "You'll need to enable your \nlocation in order to use Gather",
     "myLocation": "%{MY_LOCATION} my location",
-    "currentLocation": "Current Location: %{location}"
+    "currentLocation": "Current Location: %{location}",
+    "whereDoYouLive": "Where do you live?"
   },
   "signupName": {
     "whatIsYourName": "What's your name?",
