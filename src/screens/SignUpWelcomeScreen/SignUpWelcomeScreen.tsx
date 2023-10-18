@@ -25,6 +25,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginHorizontal: 5,
+    paddingHorizontal: 10,
   },
   welcomeText: {
     fontWeight: '800',
@@ -42,7 +43,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   welcomeButton: {
-    height: scale(80),
+    height: scale(100),
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
