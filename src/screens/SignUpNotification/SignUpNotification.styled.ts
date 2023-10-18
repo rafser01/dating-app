@@ -4,9 +4,6 @@ import { SCREEN_WIDTH } from '../../constants/layout'
 
 export const ICON_OFFSET = SCREEN_WIDTH * 0.05
 
-export const SignUpNotificationContainer = styled.View`
-  flex-direction: column;
-`
 export const SignUpNotificationButton = styled.TouchableOpacity`
   border-radius: 25px;
   width: ${() => (IS_BIG_SCREEN ? 200 : 150)}px;

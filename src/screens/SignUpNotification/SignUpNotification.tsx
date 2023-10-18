@@ -6,11 +6,7 @@ import { getMe, updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpNotificationProps } from './SignUpNotification.props'
-import {
-  SignUpNotificationContainer,
-  SignUpNotificationButton,
-  SignUpNotificationText,
-} from './SignUpNotification.styled'
+import { SignUpNotificationButton } from './SignUpNotification.styled'
 import DisableNotificationsModal from '../../components/DisableNotificationsModal'
 import { testAutomationIds } from '../../constants/testConfig'
 import { Color } from '../../theme/color'
@@ -25,6 +21,10 @@ import { SignUpWelcomeVersion } from '../SignUpWelcomeScreen'
 import ProgressBar from '../../components/ProgressBar'
 import { onboardingProgress } from '../../service/helper'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { Box } from '../../components/Box'
+import { RestyleText } from '../../components/ReStyleText'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import { StyleSheet } from 'react-native'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
@@ -97,7 +97,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
           }}
         />
         {!showConfirmModal && (
-          <SignUpNotificationContainer>
+          <Box marginTop={'large'}>
             <SignUpNotificationButton
               testID={testAutomationIds.testEnableNotification}
               style={{
@@ -111,15 +111,9 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
                 await registerForPushNotificationsAsync()
                 await requestUserPermissionForFCMNotification()
               }}>
-              <SignUpNotificationText
-                style={{
-                  color:
-                    isEnabled === null || !isEnabled
-                      ? theme.colors.black
-                      : theme.colors.white,
-                }}>
+              <RestyleText style={styles.enableTextStyle(isEnabled)}>
                 {translate('signupNotfications.enableNotifications')}
-              </SignUpNotificationText>
+              </RestyleText>
             </SignUpNotificationButton>
             <SignUpNotificationButton
               testID={testAutomationIds.testDisableNotification}
@@ -132,17 +126,11 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
               onPress={() => {
                 setShowConfirmModal(true)
               }}>
-              <SignUpNotificationText
-                style={{
-                  color:
-                    isEnabled === null || isEnabled
-                      ? theme.colors.black
-                      : theme.colors.white,
-                }}>
+              <RestyleText style={styles.disableTextColor(isEnabled)}>
                 {translate('signupNotfications.disableNotifications')}
-              </SignUpNotificationText>
+              </RestyleText>
             </SignUpNotificationButton>
-          </SignUpNotificationContainer>
+          </Box>
         )}
       </SignUpTemplate>
       <ProgressBar progress={progress} />
@@ -151,3 +139,18 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
 }
 
 export default SignUpNotificationScreen
+
+const styles = StyleSheet.create({
+  enableTextStyle: (isEnabled: boolean | null) => ({
+    color:
+      isEnabled === null || !isEnabled
+        ? theme.colors.black
+        : theme.colors.white,
+    fontSize: IS_BIG_SCREEN ? 16 : 14,
+  }),
+  disableTextColor: (isEnabled: boolean | null) => ({
+    color:
+      isEnabled === null || isEnabled ? theme.colors.black : theme.colors.white,
+    fontSize: IS_BIG_SCREEN ? 16 : 14,
+  }),
+})

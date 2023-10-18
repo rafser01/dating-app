@@ -123,7 +123,7 @@ export function AuthNavigator() {
 
   return (
     <Stack.Navigator
-      initialRouteName={'LANDING_SCREEN'}
+      initialRouteName={'SIGN_UP_NOTIFICATION_SCREEN'}
       screenOptions={{
         gestureEnabled: true,
         headerShown: false,
