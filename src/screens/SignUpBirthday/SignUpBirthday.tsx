@@ -160,7 +160,8 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
         title={translate('signupBirthday.whatIsYourBirthday')}
         disabled={age < 18}
         loading={loadingUpdateUserProfile}
-        onNextPress={handleNext}>
+        onNextPress={handleNext}
+        closeIcon={false}>
         <AgeComponent
           age={age}
           birthdate={birthdate}

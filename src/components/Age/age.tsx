@@ -11,6 +11,10 @@ import {
   SignUpBirthdayCantChangeText,
 } from '../../screens/SignUpBirthday/SignUpBirthday.styled'
 import { translate } from '../../i18n'
+import Divider from '../Divider'
+import { Box } from '../Box'
+import { RestyleText } from '../ReStyleText'
+import { typography } from '../../theme'
 
 type Props = {
   birthdate: string | Date
@@ -46,8 +50,16 @@ export const AgeComponent: React.FC<Props> = ({
             maximumDate={new Date()}
           />
           <View>
-            <SignUpBirthdayAgeContainer />
-            <SignUpBirthdayAgeText>Age {age}</SignUpBirthdayAgeText>
+            <Box paddingVertical={'xxl'} paddingHorizontal={'ten'}>
+              <Divider size={2} />
+            </Box>
+            <Box alignItems="center">
+              <RestyleText
+                fontFamily={typography['poppins-semibold']}
+                fontSize={30}>
+                Age {age}
+              </RestyleText>
+            </Box>
             <SignUpBirthdayCantChangeText>
               {source == 'signup'
                 ? translate('signupBirthday.thisCantBeChangedLater')
