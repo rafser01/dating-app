@@ -113,7 +113,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   }, [readConversationUserData, isLoading])
 
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
-    queryKey: ['UserQuotes', authUser.id],
+    queryKey: [`UserQuotes${authUser?.id}`],
     queryFn: () => getUserQuotes(authUser.id),
   })
   const {

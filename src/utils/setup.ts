@@ -1,11 +1,11 @@
-import { Settings, AppEventsLogger } from 'react-native-fbsdk-next'
+import { Settings } from 'react-native-fbsdk-next'
 import { enableScreens } from 'react-native-screens'
-import { LogBox, Platform } from 'react-native'
+import { LogBox } from 'react-native'
 import Config from 'react-native-config'
 
 import { initAxiosInterceptor } from '../fetchers/axios'
 import { setNotificationHandler } from '../utils/push-notifications'
-import { initSentry } from '../utils/sentry'
+import { captureException, initSentry } from '../utils/sentry'
 
 export const setup = async () => {
   initAxiosInterceptor()
@@ -36,14 +36,8 @@ export const setup = async () => {
     Settings.initializeSDK()
     Settings.setAppID(Config.FACEBOOK_APP_ID)
     Settings.setAdvertiserTrackingEnabled(true)
-    // Debug
-    if (Platform.OS == 'ios') {
-      AppEventsLogger.logEvent('TEST_INI_IOS', { TEST: 'GATHER' })
-    } else {
-      AppEventsLogger.logEvent('TEST_INI_ANDROID', { TEST: 'ANDROID' })
-    }
   } catch (error) {
-    alert(error)
+    captureException(error as Error, '', '')
   }
 
   enableScreens()

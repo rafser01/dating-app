@@ -22,6 +22,7 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const SignUpProfileAnswersScreen = ({
   navigation,
@@ -35,7 +36,7 @@ const SignUpProfileAnswersScreen = ({
   })
 
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
-    ['UserQuotes'],
+    [`UserQuotes${user?.id}`],
     () => getUserQuotes(user?.id)
   )
   const userQuotes = userQuotesData || []
@@ -64,7 +65,7 @@ const SignUpProfileAnswersScreen = ({
   const { mutate: mutateUpsertUserQuote, isLoading: loadingUpsertUserQuote } =
     useMutation((body: TUpsertUserQuoteRequest) => upsertUserQuote(body), {
       onSuccess: async () => {
-        queryClient.invalidateQueries({ queryKey: ['UserQuotes'] })
+        queryClient.invalidateQueries({ queryKey: [`UserQuotes${user?.id}`] })
       },
     })
 
@@ -76,6 +77,7 @@ const SignUpProfileAnswersScreen = ({
 
   const handleNext = async () => {
     await mutateUpdateUserProfile({})
+    addAuthBreadCrumbs('SIGN_UP_PROFILE_ANSWERS_SCREEN', 'click', 'NEXT')
   }
 
   return (
@@ -90,6 +92,12 @@ const SignUpProfileAnswersScreen = ({
             answers={userQuotes}
             onUserQuotesChange={async (quote: TUpsertUserQuoteRequest) => {
               await mutateUpsertUserQuote(quote)
+              addAuthBreadCrumbs(
+                'SIGN_UP_PROFILE_ANSWERS_SCREEN',
+                'input',
+                'Fill Prompts',
+                { input: quote?.quote }
+              )
             }}
           />
         </SignUpProfileAnswersContainer>

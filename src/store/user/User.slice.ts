@@ -10,6 +10,7 @@ import { getClosest } from '../../utils/distance'
 import { isNewWeek } from './authStore.helper'
 import { startOfWeek, getWeek } from 'date-fns'
 import { ampli } from '../../ampli'
+import { TAwards } from './User.type'
 
 const initialState = {
   user: {} as TUser | null,
@@ -31,6 +32,11 @@ const initialState = {
   users: {} as { [key: string]: TUser },
   numberOfSessionsOfTheCurrentWeek: 0 as number,
   weekStartDate: null as Date | null,
+  numberOfProfilesExplored: [] as string[],
+  seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile: 0 as number,
+  check_screens: [] as string[],
+  awards: null as TAwards,
+  isSubscriptionAwarded: true as boolean,
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -108,6 +114,8 @@ const UserSlice = createSlice({
       state.isForceSignIn = false
       state.weekStartDate = null
       state.numberOfSessionsOfTheCurrentWeek = 0
+      state.numberOfProfilesExplored = []
+      state.seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile = 0
     },
     updateRefreshNotificationVisibility: (
       state,
@@ -121,19 +129,20 @@ const UserSlice = createSlice({
         payload,
       }: PayloadAction<'referrer' | 'referee' | referrer_msg | 'reset'>
     ) => {
+      // TODO: superlike referral disabled now. Once enabled, comment out these code
       switch (payload) {
-        case 'referee':
-          state.isAwardedAsReferee = true
-          break
-        case 'referrer':
-          state.isAwardedAsReferrer = true
-          break
-        case 'No referrer found':
-          state.isAwardFailed = true
-          break
-        case 'Not valid':
-          state.isAwardFailed = true
-          break
+        // case 'referee':
+        //   state.isAwardedAsReferee = true
+        //   break
+        // case 'referrer':
+        //   state.isAwardedAsReferrer = true
+        //   break
+        // case 'No referrer found':
+        //   state.isAwardFailed = true
+        //   break
+        // case 'Not valid':
+        //   state.isAwardFailed = true
+        //   break
         default:
           state.isAwardFailed = false
           state.isAwardedAsReferee = false
@@ -158,6 +167,35 @@ const UserSlice = createSlice({
           state.numberOfSessionsOfTheCurrentWeek = newCount
         }
       }
+    },
+    updateNumberOfProfilesExplored: (
+      state,
+      { payload }: PayloadAction<{ type: 'increment' | 'reset'; id: string }>
+    ) => {
+      if (payload.type == 'increment') {
+        if (!state?.numberOfProfilesExplored) {
+          state.numberOfProfilesExplored = [payload.id]
+          return
+        }
+        if (state?.numberOfProfilesExplored?.indexOf(payload.id) == -1) {
+          state.numberOfProfilesExplored = [
+            ...state.numberOfProfilesExplored,
+            payload.id,
+          ]
+        }
+      } else if (payload.type == 'reset') {
+        state.numberOfProfilesExplored = []
+      }
+    },
+    updateReferralShareScreenSeen: (state) => {
+      state.seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile =
+        state.numberOfProfilesExplored.length
+    },
+    updateCheckScreens: (state, { payload }: PayloadAction<string[]>) => {
+      state.check_screens = payload
+    },
+    updateAwards: (state, { payload }: PayloadAction<TAwards>) => {
+      state.awards = payload
     },
   },
   name: 'authSlice',
@@ -212,5 +250,9 @@ export const {
   updateReferAward,
   setUsers,
   updateNumberOfSessionsOnCurrentWeek,
+  updateNumberOfProfilesExplored,
+  updateReferralShareScreenSeen,
+  updateCheckScreens,
+  updateAwards,
 } = UserSlice.actions
 export default UserSlice.reducer

@@ -4,7 +4,7 @@ import {
   UploadImageContainer,
   UploadImageRequiredMessage,
 } from './UploadImage.styled'
-import { View } from 'react-native'
+import { Platform, View } from 'react-native'
 import { useMemo } from 'react'
 import ImageCard from '../ImageCard/ImageCard'
 import {
@@ -42,6 +42,12 @@ const UploadImage = ({
     false,
     false,
   ])
+  const imageCardRef0 = useRef()
+  const imageCardRef1 = useRef()
+  const imageCardRef2 = useRef()
+  const imageCardRef3 = useRef()
+  const imageCardRef4 = useRef()
+  const imageCardRef5 = useRef()
   const imagesRender = useMemo(
     () => [...Array(PHOTOS_QUANTITY).keys()],
     [PHOTOS_QUANTITY]
@@ -55,8 +61,8 @@ const UploadImage = ({
     setImageToRemove(photo)
 
     if (userImages.length < 4) {
-      setAlertImagesRequirement && setAlertImagesRequirement(true)
       showActionSheet()
+      setAlertImagesRequirement && setAlertImagesRequirement(true)
     } else {
       if (onRemove) onRemove([photo])
     }
@@ -92,6 +98,50 @@ const UploadImage = ({
   const showActionSheet = () => {
     actionSheet?.current.show()
   }
+  const setImageRef = (ref, index) => {
+    switch (index) {
+      case 0:
+        imageCardRef0.current = ref
+        break
+      case 1:
+        imageCardRef1.current = ref
+        break
+      case 2:
+        imageCardRef2.current = ref
+        break
+      case 3:
+        imageCardRef3.current = ref
+        break
+      case 4:
+        imageCardRef4.current = ref
+        break
+      case 5:
+        imageCardRef5.current = ref
+        break
+    }
+  }
+
+  const getImageRef = (index: number) => {
+    switch (index) {
+      case 0:
+        return imageCardRef0
+        break
+      case 1:
+        return imageCardRef1
+        break
+      case 2:
+        return imageCardRef2
+        break
+      case 3:
+        return imageCardRef3
+        break
+      case 4:
+        return imageCardRef4
+        break
+      case 5:
+        return imageCardRef5
+    }
+  }
   return (
     <View>
       <UploadImageContainer>
@@ -114,6 +164,9 @@ const UploadImage = ({
             shouldOpenImagePicker={openImagePickerIndex === i}
             setImageOrders={setImageOrders}
             imageOrders={imageOrders}
+            ref={(ref) => {
+              setImageRef(ref, i)
+            }}
           />
         ))}
       </UploadImageContainer>
@@ -134,10 +187,20 @@ const UploadImage = ({
         cancelButtonIndex={1}
         tintColor={palette.black}
         onPress={(index) => {
-          setAlertImagesRequirement && setAlertImagesRequirement(false)
           // If update ...
           if (index === UPDATE && imageToRemove) {
-            setOpenImagePickerIndex(imageToRemove?.order_index)
+            // setOpenImagePickerIndex(imageToRemove?.order_index)
+
+            if (Platform.OS == 'ios') {
+              setTimeout(() => {
+                getImageRef(index)?.current?.onUpdatePress()
+              }, 300)
+            } else {
+              getImageRef(index)?.current?.onUpdatePress()
+            }
+            setAlertImagesRequirement && setAlertImagesRequirement(false)
+          } else if (index == 1) {
+            setAlertImagesRequirement && setAlertImagesRequirement(false)
           }
         }}
       />

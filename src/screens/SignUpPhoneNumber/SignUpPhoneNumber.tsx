@@ -21,6 +21,7 @@ import ErrorModal from '../../components/ErroModal'
 import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const SignUpPhoneNumberScreen = ({
   navigation,
@@ -43,7 +44,19 @@ const SignUpPhoneNumberScreen = ({
           login: route.params ? route.params.login : false,
         })
       },
-      onError: () => {
+      onError: (e) => {
+        addAuthBreadCrumbs(
+          'SIGN_UP_PHONE_NUMBER_SCREEN',
+          'error',
+          'api_response',
+          { error: e }
+        )
+        if (phone && phone.length > 8) {
+          ampli.errorInOtpSent({
+            phone: phone,
+            error: JSON.stringify(e),
+          })
+        }
         setShowError(true)
       },
     }
@@ -68,10 +81,17 @@ const SignUpPhoneNumberScreen = ({
   }
 
   const handlePhoneChange = (text: string) => {
+    addAuthBreadCrumbs(
+      'SIGN_UP_PHONE_NUMBER_SCREEN',
+      'input',
+      'Fill Phone Number',
+      { input: text }
+    )
     setPhone(normalizePhone(text))
   }
 
   const handleNextPress = async () => {
+    addAuthBreadCrumbs('SIGN_UP_PHONE_NUMBER_SCREEN', 'click', 'NEXT')
     await mutateCreateOTP(
       phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, '')
     )

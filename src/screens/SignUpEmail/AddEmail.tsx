@@ -30,7 +30,7 @@ import { useMutation } from 'react-query'
 import { TUserUpdateRequest } from '../../fetchers/users.types'
 import { updateUserProfile } from '../../fetchers/users'
 import { useKeyboardEvent } from '../../hooks/use-keyboard-event/useKeyboardEvent'
-
+import { setAdjustPan } from 'rn-android-keyboard-adjust'
 type Props = {
   navigation: AddEmailScreenNavigationProp
   setShowTab: (v: boolean) => void
@@ -128,6 +128,11 @@ export const AddEmail: React.FC<Props> = ({ navigation, setShowTab }) => {
   }))
   const AnimatedTouchableComponent =
     Animated.createAnimatedComponent(TouchableOpacity)
+  useEffect(() => {
+    if (Platform.OS == 'android') {
+      setAdjustPan()
+    }
+  }, [])
 
   return (
     <Box backgroundColor={'primary'} flex={1}>

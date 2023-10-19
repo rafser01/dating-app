@@ -1,7 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { useMutation } from 'react-query'
-import ScrollPicker from 'react-native-wheel-scrollview-picker'
 
 import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -17,22 +16,18 @@ import { AppDispatch, setUser } from '../../store'
 
 import { SignUpSingleAnswerVersion } from '../SignUpSingleAnswer'
 import { onboardingProgress } from '../../service/helper'
-import { ScrollView, View } from 'react-native'
+import { StyleSheet } from 'react-native'
 
-import { convertToFeetAndInches, generateRange } from '../../utils/Signup.Utils'
 import { ampli } from '../../ampli'
-import { Text } from '../../components'
-import { palette } from '../../theme'
-import { SCREEN_HEIGHT } from '../../constants'
 
-const minHeight = 4 * 12 // 4 feet
-const maxHeight = 7 * 12 // 7 feet
-
-const inches = generateRange(minHeight, maxHeight)
+import { Box } from '../../components/Box'
+import { HeightPicker } from '../../components/WheelPicker'
+import { AlwaysVisibleLabel } from '../../components/EditProfileComponents/AlwaysVisibleLabel'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
   const [disabled] = useState(false)
-  const [selectedHeight, setSelectedHeight] = useState(5 * 12)
+  const [selectedHeight, setSelectedHeight] = useState(65)
   const [progress, setProgress] = useState(
     onboardingProgress('SIGN_UP_HEIGHT_SCREEN', false)
   )
@@ -51,6 +46,9 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
         dispatch(setUser(response))
         // ampli.identify(undefined, { height: selectedHeight })
         ampli.fillHeight({ height: selectedHeight })
+        addAuthBreadCrumbs('SIGN_UP_HEIGHT_SCREEN', 'click', 'Fill Height', {
+          click: selectedHeight,
+        })
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_SINGLE_ANSWER_SCREEN',
           {
@@ -67,7 +65,6 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
       height: selectedHeight,
     })
   }
-
   useEffect(() => {
     setProgress(onboardingProgress('SIGN_UP_HEIGHT_SCREEN', selectedHeight))
   }, [selectedHeight])
@@ -80,32 +77,24 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
         closeIcon={false}>
-        <ScrollView>
-          <ScrollPicker
-            dataSource={inches}
-            selectedIndex={17}
-            renderItem={(data) => {
-              return (
-                <View>
-                  <Text>{convertToFeetAndInches(data)}</Text>
-                </View>
-              )
-            }}
-            onValueChange={(data) => {
-              setSelectedHeight(data)
-            }}
-            wrapperHeight={SCREEN_HEIGHT * 0.55}
-            wrapperBackground={palette.white}
-            itemHeight={60}
-            highlightColor={palette.black2}
-            highlightBorderWidth={2}
+        <Box>
+          <HeightPicker
+            selectedValue={null}
+            onValueChange={setSelectedHeight}
           />
-        </ScrollView>
+        </Box>
+        <Box position="absolute" bottom={100} style={styles.alwaysOnVisible}>
+          <AlwaysVisibleLabel />
+        </Box>
       </SignUpTemplate>
 
       <ProgressBar progress={progress} />
     </>
   )
 }
+
+const styles = StyleSheet.create({
+  alwaysOnVisible: { width: '110%', flex: 1, paddingHorizontal: 20 },
+})
 
 export default SignUpHeightScreen

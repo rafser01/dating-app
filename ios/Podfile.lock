@@ -520,12 +520,12 @@ PODS:
     - React-Core
   - RNIap (12.10.5):
     - React-Core
-  - RNImageCropPicker (0.38.0):
+  - RNImageCropPicker (0.40.0):
     - React-Core
     - React-RCTImage
-    - RNImageCropPicker/QBImagePickerController (= 0.38.0)
+    - RNImageCropPicker/QBImagePickerController (= 0.40.0)
     - TOCropViewController
-  - RNImageCropPicker/QBImagePickerController (0.38.0):
+  - RNImageCropPicker/QBImagePickerController (0.40.0):
     - React-Core
     - React-RCTImage
     - TOCropViewController
@@ -567,7 +567,7 @@ PODS:
   - RNSentry (3.4.3):
     - React-Core
     - Sentry (= 7.11.0)
-  - RNShare (7.9.0):
+  - RNShare (9.4.1):
     - React-Core
   - RNSVG (13.2.0):
     - React-Core
@@ -1000,12 +1000,12 @@ SPEC CHECKSUMS:
   RNFBMessaging: 303404c507295755d6f7432d9dccc999e84b8073
   RNGestureHandler: 071d7a9ad81e8b83fe7663b303d132406a7d8f39
   RNIap: c397f49db45af3b10dca64b2325f21bb8078ad21
-  RNImageCropPicker: ffbba608264885c241cbf3a8f78eb7aeeb978241
+  RNImageCropPicker: 486e2f7e2b0461ce24321f751410dce1b3b49e6d
   RNNotifee: 5155e0a5e0a97d0c839030d8192783cd63053999
   RNReanimated: 73afd1a9b4087e403163e0d300854cb99260c9b6
   RNScreens: 4d83613b50b74ed277026375dc0810893b0c347f
   RNSentry: 85f6525b5fe8d2ada065858026b338605b3c09da
-  RNShare: be91a5c149585affb02c25b351bd07ba927c7006
+  RNShare: 32e97adc8d8c97d4a26bcdd3c45516882184f8b6
   RNSVG: 07037623c36f12e41312730622d5f6b3656227ca
   RNVectorIcons: fcc2f6cb32f5735b586e66d14103a74ce6ad61f8
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d

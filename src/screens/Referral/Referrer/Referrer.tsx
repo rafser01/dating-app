@@ -36,7 +36,7 @@ export const Referrer = () => {
     Share.share(
       {
         message: translate('refer.refer_message') + '\n',
-        url: user?.referral_link,
+        url: user?.referral_link_10_super_likes || user?.referral_link,
         title: 'Gather',
       },
       {

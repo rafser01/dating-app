@@ -40,9 +40,11 @@
 		D436E8337E6B40B48E4A74F9 /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8091B708EBFC41F6AD5A18F4 /* Poppins-SemiBold.ttf */; };
 		D704967032A040D89BD5EB7B /* Poppins-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E4616F9925F1431FA1434C6E /* Poppins-ExtraLightItalic.ttf */; };
 		D728E8095E0B4EFB84E6B75D /* Poppins-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1D132437DB784250ACBF6A17 /* Poppins-ExtraBoldItalic.ttf */; };
+		DF64CD88614546BDA3C9F447 /* SourceSerif4-VariableFont_opsz,wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BD759B74EA804EFCAB73376F /* SourceSerif4-VariableFont_opsz,wght.ttf */; };
 		E42DADC75F944147895B7708 /* Poppins-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8D99EC9348094768ABE4016E /* Poppins-BoldItalic.ttf */; };
 		E828879154CB40CF94E0E6CA /* Alata-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6F7CB3C64DB7462E9D9BA276 /* Alata-Regular.ttf */; };
 		EBE9838C8C764DE99DB2744D /* Poppins-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7727E447F0814BE99ABE6A10 /* Poppins-MediumItalic.ttf */; };
+		EE8F7D829FBD4C7C8B366102 /* SourceSerif4-Italic-VariableFont_opsz,wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 61C9FBFCD6144664A788D7B9 /* SourceSerif4-Italic-VariableFont_opsz,wght.ttf */; };
 		F75E836E2BCA461BA2D932C6 /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6E10A0063C0149A5BDDE6E50 /* Poppins-Medium.ttf */; };
 		F9961DB7811B41DBA628CCD7 /* Poppins-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A4638789743B4E90A90E18E7 /* Poppins-LightItalic.ttf */; };
 /* End PBXBuildFile section */
@@ -67,6 +69,7 @@
 		4FF8C6EE28A98CA000F8D487 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		51EDB8D9EA366944961E5FE9 /* Pods-Gather.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gather.release.xcconfig"; path = "Target Support Files/Pods-Gather/Pods-Gather.release.xcconfig"; sourceTree = "<group>"; };
 		5A71362798CFE9E0402043BF /* Pods-Gather.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gather.debug.xcconfig"; path = "Target Support Files/Pods-Gather/Pods-Gather.debug.xcconfig"; sourceTree = "<group>"; };
+		61C9FBFCD6144664A788D7B9 /* SourceSerif4-Italic-VariableFont_opsz,wght.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SourceSerif4-Italic-VariableFont_opsz,wght.ttf"; path = "../src/assets/fonts/SourceSerif4-Italic-VariableFont_opsz,wght.ttf"; sourceTree = "<group>"; };
 		653E3E66745D457E93EF4D10 /* Poppins-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Thin.ttf"; path = "../src/assets/fonts/Poppins-Thin.ttf"; sourceTree = "<group>"; };
 		6E10A0063C0149A5BDDE6E50 /* Poppins-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Medium.ttf"; path = "../src/assets/fonts/Poppins-Medium.ttf"; sourceTree = "<group>"; };
 		6F7CB3C64DB7462E9D9BA276 /* Alata-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Alata-Regular.ttf"; path = "../src/assets/fonts/Alata-Regular.ttf"; sourceTree = "<group>"; };
@@ -91,6 +94,7 @@
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = Gather/SplashScreen.storyboard; sourceTree = "<group>"; };
 		B4D4D7E76CED45ECB26FF353 /* Poppins-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Light.ttf"; path = "../src/assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
+		BD759B74EA804EFCAB73376F /* SourceSerif4-VariableFont_opsz,wght.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SourceSerif4-VariableFont_opsz,wght.ttf"; path = "../src/assets/fonts/SourceSerif4-VariableFont_opsz,wght.ttf"; sourceTree = "<group>"; };
 		C0CE19D3202740FFA0C8AE42 /* Poppins-BlackItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-BlackItalic.ttf"; path = "../src/assets/fonts/Poppins-BlackItalic.ttf"; sourceTree = "<group>"; };
 		C2C9B5E6850C4AFF8378C9BB /* Times-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Times-Bold.ttf"; path = "../src/assets/fonts/Times-Bold.ttf"; sourceTree = "<group>"; };
 		D108DB156E964AA18675A274 /* HelveticaNeue-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "HelveticaNeue-Bold.ttf"; path = "../src/assets/fonts/HelveticaNeue-Bold.ttf"; sourceTree = "<group>"; };
@@ -164,6 +168,8 @@
 				498D088B50644881AC59547E /* Poppins-SemiBoldItalic.ttf */,
 				653E3E66745D457E93EF4D10 /* Poppins-Thin.ttf */,
 				156B69B5CDAD4E6F8B088C20 /* Poppins-ThinItalic.ttf */,
+				61C9FBFCD6144664A788D7B9 /* SourceSerif4-Italic-VariableFont_opsz,wght.ttf */,
+				BD759B74EA804EFCAB73376F /* SourceSerif4-VariableFont_opsz,wght.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -384,6 +390,8 @@
 				3C31F6CAB5444D488681C420 /* Poppins-SemiBoldItalic.ttf in Resources */,
 				C36B779067F54B228624703A /* Poppins-Thin.ttf in Resources */,
 				C73A75A497AF4E5D8BFCD0B4 /* Poppins-ThinItalic.ttf in Resources */,
+				EE8F7D829FBD4C7C8B366102 /* SourceSerif4-Italic-VariableFont_opsz,wght.ttf in Resources */,
+				DF64CD88614546BDA3C9F447 /* SourceSerif4-VariableFont_opsz,wght.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -600,7 +608,7 @@
 				CODE_SIGN_ENTITLEMENTS = Gather/Gather.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 73;
+				CURRENT_PROJECT_VERSION = 79;
 				DEVELOPMENT_TEAM = S9J8263S9A;
 				ENABLE_BITCODE = NO;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -612,7 +620,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 3.17.9;
+				MARKETING_VERSION = 3.18.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -638,14 +646,14 @@
 				CODE_SIGN_ENTITLEMENTS = Gather/Gather.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 73;
+				CURRENT_PROJECT_VERSION = 79;
 				DEVELOPMENT_TEAM = S9J8263S9A;
 				INFOPLIST_FILE = Gather/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Gather;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 3.17.9;
+				MARKETING_VERSION = 3.18.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -837,7 +845,7 @@
 				CODE_SIGN_ENTITLEMENTS = Gather/Gather.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 73;
+				CURRENT_PROJECT_VERSION = 79;
 				DEVELOPMENT_TEAM = S9J8263S9A;
 				ENABLE_BITCODE = NO;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -849,7 +857,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 3.17.9;
+				MARKETING_VERSION = 3.18.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -926,14 +934,14 @@
 				CODE_SIGN_ENTITLEMENTS = Gather/Gather.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 73;
+				CURRENT_PROJECT_VERSION = 79;
 				DEVELOPMENT_TEAM = S9J8263S9A;
 				INFOPLIST_FILE = Gather/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Gather;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 3.17.9;
+				MARKETING_VERSION = 3.18.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

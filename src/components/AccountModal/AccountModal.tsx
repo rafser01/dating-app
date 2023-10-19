@@ -97,7 +97,6 @@ const AccountModal = ({
     useState<boolean>(false)
   const [isSubscribed, setProduct] = useState<SubscriptionProduct | undefined>()
   const { user } = useSelector((state: RootState) => state.auth)
-
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
@@ -133,7 +132,7 @@ const AccountModal = ({
   ])
 
   useEffect(() => {
-    if (user?.subscription?.is_subscribed) {
+    if (user?.subscription?.is_subscribed && !user?.subscription?.from_award) {
       getSubscriptionPackages(user?.subscription?.platform).then((packages) => {
         if (packages?.length > 0) {
           setProduct(
@@ -147,6 +146,8 @@ const AccountModal = ({
           captureException(new Error('Package data not found'), '', '')
         }
       })
+    } else if (user?.subscription?.from_award && user?.subscription) {
+      setProduct(user.subscription)
     }
   }, [user?.subscription])
 
@@ -157,7 +158,7 @@ const AccountModal = ({
     setCurrentUserRoute(null)
     queryClient.clear()
     setShowLoader(!showLoader)
-    dispatch(setConversationsAtStore([]))
+    dispatch(setConversationsAtStore(null))
     dispatch(setNumberOfLikesSentIncrementThunk(0))
     sendbird.disconnect()
     dispatch(updateLikes([]))
@@ -201,7 +202,7 @@ const AccountModal = ({
         clearMessagesFromRedux()
         setCurrentUserRoute(null)
 
-        dispatch(setConversations([]))
+        dispatch(setConversationsAtStore(null))
         dispatch(setNumberOfLikesSentIncrementThunk(0))
         dispatch(updateLikes([]))
 
@@ -428,7 +429,6 @@ const AccountModal = ({
 
               {isSubscribed ? (
                 <TouchableOpacity
-                  disabled={Platform.OS != user?.subscription?.platform}
                   onPress={() => {
                     if (Platform.OS == 'ios') {
                       Linking.openURL(IOS_MANAGE_SUBSCRIPTION_LINK)
@@ -459,7 +459,6 @@ const AccountModal = ({
                       style={styles.arrowIcon}
                     />
                   </View>
-
                   <Divider style={styles.marginTop} />
                 </TouchableOpacity>
               ) : (

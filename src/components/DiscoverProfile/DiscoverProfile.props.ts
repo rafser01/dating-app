@@ -1,10 +1,10 @@
 import { MutableRefObject, ReactElement } from 'react'
 import { View } from 'react-native'
 import { TUpsertGradeRequest } from '../../fetchers/grades.types'
-import { TUser } from '../../fetchers/users.types'
+import { RecommendedUser } from '../../fetchers/users.types'
 
 export interface DiscoverProfileProps {
-  user: TUser
+  user: RecommendedUser
   onPressLike: (id: string, type: LikeType) => void
   hideUserTitle?: boolean
   isOutOfLikes: boolean
@@ -32,5 +32,6 @@ export interface DiscoverProfileProps {
   onAnimateStart?: () => void
   onAnimateStop?: () => void
   getUpdateData?: () => { isScrolling: boolean }
+  show: () => void
 }
 export type LikeType = 'image' | 'quote'

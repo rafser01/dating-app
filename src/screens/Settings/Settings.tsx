@@ -112,7 +112,8 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           </SettingsUserNameContainer>
         </SettingsContainerUserItem>
 
-        {connected && !user?.subscription ? (
+        {connected &&
+        (!user?.subscription || user?.subscription?.from_award) ? (
           <SubscribeContainer
             onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
             <SubscribeText>

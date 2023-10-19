@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
-import { TouchableOpacity, StyleSheet, View } from 'react-native'
+import { TouchableOpacity, StyleSheet, View, Platform } from 'react-native'
 import { useActionSheet } from '@expo/react-native-action-sheet'
 import {
   CodeField,
@@ -34,10 +34,12 @@ import {
   CONSUMED,
   REFERRAL_LINK,
   REFERRAL_LINK_CONSUMED,
+  REFERRAL_LINK_PREMIUM_1,
 } from '../../constants'
 import { useDispatch } from 'react-redux'
 import {
   AppDispatch,
+  updateAwards,
   updateNumberOfSessionsOnCurrentWeek,
   updateReferAward,
 } from '../../store'
@@ -46,6 +48,7 @@ import { CommonActions } from '@react-navigation/native'
 import { captureException } from '@sentry/react-native'
 import { SignUpWelcomeVersion } from '../SignUpWelcomeScreen'
 import { updateUserProfile } from '../../fetchers/users'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const CELL_COUNT = 6
 
@@ -59,6 +62,9 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const [requestIdCode, setRequestIdCode] = useState<string>(requestId)
   const ref = useBlurOnFulfill({ value: code, cellCount: CELL_COUNT })
   const [referrer, setReferrer] = useState<string | null>(null)
+  const [typeOfReferralProgram, setTypeOfReferralProgram] = useState<
+    'regular' | 'premium1' | null
+  >(null)
   const dispatch = useDispatch<AppDispatch>()
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     value: code,
@@ -89,7 +95,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         onSuccess: async (response: TRegisterUserOrLoginResponse) => {
           if (referrer) {
             await storage.setString(REFERRAL_LINK_CONSUMED, CONSUMED)
-            await storage.remove(REFERRAL_LINK)
+
             if (
               response?.referrer_msg == 'No referrer found' ||
               response?.referrer_msg == 'Not valid'
@@ -105,21 +111,21 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
                   referral_link: referrer,
                 })
               }
-              dispatch(updateReferAward(response.referrer_msg))
-            } else if (response.referrer_msg == 'Awarded') {
-              // amplitude event
-              ampli.referralAwardedAsReferee({
-                referral_link: referrer,
-                referee_mobile_number: response?.mobile_number,
-              })
-              dispatch(updateReferAward('referee'))
+              if (typeOfReferralProgram == 'regular') {
+                dispatch(updateReferAward(response.referrer_msg))
+                dispatch(updateAwards('regular'))
+              }
             }
           }
 
           ampli.identify(phone, { otpVerification: true })
           AppEventsLogger.setUserID(phone)
           ampli.verifyPhoneNumber({ phone })
-
+          addAuthBreadCrumbs(
+            'SIGN_UP_OTP_SCREEN',
+            'api_response_success',
+            'Verify Phone Number'
+          )
           if (response.profile_completed) {
             // TODO: Ali - What is the difference between having state profile_completed=true & pending_signup_step:SIGN_UP_WELCOME_SCREEN ?
             const userData: TUser = response
@@ -202,8 +208,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         onError: async (error) => {
           captureException(error)
           if (referrer) {
-            await storage.setString(REFERRAL_LINK_CONSUMED, CONSUMED)
-            await storage.remove(REFERRAL_LINK)
+            // await storage.setString(REFERRAL_LINK_CONSUMED, CONSUMED)
+            // await storage.remove(REFERRAL_LINK)
           }
           messageHandler.danger('Invalid OTP', false)
         },
@@ -220,9 +226,20 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
     if (!code) {
       return
     }
-    const referrerUserName = await storage.getString(REFERRAL_LINK)
-    const referral_consumed = await storage.getString(REFERRAL_LINK_CONSUMED)
-    if (referrerUserName && !referral_consumed) {
+    const regular_referral = await storage.getString(REFERRAL_LINK)
+    // const referral_consumed = await storage.getString(REFERRAL_LINK_CONSUMED)
+    const ONE_MONTH_FREE_TRIAL_REFERRAL = await storage.getString(
+      REFERRAL_LINK_PREMIUM_1
+    )
+    const referrerUserName =
+      regular_referral || ONE_MONTH_FREE_TRIAL_REFERRAL || null
+    if (regular_referral) {
+      setTypeOfReferralProgram('regular')
+    }
+    if (ONE_MONTH_FREE_TRIAL_REFERRAL) {
+      setTypeOfReferralProgram('premium1')
+    }
+    if (referrerUserName) {
       setReferrer(referrerUserName)
       const requestData = {
         requestId: requestIdCode,
@@ -259,9 +276,11 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         switch (buttonIndex) {
           case 0:
             handleGetCode()
+            addAuthBreadCrumbs('SIGN_UP_OTP_SCREEN', 'click', 'SEND OTP AGAIN')
             break
           case 1:
             handleNavigateEditNumber()
+            addAuthBreadCrumbs('SIGN_UP_OTP_SCREEN', 'click', 'EDIT PHONE')
             break
           default:
             break
@@ -290,7 +309,10 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           {...props}
           value={code}
           autoFocus={true}
-          onChangeText={setCode}
+          onChangeText={(code) => {
+            setCode(code)
+            addAuthBreadCrumbs('SIGN_UP_OTP_SCREEN', 'input', 'FILL OTP')
+          }}
           cellCount={CELL_COUNT}
           rootStyle={styles.inputRoot}
           keyboardType="number-pad"
@@ -305,7 +327,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
                 isFocused && styles.inputCellHighLighted,
               ]}>
               <Text
-                size={26}
+                size={Platform.OS == 'ios' ? 26 : 24}
                 weight="400"
                 align="center"
                 onLayout={getCellOnLayoutHandler(index)}>

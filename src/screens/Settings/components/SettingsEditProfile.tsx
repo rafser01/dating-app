@@ -62,6 +62,13 @@ import { EditLocation } from './EditLocation'
 import { EditHeight } from './EditHeight'
 
 import { convertToFeetAndInches } from '../../../utils/Signup.Utils'
+import Animated, {
+  interpolate,
+  runOnJS,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated'
 
 const Content = styled.View`
   padding: 0px 20px;
@@ -83,7 +90,10 @@ const SettingsEditProfile = () => {
 
   const { user } = useSelector((state: RootState) => state.auth)
 
-  const { data: userImagesData } = useQuery<TUserImage[], Error>({
+  const { data: userImagesData, isLoading: isLoadingImageData } = useQuery<
+    TUserImage[],
+    Error
+  >({
     queryKey: ['UserImages', user?.id],
     queryFn: () => getUserImages(user?.id),
   })
@@ -92,7 +102,7 @@ const SettingsEditProfile = () => {
     userImagesData?.filter((imageData) => !imageData.deleted) || []
 
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
-    queryKey: ['UserQuotes', user?.id],
+    queryKey: [`UserQuotes${user?.id}`],
     queryFn: () => getUserQuotes(user?.id),
   })
 
@@ -121,8 +131,6 @@ const SettingsEditProfile = () => {
     }
   )
 
-  const [alertImagesRequirement, setAlertImagesRequirement] =
-    useState<boolean>(false)
   const [isModalVisible, setModalVisible] = useState<boolean>(false)
   const [typeOfModal, setTypeOfModal] = useState<
     typeof ABOUT_ME_ENTITIES[number] | null
@@ -324,28 +332,37 @@ const SettingsEditProfile = () => {
   }
   const isLessThan1MonthCompareToJune =
     new Date(2023, 5, 30).getTime() - new Date().getTime()
+  const requiredPhotosViewHeight = useSharedValue(0)
+  const requiredPhotosStyle = useAnimatedStyle(() => ({
+    height: interpolate(requiredPhotosViewHeight.value, [0, 1], [0, 56]),
+    opacity: interpolate(requiredPhotosViewHeight.value, [0, 1], [0, 1]),
+    marginTop: 10,
+  }))
 
   return (
     <SafeAreaView style={{ backgroundColor: palette.white }}>
       <ScrollView>
         <Content>
-          {(userImages.length < REQUIRED_PHOTOS_QUANTITY ||
-            (userQuotesData &&
-              userQuotesData.length < REQUIRED_ANSWERS_QUANTITY)) && (
-            <StyledText size={12} align="center" color="font">
-              {translate('settings.requiresImagesAndResponse', {
-                REQUIRED_PHOTOS_QUANTITY_TEXT,
-                REQUIRED_ANSWERS_QUANTITY_TEXT,
-              })}
-            </StyledText>
-          )}
-          {alertImagesRequirement && (
-            <StyledText size={12} align="center" color="font">
-              {translate('settings.requiresUserImages', {
-                REQUIRED_PHOTOS_QUANTITY_TEXT,
-              })}
-            </StyledText>
-          )}
+          {!isLoadingImageData &&
+            (userImages.length < REQUIRED_PHOTOS_QUANTITY ||
+              (userQuotesData &&
+                userQuotesData.length < REQUIRED_ANSWERS_QUANTITY)) && (
+              <StyledText size={12} align="center" color="font">
+                {translate('settings.requiresImagesAndResponse', {
+                  REQUIRED_PHOTOS_QUANTITY_TEXT,
+                  REQUIRED_ANSWERS_QUANTITY_TEXT,
+                })}
+              </StyledText>
+            )}
+          {
+            <Animated.View style={requiredPhotosStyle}>
+              <RestyleText color="font" fontSize={12} textAlign="center">
+                {translate('settings.requiresUserImages', {
+                  REQUIRED_PHOTOS_QUANTITY_TEXT,
+                })}
+              </RestyleText>
+            </Animated.View>
+          }
           <SettingTitleText>{translate('settings.myPhotos')}</SettingTitleText>
           {userImages && (
             <UploadImage
@@ -368,7 +385,21 @@ const SettingsEditProfile = () => {
               }}
               userImages={userImages}
               loadingCompleted={loadingCompleted}
-              setAlertImagesRequirement={setAlertImagesRequirement}
+              setAlertImagesRequirement={(v) => {
+                if (v) {
+                  runOnJS(
+                    (requiredPhotosViewHeight.value = withTiming(1, {
+                      duration: 500,
+                    }))
+                  )()
+                } else {
+                  runOnJS(
+                    (requiredPhotosViewHeight.value = withTiming(0, {
+                      duration: 500,
+                    }))
+                  )()
+                }
+              }}
             />
           )}
           <SettingTitleText>

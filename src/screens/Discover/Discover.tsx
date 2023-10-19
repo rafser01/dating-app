@@ -1,4 +1,10 @@
-import React, { useState, useEffect, useRef, MutableRefObject } from 'react'
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  MutableRefObject,
+  useMemo,
+} from 'react'
 import {
   Animated,
   NativeScrollEvent,
@@ -44,7 +50,6 @@ import {
 } from '../../fetchers/grades.types'
 
 import PreferenceModal from '../../components/PreferenceModal'
-import { PermissionHandler } from '../../utils/permission-handler'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
 import {
   DiscoverEmptyContainer,
@@ -61,7 +66,6 @@ import { DiscoverContent } from './Discover.styled'
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
 import MessageIconRegular from '../../assets/icons/Message_v2_icon.png'
-import MessageIconSuperLike from '../../assets/icons/message-superlike.png'
 import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
@@ -109,7 +113,6 @@ import { QUERY_USER_REMAINING_LIKES } from '../../constants/queries'
 import { NotifyMe } from './components/NotifyMe.prompt'
 import { Feedback } from '../../components/Feedback/Feedback'
 
-import { CommentedPicture } from '../../components/CommentedPicture/CommentedPicture'
 import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
 import { ampli } from '../../ampli'
 import {
@@ -132,8 +135,13 @@ import {
   Z_INDEX_DISCOVER_FULL_SCREEN_LOADER,
 } from '../../constants/animation'
 import { HeartIconAnimation } from '../../components/Animate/HeartIconAnimation'
-import { mergeRecommendations } from '../../utils/helper'
+import { isIOS, mergeRecommendations } from '../../utils/helper'
 import { useIsFocused } from '@react-navigation/native'
+import { PermissionHandler } from '../../utils/permission-handler'
+import { setSubscriptionVisibility } from '../../store/common'
+import { Box } from '../../components/Box'
+import { CommentedElement } from '../../components/CommentedElement/index'
+import { ElementWithCommentsWrapper } from './components/ElementWithCommentsWrapper'
 let prevOffset = 0
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -180,12 +188,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     shouldRefreshLikesPromptShow,
     isAwardedAsReferee,
     isAwardedAsReferrer,
+    check_screens,
+    awards,
   } = useSelector((state: RootState) => state.auth)
   const tasks = useRef([]) as MutableRefObject<TTasks>
   const isInitializationCompleted = useRef(false) as MutableRefObject<boolean>
   const { subscription = null } = user || {}
   const { conversations } = useSelector((state: RootState) => state.matches)
-  const { isImageLoading } = useSelector(
+  const { isImageLoading, isSubscriptionVisibleFromEmail } = useSelector(
     (state: RootState) => state.commonStore
   )
   const { temp_recommendations, temp_currentRecommendationIndex } = useSelector(
@@ -226,7 +236,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }, 1000)
     }
   }, [isFocused])
-
   const showRatePopup = (sequence: number) => {
     if (sequence == 0) {
       setRatingVisibleType('initial')
@@ -250,6 +259,21 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }, 4000) //we can dynamically set timeout
     })
   }
+
+  useEffect(() => {
+    if (
+      check_screens?.length &&
+      check_screens.includes('referral_premium1_expired')
+    ) {
+      tasks.current.push({
+        type: 'referral_premium1_expired',
+        status: 'pending',
+        payload: {
+          sequence: tasks.current.length,
+        },
+      })
+    }
+  }, [check_screens])
 
   useEffect(() => {
     if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
@@ -348,7 +372,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         refetchUserRecommendations()
       }
       setCurrentRecommendationIndex(currentRecommendationIndex + 1)
-      if (isMatch && !isVisibleItsAMatch) {
+      // console.log(isMatch && !isVisibleItsAMatch, isMatch, isVisibleItsAMatch)
+      if (type == 'match' || (isMatch && !isVisibleItsAMatch)) {
         setItsAMatchVisibility(true)
       }
       Animated.sequence(animations).start(() => {
@@ -426,6 +451,34 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       switch (task.type) {
         case 'RATING_PUP_UP':
           showRatePopup(task?.payload?.sequence || 0).then(() => resolve(true))
+          break
+        case 'referral_premium1_expired':
+          navigation.navigate('REFER', { screen: 'Expire30DayTrial' })
+          setTimeout(() => {
+            resolve(true)
+          }, 3000)
+          break
+        case 'premium1':
+          navigation.navigate('REFER', {
+            screen: 'REFERRAL_RESPONSE',
+            params: {
+              type: 'success',
+            },
+          })
+          setTimeout(() => {
+            resolve(true)
+          }, 3000)
+          break
+        case 'premium1_failed':
+          navigation.navigate('REFER', {
+            screen: 'REFERRAL_RESPONSE',
+            params: {
+              type: 'fail',
+            },
+          })
+          setTimeout(() => {
+            resolve(true)
+          }, 3000)
           break
       }
     })
@@ -528,20 +581,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         await queryClient.invalidateQueries({ queryKey: ['Counters'] })
         if (recommendedUser) {
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
-          if (
-            remainingLikesData &&
-            remainingLikesData?.regular == 2 &&
-            !response?.matched_user
-          ) {
-            setTimeout(() => {
-              navigation.navigate('REFER', { screen: 'ReferIntro' })
-            }, 4000)
-          } else {
-            if (response.matched_user) {
-              dispatch(getConversationsThunk())
-              setItsAMatchVisibility(true)
-              await queryClient.invalidateQueries({ queryKey: ['Matches'] })
-            }
+          if (response.matched_user) {
+            dispatch(getConversationsThunk())
+            setItsAMatchVisibility(true)
+            await queryClient.invalidateQueries({ queryKey: ['Matches'] })
           }
         }
       },
@@ -661,6 +704,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   const scrollPercentRef = useRef(0)
+  const elementWithCommentsWrapperRef = useRef()
   useEffect(() => {
     if (Platform.OS == 'android') {
       if (scrollPercentRef?.current > 4 && scrolled?.current) {
@@ -693,13 +737,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     scrollDown.current = !!isScrollDown
     scrollY.current = e?.nativeEvent?.contentOffset?.y
   }
-
   useEffect(() => {
     async function updateLocation() {
       const permission = await PermissionHandler.requestLocationPermission()
       setIsLocationEnabled(permission)
     }
-    updateLocation()
+    if (Platform.OS == 'android') {
+      setTimeout(() => {
+        updateLocation()
+      }, 2000)
+    } else {
+      updateLocation()
+    }
   }, [])
 
   useEffect(() => {
@@ -778,6 +827,42 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [isOutOfLikes])
 
+  useEffect(() => {
+    if (isSubscriptionVisibleFromEmail && user?.subscription) {
+      Alert.alert(
+        'Subscription',
+        'You are already enrolled as a premium user.',
+        [
+          {
+            text: 'OK',
+            onPress: () => dispatch(setSubscriptionVisibility(false)),
+          },
+        ]
+      )
+      return
+    }
+    if (isSubscriptionVisibleFromEmail && !user?.subscription) {
+      setIsSubscriptionVisible(true)
+    }
+  }, [isSubscriptionVisibleFromEmail])
+  useMemo(() => {
+    if (awards == 'premium1') {
+      navigation.navigate('REFER', {
+        screen: 'REFERRAL_RESPONSE',
+        params: {
+          type: 'success',
+        },
+      })
+    } else if (awards == 'premium1_failed') {
+      navigation.navigate('REFER', {
+        screen: 'REFERRAL_RESPONSE',
+        params: {
+          type: 'fail',
+        },
+      })
+    }
+  }, [awards])
+
   const showActionSheet = async () => {
     if (!recommendedUser) {
       return
@@ -839,7 +924,60 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     : isAwardedAsReferrer
     ? translate('refer.congrats_as_referrer')
     : translate('discover.willNotifyWhenLikeRefresh')
+  const discoverStyleOpacity = useSharedValue(1)
+  const discoverStyleContainerStyle = useAnimatedStyle(() => ({
+    opacity: discoverStyleOpacity.value,
+    // position: discoverStyleOpacity.value < 1 ? 'absolute' : 'relative',
+  }))
+  const commentedElementRef = useRef()
+  const onExtend = () => {
+    const action = () => {
+      const width = Math.round(SCREEN_WIDTH * 0.9)
+      elementWithCommentsWrapperRef?.current?.animateToCenter({
+        width,
+        height: width,
+        py: SCROLL_VIEW_TOP_DISCOVER,
+      })
 
+      discoverStyleOpacity.value = withTiming(Platform.OS == 'ios' ? 0.02 : 0, {
+        duration: 500,
+      })
+      if (Platform.OS == 'ios') {
+        hideOnExtendingElements(true)
+      }
+      commentedElementRef?.current?.onExtend(width, 0, 0)
+    }
+    if (Platform.OS == 'android') {
+      hideOnExtendingElements(true)
+      setTimeout(() => {
+        action()
+      }, 100)
+    } else {
+      action()
+    }
+  }
+  const hideOnExtendingElements = (value: boolean) => {
+    setLikesDecisionVisible(value)
+    setShowTab(!value)
+  }
+  const onCloseCommentedElement = () => {
+    const action = () => {
+      elementWithCommentsWrapperRef?.current?.backToTop()
+      commentedElementRef?.current?.onClose()
+      discoverStyleOpacity.value = withTiming(1, { duration: 500 })
+      if (isIOS()) {
+        hideOnExtendingElements(false)
+      }
+    }
+    if (!isIOS()) {
+      hideOnExtendingElements(false)
+      setTimeout(() => {
+        action()
+      }, 100)
+    } else {
+      action()
+    }
+  }
   return (
     <DynamicView
       ref={rootViewRef}
@@ -921,9 +1059,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           <UpgradeModalContainer style={styles.upgradeModal}>
             <UpgradePrompt
               promptText={translate('discover.noMoreLikesToday')}
-              onPressUpgrade={() =>
+              onPressUpgrade={() => {
                 setIsSubscriptionVisible(!isSubscriptionVisible)
-              }
+                ampli.openSubscriptionPopUp({
+                  source: 'discover',
+                  isOutOfLikes: isOutOfLikes,
+                })
+              }}
               buttonText="Upgrade"
             />
           </UpgradeModalContainer>
@@ -1040,75 +1182,100 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     ],
                   },
                 ]}>
-                {recommendedUser?.liked_image_id && (
-                  <CommentedPicture
-                    paddingHorizontal={0}
-                    me={user as RecommendedUser}
-                    liked_image_id={recommendedUser?.liked_image_id}
-                    isSuperLike={recommendedUser?.super_like}
-                    comment={
-                      recommendedUser.comment ||
-                      (recommendedUser?.super_like
-                        ? translate('likesDecision.sent_You_A_superlike')
-                        : translate('likesDecision.liked_your_photo')) ||
-                      ''
-                    }
+                <ElementWithCommentsWrapper
+                  recommended_user={recommendedUser}
+                  ref={elementWithCommentsWrapperRef}>
+                  {recommendedUser?.liked_quote_id ||
+                  recommendedUser?.liked_image_id ? (
+                    <CommentedElement
+                      mutateUpsertGrade={mutateUpsertGrade}
+                      onMinimize={onCloseCommentedElement}
+                      ref={commentedElementRef}
+                      comment={recommendedUser.comment || null}
+                      isShortView={true}
+                      recommend_user={recommendedUser}
+                      onExtend={onExtend}
+                      onMatch={() => {
+                        discoverStyleOpacity.value = withTiming(1, {
+                          duration: 1000,
+                        })
+                      }}
+                      onKeyboardOpen={() => {
+                        elementWithCommentsWrapperRef?.current?.onKeyboardOpen()
+                      }}
+                      onKeyboardClose={() => {
+                        elementWithCommentsWrapperRef?.current?.onKeyboardClose()
+                      }}
+                    />
+                  ) : null}
+                </ElementWithCommentsWrapper>
+                {recommendedUser?.interested &&
+                  !recommendedUser.liked_image_id && <Box height={25}></Box>}
+                <Reanimated.View style={discoverStyleContainerStyle}>
+                  <DiscoverProfile
+                    setScrollEnabled={setScrollEnabled}
+                    mutateUpsertGrade={mutateUpsertGrade}
+                    from={'discover'}
+                    id={selectedMedia?.id as string}
+                    type={selectedMedia?.type}
+                    setLikesDecisionVisible={setLikesDecisionVisible}
+                    setShowTab={setShowTab}
+                    discoveryHeaderRef={discoveryHeaderRef}
+                    showActionSheet={showActionSheet}
+                    sendLike={onPressLikeHandler}
+                    hideHeartIcon={recommendedUser?.interested}
+                    headerHeight={headerComponentHeight}
+                    ref={discoverProfileRef}
+                    user={recommendedUser}
+                    onPressLike={openLikesDecision}
+                    isOutOfLikes={isOutOfLikes}
+                    hideLikeButton={recommendedUser.interested}
+                    remainingSuperLikes={remainingLikesData?.super as number}
+                    setSendSuperLikeAnimation={(v: boolean) => {
+                      setSendSuperLikeAnimation(v)
+                      if (
+                        currentRecommendationIndex + 1 >=
+                        recommendations.length
+                      ) {
+                        refetchUserRecommendations()
+                      }
+                    }}
+                    setHeartIconAnimation={setHeartIconAnimation}
+                    setAnimationStatus={setAnimationStatus}
+                    parenScrollViewRef={topRef}
+                    isScrolling={isScrolling?.current}
+                    isMatchDecision={recommendedUser?.interested}
+                    updateScrollYPosition={() => {
+                      setContentScrollY(scrollY.current)
+                    }}
+                    onAnimateStart={() => {
+                      if (scrolled.current) {
+                        headerZIndex.value = withTiming(0, {
+                          duration: DURATION_C * 1.5,
+                        })
+                      }
+                    }}
+                    onAnimateStop={() => {
+                      if (scrolled.current) {
+                        headerZIndex.value = withTiming(1, {
+                          duration: DURATION_C * 1.5,
+                        })
+                      }
+                    }}
+                    getUpdateData={() => {
+                      return { isScrolling: isScrolling.current }
+                    }}
+                    show={() => {
+                      if (
+                        recommendedUser?.interested &&
+                        (recommendedUser?.liked_image_id ||
+                          recommendedUser?.liked_quote_id)
+                      ) {
+                        elementWithCommentsWrapperRef?.current?.show()
+                      }
+                    }}
                   />
-                )}
-                <DiscoverProfile
-                  setScrollEnabled={setScrollEnabled}
-                  mutateUpsertGrade={mutateUpsertGrade}
-                  from={'discover'}
-                  id={selectedMedia?.id as string}
-                  type={selectedMedia?.type}
-                  setLikesDecisionVisible={setLikesDecisionVisible}
-                  setShowTab={setShowTab}
-                  discoveryHeaderRef={discoveryHeaderRef}
-                  showActionSheet={showActionSheet}
-                  sendLike={onPressLikeHandler}
-                  hideHeartIcon={recommendedUser?.interested}
-                  headerHeight={headerComponentHeight}
-                  ref={discoverProfileRef}
-                  user={recommendedUser}
-                  onPressLike={openLikesDecision}
-                  isOutOfLikes={isOutOfLikes}
-                  hideLikeButton={recommendedUser.interested}
-                  remainingSuperLikes={remainingLikesData?.super as number}
-                  setSendSuperLikeAnimation={(v: boolean) => {
-                    setSendSuperLikeAnimation(v)
-                    if (
-                      currentRecommendationIndex + 1 >=
-                      recommendations.length
-                    ) {
-                      refetchUserRecommendations()
-                    }
-                  }}
-                  setHeartIconAnimation={setHeartIconAnimation}
-                  setAnimationStatus={setAnimationStatus}
-                  parenScrollViewRef={topRef}
-                  isScrolling={isScrolling?.current}
-                  isMatchDecision={recommendedUser?.interested}
-                  updateScrollYPosition={() => {
-                    setContentScrollY(scrollY.current)
-                  }}
-                  onAnimateStart={() => {
-                    if (scrolled.current) {
-                      headerZIndex.value = withTiming(0, {
-                        duration: DURATION_C * 1.5,
-                      })
-                    }
-                  }}
-                  onAnimateStop={() => {
-                    if (scrolled.current) {
-                      headerZIndex.value = withTiming(1, {
-                        duration: DURATION_C * 1.5,
-                      })
-                    }
-                  }}
-                  getUpdateData={() => {
-                    return { isScrolling: isScrolling.current }
-                  }}
-                />
+                </Reanimated.View>
               </Animated.View>
               <Animated.View
                 style={[
@@ -1186,9 +1353,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             {recommendedUser.interested && (
               <RoundButton
                 image={
-                  recommendedUser?.super_like
-                    ? MessageIconSuperLike
-                    : MessageIconRegular
+                  MessageIconRegular
+                  // recommendedUser?.super_like // TODO: for superlike
+                  //   ? MessageIconSuperLike
+                  //   : MessageIconRegular
                 }
                 size={25}
                 disabled={isOutOfLikes}
@@ -1196,6 +1364,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 shadowBackground
                 padding={14}
                 onPress={() => {
+                  if (recommendedUser.interested) {
+                    elementWithCommentsWrapperRef?.current?.hide()
+                  }
                   if (isScrolling?.current) {
                     topRef.current?.scrollTo({
                       y: contentScrollY,
@@ -1230,7 +1401,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       />
       {isSubscriptionVisible && (
         <Subscription
-          close={() => setIsSubscriptionVisible(false)}
+          close={() => {
+            setIsSubscriptionVisible(false)
+            dispatch(setSubscriptionVisibility(false))
+          }}
           isSubscriptionVisible={isSubscriptionVisible}
         />
       )}

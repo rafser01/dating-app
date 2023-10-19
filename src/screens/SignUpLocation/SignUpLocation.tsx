@@ -38,6 +38,7 @@ import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import ProgressBar from '../../components/ProgressBar'
 import { onboardingProgress } from '../../service/helper'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -117,28 +118,39 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const openAppSettings = () => {
     if (Platform.OS === 'ios') {
       Linking.openURL('app-settings:')
-    }
-  }
-
-  const handleUserLocation = async () => {
-    const { status } = await Location.requestForegroundPermissionsAsync()
-    if (status !== 'granted') {
-      openAppSettings()
-      return
     } else {
       // TODO: for android use following code
       // IntentLauncher.startActivityAsync(IntentLauncher.ACTION_APPLICATION_DETAILS_SETTINGS, {
       //   data: 'package:' + Constants.manifest.android.package,
       // });
     }
+  }
+
+  const handleUserLocation = async () => {
+    const status = await PermissionHandler.requestLocationPermission()
+    if (!status) {
+      openAppSettings()
+      addAuthBreadCrumbs(
+        'SIGN_UP_LOCATION_SCREEN',
+        'click',
+        'Enable Location -> denied'
+      )
+      return
+    }
     setLoading(true)
-    if (
-      status == 'granted' ||
-      (await PermissionHandler.requestLocationPermission())
-    ) {
+    if (status) {
       const location = await Location.getCurrentPositionAsync({
         accuracy: Location.Accuracy.Balanced,
       })
+      addAuthBreadCrumbs(
+        'SIGN_UP_LOCATION_SCREEN',
+        'click',
+        'Enable Location',
+        {
+          lat: location.coords.latitude.toString(),
+          lng: location.coords.longitude.toString(),
+        }
+      )
       await mutateGetLocationName({
         lat: location.coords.latitude.toString(),
         lng: location.coords.longitude.toString(),
@@ -153,6 +165,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       pending_signup_step: 'SIGN_UP_GENDER_SCREEN',
     })
     if (from === 'auth') {
+      addAuthBreadCrumbs('SIGN_UP_LOCATION_SCREEN', 'click', 'NEXT')
       navigation.navigate('SIGN_UP_GENDER_SCREEN')
     }
     if (from === 'settings') {

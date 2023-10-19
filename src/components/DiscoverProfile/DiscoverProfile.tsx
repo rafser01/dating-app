@@ -36,7 +36,12 @@ import {
 import { TUserImage } from '../../fetchers/user_images.types'
 import { getImageUrl } from '../../utils/media'
 import { useSelector } from 'react-redux'
-import { AppDispatch, RootState } from '../../store'
+import {
+  AppDispatch,
+  RootState,
+  updateNumberOfProfilesExplored,
+  updateReferralShareScreenSeen,
+} from '../../store'
 import { useDispatch } from 'react-redux'
 import { updateFriendQuotes, updateSelectedElement } from '../../store/likes'
 import Animated, {
@@ -48,7 +53,6 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import { useAnimationUtilities } from '../../hooks/use-animation-utilities/useAnimationUtilities'
-import { BlurView } from '@react-native-community/blur'
 import { BlurView as ExpoBlurView } from 'expo-blur'
 import { SelectedComponent } from '../../hooks/use-animation-utilities/TAnimationsUtilities'
 import { TitleBar } from '../../screens/LikesDecision/component/TitleBar'
@@ -69,6 +73,11 @@ import { Comment } from './component/Comment'
 import { ReportIcon } from '../../screens/Discover/Discover.styled'
 import DotIcon from '../../assets/icons/elipses.png'
 import { updateImageLoader } from '../../store/common'
+import { SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF } from '../../constants/staticValue'
+import { useNavigation } from '@react-navigation/native'
+import { SCREEN_HEIGHT } from '../../constants'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { palette } from '../../theme'
 
 const DiscoverProfile = forwardRef(
   (
@@ -99,14 +108,23 @@ const DiscoverProfile = forwardRef(
       onAnimateStart,
       onAnimateStop,
       getUpdateData,
+      show,
     }: DiscoverProfileProps,
     ref
   ) => {
-    const { user: authUser } = useSelector((state: RootState) => state.auth)
+    const {
+      user: authUser,
+      numberOfProfilesExplored,
+      seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile,
+    } = useSelector((state: RootState) => state.auth)
+    const { feature_dc_chicago_campaign } = useSelector(
+      (state: RootState) => state.commonStore
+    )
+    const navigation = useNavigation()
 
     const [isMatch, setMatch] = useState<boolean>(false)
     const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
-      queryKey: ['UserQuotes', user.id],
+      queryKey: [`UserQuotes${user?.id}`],
       queryFn: () => getUserQuotes(user.id),
     })
 
@@ -152,6 +170,13 @@ const DiscoverProfile = forwardRef(
         dispatch(updateFriendQuotes(userQuotesData))
       }
     }, [user?.id, userQuotesData])
+    useEffect(() => {
+      if (user?.id) {
+        dispatch(
+          updateNumberOfProfilesExplored({ type: 'increment', id: user?.id })
+        )
+      }
+    }, [user?.id])
 
     useImperativeHandle(ref, () => ({
       onMessageIconPress() {
@@ -283,21 +308,22 @@ const DiscoverProfile = forwardRef(
     const rootBlurViewStyle = useAnimatedStyle(() => {
       return {
         opacity: rootBlurViewOpacity.value,
-        zIndex:
-          Platform.OS == 'android'
-            ? interpolate(rootBlurViewOpacity.value, [0, 1], [-1, 1])
-            : 1,
+        zIndex: interpolate(rootBlurViewOpacity.value, [0, 1], [-1, 1]),
       }
     })
 
     const nameEngine = (isOpen: boolean, component: SelectedComponent) => {
       if (isOpen) {
-        const marginTop = marginTopOfTitle(
-          component,
-          contentScrollY - nameViewHeight - SCROLL_VIEW_TOP
-        )
+        const marginTop =
+          marginTopOfTitle(
+            component,
+            contentScrollY - nameViewHeight - SCROLL_VIEW_TOP
+          ) -
+          (user?.interested && (user?.liked_image_id || user?.liked_quote_id)
+            ? +150 + 50
+            : 0)
         titleZindex.value = withTiming(Z_INDEX_OF_TITLE, {
-          duration: DURATION_B,
+          duration: DURATION_C,
         })
         titleMarginTop.value = withTiming(marginTop, { duration: 0 })
         titleDisplay.value = withTiming(1, { duration: DURATION_D })
@@ -305,10 +331,11 @@ const DiscoverProfile = forwardRef(
     }
     const commentEngine = (isOpen: boolean, component: SelectedComponent) => {
       if (isOpen) {
-        const marginTopForComment = marginTopOfComment(
-          component,
-          contentScrollY - SCROLL_VIEW_TOP
-        )
+        const marginTopForComment =
+          marginTopOfComment(component, contentScrollY - SCROLL_VIEW_TOP) -
+          (user?.interested && (user?.liked_image_id || user?.liked_quote_id)
+            ? 160
+            : 0)
         commentMarginTop.value = withTiming(marginTopForComment, {
           duration: DURATION_C,
         })
@@ -330,6 +357,8 @@ const DiscoverProfile = forwardRef(
       })
       if (Platform.OS == 'android') {
         setIntenSity(ANDROID_INTENSITY_FOR_BLUR_VIEW)
+      } else if (Platform.OS == 'ios') {
+        setIntenSity(100)
       }
       setElementSelection(true)
       setElementPosition(translateY)
@@ -370,7 +399,9 @@ const DiscoverProfile = forwardRef(
       if (!elementPosition || !elementZIndex) {
         return
       }
-
+      if (show) {
+        show()
+      }
       onAnimateStop && onAnimateStop()
       setElementSelection(false)
       setMatch(false)
@@ -441,9 +472,7 @@ const DiscoverProfile = forwardRef(
       }, duration)
     }
 
-    const AnimatedBlurView = Animated.createAnimatedComponent(
-      Platform.OS == 'ios' ? BlurView : ExpoBlurView
-    )
+    const AnimatedBlurView = Animated.createAnimatedComponent(ExpoBlurView)
     const ChildBlurView = ({ children, style }) => (
       <AnimatedBlurView
         blurAmount={0}
@@ -583,7 +612,11 @@ const DiscoverProfile = forwardRef(
     }
     const renderTitleAnimation = () => {
       return (
-        <AnimatedBlurView blurAmount={0} blurType="light" style={titleStyle}>
+        <AnimatedBlurView
+          intensity={0}
+          blurAmount={0}
+          blurType="light"
+          style={titleStyle}>
           <TitleBar
             friend={user}
             hasStar={false}
@@ -606,6 +639,28 @@ const DiscoverProfile = forwardRef(
         titleViewGroupOpacity.value = withTiming(0, { duration: DURATION_D })
       }
     }, [hideUserTitle])
+
+    useEffect(() => {
+      if (
+        typeof seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile == 'undefined'
+      ) {
+        dispatch(updateReferralShareScreenSeen())
+      }
+      if (
+        from == 'discover' &&
+        numberOfProfilesExplored?.length > 0 &&
+        seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile !=
+          numberOfProfilesExplored.length
+      ) {
+        const is10thProfile =
+          numberOfProfilesExplored.length %
+            SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF ==
+          0
+        if (is10thProfile && feature_dc_chicago_campaign) {
+          navigation.navigate('REFER', { screen: 'REFERRAL_SHARE_TO_FRIENDS' })
+        }
+      }
+    }, [numberOfProfilesExplored])
 
     const titleViewGroupOpacity = useSharedValue(1)
     const titleViewGroup = useAnimatedStyle(() => ({
@@ -642,6 +697,7 @@ const DiscoverProfile = forwardRef(
     return (
       <>
         <AnimatedBlurView
+          tint={'light'}
           intensity={intenSityState}
           reducedTransparencyFallbackColor={'black'}
           blurType="thickMaterialLight"
@@ -650,6 +706,8 @@ const DiscoverProfile = forwardRef(
             StyleSheet.absoluteFill,
             styles.marginHorizontal20,
             rootBlurViewStyle,
+            { marginTop: -SCREEN_HEIGHT },
+            dynamicCSS('backgroundColor', palette.white),
           ]}
         />
         {user && ( // Non scrolled title
@@ -1105,9 +1163,12 @@ const DiscoverProfile = forwardRef(
         )}
         <AnimatedBlurView
           ref={commentAnimateViewRef}
-          blurAmount={0}
+          blurAmount={20}
           style={commentStyle}
-          blurType="light">
+          blurType="light"
+          intensity={0}
+          // blurReductionFactor={0}
+        >
           {isElementSelected && (
             <Comment
               hasSuperLikeFunc={!user?.interested}
