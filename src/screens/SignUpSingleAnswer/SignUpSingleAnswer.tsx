@@ -18,11 +18,11 @@ import { TxKeyPath } from '../../i18n/i18n'
 
 import { onboardingProgress } from '../../service/helper'
 import { Box } from '../../components/Box'
-import { Divider } from '../../components'
 import { EditProfileCheckboxVisibility } from '../../components/EditProfileComponents/EditProfileCheckboxVisibility'
 import { EditProfileTextInput } from '../../components/EditProfileComponents/EditProfileTextInput'
 import { ampli } from '../../ampli'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
@@ -154,8 +154,7 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
           placeHolder={translate(hint)}
         />
 
-        <Box marginTop="96">
-          <Divider />
+        <Box style={dynamicCSS('marginTop', 55)}>
           <EditProfileCheckboxVisibility
             onPress={() => setVisibleOnProfile(!visibleOnProfile)}
             checked={visibleOnProfile}

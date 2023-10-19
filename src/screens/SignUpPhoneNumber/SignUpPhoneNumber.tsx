@@ -22,6 +22,7 @@ import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 const SignUpPhoneNumberScreen = ({
   navigation,
@@ -110,7 +111,8 @@ const SignUpPhoneNumberScreen = ({
         subtext={translate('signupPhoneNumber.willSendYouTextVerification')}
         disabled={phone.length < 12}
         loading={loadingCreateOTP}
-        onNextPress={handleNextPress}>
+        onNextPress={handleNextPress}
+        titleStyle={dynamicCSS('paddingLeft', 0)}>
         <SignUpPhoneNumberContainer>
           <SignUpPhoneNumberCountryCode style={styles.countryCode} />
           <Input

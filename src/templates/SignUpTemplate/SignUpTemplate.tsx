@@ -17,12 +17,13 @@ import {
   SignUpTemplateView,
   SignUpTemplateImage,
   SignUpTemplateIcon,
-  SignUpTemplateTitle,
   SignUpTemplateSubText,
   SignUpTemplateCloseIcon,
   SignUpTemplateDuIcon,
 } from './SignUpTemplate.styled'
 import { useKeyboardEvent } from '../../hooks/use-keyboard-event/useKeyboardEvent'
+import { RestyleText } from '../../components/ReStyleText'
+import { typography } from '../../theme'
 
 const SignUpTemplate = ({
   children,
@@ -33,10 +34,10 @@ const SignUpTemplate = ({
   title,
   subtext,
   icon,
+  titleStyle,
 }: SignUpTemplateProps) => {
   const [inputPadding, setInputPadding] = useState(0)
   const navigation = useNavigation()
-
   useKeyboardEvent({
     onKeyBoardWillShow: (e: KeyboardEvent) => {
       if (Platform.OS == 'ios') {
@@ -72,9 +73,7 @@ const SignUpTemplate = ({
           <SignUpTemplateView>
             <SignUpTemplateImage source={icon} resizeMode="contain" />
           </SignUpTemplateView>
-          <SignUpTemplateTitle style={styles.title}>
-            {title}
-          </SignUpTemplateTitle>
+          <RestyleText style={[styles.title, titleStyle]}>{title}</RestyleText>
           {children}
           <SignUpTemplateSubText>{subtext}</SignUpTemplateSubText>
         </SignUpTemplateContent>
@@ -109,5 +108,8 @@ const styles = StyleSheet.create({
   title: {
     fontWeight: Platform.OS == 'ios' ? 'bold' : '500',
     fontSize: Platform.OS == 'ios' ? 32 : 30,
+    fontFamily: typography['sourceSerif4'],
+    marginTop: '20%',
+    paddingLeft: 10,
   },
 })

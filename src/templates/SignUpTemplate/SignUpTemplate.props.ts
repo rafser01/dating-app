@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import { TextStyle } from 'react-native'
 
 export type SignUpTemplateProps = {
   children: ReactNode
@@ -10,4 +11,5 @@ export type SignUpTemplateProps = {
   icon?: any
   loading?: boolean
   closeIcon?: boolean
+  titleStyle?: TextStyle
 }
