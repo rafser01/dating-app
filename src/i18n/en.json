@@ -172,10 +172,10 @@
     "whatisYourEmailAddress": "What's your email address?"
   },
   "signupGender": {
-    "whatIsYourGender": "What’s your gender?",
+    "whatIsYourGender": "Which sex are you?",
     "man": "Man",
     "women": "Woman",
-    "cantBeChangedLater": "This can't be changed later"
+    "gatherUserAreMatchedBasedOnTheseTwoSexes": "Gather users are matched based on \nthese two sexes."
   },
   "signupGoToMass": {
     "howOftenYouGoToMass": "How often do you go to mass?",

@@ -9,19 +9,21 @@ import ProgressBar from '../../components/ProgressBar'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpGenderProps } from './SignUpGender.props'
 
-import {
-  UserGenderStepText,
-  UserGenderStepButton,
-  UserGenderStepContainerButtons,
-  UserGenderStepButtonText,
-} from './SignUpGender.styled'
-import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import { onboardingProgress } from '../../service/helper'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { palette, typography } from '../../theme'
+import { RestyleText } from '../../components/ReStyleText'
+import { Box } from '../../components/Box'
+import { ReStylePressAble } from '../../components/Pressable/ReStylePressable'
+import { StyleSheet, TouchableOpacity } from 'react-native'
+import { Divider } from '../../components'
+import { EditProfileCheckboxVisibility } from '../../components/EditProfileComponents/EditProfileCheckboxVisibility'
+import { SCREEN_HEIGHT } from '../../constants'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const [disabled] = useState(false)
@@ -29,6 +31,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const [progress, setProgress] = useState(
     onboardingProgress('SIGN_UP_GENDER_SCREEN', false)
   )
+  const [checked, onCheckBoxChange] = useState<boolean>(true)
   const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
@@ -70,9 +73,17 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
         closeIcon={false}>
-        <UserGenderStepContainerButtons>
-          <UserGenderStepButton
-            testID={testAutomationIds.testMaleButton}
+        <RestyleText
+          fontFamily={typography['poppins']}
+          color="grey8"
+          fontSize={14}>
+          {translate('signupGender.gatherUserAreMatchedBasedOnTheseTwoSexes')}
+        </RestyleText>
+        <Box
+          style={dynamicCSS('marginTop', '16%')}
+          paddingLeft={'five'}
+          paddingRight={'xl'}>
+          <TouchableOpacity
             onPress={() => {
               setSelectedGender('MALE')
               ampli.pickGender({ gender: 'MALE' })
@@ -83,14 +94,32 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
                 { click: 'MALE' }
               )
             }}
-            touched={selectedGender === 'MALE'}>
-            <UserGenderStepButtonText touched={selectedGender === 'MALE'}>
+            style={styles.radioButtonContainer}>
+            <RestyleText
+              fontSize={16}
+              fontFamily={typography['poppins-medium']}>
               {translate('signupGender.man')}
-            </UserGenderStepButtonText>
-          </UserGenderStepButton>
-
-          <UserGenderStepButton
-            testID={testAutomationIds.testFemaleButton}
+            </RestyleText>
+            <ReStylePressAble
+              onPress={() => {
+                setSelectedGender('MALE')
+                ampli.pickGender({ gender: 'MALE' })
+                addAuthBreadCrumbs(
+                  'SIGN_UP_GENDER_SCREEN',
+                  'click',
+                  'Pick Gender',
+                  { click: 'MALE' }
+                )
+              }}
+              style={
+                selectedGender === 'MALE'
+                  ? styles.radioSelected
+                  : styles.radioUnselect
+              }
+            />
+          </TouchableOpacity>
+          <Divider />
+          <TouchableOpacity
             onPress={() => {
               setSelectedGender('FEMALE')
               ampli.pickGender({ gender: 'FEMALE' })
@@ -101,16 +130,31 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
                 { click: 'FEMALE' }
               )
             }}
-            touched={selectedGender === 'FEMALE'}>
-            <UserGenderStepButtonText touched={selectedGender === 'FEMALE'}>
+            style={styles.radioButtonContainer}>
+            <RestyleText
+              fontSize={16}
+              fontFamily={typography['poppins-medium']}>
               {translate('signupGender.women')}
-            </UserGenderStepButtonText>
-          </UserGenderStepButton>
-        </UserGenderStepContainerButtons>
+            </RestyleText>
+            <ReStylePressAble
+              style={
+                selectedGender === 'FEMALE'
+                  ? styles.radioSelected
+                  : styles.radioUnselect
+              }
+            />
+          </TouchableOpacity>
+        </Box>
 
-        <UserGenderStepText color="paragraph" size={16}>
-          {translate('signupGender.cantBeChangedLater')}
-        </UserGenderStepText>
+        <Box
+          position="absolute"
+          bottom={SCREEN_HEIGHT * 0.2}
+          paddingLeft={'ten'}>
+          <EditProfileCheckboxVisibility
+            onPress={() => onCheckBoxChange(!checked)}
+            checked={checked}
+          />
+        </Box>
       </SignUpTemplate>
 
       <ProgressBar progress={progress} />
@@ -119,3 +163,29 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
 }
 
 export default SignUpGenderScreen
+
+const styles = StyleSheet.create({
+  radioUnselect: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: palette.grey6,
+    marginVertical: 14,
+    marginRight: -3,
+  },
+  radioSelected: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    marginVertical: 14,
+    marginRight: -3,
+    borderColor: palette.primary,
+    borderWidth: 7,
+  },
+  radioButtonContainer: {
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row',
+    paddingVertical: 5,
+  },
+})
