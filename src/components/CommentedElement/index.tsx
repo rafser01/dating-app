@@ -12,13 +12,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
-import {
-  TouchableOpacity,
-  Text,
-  Keyboard,
-  Platform,
-  StyleSheet,
-} from 'react-native'
+import { TouchableOpacity, Keyboard, Platform, StyleSheet } from 'react-native'
 import KeyboardManager from 'react-native-keyboard-manager'
 
 import { ReStyleTextInput, RestyleText } from '../ReStyleText'
@@ -234,25 +228,20 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       borderRadius: interpolate(isExpanding.value, [0, 1], [10, 20]),
     }))
 
-    if (type == 'quote' && (!prompts || !userQuotesData)) {
-      return null
-    }
-
     const TouchableAnimatedView =
       Animated.createAnimatedComponent(TouchableOpacity)
-    const AnimatedText = Animated.createAnimatedComponent(Text)
     const renderQuoteView = () => {
       return (
         <Animated.View style={promptContainerStyle}>
           <Animated.Text style={questionTextStyle}>
             {prompt.prompt.text}
           </Animated.Text>
-          <AnimatedText
+          <Animated.Text
             numberOfLines={isExpandedRef.current == 1 ? 4 : 2}
             ellipsizeMode={'tail'}
             style={questionAnswer}>
             {prompt.quote}
-          </AnimatedText>
+          </Animated.Text>
         </Animated.View>
       )
     }
@@ -263,6 +252,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       }
     }, [])
     const AnimatedImage = Animated.createAnimatedComponent(FastImage)
+
     const renderImageView = () => {
       return (
         <Animated.View style={imageCardStyle}>
@@ -299,6 +289,9 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         ['transparent', palette.white]
       ),
     }))
+    if (type == 'quote' && (!prompts || !userQuotesData)) {
+      return null
+    }
 
     return (
       <>
