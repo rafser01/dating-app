@@ -9,13 +9,7 @@ import { RestyleText } from '../../../../components/ReStyleText'
 import { palette } from '../../../../theme'
 import { Divider } from '../../../../components'
 import { translate } from '../../../../i18n'
-import {
-  Image,
-  Platform,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native'
 import { EditProfileCheckboxVisibility } from '../../../../components/EditProfileComponents/EditProfileCheckboxVisibility'
 import { useMutation } from 'react-query'
 import { updateUserProfile } from '../../../../fetchers/users'
@@ -268,7 +262,7 @@ export const EditProfileSelectionType: React.FC<Props> = ({
           </Box>
         </Box>
       ) : (
-        <Box marginTop={Platform.OS == 'ios' ? 96 : 'xxl'}>
+        <Box marginTop={'xxxl'}>
           <EditProfileCheckboxVisibility
             onPress={() => setVisible(!isVisible)}
             checked={isVisible}
