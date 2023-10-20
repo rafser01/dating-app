@@ -29,9 +29,9 @@ export const SignUpPhoneNumberCountryCode = styled(Input).attrs({
 export const styles = StyleSheet.create({
   inputStyle: {
     width: '65%',
-    fontSize: 34,
+    fontSize: 30,
     paddingBottom: 10,
-    letterSpacing: 1,
+    letterSpacing: 2,
     fontFamily: typography['poppins-semibold'],
     height: 40,
     marginTop: 17,

@@ -12,7 +12,6 @@ import SignUpTemplate from '../../templates/SignUpTemplate'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { SignUpPhoneNumberProps } from './SignUpPhoneNumber.props'
 import {
-  SignUpPhoneNumberContainer,
   SignUpPhoneNumberCountryCode,
   styles,
 } from './SignUpPhoneNumber.styled'
@@ -23,6 +22,9 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { dynamicCSS } from '../../utils/styleUtils'
+import { Box } from '../../components/Box'
+import { RestyleText } from '../../components/ReStyleText'
+import { typography } from '../../theme'
 
 const SignUpPhoneNumberScreen = ({
   navigation,
@@ -108,12 +110,12 @@ const SignUpPhoneNumberScreen = ({
       <SignUpTemplate
         icon={PhoneIcon}
         title={translate('signupPhoneNumber.whatIsYourCell')}
-        subtext={translate('signupPhoneNumber.willSendYouTextVerification')}
+        // subtext={translate('signupPhoneNumber.willSendYouTextVerification')}
         disabled={phone.length < 12}
         loading={loadingCreateOTP}
         onNextPress={handleNextPress}
-        titleStyle={dynamicCSS('paddingLeft', 0)}>
-        <SignUpPhoneNumberContainer>
+        titleStyle={dynamicCSS('marginHorizontal', 0)}>
+        <Box marginTop={'xxxl'} flexDirection="row" marginHorizontal={'ten'}>
           <SignUpPhoneNumberCountryCode style={styles.countryCode} />
           <Input
             ref={input}
@@ -125,7 +127,17 @@ const SignUpPhoneNumberScreen = ({
             maxLength={12}
             size
           />
-        </SignUpPhoneNumberContainer>
+        </Box>
+        <Box>
+          <RestyleText
+            fontSize={13}
+            color="grey8"
+            fontFamily={typography['poppins']}
+            marginTop={'large'}
+            marginHorizontal={'ten'}>
+            {translate('signupPhoneNumber.willSendYouTextVerification')}
+          </RestyleText>
+        </Box>
       </SignUpTemplate>
       {showError && (
         <ErrorModal

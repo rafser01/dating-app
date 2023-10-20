@@ -151,7 +151,10 @@
     "updateMyLocation": "Update my location",
     "church_teaching_none": "None of the above",
     "addYourEmailAddressHere": "Add your email address here",
-    "invalidEmailAddress": "Invalid Email Address"
+    "invalidEmailAddress": "Invalid Email Address",
+    "sexShouldBeKeptWithinMarriage": "Sex should be kept within marriage",
+    "lifeIsSacredIncludingInTheUnborn": "Life is sacred, including in the unborn",
+    "weMustRespectWorkers&ThePoor": "We must respect workers & the poor"
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",

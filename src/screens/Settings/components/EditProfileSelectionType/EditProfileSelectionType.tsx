@@ -302,5 +302,5 @@ const styles = StyleSheet.create({
   },
   eyeOffIcon: { width: 30, height: 30 },
   hiddenOnProfile: { marginHorizontal: 15, marginTop: 50 },
-  container: { marginTop: 30, marginHorizontal: 20 },
+  container: { marginTop: 30, marginHorizontal: 15 },
 })

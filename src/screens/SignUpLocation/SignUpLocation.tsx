@@ -13,10 +13,6 @@ import {
 } from '../../fetchers/locations.types'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpLocationProps } from './SignUpLocation.props'
-import {
-  SignUpLocationContainer,
-  SignUpLocationText,
-} from './SignUpLocation.styled'
 import { PermissionHandler } from '../../utils/permission-handler'
 import {
   ActivityIndicator,
@@ -179,7 +175,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     setProgress(onboardingProgress('SIGN_UP_LOCATION_SCREEN', !location))
   }, [location])
 
-  const progressStyle: StyleProp<ViewStyle> = IS_IOS ? { height: 50 } : {}
+  const progressStyle: StyleProp<ViewStyle> = IS_IOS ? { height: 20 } : {}
   return (
     <>
       <SignUpTemplate
@@ -188,11 +184,12 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
             ? translate('signupLocation.whereDoYouLive')
             : 'Location'
         }
+        titleStyle={dynamicCSS('marginLeft', -10)}
         disabled={!enabledLocation || !location}
         onNextPress={from == 'settings' ? null : nextStep}
         closeIcon={false}
         loading={loadingUser || loadingUpdateUserProfile}>
-        <SignUpLocationContainer>
+        <Box marginTop={'xl'}>
           {(!enabledLocation || from === 'auth') && (
             <RestyleText
               fontFamily={typography['poppins-medium']}
@@ -212,6 +209,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
                 <ActivityIndicator
                   style={progressStyle}
                   color={palette.background}
+                  size={'small'}
                 />
               ) : (
                 <RestyleText
@@ -224,15 +222,20 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
               )}
             </TouchableOpacity>
           </Box>
-
-          {enabledLocation && location && (
-            <SignUpLocationText testID={testAutomationIds.testLocationName}>
-              {translate('signupLocation.currentLocation', {
-                location: location.location,
-              })}
-            </SignUpLocationText>
-          )}
-        </SignUpLocationContainer>
+          <Box marginTop={'large'} marginLeft={'five'}>
+            {enabledLocation && location && (
+              <RestyleText
+                fontFamily={typography['poppins-medium']}
+                fontSize={15}
+                color="grey"
+                testID={testAutomationIds.testLocationName}>
+                {translate('signupLocation.currentLocation', {
+                  location: location.location,
+                })}
+              </RestyleText>
+            )}
+          </Box>
+        </Box>
       </SignUpTemplate>
       <ProgressBar progress={progress} />
     </>

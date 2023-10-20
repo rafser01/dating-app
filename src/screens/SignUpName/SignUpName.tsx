@@ -17,6 +17,8 @@ import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import { onboardingProgress } from '../../service/helper'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { palette } from '../../theme'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const [name, setName] = useState('')
@@ -64,6 +66,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNextPress}
         closeIcon={false}
+        titleStyle={dynamicCSS('marginLeft', -10)}
         subtext={translate('signupName.whatShouldYourMatchesCallYou')}>
         <SignUpPhoneNameContainer>
           <Input
@@ -77,6 +80,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
               })
             }}
             placeholder={translate('signupName.firstNameRequired')}
+            placeholderTextColor={palette.white5}
             style={styles.inputStyle(name)}
             autoFocus
           />
@@ -95,5 +99,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: name?.length ? 30 : 24,
     fontStyle: name?.length ? 'normal' : 'italic',
+    marginTop: 50,
+    fontFamily: name?.length ? 'Poppins-SemiBold' : 'Poppins-Medium',
   }),
 })

@@ -73,34 +73,18 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
         closeIcon={false}>
-        <RestyleText
-          fontFamily={typography['poppins']}
-          color="grey8"
-          fontSize={14}>
-          {translate('signupGender.gatherUserAreMatchedBasedOnTheseTwoSexes')}
-        </RestyleText>
-        <Box
-          style={dynamicCSS('marginTop', '16%')}
-          paddingLeft={'five'}
-          paddingRight={'xl'}>
-          <TouchableOpacity
-            onPress={() => {
-              setSelectedGender('MALE')
-              ampli.pickGender({ gender: 'MALE' })
-              addAuthBreadCrumbs(
-                'SIGN_UP_GENDER_SCREEN',
-                'click',
-                'Pick Gender',
-                { click: 'MALE' }
-              )
-            }}
-            style={styles.radioButtonContainer}>
-            <RestyleText
-              fontSize={16}
-              fontFamily={typography['poppins-medium']}>
-              {translate('signupGender.man')}
-            </RestyleText>
-            <ReStylePressAble
+        <Box marginTop={'xxl'} marginHorizontal={'ten'}>
+          <RestyleText
+            fontFamily={typography['poppins']}
+            color="grey8"
+            fontSize={14}>
+            {translate('signupGender.gatherUserAreMatchedBasedOnTheseTwoSexes')}
+          </RestyleText>
+          <Box
+            style={dynamicCSS('marginTop', '16%')}
+            paddingLeft={'five'}
+            paddingRight={'xl'}>
+            <TouchableOpacity
               onPress={() => {
                 setSelectedGender('MALE')
                 ampli.pickGender({ gender: 'MALE' })
@@ -111,42 +95,61 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
                   { click: 'MALE' }
                 )
               }}
-              style={
-                selectedGender === 'MALE'
-                  ? styles.radioSelected
-                  : styles.radioUnselect
-              }
-            />
-          </TouchableOpacity>
-          <Divider />
-          <TouchableOpacity
-            onPress={() => {
-              setSelectedGender('FEMALE')
-              ampli.pickGender({ gender: 'FEMALE' })
-              addAuthBreadCrumbs(
-                'SIGN_UP_GENDER_SCREEN',
-                'click',
-                'Pick Gender',
-                { click: 'FEMALE' }
-              )
-            }}
-            style={styles.radioButtonContainer}>
-            <RestyleText
-              fontSize={16}
-              fontFamily={typography['poppins-medium']}>
-              {translate('signupGender.women')}
-            </RestyleText>
-            <ReStylePressAble
-              style={
-                selectedGender === 'FEMALE'
-                  ? styles.radioSelected
-                  : styles.radioUnselect
-              }
-            />
-          </TouchableOpacity>
+              style={styles.radioButtonContainer}>
+              <RestyleText
+                fontSize={16}
+                fontFamily={typography['poppins-medium']}>
+                {translate('signupGender.man')}
+              </RestyleText>
+              <ReStylePressAble
+                onPress={() => {
+                  setSelectedGender('MALE')
+                  ampli.pickGender({ gender: 'MALE' })
+                  addAuthBreadCrumbs(
+                    'SIGN_UP_GENDER_SCREEN',
+                    'click',
+                    'Pick Gender',
+                    { click: 'MALE' }
+                  )
+                }}
+                style={
+                  selectedGender === 'MALE'
+                    ? styles.radioSelected
+                    : styles.radioUnselect
+                }
+              />
+            </TouchableOpacity>
+            <Divider />
+            <TouchableOpacity
+              onPress={() => {
+                setSelectedGender('FEMALE')
+                ampli.pickGender({ gender: 'FEMALE' })
+                addAuthBreadCrumbs(
+                  'SIGN_UP_GENDER_SCREEN',
+                  'click',
+                  'Pick Gender',
+                  { click: 'FEMALE' }
+                )
+              }}
+              style={styles.radioButtonContainer}>
+              <RestyleText
+                fontSize={16}
+                fontFamily={typography['poppins-medium']}>
+                {translate('signupGender.women')}
+              </RestyleText>
+              <ReStylePressAble
+                style={
+                  selectedGender === 'FEMALE'
+                    ? styles.radioSelected
+                    : styles.radioUnselect
+                }
+              />
+            </TouchableOpacity>
+          </Box>
         </Box>
 
         <Box
+          marginHorizontal={'ten'}
           position="absolute"
           bottom={SCREEN_HEIGHT * 0.2}
           paddingLeft={'ten'}>

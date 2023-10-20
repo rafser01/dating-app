@@ -42,6 +42,7 @@ import { AgeComponent } from '../../components/Age/age'
 
 import { RestyleText } from '../../components/ReStyleText'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false)
@@ -161,6 +162,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
         disabled={age < 18}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
+        titleStyle={dynamicCSS('marginLeft', -5)}
         closeIcon={false}>
         <AgeComponent
           age={age}

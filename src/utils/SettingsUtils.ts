@@ -22,9 +22,9 @@ export const extractChurchTeachingsKey = (
   user: TUser,
   label: string
 ): { key: string; unSelectedItems: string[] } => {
-  const keys: string[] = Object.keys(user).filter((element) =>
-    element.includes('church_teaching')
-  )
+  const keys: string[] = user
+    ? Object.keys(user).filter((element) => element.includes('church_teaching'))
+    : []
   const selectedValue = { key: '', unSelectedItems: [] }
   const unSelectedItems: string[] = []
   keys.forEach((item) => {

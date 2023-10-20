@@ -41,10 +41,10 @@ export const MASS_ATTENDANCE_LIST = [
 export const CHURCH_TEACHINGS = [
   translate('settings.church_teaching_gods_one_church'),
   translate('settings.church_teaching_christ_in_eucharist'),
-  translate('settings.church_teaching_contraception_wrong'),
-  translate('settings.church_teaching_sex_before_marriage_wrong'),
-  translate('settings.church_teaching_help_the_poor'),
-  translate('settings.church_teaching_workers_rights_respected'),
+  translate('settings.sexShouldBeKeptWithinMarriage'),
+  translate('settings.lifeIsSacredIncludingInTheUnborn'),
+  translate('settings.weMustRespectWorkers&ThePoor'),
+  // translate('settings.church_teaching_workers_rights_respected'),
   translate('settings.church_teaching_none'),
 ]
 

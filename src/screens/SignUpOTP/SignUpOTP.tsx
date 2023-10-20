@@ -51,6 +51,7 @@ import { updateUserProfile } from '../../fetchers/users'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { Box } from '../../components/Box'
 import { RestyleText } from '../../components/ReStyleText'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 const CELL_COUNT = 6
 
@@ -299,8 +300,8 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         disabled={code.length < 6}
         loading={loadingConfirmOTP || loadingCreateOTP}
         onNextPress={handleConfirmOTP}>
-        <Box flexDirection="row">
-          <Text font={'poppins'} color={palette.grey8}>
+        <Box flexDirection="row" marginHorizontal={'ten'} marginTop={'xl'}>
+          <Text size={15} font={'poppins'} color={palette.grey8}>
             Sent to {phone.replace(/\(|\)/g, '').replace('-', ' ')}
           </Text>
           <Box
@@ -322,47 +323,51 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             {translate('signupOtp.edit')}
           </RestyleText>
         </Box>
-        <CodeField
-          ref={ref}
-          {...props}
-          value={code}
-          autoFocus={true}
-          onChangeText={(code) => {
-            setCode(code)
-            addAuthBreadCrumbs('SIGN_UP_OTP_SCREEN', 'input', 'FILL OTP')
-          }}
-          cellCount={CELL_COUNT}
-          rootStyle={styles.inputRoot}
-          keyboardType="number-pad"
-          textContentType="oneTimeCode"
-          onEndEditing={handleConfirmOTP}
-          testID={`${testAutomationIds.testInput}`}
-          renderCell={({ index, symbol, isFocused }) => (
-            <View
-              key={index}
-              style={[
-                styles.inputCell,
-                isFocused && styles.inputCellHighLighted,
-              ]}>
-              <Text
-                style={styles.inputCode}
-                size={Platform.OS == 'ios' ? 26 : 24}
-                weight="400"
-                align="center"
-                onLayout={getCellOnLayoutHandler(index)}>
-                {symbol || (isFocused ? <Cursor /> : null)}
-              </Text>
-            </View>
-          )}
-        />
-        <TouchableOpacity onPress={handleShowActionSheetWithOptions}>
-          <RestyleText
-            fontFamily={'Poppins-SemiBold'}
-            fontSize={14}
-            color="primary">
-            {translate('signupOtp.didntGetCode')}
-          </RestyleText>
-        </TouchableOpacity>
+        <Box marginHorizontal={'ten'}>
+          <CodeField
+            ref={ref}
+            {...props}
+            value={code}
+            autoFocus={true}
+            onChangeText={(code) => {
+              setCode(code)
+              addAuthBreadCrumbs('SIGN_UP_OTP_SCREEN', 'input', 'FILL OTP')
+            }}
+            cellCount={CELL_COUNT}
+            rootStyle={styles.inputRoot}
+            keyboardType="number-pad"
+            textContentType="oneTimeCode"
+            onEndEditing={handleConfirmOTP}
+            testID={`${testAutomationIds.testInput}`}
+            renderCell={({ index, symbol, isFocused }) => (
+              <View
+                key={index}
+                style={[
+                  styles.inputCell,
+                  isFocused && styles.inputCellHighLighted,
+                ]}>
+                <Text
+                  style={styles.inputCode}
+                  size={Platform.OS == 'ios' ? 26 : 24}
+                  weight="400"
+                  align="center"
+                  onLayout={getCellOnLayoutHandler(index)}>
+                  {symbol || (isFocused ? <Cursor /> : null)}
+                </Text>
+              </View>
+            )}
+          />
+          <TouchableOpacity
+            style={dynamicCSS('marginTop', 10)}
+            onPress={handleShowActionSheetWithOptions}>
+            <RestyleText
+              fontFamily={'Poppins-SemiBold'}
+              fontSize={14}
+              color="primary">
+              {translate('signupOtp.didntGetCode')}
+            </RestyleText>
+          </TouchableOpacity>
+        </Box>
       </SignUpTemplate>
     </>
   )
