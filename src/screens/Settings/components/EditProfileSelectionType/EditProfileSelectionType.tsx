@@ -73,9 +73,11 @@ export const EditProfileSelectionType: React.FC<Props> = ({
     }
   )
   useEffect(() => {
-    const keys: string[] = Object.keys(user).filter((element) =>
-      element.includes('church_teaching')
-    )
+    const keys: string[] = user
+      ? Object.keys(user).filter((element) =>
+          element.includes('church_teaching')
+        )
+      : []
     const data = []
     keys.forEach((item) => {
       if (item != 'church_teaching_visible') {
@@ -200,58 +202,60 @@ export const EditProfileSelectionType: React.FC<Props> = ({
         onBackPress && onBackPress()
       }}
       title={title}>
-      {data.map((item, index) => (
-        <Box key={index} marginHorizontal={'xl'}>
-          <TouchableOpacity
-            onPress={() => {
-              if (isMultipleSelection) {
-                onPressMultiSelection(
-                  index,
-                  extractChurchTeachingsKey(user, item).key
-                )
-                return
-              }
-              setSelectedItem(index)
-            }}>
-            <Box
-              marginVertical={'small'}
-              flexDirection="row"
-              alignItems="center"
-              justifyContent="space-between">
-              <Box flex={0.9}>
-                <RestyleText fontFamily="Poppins-Regular" fontSize={15}>
-                  {item}
-                </RestyleText>
-              </Box>
-              <Box flex={0.1} justifyContent="flex-end">
-                <CheckboxIcon
-                  onPress={() => {
-                    if (isMultipleSelection) {
-                      onPressMultiSelection(
-                        index,
-                        extractChurchTeachingsKey(user, item).key
-                      )
-                    } else {
-                      setSelectedItem(index)
-                    }
-                  }}
-                  isSelected={
-                    isMultipleSelection
-                      ? selectedItems.indexOf(
+      <Box style={styles.container}>
+        {data.map((item, index) => (
+          <Box key={index}>
+            <TouchableOpacity
+              onPress={() => {
+                if (isMultipleSelection) {
+                  onPressMultiSelection(
+                    index,
+                    extractChurchTeachingsKey(user, item).key
+                  )
+                  return
+                }
+                setSelectedItem(index)
+              }}>
+              <Box
+                marginVertical={'small'}
+                flexDirection="row"
+                alignItems="center"
+                justifyContent="space-between">
+                <Box flex={0.9}>
+                  <RestyleText fontFamily="Poppins-Medium" fontSize={14}>
+                    {item}
+                  </RestyleText>
+                </Box>
+                <Box justifyContent="flex-end">
+                  <CheckboxIcon
+                    onPress={() => {
+                      if (isMultipleSelection) {
+                        onPressMultiSelection(
+                          index,
                           extractChurchTeachingsKey(user, item).key
-                        ) != -1
-                      : index == selectedItem
-                  }
-                />
+                        )
+                      } else {
+                        setSelectedItem(index)
+                      }
+                    }}
+                    isSelected={
+                      isMultipleSelection
+                        ? selectedItems.indexOf(
+                            extractChurchTeachingsKey(user, item).key
+                          ) != -1
+                        : index == selectedItem
+                    }
+                  />
+                </Box>
               </Box>
-            </Box>
-          </TouchableOpacity>
-          {data.length - 1 == index ? null : <Divider />}
-        </Box>
-      ))}
+            </TouchableOpacity>
+            {data.length - 1 == index ? null : <Divider />}
+          </Box>
+        ))}
+      </Box>
 
       {isAlwaysHidden ? (
-        <Box marginHorizontal={'xl'} marginTop={'xxl'}>
+        <Box style={styles.hiddenOnProfile}>
           <Divider />
           <Box flexDirection="row" alignItems="center" marginTop={'xl'}>
             <Image style={styles.eyeOffIcon} source={EyeOffIcon} />
@@ -303,4 +307,6 @@ const styles = StyleSheet.create({
     borderWidth: 7,
   },
   eyeOffIcon: { width: 30, height: 30 },
+  hiddenOnProfile: { marginHorizontal: 15, marginTop: 50 },
+  container: { marginTop: 30, marginHorizontal: 20 },
 })

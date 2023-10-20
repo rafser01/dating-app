@@ -30,6 +30,7 @@ export const palette = {
   white2: '#ddd',
   white3: '#e5e5e5',
   white4: '#f6f6f6',
+  white5: '#D9D9D9',
   altoWhite: '#dfdfdf',
   silverChalice: '#ababab',
   bonjour: '#DFDDDF',

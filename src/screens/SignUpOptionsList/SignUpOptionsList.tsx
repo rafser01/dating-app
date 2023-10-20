@@ -30,6 +30,7 @@ import { getDatingIntention } from '../../utils/SettingsUtils'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { useSelector } from 'react-redux'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SignUpOptionsListScreen = ({ navigation, route }: any) => {
@@ -228,6 +229,7 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
     <>
       <SignUpTemplate
         title={translate(question)}
+        titleStyle={dynamicCSS('marginLeft', 5)}
         disabled={disabled}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
