@@ -17,7 +17,7 @@ export const EditProfileTextInput: React.FC<Props> = ({
 }) => {
   return (
     <Box
-      borderBottomWidth={0.5}
+      borderBottomWidth={1}
       borderBottomColor="black"
       marginHorizontal="medium"
       height={40}
