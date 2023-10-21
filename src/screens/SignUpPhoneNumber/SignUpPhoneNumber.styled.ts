@@ -10,7 +10,7 @@ export const SignUpPhoneNumberContainer = styled.View`
 `
 
 export const SignUpPhoneNumberCountryCode = styled(Input).attrs({
-  value: '🇺🇸 +1',
+  value: '🇺🇸  +1',
 })`
   margin-right: 6%;
   padding-bottom: 0;
@@ -42,6 +42,6 @@ export const styles = StyleSheet.create({
     height: 40,
     marginTop: 17,
     paddingBottom: 10,
-    fontSize: 34,
+    fontSize: 30,
   },
 })
