@@ -172,7 +172,8 @@
     "emailExample": "email@example.com",
     "pleaseEnterValidEmail": "Please enter valid Email.",
     "emailAlreadyInUse": "This email is already registered to another user",
-    "whatisYourEmailAddress": "What's your email address?"
+    "whatisYourEmailAddress": "What's your email address?",
+    "marketingEmailControl": "I do not wish to receive marketing \ncommunications about Gather \nproducts and services."
   },
   "signupGender": {
     "whatIsYourGender": "Which sex are you?",

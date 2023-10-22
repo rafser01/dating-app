@@ -115,7 +115,7 @@ const SignUpPhoneNumberScreen = ({
         loading={loadingCreateOTP}
         onNextPress={handleNextPress}
         titleStyle={dynamicCSS('marginHorizontal', 0)}>
-        <Box marginTop={'xxxl'} flexDirection="row" marginHorizontal={'ten'}>
+        <Box marginTop={'xxxl'} flexDirection="row">
           <SignUpPhoneNumberCountryCode style={styles.countryCode} />
           <Input
             ref={input}
@@ -133,8 +133,7 @@ const SignUpPhoneNumberScreen = ({
             fontSize={13}
             color="grey8"
             fontFamily={typography['poppins']}
-            marginTop={'large'}
-            marginHorizontal={'ten'}>
+            marginTop={'large'}>
             {translate('signupPhoneNumber.willSendYouTextVerification')}
           </RestyleText>
         </Box>

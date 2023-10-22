@@ -66,8 +66,8 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNextPress}
         closeIcon={false}
-        titleStyle={dynamicCSS('marginLeft', -10)}
-        subtext={translate('signupName.whatShouldYourMatchesCallYou')}>
+        subtext={translate('signupName.whatShouldYourMatchesCallYou')}
+        contentStyle={dynamicCSS('paddingHorizontal', 20)}>
         <SignUpPhoneNameContainer>
           <Input
             testID={testAutomationIds.testNameField}
@@ -87,7 +87,10 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
         </SignUpPhoneNameContainer>
       </SignUpTemplate>
 
-      <ProgressBar progress={progress} />
+      <ProgressBar
+        text="NO BACKGROUND CHECKS ARE CONDUCTED"
+        progress={progress}
+      />
     </>
   )
 }

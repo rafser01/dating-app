@@ -300,7 +300,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         disabled={code.length < 6}
         loading={loadingConfirmOTP || loadingCreateOTP}
         onNextPress={handleConfirmOTP}>
-        <Box flexDirection="row" marginHorizontal={'ten'} marginTop={'xl'}>
+        <Box flexDirection="row" marginTop={'xl'}>
           <Text size={15} font={'poppins'} color={palette.grey8}>
             Sent to {phone.replace(/\(|\)/g, '').replace('-', ' ')}
           </Text>
@@ -323,7 +323,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             {translate('signupOtp.edit')}
           </RestyleText>
         </Box>
-        <Box marginHorizontal={'ten'}>
+        <Box>
           <CodeField
             ref={ref}
             {...props}

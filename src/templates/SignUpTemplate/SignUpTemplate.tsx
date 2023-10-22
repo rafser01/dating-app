@@ -1,20 +1,23 @@
 import { useNavigation } from '@react-navigation/native'
-import React, { useEffect } from 'react'
+import React, { ReactNode, useEffect } from 'react'
 import { useState } from 'react'
 import { setAdjustResize, setAdjustPan } from 'rn-android-keyboard-adjust'
 
-import { KeyboardEvent, Platform, StyleSheet } from 'react-native'
+import {
+  KeyboardEvent,
+  Platform,
+  StyleSheet,
+  TextStyle,
+  ViewStyle,
+} from 'react-native'
 import { ActivityIndicator, IconButton } from 'react-native-paper'
-import { testAutomationIds } from '../../constants'
+import { SCREEN_HEIGHT, testAutomationIds } from '../../constants'
 
 import { palette } from '../../theme/palette'
 
-import { SignUpTemplateProps } from './SignUpTemplate.props'
 import {
   SignUpTemplateContainer,
   SignUpTemplateKeyboard,
-  SignUpTemplateContent,
-  SignUpTemplateView,
   SignUpTemplateImage,
   SignUpTemplateIcon,
   SignUpTemplateSubText,
@@ -24,6 +27,22 @@ import {
 import { useKeyboardEvent } from '../../hooks/use-keyboard-event/useKeyboardEvent'
 import { RestyleText } from '../../components/ReStyleText'
 import { typography } from '../../theme'
+import { Box } from '../../components/Box'
+import { dynamicCSS } from '../../utils/styleUtils'
+
+type Props = {
+  children: ReactNode
+  disabled?: boolean
+  onNextPress?: () => void
+  title?: string
+  subtext?: string
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  icon?: any
+  loading?: boolean
+  closeIcon?: boolean
+  titleStyle?: TextStyle
+  contentStyle?: ViewStyle
+}
 
 const SignUpTemplate = ({
   children,
@@ -35,7 +54,8 @@ const SignUpTemplate = ({
   subtext,
   icon,
   titleStyle,
-}: SignUpTemplateProps) => {
+  contentStyle,
+}: Props) => {
   const [inputPadding, setInputPadding] = useState(0)
   const navigation = useNavigation()
   useKeyboardEvent({
@@ -60,23 +80,34 @@ const SignUpTemplate = ({
       }
     }
   }, [])
-
   return (
-    <SignUpTemplateContainer>
+    <SignUpTemplateContainer
+      style={dynamicCSS('marginTop', closeIcon ? 0 : SCREEN_HEIGHT * 0.1)}>
       <SignUpTemplateKeyboard behavior="height">
-        <SignUpTemplateContent>
+        {/** Content */}
+        <Box style={[dynamicCSS('paddingHorizontal', 30), contentStyle]}>
           {closeIcon ? (
-            <SignUpTemplateCloseIcon onPress={navigation.goBack} />
+            <SignUpTemplateCloseIcon
+              style={styles.closeIcon}
+              onPress={navigation.goBack}
+            />
           ) : (
             <SignUpTemplateDuIcon />
           )}
-          <SignUpTemplateView>
-            <SignUpTemplateImage source={icon} resizeMode="contain" />
-          </SignUpTemplateView>
+          {icon && (
+            <Box marginTop={'xxxl'}>
+              <SignUpTemplateImage
+                style={dynamicCSS('marginLeft', -2)}
+                source={icon}
+                resizeMode="contain"
+              />
+            </Box>
+          )}
+          {/** Add progressbar here. Reusuable component */}
           <RestyleText style={[styles.title, titleStyle]}>{title}</RestyleText>
           {children}
           <SignUpTemplateSubText>{subtext}</SignUpTemplateSubText>
-        </SignUpTemplateContent>
+        </Box>
         {onNextPress && (
           <SignUpTemplateIcon
             isLoaction={title}
@@ -109,7 +140,8 @@ const styles = StyleSheet.create({
     fontWeight: Platform.OS == 'ios' ? 'bold' : '500',
     fontSize: Platform.OS == 'ios' ? 32 : 30,
     fontFamily: typography['sourceSerif4'],
-    marginTop: '20%',
-    paddingLeft: 10,
+    marginTop: 15,
+    lineHeight: 39,
   },
+  closeIcon: { marginTop: 20, marginRight: -10 },
 })

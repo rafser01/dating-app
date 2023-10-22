@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   welcomeText: {
-    fontWeight: '800',
+    fontWeight: '700',
     color: Color.BLACK,
     letterSpacing: -1.57,
     fontSize: 38,
@@ -36,6 +36,7 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     marginRight: 8,
     fontFamily: typography.sourceSerif4,
+    lineHeight: 40,
   },
   welcomeGrapeImage: {
     height: 200,

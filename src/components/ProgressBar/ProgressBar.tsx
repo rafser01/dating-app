@@ -1,36 +1,52 @@
 import React from 'react'
-import { View, Platform, StyleSheet } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
-import { theme } from '../../theme'
-import { Color } from '../../theme/color'
+import { typography } from '../../theme'
 
-type ProgressType = {
-  progress: number
+import { Box } from '../Box'
+import { RestyleText } from '../ReStyleText'
+
+type Props = {
+  text?: string
 }
-const ProgressBar = ({ progress }: ProgressType) => {
+const ProgressBar: React.FC<Props> = ({ text }) => {
   return (
-    <View style={styles.container}>
-      <View
-        style={[
-          styles.innerContainer,
-          { width: Math.floor(SCREEN_WIDTH * progress) },
-        ]}></View>
-    </View>
+    <Box
+      position="absolute"
+      style={styles.container}
+      flexDirection="column"
+      justifyContent="center"
+      alignItems="center">
+      <Box style={styles.textGroup}>
+        {text && (
+          <RestyleText
+            fontFamily={typography.poppins}
+            fontSize={12}
+            color="grey9">
+            {text}
+          </RestyleText>
+        )}
+      </Box>
+      <Box backgroundColor="black" height={100}></Box>
+    </Box>
   )
 }
 
 export default ProgressBar
 
 const styles = StyleSheet.create({
-  container: {
-    width: SCREEN_WIDTH,
-    height: 5,
-    backgroundColor: theme.colors.white2,
-    position: 'absolute',
-    top: Platform.OS === 'ios' ? SCREEN_HEIGHT * 0.12 : SCREEN_HEIGHT * 0.09,
-  },
-  innerContainer: {
-    height: 5,
-    backgroundColor: Color.PURPLE,
-  },
+  // container: {
+  //   width: SCREEN_WIDTH,
+  //   height: 5,
+  //   backgroundColor: theme.colors.white2,
+  //   position: 'absolute',
+  //   top: Platform.OS === 'ios' ? SCREEN_HEIGHT * 0.12 : SCREEN_HEIGHT * 0.09,
+  // },
+  // innerContainer: {
+  //   height: 5,
+  //   backgroundColor: Color.PURPLE,
+  // },
+
+  textGroup: { justifyContent: 'flex-end', height: '55%' },
+  container: { height: SCREEN_HEIGHT * 0.22, width: SCREEN_WIDTH },
 })

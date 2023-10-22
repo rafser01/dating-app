@@ -1,26 +1,26 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { Alert, StyleSheet, Platform, KeyboardEvent } from 'react-native'
+import {
+  Alert,
+  StyleSheet,
+  Platform,
+  KeyboardEvent,
+  TouchableOpacity,
+  Image,
+} from 'react-native'
 import { useMutation } from 'react-query'
 import { setAdjustResize, setAdjustPan } from 'rn-android-keyboard-adjust'
 
-import {} from '@amplitude/analytics-react-native'
-
+import RoundTick from '../../assets/icons/rounded_tick.png'
 import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpEmailProps } from './SignUpEmail.props'
 import Input from '../../components/Input'
-import {
-  SignUpEmailContainer,
-  SignUpSkipContainer,
-  SignUpSkipText,
-  SignUpEmailText,
-} from './SignUpEmail.styled'
-import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import { SignUpEmailContainer } from './SignUpEmail.styled'
 
 import { testAutomationIds } from '../../constants/testConfig'
-import { theme } from '../../theme'
+import { palette, typography } from '../../theme'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
@@ -28,10 +28,15 @@ import { AppDispatch, setUser } from '../../store'
 import ProgressBar from '../../components/ProgressBar'
 import { onboardingProgress } from '../../service/helper'
 import { Box } from '../../components/Box'
-import { dynamicCSS } from '../../utils/styleUtils'
+
 import { RestyleText } from '../../components/ReStyleText'
 import { useKeyboardEvent } from '../../hooks/use-keyboard-event/useKeyboardEvent'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
@@ -39,7 +44,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
     onboardingProgress('SIGN_UP_EMAIL_SCREEN', false)
   )
   const dispatch = useDispatch<AppDispatch>()
-  const [inputPadding, setInputPadding] = useState(0)
+  const [isRadioSelected, setRadioSelect] = useState<boolean>(false)
   const mailformat =
     /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
 
@@ -73,12 +78,17 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   useKeyboardEvent({
     onKeyBoardWillShow: (e: KeyboardEvent) => {
       if (Platform.OS == 'ios') {
-        setInputPadding(e.endCoordinates.height - 20)
+        marketingEmailControlViewGroupBottom.value = withTiming(
+          e?.endCoordinates?.height + 20,
+          { duration: 500 }
+        )
       }
     },
     onKeyboardWillHide: () => {
       if (Platform.OS == 'ios') {
-        setInputPadding(0)
+        marketingEmailControlViewGroupBottom.value = withTiming(40, {
+          duration: 500,
+        })
       }
     },
   })
@@ -94,10 +104,6 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
     await mutateUpdateUserProfile({ email })
   }
 
-  const handleSkipPress = async () => {
-    await mutateUpdateUserProfile({})
-  }
-
   useEffect(() => {
     if (Platform.OS == 'android') {
       setAdjustResize()
@@ -108,6 +114,16 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
       }
     }
   }, [])
+  const AnimatedTouchableComponent =
+    Animated.createAnimatedComponent(TouchableOpacity)
+  const marketingEmailControlViewGroupBottom = useSharedValue(40)
+  const marketingEmailControlStyle = useAnimatedStyle(() => ({
+    position: 'absolute',
+    bottom: marketingEmailControlViewGroupBottom.value,
+    marginHorizontal: 25,
+    flexDirection: 'row',
+    alignItems: 'center',
+  }))
 
   return (
     <>
@@ -115,18 +131,9 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
         title={translate('signupEmail.whatisYourEmail')}
         disabled={email.trim().length < 3}
         loading={loadingUpdateUserProfile}
-        onNextPress={handleNextPress}>
-        <Box>
-          <RestyleText marginHorizontal={'five'} fontSize={15} color="grey">
-            {translate('signupEmail.weuseToRecoverAccount')}
-          </RestyleText>
-        </Box>
+        onNextPress={handleNextPress}
+        closeIcon={false}>
         <SignUpEmailContainer>
-          {(!email || email === '') && (
-            <SignUpEmailText style={dynamicCSS('marginTop', 50)}>
-              {translate('signupEmail.emailExample')}
-            </SignUpEmailText>
-          )}
           <Input
             mt={45}
             textContentType="emailAddress"
@@ -142,27 +149,35 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
               )
             }}
             autoCapitalize="none"
-            style={styles.inputStyle}
+            placeholder=" email@example.com"
+            style={
+              email?.length
+                ? styles.inputStyleForFilled
+                : styles.inputStyleForEmpty
+            }
             autoFocus
+            placeholderTextColor={palette.white5}
           />
         </SignUpEmailContainer>
-        <SignUpSkipContainer
-          onPress={handleSkipPress}
-          testID={testAutomationIds.testSkipEmail}
-          style={{
-            bottom: inputPadding,
-          }}>
-          <SignUpSkipText
-            style={{
-              color:
-                email && email !== '' ? theme.colors.black : theme.colors.grey3,
-            }}>
-            {translate('common.skip')}
-          </SignUpSkipText>
-        </SignUpSkipContainer>
       </SignUpTemplate>
 
       <ProgressBar progress={progress} />
+      <AnimatedTouchableComponent
+        onPress={() => setRadioSelect(!isRadioSelected)}
+        style={marketingEmailControlStyle}>
+        {isRadioSelected ? (
+          <Box>
+            <Image style={styles.selectedRadio} source={RoundTick} />
+          </Box>
+        ) : (
+          <Box style={styles.unSelectedRadio}></Box>
+        )}
+        <Box paddingHorizontal={'medium'}>
+          <RestyleText fontSize={13} fontFamily="Poppins" color="grey8">
+            {translate('signupEmail.marketingEmailControl')}
+          </RestyleText>
+        </Box>
+      </AnimatedTouchableComponent>
     </>
   )
 }
@@ -170,5 +185,28 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
 export default SignUpEmailScreen
 
 const styles = StyleSheet.create({
-  inputStyle: { flex: 1, fontSize: IS_BIG_SCREEN ? 38 : 34 },
+  inputStyleForEmpty: {
+    flex: 1,
+
+    marginTop: 50,
+    fontSize: 24,
+    fontStyle: 'italic',
+    fontFamily: 'Poppins-Medium',
+  },
+  inputStyleForFilled: {
+    flex: 1,
+
+    marginTop: 50,
+    fontSize: 30,
+    fontStyle: 'normal',
+    fontFamily: typography['poppins-semibold'],
+  },
+  selectedRadio: { width: 21, height: 21 },
+  unSelectedRadio: {
+    borderColor: palette.primary,
+    width: 21,
+    height: 21,
+    borderWidth: 1,
+    borderRadius: 10.5,
+  },
 })
