@@ -21,9 +21,9 @@ import { Box } from '../../components/Box'
 import { ReStylePressAble } from '../../components/Pressable/ReStylePressable'
 import { StyleSheet, TouchableOpacity } from 'react-native'
 import { Divider } from '../../components'
-import { EditProfileCheckboxVisibility } from '../../components/EditProfileComponents/EditProfileCheckboxVisibility'
 import { SCREEN_HEIGHT } from '../../constants'
 import { dynamicCSS } from '../../utils/styleUtils'
+import { AlwaysVisibleLabel } from '../../components/EditProfileComponents/AlwaysVisibleLabel'
 
 const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const [disabled] = useState(false)
@@ -31,7 +31,6 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const [progress, setProgress] = useState(
     onboardingProgress('SIGN_UP_GENDER_SCREEN', false)
   )
-  const [checked, onCheckBoxChange] = useState<boolean>(true)
   const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
@@ -73,17 +72,14 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
         closeIcon={false}>
-        <Box marginTop={'xxl'} marginHorizontal={'ten'}>
+        <Box style={dynamicCSS('marginTop', '6.5%')}>
           <RestyleText
             fontFamily={typography['poppins']}
             color="grey8"
             fontSize={14}>
             {translate('signupGender.gatherUserAreMatchedBasedOnTheseTwoSexes')}
           </RestyleText>
-          <Box
-            style={dynamicCSS('marginTop', '16%')}
-            paddingLeft={'five'}
-            paddingRight={'xl'}>
+          <Box style={styles.radioGroups}>
             <TouchableOpacity
               onPress={() => {
                 setSelectedGender('MALE')
@@ -151,12 +147,14 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
         <Box
           marginHorizontal={'ten'}
           position="absolute"
-          bottom={SCREEN_HEIGHT * 0.2}
+          top={SCREEN_HEIGHT * 0.5}
           paddingLeft={'ten'}>
-          <EditProfileCheckboxVisibility
+          {/* <EditProfileCheckboxVisibility
+
             onPress={() => onCheckBoxChange(!checked)}
             checked={checked}
-          />
+          /> */}
+          <AlwaysVisibleLabel hasDivider={false} />
         </Box>
       </SignUpTemplate>
 
@@ -191,4 +189,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingVertical: 5,
   },
+  radioGroups: { marginTop: '15%', marginRight: '4%' },
 })

@@ -24,7 +24,7 @@ export const HeightPicker: React.FC<Props> = ({
         // eslint-disable-next-line
         {
           fontFamily: isPostEdit ? `Poppins', sans-serif` : typography.poppins,
-          fontSize: isPostEdit ? 20 : 22,
+          fontSize: isPostEdit ? 20 : 24,
         },
       ]}
       style={{ backgroundColor: palette.white }}
@@ -40,5 +40,5 @@ export const HeightPicker: React.FC<Props> = ({
 }
 
 const styles = StyleSheet.create({
-  itemStyle: { height: 330, fontWeight: 'bold' },
+  itemStyle: { height: 330, fontWeight: '500' },
 })

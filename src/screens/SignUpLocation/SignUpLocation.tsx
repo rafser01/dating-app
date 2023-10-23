@@ -184,12 +184,11 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
             ? translate('signupLocation.whereDoYouLive')
             : 'Location'
         }
-        titleStyle={dynamicCSS('marginLeft', -10)}
         disabled={!enabledLocation || !location}
         onNextPress={from == 'settings' ? null : nextStep}
         closeIcon={false}
         loading={loadingUser || loadingUpdateUserProfile}>
-        <Box marginTop={'xl'}>
+        <Box style={dynamicCSS('marginTop', 21)}>
           {(!enabledLocation || from === 'auth') && (
             <RestyleText
               fontFamily={typography['poppins-medium']}
@@ -226,8 +225,8 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
             {enabledLocation && location && (
               <RestyleText
                 fontFamily={typography['poppins-medium']}
-                fontSize={15}
-                color="grey"
+                fontSize={16}
+                color="grey8"
                 testID={testAutomationIds.testLocationName}>
                 {translate('signupLocation.currentLocation', {
                   location: location.location,

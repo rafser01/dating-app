@@ -32,7 +32,7 @@ export const SignUpBirthdayCantChangeText = styled(Text)`
   align-self: center;
   color: ${theme.colors.grey8};
   margin-top: 10px;
-  font-family: 'Poppins-Medium';
+  font-family: 'Poppins';
 `
 
 export const SignUpConfirmationBackground = styled(View)`

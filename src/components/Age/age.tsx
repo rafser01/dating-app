@@ -15,6 +15,7 @@ import Divider from '../Divider'
 import { Box } from '../Box'
 import { RestyleText } from '../ReStyleText'
 import { typography } from '../../theme'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 type Props = {
   birthdate: string | Date
@@ -39,7 +40,7 @@ export const AgeComponent: React.FC<Props> = ({
   source,
 }) => {
   return (
-    <>
+    <Box style={dynamicCSS('marginTop', '3%')}>
       {Platform.OS === 'ios' && (
         <>
           <DateTimePicker
@@ -50,8 +51,10 @@ export const AgeComponent: React.FC<Props> = ({
             maximumDate={new Date()}
           />
           <View>
-            <Box paddingVertical={'xxl'} paddingHorizontal={'ten'}>
-              <Divider size={2} />
+            <Box
+              style={dynamicCSS('paddingVertical', '12%')}
+              paddingHorizontal={'ten'}>
+              <Divider size={1} />
             </Box>
             <Box alignItems="center">
               <RestyleText
@@ -98,6 +101,6 @@ export const AgeComponent: React.FC<Props> = ({
           </View>
         </View>
       )}
-    </>
+    </Box>
   )
 }

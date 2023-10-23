@@ -11,6 +11,7 @@ import { Color } from '../../theme/color'
 import { ampli } from '../../ampli'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { Box } from '../../components/Box'
+import { SCREEN_WIDTH } from '../../constants'
 
 const styles = StyleSheet.create({
   welcomeContainer: {
@@ -18,23 +19,20 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
+    marginHorizontal: 25,
   },
   welcomeInnerContainer: {
     flex: 1,
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: 5,
-    paddingHorizontal: 10,
   },
   welcomeText: {
     fontWeight: '700',
     color: Color.BLACK,
-    letterSpacing: -1.57,
-    fontSize: 38,
+    letterSpacing: 1,
+    fontSize: 33,
     marginBottom: 42,
-    marginLeft: 8,
-    marginRight: 8,
     fontFamily: typography.sourceSerif4,
     lineHeight: 40,
   },
@@ -45,7 +43,7 @@ const styles = StyleSheet.create({
   },
   welcomeButton: {
     height: scale(100),
-    width: '100%',
+    width: SCREEN_WIDTH,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: theme.colors.primary,

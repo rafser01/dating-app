@@ -24,6 +24,7 @@ import { Box } from '../../components/Box'
 import { HeightPicker } from '../../components/WheelPicker'
 import { AlwaysVisibleLabel } from '../../components/EditProfileComponents/AlwaysVisibleLabel'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { SCREEN_HEIGHT } from '../../constants'
 
 const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
   const [disabled] = useState(false)
@@ -83,7 +84,10 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
             onValueChange={setSelectedHeight}
           />
         </Box>
-        <Box position="absolute" bottom={100} style={styles.alwaysOnVisible}>
+        <Box
+          position="absolute"
+          top={SCREEN_HEIGHT * 0.55}
+          style={styles.alwaysOnVisible}>
           <AlwaysVisibleLabel />
         </Box>
       </SignUpTemplate>
