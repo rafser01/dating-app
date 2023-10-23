@@ -243,14 +243,14 @@ export const EditProfileSelectionType: React.FC<Props> = ({
                 </Box>
               </Box>
             </TouchableOpacity>
-            {data.length - 1 == index ? null : <Divider />}
+            {data.length - 1 == index ? null : <Divider size={0.6} />}
           </Box>
         ))}
       </Box>
 
       {isAlwaysHidden ? (
         <Box style={styles.hiddenOnProfile}>
-          <Divider />
+          <Divider size={0.6} />
           <Box flexDirection="row" alignItems="center" marginTop={'xl'}>
             <Image style={styles.eyeOffIcon} source={EyeOffIcon} />
             <RestyleText
@@ -301,6 +301,6 @@ const styles = StyleSheet.create({
     borderWidth: 7,
   },
   eyeOffIcon: { width: 30, height: 30 },
-  hiddenOnProfile: { marginHorizontal: 15, marginTop: 50 },
-  container: { marginTop: 30, marginHorizontal: 15 },
+  hiddenOnProfile: { marginTop: 50 },
+  container: { marginTop: 30 },
 })

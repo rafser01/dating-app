@@ -75,8 +75,8 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
     continueText = 'signupWelcomeScreen.continue_2'
     nextScreen = 'SIGN_UP_LOCATION_SCREEN'
   } else if (version == SignUpWelcomeVersion.PROFILES_WITH_PERSONALITY) {
-    titleText = 'signupWelcomeScreen.profilesWithPersonalityLeadToBetterConvos'
-    continueText = 'signupWelcomeScreen.continue_3'
+    titleText = 'signupWelcomeScreen.title_1'
+    continueText = 'signupWelcomeScreen.fillOutYourProfile'
     nextScreen = 'SIGN_UP_PHOTOS_SCREEN'
   }
 
