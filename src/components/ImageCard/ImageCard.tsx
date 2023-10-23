@@ -21,9 +21,11 @@ import { useMutation } from 'react-query'
 import { TUploadImageType, TUserImage } from '../../fetchers/user_images.types'
 import { uploadImage } from '../../fetchers/user_images'
 import { getImageUrl } from '../../utils/media'
-import { Alert, PixelRatio, StyleSheet, View } from 'react-native'
+import { Alert, PixelRatio, StyleSheet } from 'react-native'
 import { captureException } from '../../utils/sentry'
 import { palette } from '../../theme'
+import PlusIcon from '../../assets/icons/addImage.png'
+import { Box } from '../Box'
 
 const ImageCard = forwardRef(
   (
@@ -177,7 +179,7 @@ const ImageCard = forwardRef(
               <IconButton
                 icon="close-thick"
                 color={theme.colors.font}
-                size={16}
+                size={14}
                 onPress={() => {
                   onImageRemove(image)
                 }}
@@ -191,13 +193,12 @@ const ImageCard = forwardRef(
                 <Loader />
               </ImageLoader>
             ) : (
-              <View style={styles.dottedBorder}>
-                <IconButton
-                  icon="plus"
-                  size={48}
-                  color={theme.colors.primary}
-                />
-              </View>
+              <Box style={styles.imageCardContainer}>
+                <IconButton icon={PlusIcon} size={60} color={palette.white5} />
+                <Box style={styles.plusIcon}>
+                  <IconButton icon="plus" size={20} color={palette.white} />
+                </Box>
+              </Box>
             )}
           </>
         )}
@@ -218,5 +219,27 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderStyle: 'dotted',
     borderWidth: 2,
+  },
+  imageCardContainer: {
+    borderWidth: 1.55,
+    borderStyle: 'dashed',
+    borderColor: palette.grey8,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 10,
+    borderDash: [4, 4],
+    width: '100%',
+    height: '100%',
+  },
+  plusIcon: {
+    backgroundColor: palette.primary,
+    height: 23,
+    width: 23,
+    borderRadius: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'absolute',
+    right: 26,
+    bottom: 26,
   },
 })

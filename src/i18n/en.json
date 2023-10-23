@@ -154,7 +154,10 @@
     "invalidEmailAddress": "Invalid Email Address",
     "sexShouldBeKeptWithinMarriage": "Sex should be kept within marriage",
     "lifeIsSacredIncludingInTheUnborn": "Life is sacred, including in the unborn",
-    "weMustRespectWorkers&ThePoor": "We must respect workers & the poor"
+    "weMustRespectWorkers&ThePoor": "We must respect workers & the poor",
+    "3PhotosRequired": "3 photos required",
+    "showOffYourPersonality": "Show off your personality!",
+    "aVarietyOfPosesAndSettings": "A variety of poses and settings work best."
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",

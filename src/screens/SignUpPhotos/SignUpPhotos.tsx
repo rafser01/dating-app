@@ -99,7 +99,6 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
           <UploadImage
             showPrompt={false}
             showRequired={true}
-            required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={async () => {
               await queryClient.invalidateQueries({
                 queryKey: ['UserImages', user?.id],
