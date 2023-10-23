@@ -71,7 +71,7 @@ export const SignUpTemplateSubText = styled(Text)`
 
 export const SignUpTemplateIcon = styled.TouchableOpacity`
   background-color: ${({ theme, disabled }) =>
-    disabled ? theme.colors.disabled : theme.colors.accent};
+    disabled ? theme.colors.disabled_light : theme.colors.accent};
   border-radius: 1000px;
   width: ${() => (IS_BIG_SCREEN ? 55 : 45)}px;
   height: ${() => (IS_BIG_SCREEN ? 55 : 45)}px;

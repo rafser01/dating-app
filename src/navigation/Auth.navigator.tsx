@@ -15,7 +15,7 @@ import SignUpPhoneNumberScreen from '../screens/SignUpPhoneNumber'
 import SignUpPhotosScreen from '../screens/SignUpPhotos'
 import SignUpProfileAnswers from '../screens/SignUpProfileAnswers'
 import { palette } from '../theme/palette'
-import WelcomeScreen from '../screens/Welcome'
+
 import SignUpWelcomeScreen from '../screens/SignUpWelcomeScreen'
 import SignUpHeightScreen from '../screens/SignUpHeight/SignUpHeight'
 import SignUpSingleAnswerScreen from '../screens/SignUpSingleAnswer'
@@ -229,7 +229,13 @@ export function AuthNavigator() {
         }}
       />
 
-      <Stack.Screen name="SIGN_UP_WELCOME_SCREEN" component={WelcomeScreen} />
+      <Stack.Screen
+        name="SIGN_UP_WELCOME_SCREEN"
+        component={SignUpWelcomeScreen}
+        initialParams={{
+          version: 3,
+        }}
+      />
     </Stack.Navigator>
   )
 }

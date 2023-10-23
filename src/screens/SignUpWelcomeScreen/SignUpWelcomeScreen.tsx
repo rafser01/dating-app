@@ -11,7 +11,18 @@ import { Color } from '../../theme/color'
 import { ampli } from '../../ampli'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { Box } from '../../components/Box'
-import { SCREEN_WIDTH } from '../../constants'
+import {
+  REFERRAL_LINK,
+  REFERRAL_LINK_PREMIUM_1,
+  SCREEN_WIDTH,
+} from '../../constants'
+import { useMutation } from 'react-query'
+import { validateUserProfile } from '../../fetchers/users'
+import { TUserProfileCompletedResponse } from '../../fetchers/users.types'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, RootState, getUserThunk, updateAwards } from '../../store'
+import { storage } from '../../utils'
+import { useSelector } from 'react-redux'
 
 const styles = StyleSheet.create({
   welcomeContainer: {
@@ -62,7 +73,7 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
   if (route?.params?.version) {
     version = route.params.version
   }
-
+  const { user } = useSelector((state: RootState) => state.auth)
   let titleText: TxKeyPath = 'signupWelcomeScreen.title_1'
   let continueText: TxKeyPath = 'signupWelcomeScreen.continue_1'
   let nextScreen = 'SIGN_UP_NAME_SCREEN'
@@ -78,7 +89,69 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
     titleText = 'signupWelcomeScreen.title_1'
     continueText = 'signupWelcomeScreen.fillOutYourProfile'
     nextScreen = 'SIGN_UP_PHOTOS_SCREEN'
+  } else if (version == SignUpWelcomeVersion.START_SENDING_LIKES) {
+    titleText = 'welcome.title3'
+    continueText = 'welcome.startSendingLikes'
+    nextScreen = 'DONE'
   }
+  const dispatch = useDispatch<AppDispatch>()
+  const { mutate: mutateValidateUserProfile } = useMutation(
+    () => validateUserProfile(),
+    {
+      onSuccess: async (response: TUserProfileCompletedResponse) => {
+        dispatch(getUserThunk())
+        // Will automatically navigate to the primary navigator once the condition becomes true in Root Navigator
+        // Based on profile_true , token.
+        ampli.identify(undefined, {
+          is_profile_completed: response.profile_completed,
+        })
+        ampli.agreeGuidelines({
+          is_profile_completed: response.profile_completed,
+        })
+        if (
+          response.referral_premium1 &&
+          typeof response.referral_premium1 == 'string' &&
+          response.referral_premium1.toLocaleLowerCase().includes('applied')
+        ) {
+          dispatch(updateAwards('premium1'))
+          const premium_referral_deeplink = await storage.getString(
+            REFERRAL_LINK_PREMIUM_1
+          )
+          let referrer_phone = ''
+          if (
+            premium_referral_deeplink &&
+            premium_referral_deeplink.includes('from')
+          ) {
+            referrer_phone = premium_referral_deeplink.split('from=')[1]
+          }
+          ampli.installedViaAReferralLink({
+            type: 'one_month_trial',
+            phone: user?.mobile_number,
+            referrerPhone: referrer_phone || '', // add referrer phone // TODO:
+          })
+        } else if (
+          response.referral_premium1 &&
+          typeof response.referral_premium1 == 'string' &&
+          response.referral_premium1.toLocaleLowerCase().includes('denied')
+        ) {
+          const premium1_applied = await storage.getString(
+            REFERRAL_LINK_PREMIUM_1
+          )
+          if (premium1_applied) {
+            dispatch(updateAwards('premium1_failed'))
+          }
+          const premium_referral_link = await storage.getString(
+            REFERRAL_LINK_PREMIUM_1
+          )
+          ampli.awardDenied({
+            referral_link: premium_referral_link,
+          })
+        }
+        await storage.remove(REFERRAL_LINK)
+        await storage.remove(REFERRAL_LINK_PREMIUM_1)
+      },
+    }
+  )
 
   const onPressContinue = () => {
     if (nextScreen == 'SIGN_UP_NAME_SCREEN') {
@@ -98,6 +171,9 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
         'click',
         'Fill Personality Lead Intro'
       )
+    } else if (nextScreen == 'DONE') {
+      mutateValidateUserProfile()
+      addAuthBreadCrumbs('SIGN_UP_WELCOME_SCREEN', 'click', 'Finish Onboarding')
     }
     navigation.navigate(nextScreen)
   }
