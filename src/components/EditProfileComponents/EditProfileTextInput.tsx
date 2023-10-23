@@ -19,10 +19,8 @@ export const EditProfileTextInput: React.FC<Props> = ({
     <Box
       borderBottomWidth={1}
       borderBottomColor="black"
-      marginHorizontal="medium"
       height={40}
-      justifyContent="center"
-      marginTop={'xl'}>
+      justifyContent="center">
       <SignUpInput
         value={inputValue}
         setValue={setInputValue}

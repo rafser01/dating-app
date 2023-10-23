@@ -29,6 +29,7 @@ export const SignUpInput: FC<Props> = ({
           ...style,
         },
       ]}
+      // borderBottomWidth={1}
       placeholder={placeHolderText}
       value={value}
       onChangeText={setValue}

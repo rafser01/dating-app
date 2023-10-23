@@ -28,7 +28,7 @@ export const restyleTheme = createTheme<Props>({
   },
   textInputVariants: {
     defaults: {
-      padding: 'five',
+      // padding: 'five',
     },
   },
   buttonContainerVariants: {

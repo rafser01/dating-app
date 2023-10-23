@@ -148,13 +148,15 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
         closeIcon={false}>
-        <EditProfileTextInput
-          inputValue={value}
-          setInputValue={setValue}
-          placeHolder={translate(hint)}
-        />
+        <Box style={dynamicCSS('marginTop', '8%')}>
+          <EditProfileTextInput
+            inputValue={value}
+            setInputValue={setValue}
+            placeHolder={translate(hint)}
+          />
+        </Box>
 
-        <Box style={dynamicCSS('marginTop', 55)}>
+        <Box style={dynamicCSS('marginTop', '20%')}>
           <EditProfileCheckboxVisibility
             onPress={() => setVisibleOnProfile(!visibleOnProfile)}
             checked={visibleOnProfile}
