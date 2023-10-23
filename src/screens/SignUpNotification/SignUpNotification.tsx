@@ -10,7 +10,7 @@ import { SignUpNotificationButton } from './SignUpNotification.styled'
 import DisableNotificationsModal from '../../components/DisableNotificationsModal'
 import { testAutomationIds } from '../../constants/testConfig'
 import { Color } from '../../theme/color'
-import { theme } from '../../theme'
+import { palette, theme, typography } from '../../theme'
 import { translate } from '../../i18n'
 import { registerForPushNotificationsAsync } from '../../utils'
 import { requestUserPermissionForFCMNotification } from '../../utils/register-fcm-token'
@@ -23,7 +23,6 @@ import { onboardingProgress } from '../../service/helper'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { Box } from '../../components/Box'
 import { RestyleText } from '../../components/ReStyleText'
-import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { StyleSheet } from 'react-native'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
@@ -81,52 +80,44 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
         disabled={isEnabled === null}
         loading={loadingUser || loadingUpdateUserProfile}
         onNextPress={handleNextPress}
-        closeIcon={!showConfirmModal}>
-        <DisableNotificationsModal
-          visible={showConfirmModal}
-          onOk={async () => {
-            setIsEnabled(true)
-            setShowConfirmModal(false)
-            await registerForPushNotificationsAsync()
-          }}
-          onClose={() => {
-            setShowConfirmModal(false)
-          }}
-          notNowAction={() => {
-            setIsEnabled(false)
-          }}
-        />
+        closeIcon={false}>
         {!showConfirmModal && (
-          <Box marginTop={'large'}>
+          <Box marginTop={'xxl'}>
             <SignUpNotificationButton
               testID={testAutomationIds.testEnableNotification}
-              style={{
-                backgroundColor:
-                  isEnabled === null || !isEnabled
-                    ? theme.colors.white4
-                    : Color.PURPLE,
-              }}
+              style={
+                isEnabled === null
+                  ? styles.defaultButtonStyle
+                  : isEnabled
+                  ? styles.selectedButton
+                  : styles.unSelectedButton
+              }
               onPress={async () => {
                 setIsEnabled(true)
                 await registerForPushNotificationsAsync()
                 await requestUserPermissionForFCMNotification()
               }}>
-              <RestyleText style={styles.enableTextStyle(isEnabled)}>
+              <RestyleText
+                fontFamily={typography['poppins']}
+                style={styles.enableTextStyle(isEnabled)}>
                 {translate('signupNotfications.enableNotifications')}
               </RestyleText>
             </SignUpNotificationButton>
             <SignUpNotificationButton
               testID={testAutomationIds.testDisableNotification}
-              style={{
-                backgroundColor:
-                  isEnabled === null || isEnabled
-                    ? theme.colors.white4
-                    : Color.PURPLE,
-              }}
+              style={
+                isEnabled === null
+                  ? styles.defaultButtonStyle
+                  : !isEnabled
+                  ? styles.selectedButton
+                  : styles.unSelectedButton
+              }
               onPress={() => {
                 setShowConfirmModal(true)
               }}>
-              <RestyleText style={styles.disableTextColor(isEnabled)}>
+              <RestyleText
+                fontFamily={typography['poppins']}
+                style={styles.disableTextColor(isEnabled)}>
                 {translate('signupNotfications.disableNotifications')}
               </RestyleText>
             </SignUpNotificationButton>
@@ -134,6 +125,20 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
         )}
       </SignUpTemplate>
       <ProgressBar progress={progress} />
+      <DisableNotificationsModal
+        visible={showConfirmModal}
+        onOk={async () => {
+          setIsEnabled(true)
+          setShowConfirmModal(false)
+          await registerForPushNotificationsAsync()
+        }}
+        onClose={() => {
+          setShowConfirmModal(false)
+        }}
+        notNowAction={() => {
+          setIsEnabled(false)
+        }}
+      />
     </>
   )
 }
@@ -146,11 +151,31 @@ const styles = StyleSheet.create({
       isEnabled === null || !isEnabled
         ? theme.colors.black
         : theme.colors.white,
-    fontSize: IS_BIG_SCREEN ? 16 : 14,
+    fontSize: 14,
   }),
   disableTextColor: (isEnabled: boolean | null) => ({
     color:
       isEnabled === null || isEnabled ? theme.colors.black : theme.colors.white,
-    fontSize: IS_BIG_SCREEN ? 16 : 14,
+    fontSize: 14,
   }),
+  selectedButton: {
+    backgroundColor: Color.PURPLE,
+    alignSelf: 'flex-start',
+    paddingHorizontal: 25,
+    paddingVertical: 10,
+  },
+  unSelectedButton: {
+    backgroundColor: palette.grey6,
+
+    alignSelf: 'flex-start',
+    paddingHorizontal: 25,
+    paddingVertical: 10,
+  },
+  defaultButtonStyle: {
+    backgroundColor: palette.grey6,
+
+    alignSelf: 'flex-start',
+    paddingHorizontal: 25,
+    paddingVertical: 10,
+  },
 })

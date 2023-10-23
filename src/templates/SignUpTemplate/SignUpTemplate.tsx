@@ -85,7 +85,7 @@ const SignUpTemplate = ({
       style={dynamicCSS('marginTop', closeIcon ? 0 : SCREEN_HEIGHT * 0.1)}>
       <SignUpTemplateKeyboard behavior="height">
         {/** Content */}
-        <Box style={[dynamicCSS('paddingHorizontal', 30), contentStyle]}>
+        <Box style={[dynamicCSS('paddingHorizontal', 25), contentStyle]}>
           {closeIcon ? (
             <SignUpTemplateCloseIcon
               style={styles.closeIcon}
@@ -137,7 +137,7 @@ export default SignUpTemplate
 
 const styles = StyleSheet.create({
   title: {
-    fontWeight: Platform.OS == 'ios' ? 'bold' : '500',
+    fontWeight: Platform.OS == 'ios' ? '700' : '500',
     fontSize: Platform.OS == 'ios' ? 32 : 30,
     fontFamily: typography['sourceSerif4'],
     marginTop: 15,

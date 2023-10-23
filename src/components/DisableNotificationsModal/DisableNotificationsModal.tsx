@@ -6,15 +6,20 @@ import {
   DisableNotificationsImage,
   DisableNotificationsImageContainer,
   DisableNotificationsModalButtonContainer,
-  DisableNotificationsModalContent,
   DisableNotificationsModalContentContainer,
   DisableNotificationsParagraph,
   DisableNotificationsTitle,
 } from './DisableNotificationsModal.styled'
 import DisableNotifications from '../../assets/images/disable-notifications-image.png'
-import { theme } from '../../theme'
+import { palette, typography } from '../../theme'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { SCREEN_WIDTH } from '../../constants'
+import Modal from 'react-native-modal'
+import { Box } from '../Box'
+import { RestyleText } from '../ReStyleText'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { StyleSheet } from 'react-native'
 
 const DisableNotificationsModal = ({
   visible,
@@ -29,37 +34,58 @@ const DisableNotificationsModal = ({
   }
 
   return (
-    <DisableNotificationsModalContent
-      visible={visible}
-      onDismiss={() => onClose(false)}
-      contentContainerStyle={{
-        shadowColor: theme.colors.transparent,
-      }}>
-      <DisableNotificationsImageContainer>
-        <DisableNotificationsImage source={DisableNotifications} />
-      </DisableNotificationsImageContainer>
-      <DisableNotificationsModalContentContainer>
-        <DisableNotificationsTitle>
-          {translate('disableNotificationsModal.areYouSure')}
-        </DisableNotificationsTitle>
-        <DisableNotificationsParagraph>
-          {translate('disableNotificationsModal.description')}
-        </DisableNotificationsParagraph>
-      </DisableNotificationsModalContentContainer>
-      <DisableNotificationsModalButtonContainer>
-        <ButtonWrapper
-          onPress={() => {
-            onOk()
-            ampli.clickEnableNotifications()
-          }}>
-          {translate('disableNotificationsModal.enableNotifications')}
-        </ButtonWrapper>
-        <ButtonCancelWrapper onPress={onNotNowPressHandle}>
-          {translate('disableNotificationsModal.notNow')}
-        </ButtonCancelWrapper>
-      </DisableNotificationsModalButtonContainer>
-    </DisableNotificationsModalContent>
+    <Modal
+      backdropColor={palette.grey8}
+      isVisible={visible}
+      onBackdropPress={() => onClose(false)}
+      style={styles.modal}>
+      <Box style={dynamicCSS('paddingVertical', 50)}>
+        <DisableNotificationsImageContainer>
+          <DisableNotificationsImage source={DisableNotifications} />
+        </DisableNotificationsImageContainer>
+        <DisableNotificationsModalContentContainer>
+          <DisableNotificationsTitle>
+            {translate('disableNotificationsModal.areYouSure')}
+          </DisableNotificationsTitle>
+          <DisableNotificationsParagraph>
+            {translate('disableNotificationsModal.description')}
+          </DisableNotificationsParagraph>
+        </DisableNotificationsModalContentContainer>
+        <DisableNotificationsModalButtonContainer>
+          <ButtonWrapper
+            onPress={() => {
+              onOk()
+              ampli.clickEnableNotifications()
+            }}>
+            <RestyleText
+              fontSize={14}
+              fontFamily={typography['poppins-medium']}>
+              {translate('disableNotificationsModal.enableNotifications')}
+            </RestyleText>
+          </ButtonWrapper>
+          <ButtonCancelWrapper onPress={onNotNowPressHandle}>
+            <RestyleText
+              fontSize={14}
+              fontFamily={typography['poppins-medium']}>
+              {translate('disableNotificationsModal.notNow')}
+            </RestyleText>
+          </ButtonCancelWrapper>
+        </DisableNotificationsModalButtonContainer>
+      </Box>
+    </Modal>
   )
 }
 
 export default DisableNotificationsModal
+const styles = StyleSheet.create({
+  modal: {
+    position: 'absolute',
+    bottom: -20,
+    left: -20,
+    right: 0,
+    backgroundColor: palette.white,
+    width: SCREEN_WIDTH,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+  },
+})

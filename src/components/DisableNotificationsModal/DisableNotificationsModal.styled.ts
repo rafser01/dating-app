@@ -34,13 +34,13 @@ export const DisableNotificationsImage = styled(FastImage)`
 export const DisableNotificationsTitle = styled(Text)`
   font-size: 28px;
   color: ${({ theme }) => theme.colors.primary};
-  font-family: ${typography.alata};
+  font-family: ${typography['poppins-medium']};
 `
 export const DisableNotificationsParagraph = styled(Text)`
   margin-top: 15px;
-  font-size: 16px;
+  font-size: 14px;
   color: ${({ theme }) => theme.colors.bold};
-  font-family: ${typography.system};
+  font-family: ${typography['poppins']};
   padding-right: 20px;
 `
 
@@ -53,6 +53,7 @@ export const DisableNotificationsModalButtonContainer = styled(View)`
   align-items: center;
   justify-content: center;
   flex: 1;
+  padding-horizontal: 20px;
 `
 export const ButtonWrapper = styled(Button)`
   flex: 2;
