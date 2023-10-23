@@ -122,7 +122,7 @@ const SignUpTemplate = ({
               <IconButton
                 testID={testAutomationIds.testBtnNext}
                 icon="chevron-right"
-                color={palette.grey10}
+                color={disabled ? palette.grey10 : palette.white}
                 size={38}
               />
             )}
