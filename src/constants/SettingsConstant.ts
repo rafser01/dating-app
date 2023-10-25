@@ -1,7 +1,7 @@
 import { translate } from '../i18n'
 
 export const DATING_INTENTIONS = [
-  'Dating to marry',
+  'DATING_TO_MARRY',
   'LONG_TERM_RELATIONSHIP',
   'CASUAL_DATES',
   'FIGURING_IT_OUT',

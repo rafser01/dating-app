@@ -218,6 +218,15 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
                 { click: value }
               )
             }}
+            parse={(value: string) => {
+              let ENUM_KEY = ''
+              DATING_INTENTIONS.map((i) => {
+                if (translate(`signupGoToMass.${i}`) == value) {
+                  ENUM_KEY = i
+                }
+              })
+              return ENUM_KEY
+            }}
             defaultVisibility={true}
           />
         )

@@ -101,7 +101,10 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
     if (!email || email === '' || !email.match(mailformat)) {
       return Alert.alert(translate('signupEmail.pleaseEnterValidEmail'))
     }
-    await mutateUpdateUserProfile({ email })
+    await mutateUpdateUserProfile({
+      email,
+      email_enabled_marketing: isRadioSelected,
+    })
   }
 
   useEffect(() => {
