@@ -34,7 +34,8 @@
     "noneOfTheAbove": "None of the above",
     "hiddenOnProfile": "Hidden on profile",
     "alwaysVisibleOnProfile": "Always visible on profile",
-    "exclamatory_sign": "!"
+    "exclamatory_sign": "!",
+    "viewAll":"View all"
   },
   "landing": {
     "signupAgree": "By tapping ‘Sign in’ / Create account’, you agree to our ",
@@ -376,7 +377,7 @@
     "seePeopleAway": "See people slightly further away if I run out"
   },
   "profileAnswers": {
-    "selectAPrompt": "Select a prompt",
+    "selectAPrompt": "Prompts",
     "writeYourOwnAnswer": "And write your own answer",
     "wouldYouLikeToAddProfilePrompt": "Would you like to add your profile prompt",
     "wouldYouLikeToUpdatePrompt": "Would you like to update your profile prompt",

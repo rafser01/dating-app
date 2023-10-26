@@ -51,4 +51,6 @@ export const palette = {
   mostPopularColor: '#FFBC00',
   disabled_deep: '#898989',
   deepGray: '#767676',
+  validPromptTitle: '#1a1a1a',
+  darkenPrimary: '#4D366F'
 }

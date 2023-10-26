@@ -14,6 +14,8 @@ import { translate } from '../../i18n'
 import { testAutomationIds } from '../../constants'
 import Text from '../Text/Text'
 import { profileAnswerStyle } from './ProfileAnswers.style'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { Box } from '../Box'
 
 type Props = {
   onRemoveAnswer?: (answer: TProfileAnswersQuote) => void
@@ -50,44 +52,48 @@ const ProfileAnswer = ({
             !!answer.prompt && answer.prompt.text !== '' && answer.quote !== ''
           }>
           <Text
-            font="system"
-            style={[
-              profileAnswerStyle.promptTitle,
-              !!answer.prompt &&
-                answer.prompt.text === '' &&
-                profileAnswerStyle.defaultPromptTitle,
-            ]}>
-            {answer && answer.prompt && answer.prompt.text !== ''
-              ? answer.prompt && answer.prompt.text
+            font="poppins-semibold"
+            size={13}
+            style={
+              (!!answer.prompt && answer.prompt.text !== '')
+                ? profileAnswerStyle.validPromptTitle
+                : profileAnswerStyle.defaultPromptTitle
+            }>
+            {(answer && answer.prompt && answer.prompt.text !== '')
+              ? (answer.prompt && answer.prompt.text)
               : translate('profileAnswers.selectAPrompt')}
           </Text>
-          <Text style={profileAnswerStyle.promptAnswer} font="system">
-            {answer && answer.quote !== ''
+          <Text
+            style={[
+              profileAnswerStyle.promptAnswer,
+              answer && answer.quote === '' && dynamicCSS('fontStyle', 'italic'),
+            ]}
+            font="poppins-medium">
+            {(answer && answer.quote !== '')
               ? answer.quote
               : translate('profileAnswers.writeYourOwnAnswer')}
           </Text>
           <ProfileAnswersRowButtonRound
-            valid={!!answer.prompt && answer.prompt.text !== ''}>
-            {answer && answer.prompt && answer.prompt.text !== '' ? (
+            valid={(!!answer.prompt && answer.prompt.text !== '')}>
+            {(answer && answer.prompt && answer.prompt.text !== '') ? (
               <View style={profileAnswerStyle.crossIconContainer}>
                 <Pressable onPress={showActionSheet}>
                   <Entypo name="cross" size={18} />
                 </Pressable>
               </View>
             ) : (
-              <View style={profileAnswerStyle.crossIconContainer}>
+              <Box>
                 <ProfileAnswersButton
-                  icon="plus-thick"
+                  icon="plus"
                   color={theme.colors.white}
                   size={16}
                   onPress={showActionSheet}
                 />
-              </View>
+              </Box>
             )}
           </ProfileAnswersRowButtonRound>
         </ProfileAnswersRow>
       </Pressable>
-
       <ProfileAnswersModal
         isSignUp={isSignUp}
         visible={showModal}
