@@ -10,7 +10,7 @@ import {
   DisableNotificationsParagraph,
   DisableNotificationsTitle,
 } from './DisableNotificationsModal.styled'
-import DisableNotifications from '../../assets/images/disable-notifications-image.png'
+import DisableNotificationImgSrc from '../../assets/images/disableNotificationImage.png'
 import { palette, typography } from '../../theme'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
@@ -41,7 +41,7 @@ const DisableNotificationsModal = ({
       style={styles.modal}>
       <Box style={dynamicCSS('paddingVertical', 50)}>
         <DisableNotificationsImageContainer>
-          <DisableNotificationsImage source={DisableNotifications} />
+          <DisableNotificationsImage source={DisableNotificationImgSrc} />
         </DisableNotificationsImageContainer>
         <DisableNotificationsModalContentContainer>
           <DisableNotificationsTitle>
@@ -63,15 +63,17 @@ const DisableNotificationsModal = ({
               {translate('disableNotificationsModal.enableNotifications')}
             </RestyleText>
           </ButtonWrapper>
-          <ButtonCancelWrapper onPress={onNotNowPressHandle}>
-            <RestyleText
-              fontSize={14}
-              fontFamily={typography['poppins-medium']}>
-              {translate('disableNotificationsModal.notNow')}
-            </RestyleText>
-          </ButtonCancelWrapper>
         </DisableNotificationsModalButtonContainer>
       </Box>
+      <RestyleText
+        textAlign="center"
+        fontSize={13}
+        fontFamily={typography['poppins-medium']}
+        style={dynamicCSS('bottom', -40)}
+        onPress={onNotNowPressHandle}
+        >
+        {translate('disableNotificationsModal.notNow')}
+      </RestyleText>
     </Modal>
   )
 }
@@ -80,12 +82,10 @@ export default DisableNotificationsModal
 const styles = StyleSheet.create({
   modal: {
     position: 'absolute',
-    bottom: -20,
-    left: -20,
-    right: 0,
+    left: -10,
+    top: '15%',
     backgroundColor: palette.white,
-    width: SCREEN_WIDTH,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    width: SCREEN_WIDTH - 20,
+    borderRadius: 20,
   },
 })

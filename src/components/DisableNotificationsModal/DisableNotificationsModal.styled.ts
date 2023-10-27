@@ -10,7 +10,7 @@ import Button from '../Button'
 
 const MARGIN_X_MODAL = SCREEN_WIDTH * 0.05
 const MARGIN_Y_MODAL = SCREEN_HEIGHT * (IS_BIG_SCREEN ? 0.23 : 0.15)
-const IMAGE_SIZE = SCREEN_WIDTH * 0.6
+const IMAGE_SIZE = SCREEN_WIDTH * 0.55
 
 export const DisableNotificationsModalContent = styled(Modal)`
   justify-content: flex-start;
@@ -27,8 +27,9 @@ export const DisableNotificationsImageContainer = styled(View)`
 `
 
 export const DisableNotificationsImage = styled(FastImage)`
-  width: ${IMAGE_SIZE + 100}px;
+  width: ${IMAGE_SIZE + 116}px;
   height: ${IMAGE_SIZE}px;
+  left: -20px
 `
 
 export const DisableNotificationsTitle = styled(Text)`
@@ -51,13 +52,11 @@ export const DisableNotificationsModalButtonContainer = styled(View)`
   margin-top: 45px;
   flex-direction: row;
   align-items: center;
-  justify-content: center;
-  flex: 1;
   padding-horizontal: 20px;
 `
 export const ButtonWrapper = styled(Button)`
-  flex: 2;
-  margin-horizontal: 10px;
+  
+  padding-horizontal: 20px;
 `
 export const ButtonCancelWrapper = styled(Button)`
   flex: 1;
