@@ -152,9 +152,9 @@
     "church_teaching_none": "None of the above",
     "addYourEmailAddressHere": "Add your email address here",
     "invalidEmailAddress": "Invalid Email Address",
-    "sexShouldBeKeptWithinMarriage": "Sex should be kept within marriage",
-    "lifeIsSacredIncludingInTheUnborn": "Life is sacred, including in the unborn",
-    "weMustRespectWorkers&ThePoor": "We must respect workers & the poor",
+    "church_teaching_sex_within_marriage": "Sex should be kept within marriage",
+    "church_teaching_life_is_sacred": "Life is sacred, including in the unborn",
+    "church_teaching_respect_workers": "We must respect workers & the poor",
     "3PhotosRequired": "3 photos required",
     "showOffYourPersonality": "Show off your personality!",
     "aVarietyOfPosesAndSettings": "A variety of poses and settings work best."

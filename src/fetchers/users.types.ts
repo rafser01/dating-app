@@ -100,10 +100,9 @@ export type TUser = {
   church_teaching_visible?: boolean
   church_teaching_gods_one_church?: boolean
   church_teaching_christ_in_eucharist?: boolean
-  church_teaching_contraception_wrong?: boolean
-  church_teaching_sex_before_marriage_wrong?: boolean
-  church_teaching_help_the_poor?: boolean
-  church_teaching_workers_rights_respected?: boolean
+  church_teaching_sex_within_marriage?: boolean
+  church_teaching_life_is_sacred?: boolean
+  church_teaching_respect_workers?: boolean
   church_teaching_none?: boolean
   dating_intentions?: typeof DATING_INTENTIONS[number]
   dating_intentions_visible?: boolean
