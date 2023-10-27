@@ -1,14 +1,8 @@
 import React from 'react'
 import { DisableNotificationsModalProps } from './DisableNotificationsModal.props'
 import {
-  ButtonCancelWrapper,
   ButtonWrapper,
   DisableNotificationsImage,
-  DisableNotificationsImageContainer,
-  DisableNotificationsModalButtonContainer,
-  DisableNotificationsModalContentContainer,
-  DisableNotificationsParagraph,
-  DisableNotificationsTitle,
 } from './DisableNotificationsModal.styled'
 import DisableNotificationImgSrc from '../../assets/images/disableNotificationImage.png'
 import { palette, typography } from '../../theme'
@@ -39,19 +33,33 @@ const DisableNotificationsModal = ({
       isVisible={visible}
       onBackdropPress={() => onClose(false)}
       style={styles.modal}>
-      <Box style={dynamicCSS('paddingVertical', 50)}>
-        <DisableNotificationsImageContainer>
+      <Box style={dynamicCSS('paddingVertical', 24)}>
+        <Box marginTop={'xl'} alignItems='center'>
           <DisableNotificationsImage source={DisableNotificationImgSrc} />
-        </DisableNotificationsImageContainer>
-        <DisableNotificationsModalContentContainer>
-          <DisableNotificationsTitle>
+        </Box>
+        <Box marginLeft={'thirty'} marginRight={'fourty'}>
+          <RestyleText
+            marginTop={'medium'}
+            fontSize={38}
+            fontWeight='800'
+            letterSpacing={0.5}
+            fontFamily={typography.sourceSerif4}
+            color="primary"
+            >
             {translate('disableNotificationsModal.areYouSure')}
-          </DisableNotificationsTitle>
-          <DisableNotificationsParagraph>
+          </RestyleText>
+          <RestyleText
+            fontFamily={typography['poppins-medium']}
+            marginTop={'medium'}
+            fontSize={14}
+            fontWeight='400'
+            lineHeight={22}
+            color='black'
+          >
             {translate('disableNotificationsModal.description')}
-          </DisableNotificationsParagraph>
-        </DisableNotificationsModalContentContainer>
-        <DisableNotificationsModalButtonContainer>
+          </RestyleText>
+        </Box>
+        <Box marginTop={'fourty'} flexDirection='row' alignItems='center' paddingHorizontal={'twenty'}>
           <ButtonWrapper
             onPress={() => {
               onOk()
@@ -59,19 +67,20 @@ const DisableNotificationsModal = ({
             }}>
             <RestyleText
               fontSize={14}
-              fontFamily={typography['poppins-medium']}>
+              fontFamily={typography['poppins-medium']}
+              color='white'
+              >
               {translate('disableNotificationsModal.enableNotifications')}
             </RestyleText>
           </ButtonWrapper>
-        </DisableNotificationsModalButtonContainer>
+        </Box>
       </Box>
       <RestyleText
         textAlign="center"
         fontSize={13}
         fontFamily={typography['poppins-medium']}
         style={dynamicCSS('bottom', -40)}
-        onPress={onNotNowPressHandle}
-        >
+        onPress={onNotNowPressHandle}>
         {translate('disableNotificationsModal.notNow')}
       </RestyleText>
     </Modal>
