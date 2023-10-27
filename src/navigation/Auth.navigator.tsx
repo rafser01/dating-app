@@ -15,16 +15,17 @@ import SignUpPhoneNumberScreen from '../screens/SignUpPhoneNumber'
 import SignUpPhotosScreen from '../screens/SignUpPhotos'
 import SignUpProfileAnswers from '../screens/SignUpProfileAnswers'
 import { palette } from '../theme/palette'
-
+import { GatherAnimationLogo } from '../screens/Splash/GatherAnimationLogo'
 import SignUpWelcomeScreen from '../screens/SignUpWelcomeScreen'
 import SignUpHeightScreen from '../screens/SignUpHeight/SignUpHeight'
 import SignUpSingleAnswerScreen from '../screens/SignUpSingleAnswer'
 import { RootState } from '../store'
 import { useSelector } from 'react-redux'
 import { useNavigation } from '@react-navigation/native'
-import { SIGN_UP_SCREENS } from '../constants'
+import { SCREEN_HEIGHT, SCREEN_WIDTH, SIGN_UP_SCREENS } from '../constants'
 import SignUpOptionsListScreen from '../screens/SignUpOptionsList/SignUpOptionsList'
 import { SignUpOptionsListVersion } from '../screens/SignUpOptionsList'
+import { Box } from '../components/Box'
 
 export type AuthParamList = {
   LANDING_SCREEN: undefined
@@ -55,6 +56,7 @@ export type AuthParamList = {
   SIGN_UP_HEIGHT_SCREEN: undefined
   SIGN_UP_SINGLE_ANSWER_SCREEN: undefined
   SIGN_UP_OPTIONS_LIST_SCREEN: undefined
+  AUTH_LOADING: undefined
 }
 
 const Stack = createNativeStackNavigator<AuthParamList>()
@@ -91,21 +93,26 @@ export function AuthNavigator() {
         if (source > -1) {
           // eslint-disable-next-line @typescript-eslint/ban-ts-comment
           // @ts-ignore
-          navigation.navigate('AUTH_NAVIGATOR', {
-            screen: user?.pending_signup_step,
-            params: {
-              typeOfEdit: 'sign_up',
-              source: source,
-            },
+          navigateWithLoading(3500, () => {
+            navigation.navigate('AUTH_NAVIGATOR', {
+              screen: user?.pending_signup_step,
+              params: {
+                typeOfEdit: 'sign_up',
+                source: source,
+              },
+            })
           })
         } else {
           // eslint-disable-next-line @typescript-eslint/ban-ts-comment
           // @ts-ignore
-          navigation.navigate('AUTH_NAVIGATOR', {
-            screen: user?.pending_signup_step,
-            params: {
-              typeOfEdit: 'sign_up',
-            },
+
+          navigateWithLoading(3500, () => {
+            navigation.navigate('AUTH_NAVIGATOR', {
+              screen: user?.pending_signup_step,
+              params: {
+                typeOfEdit: 'sign_up',
+              },
+            })
           })
         }
         return
@@ -120,6 +127,25 @@ export function AuthNavigator() {
       })
     }
   }, [])
+
+  const navigateWithLoading = (duration, callBack) => {
+    navigation.navigate('AUTH_LOADING')
+    setTimeout(() => {
+      callBack()
+    }, duration)
+  }
+
+  const Loader = () => {
+    return (
+      <Box
+        width={SCREEN_WIDTH}
+        height={SCREEN_HEIGHT}
+        justifyContent="center"
+        alignItems="center">
+        <GatherAnimationLogo />
+      </Box>
+    )
+  }
 
   return (
     <Stack.Navigator
@@ -236,6 +262,7 @@ export function AuthNavigator() {
           version: 3,
         }}
       />
+      <Stack.Screen name="AUTH_LOADING" component={Loader} />
     </Stack.Navigator>
   )
 }

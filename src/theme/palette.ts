@@ -29,6 +29,7 @@ export const palette = {
   grey8: '#aaaaaa',
   grey9: '#919191',
   grey10: '#cccccc',
+  grey11: '#dbd9da',
   snuffWhite: '#e7e4f2',
   white2: '#ddd',
   white3: '#e5e5e5',
@@ -51,4 +52,5 @@ export const palette = {
   mostPopularColor: '#FFBC00',
   disabled_deep: '#898989',
   deepGray: '#767676',
+  dark: '#1a1a1a',
 }

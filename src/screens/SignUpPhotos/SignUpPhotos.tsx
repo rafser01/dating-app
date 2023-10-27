@@ -20,6 +20,7 @@ import { ampli } from '../../ampli'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { Box } from '../../components/Box'
 import { dynamicCSS } from '../../utils/styleUtils'
+import { FILL_OUT_PROFILE } from '../../components/ProgressBar/ProgressBar.type'
 
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const queryClient = useQueryClient()
@@ -128,7 +129,10 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
         </Box>
       </SignUpTemplate>
 
-      <ProgressBar progress={progress} />
+      <ProgressBar
+        step={FILL_OUT_PROFILE.PHOTOS}
+        type="FILL_OUT_YOUR_PROFILE"
+      />
     </>
   )
 }

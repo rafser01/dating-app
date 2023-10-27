@@ -1,5 +1,5 @@
 import React from 'react'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useMutation } from 'react-query'
 
 import { updateUserProfile } from '../../fetchers/users'
@@ -13,7 +13,6 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
-import { onboardingProgress } from '../../service/helper'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { palette, typography } from '../../theme'
 import { RestyleText } from '../../components/ReStyleText'
@@ -24,13 +23,11 @@ import { Divider } from '../../components'
 import { SCREEN_HEIGHT } from '../../constants'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { AlwaysVisibleLabel } from '../../components/EditProfileComponents/AlwaysVisibleLabel'
+import { MORE_INFO } from '../../components/ProgressBar/ProgressBar.type'
 
 const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
   const [disabled] = useState(false)
   const [selectedGender, setSelectedGender] = useState<'MALE' | 'FEMALE'>()
-  const [progress, setProgress] = useState(
-    onboardingProgress('SIGN_UP_GENDER_SCREEN', false)
-  )
   const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
@@ -60,9 +57,9 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
     addAuthBreadCrumbs('SIGN_UP_GENDER_SCREEN', 'click', 'NEXT')
   }
 
-  useEffect(() => {
-    setProgress(onboardingProgress('SIGN_UP_GENDER_SCREEN', selectedGender))
-  }, [selectedGender])
+  // useEffect(() => {
+  //   setProgress(onboardingProgress('SIGN_UP_GENDER_SCREEN', selectedGender))
+  // }, [selectedGender])
 
   return (
     <>
@@ -158,7 +155,7 @@ const SignUpGenderScreen = ({ navigation }: SignUpGenderProps) => {
         </Box>
       </SignUpTemplate>
 
-      <ProgressBar progress={progress} />
+      <ProgressBar type="MORE_DETAILS" step={MORE_INFO.GENDER} />
     </>
   )
 }

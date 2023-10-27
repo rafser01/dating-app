@@ -19,18 +19,19 @@ import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import { SignUpWelcomeVersion } from '../SignUpWelcomeScreen'
 import ProgressBar from '../../components/ProgressBar'
-import { onboardingProgress } from '../../service/helper'
+// import { onboardingProgress } from '../../service/helper'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { Box } from '../../components/Box'
 import { RestyleText } from '../../components/ReStyleText'
 import { StyleSheet } from 'react-native'
+import { BASIC_INFO_STEPS } from '../../components/ProgressBar/ProgressBar.type'
 
 const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null)
   const [showConfirmModal, setShowConfirmModal] = useState<boolean>(false)
-  const [progress] = useState(
-    onboardingProgress('SIGN_UP_NOTIFICATION_SCREEN', false)
-  )
+  // const [progress] = useState(
+  //   onboardingProgress('SIGN_UP_NOTIFICATION_SCREEN', false)
+  // )
   const dispatch = useDispatch<AppDispatch>()
   const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>({
     queryKey: ['Me'],
@@ -124,7 +125,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
           </Box>
         )}
       </SignUpTemplate>
-      <ProgressBar progress={progress} />
+      <ProgressBar step={BASIC_INFO_STEPS.NOTIFICATION} type="BASIC_INFO" />
       <DisableNotificationsModal
         visible={showConfirmModal}
         onOk={async () => {

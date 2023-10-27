@@ -1,5 +1,5 @@
 import React from 'react'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useMutation } from 'react-query'
 
 import { updateUserProfile } from '../../fetchers/users'
@@ -10,12 +10,10 @@ import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpHeightProps } from './SignUpHeightProps.props'
 
 import { translate } from '../../i18n'
-// import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 
 import { SignUpSingleAnswerVersion } from '../SignUpSingleAnswer'
-import { onboardingProgress } from '../../service/helper'
 import { StyleSheet } from 'react-native'
 
 import { ampli } from '../../ampli'
@@ -25,13 +23,11 @@ import { HeightPicker } from '../../components/WheelPicker'
 import { AlwaysVisibleLabel } from '../../components/EditProfileComponents/AlwaysVisibleLabel'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { SCREEN_HEIGHT } from '../../constants'
+import { MORE_INFO } from '../../components/ProgressBar/ProgressBar.type'
 
 const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
   const [disabled] = useState(false)
   const [selectedHeight, setSelectedHeight] = useState(65)
-  const [progress, setProgress] = useState(
-    onboardingProgress('SIGN_UP_HEIGHT_SCREEN', false)
-  )
   const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
@@ -66,9 +62,6 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
       height: selectedHeight,
     })
   }
-  useEffect(() => {
-    setProgress(onboardingProgress('SIGN_UP_HEIGHT_SCREEN', selectedHeight))
-  }, [selectedHeight])
 
   return (
     <>
@@ -86,13 +79,13 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
         </Box>
         <Box
           position="absolute"
-          top={SCREEN_HEIGHT * 0.55}
+          top={SCREEN_HEIGHT * 0.5}
           style={styles.alwaysOnVisible}>
           <AlwaysVisibleLabel />
         </Box>
       </SignUpTemplate>
 
-      <ProgressBar progress={progress} />
+      <ProgressBar step={MORE_INFO.HEIGHT} type="MORE_DETAILS" />
     </>
   )
 }

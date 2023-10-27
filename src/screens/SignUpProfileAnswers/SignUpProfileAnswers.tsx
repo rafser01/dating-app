@@ -1,5 +1,4 @@
-import React, { useEffect } from 'react'
-import { useState } from 'react'
+import React from 'react'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 
 import { updateUserProfile, getMe } from '../../fetchers/users'
@@ -23,12 +22,12 @@ import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { FILL_OUT_PROFILE } from '../../components/ProgressBar/ProgressBar.type'
 
 const SignUpProfileAnswersScreen = ({
   navigation,
 }: SignUpProfileAnswersProps) => {
   const queryClient = useQueryClient()
-  const [progress, setProgress] = useState(6)
 
   const { data: user } = useQuery<TUser, Error>({
     queryKey: ['Me'],
@@ -69,12 +68,6 @@ const SignUpProfileAnswersScreen = ({
       },
     })
 
-  useEffect(() => {
-    if (userQuotes && progress < 7) {
-      setProgress(progress + 1)
-    }
-  }, [userQuotes])
-
   const handleNext = async () => {
     await mutateUpdateUserProfile({})
     addAuthBreadCrumbs('SIGN_UP_PROFILE_ANSWERS_SCREEN', 'click', 'NEXT')
@@ -103,7 +96,10 @@ const SignUpProfileAnswersScreen = ({
         </SignUpProfileAnswersContainer>
       </SignUpTemplate>
 
-      <ProgressBar progress={progress} />
+      <ProgressBar
+        step={FILL_OUT_PROFILE.PROFILE_ANSWERS}
+        type="FILL_OUT_YOUR_PROFILE"
+      />
     </>
   )
 }

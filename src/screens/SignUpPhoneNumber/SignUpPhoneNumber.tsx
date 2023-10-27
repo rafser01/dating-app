@@ -15,7 +15,6 @@ import {
   SignUpPhoneNumberCountryCode,
   styles,
 } from './SignUpPhoneNumber.styled'
-import PhoneIcon from '../../assets/icons/PhoneIcon.png'
 import ErrorModal from '../../components/ErroModal'
 import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
@@ -25,6 +24,8 @@ import { dynamicCSS } from '../../utils/styleUtils'
 import { Box } from '../../components/Box'
 import { RestyleText } from '../../components/ReStyleText'
 import { typography } from '../../theme'
+import ProgressBar from '../../components/ProgressBar'
+import { PRIMARY } from '../../components/ProgressBar/ProgressBar.type'
 
 const SignUpPhoneNumberScreen = ({
   navigation,
@@ -108,9 +109,7 @@ const SignUpPhoneNumberScreen = ({
   return (
     <>
       <SignUpTemplate
-        icon={PhoneIcon}
         title={translate('signupPhoneNumber.whatIsYourCell')}
-        // subtext={translate('signupPhoneNumber.willSendYouTextVerification')}
         disabled={phone.length < 12}
         loading={loadingCreateOTP}
         onNextPress={handleNextPress}
@@ -138,6 +137,7 @@ const SignUpPhoneNumberScreen = ({
           </RestyleText>
         </Box>
       </SignUpTemplate>
+      <ProgressBar type="INITIAL" hasCloseIcon={true} step={PRIMARY.PHONE} />
       {showError && (
         <ErrorModal
           visible={showError}

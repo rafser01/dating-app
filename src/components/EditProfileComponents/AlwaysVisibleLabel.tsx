@@ -11,7 +11,7 @@ type Props = {
 export const AlwaysVisibleLabel: React.FC<Props> = ({ hasDivider = true }) => {
   return (
     <Box marginHorizontal={'small'} marginTop={'xxxl'}>
-      {hasDivider && <Divider />}
+      {hasDivider && <Divider size={0.5} />}
       <Box flexDirection="row" alignItems="center" marginTop={'xl'}>
         <Image source={EyeIcon} style={styles.imageIcon} />
         <RestyleText

@@ -86,7 +86,8 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
     continueText = 'signupWelcomeScreen.continue_2'
     nextScreen = 'SIGN_UP_LOCATION_SCREEN'
   } else if (version == SignUpWelcomeVersion.PROFILES_WITH_PERSONALITY) {
-    titleText = 'signupWelcomeScreen.title_1'
+    titleText =
+      'signupWelcomeScreen.show_off_the_person_behind_the_profile_with_pics'
     continueText = 'signupWelcomeScreen.fillOutYourProfile'
     nextScreen = 'SIGN_UP_PHOTOS_SCREEN'
   } else if (version == SignUpWelcomeVersion.START_SENDING_LIKES) {

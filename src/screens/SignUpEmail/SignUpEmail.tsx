@@ -26,7 +26,7 @@ import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import ProgressBar from '../../components/ProgressBar'
-import { onboardingProgress } from '../../service/helper'
+// import { onboardingProgress } from '../../service/helper'
 import { Box } from '../../components/Box'
 
 import { RestyleText } from '../../components/ReStyleText'
@@ -37,12 +37,13 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
+import { BASIC_INFO_STEPS } from '../../components/ProgressBar/ProgressBar.type'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
-  const [progress, setProgress] = useState(
-    onboardingProgress('SIGN_UP_EMAIL_SCREEN', false)
-  )
+  // const [progress, setProgress] = useState(
+  //   onboardingProgress('SIGN_UP_EMAIL_SCREEN', false)
+  // )
   const dispatch = useDispatch<AppDispatch>()
   const [isRadioSelected, setRadioSelect] = useState<boolean>(false)
   const mailformat =
@@ -93,9 +94,9 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
     },
   })
 
-  useEffect(() => {
-    setProgress(onboardingProgress('SIGN_UP_EMAIL_SCREEN', !!email))
-  }, [email])
+  // useEffect(() => {
+  //   setProgress(onboardingProgress('SIGN_UP_EMAIL_SCREEN', !!email))
+  // }, [email])
 
   const handleNextPress = async () => {
     if (!email || email === '' || !email.match(mailformat)) {
@@ -164,7 +165,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
         </SignUpEmailContainer>
       </SignUpTemplate>
 
-      <ProgressBar progress={progress} />
+      <ProgressBar step={BASIC_INFO_STEPS.EMAIL} type="BASIC_INFO" />
       <AnimatedTouchableComponent
         onPress={() => setRadioSelect(!isRadioSelected)}
         style={marketingEmailControlStyle}>

@@ -32,11 +32,12 @@ import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import ProgressBar from '../../components/ProgressBar'
-import { onboardingProgress } from '../../service/helper'
+// import { onboardingProgress } from '../../service/helper'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { RestyleText } from '../../components/ReStyleText'
 import { Box } from '../../components/Box'
 import { dynamicCSS } from '../../utils/styleUtils'
+import { MORE_INFO } from '../../components/ProgressBar/ProgressBar.type'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -45,9 +46,9 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [enabledLocation, setEnabledLocation] = useState<boolean>(false)
   const [isWithin25MilesDC, setIsWithin25MilesDC] = useState<boolean>(false)
-  const [progress, setProgress] = useState(
-    onboardingProgress('SIGN_UP_LOCATION_SCREEN', false)
-  )
+  // const [progress, setProgress] = useState(
+  //   onboardingProgress('SIGN_UP_LOCATION_SCREEN', false)
+  // )
   const dispatch = useDispatch<AppDispatch>()
   const from = route.params ? route.params.from : 'auth'
   const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>({
@@ -171,9 +172,9 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     }
   }
 
-  useEffect(() => {
-    setProgress(onboardingProgress('SIGN_UP_LOCATION_SCREEN', !location))
-  }, [location])
+  // useEffect(() => {
+  //   setProgress(onboardingProgress('SIGN_UP_LOCATION_SCREEN', !location))
+  // }, [location])
 
   const progressStyle: StyleProp<ViewStyle> = IS_IOS ? { height: 20 } : {}
   return (
@@ -236,7 +237,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
           </Box>
         </Box>
       </SignUpTemplate>
-      <ProgressBar progress={progress} />
+      <ProgressBar step={MORE_INFO.LOCATION} type="MORE_DETAILS" />
     </>
   )
 }

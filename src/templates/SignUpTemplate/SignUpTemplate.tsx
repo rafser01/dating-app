@@ -1,4 +1,3 @@
-import { useNavigation } from '@react-navigation/native'
 import React, { ReactNode, useEffect } from 'react'
 import { useState } from 'react'
 import { setAdjustResize, setAdjustPan } from 'rn-android-keyboard-adjust'
@@ -18,11 +17,8 @@ import { palette } from '../../theme/palette'
 import {
   SignUpTemplateContainer,
   SignUpTemplateKeyboard,
-  SignUpTemplateImage,
   SignUpTemplateIcon,
   SignUpTemplateSubText,
-  SignUpTemplateCloseIcon,
-  SignUpTemplateDuIcon,
 } from './SignUpTemplate.styled'
 import { useKeyboardEvent } from '../../hooks/use-keyboard-event/useKeyboardEvent'
 import { RestyleText } from '../../components/ReStyleText'
@@ -49,15 +45,12 @@ const SignUpTemplate = ({
   onNextPress,
   disabled = true,
   loading = false,
-  closeIcon = true,
   title,
   subtext,
-  icon,
   titleStyle,
   contentStyle,
 }: Props) => {
   const [inputPadding, setInputPadding] = useState(0)
-  const navigation = useNavigation()
   useKeyboardEvent({
     onKeyBoardWillShow: (e: KeyboardEvent) => {
       if (Platform.OS == 'ios') {
@@ -82,28 +75,10 @@ const SignUpTemplate = ({
   }, [])
   return (
     <SignUpTemplateContainer
-      style={dynamicCSS('marginTop', closeIcon ? 0 : SCREEN_HEIGHT * 0.1)}>
+      style={dynamicCSS('marginTop', SCREEN_HEIGHT * 0.17)}>
       <SignUpTemplateKeyboard behavior="height">
         {/** Content */}
         <Box style={[dynamicCSS('paddingHorizontal', 25), contentStyle]}>
-          {closeIcon ? (
-            <SignUpTemplateCloseIcon
-              style={styles.closeIcon}
-              onPress={navigation.goBack}
-            />
-          ) : (
-            <SignUpTemplateDuIcon />
-          )}
-          {icon && (
-            <Box marginTop={'xxxl'}>
-              <SignUpTemplateImage
-                style={dynamicCSS('marginLeft', -2)}
-                source={icon}
-                resizeMode="contain"
-              />
-            </Box>
-          )}
-          {/** Add progressbar here. Reusuable component */}
           <RestyleText style={[styles.title, titleStyle]}>{title}</RestyleText>
           {children}
           <SignUpTemplateSubText>{subtext}</SignUpTemplateSubText>
@@ -140,8 +115,6 @@ const styles = StyleSheet.create({
     fontWeight: Platform.OS == 'ios' ? '700' : '500',
     fontSize: Platform.OS == 'ios' ? 32 : 30,
     fontFamily: typography['sourceSerif4'],
-    marginTop: 15,
     lineHeight: 39,
   },
-  closeIcon: { marginTop: 20, marginRight: -10 },
 })

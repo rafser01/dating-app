@@ -1,5 +1,5 @@
 import React from 'react'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useMutation } from 'react-query'
 import { StyleSheet } from 'react-native'
 import { updateUserProfile } from '../../fetchers/users'
@@ -15,16 +15,14 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
-import { onboardingProgress } from '../../service/helper'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { palette } from '../../theme'
+import { BASIC_INFO_STEPS } from '../../components/ProgressBar/ProgressBar.type'
 
 const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
   const [name, setName] = useState('')
-  const [progress, setProgress] = useState(
-    onboardingProgress('SIGN_UP_NAME_SCREEN', false)
-  )
+
   const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
@@ -46,10 +44,6 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
       },
     }
   )
-
-  useEffect(() => {
-    setProgress(onboardingProgress('SIGN_UP_NAME_SCREEN', !!name))
-  }, [name])
 
   const handleNextPress = async () => {
     addAuthBreadCrumbs('SIGN_UP_NAME_SCREEN', 'click', 'NEXT')
@@ -89,7 +83,8 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
 
       <ProgressBar
         text="NO BACKGROUND CHECKS ARE CONDUCTED"
-        progress={progress}
+        type="BASIC_INFO"
+        step={BASIC_INFO_STEPS.NAME}
       />
     </>
   )

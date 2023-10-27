@@ -21,7 +21,7 @@ import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import Text from '../../components/Text'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { palette, theme, typography } from '../../theme'
-import ShieldIcon from '../../assets/icons/ShieldIcon.png'
+
 import messageHandler from '../../utils/message-handler'
 
 import { SignUpOTPProps } from './SignUpOTP.props'
@@ -52,6 +52,8 @@ import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { Box } from '../../components/Box'
 import { RestyleText } from '../../components/ReStyleText'
 import { dynamicCSS } from '../../utils/styleUtils'
+import ProgressBar from '../../components/ProgressBar'
+import { PRIMARY } from '../../components/ProgressBar/ProgressBar.type'
 
 const CELL_COUNT = 6
 
@@ -295,7 +297,6 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   return (
     <>
       <SignUpTemplate
-        icon={ShieldIcon}
         title={translate('signupOtp.enterVerificationCode')}
         disabled={code.length < 6}
         loading={loadingConfirmOTP || loadingCreateOTP}
@@ -369,6 +370,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           </TouchableOpacity>
         </Box>
       </SignUpTemplate>
+      <ProgressBar type="INITIAL" step={PRIMARY.OTP} hasCloseIcon={true} />
     </>
   )
 }
