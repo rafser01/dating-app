@@ -5,6 +5,7 @@ import { ProfileAnswersProps } from './ProfileAnswers.props'
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
 import ProfileAnswer from './ProfileAnswer'
 import { ProfileAnswersQuote } from './ProfileAnswers.styled'
+import Text from '../Text'
 
 const emptyUserQuote = (orderIndex: number): TProfileAnswersQuote => ({
   order_index: orderIndex,
@@ -56,7 +57,6 @@ const ProfileAnswers = ({
   for (let i = 0; i < quotesQuantity; i++) {
     const answer =
       answers.find((answer) => answer.order_index === i) || emptyUserQuote(i)
-
     answersToDisplay.push(
       <ProfileAnswer
         key={i}
@@ -71,7 +71,11 @@ const ProfileAnswers = ({
     <>
       {answersToDisplay}
       {showRequired && (
-        <ProfileAnswersQuote color="paragraph">{`${quotesQuantity} required`}</ProfileAnswersQuote>
+        <Text
+          font="poppins-medium"
+          color="paragraph"
+          weight="600"
+          size={13}>{`${quotesQuantity} answers required`}</Text>
       )}
     </>
   )
