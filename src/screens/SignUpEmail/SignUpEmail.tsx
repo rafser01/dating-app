@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
     flex: 1,
 
     marginTop: 50,
-    fontSize: 30,
+    fontSize: Platform.OS == 'ios' ? 30 : 22,
     fontStyle: 'normal',
     fontFamily: typography['poppins-semibold'],
   },

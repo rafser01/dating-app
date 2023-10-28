@@ -95,7 +95,7 @@ export default SignUpNameScreen
 const styles = StyleSheet.create({
   inputStyle: (name: string) => ({
     flex: 1,
-    fontSize: name?.length ? 30 : 24,
+    fontSize: Platform.OS == 'ios' ? (name?.length ? 30 : 24) : 22,
     fontStyle: name?.length ? 'normal' : 'italic',
     marginTop: 50,
     fontFamily: name?.length ? 'Poppins-SemiBold' : 'Poppins-Medium',
