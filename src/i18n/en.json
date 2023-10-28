@@ -35,7 +35,7 @@
     "hiddenOnProfile": "Hidden on profile",
     "alwaysVisibleOnProfile": "Always visible on profile",
     "exclamatory_sign": "!",
-    "viewAll":"View all"
+    "viewAll": "View all"
   },
   "landing": {
     "signupAgree": "By tapping ‘Sign in’ / Create account’, you agree to our ",
@@ -385,7 +385,9 @@
     "writeAnswer": "Write Answer",
     "done": "Done",
     "pressPenIcon": "Press the pen icon to add your prefered profile prompt",
-    "prompts":"Prompts"
+    "prompts": "Prompts",
+    "browse": "Browse",
+    "youHaveGotCovered": "You’ve got ‘%{category}’ covered. Why not try another category?"
   },
   "selectMode": {
     "switchModeLater": "You'll be able to switch modes later",

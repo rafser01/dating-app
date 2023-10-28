@@ -6,16 +6,20 @@ import {
   ProfileAnswersRowButtonRound,
   ProfileAnswersButton,
 } from './ProfileAnswers.styled'
-import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
+import {
+  TProfileAnswersQuote,
+  TUserQuote,
+} from '../../fetchers/user_quotes.types'
 import { theme } from '../../theme'
 
 import ProfileAnswersModal from './ProfileAnswersModal'
 import { translate } from '../../i18n'
 import { testAutomationIds } from '../../constants'
-import Text from '../Text/Text'
+
 import { profileAnswerStyle } from './ProfileAnswers.style'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { Box } from '../Box'
+import { RestyleText } from '../ReStyleText'
 
 type Props = {
   onRemoveAnswer?: (answer: TProfileAnswersQuote) => void
@@ -23,6 +27,7 @@ type Props = {
   answer: TProfileAnswersQuote
   isSignUp?: boolean
   answersCount: number
+  answers: TUserQuote[]
 }
 
 const ProfileAnswer = ({
@@ -30,6 +35,7 @@ const ProfileAnswer = ({
   answer,
   isSignUp,
   answersCount,
+  answers,
 }: Props) => {
   const [showModal, setShowModal] = useState<boolean>(false)
 
@@ -41,7 +47,6 @@ const ProfileAnswer = ({
     onAddOrUpdateAnswer(quote)
     setShowModal(false)
   }
-
   return (
     <>
       <Pressable
@@ -51,31 +56,31 @@ const ProfileAnswer = ({
           valid={
             !!answer.prompt && answer.prompt.text !== '' && answer.quote !== ''
           }>
-          <Text
-            font="poppins-semibold"
-            size={13}
+          <RestyleText
+            fontSize={15}
             style={
-              (!!answer.prompt && answer.prompt.text !== '')
+              !!answer.prompt && answer.prompt.text !== ''
                 ? profileAnswerStyle.validPromptTitle
                 : profileAnswerStyle.defaultPromptTitle
             }>
-            {(answer && answer.prompt && answer.prompt.text !== '')
-              ? (answer.prompt && answer.prompt.text)
+            {answer && answer.prompt && answer.prompt.text !== ''
+              ? answer.prompt && answer.prompt.text
               : translate('profileAnswers.selectAPrompt')}
-          </Text>
-          <Text
+          </RestyleText>
+          <RestyleText
             style={[
               profileAnswerStyle.promptAnswer,
-              answer && answer.quote === '' && dynamicCSS('fontStyle', 'italic'),
-            ]}
-            font="poppins-medium">
-            {(answer && answer.quote !== '')
+              answer &&
+                answer.quote === '' &&
+                dynamicCSS('fontStyle', 'italic'),
+            ]}>
+            {answer && answer.quote !== ''
               ? answer.quote
               : translate('profileAnswers.writeYourOwnAnswer')}
-          </Text>
+          </RestyleText>
           <ProfileAnswersRowButtonRound
-            valid={(!!answer.prompt && answer.prompt.text !== '')}>
-            {(answer && answer.prompt && answer.prompt.text !== '') ? (
+            valid={!!answer.prompt && answer.prompt.text !== ''}>
+            {answer && answer.prompt && answer.prompt.text !== '' ? (
               <View style={profileAnswerStyle.crossIconContainer}>
                 <Pressable onPress={showActionSheet}>
                   <Entypo name="cross" size={18} />
@@ -86,7 +91,7 @@ const ProfileAnswer = ({
                 <ProfileAnswersButton
                   icon="plus"
                   color={theme.colors.white}
-                  size={16}
+                  size={17}
                   onPress={showActionSheet}
                 />
               </Box>
@@ -101,6 +106,7 @@ const ProfileAnswer = ({
         onSuccess={onQuoteAddOrUpdate}
         answer={answer}
         answersCount={answersCount}
+        answers={answers}
       />
     </>
   )

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { palette,typography } from '../../theme'
+import { palette, typography } from '../../theme'
 
 export const profileAnswerStyle = StyleSheet.create({
   promptTitle: {
@@ -20,17 +20,16 @@ export const profileAnswerStyle = StyleSheet.create({
     fontFamily: typography['poppins-medium'],
     fontWeight: '400',
     fontSize: 14,
-    color: palette.validPromptTitle,
-    paddingTop: 10,
+    color: palette.dark,
+
     letterSpacing: 0.5,
   },
   promptAnswer: {
     fontFamily: typography['poppins'],
-    fontWeight: '400',
-    fontSize: 13,
+
+    fontSize: 15,
     color: palette.grey8,
-    paddingTop: 10,
-    letterSpacing: 0.5,
+    paddingTop: 5,
   },
   crossIconContainer: {
     width: 25,
@@ -44,9 +43,9 @@ export const profileAnswerStyle = StyleSheet.create({
     shadowColor: palette.black2,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 1,
     },
     shadowOpacity: 0.75,
-    shadowRadius: 1, 
+    shadowRadius: 1,
   },
 })

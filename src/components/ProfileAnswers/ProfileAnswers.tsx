@@ -3,9 +3,11 @@ import { useState } from 'react'
 
 import { ProfileAnswersProps } from './ProfileAnswers.props'
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
-import ProfileAnswer from './ProfileAnswer'
-import { ProfileAnswersQuote } from './ProfileAnswers.styled'
-import Text from '../Text'
+import ProfileAnswer from './ProfileAnswerItem'
+import { Box } from '../Box'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { RestyleText } from '../ReStyleText'
+import { typography } from '../../theme'
 
 const emptyUserQuote = (orderIndex: number): TProfileAnswersQuote => ({
   order_index: orderIndex,
@@ -63,6 +65,7 @@ const ProfileAnswers = ({
         onAddOrUpdateAnswer={handleAddOrUpdateAnswer}
         answer={answer}
         answersCount={answers.length}
+        answers={answers}
       />
     )
   }
@@ -71,11 +74,13 @@ const ProfileAnswers = ({
     <>
       {answersToDisplay}
       {showRequired && (
-        <Text
-          font="poppins-medium"
-          color="paragraph"
-          weight="600"
-          size={13}>{`${quotesQuantity} answers required`}</Text>
+        <Box style={dynamicCSS('marginTop', 5)}>
+          <RestyleText
+            color="grey8"
+            fontFamily={
+              typography['poppins-medium']
+            }>{`${quotesQuantity} answers required`}</RestyleText>
+        </Box>
       )}
     </>
   )
