@@ -2,7 +2,10 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Modal, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
-import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
+import {
+  TProfileAnswersQuote,
+  TUserQuote,
+} from '../../fetchers/user_quotes.types'
 import { ANSWER_MAX_LENGTH } from '../../constants/answer'
 import Divider from '../Divider'
 import Text from '../Text'
@@ -32,6 +35,7 @@ type Props = {
   onSuccess: (quote: TProfileAnswersQuote) => void
   answer: TProfileAnswersQuote
   isSignUp?: boolean
+  answers: TUserQuote[]
 }
 
 const ProfileAnswersModal = ({
@@ -40,6 +44,7 @@ const ProfileAnswersModal = ({
   onSuccess,
   answer,
   isSignUp,
+  answers,
 }: Props) => {
   const [showModal, setShowModal] = useState<boolean>(false)
   const [updatedAnswer, setUpdatedAnswer] =
@@ -59,6 +64,7 @@ const ProfileAnswersModal = ({
       textInput?.current?.focus()
     }
   }, [showModal])
+
   return (
     <Modal animationType="slide" transparent={false} visible={visible}>
       {!updatedAnswer?.prompt?.text ? (
@@ -67,6 +73,7 @@ const ProfileAnswersModal = ({
           onSuccess={(prompt) => {
             setUpdatedAnswer({ ...updatedAnswer, prompt })
           }}
+          answers={answers}
         />
       ) : (
         <SafeAreaView style={styles.safeView}>
@@ -162,6 +169,7 @@ const ProfileAnswersModal = ({
           setShowModal(false)
         }}
         selectedPrompt={updatedAnswer?.prompt || null}
+        answers={answers}
       />
     </Modal>
   )

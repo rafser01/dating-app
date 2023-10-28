@@ -53,4 +53,5 @@ export const palette = {
   disabled_deep: '#898989',
   deepGray: '#767676',
   dark: '#1a1a1a',
+  lightPurple: '#ECE6ED',
 }

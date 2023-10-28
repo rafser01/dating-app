@@ -8,12 +8,13 @@ import FastImage from 'react-native-fast-image'
 export const ProfileAnswersRow = styled.View<{ valid: boolean }>`
   position: relative;
   margin: 7px 0px 7px 0px;
-  padding: 10px;
+  padding: 15px;
   background-color: white;
-  border-style: ${({ valid }) => (valid ? 'solid' : 'solid')};
+  border-style: ${({ valid }) => (valid ? 'solid' : 'dashed')};
   border-radius: 10px;
-  border-width: ${({ valid }) => (valid ? '0.75px' : '2px')};
-  border-color: ${({ theme }) => theme.colors.divider};
+  border-width: ${({ valid }) => (valid ? '0.33px' : '1px')};
+  border-color: ${({ theme, valid }) =>
+    valid ? theme.colors.white2 : theme.colors.grey8};
   min-height: 90px;
 `
 
@@ -44,8 +45,8 @@ export const ProfileAnswersRowButtonRound = styled.TouchableOpacity<{
   valid: boolean
 }>`
   position: absolute;
-  top: 10px;
-  right: 5px;
+  top: ${({ valid }) => (valid ? '-8px' : '-10px')};
+  right: ${({ valid }) => (valid ? '-4px' : '-10px')};
   color: ${({ theme }) => theme.colors.primary};
 `
 
