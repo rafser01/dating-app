@@ -77,7 +77,7 @@ const DisableNotificationsModal = ({
       </Box>
       <RestyleText
         textAlign="center"
-        fontSize={13}
+        fontSize={14}
         fontFamily={typography['poppins-medium']}
         style={dynamicCSS('bottom', -40)}
         onPress={onNotNowPressHandle}>
