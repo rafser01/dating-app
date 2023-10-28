@@ -19,4 +19,5 @@ export const typography: Record<Fonts, string> = {
   poppins: 'Poppins',
   'poppins-medium': 'Poppins-Medium',
   'poppins-semibold': 'Poppins-SemiBold',
+  'SourceSerif4_36pt-Bold': 'SourceSerif4_36pt-Bold',
 }

@@ -1,7 +1,14 @@
 import React from 'react'
 import { translate } from '../../i18n'
 // import { ampli } from '../../ampli'
-import { StyleSheet, View, Text, Image, TouchableOpacity } from 'react-native'
+import {
+  StyleSheet,
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  Platform,
+} from 'react-native'
 import GrapeFadedImage from '../../assets/images/grapes-faded-bg.png'
 import { theme, typography } from '../../theme'
 import { scale } from '../../utils/media'
@@ -39,12 +46,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   welcomeText: {
-    fontWeight: '700',
+    fontWeight: Platform.OS == 'ios' ? '700' : '100',
     color: Color.BLACK,
     letterSpacing: 1,
     fontSize: 33,
     marginBottom: 42,
-    fontFamily: typography.sourceSerif4,
+    fontFamily:
+      Platform.OS == 'ios' ? typography.sourceSerif4 : 'SourceSerif4_36pt-Bold',
     lineHeight: 40,
   },
   welcomeGrapeImage: {

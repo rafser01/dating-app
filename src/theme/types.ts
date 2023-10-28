@@ -40,6 +40,7 @@ export type Fonts =
   | 'poppins'
   | 'poppins-medium'
   | 'poppins-semibold'
+  | 'SourceSerif4_36pt-Bold'
 
 export type Palette = Record<Colors, string>
 

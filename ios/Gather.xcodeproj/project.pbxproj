@@ -47,6 +47,71 @@
 		EE8F7D829FBD4C7C8B366102 /* SourceSerif4-Italic-VariableFont_opsz,wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 61C9FBFCD6144664A788D7B9 /* SourceSerif4-Italic-VariableFont_opsz,wght.ttf */; };
 		F75E836E2BCA461BA2D932C6 /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6E10A0063C0149A5BDDE6E50 /* Poppins-Medium.ttf */; };
 		F9961DB7811B41DBA628CCD7 /* Poppins-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A4638789743B4E90A90E18E7 /* Poppins-LightItalic.ttf */; };
+		0A3D1F72521844B2B5277BC8 /* SourceSerif4-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ED57C7C76DD543A7B2CE583A /* SourceSerif4-Black.ttf */; };
+		6B0CE045D10E45F08140ED06 /* SourceSerif4-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 455EC541120A4D82B5CEAE35 /* SourceSerif4-BlackItalic.ttf */; };
+		8EBCE27C72E740628682F3D2 /* SourceSerif4-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4EE9BE3E902543B89140CD31 /* SourceSerif4-Bold.ttf */; };
+		EE0C2603BB614424A040346C /* SourceSerif4-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9106F5B7D97C4B2280155A27 /* SourceSerif4-BoldItalic.ttf */; };
+		D62BCA13C8C44A88885C6DD4 /* SourceSerif4-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0DA41B5959164E879B20F75E /* SourceSerif4-ExtraBold.ttf */; };
+		1556C1A6928B4CDE89874062 /* SourceSerif4-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F770A5AE9ADC4F1DA38D9B17 /* SourceSerif4-ExtraBoldItalic.ttf */; };
+		74158F75514F4907AEFB43DB /* SourceSerif4-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C7B692B892F940E788BDC8B2 /* SourceSerif4-ExtraLight.ttf */; };
+		6107DCB11FC04FA0AA72CF5F /* SourceSerif4-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1972F49460E44F4295FDDA20 /* SourceSerif4-ExtraLightItalic.ttf */; };
+		7DDEBA73B1384B5987551922 /* SourceSerif4-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BCFC678F3F43414DA7CF3A6A /* SourceSerif4-Italic.ttf */; };
+		551C6CDC96B3435EBDADDEF2 /* SourceSerif4-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8C5AC2290C2344658C07710E /* SourceSerif4-Light.ttf */; };
+		0BBA2892D0BD44CDB709CA9D /* SourceSerif4-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C5705BE342E443EAB3FBA28C /* SourceSerif4-LightItalic.ttf */; };
+		3D08160AB40442C884DD9307 /* SourceSerif4-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 75C613DD5B71483A8EC5D062 /* SourceSerif4-Medium.ttf */; };
+		D88DD24C274D44159DEF4F93 /* SourceSerif4-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 55363D1728164086ADC8D1E9 /* SourceSerif4-MediumItalic.ttf */; };
+		01F2885477584C11844E230E /* SourceSerif4-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7194F74366C84F1AABDD9D5A /* SourceSerif4-Regular.ttf */; };
+		5A178A35C8F5492380D8A4B9 /* SourceSerif4-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 18EE251A882640E6AB62A0C1 /* SourceSerif4-SemiBold.ttf */; };
+		AD999B1F878E4345A07C0481 /* SourceSerif4-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D9630144E8F545BE9AA282EB /* SourceSerif4-SemiBoldItalic.ttf */; };
+		16DE1D8A54AF4831B1259569 /* SourceSerif4_18pt-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9701726411BD450C91F539A7 /* SourceSerif4_18pt-Black.ttf */; };
+		9E116DEA87CD4BB884A646F4 /* SourceSerif4_18pt-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 110462B06E514B48AF022ECF /* SourceSerif4_18pt-BlackItalic.ttf */; };
+		46ADA89990DC4FD683CFC4C1 /* SourceSerif4_18pt-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BC37CBB41A9047F18B1EAF80 /* SourceSerif4_18pt-Bold.ttf */; };
+		AE2877C02D64497AAFFB331E /* SourceSerif4_18pt-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 37D055ACF9EA4E69A7E2855C /* SourceSerif4_18pt-BoldItalic.ttf */; };
+		2A9D9005867944C29939CFC1 /* SourceSerif4_18pt-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0C5773AFDAF443C1BC608E9B /* SourceSerif4_18pt-ExtraBold.ttf */; };
+		6C6CD846EADB4D139FFFD068 /* SourceSerif4_18pt-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B2A838EDE7394978A7840A56 /* SourceSerif4_18pt-ExtraBoldItalic.ttf */; };
+		3A1D0A95296F477E884AFFF6 /* SourceSerif4_18pt-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0DD91C4D4D8F4EB5AA306F76 /* SourceSerif4_18pt-ExtraLight.ttf */; };
+		E7794595B1BF4F19826E2739 /* SourceSerif4_18pt-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3609D027D3B041A98612E0DE /* SourceSerif4_18pt-ExtraLightItalic.ttf */; };
+		C6AADBC818F44FC2B86AD763 /* SourceSerif4_18pt-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BA10C874A0D94E2C9A039C34 /* SourceSerif4_18pt-Italic.ttf */; };
+		8B29A7983F17481CBEE5DA36 /* SourceSerif4_18pt-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CA9E7977A6E047CC9C1921F8 /* SourceSerif4_18pt-Light.ttf */; };
+		033A5B96D50B42539B879DBE /* SourceSerif4_18pt-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AB490B1409EE4527A3C7DEC5 /* SourceSerif4_18pt-LightItalic.ttf */; };
+		8508319CCEBE4FAE92938672 /* SourceSerif4_18pt-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3266E55A27224FF3AA1D4543 /* SourceSerif4_18pt-Medium.ttf */; };
+		FE263B72EDFE4068BA060EC5 /* SourceSerif4_18pt-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BF4C4EBA3E054076957D9F6F /* SourceSerif4_18pt-MediumItalic.ttf */; };
+		7D954037F53F48C3A1224B7D /* SourceSerif4_18pt-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5EFD1DEC78F045C9A8085947 /* SourceSerif4_18pt-Regular.ttf */; };
+		3A7E1EA55A984474A0D00D4C /* SourceSerif4_18pt-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9E15C946549445D7950E2C78 /* SourceSerif4_18pt-SemiBold.ttf */; };
+		3720E7B255154711816D409A /* SourceSerif4_18pt-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ED421EE1ACBF4CFE82AD9028 /* SourceSerif4_18pt-SemiBoldItalic.ttf */; };
+		59F1139842784E9AB4B51E5E /* SourceSerif4_36pt-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C4B16CBFA46141B2B681A590 /* SourceSerif4_36pt-Black.ttf */; };
+		FE4A8D4A16884B3FB797C07A /* SourceSerif4_36pt-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B944BC01726E4CB79BA882D2 /* SourceSerif4_36pt-BlackItalic.ttf */; };
+		4BA81372CAB64118AAD94264 /* SourceSerif4_36pt-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DD3F655BA4334418AEA8A54C /* SourceSerif4_36pt-Bold.ttf */; };
+		2776D25A44404C6D84D1C26F /* SourceSerif4_36pt-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D3732265E1944AFB9ECE6E13 /* SourceSerif4_36pt-BoldItalic.ttf */; };
+		157C66A1AE25473EBBEB5A17 /* SourceSerif4_36pt-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E6EC69BD00F04BC9A622F4F9 /* SourceSerif4_36pt-ExtraBold.ttf */; };
+		E2B2952C7AB24BB2ABDB5B6F /* SourceSerif4_36pt-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AA2D79A1F55F44B496165731 /* SourceSerif4_36pt-ExtraBoldItalic.ttf */; };
+		BE7F4DA87C36466E922AEB87 /* SourceSerif4_36pt-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2397E7E72B34B05A8DE6072 /* SourceSerif4_36pt-ExtraLight.ttf */; };
+		83A99C374EA24FAD8F92C94A /* SourceSerif4_36pt-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 044B7531F51740CD94631F92 /* SourceSerif4_36pt-ExtraLightItalic.ttf */; };
+		201A32F158C04A868A97383A /* SourceSerif4_36pt-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BE1BDB4EF56A4F36980DD6E0 /* SourceSerif4_36pt-Italic.ttf */; };
+		862BD2C63EE3423A9C6B0F59 /* SourceSerif4_36pt-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 40DC230487AB46899FBC1A26 /* SourceSerif4_36pt-Light.ttf */; };
+		27A7CBFC66814FAA9102243E /* SourceSerif4_36pt-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 061792E364694D49B1ACD1D6 /* SourceSerif4_36pt-LightItalic.ttf */; };
+		88A4498ADC2446078FDB33C4 /* SourceSerif4_36pt-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DF951D322CA340C69C07A22F /* SourceSerif4_36pt-Medium.ttf */; };
+		A03032663B094FCAB7C2636E /* SourceSerif4_36pt-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A18E2244C37442B79DC5691D /* SourceSerif4_36pt-MediumItalic.ttf */; };
+		E3BEBE30697E43029B14230A /* SourceSerif4_36pt-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 68C69530443F4F9FA6CCCBE5 /* SourceSerif4_36pt-Regular.ttf */; };
+		907AEA601B414C80ABEF367E /* SourceSerif4_36pt-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B3EF7EAF44A54E078CC8F9E3 /* SourceSerif4_36pt-SemiBold.ttf */; };
+		15C64A99F1BF429C97A2B1EB /* SourceSerif4_36pt-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ECDC04961738491C9F35925A /* SourceSerif4_36pt-SemiBoldItalic.ttf */; };
+		AF184600E7A9441BA36C463B /* SourceSerif4_48pt-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3E9B54BFB4DF4FD9816E2DB2 /* SourceSerif4_48pt-Black.ttf */; };
+		A84165F2610B4D19BD395CF5 /* SourceSerif4_48pt-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5871BE8048B94C38AF7509CA /* SourceSerif4_48pt-BlackItalic.ttf */; };
+		4B000D1A028041219BCA9699 /* SourceSerif4_48pt-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 17A2C4803C53421D9A02246E /* SourceSerif4_48pt-Bold.ttf */; };
+		3BD6EDA0458E4AB69BF21CE6 /* SourceSerif4_48pt-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D7199D85FA814FA0B9596E10 /* SourceSerif4_48pt-BoldItalic.ttf */; };
+		509D84C48A0F4AABA3E0500E /* SourceSerif4_48pt-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A7372C510EA8462BA363C314 /* SourceSerif4_48pt-ExtraBold.ttf */; };
+		B25D7E9185AB4BA4B2F12453 /* SourceSerif4_48pt-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 855540D4D4454485A20F9286 /* SourceSerif4_48pt-ExtraBoldItalic.ttf */; };
+		92F515ABB0AB427093BA4233 /* SourceSerif4_48pt-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B226D98BD9DE400EB631D853 /* SourceSerif4_48pt-ExtraLight.ttf */; };
+		1FC7E1FE79424EC5907E778D /* SourceSerif4_48pt-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 21B51D14FF3E486C9B1C0731 /* SourceSerif4_48pt-ExtraLightItalic.ttf */; };
+		E2958B22975D44FFAFCC20FB /* SourceSerif4_48pt-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 15397F26FEA745EE88B32CF6 /* SourceSerif4_48pt-Italic.ttf */; };
+		236A85686FDD4CEA98ED3049 /* SourceSerif4_48pt-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E1E4163E6C4E4571A7670538 /* SourceSerif4_48pt-Light.ttf */; };
+		003CCC47A70742B1A9DE18B5 /* SourceSerif4_48pt-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 31FA2110715D4010B5D9ABF7 /* SourceSerif4_48pt-LightItalic.ttf */; };
+		743D83FC3DD64BC9AFED07DF /* SourceSerif4_48pt-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 300177D8AE534CD0B2B5BBAB /* SourceSerif4_48pt-Medium.ttf */; };
+		9A06B7945BFA4B4CA94248CF /* SourceSerif4_48pt-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E6616489C85B452CAB2DBAD5 /* SourceSerif4_48pt-MediumItalic.ttf */; };
+		6D0B381CE5704F3DBDD49B88 /* SourceSerif4_48pt-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 743702E04AAE48E2AE6FF32F /* SourceSerif4_48pt-Regular.ttf */; };
+		E3A5DCBB91164DB7BEE50E2D /* SourceSerif4_48pt-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A736112AE1D045D88B0A472B /* SourceSerif4_48pt-SemiBold.ttf */; };
+		DCAD29E78BE84A8CA0DDCD16 /* SourceSerif4_48pt-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4CDC5450355243D6B2AEEA28 /* SourceSerif4_48pt-SemiBoldItalic.ttf */; };
+		B222FC442A004A94B6CB57A4 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = CE6EC7FF7C3E4E0B9A096E11 /* OFL.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -106,6 +171,71 @@
 		F3D1A8F32DC54175BA1F264C /* Poppins-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ExtraLight.ttf"; path = "../src/assets/fonts/Poppins-ExtraLight.ttf"; sourceTree = "<group>"; };
 		F7257C9EED62421F8CFDAB86 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../src/assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
 		FAC715A2D49A985799AEE119 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Gather/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		ED57C7C76DD543A7B2CE583A /* SourceSerif4-Black.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-Black.ttf"; path = "../src/assets/fonts/SourceSerif4-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		455EC541120A4D82B5CEAE35 /* SourceSerif4-BlackItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-BlackItalic.ttf"; path = "../src/assets/fonts/SourceSerif4-BlackItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		4EE9BE3E902543B89140CD31 /* SourceSerif4-Bold.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-Bold.ttf"; path = "../src/assets/fonts/SourceSerif4-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		9106F5B7D97C4B2280155A27 /* SourceSerif4-BoldItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-BoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		0DA41B5959164E879B20F75E /* SourceSerif4-ExtraBold.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-ExtraBold.ttf"; path = "../src/assets/fonts/SourceSerif4-ExtraBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F770A5AE9ADC4F1DA38D9B17 /* SourceSerif4-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-ExtraBoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4-ExtraBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		C7B692B892F940E788BDC8B2 /* SourceSerif4-ExtraLight.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-ExtraLight.ttf"; path = "../src/assets/fonts/SourceSerif4-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		1972F49460E44F4295FDDA20 /* SourceSerif4-ExtraLightItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-ExtraLightItalic.ttf"; path = "../src/assets/fonts/SourceSerif4-ExtraLightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		BCFC678F3F43414DA7CF3A6A /* SourceSerif4-Italic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-Italic.ttf"; path = "../src/assets/fonts/SourceSerif4-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		8C5AC2290C2344658C07710E /* SourceSerif4-Light.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-Light.ttf"; path = "../src/assets/fonts/SourceSerif4-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		C5705BE342E443EAB3FBA28C /* SourceSerif4-LightItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-LightItalic.ttf"; path = "../src/assets/fonts/SourceSerif4-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		75C613DD5B71483A8EC5D062 /* SourceSerif4-Medium.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-Medium.ttf"; path = "../src/assets/fonts/SourceSerif4-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		55363D1728164086ADC8D1E9 /* SourceSerif4-MediumItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-MediumItalic.ttf"; path = "../src/assets/fonts/SourceSerif4-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		7194F74366C84F1AABDD9D5A /* SourceSerif4-Regular.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-Regular.ttf"; path = "../src/assets/fonts/SourceSerif4-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		18EE251A882640E6AB62A0C1 /* SourceSerif4-SemiBold.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-SemiBold.ttf"; path = "../src/assets/fonts/SourceSerif4-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D9630144E8F545BE9AA282EB /* SourceSerif4-SemiBoldItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4-SemiBoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4-SemiBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		9701726411BD450C91F539A7 /* SourceSerif4_18pt-Black.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-Black.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		110462B06E514B48AF022ECF /* SourceSerif4_18pt-BlackItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-BlackItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-BlackItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		BC37CBB41A9047F18B1EAF80 /* SourceSerif4_18pt-Bold.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-Bold.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		37D055ACF9EA4E69A7E2855C /* SourceSerif4_18pt-BoldItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-BoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		0C5773AFDAF443C1BC608E9B /* SourceSerif4_18pt-ExtraBold.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-ExtraBold.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-ExtraBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B2A838EDE7394978A7840A56 /* SourceSerif4_18pt-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-ExtraBoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-ExtraBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		0DD91C4D4D8F4EB5AA306F76 /* SourceSerif4_18pt-ExtraLight.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-ExtraLight.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		3609D027D3B041A98612E0DE /* SourceSerif4_18pt-ExtraLightItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-ExtraLightItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-ExtraLightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		BA10C874A0D94E2C9A039C34 /* SourceSerif4_18pt-Italic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-Italic.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		CA9E7977A6E047CC9C1921F8 /* SourceSerif4_18pt-Light.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-Light.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		AB490B1409EE4527A3C7DEC5 /* SourceSerif4_18pt-LightItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-LightItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		3266E55A27224FF3AA1D4543 /* SourceSerif4_18pt-Medium.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-Medium.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		BF4C4EBA3E054076957D9F6F /* SourceSerif4_18pt-MediumItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-MediumItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		5EFD1DEC78F045C9A8085947 /* SourceSerif4_18pt-Regular.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-Regular.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		9E15C946549445D7950E2C78 /* SourceSerif4_18pt-SemiBold.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-SemiBold.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		ED421EE1ACBF4CFE82AD9028 /* SourceSerif4_18pt-SemiBoldItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_18pt-SemiBoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-SemiBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		C4B16CBFA46141B2B681A590 /* SourceSerif4_36pt-Black.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-Black.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B944BC01726E4CB79BA882D2 /* SourceSerif4_36pt-BlackItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-BlackItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-BlackItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		DD3F655BA4334418AEA8A54C /* SourceSerif4_36pt-Bold.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-Bold.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D3732265E1944AFB9ECE6E13 /* SourceSerif4_36pt-BoldItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-BoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E6EC69BD00F04BC9A622F4F9 /* SourceSerif4_36pt-ExtraBold.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-ExtraBold.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-ExtraBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		AA2D79A1F55F44B496165731 /* SourceSerif4_36pt-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-ExtraBoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-ExtraBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A2397E7E72B34B05A8DE6072 /* SourceSerif4_36pt-ExtraLight.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-ExtraLight.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		044B7531F51740CD94631F92 /* SourceSerif4_36pt-ExtraLightItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-ExtraLightItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-ExtraLightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		BE1BDB4EF56A4F36980DD6E0 /* SourceSerif4_36pt-Italic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-Italic.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		40DC230487AB46899FBC1A26 /* SourceSerif4_36pt-Light.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-Light.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		061792E364694D49B1ACD1D6 /* SourceSerif4_36pt-LightItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-LightItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		DF951D322CA340C69C07A22F /* SourceSerif4_36pt-Medium.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-Medium.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A18E2244C37442B79DC5691D /* SourceSerif4_36pt-MediumItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-MediumItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		68C69530443F4F9FA6CCCBE5 /* SourceSerif4_36pt-Regular.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-Regular.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B3EF7EAF44A54E078CC8F9E3 /* SourceSerif4_36pt-SemiBold.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-SemiBold.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		ECDC04961738491C9F35925A /* SourceSerif4_36pt-SemiBoldItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_36pt-SemiBoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_36pt-SemiBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		3E9B54BFB4DF4FD9816E2DB2 /* SourceSerif4_48pt-Black.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-Black.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		5871BE8048B94C38AF7509CA /* SourceSerif4_48pt-BlackItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-BlackItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-BlackItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		17A2C4803C53421D9A02246E /* SourceSerif4_48pt-Bold.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-Bold.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D7199D85FA814FA0B9596E10 /* SourceSerif4_48pt-BoldItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-BoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A7372C510EA8462BA363C314 /* SourceSerif4_48pt-ExtraBold.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-ExtraBold.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-ExtraBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		855540D4D4454485A20F9286 /* SourceSerif4_48pt-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-ExtraBoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-ExtraBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B226D98BD9DE400EB631D853 /* SourceSerif4_48pt-ExtraLight.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-ExtraLight.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		21B51D14FF3E486C9B1C0731 /* SourceSerif4_48pt-ExtraLightItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-ExtraLightItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-ExtraLightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		15397F26FEA745EE88B32CF6 /* SourceSerif4_48pt-Italic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-Italic.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E1E4163E6C4E4571A7670538 /* SourceSerif4_48pt-Light.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-Light.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		31FA2110715D4010B5D9ABF7 /* SourceSerif4_48pt-LightItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-LightItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		300177D8AE534CD0B2B5BBAB /* SourceSerif4_48pt-Medium.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-Medium.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E6616489C85B452CAB2DBAD5 /* SourceSerif4_48pt-MediumItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-MediumItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		743702E04AAE48E2AE6FF32F /* SourceSerif4_48pt-Regular.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-Regular.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A736112AE1D045D88B0A472B /* SourceSerif4_48pt-SemiBold.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-SemiBold.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		4CDC5450355243D6B2AEEA28 /* SourceSerif4_48pt-SemiBoldItalic.ttf */ = {isa = PBXFileReference; name = "SourceSerif4_48pt-SemiBoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-SemiBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		CE6EC7FF7C3E4E0B9A096E11 /* OFL.txt */ = {isa = PBXFileReference; name = "OFL.txt"; path = "../src/assets/fonts/OFL.txt"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -170,6 +300,71 @@
 				156B69B5CDAD4E6F8B088C20 /* Poppins-ThinItalic.ttf */,
 				61C9FBFCD6144664A788D7B9 /* SourceSerif4-Italic-VariableFont_opsz,wght.ttf */,
 				BD759B74EA804EFCAB73376F /* SourceSerif4-VariableFont_opsz,wght.ttf */,
+				ED57C7C76DD543A7B2CE583A /* SourceSerif4-Black.ttf */,
+				455EC541120A4D82B5CEAE35 /* SourceSerif4-BlackItalic.ttf */,
+				4EE9BE3E902543B89140CD31 /* SourceSerif4-Bold.ttf */,
+				9106F5B7D97C4B2280155A27 /* SourceSerif4-BoldItalic.ttf */,
+				0DA41B5959164E879B20F75E /* SourceSerif4-ExtraBold.ttf */,
+				F770A5AE9ADC4F1DA38D9B17 /* SourceSerif4-ExtraBoldItalic.ttf */,
+				C7B692B892F940E788BDC8B2 /* SourceSerif4-ExtraLight.ttf */,
+				1972F49460E44F4295FDDA20 /* SourceSerif4-ExtraLightItalic.ttf */,
+				BCFC678F3F43414DA7CF3A6A /* SourceSerif4-Italic.ttf */,
+				8C5AC2290C2344658C07710E /* SourceSerif4-Light.ttf */,
+				C5705BE342E443EAB3FBA28C /* SourceSerif4-LightItalic.ttf */,
+				75C613DD5B71483A8EC5D062 /* SourceSerif4-Medium.ttf */,
+				55363D1728164086ADC8D1E9 /* SourceSerif4-MediumItalic.ttf */,
+				7194F74366C84F1AABDD9D5A /* SourceSerif4-Regular.ttf */,
+				18EE251A882640E6AB62A0C1 /* SourceSerif4-SemiBold.ttf */,
+				D9630144E8F545BE9AA282EB /* SourceSerif4-SemiBoldItalic.ttf */,
+				9701726411BD450C91F539A7 /* SourceSerif4_18pt-Black.ttf */,
+				110462B06E514B48AF022ECF /* SourceSerif4_18pt-BlackItalic.ttf */,
+				BC37CBB41A9047F18B1EAF80 /* SourceSerif4_18pt-Bold.ttf */,
+				37D055ACF9EA4E69A7E2855C /* SourceSerif4_18pt-BoldItalic.ttf */,
+				0C5773AFDAF443C1BC608E9B /* SourceSerif4_18pt-ExtraBold.ttf */,
+				B2A838EDE7394978A7840A56 /* SourceSerif4_18pt-ExtraBoldItalic.ttf */,
+				0DD91C4D4D8F4EB5AA306F76 /* SourceSerif4_18pt-ExtraLight.ttf */,
+				3609D027D3B041A98612E0DE /* SourceSerif4_18pt-ExtraLightItalic.ttf */,
+				BA10C874A0D94E2C9A039C34 /* SourceSerif4_18pt-Italic.ttf */,
+				CA9E7977A6E047CC9C1921F8 /* SourceSerif4_18pt-Light.ttf */,
+				AB490B1409EE4527A3C7DEC5 /* SourceSerif4_18pt-LightItalic.ttf */,
+				3266E55A27224FF3AA1D4543 /* SourceSerif4_18pt-Medium.ttf */,
+				BF4C4EBA3E054076957D9F6F /* SourceSerif4_18pt-MediumItalic.ttf */,
+				5EFD1DEC78F045C9A8085947 /* SourceSerif4_18pt-Regular.ttf */,
+				9E15C946549445D7950E2C78 /* SourceSerif4_18pt-SemiBold.ttf */,
+				ED421EE1ACBF4CFE82AD9028 /* SourceSerif4_18pt-SemiBoldItalic.ttf */,
+				C4B16CBFA46141B2B681A590 /* SourceSerif4_36pt-Black.ttf */,
+				B944BC01726E4CB79BA882D2 /* SourceSerif4_36pt-BlackItalic.ttf */,
+				DD3F655BA4334418AEA8A54C /* SourceSerif4_36pt-Bold.ttf */,
+				D3732265E1944AFB9ECE6E13 /* SourceSerif4_36pt-BoldItalic.ttf */,
+				E6EC69BD00F04BC9A622F4F9 /* SourceSerif4_36pt-ExtraBold.ttf */,
+				AA2D79A1F55F44B496165731 /* SourceSerif4_36pt-ExtraBoldItalic.ttf */,
+				A2397E7E72B34B05A8DE6072 /* SourceSerif4_36pt-ExtraLight.ttf */,
+				044B7531F51740CD94631F92 /* SourceSerif4_36pt-ExtraLightItalic.ttf */,
+				BE1BDB4EF56A4F36980DD6E0 /* SourceSerif4_36pt-Italic.ttf */,
+				40DC230487AB46899FBC1A26 /* SourceSerif4_36pt-Light.ttf */,
+				061792E364694D49B1ACD1D6 /* SourceSerif4_36pt-LightItalic.ttf */,
+				DF951D322CA340C69C07A22F /* SourceSerif4_36pt-Medium.ttf */,
+				A18E2244C37442B79DC5691D /* SourceSerif4_36pt-MediumItalic.ttf */,
+				68C69530443F4F9FA6CCCBE5 /* SourceSerif4_36pt-Regular.ttf */,
+				B3EF7EAF44A54E078CC8F9E3 /* SourceSerif4_36pt-SemiBold.ttf */,
+				ECDC04961738491C9F35925A /* SourceSerif4_36pt-SemiBoldItalic.ttf */,
+				3E9B54BFB4DF4FD9816E2DB2 /* SourceSerif4_48pt-Black.ttf */,
+				5871BE8048B94C38AF7509CA /* SourceSerif4_48pt-BlackItalic.ttf */,
+				17A2C4803C53421D9A02246E /* SourceSerif4_48pt-Bold.ttf */,
+				D7199D85FA814FA0B9596E10 /* SourceSerif4_48pt-BoldItalic.ttf */,
+				A7372C510EA8462BA363C314 /* SourceSerif4_48pt-ExtraBold.ttf */,
+				855540D4D4454485A20F9286 /* SourceSerif4_48pt-ExtraBoldItalic.ttf */,
+				B226D98BD9DE400EB631D853 /* SourceSerif4_48pt-ExtraLight.ttf */,
+				21B51D14FF3E486C9B1C0731 /* SourceSerif4_48pt-ExtraLightItalic.ttf */,
+				15397F26FEA745EE88B32CF6 /* SourceSerif4_48pt-Italic.ttf */,
+				E1E4163E6C4E4571A7670538 /* SourceSerif4_48pt-Light.ttf */,
+				31FA2110715D4010B5D9ABF7 /* SourceSerif4_48pt-LightItalic.ttf */,
+				300177D8AE534CD0B2B5BBAB /* SourceSerif4_48pt-Medium.ttf */,
+				E6616489C85B452CAB2DBAD5 /* SourceSerif4_48pt-MediumItalic.ttf */,
+				743702E04AAE48E2AE6FF32F /* SourceSerif4_48pt-Regular.ttf */,
+				A736112AE1D045D88B0A472B /* SourceSerif4_48pt-SemiBold.ttf */,
+				4CDC5450355243D6B2AEEA28 /* SourceSerif4_48pt-SemiBoldItalic.ttf */,
+				CE6EC7FF7C3E4E0B9A096E11 /* OFL.txt */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -392,6 +587,71 @@
 				C73A75A497AF4E5D8BFCD0B4 /* Poppins-ThinItalic.ttf in Resources */,
 				EE8F7D829FBD4C7C8B366102 /* SourceSerif4-Italic-VariableFont_opsz,wght.ttf in Resources */,
 				DF64CD88614546BDA3C9F447 /* SourceSerif4-VariableFont_opsz,wght.ttf in Resources */,
+				0A3D1F72521844B2B5277BC8 /* SourceSerif4-Black.ttf in Resources */,
+				6B0CE045D10E45F08140ED06 /* SourceSerif4-BlackItalic.ttf in Resources */,
+				8EBCE27C72E740628682F3D2 /* SourceSerif4-Bold.ttf in Resources */,
+				EE0C2603BB614424A040346C /* SourceSerif4-BoldItalic.ttf in Resources */,
+				D62BCA13C8C44A88885C6DD4 /* SourceSerif4-ExtraBold.ttf in Resources */,
+				1556C1A6928B4CDE89874062 /* SourceSerif4-ExtraBoldItalic.ttf in Resources */,
+				74158F75514F4907AEFB43DB /* SourceSerif4-ExtraLight.ttf in Resources */,
+				6107DCB11FC04FA0AA72CF5F /* SourceSerif4-ExtraLightItalic.ttf in Resources */,
+				7DDEBA73B1384B5987551922 /* SourceSerif4-Italic.ttf in Resources */,
+				551C6CDC96B3435EBDADDEF2 /* SourceSerif4-Light.ttf in Resources */,
+				0BBA2892D0BD44CDB709CA9D /* SourceSerif4-LightItalic.ttf in Resources */,
+				3D08160AB40442C884DD9307 /* SourceSerif4-Medium.ttf in Resources */,
+				D88DD24C274D44159DEF4F93 /* SourceSerif4-MediumItalic.ttf in Resources */,
+				01F2885477584C11844E230E /* SourceSerif4-Regular.ttf in Resources */,
+				5A178A35C8F5492380D8A4B9 /* SourceSerif4-SemiBold.ttf in Resources */,
+				AD999B1F878E4345A07C0481 /* SourceSerif4-SemiBoldItalic.ttf in Resources */,
+				16DE1D8A54AF4831B1259569 /* SourceSerif4_18pt-Black.ttf in Resources */,
+				9E116DEA87CD4BB884A646F4 /* SourceSerif4_18pt-BlackItalic.ttf in Resources */,
+				46ADA89990DC4FD683CFC4C1 /* SourceSerif4_18pt-Bold.ttf in Resources */,
+				AE2877C02D64497AAFFB331E /* SourceSerif4_18pt-BoldItalic.ttf in Resources */,
+				2A9D9005867944C29939CFC1 /* SourceSerif4_18pt-ExtraBold.ttf in Resources */,
+				6C6CD846EADB4D139FFFD068 /* SourceSerif4_18pt-ExtraBoldItalic.ttf in Resources */,
+				3A1D0A95296F477E884AFFF6 /* SourceSerif4_18pt-ExtraLight.ttf in Resources */,
+				E7794595B1BF4F19826E2739 /* SourceSerif4_18pt-ExtraLightItalic.ttf in Resources */,
+				C6AADBC818F44FC2B86AD763 /* SourceSerif4_18pt-Italic.ttf in Resources */,
+				8B29A7983F17481CBEE5DA36 /* SourceSerif4_18pt-Light.ttf in Resources */,
+				033A5B96D50B42539B879DBE /* SourceSerif4_18pt-LightItalic.ttf in Resources */,
+				8508319CCEBE4FAE92938672 /* SourceSerif4_18pt-Medium.ttf in Resources */,
+				FE263B72EDFE4068BA060EC5 /* SourceSerif4_18pt-MediumItalic.ttf in Resources */,
+				7D954037F53F48C3A1224B7D /* SourceSerif4_18pt-Regular.ttf in Resources */,
+				3A7E1EA55A984474A0D00D4C /* SourceSerif4_18pt-SemiBold.ttf in Resources */,
+				3720E7B255154711816D409A /* SourceSerif4_18pt-SemiBoldItalic.ttf in Resources */,
+				59F1139842784E9AB4B51E5E /* SourceSerif4_36pt-Black.ttf in Resources */,
+				FE4A8D4A16884B3FB797C07A /* SourceSerif4_36pt-BlackItalic.ttf in Resources */,
+				4BA81372CAB64118AAD94264 /* SourceSerif4_36pt-Bold.ttf in Resources */,
+				2776D25A44404C6D84D1C26F /* SourceSerif4_36pt-BoldItalic.ttf in Resources */,
+				157C66A1AE25473EBBEB5A17 /* SourceSerif4_36pt-ExtraBold.ttf in Resources */,
+				E2B2952C7AB24BB2ABDB5B6F /* SourceSerif4_36pt-ExtraBoldItalic.ttf in Resources */,
+				BE7F4DA87C36466E922AEB87 /* SourceSerif4_36pt-ExtraLight.ttf in Resources */,
+				83A99C374EA24FAD8F92C94A /* SourceSerif4_36pt-ExtraLightItalic.ttf in Resources */,
+				201A32F158C04A868A97383A /* SourceSerif4_36pt-Italic.ttf in Resources */,
+				862BD2C63EE3423A9C6B0F59 /* SourceSerif4_36pt-Light.ttf in Resources */,
+				27A7CBFC66814FAA9102243E /* SourceSerif4_36pt-LightItalic.ttf in Resources */,
+				88A4498ADC2446078FDB33C4 /* SourceSerif4_36pt-Medium.ttf in Resources */,
+				A03032663B094FCAB7C2636E /* SourceSerif4_36pt-MediumItalic.ttf in Resources */,
+				E3BEBE30697E43029B14230A /* SourceSerif4_36pt-Regular.ttf in Resources */,
+				907AEA601B414C80ABEF367E /* SourceSerif4_36pt-SemiBold.ttf in Resources */,
+				15C64A99F1BF429C97A2B1EB /* SourceSerif4_36pt-SemiBoldItalic.ttf in Resources */,
+				AF184600E7A9441BA36C463B /* SourceSerif4_48pt-Black.ttf in Resources */,
+				A84165F2610B4D19BD395CF5 /* SourceSerif4_48pt-BlackItalic.ttf in Resources */,
+				4B000D1A028041219BCA9699 /* SourceSerif4_48pt-Bold.ttf in Resources */,
+				3BD6EDA0458E4AB69BF21CE6 /* SourceSerif4_48pt-BoldItalic.ttf in Resources */,
+				509D84C48A0F4AABA3E0500E /* SourceSerif4_48pt-ExtraBold.ttf in Resources */,
+				B25D7E9185AB4BA4B2F12453 /* SourceSerif4_48pt-ExtraBoldItalic.ttf in Resources */,
+				92F515ABB0AB427093BA4233 /* SourceSerif4_48pt-ExtraLight.ttf in Resources */,
+				1FC7E1FE79424EC5907E778D /* SourceSerif4_48pt-ExtraLightItalic.ttf in Resources */,
+				E2958B22975D44FFAFCC20FB /* SourceSerif4_48pt-Italic.ttf in Resources */,
+				236A85686FDD4CEA98ED3049 /* SourceSerif4_48pt-Light.ttf in Resources */,
+				003CCC47A70742B1A9DE18B5 /* SourceSerif4_48pt-LightItalic.ttf in Resources */,
+				743D83FC3DD64BC9AFED07DF /* SourceSerif4_48pt-Medium.ttf in Resources */,
+				9A06B7945BFA4B4CA94248CF /* SourceSerif4_48pt-MediumItalic.ttf in Resources */,
+				6D0B381CE5704F3DBDD49B88 /* SourceSerif4_48pt-Regular.ttf in Resources */,
+				E3A5DCBB91164DB7BEE50E2D /* SourceSerif4_48pt-SemiBold.ttf in Resources */,
+				DCAD29E78BE84A8CA0DDCD16 /* SourceSerif4_48pt-SemiBoldItalic.ttf in Resources */,
+				B222FC442A004A94B6CB57A4 /* OFL.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
