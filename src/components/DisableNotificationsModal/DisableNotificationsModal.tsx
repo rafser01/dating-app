@@ -34,32 +34,33 @@ const DisableNotificationsModal = ({
       onBackdropPress={() => onClose(false)}
       style={styles.modal}>
       <Box style={dynamicCSS('paddingVertical', 24)}>
-        <Box marginTop={'xl'} alignItems='center'>
+        <Box marginTop={'xl'}>
           <DisableNotificationsImage source={DisableNotificationImgSrc} />
         </Box>
-        <Box marginLeft={'thirty'} marginRight={'fourty'}>
+        <Box style={dynamicCSS('marginHorizontal', 30)}>
           <RestyleText
             marginTop={'medium'}
-            fontSize={38}
-            fontWeight='800'
+            fontSize={40}
+            fontWeight="800"
             letterSpacing={0.5}
             fontFamily={typography.sourceSerif4}
-            color="primary"
-            >
+            color="primary">
             {translate('disableNotificationsModal.areYouSure')}
           </RestyleText>
           <RestyleText
             fontFamily={typography['poppins-medium']}
             marginTop={'medium'}
-            fontSize={14}
-            fontWeight='400'
-            lineHeight={22}
-            color='black'
-          >
+            fontSize={15}
+            fontWeight="400"
+            lineHeight={26}
+            color="black">
             {translate('disableNotificationsModal.description')}
           </RestyleText>
         </Box>
-        <Box marginTop={'fourty'} flexDirection='row' alignItems='center' paddingHorizontal={'twenty'}>
+        <Box
+          style={styles.enableButton}
+          // marginTop={'fourty'} flexDirection='row' alignItems='center' paddingHorizontal={'twenty'}
+        >
           <ButtonWrapper
             onPress={() => {
               onOk()
@@ -68,8 +69,7 @@ const DisableNotificationsModal = ({
             <RestyleText
               fontSize={14}
               fontFamily={typography['poppins-medium']}
-              color='white'
-              >
+              color="white">
               {translate('disableNotificationsModal.enableNotifications')}
             </RestyleText>
           </ButtonWrapper>
@@ -97,4 +97,5 @@ const styles = StyleSheet.create({
     width: SCREEN_WIDTH - 20,
     borderRadius: 20,
   },
+  enableButton: { marginHorizontal: 30, flexDirection: 'row', marginTop: 50 },
 })

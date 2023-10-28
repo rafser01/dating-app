@@ -1,4 +1,3 @@
-
 import { Modal } from 'react-native-paper'
 import styled from 'styled-components'
 import FastImage from 'react-native-fast-image'
@@ -23,7 +22,6 @@ export const DisableNotificationsModalContent = styled(Modal)`
 export const DisableNotificationsImage = styled(FastImage)`
   width: ${IMAGE_SIZE + 116}px;
   height: ${IMAGE_SIZE}px;
-  left: -20px
 `
 
 export const ButtonWrapper = styled(Button)`
