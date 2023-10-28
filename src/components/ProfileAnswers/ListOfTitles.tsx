@@ -28,6 +28,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import { TUserQuote } from '../../fetchers/user_quotes.types'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 
 type Props = {
   onClose: () => void
@@ -115,7 +116,9 @@ export const ListOfTitle: React.FC<Props> = ({
   if (isLoading) {
     return (
       <Box>
-        <ActivityIndicator size={'small'}></ActivityIndicator>
+        <ActivityIndicator
+          color={palette.grey6}
+          size={'small'}></ActivityIndicator>
       </Box>
     )
   }
@@ -217,7 +220,7 @@ export const ListOfTitle: React.FC<Props> = ({
             answers.filter((item) => item.prompt.category == selectedCategory)
               .length ? (
               <Box backgroundColor="lightPurple" style={styles.alertTextGroup}>
-                <RestyleText fontSize={16}>
+                <RestyleText fontSize={IS_BIG_SCREEN ? 16 : 13}>
                   {translate('profileAnswers.youHaveGotCovered', {
                     category: selectedCategory,
                   })}
@@ -235,7 +238,16 @@ export const ListOfTitle: React.FC<Props> = ({
           return (
             <ProfileAnswersModalHeaderRow
               style={styles.questionGroup}
-              onPress={() => onSuccess(item)}>
+              onPress={() => {
+                if (
+                  answers?.filter(
+                    (answerItem) => answerItem.prompt.id == item.id
+                  ).length
+                ) {
+                  return
+                }
+                onSuccess(item)
+              }}>
               <RestyleText color="font">{item?.text}</RestyleText>
               {hasAlreadyAnswered?.length ? (
                 <IconButton

@@ -176,7 +176,9 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
       mutateValidateUserProfile()
       addAuthBreadCrumbs('SIGN_UP_WELCOME_SCREEN', 'click', 'Finish Onboarding')
     }
-    navigation.navigate(nextScreen)
+    if (nextScreen != 'DONE') {
+      navigation.navigate(nextScreen)
+    }
   }
 
   return (
