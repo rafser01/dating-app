@@ -13,7 +13,8 @@ import Modal from 'react-native-modal'
 import { Box } from '../Box'
 import { RestyleText } from '../ReStyleText'
 import { dynamicCSS } from '../../utils/styleUtils'
-import { StyleSheet } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
+import { IS_IOS } from '../../constants/breakpoint'
 
 const DisableNotificationsModal = ({
   visible,
@@ -41,9 +42,13 @@ const DisableNotificationsModal = ({
           <RestyleText
             marginTop={'medium'}
             fontSize={40}
-            fontWeight="800"
+            fontWeight={Platform.OS == 'ios' ? '800' : '100'}
             letterSpacing={0.5}
-            fontFamily={typography.sourceSerif4}
+            fontFamily={
+              IS_IOS
+                ? typography.sourceSerif4
+                : typography['SourceSerif4_18pt-Bold']
+            }
             color="primary">
             {translate('disableNotificationsModal.areYouSure')}
           </RestyleText>

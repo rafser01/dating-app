@@ -177,7 +177,10 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
           <Box style={styles.unSelectedRadio}></Box>
         )}
         <Box paddingHorizontal={'medium'}>
-          <RestyleText fontSize={13} fontFamily="Poppins" color="grey8">
+          <RestyleText
+            fontSize={13}
+            fontFamily={typography.poppins}
+            color="grey8">
             {translate('signupEmail.marketingEmailControl')}
           </RestyleText>
         </Box>

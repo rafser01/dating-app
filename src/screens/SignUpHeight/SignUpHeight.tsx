@@ -24,6 +24,8 @@ import { AlwaysVisibleLabel } from '../../components/EditProfileComponents/Alway
 import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { SCREEN_HEIGHT } from '../../constants'
 import { MORE_INFO } from '../../components/ProgressBar/ProgressBar.type'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { IS_IOS } from '../../constants/breakpoint'
 
 const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
   const [disabled] = useState(false)
@@ -71,7 +73,7 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
         closeIcon={false}>
-        <Box>
+        <Box style={dynamicCSS('marginTop', IS_IOS ? 0 : 40)}>
           <HeightPicker
             selectedValue={null}
             onValueChange={setSelectedHeight}

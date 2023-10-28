@@ -3,6 +3,7 @@ import { Picker } from '../../libs/react-native-wheel-pick'
 import { palette, typography } from '../../theme'
 import { convertToFeetAndInches, generateRange } from '../../utils/Signup.Utils'
 import { StyleSheet } from 'react-native'
+import { IS_IOS } from '../../constants/breakpoint'
 
 type Props = {
   isPostEdit?: boolean
@@ -23,7 +24,11 @@ export const HeightPicker: React.FC<Props> = ({
         styles.itemStyle,
         // eslint-disable-next-line
         {
-          fontFamily: isPostEdit ? `Poppins', sans-serif` : typography.poppins,
+          fontFamily: isPostEdit
+            ? `Poppins', sans-serif`
+            : IS_IOS
+            ? typography.poppins
+            : typography['poppins-semibold'],
           fontSize: isPostEdit ? 20 : 24,
         },
       ]}
@@ -40,5 +45,5 @@ export const HeightPicker: React.FC<Props> = ({
 }
 
 const styles = StyleSheet.create({
-  itemStyle: { height: 330, fontWeight: '500' },
+  itemStyle: { height: 330, fontWeight: IS_IOS ? '500' : '100' },
 })

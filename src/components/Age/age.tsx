@@ -87,12 +87,19 @@ export const AgeComponent: React.FC<Props> = ({
           {/* <Text>Birth: {birthdate.toDateString()}</Text> */}
           <SignUpBirthdayButton
             onPress={() => setShowDatePicker && setShowDatePicker(true)}>
-            {age > 0 ? 'Update' : 'Set'} birthday date
+            <RestyleText
+              fontSize={16}
+              style={dynamicCSS('fontFamily', typography['poppins-medium'])}>
+              {age > 0 ? 'Update' : 'Set'} birthday date
+            </RestyleText>
           </SignUpBirthdayButton>
 
           <View>
             <SignUpBirthdayAgeContainer />
-            <SignUpBirthdayAgeText>Age {age}</SignUpBirthdayAgeText>
+            <SignUpBirthdayAgeText
+              style={dynamicCSS('fontFamily', typography['poppins-semibold'])}>
+              Age {age}
+            </SignUpBirthdayAgeText>
             <SignUpBirthdayCantChangeText>
               {source == 'signup'
                 ? translate('signupBirthday.thisCantBeChangedLater')

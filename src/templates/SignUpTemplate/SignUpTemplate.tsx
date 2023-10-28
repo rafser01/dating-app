@@ -112,9 +112,12 @@ export default SignUpTemplate
 
 const styles = StyleSheet.create({
   title: {
-    fontWeight: Platform.OS == 'ios' ? '700' : '500',
+    fontWeight: Platform.OS == 'ios' ? '700' : '100',
     fontSize: Platform.OS == 'ios' ? 32 : 30,
-    fontFamily: typography['sourceSerif4'],
+    fontFamily:
+      Platform.OS == 'ios'
+        ? typography['sourceSerif4']
+        : typography['SourceSerif4_18pt-Bold'],
     lineHeight: 39,
   },
 })

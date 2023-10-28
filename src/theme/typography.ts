@@ -1,3 +1,4 @@
+import { Platform } from 'react-native'
 import { Fonts } from './types'
 
 /**
@@ -15,9 +16,11 @@ export const typography: Record<Fonts, string> = {
   helveticaItalic: 'HelveticaNeue-Italic',
   times: 'Times-Regular',
   timesBold: 'Times-Bold',
-  sourceSerif4: 'Source Serif 4',
-  poppins: 'Poppins',
+  sourceSerif4:
+    Platform.OS == 'ios' ? 'Source Serif 4' : 'SourceSerif4_18pt-Regular',
+  poppins: Platform.OS == 'ios' ? 'Poppins' : 'Poppins-Regular',
   'poppins-medium': 'Poppins-Medium',
   'poppins-semibold': 'Poppins-SemiBold',
   'SourceSerif4_36pt-Bold': 'SourceSerif4_36pt-Bold',
+  'SourceSerif4_18pt-Bold': 'SourceSerif4_18pt-Bold',
 }
