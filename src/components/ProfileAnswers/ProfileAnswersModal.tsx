@@ -27,7 +27,7 @@ import { IS_IOS } from '../../constants/breakpoint'
 import { translate } from '../../i18n'
 import { testAutomationIds } from '../../constants'
 import { ListOfTitle } from './ListOfTitles'
-import { palette } from '../../theme'
+import { RestyleText } from '../ReStyleText'
 
 type Props = {
   visible: boolean
@@ -79,18 +79,25 @@ const ProfileAnswersModal = ({
         <SafeAreaView style={styles.safeView}>
           <View style={styles.innerContainer}>
             <ProfileAnswersModalHeader>
-              <Text align="center" size={20} weight="bold">
+              <RestyleText
+                fontFamily="poppins-semibold"
+                textAlign="center"
+                fontSize={20}
+                fontWeight="700">
                 {translate('profileAnswers.writeAnswer')}
-              </Text>
+              </RestyleText>
               <ProfileAnswersModalHeaderButton
                 style={styles.headerButton}
                 onPress={() => {
                   setUpdatedAnswer(answer)
                   onClose()
                 }}>
-                <Text size={15} weight="bold">
+                <RestyleText
+                  color="primary"
+                  fontFamily="poppins-medium"
+                  fontSize={15}>
                   {translate('common.cancel')}
-                </Text>
+                </RestyleText>
               </ProfileAnswersModalHeaderButton>
               <ProfileAnswersModalHeaderButton
                 ref={textInput}
@@ -98,12 +105,12 @@ const ProfileAnswersModal = ({
                 disabled={!updatedAnswer.quote}
                 style={styles.doneButtonStyle}
                 onPress={() => onSuccess(updatedAnswer)}>
-                <Text
-                  size={15}
-                  weight="bold"
-                  color={updatedAnswer.quote ? palette.primary : palette.grey}>
+                <RestyleText
+                  fontSize={15}
+                  fontFamily="poppins-medium"
+                  color={updatedAnswer.quote ? 'primary' : 'grey'}>
                   {translate('profileAnswers.done')}
-                </Text>
+                </RestyleText>
               </ProfileAnswersModalHeaderButton>
             </ProfileAnswersModalHeader>
             <Divider />

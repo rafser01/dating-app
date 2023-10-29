@@ -151,7 +151,10 @@ export const ListOfTitle: React.FC<Props> = ({
                 justifyContent="center"
                 alignItems="center"
                 style={dynamicCSS('width', '33%')}>
-                <RestyleText fontSize={16} fontFamily="poppins-semibold">
+                <RestyleText
+                  fontSize={16}
+                  fontFamily="poppins-medium"
+                  fontWeight="600">
                   {translate('profileAnswers.prompts')}
                 </RestyleText>
               </Box>
@@ -168,50 +171,52 @@ export const ListOfTitle: React.FC<Props> = ({
                 />
               </Box>
             </Box>
-            <AnimatedScrollView
-              showsHorizontalScrollIndicator={false}
-              horizontal={true}
-              style={categoryViewStyle}>
-              {categories.map((category, index) => (
-                <TouchableOpacity
-                  onPress={() => handleCategoryPress(category)}
-                  disabled={isViewAll}
-                  key={index}
-                  style={[
-                    dynamicCSS('marginHorizontal', 5),
-                    dynamicCSS('borderRadius', 26),
-                    selectedCategory === category
-                      ? { backgroundColor: theme.colors.primary }
-                      : { backgroundColor: theme.colors.white },
-                  ]}>
-                  <Box style={styles.markedQuestionStyle}>
-                    {answers
-                      ?.map((item) => item.prompt.category)
-                      .indexOf(category) > -1 ? (
-                      <IconButton
-                        icon={require('../../assets/icons/Tick.png')}
-                        size={18}
-                        centered={true}
+            {!isViewAll && (
+              <AnimatedScrollView
+                showsHorizontalScrollIndicator={false}
+                horizontal={true}
+                style={categoryViewStyle}>
+                {categories.map((category, index) => (
+                  <TouchableOpacity
+                    onPress={() => handleCategoryPress(category)}
+                    disabled={isViewAll}
+                    key={index}
+                    style={[
+                      dynamicCSS('marginHorizontal', 5),
+                      dynamicCSS('borderRadius', 26),
+                      selectedCategory === category
+                        ? { backgroundColor: theme.colors.primary }
+                        : { backgroundColor: theme.colors.white },
+                    ]}>
+                    <Box style={styles.markedQuestionStyle}>
+                      {answers
+                        ?.map((item) => item.prompt.category)
+                        .indexOf(category) > -1 ? (
+                        <IconButton
+                          icon={require('../../assets/icons/Tick.png')}
+                          size={18}
+                          centered={true}
+                          color={
+                            selectedCategory === category
+                              ? palette.white
+                              : palette.primary
+                          }
+                          style={styles.tickIcon}
+                        />
+                      ) : null}
+                      <RestyleText
                         color={
-                          selectedCategory === category
-                            ? palette.white
-                            : palette.primary
+                          selectedCategory === category ? 'white' : 'primary'
                         }
-                        style={styles.tickIcon}
-                      />
-                    ) : null}
-                    <RestyleText
-                      color={
-                        selectedCategory === category ? 'white' : 'primary'
-                      }
-                      fontSize={15}
-                      fontFamily="poppins-medium">
-                      {category}
-                    </RestyleText>
-                  </Box>
-                </TouchableOpacity>
-              ))}
-            </AnimatedScrollView>
+                        fontSize={15}
+                        fontFamily="poppins-medium">
+                        {category}
+                      </RestyleText>
+                    </Box>
+                  </TouchableOpacity>
+                ))}
+              </AnimatedScrollView>
+            )}
 
             <Divider size={0.6} mt={16} />
             {!isViewAll &&
