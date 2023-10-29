@@ -56,7 +56,7 @@ const SignUpNameScreen = ({ navigation }: SignUpNameProps) => {
     <>
       <SignUpTemplate
         title={translate('signupName.whatIsYourName')}
-        disabled={name.trim().length < 3}
+        disabled={name.trim().length < 1}
         loading={loadingUpdateUserProfile}
         onNextPress={handleNextPress}
         closeIcon={false}

@@ -19,6 +19,7 @@ import GenderSexIcon from '../../assets/icons/SexGender.png'
 import HeightIcon from '../../assets/icons/height_icon.png'
 import WorkJobIcon from '../../assets/icons/workplaceORjobtitle.png'
 import LevelMassChurch from '../../assets/icons/church_teachings.png'
+import MassIcon from '../../assets/icons/mass_icon.png'
 import DatingIntentionsIcon from '../../assets/icons/dating_intentions.png'
 import PhotosIcon from '../../assets/icons/photos.png'
 import ProfileAnswersIcon from '../../assets/icons/profile_answers.png'
@@ -77,7 +78,7 @@ const ProgressBar: React.FC<Props> = ({ text, type, step, hasCloseIcon }) => {
           case MORE_INFO.LEVEL_OF_ATTAINED:
             return SchoolIcon
           case MORE_INFO.MASS:
-            return LevelMassChurch
+            return MassIcon
           case MORE_INFO.CHURCH_TEACHING:
             return LevelMassChurch
           case MORE_INFO.DATING_INTENTION:

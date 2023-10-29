@@ -4,7 +4,6 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import LandingScreen from '../screens/Landing'
 import SignUpBirthdayScreen from '../screens/SignUpBirthday'
 import SignUpGenderScreen from '../screens/SignUpGender'
-import SignUpGoToMassScreen from '../screens/SignUpGoToMass'
 import SignUpLocationScreen from '../screens/SignUpLocation'
 import SignUpNameScreen from '../screens/SignUpName'
 import SignUpEmailScreen from '../screens/SignUpEmail'
@@ -57,6 +56,9 @@ export type AuthParamList = {
   SIGN_UP_SINGLE_ANSWER_SCREEN: undefined
   SIGN_UP_OPTIONS_LIST_SCREEN: undefined
   AUTH_LOADING: undefined
+  SIGN_UP_OPTIONS_LIST_SCREEN_MASS: undefined
+  SIGN_UP_OPTIONS_LIST_SCREEN_CHURCH_TEACHING: undefined
+  SIGN_UP_OPTIONS_LIST_SCREEN_DATING_INTENTION: undefined
 }
 
 const Stack = createNativeStackNavigator<AuthParamList>()
@@ -77,16 +79,16 @@ export function AuthNavigator() {
       if (user?.pending_signup_step) {
         let source = -1
         switch (user.pending_signup_step) {
-          case 'SIGN_UP_HIGHEST_EDUCATION_SCREEN':
+          case 'SIGN_UP_OPTIONS_LIST_SCREEN':
             source = SignUpOptionsListVersion.HIGHEST_EDUCATION_LEVEL
             break
-          case 'SIGN_UP_GO_TO_MASS_SCREEN':
+          case 'SIGN_UP_OPTIONS_LIST_SCREEN_MASS':
             source = SignUpOptionsListVersion.MASS_ATTENDANCE
             break
-          case 'SIGN_UP_CHURCH_TEACHINGS_SCREEN':
+          case 'SIGN_UP_OPTIONS_LIST_SCREEN_CHURCH_TEACHING':
             source = SignUpOptionsListVersion.CHURCH_TEACHINGS
             break
-          case 'SIGN_UP_DATING_INTENTIONS_SCREEN':
+          case 'SIGN_UP_OPTIONS_LIST_SCREEN_DATING_INTENTION':
             source = SignUpOptionsListVersion.DATING_INTENTIONS
             break
         }
@@ -203,10 +205,10 @@ export function AuthNavigator() {
         name="SIGN_UP_HEIGHT_SCREEN"
         component={SignUpHeightScreen}
       />
-      <Stack.Screen
+      {/* <Stack.Screen
         name="SIGN_UP_GO_TO_MASS_SCREEN"
         component={SignUpGoToMassScreen}
-      />
+      /> */}
       <Stack.Screen
         name="SIGN_UP_PROFILE_WITH_PERSONALITY_INFO_SCREEN"
         component={SignUpWelcomeScreen}

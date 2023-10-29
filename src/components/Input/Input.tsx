@@ -13,7 +13,7 @@ const Input = styled(TextInput).attrs({
   border-bottom-width: 1px;
   border-bottom-color: black;
   padding-bottom: 5px;
-  height: 40px;
+  height: 44px;
   ${({ fullWidth }) => fullWidth && `width: 100%;`}
   ${margin}
 `

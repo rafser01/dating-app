@@ -37,16 +37,8 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
   const source: SignUpOptionsListVersion = route.params?.source
   const { user } = useSelector((state: RootState) => state.auth)
 
-  // const [typeOfComponent, setTypeOfComponent] = useState<
-  // SignUpOptionsListVersion.HIGHEST_EDUCATION_LEVEL | SignUpOptionsListVersion.MASS_ATTENDANCE |
-  // SignUpOptionsListVersion.CHURCH_TEACHINGS | SignUpOptionsListVersion.DATING_INTENTIONS
-  // >(source)
-
   const [disabled] = useState(false)
 
-  // const [progress] = useState(
-  //   onboardingProgress('SIGN_UP_OPTIONS_LIST_SCREEN', false, source)
-  // )
   const [question, setQuestion] = useState<TxKeyPath>('')
   useEffect(() => {
     if (source == SignUpOptionsListVersion.MASS_ATTENDANCE) {
