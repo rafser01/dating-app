@@ -96,7 +96,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             textProps={{
               color: palette.white,
               font: 'poppins-semibold',
-              size: IS_BIG_SCREEN ? 16 : 14,
+              size: IS_BIG_SCREEN ? 15 : 14,
             }}
             onPress={() => {
               addAuthBreadCrumbs(
@@ -109,6 +109,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             }}
             mt={20}
             tx="landing.createAccount"
+            style={styles.createAccountButton}
           />
 
           <Button
@@ -122,7 +123,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             textProps={{
               color: palette.white,
               font: 'poppins-semibold',
-              size: IS_BIG_SCREEN ? 16 : 14,
+              size: IS_BIG_SCREEN ? 15 : 14,
               weight: '700',
             }}
             style={styles.buttonStyle}
@@ -143,7 +144,9 @@ const styles = StyleSheet.create({
     color: theme.colors.white,
     textAlign: 'center',
     fontSize: 13,
+    fontFamily: typography.poppins,
   },
   buttonStyle: {},
   logoImage: { alignSelf: 'center', height: 100, width: 500 },
+  createAccountButton: { height: 50, marginHorizontal: 20 },
 })

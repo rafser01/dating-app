@@ -28,6 +28,7 @@ import { translate } from '../../i18n'
 import { testAutomationIds } from '../../constants'
 import { ListOfTitle } from './ListOfTitles'
 import { RestyleText } from '../ReStyleText'
+import { typography } from '../../theme'
 
 type Props = {
   visible: boolean
@@ -83,7 +84,7 @@ const ProfileAnswersModal = ({
                 fontFamily="poppins-semibold"
                 textAlign="center"
                 fontSize={20}
-                fontWeight="700">
+                fontWeight={IS_IOS ? '700' : '100'}>
                 {translate('profileAnswers.writeAnswer')}
               </RestyleText>
               <ProfileAnswersModalHeaderButton
@@ -124,6 +125,7 @@ const ProfileAnswersModal = ({
             <ProfileAnswersModalBody>
               <ProfileAnswersModalBodyGroupInput>
                 <ProfileAnswersModalBodyTextInput
+                  style={{ fontFamily: typography['poppins'] }}
                   onTouchEnd={() =>
                     updatedAnswer?.prompt?.text && setShowModal(true)
                   }

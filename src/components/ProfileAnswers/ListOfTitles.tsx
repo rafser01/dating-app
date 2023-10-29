@@ -15,7 +15,7 @@ import { TPrompt } from '../../fetchers/prompts.types'
 import Divider from '../Divider'
 import { ProfileAnswersModalHeaderRow } from './ProfileAnswers.styled'
 import { translate } from '../../i18n'
-import { palette, theme, typography } from '../../theme'
+import { palette, typography } from '../../theme'
 import { testAutomationIds } from '../../constants/testConfig'
 import { Box } from '../Box'
 import { dynamicCSS } from '../../utils/styleUtils'
@@ -23,6 +23,8 @@ import { RestyleText } from '../ReStyleText'
 import { SCREEN_WIDTH } from '../../constants'
 import Animated, {
   interpolate,
+  interpolateColor,
+  runOnJS,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
@@ -56,7 +58,6 @@ export const ListOfTitle: React.FC<Props> = ({
   }
   const handleViewAllOrBrowse = (isViewAllTrue: boolean) => {
     if (isViewAllTrue) {
-      setViewAll(true)
       const sortedValue = promptsData?.sort((a, b) => {
         const textA = a.text.toLowerCase()
         const textB = b.text.toLowerCase()
@@ -70,7 +71,9 @@ export const ListOfTitle: React.FC<Props> = ({
         return 0
       })
       setPrompts(sortedValue)
-      categoryViewOpacity.value = withTiming(0, { duration: 500 })
+      categoryViewOpacity.value = withTiming(0, { duration: 500 }, () => {
+        runOnJS(setViewAll)(true)
+      })
     } else {
       setViewAll(false)
       setPrompts(
@@ -106,11 +109,21 @@ export const ListOfTitle: React.FC<Props> = ({
     marginTop: 10,
     marginHorizontal: 10,
     opacity: categoryViewOpacity.value,
-    transform: [
-      {
-        translateY: interpolate(categoryViewOpacity.value, [1, 0], [1, -20]),
-      },
-    ],
+    height: interpolate(categoryViewOpacity.value, [1, 0], [50, 0]),
+  }))
+  const alertMessageStyle = useAnimatedStyle(() => ({
+    marginHorizontal: 40,
+    marginTop: interpolate(categoryViewOpacity.value, [1, 0], [17, 0]),
+    paddingVertical: interpolate(categoryViewOpacity.value, [1, 0], [15, 0]),
+    paddingHorizontal: 20,
+    borderRadius: 10,
+    marginBottom: interpolate(categoryViewOpacity.value, [1, 0], [30, 0]),
+    height: interpolate(categoryViewOpacity.value, [1, 0], [75, 0]),
+    backgroundColor: interpolateColor(
+      categoryViewOpacity.value,
+      [1, 0],
+      [palette.lightPurple, palette.white]
+    ),
   }))
   const AnimatedScrollView = Animated.createAnimatedComponent(ScrollView)
   if (isLoading) {
@@ -171,66 +184,62 @@ export const ListOfTitle: React.FC<Props> = ({
                 />
               </Box>
             </Box>
-            {!isViewAll && (
-              <AnimatedScrollView
-                showsHorizontalScrollIndicator={false}
-                horizontal={true}
-                style={categoryViewStyle}>
-                {categories.map((category, index) => (
-                  <TouchableOpacity
-                    onPress={() => handleCategoryPress(category)}
-                    disabled={isViewAll}
-                    key={index}
-                    style={[
-                      dynamicCSS('marginHorizontal', 5),
-                      dynamicCSS('borderRadius', 26),
-                      selectedCategory === category
-                        ? { backgroundColor: theme.colors.primary }
-                        : { backgroundColor: theme.colors.white },
-                    ]}>
-                    <Box style={styles.markedQuestionStyle}>
-                      {answers
-                        ?.map((item) => item.prompt.category)
-                        .indexOf(category) > -1 ? (
-                        <IconButton
-                          icon={require('../../assets/icons/Tick.png')}
-                          size={18}
-                          centered={true}
-                          color={
-                            selectedCategory === category
-                              ? palette.white
-                              : palette.primary
-                          }
-                          style={styles.tickIcon}
-                        />
-                      ) : null}
-                      <RestyleText
+
+            <AnimatedScrollView
+              showsHorizontalScrollIndicator={false}
+              horizontal={true}
+              style={categoryViewStyle}>
+              {categories.map((category, index) => (
+                <TouchableOpacity
+                  onPress={() => handleCategoryPress(category)}
+                  disabled={isViewAll}
+                  key={index}
+                  style={dynamicCSS('marginHorizontal', 5)}>
+                  <Box
+                    style={styles.markedQuestionStyle}
+                    backgroundColor={
+                      selectedCategory === category ? 'primary' : 'white'
+                    }>
+                    {answers
+                      ?.map((item) => item.prompt.category)
+                      .indexOf(category) > -1 ? (
+                      <IconButton
+                        icon={require('../../assets/icons/Tick.png')}
+                        size={18}
+                        centered={true}
                         color={
-                          selectedCategory === category ? 'white' : 'primary'
+                          selectedCategory === category
+                            ? palette.white
+                            : palette.primary
                         }
-                        fontSize={15}
-                        fontFamily="poppins-medium">
-                        {category}
-                      </RestyleText>
-                    </Box>
-                  </TouchableOpacity>
-                ))}
-              </AnimatedScrollView>
-            )}
+                        style={styles.tickIcon}
+                      />
+                    ) : null}
+                    <RestyleText
+                      color={
+                        selectedCategory === category ? 'white' : 'primary'
+                      }
+                      fontSize={15}
+                      fontFamily="poppins-medium">
+                      {category}
+                    </RestyleText>
+                  </Box>
+                </TouchableOpacity>
+              ))}
+            </AnimatedScrollView>
 
             <Divider size={0.6} mt={16} />
-            {!isViewAll &&
-            selectedCategory &&
+            {selectedCategory &&
             answers?.length &&
             answers.filter((item) => item.prompt.category == selectedCategory)
               .length ? (
-              <Box backgroundColor="lightPurple" style={styles.alertTextGroup}>
+              <Animated.View style={alertMessageStyle}>
                 <RestyleText fontSize={IS_BIG_SCREEN ? 16 : 13}>
                   {translate('profileAnswers.youHaveGotCovered', {
                     category: selectedCategory,
                   })}
                 </RestyleText>
-              </Box>
+              </Animated.View>
             ) : null}
           </Box>
         }
@@ -293,12 +302,4 @@ const styles = StyleSheet.create({
     marginBottom: -5,
   },
   questionGroup: { flexDirection: 'row', justifyContent: 'space-between' },
-  alertTextGroup: {
-    marginHorizontal: 40,
-    marginTop: 17,
-    paddingVertical: 15,
-    paddingHorizontal: 20,
-    borderRadius: 10,
-    marginBottom: 30,
-  },
 })
