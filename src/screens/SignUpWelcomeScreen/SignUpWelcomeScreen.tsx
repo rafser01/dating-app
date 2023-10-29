@@ -54,6 +54,7 @@ const styles = StyleSheet.create({
     fontFamily:
       Platform.OS == 'ios' ? typography.sourceSerif4 : 'SourceSerif4_36pt-Bold',
     lineHeight: 40,
+    left: -10,
   },
   welcomeGrapeImage: {
     height: 200,

@@ -12,11 +12,12 @@ export const LandingContainer = styled(View)`
 
 export const LandingSafeArea = styled(SafeAreaView)`
   flex: 1;
+  background: rgba(0, 0, 0, 0.25);
 `
 
 export const LandingLogoContainer = styled(View)`
   flex-direction: column;
-  bottom: ${SCREEN_HEIGHT * 0.61}px;
+  bottom: ${SCREEN_HEIGHT * 0.66}px;
   position: absolute;
   align-self: center;
   justify-content: center;
@@ -40,8 +41,8 @@ export const LandingSubTitle = styled(Text)`
 
 export const LandingActions = styled(View)`
   margin-top: auto;
-  padding-horizontal: ${SCREEN_WIDTH * 0.125}px;
-  margin-bottom: ${SCREEN_HEIGHT * 0.06}px;
+  padding-horizontal: ${SCREEN_WIDTH * 0.05}px;
+  margin-bottom: ${SCREEN_HEIGHT * 0.01}px;
 `
 
 // prettier-ignore
