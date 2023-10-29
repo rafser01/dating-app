@@ -366,6 +366,7 @@ const SettingsEditProfile = () => {
           <SettingTitleText>{translate('settings.myPhotos')}</SettingTitleText>
           {userImages && (
             <UploadImage
+              isPostEdit={true}
               showPrompt={false}
               showRequired={false}
               required={REQUIRED_PHOTOS_QUANTITY}

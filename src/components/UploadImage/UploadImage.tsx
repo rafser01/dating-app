@@ -27,6 +27,7 @@ const UploadImage = ({
   userImages = [],
   setAlertImagesRequirement,
   loadingCompleted,
+  isPostEdit,
 }: UploadImageProps) => {
   const [openImagePickerIndex, setOpenImagePickerIndex] = useState(-1)
   const [imageToRemove, setImageToRemove] = useState<TUserImage>()
@@ -175,35 +176,37 @@ const UploadImage = ({
           {translate('settings.3PhotosRequired')}
         </RestyleText>
       )}
-      <Box
-        style={dynamicCSS('marginTop', 52)}
-        borderWidth={0.66}
-        borderRadius={10}
-        alignItems="center"
-        justifyContent="center"
-        height={'20%'}
-        borderColor={'white2'}>
-        <Image
-          source={require('../../assets/icons/Lamp.png')}
-          resizeMode={'contain'}
-          style={styles.imgStyle}
-        />
+      {!isPostEdit && (
+        <Box
+          style={dynamicCSS('marginTop', 52)}
+          borderWidth={0.66}
+          borderRadius={10}
+          alignItems="center"
+          justifyContent="center"
+          height={'20%'}
+          borderColor={'white2'}>
+          <Image
+            source={require('../../assets/icons/Lamp.png')}
+            resizeMode={'contain'}
+            style={styles.imgStyle}
+          />
 
-        <Box alignItems="center">
-          <RestyleText
-            style={dynamicCSS('marginTop', 5)}
-            fontSize={14}
-            color={'primary'}
-            fontFamily={typography['poppins-medium']}>
-            {translate('settings.showOffYourPersonality')}
-          </RestyleText>
-          <RestyleText
-            paddingVertical={'two'}
-            fontFamily={typography['poppins-medium']}>
-            {translate('settings.aVarietyOfPosesAndSettings')}
-          </RestyleText>
+          <Box alignItems="center">
+            <RestyleText
+              style={dynamicCSS('marginTop', 5)}
+              fontSize={14}
+              color={'primary'}
+              fontFamily={typography['poppins-medium']}>
+              {translate('settings.showOffYourPersonality')}
+            </RestyleText>
+            <RestyleText
+              paddingVertical={'two'}
+              fontFamily={typography['poppins-medium']}>
+              {translate('settings.aVarietyOfPosesAndSettings')}
+            </RestyleText>
+          </Box>
         </Box>
-      </Box>
+      )}
       <ActionSheetCustom
         ref={actionSheet}
         title={
