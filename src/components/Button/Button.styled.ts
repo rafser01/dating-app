@@ -31,7 +31,7 @@ const containerStyles: Record<
 export const ButtonContainer = styled.TouchableOpacity<ContainerProps>`
   ${margin}
   background-color: ${({ theme }) => theme.colors.primary};
-  height: 44px;
+  height: 50px;
   border-radius: 50px;
   align-items: center;
   justify-content: center;

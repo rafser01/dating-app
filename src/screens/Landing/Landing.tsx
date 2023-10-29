@@ -21,6 +21,7 @@ import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { Box } from '../../components/Box'
 import { RestyleText } from '../../components/ReStyleText'
 import { dynamicCSS } from '../../utils/styleUtils'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
@@ -94,6 +95,8 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             testID={testAutomationIds.testCreateAccount}
             textProps={{
               color: palette.white,
+              font: 'poppins-semibold',
+              size: IS_BIG_SCREEN ? 16 : 14,
             }}
             onPress={() => {
               addAuthBreadCrumbs(
@@ -116,6 +119,12 @@ const LandingScreen = ({ navigation }: LandingProps) => {
               ampli.clickSignIn()
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN', { login: true })
             }}
+            textProps={{
+              color: palette.white,
+              font: 'poppins-semibold',
+              size: IS_BIG_SCREEN ? 16 : 14,
+              weight: '700',
+            }}
             style={styles.buttonStyle}
             mt={10}
             tx="landing.signIn"
@@ -133,7 +142,7 @@ const styles = StyleSheet.create({
   landingPolicyTextContainer: {
     color: theme.colors.white,
     textAlign: 'center',
-    fontSize: 14,
+    fontSize: 13,
   },
   buttonStyle: {},
   logoImage: { alignSelf: 'center', height: 100, width: 500 },
