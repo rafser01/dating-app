@@ -700,15 +700,9 @@ const DiscoverProfile = forwardRef(
       backgroundColor: interpolateColor(isExpandingTutorial.value, [0,1], ['transparent', palette.white]),
       position: 'absolute',
       bottom: 35, right: 30,
-      width: SCREEN_WIDTH * .7,
-      height: 220,
-      transform: [{
-        scaleX: interpolate(isExpandingTutorial.value, [0, 1], [0, 1]),
-        
-      }, 
+      width: interpolate(isExpandingTutorial.value, [0, 1], [0, SCREEN_WIDTH * .75]),
+      height: interpolate(isExpandingTutorial.value, [0, 1], [0, 220]),
       
-      // {scaleY: interpolate(isExpandingTutorial.value, [0, 1], [1, 60]),}
-    ],
     overflow: 'hidden',
     borderWidth: 10,
     borderColor: 'transparent'
