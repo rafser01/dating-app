@@ -14,7 +14,7 @@ import { Props } from '../type'
 
 export const Quote: React.FC<Props> = ({ id, source, isAnimate, friend }) => {
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
-    queryKey: ['UserQuotes', friend.id],
+    queryKey: [`UserQuotes${friend?.id}`],
     queryFn: () => getUserQuotes(friend.id),
   })
   const dispatch = useDispatch<AppDispatch>()

@@ -1,7 +1,6 @@
 import React from 'react'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useMutation } from 'react-query'
-import ScrollPicker from 'react-native-wheel-scrollview-picker'
 
 import { updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -11,31 +10,26 @@ import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpHeightProps } from './SignUpHeightProps.props'
 
 import { translate } from '../../i18n'
-// import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 
 import { SignUpSingleAnswerVersion } from '../SignUpSingleAnswer'
-import { onboardingProgress } from '../../service/helper'
-import { ScrollView, View } from 'react-native'
+import { StyleSheet } from 'react-native'
 
-import { convertToFeetAndInches, generateRange } from '../../utils/Signup.Utils'
 import { ampli } from '../../ampli'
-import { Text } from '../../components'
-import { palette } from '../../theme'
+
+import { Box } from '../../components/Box'
+import { HeightPicker } from '../../components/WheelPicker'
+import { AlwaysVisibleLabel } from '../../components/EditProfileComponents/AlwaysVisibleLabel'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { SCREEN_HEIGHT } from '../../constants'
-
-const minHeight = 4 * 12 // 4 feet
-const maxHeight = 7 * 12 // 7 feet
-
-const inches = generateRange(minHeight, maxHeight)
+import { MORE_INFO } from '../../components/ProgressBar/ProgressBar.type'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { IS_IOS } from '../../constants/breakpoint'
 
 const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
   const [disabled] = useState(false)
-  const [selectedHeight, setSelectedHeight] = useState(5 * 12)
-  const [progress, setProgress] = useState(
-    onboardingProgress('SIGN_UP_HEIGHT_SCREEN', false)
-  )
+  const [selectedHeight, setSelectedHeight] = useState(65)
   const dispatch = useDispatch<AppDispatch>()
   const {
     mutate: mutateUpdateUserProfile,
@@ -51,6 +45,9 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
         dispatch(setUser(response))
         // ampli.identify(undefined, { height: selectedHeight })
         ampli.fillHeight({ height: selectedHeight })
+        addAuthBreadCrumbs('SIGN_UP_HEIGHT_SCREEN', 'click', 'Fill Height', {
+          click: selectedHeight,
+        })
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_SINGLE_ANSWER_SCREEN',
           {
@@ -68,10 +65,6 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
     })
   }
 
-  useEffect(() => {
-    setProgress(onboardingProgress('SIGN_UP_HEIGHT_SCREEN', selectedHeight))
-  }, [selectedHeight])
-
   return (
     <>
       <SignUpTemplate
@@ -80,32 +73,27 @@ const SignUpHeightScreen = ({ navigation }: SignUpHeightProps) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
         closeIcon={false}>
-        <ScrollView>
-          <ScrollPicker
-            dataSource={inches}
-            selectedIndex={17}
-            renderItem={(data) => {
-              return (
-                <View>
-                  <Text>{convertToFeetAndInches(data)}</Text>
-                </View>
-              )
-            }}
-            onValueChange={(data) => {
-              setSelectedHeight(data)
-            }}
-            wrapperHeight={SCREEN_HEIGHT * 0.55}
-            wrapperBackground={palette.white}
-            itemHeight={60}
-            highlightColor={palette.black2}
-            highlightBorderWidth={2}
+        <Box style={dynamicCSS('marginTop', IS_IOS ? 0 : 40)}>
+          <HeightPicker
+            selectedValue={null}
+            onValueChange={setSelectedHeight}
           />
-        </ScrollView>
+        </Box>
+        <Box
+          position="absolute"
+          top={SCREEN_HEIGHT * 0.5}
+          style={styles.alwaysOnVisible}>
+          <AlwaysVisibleLabel />
+        </Box>
       </SignUpTemplate>
 
-      <ProgressBar progress={progress} />
+      <ProgressBar step={MORE_INFO.HEIGHT} type="MORE_DETAILS" />
     </>
   )
 }
+
+const styles = StyleSheet.create({
+  alwaysOnVisible: { width: '110%', flex: 1, paddingHorizontal: 20 },
+})
 
 export default SignUpHeightScreen

@@ -129,19 +129,20 @@ const UserSlice = createSlice({
         payload,
       }: PayloadAction<'referrer' | 'referee' | referrer_msg | 'reset'>
     ) => {
+      // TODO: superlike referral disabled now. Once enabled, comment out these code
       switch (payload) {
-        case 'referee':
-          state.isAwardedAsReferee = true
-          break
-        case 'referrer':
-          state.isAwardedAsReferrer = true
-          break
-        case 'No referrer found':
-          state.isAwardFailed = true
-          break
-        case 'Not valid':
-          state.isAwardFailed = true
-          break
+        // case 'referee':
+        //   state.isAwardedAsReferee = true
+        //   break
+        // case 'referrer':
+        //   state.isAwardedAsReferrer = true
+        //   break
+        // case 'No referrer found':
+        //   state.isAwardFailed = true
+        //   break
+        // case 'Not valid':
+        //   state.isAwardFailed = true
+        //   break
         default:
           state.isAwardFailed = false
           state.isAwardedAsReferee = false

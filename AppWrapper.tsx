@@ -8,6 +8,8 @@ import FlashMessage from 'react-native-flash-message'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import branch from 'react-native-branch'
 import Config from 'react-native-config'
+import { captureMessage } from '@sentry/react-native'
+
 import { captureException } from './src/utils/sentry'
 import { initializeSendbird } from './src/utils/initSendBird'
 import { ampli } from './src/ampli'
@@ -18,7 +20,6 @@ import { setSubscriptionVisibility } from './src/store/common'
 import { handleDeepLinkAction } from './src/service/DeepLink.service'
 import { storage } from './src/utils'
 import { REFERRAL_LINK, REFERRAL_LINK_PREMIUM_1 } from './src/constants'
-import { captureMessage } from '@sentry/react-native'
 
 type Props = {
   children: ReactNode
@@ -38,7 +39,6 @@ const AppWrapper = ({ children }: Props) => {
   })
 
   useEffect(() => {
-    /** Initialize branch */
     const init = async () => {
       if (!ampli.isLoaded) {
         await ampli.load({

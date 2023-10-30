@@ -1,0 +1,29 @@
+export enum BASIC_INFO_STEPS {
+  NAME,
+  EMAIL,
+  DOB,
+  NOTIFICATION,
+}
+
+export enum MORE_INFO {
+  LOCATION,
+  GENDER,
+  HEIGHT,
+  WORK,
+  JOB,
+  SCHOOL,
+  LEVEL_OF_ATTAINED,
+  MASS,
+  CHURCH_TEACHING,
+  DATING_INTENTION,
+}
+
+export enum FILL_OUT_PROFILE {
+  PHOTOS,
+  PROFILE_ANSWERS,
+}
+
+export enum PRIMARY {
+  PHONE,
+  OTP,
+}

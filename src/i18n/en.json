@@ -34,17 +34,19 @@
     "noneOfTheAbove": "None of the above",
     "hiddenOnProfile": "Hidden on profile",
     "alwaysVisibleOnProfile": "Always visible on profile",
-    "exclamatory_sign": "!"
+    "exclamatory_sign": "!",
+    "viewAll": "View all"
   },
   "landing": {
-    "signupAgree": "By signing up, you agree to our ",
+    "signupAgree": "By tapping ‘Sign in’ / Create account’, you agree to our ",
     "terms": "Terms of Service",
     "learnHowWeProcessYourData": ". Learn how we process your data in our ",
     "privacyPolicy": "Privacy Policy",
     "and": " and ",
     "cookiePolicy": "Cookie Policy",
     "createAccount": "Create account",
-    "signIn": "Sign In"
+    "signIn": "Sign in",
+    "funInternationalCatholic": "Fun. Intentional. Catholic."
   },
   "deleteAccountLanding": {
     "thanksForSpendingTime": "Thanks for spending time with us :)",
@@ -150,7 +152,13 @@
     "updateMyLocation": "Update my location",
     "church_teaching_none": "None of the above",
     "addYourEmailAddressHere": "Add your email address here",
-    "invalidEmailAddress": "Invalid Email Address"
+    "invalidEmailAddress": "Invalid Email Address",
+    "church_teaching_sex_within_marriage": "Sex should be kept within marriage",
+    "church_teaching_life_is_sacred": "Life is sacred, including in the unborn",
+    "church_teaching_respect_workers": "We must respect workers & the poor",
+    "3PhotosRequired": "3 photos required",
+    "showOffYourPersonality": "Show off your personality!",
+    "aVarietyOfPosesAndSettings": "A variety of poses and settings work best."
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",
@@ -168,13 +176,14 @@
     "emailExample": "email@example.com",
     "pleaseEnterValidEmail": "Please enter valid Email.",
     "emailAlreadyInUse": "This email is already registered to another user",
-    "whatisYourEmailAddress": "What's your email address?"
+    "whatisYourEmailAddress": "What's your email address?",
+    "marketingEmailControl": "I do not wish to receive marketing \ncommunications about Gather \nproducts and services."
   },
   "signupGender": {
-    "whatIsYourGender": "What’s your gender?",
+    "whatIsYourGender": "Which sex are you?",
     "man": "Man",
     "women": "Woman",
-    "cantBeChangedLater": "This can't be changed later"
+    "gatherUserAreMatchedBasedOnTheseTwoSexes": "Gather users are matched based on \nthese two sexes."
   },
   "signupGoToMass": {
     "howOftenYouGoToMass": "How often do you go to mass?",
@@ -186,19 +195,22 @@
     "iamNotCatholic": "I’m not Catholic",
     "MARRIAGE_SOONISH": "Marriage, ideally soonish",
     "MARRIAGE_NOT_IN_A_RUSH": "Marriage, but I’m not in a rush",
-    "LONG_TERM_RELATIONSHIP": "Long-term, committed relationship",
+    "LONG_TERM_RELATIONSHIP": "Long-term relationship",
     "CASUAL_DATES": "Casual dates for fun",
     "FIGURING_IT_OUT": "Figuring out my dating goals",
     "PREFER_NOT_TO_SAY": "Prefer not to say",
-    "everyNowAndThen": "Every now and then"
+    "everyNowAndThen": "Every now and then",
+    "DATING_TO_MARRY": "Dating to marry"
   },
   "signupWelcomeScreen": {
-    "title_1": "Welcome to Gather.",
-    "continue_1": "Continue",
-    "title_2": "Adding basic info leads to better matches.",
-    "continue_2": "Enter basic information",
+    "title_1": "You're one of a kind. \nMake your profile \nthat way, too.",
+    "continue_1": "Enter Basic Info",
+    "title_2": "The more you share, \nthe better your \nmatches will be.",
+    "continue_2": "Add more details",
     "profilesWithPersonalityLeadToBetterConvos": "Profiles with personality lead to better convos.",
-    "continue_3": "Create your profile"
+    "continue_3": "Create your profile",
+    "fillOutYourProfile": "Fill out your profile",
+    "show_off_the_person_behind_the_profile_with_pics": "Show off the person behind the profile with pics, videos, and Prompts."
   },
   "signupHowTallAreYou": {
     "howTallAreYou": "How tall are you?",
@@ -206,11 +218,11 @@
   },
   "signupSingleAnswer": {
     "whereDoYouWork": "Where do you work?",
-    "addWorkplace": "Add workplace",
+    "addWorkplace": " Add workplace",
     "whatsYourJobTitle": "What's your job title?",
     "addJobTitle": "Add job title",
     "whereDidYouGoToSchool": "Where did you go to school?",
-    "addSchool": "Add school",
+    "addSchool": "Add a school",
     "visibleOnProfile": "Visible on profile"
   },
   "signupOptionsList": {
@@ -244,13 +256,15 @@
     "figuringOutDatingGoals": "Figuring out my dating goals"
   },
   "signupLocation": {
-    "youWillNeedToEnableLocation": "You'll need to enable your location in order to use Gather",
+    "youWillNeedToEnableLocation": "You'll need to enable your \nlocation in order to use Gather",
     "myLocation": "%{MY_LOCATION} my location",
-    "currentLocation": "Current Location: %{location}"
+    "currentLocation": "Current Location: %{location}",
+    "whereDoYouLive": "Where do you live?"
   },
   "signupName": {
     "whatIsYourName": "What's your name?",
-    "whatShouldYourMatchesCallYou": "What should your matches call you?"
+    "whatShouldYourMatchesCallYou": "What should your matches call you?",
+    "firstNameRequired": "First name (required)"
   },
   "signupNotfications": {
     "neverMissAMesasge": "Never miss a message from someone great",
@@ -265,12 +279,12 @@
   "signupPhoneNumber": {
     "errorReported": "Error Reported",
     "thanksForReportingError": "Thanks for reporting this error.",
-    "whatIsYourCell": "What’s your cell phone number?",
-    "willSendYouTextVerification": "We'll send you a text with a verification code to make sure you're real. Message and data rates may apply.",
+    "whatIsYourCell": "What's your phone number?",
+    "willSendYouTextVerification": "Gather will send you a text with a verification code. \nMessage and data rates may apply.",
     "hmm": "Hmm..."
   },
   "signupPhotos": {
-    "useYourBestPhotos": "Use your best photos & show who you are!",
+    "useYourBestPhotos": "Pick your best photos to show who you are",
     "justBeYourself": "Just be yourself & show some personality! :)"
   },
   "signupProfileAnswers": {
@@ -301,7 +315,9 @@
     "intentional": "Intentional",
     "intentionalDescription": "Intentionality leads to better relationships. We believe in quality over quantity.",
     "fun": "Fun",
-    "funDescription": "We’re not in a rush and keep it light-hearted. Let’s take it slow and have fun."
+    "funDescription": "We’re not in a rush and keep it light-hearted. Let’s take it slow and have fun.",
+    "startSendingLikes": "Start sending likes",
+    "title3": "All done! Let’s see \nwhat God has in \nstore."
   },
   "accountModal": {
     "account": "Account",
@@ -366,9 +382,12 @@
     "writeYourOwnAnswer": "And write your own answer",
     "wouldYouLikeToAddProfilePrompt": "Would you like to add your profile prompt",
     "wouldYouLikeToUpdatePrompt": "Would you like to update your profile prompt",
-    "writeAnswer": "Write Answer",
+    "writeAnswer": "Write answer",
     "done": "Done",
-    "pressPenIcon": "Press the pen icon to add your prefered profile prompt"
+    "pressPenIcon": "Press the pen icon to add your prefered profile prompt",
+    "prompts": "Prompts",
+    "browse": "Browse",
+    "youHaveGotCovered": "You’ve got ‘%{category}’ covered. Why not try another category?"
   },
   "selectMode": {
     "switchModeLater": "You'll be able to switch modes later",
@@ -428,6 +447,7 @@
     "matchWith": "Match with",
     "writeAMessage": "Write a message",
     "liked_your_photo": "Liked your photo",
-    "sent_You_A_superlike": "Sent you a Superlike"
+    "sent_You_A_superlike": "Sent you a Superlike",
+    "liked_your_prompt": "%{name} liked your prompt"
   }
 }

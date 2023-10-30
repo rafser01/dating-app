@@ -13,22 +13,17 @@ import {
 } from '../../fetchers/locations.types'
 import SignUpTemplate from '../../templates/SignUpTemplate'
 import { SignUpLocationProps } from './SignUpLocation.props'
-import {
-  SignUpLocationContainer,
-  SignUpLocationError,
-  SignUpLocationMapButton,
-  SignUpLocationMapContainer,
-  SignUpLocationText,
-} from './SignUpLocation.styled'
 import { PermissionHandler } from '../../utils/permission-handler'
 import {
   ActivityIndicator,
   Linking,
   Platform,
   StyleProp,
+  StyleSheet,
+  TouchableOpacity,
   ViewStyle,
 } from 'react-native'
-import { palette } from '../../theme'
+import { palette, typography } from '../../theme'
 import { calculateMilesAwayToDC } from '../../utils/miles-to-dc'
 import { IS_IOS } from '../../constants/breakpoint'
 import { testAutomationIds } from '../../constants/testConfig'
@@ -37,7 +32,12 @@ import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
 import ProgressBar from '../../components/ProgressBar'
-import { onboardingProgress } from '../../service/helper'
+// import { onboardingProgress } from '../../service/helper'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { RestyleText } from '../../components/ReStyleText'
+import { Box } from '../../components/Box'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { MORE_INFO } from '../../components/ProgressBar/ProgressBar.type'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -46,9 +46,9 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [enabledLocation, setEnabledLocation] = useState<boolean>(false)
   const [isWithin25MilesDC, setIsWithin25MilesDC] = useState<boolean>(false)
-  const [progress, setProgress] = useState(
-    onboardingProgress('SIGN_UP_LOCATION_SCREEN', false)
-  )
+  // const [progress, setProgress] = useState(
+  //   onboardingProgress('SIGN_UP_LOCATION_SCREEN', false)
+  // )
   const dispatch = useDispatch<AppDispatch>()
   const from = route.params ? route.params.from : 'auth'
   const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>({
@@ -129,6 +129,11 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     const status = await PermissionHandler.requestLocationPermission()
     if (!status) {
       openAppSettings()
+      addAuthBreadCrumbs(
+        'SIGN_UP_LOCATION_SCREEN',
+        'click',
+        'Enable Location -> denied'
+      )
       return
     }
     setLoading(true)
@@ -136,6 +141,15 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       const location = await Location.getCurrentPositionAsync({
         accuracy: Location.Accuracy.Balanced,
       })
+      addAuthBreadCrumbs(
+        'SIGN_UP_LOCATION_SCREEN',
+        'click',
+        'Enable Location',
+        {
+          lat: location.coords.latitude.toString(),
+          lng: location.coords.longitude.toString(),
+        }
+      )
       await mutateGetLocationName({
         lat: location.coords.latitude.toString(),
         lng: location.coords.longitude.toString(),
@@ -150,6 +164,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       pending_signup_step: 'SIGN_UP_GENDER_SCREEN',
     })
     if (from === 'auth') {
+      addAuthBreadCrumbs('SIGN_UP_LOCATION_SCREEN', 'click', 'NEXT')
       navigation.navigate('SIGN_UP_GENDER_SCREEN')
     }
     if (from === 'settings') {
@@ -157,28 +172,36 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     }
   }
 
-  useEffect(() => {
-    setProgress(onboardingProgress('SIGN_UP_LOCATION_SCREEN', !location))
-  }, [location])
+  // useEffect(() => {
+  //   setProgress(onboardingProgress('SIGN_UP_LOCATION_SCREEN', !location))
+  // }, [location])
 
-  const progressStyle: StyleProp<ViewStyle> = IS_IOS ? { height: 50 } : {}
+  const progressStyle: StyleProp<ViewStyle> = IS_IOS ? { height: 20 } : {}
   return (
     <>
       <SignUpTemplate
-        title={from === 'auth' ? 'Enable location' : 'Location'}
+        title={
+          from === 'auth'
+            ? translate('signupLocation.whereDoYouLive')
+            : 'Location'
+        }
         disabled={!enabledLocation || !location}
         onNextPress={from == 'settings' ? null : nextStep}
         closeIcon={false}
         loading={loadingUser || loadingUpdateUserProfile}>
-        <SignUpLocationContainer>
+        <Box style={dynamicCSS('marginTop', 21)}>
           {(!enabledLocation || from === 'auth') && (
-            <SignUpLocationError>
+            <RestyleText
+              fontFamily={typography['poppins-medium']}
+              fontSize={16}
+              color="grey8">
               {translate('signupLocation.youWillNeedToEnableLocation')}
-            </SignUpLocationError>
+            </RestyleText>
           )}
 
-          <SignUpLocationMapContainer>
-            <SignUpLocationMapButton
+          <Box style={dynamicCSS('marginTop', '18%')}>
+            <TouchableOpacity
+              style={styles.button}
               onPress={handleUserLocation}
               testID={testAutomationIds.testLocationButton}
               disabled={loading}>
@@ -186,27 +209,48 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
                 <ActivityIndicator
                   style={progressStyle}
                   color={palette.background}
+                  size={'small'}
                 />
               ) : (
-                `${
-                  enabledLocation && location ? 'Update' : 'Enable'
-                } my location`
+                <RestyleText
+                  fontFamily={typography['poppins-medium']}
+                  color="white">
+                  {`${
+                    enabledLocation && location ? 'Update' : 'Enable'
+                  } my location`}
+                </RestyleText>
               )}
-            </SignUpLocationMapButton>
-          </SignUpLocationMapContainer>
-
-          {enabledLocation && location && (
-            <SignUpLocationText testID={testAutomationIds.testLocationName}>
-              {translate('signupLocation.currentLocation', {
-                location: location.location,
-              })}
-            </SignUpLocationText>
-          )}
-        </SignUpLocationContainer>
+            </TouchableOpacity>
+          </Box>
+          <Box marginTop={'large'} marginLeft={'five'}>
+            {enabledLocation && location && (
+              <RestyleText
+                fontFamily={typography['poppins-medium']}
+                fontSize={16}
+                color="grey8"
+                testID={testAutomationIds.testLocationName}>
+                {translate('signupLocation.currentLocation', {
+                  location: location.location,
+                })}
+              </RestyleText>
+            )}
+          </Box>
+        </Box>
       </SignUpTemplate>
-      <ProgressBar progress={progress} />
+      <ProgressBar step={MORE_INFO.LOCATION} type="MORE_DETAILS" />
     </>
   )
 }
 
 export default SignUpLocationScreen
+
+const styles = StyleSheet.create({
+  button: {
+    backgroundColor: palette.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 13,
+    borderRadius: 30,
+    width: '55%',
+  },
+})

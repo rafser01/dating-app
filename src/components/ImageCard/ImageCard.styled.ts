@@ -34,8 +34,8 @@ export const ImageCardPrompt = styled.View`
 
 export const ImageCardRemoveIcon = styled(TouchableOpacity)`
   position: absolute;
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
   top: -10px;
   right: -5px;
   border-radius: 100px;

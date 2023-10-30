@@ -102,7 +102,7 @@ const SettingsEditProfile = () => {
     userImagesData?.filter((imageData) => !imageData.deleted) || []
 
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
-    queryKey: ['UserQuotes', user?.id],
+    queryKey: [`UserQuotes${user?.id}`],
     queryFn: () => getUserQuotes(user?.id),
   })
 
@@ -366,6 +366,7 @@ const SettingsEditProfile = () => {
           <SettingTitleText>{translate('settings.myPhotos')}</SettingTitleText>
           {userImages && (
             <UploadImage
+              isPostEdit={true}
               showPrompt={false}
               showRequired={false}
               required={REQUIRED_PHOTOS_QUANTITY}

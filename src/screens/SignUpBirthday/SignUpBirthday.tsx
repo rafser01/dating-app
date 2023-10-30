@@ -37,10 +37,13 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
-import { onboardingProgress } from '../../service/helper'
+// import { onboardingProgress } from '../../service/helper'
 import { AgeComponent } from '../../components/Age/age'
 
 import { RestyleText } from '../../components/ReStyleText'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { BASIC_INFO_STEPS } from '../../components/ProgressBar/ProgressBar.type'
 
 const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false)
@@ -48,9 +51,9 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
     subtractYears(DEFAULT_AGE, new Date())
   )
   const [age, setAge] = useState(DEFAULT_AGE)
-  const [progress, setProgress] = useState(
-    onboardingProgress('SIGN_UP_BIRTHDAY_SCREEN', true)
-  )
+  // const [progress, setProgress] = useState(
+  //   onboardingProgress('SIGN_UP_BIRTHDAY_SCREEN', true)
+  // )
   const [valid, setValid] = useState<boolean>(true)
   const [confirmedInfo, setConfirmedInfo] = useState(false)
   const [confirmInfoModalOpen, setConfirmInfoModalOpen] = useState(false)
@@ -73,7 +76,6 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
           : 'unknown'
         ampli.identify(undefined, { dob: response.birth_date, yob })
         ampli.fillDateOfBirth({ dob: response.birth_date, yob })
-
         navigation.navigate(
           response.pending_signup_step || 'SIGN_UP_NOTIFICATION_SCREEN'
         )
@@ -81,18 +83,28 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
     }
   )
 
-  useEffect(() => {
-    setProgress(onboardingProgress('SIGN_UP_BIRTHDAY_SCREEN', !!birthdate))
-  }, [birthdate])
+  // useEffect(() => {
+  //   setProgress(onboardingProgress('SIGN_UP_BIRTHDAY_SCREEN', !!birthdate))
+  // }, [birthdate])
 
   const handleBirthdayChange = (event: { type: string }, date?: Date) => {
     if (event?.type == 'dismissed' && age < 18 && !date) {
+      addAuthBreadCrumbs(
+        'SIGN_UP_BIRTHDAY_SCREEN',
+        'click',
+        'Fill Date of Birth -> age less than 18'
+      )
       setShowDatePicker(false)
       setValid(false)
       return
     }
     if (event?.type == 'dismissed') {
       setShowDatePicker(false)
+      addAuthBreadCrumbs(
+        'SIGN_UP_BIRTHDAY_SCREEN',
+        'click',
+        'Fill Date of Birth -> dismissed'
+      )
       return
     }
     if (date) {
@@ -100,6 +112,12 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
       setBirthdate(date)
       setAge(getAge(date))
       setValid(true)
+      addAuthBreadCrumbs(
+        'SIGN_UP_BIRTHDAY_SCREEN',
+        'click',
+        'Fill Date of Birth',
+        { select: date }
+      )
     }
   }
 
@@ -124,6 +142,11 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
   const handleConfirm = () => {
     setConfirmInfoModalOpen(false)
     setConfirmedInfo(true)
+    addAuthBreadCrumbs(
+      'SIGN_UP_BIRTHDAY_SCREEN',
+      'click',
+      'Fill Date of Birth -> confirm'
+    )
   }
 
   useEffect(() => {
@@ -139,7 +162,9 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
         title={translate('signupBirthday.whatIsYourBirthday')}
         disabled={age < 18}
         loading={loadingUpdateUserProfile}
-        onNextPress={handleNext}>
+        onNextPress={handleNext}
+        titleStyle={dynamicCSS('marginLeft', -5)}
+        closeIcon={false}>
         <AgeComponent
           age={age}
           birthdate={birthdate}
@@ -208,7 +233,7 @@ const SignUpBirthdayScreen = ({ navigation }: SignUpBirthdayProps) => {
         </SignUpConfirmationBackground>
       </Modal>
 
-      <ProgressBar progress={progress} />
+      <ProgressBar step={BASIC_INFO_STEPS.DOB} type="BASIC_INFO" />
     </>
   )
 }

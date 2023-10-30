@@ -2,6 +2,7 @@ import { createTheme } from '@shopify/restyle'
 import { TextStyle, TouchableOpacityProps } from 'react-native'
 import { palette } from '../palette'
 import { spacing as CustomizeSpacing } from '../spacing'
+import { typography } from '../typography'
 type Props = {
   textVariants: {
     title: TextStyle
@@ -28,7 +29,7 @@ export const restyleTheme = createTheme<Props>({
   },
   textInputVariants: {
     defaults: {
-      padding: 'five',
+      // padding: 'five',
     },
   },
   buttonContainerVariants: {
@@ -44,7 +45,7 @@ export const restyleTheme = createTheme<Props>({
       lineHeight: 24,
     },
     defaults: {
-      fontFamily: 'alata',
+      fontFamily: typography.poppins,
       // We can define a default text variant here.
     },
     title: {

@@ -1,5 +1,4 @@
-import React, { useEffect } from 'react'
-import { useState } from 'react'
+import React from 'react'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 
 import { updateUserProfile, getMe } from '../../fetchers/users'
@@ -22,12 +21,13 @@ import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, setUser } from '../../store'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { FILL_OUT_PROFILE } from '../../components/ProgressBar/ProgressBar.type'
 
 const SignUpProfileAnswersScreen = ({
   navigation,
 }: SignUpProfileAnswersProps) => {
   const queryClient = useQueryClient()
-  const [progress, setProgress] = useState(6)
 
   const { data: user } = useQuery<TUser, Error>({
     queryKey: ['Me'],
@@ -35,7 +35,7 @@ const SignUpProfileAnswersScreen = ({
   })
 
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
-    ['UserQuotes'],
+    [`UserQuotes${user?.id}`],
     () => getUserQuotes(user?.id)
   )
   const userQuotes = userQuotesData || []
@@ -64,18 +64,13 @@ const SignUpProfileAnswersScreen = ({
   const { mutate: mutateUpsertUserQuote, isLoading: loadingUpsertUserQuote } =
     useMutation((body: TUpsertUserQuoteRequest) => upsertUserQuote(body), {
       onSuccess: async () => {
-        queryClient.invalidateQueries({ queryKey: ['UserQuotes'] })
+        queryClient.invalidateQueries({ queryKey: [`UserQuotes${user?.id}`] })
       },
     })
 
-  useEffect(() => {
-    if (userQuotes && progress < 7) {
-      setProgress(progress + 1)
-    }
-  }, [userQuotes])
-
   const handleNext = async () => {
     await mutateUpdateUserProfile({})
+    addAuthBreadCrumbs('SIGN_UP_PROFILE_ANSWERS_SCREEN', 'click', 'NEXT')
   }
 
   return (
@@ -90,12 +85,21 @@ const SignUpProfileAnswersScreen = ({
             answers={userQuotes}
             onUserQuotesChange={async (quote: TUpsertUserQuoteRequest) => {
               await mutateUpsertUserQuote(quote)
+              addAuthBreadCrumbs(
+                'SIGN_UP_PROFILE_ANSWERS_SCREEN',
+                'input',
+                'Fill Prompts',
+                { input: quote?.quote }
+              )
             }}
           />
         </SignUpProfileAnswersContainer>
       </SignUpTemplate>
 
-      <ProgressBar progress={progress} />
+      <ProgressBar
+        step={FILL_OUT_PROFILE.PROFILE_ANSWERS}
+        type="FILL_OUT_YOUR_PROFILE"
+      />
     </>
   )
 }

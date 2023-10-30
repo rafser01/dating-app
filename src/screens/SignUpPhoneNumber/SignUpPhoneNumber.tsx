@@ -12,15 +12,21 @@ import SignUpTemplate from '../../templates/SignUpTemplate'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { SignUpPhoneNumberProps } from './SignUpPhoneNumber.props'
 import {
-  SignUpPhoneNumberContainer,
   SignUpPhoneNumberCountryCode,
   styles,
 } from './SignUpPhoneNumber.styled'
-import PhoneIcon from '../../assets/icons/PhoneIcon.png'
 import ErrorModal from '../../components/ErroModal'
 import { testAutomationIds } from '../../constants/testConfig'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { Box } from '../../components/Box'
+import { RestyleText } from '../../components/ReStyleText'
+import { typography } from '../../theme'
+import ProgressBar from '../../components/ProgressBar'
+import { PRIMARY } from '../../components/ProgressBar/ProgressBar.type'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 
 const SignUpPhoneNumberScreen = ({
   navigation,
@@ -44,6 +50,12 @@ const SignUpPhoneNumberScreen = ({
         })
       },
       onError: (e) => {
+        addAuthBreadCrumbs(
+          'SIGN_UP_PHONE_NUMBER_SCREEN',
+          'error',
+          'api_response',
+          { error: e }
+        )
         if (phone && phone.length > 8) {
           ampli.errorInOtpSent({
             phone: phone,
@@ -74,10 +86,17 @@ const SignUpPhoneNumberScreen = ({
   }
 
   const handlePhoneChange = (text: string) => {
+    addAuthBreadCrumbs(
+      'SIGN_UP_PHONE_NUMBER_SCREEN',
+      'input',
+      'Fill Phone Number',
+      { input: text }
+    )
     setPhone(normalizePhone(text))
   }
 
   const handleNextPress = async () => {
+    addAuthBreadCrumbs('SIGN_UP_PHONE_NUMBER_SCREEN', 'click', 'NEXT')
     await mutateCreateOTP(
       phone.replace(SPECIAL_CHARACTERS_AND_SPACES_REG_EXP, '')
     )
@@ -91,14 +110,13 @@ const SignUpPhoneNumberScreen = ({
   return (
     <>
       <SignUpTemplate
-        icon={PhoneIcon}
         title={translate('signupPhoneNumber.whatIsYourCell')}
-        subtext={translate('signupPhoneNumber.willSendYouTextVerification')}
         disabled={phone.length < 12}
         loading={loadingCreateOTP}
-        onNextPress={handleNextPress}>
-        <SignUpPhoneNumberContainer>
-          <SignUpPhoneNumberCountryCode />
+        onNextPress={handleNextPress}
+        titleStyle={dynamicCSS('marginHorizontal', 0)}>
+        <Box marginTop={'xxxl'} flexDirection="row">
+          <SignUpPhoneNumberCountryCode style={styles.countryCode} />
           <Input
             ref={input}
             value={phone}
@@ -107,9 +125,20 @@ const SignUpPhoneNumberScreen = ({
             style={styles.inputStyle}
             keyboardType="numeric"
             maxLength={12}
+            size
           />
-        </SignUpPhoneNumberContainer>
+        </Box>
+        <Box>
+          <RestyleText
+            fontSize={IS_BIG_SCREEN ? 13 : 12}
+            color="grey8"
+            fontFamily={typography['poppins']}
+            marginTop={'large'}>
+            {translate('signupPhoneNumber.willSendYouTextVerification')}
+          </RestyleText>
+        </Box>
       </SignUpTemplate>
+      <ProgressBar type="INITIAL" hasCloseIcon={true} step={PRIMARY.PHONE} />
       {showError && (
         <ErrorModal
           visible={showError}

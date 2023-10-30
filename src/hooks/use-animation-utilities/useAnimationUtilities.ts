@@ -41,12 +41,11 @@ export const useAnimationUtilities = (component: SelectedComponent) => {
     scrollY: number
   ) => {
     const center = getData(component).center
-    // return getData(component).center +  (component.height / 2) + scrollY
-    return (
+    const marginTop =
       scrollY +
       center +
       (component.height * COMPONENT_HEIGHT_VISIBLE_PORTION) / 2
-    )
+    return marginTop
   }
   const calculate = (component: SelectedComponent) => {
     return {

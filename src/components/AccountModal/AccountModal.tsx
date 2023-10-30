@@ -97,7 +97,6 @@ const AccountModal = ({
     useState<boolean>(false)
   const [isSubscribed, setProduct] = useState<SubscriptionProduct | undefined>()
   const { user } = useSelector((state: RootState) => state.auth)
-  const [isAwarded, setAwarded] = useState<boolean>(false)
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
@@ -147,8 +146,8 @@ const AccountModal = ({
           captureException(new Error('Package data not found'), '', '')
         }
       })
-    } else if (user?.subscription?.from_award) {
-      setAwarded(true)
+    } else if (user?.subscription?.from_award && user?.subscription) {
+      setProduct(user.subscription)
     }
   }, [user?.subscription])
 
@@ -430,7 +429,6 @@ const AccountModal = ({
 
               {isSubscribed ? (
                 <TouchableOpacity
-                  disabled={Platform.OS != user?.subscription?.platform}
                   onPress={() => {
                     if (Platform.OS == 'ios') {
                       Linking.openURL(IOS_MANAGE_SUBSCRIPTION_LINK)
@@ -463,8 +461,7 @@ const AccountModal = ({
                   </View>
                   <Divider style={styles.marginTop} />
                 </TouchableOpacity>
-              ) : // TODO: replace null with Referral membership component
-              isAwarded ? null : (
+              ) : (
                 <RestorePurchase />
               )}
               <AccountModalSubHeader tall={true}>

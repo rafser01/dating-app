@@ -20,8 +20,8 @@ import { TUser } from '../../fetchers/users.types'
 import { SPECIAL_CHARACTERS_AND_SPACES_REG_EXP } from '../../constants/reg-exps'
 import Text from '../../components/Text'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import { palette, theme } from '../../theme'
-import ShieldIcon from '../../assets/icons/ShieldIcon.png'
+import { palette, theme, typography } from '../../theme'
+
 import messageHandler from '../../utils/message-handler'
 
 import { SignUpOTPProps } from './SignUpOTP.props'
@@ -48,6 +48,12 @@ import { CommonActions } from '@react-navigation/native'
 import { captureException } from '@sentry/react-native'
 import { SignUpWelcomeVersion } from '../SignUpWelcomeScreen'
 import { updateUserProfile } from '../../fetchers/users'
+import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { Box } from '../../components/Box'
+import { RestyleText } from '../../components/ReStyleText'
+import { dynamicCSS } from '../../utils/styleUtils'
+import ProgressBar from '../../components/ProgressBar'
+import { PRIMARY } from '../../components/ProgressBar/ProgressBar.type'
 
 const CELL_COUNT = 6
 
@@ -120,7 +126,11 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
           ampli.identify(phone, { otpVerification: true })
           AppEventsLogger.setUserID(phone)
           ampli.verifyPhoneNumber({ phone })
-
+          addAuthBreadCrumbs(
+            'SIGN_UP_OTP_SCREEN',
+            'api_response_success',
+            'Verify Phone Number'
+          )
           if (response.profile_completed) {
             // TODO: Ali - What is the difference between having state profile_completed=true & pending_signup_step:SIGN_UP_WELCOME_SCREEN ?
             const userData: TUser = response
@@ -271,9 +281,11 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
         switch (buttonIndex) {
           case 0:
             handleGetCode()
+            addAuthBreadCrumbs('SIGN_UP_OTP_SCREEN', 'click', 'SEND OTP AGAIN')
             break
           case 1:
             handleNavigateEditNumber()
+            addAuthBreadCrumbs('SIGN_UP_OTP_SCREEN', 'click', 'EDIT PHONE')
             break
           default:
             break
@@ -285,51 +297,80 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   return (
     <>
       <SignUpTemplate
-        icon={ShieldIcon}
         title={translate('signupOtp.enterVerificationCode')}
         disabled={code.length < 6}
         loading={loadingConfirmOTP || loadingCreateOTP}
         onNextPress={handleConfirmOTP}>
-        <Text color="paragraph">
-          Sent to {phone.replace(/\(|\)/g, '').replace('-', ' ')}
-          <Text color="primary" onPress={() => navigation.goBack()}>
+        <Box flexDirection="row" marginTop={'xl'}>
+          <Text size={15} font={'poppins'} color={palette.grey8}>
+            Sent to {phone.replace(/\(|\)/g, '').replace('-', ' ')}
+          </Text>
+          <Box
+            marginHorizontal={'tiny'}
+            justifyContent="center"
+            alignSelf="center"
+            width={4}
+            height={4}
+            borderRadius={2}
+            backgroundColor="grey8">
+            {/* <Text color={palette.grey8} size={24}>{} .</Text> */}
+          </Box>
+          <RestyleText
+            fontFamily={'Poppins-SemiBold'}
+            fontSize={14}
+            color="primary"
+            onPress={() => navigation.goBack()}>
             {' '}
             {translate('signupOtp.edit')}
-          </Text>
-        </Text>
-        <CodeField
-          ref={ref}
-          {...props}
-          value={code}
-          autoFocus={true}
-          onChangeText={setCode}
-          cellCount={CELL_COUNT}
-          rootStyle={styles.inputRoot}
-          keyboardType="number-pad"
-          textContentType="oneTimeCode"
-          onEndEditing={handleConfirmOTP}
-          testID={`${testAutomationIds.testInput}`}
-          renderCell={({ index, symbol, isFocused }) => (
-            <View
-              key={index}
-              style={[
-                styles.inputCell,
-                isFocused && styles.inputCellHighLighted,
-              ]}>
-              <Text
-                size={Platform.OS == 'ios' ? 26 : 24}
-                weight="400"
-                align="center"
-                onLayout={getCellOnLayoutHandler(index)}>
-                {symbol || (isFocused ? <Cursor /> : null)}
-              </Text>
-            </View>
-          )}
-        />
-        <TouchableOpacity onPress={handleShowActionSheetWithOptions}>
-          <Text color="primary">{translate('signupOtp.didntGetCode')}</Text>
-        </TouchableOpacity>
+          </RestyleText>
+        </Box>
+        <Box>
+          <CodeField
+            ref={ref}
+            {...props}
+            value={code}
+            autoFocus={true}
+            onChangeText={(code) => {
+              setCode(code)
+              addAuthBreadCrumbs('SIGN_UP_OTP_SCREEN', 'input', 'FILL OTP')
+            }}
+            cellCount={CELL_COUNT}
+            rootStyle={styles.inputRoot}
+            keyboardType="number-pad"
+            textContentType="oneTimeCode"
+            onEndEditing={handleConfirmOTP}
+            testID={`${testAutomationIds.testInput}`}
+            renderCell={({ index, symbol, isFocused }) => (
+              <View
+                key={index}
+                style={[
+                  styles.inputCell,
+                  isFocused && styles.inputCellHighLighted,
+                ]}>
+                <Text
+                  style={styles.inputCode}
+                  size={Platform.OS == 'ios' ? 26 : 24}
+                  weight="400"
+                  align="center"
+                  onLayout={getCellOnLayoutHandler(index)}>
+                  {symbol || (isFocused ? <Cursor /> : null)}
+                </Text>
+              </View>
+            )}
+          />
+          <TouchableOpacity
+            style={dynamicCSS('marginTop', 10)}
+            onPress={handleShowActionSheetWithOptions}>
+            <RestyleText
+              fontFamily={'Poppins-SemiBold'}
+              fontSize={14}
+              color="primary">
+              {translate('signupOtp.didntGetCode')}
+            </RestyleText>
+          </TouchableOpacity>
+        </Box>
       </SignUpTemplate>
+      <ProgressBar type="INITIAL" step={PRIMARY.OTP} hasCloseIcon={true} />
     </>
   )
 }
@@ -349,6 +390,7 @@ const styles = StyleSheet.create({
   inputCellHighLighted: {
     borderBottomColor: palette.primary,
   },
+  inputCode: { fontFamily: typography['poppins-semibold'], height: 40 },
 })
 
 export default SignUpOTPScreen
