@@ -48,9 +48,13 @@ export const getDatingIntention = (
 
 export const getChurchTeachingLabel = (
   user: TUser
-): 'None' | 'Some' | 'Most' | 'All' => {
+):
+  | 'No Church teachings'
+  | 'Some Church teachings'
+  | 'Most Church teachings'
+  | 'All Church teachings' => {
   if (user?.church_teaching_none) {
-    return 'None'
+    return 'No Church teachings'
   }
 
   const keys: string[] = Object.keys(user).filter(
@@ -61,10 +65,10 @@ export const getChurchTeachingLabel = (
   )
 
   if (keys.length == 6) {
-    return 'All'
+    return 'All Church teachings'
   } else if (keys.length > 3 && keys.length < 6) {
-    return 'Most'
+    return 'Most Church teachings'
   } else {
-    return 'Some'
+    return 'Some Church teachings'
   }
 }
