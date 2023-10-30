@@ -45,7 +45,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   //   onboardingProgress('SIGN_UP_EMAIL_SCREEN', false)
   // )
   const dispatch = useDispatch<AppDispatch>()
-  const [isRadioSelected, setRadioSelect] = useState<boolean>(false)
+  const [isRadioSelected, setRadioSelect] = useState<boolean>(true)
   const mailformat =
     /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
 
@@ -169,7 +169,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
       <AnimatedTouchableComponent
         onPress={() => setRadioSelect(!isRadioSelected)}
         style={marketingEmailControlStyle}>
-        {isRadioSelected ? (
+        {!isRadioSelected ? (
           <Box>
             <Image style={styles.selectedRadio} source={RoundTick} />
           </Box>
