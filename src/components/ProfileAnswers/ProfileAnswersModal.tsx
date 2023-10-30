@@ -143,6 +143,7 @@ const ProfileAnswersModal = ({
                 </ProfileAnswersModalButtonEdit>
               </ProfileAnswersModalBodyGroupInput>
               <ProfileAnswersModalBodyTextArea
+                placeholder={updatedAnswer?.prompt?.preview || ''}
                 testID={testAutomationIds.testProfileAnswerModalTextArea}
                 style={styles.bodyTextArea}
                 autoFocus
