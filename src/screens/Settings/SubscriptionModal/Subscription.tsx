@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react'
 import Modal from 'react-native-modal'
 import { IconButton } from 'react-native-paper'
-import { Alert, Platform, TouchableOpacity, View } from 'react-native'
+import { Alert, Platform, TouchableOpacity, View, Image as RNImage, ImageBackground, Image } from 'react-native'
 import _ from 'lodash'
 import { useMutation } from 'react-query'
 import * as Sentry from '@sentry/react-native'
@@ -15,7 +15,7 @@ import {
   SubscriptionModalProps,
 } from './Subscription.props'
 import {
-  CarouselCloseView,
+  CloseView,
   CarouselContainer,
   CarouselHeader,
   CarouselImage,
@@ -52,6 +52,10 @@ import { translate } from '../../../i18n'
 import { ampli } from '../../../ampli'
 import { withIAPContext } from 'react-native-iap'
 import { useSubscriptionV2 } from '../../../hooks/use-subscription/useSubscription_v2'
+import { RestyleText } from '../../../components/ReStyleText'
+import { Box } from '../../../components/Box'
+import FeatureList from './components/FeatureList'
+import { dynamicCSS } from '../../../utils/styleUtils'
 
 let currentSlideIndex = 0
 let timer: undefined | ReturnType<typeof setInterval> | number
@@ -184,6 +188,31 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   }
 
   let i = 0
+
+  // should fetch api from backend
+  const featureList = [
+    {
+      id: 1,
+      imgSource: require('../../../assets/icons/unlimited.png'),
+      title: translate('upgradePremium.sendUnlimited'),
+    },
+    {
+      id: 2,
+      imgSource: require('../../../assets/icons/profile.png'),
+      title: translate('upgradePremium.seeEveryone'),
+    },
+    {
+      id: 3,
+      imgSource: require('../../../assets/icons/recommend.png'),
+      title: translate('upgradePremium.getRecommended'),
+    },
+    {
+      id: 4,
+      imgSource: require('../../../assets/icons/ads.png'),
+      title: translate('upgradePremium.enjoyGather'),
+    },
+  ]
+
   return (
     <Modal
       style={styles.modal}
@@ -198,9 +227,8 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
             setTermsOfServiceVisible(false)
           }}
         />
-        <ScrollView>
-          {/** Section  carousel **/}
-          <CarouselContainer>
+        {/** Section  carousel **/}
+        {/* <CarouselContainer>
             <CarouselHeader>
               <CarouselCloseView>
                 <IconButton
@@ -258,96 +286,120 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 }}
               />
             </HorizontalSliderGroup>
-          </CarouselContainer>
-          {/** packages */}
-          <PackagesContainer>
-            <PointerContainer>
-              {isSubscriptionListLoading && (
-                <ActivityIndicator size={'large'} color="#842BD7" />
-              )}
-              {[0, 1].map((item, index) => {
-                return (
-                  <TouchableOpacity
-                    style={
-                      carouselIndex == index
-                        ? styles.selectedPointerStyle
-                        : styles.pointerStyle
-                    }
-                    onPress={() => {
-                      clearCarouselTimer()
-                      _goToNextPage(index)
-                    }}
-                    key={index}
-                  />
-                )
-              })}
-            </PointerContainer>
-            <PackageItemContainer>
-              {_.chunk(packages, 2).map((rowArray, index) => {
-                {
-                  /** package row */
+          </CarouselContainer> */}
+        {/* * header * */}
+        <Image
+          resizeMode="cover"
+          style={{ height: '30%', width: '100%' }}
+          source={require('../../../assets/images/gatherPlusHeader.png')}
+        />
+        <Image style ={{alignSelf: 'center',position: 'absolute', height: 70, width: '60%', top: 50 }} source={require('../../../assets/images/gatherPlus.png')}/>
+        <Box alignItems='center' style={{position: 'absolute', marginTop: 120, marginLeft: 15}}>
+          <RestyleText fontWeight='700' fontFamily='Source Serif 4' color='white' textAlign='center' fontSize={25} >{translate('upgradePremium.sendAndGatherHeader')}</RestyleText>
+        </Box>
+        <CloseView>
+          <IconButton
+            onPress={() => {
+              if (isLoading) return
+              close()
+            }}
+            color="white"
+            icon={'close'}
+            size={30}
+          />
+        </CloseView>
+        {/** packages */}
+        <PackagesContainer>
+          <Box marginVertical={'small'} style={dynamicCSS('height', '33%')}>
+            {featureList.map((feature) => (
+              <FeatureList
+                key={feature.id}
+                imgSource={feature.imgSource}
+                title={feature.title}
+              />
+            ))}
+          </Box>
+          <PackageItemContainer>
+            {_.chunk(packages, 4).map((rowArray, index) => {
+              {
+                /** package row */
+              }
+              return (
+                <ScrollView
+                  showsHorizontalScrollIndicator={false}
+                  horizontal={true}
+                  key={index}
+                  style={styles.subscriptionRow}>
+                  {rowArray.map((item) => {
+                    i++
+                    return (
+                      <Package
+                        key={i}
+                        item={item}
+                        index={i - 1}
+                        selected={selectedProductIndex}
+                        setSelected={setSelectedProductIndex}
+                      />
+                    )
+                  })}
+                </ScrollView>
+              )
+            })}
+          </PackageItemContainer>
+          <PressableContinue
+            onPress={() => {
+              if (packages) {
+                if (timer && timer == -1) {
+                  timer = 0
                 }
-                return (
-                  <View key={index} style={styles.subscriptionRow}>
-                    {rowArray.map((item) => {
-                      i++
-                      return (
-                        <Package
-                          key={i}
-                          item={item}
-                          index={i - 1}
-                          selected={selectedProductIndex}
-                          setSelected={setSelectedProductIndex}
-                        />
-                      )
-                    })}
-                  </View>
-                )
-              })}
-            </PackageItemContainer>
-            <TermsGroup>
-              <PressableText>
-                <TermsText>{translate('settings.recurringBilling')}</TermsText>
-                <TermsText>
-                  {`By tapping the Continue, your payment will be charged to your ${
-                    Platform.OS == 'android' ? 'Google Play' : 'App Store'
-                  } account, and your subscription will automatically renew for the same package length at the same price until you cancel in settings in the ${
-                    Platform.OS == 'android' ? 'Google Play store' : 'App Store'
-                  }. By tapping continue, you agree to our`}
-                  <TermsText
-                    onPress={() => setTermsOfServiceVisible(true)}
-                    // eslint-disable-next-line react-native/no-inline-styles
-                    style={{ textDecorationLine: 'underline' }}>
-                    {' '}
-                    {translate('settings.terms')}
-                  </TermsText>
-                </TermsText>
-              </PressableText>
-            </TermsGroup>
-            <PressableContinue
-              onPress={() => {
-                if (packages) {
-                  if (timer && timer == -1) {
-                    timer = 0
-                  }
-                  requestPurchase(packages[selectedProductIndex].product_id)
-                } else {
-                  Alert.alert(translate('settings.noPackagesAvailable'))
-                }
-              }}
-              disabled={
-                isLoading ? true : selectedProductIndex == -1 ? true : false
-              }>
-              {isLoading ? (
-                <Loader color="white" size={24} />
-              ) : (
-                <Text color="white" font="nats" weight="600" size={22}>
-                  {translate('common.continue')}
-                </Text>
-              )}
-            </PressableContinue>
-          </PackagesContainer>
-        </ScrollView>
+                requestPurchase(packages[selectedProductIndex].product_id)
+              } else {
+                Alert.alert(translate('settings.noPackagesAvailable'))
+              }
+            }}
+            disabled={
+              isLoading ? true : selectedProductIndex == -1 ? true : false
+            }>
+            {isLoading ? (
+              <Loader color="white" size={24} />
+            ) : (
+              <RestyleText
+                fontFamily="poppins-medium"
+                textAlign="center"
+                color="white"
+                fontSize={15}>
+                {translate('upgradePremium.subscribe')}
+              </RestyleText>
+            )}
+          </PressableContinue>
+
+          <TermsGroup>
+            <PressableText>
+              <RestyleText
+                fontFamily="poppins-medium"
+                letterSpacing={0.5}
+                textAlign="center"
+                fontSize={8}
+                color="black3">
+                {translate('upgradePremium.byTappingSubscribe', {
+                  store: Platform.OS == 'android' ? 'Google Play' : 'App Store',
+                })}
+                <RestyleText
+                  fontFamily="poppins-medium"
+                  letterSpacing={0.5}
+                  textAlign="center"
+                  fontSize={8}
+                  color="black3"
+                  onPress={() => setTermsOfServiceVisible(true)}
+                  // eslint-disable-next-line react-native/no-inline-styles
+                  style={{ textDecorationLine: 'underline' }}>
+                  {' '}
+                  {translate('settings.terms')}
+                </RestyleText>
+              </RestyleText>
+            </PressableText>
+          </TermsGroup>
+        </PackagesContainer>
       </View>
     </Modal>
   )

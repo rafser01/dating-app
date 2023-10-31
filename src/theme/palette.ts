@@ -43,6 +43,7 @@ export const palette = {
   gradientGray2: '#F2F2F2',
   gradientGray3: '#DADADA',
   black2: '#252525',
+  black3: '#1d1d1d',
   purpleLight: '#91A6FF',
   darkYellow: '#FFBE00',
   lightYellow: '#FFE59A',

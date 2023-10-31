@@ -58,11 +58,15 @@ export const ModalheaderText = styled(Text)`
   color: #ffffff;
 `
 export const PackagesContainer = styled.View`
+  height: 66%;
   background-color: #f7f7f7;
   padding-horizontal: ${scale(20)}px;
 `
 
-export const CarouselCloseView = styled.View`
+export const CloseView = styled.View`
+position: absolute;
+right: 10;
+margin-top: 50px;
   width: ${scale(50)}px;
 `
 export const CarouselImage = styled.Image`
@@ -76,8 +80,8 @@ export const PackageIconContainer = styled.View`
 `
 
 export const PackagePressable = styled.TouchableOpacity`
-    width: ${scale(SCREEN_WIDTH * 0.42)}px
-    margin: ${scale(10)}px;
+    width: ${scale(SCREEN_WIDTH * 0.27)}px
+    margin: ${scale(5)}px;
     height: ${scale(SCREEN_HEIGHT * 0.165)}px;
     border-radius: ${scale(10)}px;
     background-color: white;
@@ -102,18 +106,19 @@ export const MostPopularView = styled.View`
   position: absolute;
 `
 export const PackageItemContainer = styled.View`
+  margin-vertical: ${scale(20)}px;
   justify-content: center;
   align-items: center;
 `
 export const PressableText = styled.Pressable`
-  padding-left: ${scale(20)}px;
-  padding-right: ${scale(20)}px;
+  padding-left: ${scale(10)}px;
+  padding-right: ${scale(10)}px;
   margin-bottom: ${scale(10)}px;
 `
 export const TermsText = styled(Text).attrs({
-  size: 13,
+  textAlign: 'center',
+  size: 10,
   color: '#6F6F6F',
-  weight: '600',
 })``
 export const PressableContinue = styled.TouchableOpacity`
   background-color: ${(props) => (props.disabled ? '#A88FF9' : Color.PURPLE)};
@@ -123,15 +128,14 @@ export const PressableContinue = styled.TouchableOpacity`
   align-items: center;
   justify-content: center;
   align-self: center;
-  margin-vertical: ${scale(20)}px;
+  margin-vertical: ${scale(10)}px;
 `
 export const TermsGroup = styled.View`
-  margin-top: ${scale(10)}px;
+  
 `
 export const styles = StyleSheet.create({
   modalContainer: {
-    alignContent: 'flex-end',
-    marginTop: 'auto',
+    flex: 1,
   },
   modal: { marginHorizontal: 0, marginBottom: 0 },
   priceText: {},
@@ -159,4 +163,5 @@ export const styles = StyleSheet.create({
     marginTop: 10,
   },
   discountText: { textTransform: 'uppercase', color: palette.white },
+  imgStyle: {height: 40, width: 40, resizeMode: 'contain', marginRight:15}
 })

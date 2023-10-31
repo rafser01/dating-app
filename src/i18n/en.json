@@ -158,7 +158,8 @@
     "church_teaching_respect_workers": "We must respect workers & the poor",
     "3PhotosRequired": "3 photos required",
     "showOffYourPersonality": "Show off your personality!",
-    "aVarietyOfPosesAndSettings": "A variety of poses and settings work best."
+    "aVarietyOfPosesAndSettings": "A variety of poses and settings work best.",
+    
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",
@@ -449,5 +450,14 @@
     "liked_your_photo": "Liked your photo",
     "sent_You_A_superlike": "Sent you a Superlike",
     "liked_your_prompt": "%{name} liked your prompt"
+  },
+  "upgradePremium":{
+    "byTappingSubscribe": "By tapping Subscribe, you will be charged, your subscription will auto-renew for the same price and packege length untill you cancel via %{store} settings, and you agree to our",
+    "subscribe":"Subscribe",
+    "sendUnlimited": "Send unlimited likes",
+    "seeEveryone": "See everyone who likes you",
+    "getRecommended": "Get recommended sooner",
+    "enjoyGather": "Enjoy Gather without ads",
+    "sendAndGatherHeader": "Send and see all the likes you want"
   }
 }

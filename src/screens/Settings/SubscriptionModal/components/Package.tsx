@@ -8,6 +8,9 @@ import {
   styles,
 } from '../Subscription.styled'
 import { View } from 'react-native'
+import { Box } from '../../../../components/Box'
+import { RestyleText } from '../../../../components/ReStyleText'
+import { dynamicCSS } from '../../../../utils/styleUtils'
 
 const PROMOTIONAL_TEXT = ['', ' SAVE -33%', ' SAVE -50%', 'NO SUBSCRIPTION']
 export const Package: React.FC<PackageProps> = ({
@@ -51,33 +54,70 @@ export const Package: React.FC<PackageProps> = ({
       onPress={() => {
         setSelected(index)
       }}>
+      <Box
+        position="absolute"
+        top={0}
+        borderTopLeftRadius={5}
+        borderTopRightRadius={5}
+        backgroundColor={selected == index ? 'primary' : 'white3'}
+        paddingHorizontal={'ten'}
+        height={30}
+        alignItems="center"
+        justifyContent="center"
+        style={dynamicCSS('width',"100%")}
+        >
+        <RestyleText
+          fontFamily="poppins-medium"
+          textAlign="center"
+          color={selected == index ? 'white3' : 'black3'}>
+          {' '}
+          Save 67 %
+        </RestyleText>
+      </Box>
       {/* <PackageIconContainer>
         <PackageIcon source={imageSource} resizeMode="contain" />
       </PackageIconContainer> */}
-      <Text color="gray" weight="600" size={14} align="center">
+      <RestyleText
+        fontFamily="poppins-medium"
+        fontSize={13}
+        textAlign="center"
+        color="black3"
+        marginTop={'large'}
+        >
         {`${monthText}`}
-      </Text>
-      <Text
+      </RestyleText>
+      <RestyleText
+        fontFamily="poppins-semibold"
+        color="dark"
         style={styles.priceText}
-        color="gray"
-        weight="600"
-        size={14}
-        align="center">
-        {price}
-      </Text>
-      {PROMOTIONAL_TEXT[index] ? (
+        fontSize={14}
+        textAlign="center"
+        paddingVertical={'five'}
+        >
+        {/* {price} */} $4.99/wk
+      </RestyleText>
+
+      <RestyleText
+        style={styles.priceText}
+        fontFamily='poppins'
+        color="black3"
+        fontSize={12}
+        textAlign="center">
+        {/* {price} */} $59.99 total
+      </RestyleText>
+      {/* {PROMOTIONAL_TEXT[index] ? (
         <View style={styles.discountContainer}>
           <Text style={styles.discountText}>{PROMOTIONAL_TEXT[index]} </Text>
         </View>
-      ) : null}
+      ) : null} */}
 
-      {index == 0 ? (
+      {/* {index == 0 ? (
         <MostPopularView>
           <Text color="black" weight="600" size={12} align="center">
             {translate('settings.mostPopular')}
           </Text>
         </MostPopularView>
-      ) : null}
+      ) : null} */}
     </PackagePressable>
   )
 }
