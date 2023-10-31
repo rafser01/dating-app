@@ -31,6 +31,7 @@ import {
   PRIMARY,
 } from './ProgressBar.type'
 import { dynamicCSS } from '../../utils/styleUtils'
+import { IS_IOS } from '../../constants/breakpoint'
 
 type Props = {
   text?: string
@@ -150,7 +151,10 @@ const ProgressBar: React.FC<Props> = ({ text, type, step, hasCloseIcon }) => {
       <Box
         alignSelf="flex-end"
         justifyContent="center"
-        style={dynamicCSS('paddingHorizontal', 25)}
+        style={[
+          dynamicCSS('paddingHorizontal', 25),
+          dynamicCSS('marginTop', IS_IOS ? 0 : 50),
+        ]}
         height={closeIconHeight}>
         {hasCloseIcon && (
           <IconButton

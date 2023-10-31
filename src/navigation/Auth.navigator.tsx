@@ -205,10 +205,6 @@ export function AuthNavigator() {
         name="SIGN_UP_HEIGHT_SCREEN"
         component={SignUpHeightScreen}
       />
-      {/* <Stack.Screen
-        name="SIGN_UP_GO_TO_MASS_SCREEN"
-        component={SignUpGoToMassScreen}
-      /> */}
       <Stack.Screen
         name="SIGN_UP_PROFILE_WITH_PERSONALITY_INFO_SCREEN"
         component={SignUpWelcomeScreen}

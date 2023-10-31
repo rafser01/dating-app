@@ -153,11 +153,13 @@ const styles = StyleSheet.create({
         ? theme.colors.black
         : theme.colors.white,
     fontSize: 14,
+    fontFamily: typography['poppins-medium'],
   }),
   disableTextColor: (isEnabled: boolean | null) => ({
     color:
       isEnabled === null || isEnabled ? theme.colors.black : theme.colors.white,
     fontSize: 14,
+    fontFamily: typography['poppins-medium'],
   }),
   selectedButton: {
     backgroundColor: Color.PURPLE,
