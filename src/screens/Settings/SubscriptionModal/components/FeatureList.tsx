@@ -20,7 +20,9 @@ const FeatureList: React.FC<featureProps> = ({
       <RestyleText
         fontFamily="poppins-semibold"
         fontSize={16}
-        textAlign="center">
+        textAlign="center"
+        color='dark'
+        >
         {title}
       </RestyleText>
     </Box>
@@ -30,5 +32,5 @@ const FeatureList: React.FC<featureProps> = ({
 export default FeatureList
 
 const styles = StyleSheet.create({
-    imgStyle: {height: 40, width: 40, resizeMode: 'contain', marginRight:15}
+    imgStyle: {height: 45, width: 45, resizeMode: 'contain', marginRight:15}
 })

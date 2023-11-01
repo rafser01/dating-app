@@ -16,27 +16,18 @@ import {
 } from './Subscription.props'
 import {
   CloseView,
-  CarouselContainer,
-  CarouselHeader,
-  CarouselImage,
-  CarouselItem,
-  CarouselItemDescription,
-  CarouselItemGroup,
-  HorizontalSliderGroup,
-  ModalheaderText,
+
+
   PackageItemContainer,
   PackagesContainer,
-  PointerContainer,
   PressableContinue,
   PressableText,
   styles,
   TermsGroup,
-  TermsText,
 } from './Subscription.styled'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
-import { Text } from '../../../components'
+import { SCREEN_HEIGHT } from '../../../constants/layout'
 import { Package } from './components/Package'
-import { ActivityIndicator } from '../../../components/AccountModal/AccountModal.styled'
+
 import Loader from '../../../components/Loader'
 import WebViewModal from '../../../components/WebViewModal'
 import { useDispatch } from 'react-redux'
@@ -44,7 +35,7 @@ import { AppDispatch, RootState } from '../../../store'
 import { getUserThunk } from '../../../store/user'
 import { useSelector } from 'react-redux'
 import { updateReceipt } from './Subscription.api'
-import { FlatList, ScrollView } from 'react-native-gesture-handler'
+
 import { Url } from '../../../constants'
 
 import { SENTRY_LOG } from '../../../constants/sentryLog'
@@ -56,6 +47,8 @@ import { RestyleText } from '../../../components/ReStyleText'
 import { Box } from '../../../components/Box'
 import FeatureList from './components/FeatureList'
 import { dynamicCSS } from '../../../utils/styleUtils'
+import { IS_BIG_SCREEN, IS_IOS } from '../../../constants/breakpoint'
+import { ScrollView } from 'react-native-gesture-handler'
 
 let currentSlideIndex = 0
 let timer: undefined | ReturnType<typeof setInterval> | number
@@ -67,7 +60,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   close,
 }) => {
   const [carouselIndex, setCarouselIndex] = useState<number>(0)
-  const [selectedProductIndex, setSelectedProductIndex] = useState<number>(0)
+  const [selectedProductIndex, setSelectedProductIndex] = useState<number>(2)
   const [isLoading, setLoading] = useState<boolean>(false)
   const [isPullUser, setPullUser] = useState<boolean>(false)
   const [termsOfServiceVisible, setTermsOfServiceVisible] =
@@ -227,10 +220,18 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
             setTermsOfServiceVisible(false)
           }}
         />
-        {/** Section  carousel **/}
-        {/* <CarouselContainer>
-            <CarouselHeader>
-              <CarouselCloseView>
+        {/* * -=-=-= header bg image =-=-=- * */}
+        <ImageBackground
+          resizeMode="cover"
+          style={styles.headerBg}
+          source={require('../../../assets/images/gatherPlusHeader.png')}>
+          <Box height={SCREEN_HEIGHT * 0.33} style={dynamicCSS('backgroundColor' ,'rgba(68, 68, 68, 0.50)')}>
+            <Box alignItems="center">
+              <Image
+                style={styles.gatherPlusImg}
+                source={require('../../../assets/images/gatherPlus.png')}
+              />
+              <CloseView>
                 <IconButton
                   onPress={() => {
                     if (isLoading) return
@@ -238,79 +239,27 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                   }}
                   color="white"
                   icon={'close'}
-                  size={30}
+                  size={25}
                 />
-              </CarouselCloseView>
-              <ModalheaderText>
-                {translate('settings.upgradeToPremium')}
-              </ModalheaderText>
-              <CarouselCloseView></CarouselCloseView>
-            </CarouselHeader>
+              </CloseView>
+            </Box>
+            <RestyleText
+              fontWeight={IS_IOS ? '700' : '100'}
+              fontFamily="Source Serif 4"
+              color="white"
+              textAlign="center"
+              fontSize={28}
+              letterSpacing={-0.5}
+              style={styles.gatherPlusHeaderContainer}
+              >
+              {translate('upgradePremium.sendAndGatherHeader')}
+            </RestyleText>
+          </Box>
+        </ImageBackground>
 
-            <HorizontalSliderGroup>
-              <FlatList
-                onScroll={(e) => {
-                  setContentOffset(e?.nativeEvent?.contentOffset)
-                }}
-                ref={list}
-                width={SCREEN_WIDTH}
-                height={SCREEN_HEIGHT * 0.22}
-                data={SUBSCRIPTION_CAROUSEL_DATA}
-                horizontal={true}
-                scrollEnabled={true}
-                scrollEventThrottle={16}
-                onTouchStart={() => {
-                  clearCarouselTimer()
-                }}
-                onTouchEnd={() => {
-                  if (contentOffset) {
-                    const index = Math.round(
-                      contentOffset?.x / list.current?.props?.width
-                    )
-                    _goToNextPage(index)
-                  }
-                }}
-                renderItem={({ item, index }) => {
-                  return (
-                    <CarouselItem key={index}>
-                      <CarouselItemGroup>
-                        <CarouselImage source={item.icon} />
-                      </CarouselItemGroup>
-                      <CarouselItemGroup>
-                        <CarouselItemDescription>
-                          {item.description}
-                        </CarouselItemDescription>
-                      </CarouselItemGroup>
-                    </CarouselItem>
-                  )
-                }}
-              />
-            </HorizontalSliderGroup>
-          </CarouselContainer> */}
-        {/* * header * */}
-        <Image
-          resizeMode="cover"
-          style={{ height: '30%', width: '100%' }}
-          source={require('../../../assets/images/gatherPlusHeader.png')}
-        />
-        <Image style ={{alignSelf: 'center',position: 'absolute', height: 70, width: '60%', top: 50 }} source={require('../../../assets/images/gatherPlus.png')}/>
-        <Box alignItems='center' style={{position: 'absolute', marginTop: 120, marginLeft: 15}}>
-          <RestyleText fontWeight='700' fontFamily='Source Serif 4' color='white' textAlign='center' fontSize={25} >{translate('upgradePremium.sendAndGatherHeader')}</RestyleText>
-        </Box>
-        <CloseView>
-          <IconButton
-            onPress={() => {
-              if (isLoading) return
-              close()
-            }}
-            color="white"
-            icon={'close'}
-            size={30}
-          />
-        </CloseView>
         {/** packages */}
         <PackagesContainer>
-          <Box marginVertical={'small'} style={dynamicCSS('height', '33%')}>
+          <Box marginVertical={'medium'} style={dynamicCSS('height', '33%')}>
             {featureList.map((feature) => (
               <FeatureList
                 key={feature.id}
@@ -379,7 +328,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 fontFamily="poppins-medium"
                 letterSpacing={0.5}
                 textAlign="center"
-                fontSize={8}
+                fontSize={IS_BIG_SCREEN ? 9 : 8}
                 color="black3">
                 {translate('upgradePremium.byTappingSubscribe', {
                   store: Platform.OS == 'android' ? 'Google Play' : 'App Store',
@@ -388,7 +337,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                   fontFamily="poppins-medium"
                   letterSpacing={0.5}
                   textAlign="center"
-                  fontSize={8}
+                  fontSize={IS_BIG_SCREEN ? 9 : 8}
                   color="black3"
                   onPress={() => setTermsOfServiceVisible(true)}
                   // eslint-disable-next-line react-native/no-inline-styles

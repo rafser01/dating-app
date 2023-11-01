@@ -6,57 +6,8 @@ import { palette, theme } from '../../../theme'
 import { Color } from '../../../theme/color'
 import { scale } from '../../../utils/media'
 
-export const CarouselContainer = styled.View`
-  background-color: ${Color.PURPLE};
-  padding: ${scale(10)}px;
-  border-top-left-radius: ${scale(25)}px;
-  border-top-right-radius: ${scale(25)}px;
-  height: 30%;
-`
 
-export const CarouselItem = styled.View`
-  width: ${SCREEN_WIDTH}px;
-  justify-content: center;
-  align-items: center;
-  height: ${Platform.OS == 'android' ? `80%` : `90%`};
-`
-export const CarouselItemGroup = styled.View`
-  padding-left: ${scale(30)}px;
-  padding-right: ${scale(30)}px;
-  padding-top: ${Platform.OS == 'android' ? '0px' : `${scale(10)}px`};
-  padding-bottom: ${Platform.OS == 'android' ? '0px' : `${scale(10)}px`};
-`
-export const CarouselItemDescription = styled(Text)`
-  font-weight: 500;
-  font-size: ${scale(20)}px;
-  color: white;
-`
-export const PointerContainer = styled.View`
-  justify-content: space-between;
-  align-self: center;
-  width: ${scale(60)}px;
-  background-color: white;
-  flex-direction: row;
-  margin-top: ${scale(-15)}px;
-  padding-horizontal: ${scale(10)}px;
-  border-radius: ${scale(20)}px;
-  border-color: #d7d7d7;
-  height: ${scale(30)}px;
-  border-width: 1px;
-`
-export const HorizontalSliderGroup = styled.View`
-  justify-content: center;
-  align-items: center;
-`
-export const CarouselHeader = styled.View`
-  flex-direction: row;
-  justify-content: space-between;
-`
-export const ModalheaderText = styled(Text)`
-  padding: 15px 0;
-  font-size: 20px;
-  color: #ffffff;
-`
+
 export const PackagesContainer = styled.View`
   height: 66%;
   background-color: #f7f7f7;
@@ -69,10 +20,7 @@ right: 10;
 margin-top: 50px;
   width: ${scale(50)}px;
 `
-export const CarouselImage = styled.Image`
-  width: ${scale(60)}px;
-  height: ${scale(60)}px;
-`
+
 export const PackageIconContainer = styled.View`
   align-self: center;
   padding: ${Platform.OS == 'android' ? `0` : `5%`};
@@ -80,7 +28,7 @@ export const PackageIconContainer = styled.View`
 `
 
 export const PackagePressable = styled.TouchableOpacity`
-    width: ${scale(SCREEN_WIDTH * 0.27)}px
+    width: ${scale(SCREEN_WIDTH * 0.28)}px
     margin: ${scale(5)}px;
     height: ${scale(SCREEN_HEIGHT * 0.165)}px;
     border-radius: ${scale(10)}px;
@@ -115,11 +63,7 @@ export const PressableText = styled.Pressable`
   padding-right: ${scale(10)}px;
   margin-bottom: ${scale(10)}px;
 `
-export const TermsText = styled(Text).attrs({
-  textAlign: 'center',
-  size: 10,
-  color: '#6F6F6F',
-})``
+
 export const PressableContinue = styled.TouchableOpacity`
   background-color: ${(props) => (props.disabled ? '#A88FF9' : Color.PURPLE)};
   border-radius: ${scale(25)}px;
@@ -139,7 +83,7 @@ export const styles = StyleSheet.create({
   },
   modal: { marginHorizontal: 0, marginBottom: 0 },
   priceText: {},
-  subscriptionRow: { flexDirection: 'row' },
+  subscriptionRow: { flexDirection: 'row', marginTop: SCREEN_HEIGHT * 0.035 },
   selectedPointerStyle: {
     width: 14,
     height: 14,
@@ -154,7 +98,11 @@ export const styles = StyleSheet.create({
     backgroundColor: theme.colors.grey2,
     alignSelf: 'center',
   },
-  pressAbleContainer: { justifyContent: 'center', alignSelf: 'center' },
+  pressAbleContainer: {
+    justifyContent: 'center',
+    alignSelf: 'center',
+    paddingTop: 10,
+  },
   discountContainer: {
     paddingHorizontal: 5,
     backgroundColor: palette.primary,
@@ -163,5 +111,23 @@ export const styles = StyleSheet.create({
     marginTop: 10,
   },
   discountText: { textTransform: 'uppercase', color: palette.white },
-  imgStyle: {height: 40, width: 40, resizeMode: 'contain', marginRight:15}
+  imgStyle: {
+    height: SCREEN_WIDTH * 0.1,
+    width: SCREEN_WIDTH * 0.1,
+    resizeMode: 'contain',
+    marginRight: 15,
+  },
+  headerBg: { height: SCREEN_HEIGHT * 0.33, width: SCREEN_WIDTH },
+  gatherPlusImg: {
+    alignSelf: 'center',
+    position: 'absolute',
+    height: SCREEN_HEIGHT * 0.07,
+    width: '40%',
+    top: SCREEN_WIDTH * 0.125,
+  },
+  gatherPlusHeaderContainer: {
+    flexDirection: 'row',
+    marginTop: SCREEN_HEIGHT * 0.19,
+    paddingHorizontal: SCREEN_WIDTH * 0.075,
+  },
 })
