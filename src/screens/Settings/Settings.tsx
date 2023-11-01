@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react'
-import { Modal, View, Platform, TouchableOpacity } from 'react-native'
+import { Modal, View, Platform, TouchableOpacity,Image as RNImage, ImageBackground } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 
 import {
@@ -10,7 +10,6 @@ import {
   SettingsUserNameContainer,
   VersionText,
   SubscribeContainer,
-  SubscribeText,
   styles,
   AVATAR_WIDTH,
 } from './Settings.styled'
@@ -43,8 +42,11 @@ import { setOpenEmailSettings } from '../../store/navigation'
 import { EmptySectionContainer } from '../../components/EmptySection/EmptySection.styled'
 import { RestyleText } from '../../components/ReStyleText'
 import { Box } from '../../components/Box'
-import { dynamicSpace } from '../../utils/styleUtils'
+import { dynamicCSS, dynamicSpace } from '../../utils/styleUtils'
 import { useIAP, withIAPContext } from 'react-native-iap'
+import { ReStyleButtonContainer } from '../../components/ButtonContainer/ButtonContainer'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { connected } = useIAP()
@@ -91,7 +93,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   return (
     <ScrollView showsVerticalScrollIndicator={false}>
       <SettingsContainer>
-        <SettingsContainerUserItem onPress={() => setShowProfileModal(true)}>
+        {/* <SettingsContainerUserItem onPress={() => setShowProfileModal(true)}>
           <View style={styles.userContainer}>
             {avatarImage && (
               <Image
@@ -110,9 +112,9 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               {user?.first_name}
             </Text>
           </SettingsUserNameContainer>
-        </SettingsContainerUserItem>
+        </SettingsContainerUserItem> */}
 
-        {connected &&
+        {/* {connected &&
         (!user?.subscription || user?.subscription?.from_award) ? (
           <SubscribeContainer
             onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
@@ -122,14 +124,14 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           </SubscribeContainer>
         ) : (
           <EmptySectionContainer />
-        )}
-        <SettingsContainerItem onPress={() => setShowProfileModal(true)}>
+        )} */}
+
+        {/* <SettingsContainerItem onPress={() => setShowProfileModal(true)}>
           <Text size={22} style={styles.locationLabel}>
             {translate('settings.editProfile')}
           </Text>
           <SettingsContainerItemIcon source={EditIcon} />
         </SettingsContainerItem>
-
         <SettingsContainerItem onPress={() => setShowPreferencesModal(true)}>
           <Text size={22} style={{ fontFamily: `${typography.nats}` }}>
             {translate('settings.preferences')}
@@ -150,13 +152,169 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             source={HandIcon}
             style={styles.iconStyle}
           />
-        </SettingsContainerItem>
-        <SettingsContainerItem>
+        </SettingsContainerItem> */}
+        {/* <SettingsContainerItem>
           <VersionText>
             {`Version: ${version} ${Config.TARGET_NAME}`}
           </VersionText>
         </SettingsContainerItem>
+         */}
 
+        {/* =-=-=-= user info =-=-= */}
+        <Box
+          justifyContent="space-between"
+          flexDirection="row"
+          alignItems="center">
+          <Box flexDirection="row" alignItems="center">
+            {avatarImage && (
+              <Image
+                url={getAvatarUrl(avatarImage, AVATAR_WIDTH)}
+                style={styles.imageStyle}
+                loaderStyle={styles.imageLoaderStyle}
+              />
+            )}
+            <Box paddingLeft={'ten'} marginVertical={'medium'}>
+              <RestyleText
+                marginBottom={'ten'}
+                fontFamily="poppins-semibold"
+                fontSize={25}
+                color="black">
+                {user?.first_name}
+              </RestyleText>
+              <RestyleText
+                fontFamily="poppins-medium"
+                fontSize={13}
+                color="black">
+                Gather member
+              </RestyleText>
+            </Box>
+          </Box>
+
+          <Box flexDirection="row" alignItems="center">
+            <ReStyleButtonContainer
+              padding={'small'}
+              onPress={() => setShowProfileModal(true)}>
+              <SettingsContainerItemIcon source={EditIcon} />
+            </ReStyleButtonContainer>
+            <ReStyleButtonContainer
+              padding={'small'}
+              onPress={() => setShowPreferencesModal(true)}>
+              <SettingsContainerItemIcon source={PreferenceIcon} />
+            </ReStyleButtonContainer>
+            <ReStyleButtonContainer
+              padding={'small'}
+              onPress={() => setShowAccountModal(true)}>
+              <SettingsContainerItemIcon source={SettingIcon} />
+            </ReStyleButtonContainer>
+          </Box>
+        </Box>
+        {/* =-=-=-= hero bg =-=-=-= */}
+        <ImageBackground
+          source={require('../../assets/images/settingsHeader.png')}
+          style={styles.headerBgImgStyle}>
+          <RNImage
+            style={[
+              dynamicCSS('height', SCREEN_HEIGHT * 0.04),
+              dynamicCSS('width', SCREEN_WIDTH * 0.35),
+            ]}
+            source={require('../../assets/images/gatherPlusBW.png')}
+          />
+          <RestyleText
+            fontFamily="poppins-semibold"
+            fontSize={14}
+            textAlign="center"
+            color="white"
+            style={dynamicCSS('width', '70%')}>
+            {translate("settings.getSeenSooner")}
+          </RestyleText>
+          {connected &&
+          (!user?.subscription || user?.subscription?.from_award) ? (
+            <SubscribeContainer
+              onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
+              <RestyleText
+                fontFamily="poppins-medium"
+                color="black"
+                fontSize={13}>
+                {translate('settings.Upgrade')}
+              </RestyleText>
+            </SubscribeContainer>
+          ) : (
+            <EmptySectionContainer />
+          )}
+        </ImageBackground>
+        {/* =-=-=-= what works start =-=-=-= */}
+        <Box
+          flexDirection="row"
+          justifyContent="space-between"
+          alignItems="center">
+          <ReStyleButtonContainer>
+            <Box
+              p={'ten'}
+              borderRadius={10}
+              justifyContent="center"
+              height={SCREEN_HEIGHT * 0.07}
+              width={SCREEN_WIDTH * 0.44}
+              borderColor="grey6"
+              borderWidth={1}
+              mt={'small'}
+              mr={'tiny'}>
+              <Box flexDirection="row" alignItems="center">
+                <Box
+                  alignItems="center"
+                  justifyContent="center"
+                  height={40}
+                  width={40}
+                  borderRadius={25}
+                  bg="grey12">
+                  <RNImage
+                    source={require('../../assets/icons/lampInSettings.png')}
+                    style={[dynamicCSS('height', 30), dynamicCSS('width', 30)]}
+                  />
+                </Box>
+                <RestyleText
+                  fontFamily="poppins-semibold"
+                  fontSize={IS_BIG_SCREEN ? 16 : 15}
+                  marginLeft={'large'}>
+                  {translate("settings.whatWorks")}
+                </RestyleText>
+              </Box>
+            </Box>
+          </ReStyleButtonContainer>
+
+          <ReStyleButtonContainer onPress={() => setShowHelpModal(true)}>
+            <Box
+              p={'ten'}
+              borderRadius={10}
+              justifyContent="center"
+              height={SCREEN_HEIGHT * 0.07}
+              width={SCREEN_WIDTH * 0.44}
+              borderColor="grey6"
+              borderWidth={1}
+              mt={'small'}
+              ml={'tiny'}>
+              <Box flexDirection="row" alignItems="center">
+                <Box
+                  alignItems="center"
+                  justifyContent="center"
+                  height={40}
+                  width={40}
+                  borderRadius={25}
+                  bg="grey12">
+                  <RNImage
+                    source={require('../../assets/icons/question.png')}
+                    style={[dynamicCSS('height', 30), dynamicCSS('width', 30)]}
+                  />
+                </Box>
+                <RestyleText
+                  fontFamily="poppins-semibold"
+                  fontSize={IS_BIG_SCREEN ? 16 : 15}
+                  marginLeft={'large'}>
+                  {translate('settings.HelpCenter')}
+                </RestyleText>
+              </Box>
+            </Box>
+          </ReStyleButtonContainer>
+        </Box>
         <Modal
           animationType="slide"
           transparent={false}

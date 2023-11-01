@@ -4,10 +4,12 @@ import { Color } from '../../theme/color'
 import { scale } from '../../utils/media'
 
 import { StyleSheet } from 'react-native'
-import { theme, typography } from '../../theme'
+import { palette, theme, typography } from '../../theme'
+import { SCREEN_HEIGHT } from '../../constants'
 
 export const SettingsContainer = styled.View`
-  padding: 30px 30px;
+  margin-top: ${scale(60)};
+  padding: 30px 20px;
   flex-direction: column;
   flex: 1;
   margin-bottom: ${scale(20)}px;
@@ -78,13 +80,12 @@ export const VersionText = styled(Text)`
 `
 
 export const SubscribeContainer = styled.TouchableOpacity`
-  width: ${scale(250)}px;
+  width: ${scale(120)}px;
   height: ${scale(50)}px;
   justify-content: center;
   align-items: center;
-  background-color: ${({ theme }) => theme.colors.primary};
+  background-color: ${({ theme }) => palette.white};
   border-radius: ${scale(30)}px;
-  margin-left: ${scale(50)}px;
 `
 export const EmptySubscribeContainer = styled.TouchableOpacity`
   width: ${scale(250)}px;
@@ -95,24 +96,15 @@ export const EmptySubscribeContainer = styled.TouchableOpacity`
   border-radius: ${scale(30)}px;
   margin-left: ${scale(50)}px;
 `
-export const SubscribeText = styled(Text)`
-  font-size: 16px;
-  color: ${({ theme }) => theme.colors.white};
-`
 
-export const AVATAR_WIDTH = 170
+export const AVATAR_WIDTH = 60
 const AVATAR_BORDER_WIDTH = AVATAR_WIDTH + 10
 
 export const styles = StyleSheet.create({
   imageStyle: {
-    borderWidth: 5,
-    borderColor: theme.colors.white,
     width: AVATAR_WIDTH,
     height: AVATAR_WIDTH,
-    alignSelf: 'center',
     borderRadius: AVATAR_WIDTH / 2,
-    zIndex: 2,
-    position: 'absolute',
   },
   imageLoaderStyle: {
     marginLeft: 80,
@@ -169,4 +161,14 @@ export const styles = StyleSheet.create({
   },
   doneAction: { justifyContent: 'flex-end', flexDirection: 'row', flex: 0.33 },
   modalFirstName: { justifyContent: 'center', flex: 0.33 },
+  headerBgImgStyle: {
+    alignItems: 'center',
+    paddingVertical: scale(30),
+    marginVertical: scale(10),
+    justifyContent: 'space-between',
+    height: SCREEN_HEIGHT * 0.25,
+    width: '100%',
+    borderRadius: 15,
+    overflow: 'hidden',
+  }
 })
