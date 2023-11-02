@@ -18,9 +18,9 @@ export const profileAnswerStyle = StyleSheet.create({
     fontWeight: '400',
   },
   validPromptTitle: {
-    fontFamily: typography['poppins-medium'],
+    fontFamily: typography['poppins-semibold'],
     fontWeight: '400',
-    fontSize: 14,
+
     color: palette.dark,
 
     letterSpacing: 0.5,
@@ -28,9 +28,10 @@ export const profileAnswerStyle = StyleSheet.create({
   promptAnswer: {
     fontFamily: typography['poppins'],
 
-    fontSize: 15,
+    fontSize: 14,
     color: palette.grey8,
     paddingTop: 5,
+    letterSpacing: 0.8,
   },
   crossIconContainer: {
     width: 25,

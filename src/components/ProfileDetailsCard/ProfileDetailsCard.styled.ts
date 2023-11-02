@@ -4,11 +4,12 @@ import FastImage from 'react-native-fast-image'
 import { StyleSheet } from 'react-native'
 import { theme, typography } from '../../theme'
 import { spacing } from '../../theme/spacing'
+import { IS_IOS } from '../../constants/breakpoint'
 
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
 const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
 const ITEM_WIDTH = SCREEN_WIDTH * 0.8
-const INFO_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.6
+const INFO_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.55
 
 export const ProfileDetailsCardContainer = styled.View`
   border-radius: 8px;
@@ -75,7 +76,12 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.15,
   },
   elevationStyle: { elevation: 8 },
-  profileDetailsIcon: { width: 25, height: 25, marginRight: 5 },
+  profileDetailsIcon: {
+    width: 25,
+    height: 25,
+    marginHorizontal: 5,
+    marginBottom: 2,
+  },
   profileLocationIcon: {
     marginRight: 5,
     width: 25,
@@ -91,16 +97,15 @@ export const styles = StyleSheet.create({
   workJobText: {
     fontFamily: typography['poppins'],
     fontSize: INFO_FONT_SIZE,
-    marginLeft: 10,
-    marginRight: 5,
+    marginLeft: 5,
+    // marginRight: 5,
   },
   schoolIconStyle: { width: 30, height: 30 },
   massIconStyle: { width: 25, height: 25, marginLeft: 2, marginRight: 10 },
   churchText: {
     fontFamily: typography['poppins'],
     fontSize: INFO_FONT_SIZE,
-    marginLeft: 6,
-    marginRight: 5,
+    marginLeft: 5,
   },
   dividerHorizontal: { marginVertical: 15 },
   profileDetailsContentContainer: { flex: 1, justifyContent: 'flex-start' },
@@ -108,5 +113,11 @@ export const styles = StyleSheet.create({
     fontFamily: typography.poppins,
     fontSize: INFO_FONT_SIZE,
     marginLeft: 5,
+  },
+  gen_info_text: {
+    fontFamily: typography['poppins-medium'],
+    fontSize: INFO_FONT_SIZE,
+    marginLeft: 5,
+    paddingTop: IS_IOS ? 0 : 3,
   },
 })

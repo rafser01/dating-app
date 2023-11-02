@@ -57,7 +57,7 @@ const ProfileAnswer = ({
             !!answer.prompt && answer.prompt.text !== '' && answer.quote !== ''
           }>
           <RestyleText
-            fontSize={15}
+            fontSize={14}
             style={
               !!answer.prompt && answer.prompt.text !== ''
                 ? profileAnswerStyle.validPromptTitle
