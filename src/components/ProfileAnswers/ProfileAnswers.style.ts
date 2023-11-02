@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { palette, typography } from '../../theme'
+import { SCREEN_WIDTH } from '../../constants'
 
 export const profileAnswerStyle = StyleSheet.create({
   promptTitle: {
@@ -48,4 +49,25 @@ export const profileAnswerStyle = StyleSheet.create({
     shadowOpacity: 0.75,
     shadowRadius: 1,
   },
+  closeIconStyle: { marginRight: -5 },
+  container: {},
+  categoryGroup: { width: SCREEN_WIDTH, paddingHorizontal: 20 },
+  markedQuestionStyle: {
+    flexDirection: 'row',
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    borderColor: palette.grey6,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 26,
+  },
+  tickIcon: {
+    margin: 0,
+    left: -5,
+    marginRight: -5,
+    marginTop: -5,
+    marginBottom: -5,
+  },
+  questionGroup: { flexDirection: 'row', justifyContent: 'space-between' },
 })

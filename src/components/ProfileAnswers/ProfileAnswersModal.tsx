@@ -84,7 +84,7 @@ const ProfileAnswersModal = ({
                 fontFamily="poppins-semibold"
                 textAlign="center"
                 fontSize={20}
-                fontWeight={IS_IOS ? '700' : '100'}>
+                fontWeight={'700'}>
                 {translate('profileAnswers.writeAnswer')}
               </RestyleText>
               <ProfileAnswersModalHeaderButton
@@ -115,12 +115,6 @@ const ProfileAnswersModal = ({
               </ProfileAnswersModalHeaderButton>
             </ProfileAnswersModalHeader>
             <Divider />
-
-            {!IS_IOS && (
-              <Text style={styles.promptTextStyle}>
-                {translate('profileAnswers.pressPenIcon')}
-              </Text>
-            )}
 
             <ProfileAnswersModalBody>
               <ProfileAnswersModalBodyGroupInput>

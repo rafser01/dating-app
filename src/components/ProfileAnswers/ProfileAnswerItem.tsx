@@ -73,7 +73,8 @@ const ProfileAnswer = ({
               answer &&
                 answer.quote === '' &&
                 dynamicCSS('fontStyle', 'italic'),
-            ]}>
+            ]}
+            numberOfLines={2}>
             {answer && answer.quote !== ''
               ? answer.quote
               : translate('profileAnswers.writeYourOwnAnswer')}

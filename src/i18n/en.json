@@ -194,7 +194,6 @@
     "iamNotPracticing": "I’m not practicing",
     "iamNotCatholic": "I’m not Catholic",
     "MARRIAGE_SOONISH": "Marriage, ideally soonish",
-    "MARRIAGE_NOT_IN_A_RUSH": "Marriage, but I’m not in a rush",
     "LONG_TERM_RELATIONSHIP": "Long-term relationship",
     "CASUAL_DATES": "Casual dates for fun",
     "FIGURING_IT_OUT": "Figuring out my dating goals",
@@ -384,7 +383,6 @@
     "wouldYouLikeToUpdatePrompt": "Would you like to update your profile prompt",
     "writeAnswer": "Write answer",
     "done": "Done",
-    "pressPenIcon": "Press the pen icon to add your prefered profile prompt",
     "prompts": "Prompts",
     "browse": "Browse",
     "youHaveGotCovered": "You’ve got ‘%{category}’ covered. Why not try another category?"
