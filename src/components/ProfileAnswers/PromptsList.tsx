@@ -22,7 +22,7 @@ type Props = {
 export const PromptsList: React.FC<Props> = ({ onSuccess }) => {
   const { user } = useSelector((state: RootState) => state.auth)
   const { selectedCategoryButton, isViewAllEnabled } = useSelector(
-    (state: RootState) => state.commonStore
+    (state: RootState) => state.signupStore
   )
   const { data: userQuotesData } = useQuery<TUserQuote[], Error>(
     [`UserQuotes${user?.id}`],

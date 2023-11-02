@@ -20,14 +20,14 @@ type Props = {
 
 export const PromptsAlertMessage: React.FC<Props> = ({ answers }) => {
   const { selectedCategoryButton, isViewAllEnabled } = useSelector(
-    (state: RootState) => state.commonStore
+    (state: RootState) => state.signupStore
   )
 
   const categoryViewOpacity = useSharedValue(1)
   const alertMessageStyle = useAnimatedStyle(() => ({
     marginHorizontal: 40,
     marginTop: interpolate(categoryViewOpacity.value, [1, 0], [17, 0]),
-    paddingVertical: interpolate(categoryViewOpacity.value, [1, 0], [15, 0]),
+    justifyContent: 'center',
     paddingHorizontal: 20,
     borderRadius: 10,
     marginBottom: interpolate(categoryViewOpacity.value, [1, 0], [30, 0]),

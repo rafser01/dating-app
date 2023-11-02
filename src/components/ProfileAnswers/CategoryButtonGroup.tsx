@@ -11,7 +11,6 @@ import { TUserQuote } from '../../fetchers/user_quotes.types'
 
 import { AppDispatch } from '../../store'
 import { useDispatch } from 'react-redux'
-import { updatePromptCategories } from '../../store/common'
 
 import Animated, {
   interpolate,
@@ -26,6 +25,7 @@ import { useQuery } from 'react-query'
 import { TPrompt } from '../../fetchers/prompts.types'
 import { getPrompts } from '../../fetchers/prompts'
 import { PromptsAlertMessage } from './PromptsAlertMessage'
+import { updatePromptCategories } from '../../store/signup/Signup.slice'
 type Props = {
   isViewAll: boolean
 

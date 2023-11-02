@@ -17,9 +17,6 @@ const initialState = {
   log: {},
   isSubscriptionVisibleFromEmail: false as boolean,
   feature_dc_chicago_campaign: false as boolean,
-  selectedCategoryButton: null as string | null,
-  promptCategories: [] as string[],
-  isViewAllEnabled: false as boolean,
 }
 export const getSubsCriptionProductThunk = createAsyncThunk(
   'common/getSubscriptionPackages',
@@ -60,15 +57,6 @@ const CommonSlice = createSlice({
     ) => {
       state.feature_dc_chicago_campaign = payload.feature_dc_chicago_campaign
     },
-    updateCategoryButton: (state, { payload }: PayloadAction<string>) => {
-      state.selectedCategoryButton = payload
-    },
-    updatePromptCategories: (state, { payload }: PayloadAction<string[]>) => {
-      state.promptCategories = payload
-    },
-    updateIsViewOrBrowse: (state, { payload }: PayloadAction<boolean>) => {
-      state.isViewAllEnabled = payload
-    },
   },
   extraReducers: (builder) => {
     builder.addCase(getSubsCriptionProductThunk.pending, (state) => {
@@ -95,8 +83,5 @@ export const {
   addLog,
   setSubscriptionVisibility,
   updateFeatureFlags,
-  updateCategoryButton,
-  updatePromptCategories,
-  updateIsViewOrBrowse,
 } = CommonSlice.actions
 export default CommonSlice.reducer

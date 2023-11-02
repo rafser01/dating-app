@@ -10,7 +10,10 @@ import { IS_IOS } from '../../constants/breakpoint'
 import { IconButton } from 'react-native-paper'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
-import { updateCategoryButton, updateIsViewOrBrowse } from '../../store/common'
+import {
+  updateCategoryButton,
+  updateIsViewOrBrowse,
+} from '../../store/signup/Signup.slice'
 import { useSelector } from 'react-redux'
 type Props = {
   onClose: () => void
@@ -21,7 +24,7 @@ export const PromptsHeader: React.FC<Props> = ({
   showHideCategory,
 }) => {
   const { promptCategories, isViewAllEnabled, selectedCategoryButton } =
-    useSelector((state: RootState) => state.commonStore)
+    useSelector((state: RootState) => state.signupStore)
   const dispatch = useDispatch<AppDispatch>()
 
   const handleViewAllOrBrowse = () => {

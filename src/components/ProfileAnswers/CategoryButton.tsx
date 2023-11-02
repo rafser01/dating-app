@@ -3,7 +3,7 @@ import { ScrollView, TouchableOpacity } from 'react-native'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
-import { updateCategoryButton } from '../../store/common'
+
 import { dynamicCSS } from '../../utils/styleUtils'
 import { Box } from '../Box'
 import { profileAnswerStyle } from './ProfileAnswers.style'
@@ -11,6 +11,7 @@ import { TUserQuote } from '../../fetchers/user_quotes.types'
 import { IconButton } from 'react-native-paper'
 import { palette } from '../../theme'
 import { RestyleText } from '../ReStyleText'
+import { updateCategoryButton } from '../../store/signup/Signup.slice'
 
 type Props = {
   category: string
@@ -22,7 +23,7 @@ type Props = {
 export const CategoryButton: React.FC<Props> = ({ category, answers }) => {
   const touchViewRef = useRef()
   const { selectedCategoryButton } = useSelector(
-    (state: RootState) => state.commonStore
+    (state: RootState) => state.signupStore
   )
   const dispatch = useDispatch<AppDispatch>()
   const handleCategoryPress = (category: string) => {
