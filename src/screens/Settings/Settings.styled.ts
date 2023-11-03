@@ -14,35 +14,7 @@ export const SettingsContainer = styled.View`
   flex: 1;
   margin-bottom: ${scale(20)}px;
 `
-export const SettingsContainerItem = styled.TouchableOpacity`
-  flex-direction: row;
-  justify-content: space-between;
-  border-bottom-width: 0.5px;
-  border-color: ${({ theme }) => theme.colors.divider};
-  padding: 10px 0px;
-  align-items: center;
-`
-export const SettingsContainerUserItem = styled.TouchableOpacity`
-  flex-direction: column;
-  justify-content: space-between;
-  border-bottom-width: 0.5px;
-  margin-bottom: 20px;
-  border-color: ${({ theme }) => theme.colors.divider};
-  padding: 10px 0px;
-  align-items: center;
-`
-export const SettingsUserNameContainer = styled.TouchableOpacity`
-  width: 100px;
-  height: 100px;
-  border-radius: 50px;
-  background-color: white;
-  position: relative;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items: center;
-  margin-top: -40px;
-  margin-bottom: -40px;
-`
+
 export const SettingsContainerItemIcon = styled.Image`
   width: 20px;
   height: 20px;

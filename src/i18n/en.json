@@ -35,7 +35,8 @@
     "hiddenOnProfile": "Hidden on profile",
     "alwaysVisibleOnProfile": "Always visible on profile",
     "exclamatory_sign": "!",
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "gatherMember": "Gather Member"
   },
   "landing": {
     "signupAgree": "By tapping ‘Sign in’ / Create account’, you agree to our ",
@@ -162,7 +163,9 @@
     "getSeenSooner": "Get seen sooner and go on 3x as many dates",
     "Upgrade": "Upgrade",
     "whatWorks": "What works",
-    "HelpCenter": "Help center"
+    "HelpCenter": "Help center",
+    "boost": "Boost",
+    "Superlikes": "Superlikes"
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",
@@ -461,6 +464,7 @@
     "seeEveryone": "See everyone who likes you",
     "getRecommended": "Get recommended sooner",
     "enjoyGather": "Enjoy Gather without ads",
-    "sendAndGatherHeader": "Send and see all the likes you want"
+    "sendAndGatherHeader": "Send and see all the likes you want",
+    "2xAsLikely":"2x as likely to lead to a date"
   }
 }
