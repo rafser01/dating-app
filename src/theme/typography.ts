@@ -21,6 +21,8 @@ export const typography: Record<Fonts, string> = {
   poppins: Platform.OS == 'ios' ? 'Poppins' : 'Poppins-Regular',
   'poppins-medium': 'Poppins-Medium',
   'poppins-semibold': 'Poppins-SemiBold',
+  'poppins-bold': 'Poppins-Bold',
   'SourceSerif4_36pt-Bold': 'SourceSerif4_36pt-Bold',
   'SourceSerif4_18pt-Bold': 'SourceSerif4_18pt-Bold',
+  'SourceSerif4_18pt-SemiBold': 'SourceSerif4_18pt-SemiBold',
 }

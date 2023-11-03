@@ -85,6 +85,7 @@ export const uploadImage = async (
         .then((r) => resolve(r))
         .catch((e) => reject(e))
     })
+    // TODO: stop uploading into s3
     const s3Upload = new Promise((resolve, reject) => {
       s3PresignedUpload({
         contentType,

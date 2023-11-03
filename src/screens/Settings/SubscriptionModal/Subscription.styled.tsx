@@ -1,12 +1,9 @@
 import { Platform, StyleSheet } from 'react-native'
 import styled from 'styled-components/native'
-import { Text } from '../../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import { palette, theme } from '../../../theme'
 import { Color } from '../../../theme/color'
 import { scale } from '../../../utils/media'
-
-
 
 export const PackagesContainer = styled.View`
   height: 66%;
@@ -15,9 +12,9 @@ export const PackagesContainer = styled.View`
 `
 
 export const CloseView = styled.View`
-position: absolute;
-right: 10;
-margin-top: 50px;
+  position: absolute;
+  right: 10;
+  margin-top: 50px;
   width: ${scale(50)}px;
 `
 
@@ -30,7 +27,6 @@ export const PackageIconContainer = styled.View`
 export const PackagePressable = styled.TouchableOpacity`
     width: ${scale(SCREEN_WIDTH * 0.28)}px
     margin: ${scale(5)}px;
-    height: ${scale(SCREEN_HEIGHT * 0.165)}px;
     border-radius: ${scale(10)}px;
     background-color: white;
     justify-content: center;
@@ -74,14 +70,12 @@ export const PressableContinue = styled.TouchableOpacity`
   align-self: center;
   margin-vertical: ${scale(10)}px;
 `
-export const TermsGroup = styled.View`
-  
-`
+export const TermsGroup = styled.View``
 export const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
   },
-  modal: { marginHorizontal: 0, marginBottom: 0 },
+  modal: { marginHorizontal: 0, marginBottom: 0, marginTop: -10 },
   priceText: {},
   subscriptionRow: { flexDirection: 'row', marginTop: SCREEN_HEIGHT * 0.035 },
   selectedPointerStyle: {
@@ -102,6 +96,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignSelf: 'center',
     paddingTop: 10,
+    height: SCREEN_HEIGHT * 0.16,
   },
   discountContainer: {
     paddingHorizontal: 5,
