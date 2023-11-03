@@ -3,4 +3,5 @@ export type TPrompt = {
   created_at: Date
   id: string
   text: string
+  preview: string
 }

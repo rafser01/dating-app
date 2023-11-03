@@ -38,6 +38,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import { BASIC_INFO_STEPS } from '../../components/ProgressBar/ProgressBar.type'
+import { IS_IOS } from '../../constants/breakpoint'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
@@ -45,7 +46,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   //   onboardingProgress('SIGN_UP_EMAIL_SCREEN', false)
   // )
   const dispatch = useDispatch<AppDispatch>()
-  const [isRadioSelected, setRadioSelect] = useState<boolean>(false)
+  const [isRadioSelected, setRadioSelect] = useState<boolean>(true)
   const mailformat =
     /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
 
@@ -120,7 +121,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   }, [])
   const AnimatedTouchableComponent =
     Animated.createAnimatedComponent(TouchableOpacity)
-  const marketingEmailControlViewGroupBottom = useSharedValue(40)
+  const marketingEmailControlViewGroupBottom = useSharedValue(IS_IOS ? 40 : 10)
   const marketingEmailControlStyle = useAnimatedStyle(() => ({
     position: 'absolute',
     bottom: marketingEmailControlViewGroupBottom.value,
@@ -169,7 +170,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
       <AnimatedTouchableComponent
         onPress={() => setRadioSelect(!isRadioSelected)}
         style={marketingEmailControlStyle}>
-        {isRadioSelected ? (
+        {!isRadioSelected ? (
           <Box>
             <Image style={styles.selectedRadio} source={RoundTick} />
           </Box>

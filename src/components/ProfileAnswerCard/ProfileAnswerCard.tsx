@@ -2,11 +2,7 @@ import React from 'react'
 import { Platform, Text } from 'react-native'
 import Loader from '../Loader'
 import { ProfileAnswerCardProps } from './ProfileAnswerCard.props'
-import {
-  ProfileAnswerCardContainer,
-  ProfileAnswerCardLoader,
-  styles,
-} from './ProfileAnswerCard.styles'
+import { ProfileAnswerCardLoader, styles } from './ProfileAnswerCard.styles'
 import { Box } from '../Box'
 import { SCREEN_WIDTH } from '../../constants'
 
@@ -26,10 +22,21 @@ function ProfileAnswerCard({
         height: '95%',
       }
     : {}
+
+  const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
+  const TEXT_CONTAINER_WIDTH = SCREEN_WIDTH * 0.8
+
   return (
-    <ProfileAnswerCardContainer style={[dynamicStyles, animateStyle]}>
-      <Box width={SCREEN_WIDTH * 0.7}>
-        <Text style={styles.question}>{question}</Text>
+    <Box
+      borderRadius={8}
+      backgroundColor="background"
+      width={CONTAINER_WIDTH}
+      marginVertical={'small'}
+      style={[dynamicStyles, animateStyle, styles.paddingContainer]}>
+      <Box width={TEXT_CONTAINER_WIDTH}>
+        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.question}>
+          {question}
+        </Text>
         <Text numberOfLines={8} ellipsizeMode="tail" style={styles.answer}>
           {answer}
         </Text>
@@ -39,7 +46,7 @@ function ProfileAnswerCard({
           <Loader />
         </ProfileAnswerCardLoader>
       )}
-    </ProfileAnswerCardContainer>
+    </Box>
   )
 }
 

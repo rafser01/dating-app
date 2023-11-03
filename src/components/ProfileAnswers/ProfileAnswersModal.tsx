@@ -84,7 +84,7 @@ const ProfileAnswersModal = ({
                 fontFamily="poppins-semibold"
                 textAlign="center"
                 fontSize={20}
-                fontWeight={IS_IOS ? '700' : '100'}>
+                fontWeight={'700'}>
                 {translate('profileAnswers.writeAnswer')}
               </RestyleText>
               <ProfileAnswersModalHeaderButton
@@ -116,12 +116,6 @@ const ProfileAnswersModal = ({
             </ProfileAnswersModalHeader>
             <Divider />
 
-            {!IS_IOS && (
-              <Text style={styles.promptTextStyle}>
-                {translate('profileAnswers.pressPenIcon')}
-              </Text>
-            )}
-
             <ProfileAnswersModalBody>
               <ProfileAnswersModalBodyGroupInput>
                 <ProfileAnswersModalBodyTextInput
@@ -143,6 +137,7 @@ const ProfileAnswersModal = ({
                 </ProfileAnswersModalButtonEdit>
               </ProfileAnswersModalBodyGroupInput>
               <ProfileAnswersModalBodyTextArea
+                placeholder={updatedAnswer?.prompt?.preview || ''}
                 testID={testAutomationIds.testProfileAnswerModalTextArea}
                 style={styles.bodyTextArea}
                 autoFocus

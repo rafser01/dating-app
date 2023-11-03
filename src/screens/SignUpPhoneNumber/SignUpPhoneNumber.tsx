@@ -26,7 +26,7 @@ import { RestyleText } from '../../components/ReStyleText'
 import { typography } from '../../theme'
 import ProgressBar from '../../components/ProgressBar'
 import { PRIMARY } from '../../components/ProgressBar/ProgressBar.type'
-import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
 
 const SignUpPhoneNumberScreen = ({
   navigation,
@@ -130,7 +130,7 @@ const SignUpPhoneNumberScreen = ({
         </Box>
         <Box>
           <RestyleText
-            fontSize={IS_BIG_SCREEN ? 13 : 12}
+            fontSize={IS_IOS ? (IS_BIG_SCREEN ? 13 : 12) : 12}
             color="grey8"
             fontFamily={typography['poppins']}
             marginTop={'large'}>

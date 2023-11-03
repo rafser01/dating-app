@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     fontWeight: Platform.OS == 'ios' ? '700' : '100',
     color: Color.BLACK,
     letterSpacing: 1,
-    fontSize: 33,
+    fontSize: 30,
     marginBottom: 42,
     fontFamily:
       Platform.OS == 'ios' ? typography.sourceSerif4 : 'SourceSerif4_36pt-Bold',

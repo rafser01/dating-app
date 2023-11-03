@@ -69,7 +69,7 @@ export const getImageUrl = (
   image: TUserImage,
   options?: IImageOptions
 ): string => {
-  let url = image?.cloudinary_url || image?.url || image?.s3_url
+  let url = image?.url || image?.cloudinary_url || image?.s3_url // TODO: cloudinary_url and s3_url deprecated. will be removed December 1
 
   // If url is not there, then use path
   if (!url) {

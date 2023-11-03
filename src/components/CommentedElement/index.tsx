@@ -79,7 +79,6 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       queryFn: () => getUserQuotes(user?.id),
       enabled: !prompts,
     })
-
     const commentMarginTopForShortView = useSharedValue(0)
     const containerShortViewOpacity = useSharedValue(0)
     const commentShortViewOpacity = useSharedValue(0)
@@ -144,6 +143,12 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       Keyboard.addListener('keyboardDidHide', () => {
         onKeyboardClose && onKeyboardClose()
       })
+    }, [])
+    useEffect(() => {
+      KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
+      return () => {
+        KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
+      }
     }, [])
     useImperativeHandle(ref, () => ({
       onExtend: () => {
@@ -233,6 +238,24 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       ),
       borderRadius: interpolate(isExpanding.value, [0, 1], [10, 20]),
     }))
+    const isKeyboardOpen = useSharedValue(0)
+    const inputGroupStyle = useAnimatedStyle(() => ({
+      width: '100%',
+      height: 60,
+      borderWidth: 2,
+      borderColor: palette.grey5,
+      borderRadius: 10,
+      justifyContent: 'center',
+      paddingHorizontal: 10,
+      marginBottom: 15,
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: interpolateColor(
+        isKeyboardOpen.value,
+        [0, 1],
+        ['transparent', palette.white]
+      ),
+    }))
 
     if (type == 'quote' && (!prompts || !userQuotesData)) {
       return null
@@ -256,12 +279,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         </Animated.View>
       )
     }
-    useEffect(() => {
-      KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
-      return () => {
-        KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
-      }
-    }, [])
+
     const AnimatedImage = Animated.createAnimatedComponent(FastImage)
     const renderImageView = () => {
       return (
@@ -281,25 +299,6 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         </Animated.View>
       )
     }
-    const isKeyboardOpen = useSharedValue(0)
-    const inputGroupStyle = useAnimatedStyle(() => ({
-      width: '100%',
-      height: 60,
-      borderWidth: 2,
-      borderColor: palette.grey5,
-      borderRadius: 10,
-      justifyContent: 'center',
-      paddingHorizontal: 10,
-      marginBottom: 15,
-      flexDirection: 'row',
-      alignItems: 'center',
-      backgroundColor: interpolateColor(
-        isKeyboardOpen.value,
-        [0, 1],
-        ['transparent', palette.white]
-      ),
-    }))
-
     return (
       <>
         <TouchableAnimatedView
@@ -337,10 +336,13 @@ export const CommentedElement: React.FC<Props> = forwardRef(
                 numberOfLines={2}
                 ellipsizeMode="tail"
                 style={dynamicCSS('marginTop', Platform.OS == 'ios' ? 0 : -10)}>
-                {comment ||
-                  translate('likesDecision.liked_your_prompt', {
-                    name: recommend_user.first_name,
-                  })}
+                {comment || recommend_user?.liked_quote_id
+                  ? translate('likesDecision.liked_your_prompt', {
+                      name: recommend_user.first_name,
+                    })
+                  : translate('likesDecision.liked_your_photo', {
+                      name: recommend_user.first_name,
+                    })}
               </RestyleText>
             </Animated.View>
             <Animated.View style={commentViewTriAngle}></Animated.View>

@@ -10,14 +10,14 @@ import {
   ProfileDetailsWorkContent,
   styles,
 } from './ProfileDetailsCard.styled'
-import LocationIcon from '../../assets/icons/location.png'
-import AgeIcon from '../../assets/icons/birthday_new.png'
-import WorkIcon from '../../assets/icons/job_work.png'
-import HeightIcon from '../../assets/icons/height.png'
-import SchoolIcon from '../../assets/icons/school_icon.png'
-import MassIcon from '../../assets/icons/GO_TO_MASS.png'
-import ChurchIcon from '../../assets/icons/CHURCH.png'
-import SearchIcon from '../../assets/icons/search_icon.png'
+import LocationIconSrc from '../../assets/icons/location.png'
+import BirthDayIconSrc from '../../assets/icons/birthday.png'
+import WorkIconSrc from '../../assets/icons/work.png'
+import HeightIconSrc from '../../assets/icons/height.png'
+import SchoolIconSrc from '../../assets/icons/schoolProfile.png'
+import MassIconSrc from '../../assets/icons/GO_TO_MASS.png'
+import ChurchIconSrc from '../../assets/icons/CHURCH.png'
+import SearchIconSrc from '../../assets/icons/search.png'
 import { convertToFeetAndInchesForGeneralInfo } from '../../utils/Signup.Utils'
 import {
   getChurchTeachingLabel,
@@ -51,11 +51,11 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
           <>
             <View style={styles.ageContainer}>
               <ProfileDetailsIcon
-                source={AgeIcon}
+                source={BirthDayIconSrc}
                 resizeMode="cover"
                 style={styles.profileDetailsIcon}
               />
-              <Text style={styles.ageText}>{age}</Text>
+              <Text style={styles.gen_info_text}>{age}</Text>
             </View>
             <ProfileDetailsVerticalDivider />
           </>
@@ -65,11 +65,11 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
           <>
             <View style={styles.ageContainer}>
               <ProfileDetailsIcon
-                source={HeightIcon}
+                source={HeightIconSrc}
                 resizeMode="cover"
                 style={styles.profileDetailsIcon}
               />
-              <Text style={styles.detail}>
+              <Text style={styles.gen_info_text}>
                 {convertToFeetAndInchesForGeneralInfo(height)}
               </Text>
             </View>
@@ -81,11 +81,14 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
         {location && (
           <View style={styles.locationContainer}>
             <ProfileDetailsIcon
-              source={LocationIcon}
+              source={LocationIconSrc}
               resizeMode="contain"
               style={styles.profileLocationIcon}
             />
-            <Text style={styles.detail} numberOfLines={1} ellipsizeMode="tail">
+            <Text
+              style={styles.gen_info_text}
+              numberOfLines={1}
+              ellipsizeMode="tail">
               {location}
             </Text>
           </View>
@@ -100,12 +103,12 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
             <ProfileDetailsContentContainer>
               <ProfileDetailsWorkContent>
                 <ProfileDetailsIcon
-                  source={WorkIcon}
+                  source={WorkIconSrc}
                   resizeMode="contain"
                   style={styles.workIconStyle}
                 />
                 <Text
-                  style={styles.workJobText}
+                  style={styles.gen_info_text}
                   numberOfLines={1}
                   ellipsizeMode="tail">{`${job_title} at ${occupation}`}</Text>
               </ProfileDetailsWorkContent>
@@ -122,12 +125,12 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
             <ProfileDetailsContentContainer>
               <ProfileDetailsWorkContent>
                 <ProfileDetailsIcon
-                  source={SchoolIcon}
+                  source={SchoolIconSrc}
                   resizeMode="contain"
                   style={styles.schoolIconStyle}
                 />
                 <Text
-                  style={styles.workJobText}
+                  style={styles.gen_info_text}
                   numberOfLines={1}
                   ellipsizeMode="tail">
                   {school}
@@ -145,12 +148,12 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
             <ProfileDetailsContentContainer>
               <ProfileDetailsWorkContent>
                 <ProfileDetailsIcon
-                  source={MassIcon}
+                  source={MassIconSrc}
                   resizeMode="contain"
                   style={styles.massIconStyle}
                 />
                 <Text
-                  style={styles.goto_mass}
+                  style={styles.gen_info_text}
                   numberOfLines={1}
                   ellipsizeMode="tail">
                   {go_to_mass}
@@ -169,12 +172,12 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
             <ProfileDetailsContentContainer>
               <ProfileDetailsWorkContent>
                 <ProfileDetailsIcon
-                  source={ChurchIcon}
+                  source={ChurchIconSrc}
                   resizeMode="contain"
                   style={styles.massIconStyle}
                 />
                 <Text
-                  style={styles.churchText}
+                  style={styles.gen_info_text}
                   numberOfLines={1}
                   ellipsizeMode="tail">
                   {getChurchTeachingLabel(user)}
@@ -193,12 +196,12 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
             <ProfileDetailsContentContainer>
               <ProfileDetailsWorkContent>
                 <ProfileDetailsIcon
-                  source={SearchIcon}
+                  source={SearchIconSrc}
                   resizeMode="contain"
                   style={styles.massIconStyle}
                 />
                 <Text
-                  style={styles.churchText}
+                  style={styles.gen_info_text}
                   numberOfLines={1}
                   ellipsizeMode="tail">
                   {getDatingIntention(dating_intentions)}

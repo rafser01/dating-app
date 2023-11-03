@@ -57,7 +57,7 @@ const ProfileAnswer = ({
             !!answer.prompt && answer.prompt.text !== '' && answer.quote !== ''
           }>
           <RestyleText
-            fontSize={15}
+            fontSize={14}
             style={
               !!answer.prompt && answer.prompt.text !== ''
                 ? profileAnswerStyle.validPromptTitle
@@ -73,7 +73,8 @@ const ProfileAnswer = ({
               answer &&
                 answer.quote === '' &&
                 dynamicCSS('fontStyle', 'italic'),
-            ]}>
+            ]}
+            numberOfLines={2}>
             {answer && answer.quote !== ''
               ? answer.quote
               : translate('profileAnswers.writeYourOwnAnswer')}
