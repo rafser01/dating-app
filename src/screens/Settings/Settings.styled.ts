@@ -39,7 +39,6 @@ export const IconButton = styled.Image`
 export const SettingTitleText = styled(Text)`
   font-size: 16px;
   margin-top: 20px;
-
   font-weight: bold;
   color: ${({ theme }) => theme.colors.paragraph};
 `
@@ -56,7 +55,7 @@ export const SubscribeContainer = styled.TouchableOpacity`
   height: ${scale(50)}px;
   justify-content: center;
   align-items: center;
-  background-color: ${({ theme }) => palette.white};
+  background-color: ${palette.white};
   border-radius: ${scale(30)}px;
 `
 export const EmptySubscribeContainer = styled.TouchableOpacity`
@@ -142,5 +141,5 @@ export const styles = StyleSheet.create({
     width: '100%',
     borderRadius: 15,
     overflow: 'hidden',
-  }
+  },
 })

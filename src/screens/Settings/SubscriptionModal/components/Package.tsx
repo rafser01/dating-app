@@ -1,14 +1,12 @@
 import React from 'react'
 import { PackageProps } from '../Subscription.props'
-import {
-  PackagePressable,
-  styles,
-} from '../Subscription.styled'
+import { PackagePressable, styles } from '../Subscription.styled'
 import { Box } from '../../../../components/Box'
 import { RestyleText } from '../../../../components/ReStyleText'
-import { dynamicCSS } from '../../../../utils/styleUtils'
+
 import { SCREEN_HEIGHT } from '../../../../constants'
 import { IS_BIG_SCREEN } from '../../../../constants/breakpoint'
+import { dynamicCSS } from '../../../../utils/styleUtils'
 
 const PROMOTIONAL_TEXT = [' ', 'Save 50%', 'Save 67%', ' Save 75%']
 const MONTH_TEXT = ['1 week', '1 month', '3 months', '6 months']
@@ -18,6 +16,7 @@ export const Package: React.FC<PackageProps> = ({
   selected,
   setSelected,
 }) => {
+  // eslint-disable-next-line
   const monthText =
     item.duration == -1
       ? 'Lifetime'
@@ -41,60 +40,61 @@ export const Package: React.FC<PackageProps> = ({
         setSelected(index)
       }}>
       {PROMOTIONAL_TEXT[index] ? (
-      <Box
-        position="absolute"
-        top={0}
-        borderTopLeftRadius={5}
-        borderTopRightRadius={5}
-        backgroundColor={selected == index ? 'primary' : 'white3'}
-        paddingHorizontal={'ten'}
-        height={SCREEN_HEIGHT * 0.035}
-        alignItems="center"
-        justifyContent="center"
-        style={dynamicCSS('width',"100%")}
-        >
+        <Box
+          position="absolute"
+          top={0}
+          borderTopLeftRadius={5}
+          borderTopRightRadius={5}
+          backgroundColor={selected == index ? 'primary' : 'white3'}
+          paddingHorizontal={'ten'}
+          height={SCREEN_HEIGHT * 0.035}
+          alignItems="center"
+          justifyContent="center"
+          style={dynamicCSS('width', '100%')}>
+          <RestyleText
+            fontFamily="poppins-medium"
+            textAlign="center"
+            color={selected == index ? 'white' : 'black'}
+            fontSize={IS_BIG_SCREEN ? 12 : 11}>
+            {' '}
+            {PROMOTIONAL_TEXT[index]}
+          </RestyleText>
+        </Box>
+      ) : null}
+      {MONTH_TEXT[index] ? (
+        <Box style={dynamicCSS('marginTop', 10)}>
+          <RestyleText
+            fontFamily="poppins"
+            fontWeight="400"
+            fontSize={IS_BIG_SCREEN ? 15 : 12}
+            textAlign="center"
+            color="black3"
+            style={dynamicCSS('marginTop', 5)}>
+            {MONTH_TEXT[index]}
+          </RestyleText>
+        </Box>
+      ) : null}
+      <Box style={dynamicCSS('marginTop', 8)}>
         <RestyleText
           fontFamily="poppins-semibold"
-          textAlign="center"
-          color={selected == index ? 'white3' : 'black3'}
-          fontSize={IS_BIG_SCREEN ? 12 : 11}
-          
-          >
-          {' '}
-          {PROMOTIONAL_TEXT[index]}
+          color="dark"
+          style={styles.priceText}
+          fontSize={IS_BIG_SCREEN ? 15 : 13}
+          textAlign="center">
+          {price}
         </RestyleText>
-      </Box>)
-      : null}
-      {MONTH_TEXT[index] ? (
-      <RestyleText
-        fontFamily="poppins-medium"
-        fontSize={IS_BIG_SCREEN ? 13 : 12}
-        textAlign="center"
-        color="black3"
-        marginTop={'large'}
-        >
-        {MONTH_TEXT[index]}
-      </RestyleText>
-      ):  null}
-      <RestyleText
-        fontFamily="poppins-semibold"
-        color="dark"
-        style={styles.priceText}
-        fontSize={IS_BIG_SCREEN ? 14 : 13}
-        textAlign="center"
-        paddingVertical={'five'}
-        >
-        {price} 
-      </RestyleText>
+      </Box>
 
-      <RestyleText
-        style={styles.priceText}
-        fontFamily='poppins'
-        color="black3"
-        fontSize={IS_BIG_SCREEN ? 13 : 12}
-        textAlign="center">
-        {`${item.price} total`}
-      </RestyleText>
+      <Box style={dynamicCSS('marginTop', 10)}>
+        <RestyleText
+          style={styles.priceText}
+          fontFamily="poppins"
+          color="black3"
+          fontSize={IS_BIG_SCREEN ? 13 : 12}
+          textAlign="center">
+          {`${item.price} total`}
+        </RestyleText>
+      </Box>
     </PackagePressable>
   )
 }

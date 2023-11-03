@@ -1,12 +1,12 @@
-import { StyleSheet, Text, View, Image as RNImage, ImageSourcePropType } from 'react-native';
-import React from 'react';
-import { Box } from '../../../../components/Box';
-import { RestyleText } from '../../../../components/ReStyleText';
+import { StyleSheet, Image as RNImage, ImageSourcePropType } from 'react-native'
+import React from 'react'
+import { Box } from '../../../../components/Box'
+import { RestyleText } from '../../../../components/ReStyleText'
 
 type featureProps = {
-    id: number;
-    imgSource: ImageSourcePropType;
-    title: string
+  id: number
+  imgSource: ImageSourcePropType
+  title: string
 }
 
 const FeatureList: React.FC<featureProps> = ({
@@ -15,14 +15,17 @@ const FeatureList: React.FC<featureProps> = ({
   title,
 }: featureProps): JSX.Element => {
   return (
-    <Box key={id} flexDirection="row" alignItems="center" paddingVertical={'five'}>
+    <Box
+      key={id}
+      flexDirection="row"
+      alignItems="center"
+      paddingVertical={'five'}>
       <RNImage source={imgSource} style={styles.imgStyle} />
       <RestyleText
         fontFamily="poppins-semibold"
-        fontSize={16}
+        fontSize={15}
         textAlign="center"
-        color='dark'
-        >
+        color="dark">
         {title}
       </RestyleText>
     </Box>
@@ -32,5 +35,5 @@ const FeatureList: React.FC<featureProps> = ({
 export default FeatureList
 
 const styles = StyleSheet.create({
-    imgStyle: {height: 45, width: 45, resizeMode: 'contain', marginRight:15}
+  imgStyle: { height: 45, width: 45, resizeMode: 'contain', marginRight: 15 },
 })

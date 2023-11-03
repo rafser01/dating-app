@@ -4,11 +4,13 @@ import matches from './matches'
 import common from './common'
 import likes from './likes'
 import navigation from './navigation'
+import SignupSlice from './signup/Signup.slice'
 const rootReducer = combineReducers({
   auth: user,
   matches: matches,
   commonStore: common,
   likes: likes,
+  signupStore: SignupSlice,
   navigationStore: navigation,
 })
 

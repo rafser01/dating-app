@@ -38,6 +38,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import { BASIC_INFO_STEPS } from '../../components/ProgressBar/ProgressBar.type'
+import { IS_IOS } from '../../constants/breakpoint'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
@@ -120,7 +121,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   }, [])
   const AnimatedTouchableComponent =
     Animated.createAnimatedComponent(TouchableOpacity)
-  const marketingEmailControlViewGroupBottom = useSharedValue(40)
+  const marketingEmailControlViewGroupBottom = useSharedValue(IS_IOS ? 40 : 10)
   const marketingEmailControlStyle = useAnimatedStyle(() => ({
     position: 'absolute',
     bottom: marketingEmailControlViewGroupBottom.value,

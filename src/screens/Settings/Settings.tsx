@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import {
   Modal,
   View,
@@ -25,16 +25,13 @@ import WebViewModal from '../../components/WebViewModal'
 import { Url } from '../../constants/urls'
 import { palette } from '../../theme'
 import PreferenceModal from '../../components/PreferenceModal'
-import app from '../../../app.json'
 
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
 import Image from '../../components/Image'
-import { getVersion } from '../../utils/version'
 import { Subscription } from './SubscriptionModal'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../store'
 
-import Config from 'react-native-config'
 import { translate } from '../../i18n'
 import { getAvatarImage, getAvatarUrl } from '../../utils/media'
 import { useDispatch } from 'react-redux'
@@ -64,11 +61,6 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
   const [showWhatWorksModal, setShowWhatWorksModal] = useState<boolean>(false)
-
-  const version = useMemo(() => {
-    const version = getVersion()
-    return version
-  }, [app])
 
   useEffect(() => {
     if (to && to.includes('account_modal')) {

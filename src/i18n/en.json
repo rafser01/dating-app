@@ -201,7 +201,6 @@
     "iamNotPracticing": "I’m not practicing",
     "iamNotCatholic": "I’m not Catholic",
     "MARRIAGE_SOONISH": "Marriage, ideally soonish",
-    "MARRIAGE_NOT_IN_A_RUSH": "Marriage, but I’m not in a rush",
     "LONG_TERM_RELATIONSHIP": "Long-term relationship",
     "CASUAL_DATES": "Casual dates for fun",
     "FIGURING_IT_OUT": "Figuring out my dating goals",
@@ -210,9 +209,9 @@
     "DATING_TO_MARRY": "Dating to marry"
   },
   "signupWelcomeScreen": {
-    "title_1": "You're one of a kind. \nMake your profile \nthat way, too.",
+    "title_1": "You're one of a kind. Make your profile that way, too.",
     "continue_1": "Enter Basic Info",
-    "title_2": "The more you share, \nthe better your \nmatches will be.",
+    "title_2": "The more you share, the better your matches will be.",
     "continue_2": "Add more details",
     "profilesWithPersonalityLeadToBetterConvos": "Profiles with personality lead to better convos.",
     "continue_3": "Create your profile",
@@ -391,7 +390,6 @@
     "wouldYouLikeToUpdatePrompt": "Would you like to update your profile prompt",
     "writeAnswer": "Write answer",
     "done": "Done",
-    "pressPenIcon": "Press the pen icon to add your prefered profile prompt",
     "prompts": "Prompts",
     "browse": "Browse",
     "youHaveGotCovered": "You’ve got ‘%{category}’ covered. Why not try another category?"
@@ -457,14 +455,14 @@
     "sent_You_A_superlike": "Sent you a Superlike",
     "liked_your_prompt": "%{name} liked your prompt"
   },
-  "upgradePremium":{
+  "upgradePremium": {
     "byTappingSubscribe": "By tapping Subscribe, you will be charged, your subscription will auto-renew for the same price and packege length untill you cancel via %{store} settings, and you agree to our",
-    "subscribe":"Subscribe",
+    "subscribe": "Subscribe",
     "sendUnlimited": "Send unlimited likes",
     "seeEveryone": "See everyone who likes you",
     "getRecommended": "Get recommended sooner",
     "enjoyGather": "Enjoy Gather without ads",
     "sendAndGatherHeader": "Send and see all the likes you want",
-    "2xAsLikely":"2x as likely to lead to a date"
+    "2xAsLikely": "2x as likely to lead to a date"
   }
 }

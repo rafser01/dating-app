@@ -1,14 +1,19 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useState } from 'react'
 import Modal from 'react-native-modal'
 import { IconButton } from 'react-native-paper'
-import { Alert, Platform, TouchableOpacity, View, Image as RNImage, ImageBackground, Image } from 'react-native'
+import {
+  Alert,
+  Platform,
+  View,
+  ImageBackground,
+  Image,
+  ActivityIndicator,
+} from 'react-native'
 import _ from 'lodash'
 import { useMutation } from 'react-query'
 import * as Sentry from '@sentry/react-native'
 
 import { AppEventsLogger } from 'react-native-fbsdk-next'
-
-import { SUBSCRIPTION_CAROUSEL_DATA } from '../../../constants/subscription'
 
 import {
   ReceiptPostRequest,
@@ -16,8 +21,6 @@ import {
 } from './Subscription.props'
 import {
   CloseView,
-
-
   PackageItemContainer,
   PackagesContainer,
   PressableContinue,
@@ -49,17 +52,15 @@ import FeatureList from './components/FeatureList'
 import { dynamicCSS } from '../../../utils/styleUtils'
 import { IS_BIG_SCREEN, IS_IOS } from '../../../constants/breakpoint'
 import { ScrollView } from 'react-native-gesture-handler'
+import BGImageSrc from '../../../assets/images/gatherPlusHeader.png'
+import { palette, typography } from '../../../theme'
 
-let currentSlideIndex = 0
 let timer: undefined | ReturnType<typeof setInterval> | number
-
-let carouselTimer: number | undefined = 0
 
 const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   isSubscriptionVisible,
   close,
 }) => {
-  const [carouselIndex, setCarouselIndex] = useState<number>(0)
   const [selectedProductIndex, setSelectedProductIndex] = useState<number>(2)
   const [isLoading, setLoading] = useState<boolean>(false)
   const [isPullUser, setPullUser] = useState<boolean>(false)
@@ -73,8 +74,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   )
   const { isSubscriptionListLoading, subscriptionProducts: packages } =
     useSelector((state: RootState) => state.commonStore)
-  const list = useRef()
-  const [contentOffset, setContentOffset] = useState(null)
 
   const { mutate: mutateReceipt } = useMutation(
     (body: ReceiptPostRequest) => updateReceipt(body),
@@ -108,7 +107,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
     mutateReceipt,
     subscriptionProducts,
   })
-
   useEffect(() => {
     if (isPullUser && !user?.subscription) {
       dispatch(getUserThunk())
@@ -140,45 +138,45 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
       })
     }
   }
-  const sliderTimer = () => {
-    carouselTimer = setInterval(() => {
-      _goToNextPage()
-    }, 3500)
-  }
+  // const sliderTimer = () => {
+  //   carouselTimer = setInterval(() => {
+  //     _goToNextPage()
+  //   }, 3500)
+  // }
 
-  useEffect(() => {
-    if (isSubscriptionVisible) {
-      sliderTimer()
-    }
-    return () => clearCarouselTimer()
-  }, [isSubscriptionVisible])
+  // useEffect(() => {
+  //   if (isSubscriptionVisible) {
+  //     sliderTimer()
+  //   }
+  //   return () => clearCarouselTimer()
+  // }, [isSubscriptionVisible])
 
-  const _goToNextPage = (index?: number) => {
-    if (typeof index == 'number') {
-      setCarouselIndex(index)
-      list?.current?.scrollToIndex({
-        index: index,
-        animated: true,
-      })
-      currentSlideIndex = index
-      sliderTimer()
-      return
-    }
-    if (currentSlideIndex >= SUBSCRIPTION_CAROUSEL_DATA.length - 1)
-      currentSlideIndex = -1
-    list?.current?.scrollToIndex({
-      index: ++currentSlideIndex,
-      animated: true,
-    })
-    setCarouselIndex(currentSlideIndex)
-  }
+  // const _goToNextPage = (index?: number) => {
+  //   if (typeof index == 'number') {
+  //     setCarouselIndex(index)
+  //     list?.current?.scrollToIndex({
+  //       index: index,
+  //       animated: true,
+  //     })
+  //     currentSlideIndex = index
+  //     sliderTimer()
+  //     return
+  //   }
+  //   if (currentSlideIndex >= SUBSCRIPTION_CAROUSEL_DATA.length - 1)
+  //     currentSlideIndex = -1
+  //   list?.current?.scrollToIndex({
+  //     index: ++currentSlideIndex,
+  //     animated: true,
+  //   })
+  //   setCarouselIndex(currentSlideIndex)
+  // }
 
-  const clearCarouselTimer = () => {
-    if (carouselTimer) {
-      clearInterval(carouselTimer)
-      carouselTimer = undefined
-    }
-  }
+  // const clearCarouselTimer = () => {
+  //   if (carouselTimer) {
+  //     clearInterval(carouselTimer)
+  //     carouselTimer = undefined
+  //   }
+  // }
 
   let i = 0
 
@@ -224,8 +222,10 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
         <ImageBackground
           resizeMode="cover"
           style={styles.headerBg}
-          source={require('../../../assets/images/gatherPlusHeader.png')}>
-          <Box height={SCREEN_HEIGHT * 0.33} style={dynamicCSS('backgroundColor' ,'rgba(68, 68, 68, 0.50)')}>
+          source={BGImageSrc}>
+          <Box
+            height={SCREEN_HEIGHT * 0.33}
+            style={dynamicCSS('backgroundColor', 'rgba(68, 68, 68, 0.50)')}>
             <Box alignItems="center">
               <Image
                 style={styles.gatherPlusImg}
@@ -245,13 +245,12 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
             </Box>
             <RestyleText
               fontWeight={IS_IOS ? '700' : '100'}
-              fontFamily="Source Serif 4"
+              fontFamily={typography.sourceSerif4}
               color="white"
               textAlign="center"
-              fontSize={28}
+              fontSize={26}
               letterSpacing={-0.5}
-              style={styles.gatherPlusHeaderContainer}
-              >
+              style={styles.gatherPlusHeaderContainer}>
               {translate('upgradePremium.sendAndGatherHeader')}
             </RestyleText>
           </Box>
@@ -268,6 +267,11 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               />
             ))}
           </Box>
+          {isSubscriptionListLoading ? (
+            <Box justifyContent="center" alignItems="center">
+              <ActivityIndicator color={palette.grey10} size={'small'} />
+            </Box>
+          ) : null}
           <PackageItemContainer>
             {_.chunk(packages, 4).map((rowArray, index) => {
               {
