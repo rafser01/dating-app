@@ -35,7 +35,8 @@
     "hiddenOnProfile": "Hidden on profile",
     "alwaysVisibleOnProfile": "Always visible on profile",
     "exclamatory_sign": "!",
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "gatherMember": "Gather Member"
   },
   "landing": {
     "signupAgree": "By tapping ‘Sign in’ / Create account’, you agree to our ",
@@ -158,7 +159,13 @@
     "church_teaching_respect_workers": "We must respect workers & the poor",
     "3PhotosRequired": "3 photos required",
     "showOffYourPersonality": "Show off your personality!",
-    "aVarietyOfPosesAndSettings": "A variety of poses and settings work best."
+    "aVarietyOfPosesAndSettings": "A variety of poses and settings work best.",
+    "getSeenSooner": "Get seen sooner and go on 3x as many dates",
+    "Upgrade": "Upgrade",
+    "whatWorks": "What works",
+    "HelpCenter": "Help center",
+    "boost": "Boost",
+    "superLikes": "Superlikes"
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",
@@ -447,5 +454,15 @@
     "liked_your_photo": "Liked your photo",
     "sent_You_A_superlike": "Sent you a Superlike",
     "liked_your_prompt": "%{name} liked your prompt"
+  },
+  "upgradePremium": {
+    "byTappingSubscribe": "By tapping Subscribe, you will be charged, your subscription will auto-renew for the same price and packege length untill you cancel via %{store} settings, and you agree to our",
+    "subscribe": "Subscribe",
+    "sendUnlimited": "Send unlimited likes",
+    "seeEveryone": "See everyone who likes you",
+    "getRecommended": "Get recommended sooner",
+    "enjoyGather": "Enjoy Gather without ads",
+    "sendAndGatherHeader": "Send and see all the likes you want",
+    "2xAsLikely": "2x as likely to lead to a date"
   }
 }

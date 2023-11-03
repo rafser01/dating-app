@@ -30,6 +30,7 @@ export const palette = {
   grey9: '#919191',
   grey10: '#cccccc',
   grey11: '#dbd9da',
+  grey12: '#e0e0e0',
   snuffWhite: '#e7e4f2',
   white2: '#ddd',
   white3: '#e5e5e5',
@@ -43,6 +44,7 @@ export const palette = {
   gradientGray2: '#F2F2F2',
   gradientGray3: '#DADADA',
   black2: '#252525',
+  black3: '#1d1d1d',
   purpleLight: '#91A6FF',
   darkYellow: '#FFBE00',
   lightYellow: '#FFE59A',
@@ -54,4 +56,6 @@ export const palette = {
   deepGray: '#767676',
   dark: '#1a1a1a',
   lightPurple: '#ECE6ED',
+  green1: '#047270',
+  light_purple1: '#937AAF',
 }

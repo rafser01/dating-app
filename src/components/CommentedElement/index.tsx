@@ -144,6 +144,12 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         onKeyboardClose && onKeyboardClose()
       })
     }, [])
+    useEffect(() => {
+      KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
+      return () => {
+        KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
+      }
+    }, [])
     useImperativeHandle(ref, () => ({
       onExtend: () => {
         isExpanding.value = withTiming(1, { duration: 500 })
@@ -232,6 +238,25 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       ),
       borderRadius: interpolate(isExpanding.value, [0, 1], [10, 20]),
     }))
+    const isKeyboardOpen = useSharedValue(0)
+    const inputGroupStyle = useAnimatedStyle(() => ({
+      width: '100%',
+      height: 60,
+      borderWidth: 2,
+      borderColor: palette.grey5,
+      borderRadius: 10,
+      justifyContent: 'center',
+      paddingHorizontal: 10,
+      marginBottom: 15,
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: interpolateColor(
+        isKeyboardOpen.value,
+        [0, 1],
+        ['transparent', palette.white]
+      ),
+    }))
+
     if (type == 'quote' && (!prompts || !userQuotesData)) {
       return null
     }
@@ -254,12 +279,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         </Animated.View>
       )
     }
-    useEffect(() => {
-      KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
-      return () => {
-        KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
-      }
-    }, [])
+
     const AnimatedImage = Animated.createAnimatedComponent(FastImage)
     const renderImageView = () => {
       return (
@@ -279,24 +299,6 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         </Animated.View>
       )
     }
-    const isKeyboardOpen = useSharedValue(0)
-    const inputGroupStyle = useAnimatedStyle(() => ({
-      width: '100%',
-      height: 60,
-      borderWidth: 2,
-      borderColor: palette.grey5,
-      borderRadius: 10,
-      justifyContent: 'center',
-      paddingHorizontal: 10,
-      marginBottom: 15,
-      flexDirection: 'row',
-      alignItems: 'center',
-      backgroundColor: interpolateColor(
-        isKeyboardOpen.value,
-        [0, 1],
-        ['transparent', palette.white]
-      ),
-    }))
     return (
       <>
         <TouchableAnimatedView
