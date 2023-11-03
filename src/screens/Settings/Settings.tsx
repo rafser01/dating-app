@@ -102,14 +102,14 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           )}
           <Box paddingLeft={'ten'} marginVertical={'medium'}>
             <RestyleText
-              marginBottom={'ten'}
+              style={dynamicCSS('marginBottom', 5)}
               fontFamily="poppins-semibold"
               fontSize={25}
               color="black">
               {user?.first_name}
             </RestyleText>
             <RestyleText
-              fontFamily="poppins-medium"
+              fontFamily="poppins-semibold"
               fontSize={13}
               color="black">
               {translate('common.gatherMember')}
@@ -159,7 +159,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <SubscribeContainer
             onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
             <RestyleText
-              fontFamily="poppins-medium"
+              fontFamily="poppins-semibold"
               color="black"
               fontSize={IS_BIG_SCREEN ? 13 : 14}>
               {translate('settings.Upgrade')}
@@ -177,7 +177,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             p={'ten'}
             borderRadius={10}
             justifyContent="center"
-            height={SCREEN_HEIGHT * 0.07}
+            height={SCREEN_HEIGHT * 0.075}
             width={'100%'}
             borderColor="grey6"
             borderWidth={1}
@@ -221,7 +221,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             p={'ten'}
             borderRadius={10}
             justifyContent="center"
-            height={SCREEN_HEIGHT * 0.07}
+            height={SCREEN_HEIGHT * 0.075}
             width={'100%'}
             borderColor="grey6"
             borderWidth={1}
@@ -234,7 +234,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                 height={40}
                 width={40}
                 borderRadius={25}
-                bg="purple1">
+                bg="light_purple1">
                 <RNImage
                   source={require('../../assets/icons/superLikes.png')}
                   style={[dynamicCSS('height', 24), dynamicCSS('width', 24)]}
@@ -247,7 +247,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                   height={18}
                   width={18}
                   borderRadius={10}
-                  bg="purple2"
+                  bg="primary"
                   alignItems="center"
                   justifyContent="center"
                   borderColor="white"
@@ -265,7 +265,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                   fontFamily="poppins-semibold"
                   fontSize={IS_BIG_SCREEN ? 16 : 15}
                   marginLeft={'large'}>
-                  {translate('settings.Superlikes')}
+                  {translate('settings.superLikes')}
                 </RestyleText>
                 <RestyleText
                   fontFamily="poppins"
@@ -291,7 +291,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             p={'ten'}
             borderRadius={10}
             justifyContent="center"
-            height={SCREEN_HEIGHT * 0.07}
+            height={SCREEN_HEIGHT * 0.075}
             width={SCREEN_WIDTH * 0.44}
             borderColor="grey6"
             borderWidth={1}
@@ -325,7 +325,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             p={'ten'}
             borderRadius={10}
             justifyContent="center"
-            height={SCREEN_HEIGHT * 0.07}
+            height={SCREEN_HEIGHT * 0.075}
             width={SCREEN_WIDTH * 0.44}
             borderColor="grey6"
             borderWidth={1}

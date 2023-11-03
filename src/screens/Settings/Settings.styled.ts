@@ -137,7 +137,7 @@ export const styles = StyleSheet.create({
     paddingVertical: scale(30),
     marginVertical: scale(10),
     justifyContent: 'space-between',
-    height: SCREEN_HEIGHT * 0.25,
+    height: SCREEN_HEIGHT * 0.27,
     width: '100%',
     borderRadius: 15,
     overflow: 'hidden',
