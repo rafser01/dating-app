@@ -85,4 +85,13 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
     paddingHorizontal: 10,
   },
+  heartButtonContainer: {
+    borderWidth: 5,
+    borderRadius: 33,
+    borderColor: palette.transparent,
+    position: 'absolute',
+    right: 7,
+    bottom: 15,
+    zIndex: 1000,
+  },
 })

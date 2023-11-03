@@ -82,10 +82,10 @@ import { SCREEN_WIDTH } from '../../constants'
 import { SCREEN_HEIGHT } from '../../constants'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { translate } from '../../i18n'
-import Divider from '../Divider'
+
 import { RestyleText } from '../ReStyleText'
 import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
-import { ReStylePressAble } from '../Pressable/ReStylePressable'
+
 import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
 
 const DiscoverProfile = forwardRef(
@@ -118,6 +118,7 @@ const DiscoverProfile = forwardRef(
       onAnimateStop,
       getUpdateData,
       show,
+      mutateUpdateUserProfile,
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -703,24 +704,39 @@ const DiscoverProfile = forwardRef(
     }
     const isExpandingTutorial = useSharedValue(0)
     const tutorialStyle = useAnimatedStyle(() => ({
-      backgroundColor: interpolateColor(isExpandingTutorial.value, [0,1], ['transparent', palette.white]),
+      backgroundColor: interpolateColor(
+        isExpandingTutorial.value,
+        [0, 1],
+        ['transparent', palette.white]
+      ),
       position: 'absolute',
-      bottom: 35, right: 30,
-      width: interpolate(isExpandingTutorial.value, [0, 1], [0, SCREEN_WIDTH * .75]),
-      height: interpolate(isExpandingTutorial.value, [0, 1], [0, SCREEN_WIDTH * .75]),
-      
-    overflow: 'hidden',
-    borderWidth: 10,
-    borderColor: 'transparent'
+      bottom: 35,
+      right: 30,
+      width: interpolate(
+        isExpandingTutorial.value,
+        [0, 1],
+        [0, SCREEN_WIDTH * 0.75]
+      ),
+      height: interpolate(
+        isExpandingTutorial.value,
+        [0, 1],
+        [0, SCREEN_WIDTH * 0.75]
+      ),
+
+      overflow: 'hidden',
+      borderWidth: 10,
+      borderColor: 'transparent',
+      justifyContent: 'center',
+      borderRadius: 15,
+      paddingHorizontal: 10,
     }))
     useOnceCall(() => {
-    if (!authUser?.tutorial_watched && from =='discover') {
-      setTimeout(() => {
-        isExpandingTutorial.value = withTiming(1, {duration: 500})
-      }, 3000);
-      // 
-    }
-  }, !!authUser)
+      if (!authUser?.tutorial_watched && from == 'discover') {
+        setTimeout(() => {
+          isExpandingTutorial.value = withTiming(1, { duration: 500 })
+        }, 3000)
+      }
+    }, !!authUser)
 
     const [intenSityState, setIntenSity] = useState<number>(0)
     return (
@@ -769,8 +785,7 @@ const DiscoverProfile = forwardRef(
               {!showHideHeartIcon && (
                 <Animated.View>
                   {/** Tutorial Modal */}
-                  <Animated.View
-                    style={[tutorialStyle, styles.tutorialContainer]}>
+                  <Animated.View style={tutorialStyle}>
                     <RestyleText
                       fontFamily="Source Serif 4"
                       fontSize={24}
@@ -778,7 +793,16 @@ const DiscoverProfile = forwardRef(
                       {translate('discover.seeSomeYouAre')}
                     </RestyleText>
                     <View style={styles.dividerStyle} />
-                    <ReStyleButtonContainer>
+                    <ReStyleButtonContainer
+                      onPress={() => {
+                        mutateUpdateUserProfile &&
+                          mutateUpdateUserProfile({
+                            tutorial_watched: true,
+                          })
+                        isExpandingTutorial.value = withTiming(0, {
+                          duration: 500,
+                        })
+                      }}>
                       <RestyleText
                         fontFamily="poppins-semibold"
                         fontSize={IS_BIG_SCREEN ? 16 : 15}
@@ -787,16 +811,7 @@ const DiscoverProfile = forwardRef(
                       </RestyleText>
                     </ReStyleButtonContainer>
                   </Animated.View>
-                  <Animated.View
-                    style={{
-                      borderWidth: 5,
-                      borderRadius: 33,
-                      borderColor: 'transparent',
-                      position: 'absolute',
-                      right: 7,
-                      bottom: 15,
-                      zIndex: 1000,
-                    }}>
+                  <Animated.View style={styles.heartButtonContainer}>
                     <HeartButton
                       hide={hideLikeButton}
                       userId={user.id}

@@ -70,7 +70,6 @@ import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
 import DotIcon from '../../assets/icons/elipses.png'
 import { DiscoverProps, TTaskItem, TTasks } from '.'
-import TutorialModal from '../../components/TutorialModal'
 import { Subscription } from '../Settings/SubscriptionModal'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
@@ -154,7 +153,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const transformBtn = useRef(new Animated.Value(0)).current
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
-  const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
+  // const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
 
   const [isSurveyVisible, setSurveyVisible] = useState<boolean>(false)
@@ -668,7 +667,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       onSuccess: (response: TUser) => {
         if (response.tutorial_watched) {
           dispatch(getUserThunk())
-          setShowTutorialModal(false)
         }
       },
     }
@@ -1126,7 +1124,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           />
         }>
         <DiscoverContent>
-          <TutorialModal
+          {/* <TutorialModal
             visible={showTutorialModal}
             islikedPage={false}
             onClose={() => setShowTutorialModal(false)}
@@ -1138,7 +1136,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             }}
             ms={5000}
             tutorial={translate('discover.pickOneThing')}
-          />
+          /> */}
 
           {!loadingUserRecommendations &&
             !recommendedUser &&
@@ -1273,6 +1271,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                         elementWithCommentsWrapperRef?.current?.show()
                       }
                     }}
+                    mutateUpdateUserProfile={mutateUpdateUserProfile}
                   />
                 </Reanimated.View>
               </Animated.View>
