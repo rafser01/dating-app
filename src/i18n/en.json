@@ -71,7 +71,9 @@
     "wouldLikeToBlock": "Would you like to block this account?",
     "successMessageOnBlock": "Account successfully blocked",
     "wouldLikeToReportPost": "Would you like to report this content?",
-    "wouldLikeToReportAndBlock": "Would you like to report and block?"
+    "wouldLikeToReportAndBlock": "Would you like to report and block?",
+    "seeSomeYouAre": "See someone you’re into? Send a like to help us learn your type.",
+    "okGotIt": "Ok, got it"
   },
   "itsAMatch": {
     "conversationError": "Conversation Error",

@@ -5,6 +5,7 @@ import { Text } from '../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { typography } from '../../theme/typography'
 import { scale } from '../../utils/media'
+import { palette } from '../../theme'
 
 const ABOUT_FONT_SIZE = SCREEN_WIDTH * 0.0675
 
@@ -72,4 +73,16 @@ export const styles = StyleSheet.create({
   flex1: { flex: 1 },
   marginHorizontal20: { marginLeft: -20, marginRight: -20 },
   flexEnd: { alignSelf: 'flex-end' },
+  dividerStyle: {
+    height: 0.6,
+    width: '100%',
+    backgroundColor: palette.gradientGray3,
+    marginVertical: 20,
+    alignSelf: 'center',
+  },
+  tutorialContainer: {
+    justifyContent: 'center',
+    borderRadius: 15,
+    paddingHorizontal: 10,
+  },
 })

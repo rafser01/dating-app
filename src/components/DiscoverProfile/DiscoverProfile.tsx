@@ -81,6 +81,12 @@ import { palette } from '../../theme'
 import { SCREEN_WIDTH } from '../../constants'
 import { SCREEN_HEIGHT } from '../../constants'
 import { dynamicCSS } from '../../utils/styleUtils'
+import { translate } from '../../i18n'
+import Divider from '../Divider'
+import { RestyleText } from '../ReStyleText'
+import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
+import { ReStylePressAble } from '../Pressable/ReStylePressable'
+import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
 
 const DiscoverProfile = forwardRef(
   (
@@ -701,7 +707,7 @@ const DiscoverProfile = forwardRef(
       position: 'absolute',
       bottom: 35, right: 30,
       width: interpolate(isExpandingTutorial.value, [0, 1], [0, SCREEN_WIDTH * .75]),
-      height: interpolate(isExpandingTutorial.value, [0, 1], [0, 220]),
+      height: interpolate(isExpandingTutorial.value, [0, 1], [0, SCREEN_WIDTH * .75]),
       
     overflow: 'hidden',
     borderWidth: 10,
@@ -753,7 +759,7 @@ const DiscoverProfile = forwardRef(
         {/* pic 1 */}
         {imageUrls[0] && (
           <ChildBlurView style={image1Style}>
-            <Animated.View ref={pic1ViewRef} collapsable={false}>        
+            <Animated.View ref={pic1ViewRef} collapsable={false}>
               <PhotoCard
                 onLoadEnd={() =>
                   dispatch(updateImageLoader({ key: '0', value: false }))
@@ -763,43 +769,65 @@ const DiscoverProfile = forwardRef(
               {!showHideHeartIcon && (
                 <Animated.View>
                   {/** Tutorial Modal */}
-                  <Animated.View style={tutorialStyle}>
-                    <Text>If you like someone, pick one thing to like</Text>
+                  <Animated.View
+                    style={[tutorialStyle, styles.tutorialContainer]}>
+                    <RestyleText
+                      fontFamily="Source Serif 4"
+                      fontSize={24}
+                      fontWeight={IS_IOS ? '600' : '100'}>
+                      {translate('discover.seeSomeYouAre')}
+                    </RestyleText>
+                    <View style={styles.dividerStyle} />
+                    <ReStyleButtonContainer>
+                      <RestyleText
+                        fontFamily="poppins-semibold"
+                        fontSize={IS_BIG_SCREEN ? 16 : 15}
+                        color="primary">
+                        {translate('discover.okGotIt')}
+                      </RestyleText>
+                    </ReStyleButtonContainer>
                   </Animated.View>
-                  <Animated.View style={{ borderWidth: 5, borderRadius: 33, borderColor: 'transparent',
-                   position: 'absolute', right: 7, bottom: 15, zIndex: 1000}}>
-                  <HeartButton
-                    hide={hideLikeButton}
-                    userId={user.id}
-                    onPressed={() => {
-                      if (getUpdateData()?.isScrolling) {
-                        onPressOnScrolling()
-                        return
-                      }
-                      getSelectedComponentMeasurement(
-                        pic1ViewRef,
-                        'image'
-                      ).then((v) =>
-                        animateToCenter(
-                          v as SelectedComponent,
-                          {
-                            translateY: animateView1ImagePosition,
-                            zIndex: zIndexOfImage1,
-                          },
-                          () => {
-                            zIndexOfImage1.value = withTiming(
-                              Z_INDEX_OF_IMAGE,
-                              { duration: DURATION_D }
-                            )
-                          }
+                  <Animated.View
+                    style={{
+                      borderWidth: 5,
+                      borderRadius: 33,
+                      borderColor: 'transparent',
+                      position: 'absolute',
+                      right: 7,
+                      bottom: 15,
+                      zIndex: 1000,
+                    }}>
+                    <HeartButton
+                      hide={hideLikeButton}
+                      userId={user.id}
+                      onPressed={() => {
+                        if (getUpdateData()?.isScrolling) {
+                          onPressOnScrolling()
+                          return
+                        }
+                        getSelectedComponentMeasurement(
+                          pic1ViewRef,
+                          'image'
+                        ).then((v) =>
+                          animateToCenter(
+                            v as SelectedComponent,
+                            {
+                              translateY: animateView1ImagePosition,
+                              zIndex: zIndexOfImage1,
+                            },
+                            () => {
+                              zIndexOfImage1.value = withTiming(
+                                Z_INDEX_OF_IMAGE,
+                                { duration: DURATION_D }
+                              )
+                            }
+                          )
                         )
-                      )
-                      onImageLikePress(0)
-                    }}
-                    disabled={isOutOfLikes}
-                  />
-                  
-                    </Animated.View>
+                        onImageLikePress(0)
+                      }}
+                      disabled={isOutOfLikes}
+                    />
+                  </Animated.View>
                 </Animated.View>
               )}
             </Animated.View>
