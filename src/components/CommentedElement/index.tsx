@@ -79,7 +79,6 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       queryFn: () => getUserQuotes(user?.id),
       enabled: !prompts,
     })
-
     const commentMarginTopForShortView = useSharedValue(0)
     const containerShortViewOpacity = useSharedValue(0)
     const commentShortViewOpacity = useSharedValue(0)
@@ -233,7 +232,6 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       ),
       borderRadius: interpolate(isExpanding.value, [0, 1], [10, 20]),
     }))
-
     if (type == 'quote' && (!prompts || !userQuotesData)) {
       return null
     }
@@ -299,7 +297,6 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         ['transparent', palette.white]
       ),
     }))
-
     return (
       <>
         <TouchableAnimatedView
@@ -337,10 +334,13 @@ export const CommentedElement: React.FC<Props> = forwardRef(
                 numberOfLines={2}
                 ellipsizeMode="tail"
                 style={dynamicCSS('marginTop', Platform.OS == 'ios' ? 0 : -10)}>
-                {comment ||
-                  translate('likesDecision.liked_your_prompt', {
-                    name: recommend_user.first_name,
-                  })}
+                {comment || recommend_user?.liked_quote_id
+                  ? translate('likesDecision.liked_your_prompt', {
+                      name: recommend_user.first_name,
+                    })
+                  : translate('likesDecision.liked_your_photo', {
+                      name: recommend_user.first_name,
+                    })}
               </RestyleText>
             </Animated.View>
             <Animated.View style={commentViewTriAngle}></Animated.View>
