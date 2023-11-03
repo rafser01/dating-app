@@ -7,7 +7,6 @@ import {
   Image as RNImage,
   ImageBackground,
 } from 'react-native'
-import { ScrollView } from 'react-native-gesture-handler'
 
 import {
   SettingsContainer,
@@ -170,7 +169,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             <RestyleText
               fontFamily="poppins-medium"
               color="black"
-              fontSize={13}>
+              fontSize={IS_BIG_SCREEN ? 13 : 14}>
               {translate('settings.Upgrade')}
             </RestyleText>
           </SubscribeContainer>
