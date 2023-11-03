@@ -102,13 +102,17 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           )}
           <Box paddingLeft={'ten'} marginVertical={'medium'}>
             <RestyleText
-              style={dynamicCSS('marginBottom', 5)}
+              style={[
+                dynamicCSS('marginBottom', 5),
+                styles.fontWeightForAndroid,
+              ]}
               fontFamily="poppins-semibold"
               fontSize={25}
               color="black">
               {user?.first_name}
             </RestyleText>
             <RestyleText
+              style={styles.fontWeightForAndroid}
               fontFamily="poppins-semibold"
               fontSize={13}
               color="black">
@@ -151,7 +155,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           fontSize={14}
           textAlign="center"
           color="white"
-          style={dynamicCSS('width', '70%')}>
+          style={[dynamicCSS('width', '70%'), styles.fontWeightForAndroid]}>
           {translate('settings.getSeenSooner')}
         </RestyleText>
         {connected &&
@@ -159,6 +163,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <SubscribeContainer
             onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
             <RestyleText
+              style={styles.fontWeightForAndroid}
               fontFamily="poppins-semibold"
               color="black"
               fontSize={IS_BIG_SCREEN ? 13 : 14}>
@@ -198,6 +203,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               </Box>
               <Box>
                 <RestyleText
+                  style={styles.fontWeightForAndroid}
                   fontFamily="poppins-semibold"
                   fontSize={IS_BIG_SCREEN ? 16 : 15}
                   marginLeft={'large'}>
@@ -262,6 +268,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               </Box>
               <Box flexDirection="column">
                 <RestyleText
+                  style={styles.fontWeightForAndroid}
                   fontFamily="poppins-semibold"
                   fontSize={IS_BIG_SCREEN ? 16 : 15}
                   marginLeft={'large'}>
@@ -311,6 +318,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                 />
               </Box>
               <RestyleText
+                style={styles.fontWeightForAndroid}
                 fontFamily="poppins-semibold"
                 fontSize={IS_BIG_SCREEN ? 16 : 15}
                 marginLeft={'large'}>
@@ -345,6 +353,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                 />
               </Box>
               <RestyleText
+                style={styles.fontWeightForAndroid}
                 fontFamily="poppins-semibold"
                 fontSize={IS_BIG_SCREEN ? 16 : 15}
                 marginLeft={'large'}>

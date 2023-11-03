@@ -3,7 +3,7 @@ import Text from '../../components/Text'
 import { Color } from '../../theme/color'
 import { scale } from '../../utils/media'
 
-import { StyleSheet } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 import { palette, theme, typography } from '../../theme'
 import { SCREEN_HEIGHT } from '../../constants'
 
@@ -142,4 +142,5 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
     overflow: 'hidden',
   },
+  fontWeightForAndroid: Platform.OS == 'android' ? { fontWeight: '700' } : {},
 })

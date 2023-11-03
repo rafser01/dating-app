@@ -125,4 +125,5 @@ export const styles = StyleSheet.create({
     marginTop: SCREEN_HEIGHT * 0.19,
     paddingHorizontal: SCREEN_WIDTH * 0.075,
   },
+  fontWeightForAndroid: Platform.OS == 'android' ? { fontWeight: '700' } : {},
 })

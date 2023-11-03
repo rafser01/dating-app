@@ -245,7 +245,11 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
             </Box>
             <RestyleText
               fontWeight={IS_IOS ? '700' : '100'}
-              fontFamily={typography.sourceSerif4}
+              fontFamily={
+                IS_IOS
+                  ? typography.sourceSerif4
+                  : typography['SourceSerif4_18pt-SemiBold']
+              }
               color="white"
               textAlign="center"
               fontSize={26}

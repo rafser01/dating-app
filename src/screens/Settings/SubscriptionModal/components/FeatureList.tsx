@@ -1,4 +1,9 @@
-import { StyleSheet, Image as RNImage, ImageSourcePropType } from 'react-native'
+import {
+  StyleSheet,
+  Image as RNImage,
+  ImageSourcePropType,
+  Platform,
+} from 'react-native'
 import React from 'react'
 import { Box } from '../../../../components/Box'
 import { RestyleText } from '../../../../components/ReStyleText'
@@ -22,6 +27,7 @@ const FeatureList: React.FC<featureProps> = ({
       paddingVertical={'five'}>
       <RNImage source={imgSource} style={styles.imgStyle} />
       <RestyleText
+        style={styles.fontWeightForAndroid}
         fontFamily="poppins-semibold"
         fontSize={15}
         textAlign="center"
@@ -36,4 +42,5 @@ export default FeatureList
 
 const styles = StyleSheet.create({
   imgStyle: { height: 45, width: 45, resizeMode: 'contain', marginRight: 15 },
+  fontWeightForAndroid: Platform.OS == 'android' ? { fontWeight: '700' } : {},
 })

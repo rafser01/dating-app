@@ -78,7 +78,7 @@ export const Package: React.FC<PackageProps> = ({
         <RestyleText
           fontFamily="poppins-semibold"
           color="dark"
-          style={styles.priceText}
+          style={[styles.priceText, styles.fontWeightForAndroid]}
           fontSize={IS_BIG_SCREEN ? 15 : 13}
           textAlign="center">
           {price}
