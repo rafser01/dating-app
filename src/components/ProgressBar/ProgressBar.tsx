@@ -112,7 +112,7 @@ const ProgressBar: React.FC<Props> = ({ text, type, step, hasCloseIcon }) => {
   // Progress bar max height SCREEN_HEIGHT * .20 & status bar SCREEN_HEIGHT * .03
   const closeIconHeight = SCREEN_HEIGHT * 0.04
   const textGroupHeight = SCREEN_HEIGHT * 0.05
-  const screenIconheight = SCREEN_HEIGHT * 0.08
+  const screenIconheight = SCREEN_HEIGHT * (IS_IOS ? 0.08 : 0.045)
 
   const renderRemainingSteps = () => {
     const items = []
