@@ -37,24 +37,24 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: 25,
+    marginHorizontal: 30,
   },
   welcomeInnerContainer: {
     flex: 1,
+    width: "100%",
     flexDirection: 'column',
     justifyContent: 'center',
-    alignItems: 'center',
   },
   welcomeText: {
     fontWeight: Platform.OS == 'ios' ? '700' : '100',
     color: Color.BLACK,
-    letterSpacing: 1,
-    fontSize: 30,
+    letterSpacing: -0.25,
+    fontSize: 32,
     marginBottom: 42,
     fontFamily:
       Platform.OS == 'ios' ? typography.sourceSerif4 : 'SourceSerif4_36pt-Bold',
-    lineHeight: 40,
-    left: -10,
+    lineHeight: 36,
+    textAlign: 'left'
   },
   welcomeGrapeImage: {
     height: 200,
