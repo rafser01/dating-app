@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Modal, TextInput, SafeAreaView} from 'react-native'
+import { Modal, TextInput, SafeAreaView } from 'react-native'
 import {
   TProfileAnswersQuote,
   TUserQuote,

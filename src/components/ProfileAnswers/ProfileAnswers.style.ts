@@ -27,7 +27,6 @@ export const profileAnswerStyle = StyleSheet.create({
   },
   promptAnswer: {
     fontFamily: typography['poppins'],
-
     fontSize: 14,
     color: palette.grey8,
     paddingTop: 5,

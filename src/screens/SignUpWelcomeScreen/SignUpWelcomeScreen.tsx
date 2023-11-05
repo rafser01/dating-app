@@ -37,24 +37,25 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: 30,
+    marginHorizontal: 35,
+    paddingLeft: 5,
   },
   welcomeInnerContainer: {
     flex: 1,
-    width: "100%",
+    width: '100%',
     flexDirection: 'column',
     justifyContent: 'center',
   },
   welcomeText: {
     fontWeight: Platform.OS == 'ios' ? '700' : '100',
     color: Color.BLACK,
-    letterSpacing: -0.25,
-    fontSize: 32,
+    letterSpacing: -0.05,
+    fontSize: SCREEN_WIDTH * 0.0675 * 1.2,
     marginBottom: 42,
     fontFamily:
       Platform.OS == 'ios' ? typography.sourceSerif4 : 'SourceSerif4_36pt-Bold',
-    lineHeight: 36,
-    textAlign: 'left'
+    lineHeight: 38,
+    textAlign: 'left',
   },
   welcomeGrapeImage: {
     height: 200,
@@ -67,6 +68,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: theme.colors.primary,
+    position: 'absolute',
+    bottom: 0,
   },
   welcomeButtonText: {
     fontStyle: 'normal',
