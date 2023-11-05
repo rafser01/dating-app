@@ -124,7 +124,6 @@ export const ProfileAnswersQuote = styled(Text)`
 
 export const styles = StyleSheet.create({
   safeView: { flex: 1 },
-  innerContainer: { marginTop: 40 },
   headerButton: { position: 'absolute', top: 15, left: 20 },
   doneButtonStyle: { position: 'absolute', top: 15, right: 20 },
   promptTextStyle: {

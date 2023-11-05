@@ -1,7 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Modal, TextInput, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
-
+import { Modal, TextInput, SafeAreaView} from 'react-native'
 import {
   TProfileAnswersQuote,
   TUserQuote,
@@ -29,6 +27,7 @@ import { testAutomationIds } from '../../constants'
 import { ListOfTitle } from './ListOfTitles'
 import { RestyleText } from '../ReStyleText'
 import { typography } from '../../theme'
+import { Box } from '../Box'
 
 type Props = {
   visible: boolean
@@ -78,7 +77,7 @@ const ProfileAnswersModal = ({
         />
       ) : (
         <SafeAreaView style={styles.safeView}>
-          <View style={styles.innerContainer}>
+          <Box>
             <ProfileAnswersModalHeader>
               <RestyleText
                 fontFamily="poppins-semibold"
@@ -161,7 +160,7 @@ const ProfileAnswersModal = ({
                 {numCharsRemaining}
               </Text>
             </ProfileAnswersModalBody>
-          </View>
+          </Box>
         </SafeAreaView>
       )}
 
