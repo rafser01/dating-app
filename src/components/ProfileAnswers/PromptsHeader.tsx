@@ -60,8 +60,8 @@ export const PromptsHeader: React.FC<Props> = ({
           alignItems="center"
           style={dynamicCSS('width', '33%')}>
           <RestyleText
-            fontSize={16}
-            fontFamily="poppins-medium"
+            fontSize={17}
+            fontFamily="poppins-semibold"
             fontWeight={IS_IOS ? '600' : '700'}>
             {translate('profileAnswers.prompts')}
           </RestyleText>

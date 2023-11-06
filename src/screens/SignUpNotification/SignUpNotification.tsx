@@ -109,7 +109,7 @@ const SignUpNotificationScreen = ({ navigation }: SignUpNotificationProps) => {
               style={
                 isEnabled === null
                   ? styles.defaultButtonStyle
-                  : !isEnabled
+                  : isEnabled === false
                   ? styles.selectedButton
                   : styles.unSelectedButton
               }

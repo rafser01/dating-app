@@ -58,6 +58,8 @@ const ProfileAnswer = ({
           }>
           <RestyleText
             fontSize={14}
+            numberOfLines={1}
+            ellipsizeMode="tail"
             style={
               !!answer.prompt && answer.prompt.text !== ''
                 ? profileAnswerStyle.validPromptTitle

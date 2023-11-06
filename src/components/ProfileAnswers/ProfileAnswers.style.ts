@@ -12,7 +12,7 @@ export const profileAnswerStyle = StyleSheet.create({
     fontSize: 15,
   },
   defaultPromptTitle: {
-    fontFamily: typography['poppins'],
+    fontFamily: typography['poppins-medium'],
     color: palette.grey8,
     fontStyle: 'italic',
     fontWeight: '400',
