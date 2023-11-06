@@ -2,7 +2,8 @@ import { StyleSheet } from 'react-native'
 
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { Color } from '../../theme/color'
-import { theme } from '../../theme'
+import { theme, typography } from '../../theme'
+import { IS_IOS } from '../../constants/breakpoint'
 
 export const styles = StyleSheet.create({
   container: {
@@ -28,7 +29,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-around',
     backgroundColor: theme.colors.white,
     height: SCREEN_HEIGHT / 3,
-    paddingHorizontal: 20,
+    paddingHorizontal: 25,
     paddingTop: 25,
     borderTopRightRadius: 15,
     borderTopLeftRadius: 15,
@@ -45,6 +46,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: SCREEN_HEIGHT * 0.001,
     backgroundColor: theme.colors.white3,
+    marginTop: 20,
   },
   okayContainer: {
     height: '30%',
@@ -65,5 +67,12 @@ export const styles = StyleSheet.create({
   sizesOther: {
     fontSize: 35,
     lineHeight: 50,
+  },
+  tutorialText: {
+    fontSize: 30,
+    fontFamily: IS_IOS
+      ? 'SourceSerif4-Semibold'
+      : typography['SourceSerif4_18pt-SemiBold'],
+    marginTop: '10%',
   },
 })

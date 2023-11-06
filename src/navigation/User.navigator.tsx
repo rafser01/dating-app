@@ -53,7 +53,10 @@ export function UserNavigator(props: Props) {
         children={() => (
           <SettingsScreen params={route?.params || {}} {...props} />
         )}
-        options={{ header: () => <TabHeader title="Settings" divider /> }}
+        options={{
+          header: () => <TabHeader title="Settings" divider />,
+          headerShown: false,
+        }}
       />
       <Stack.Screen
         name="PROFILE_NAVIGATOR"

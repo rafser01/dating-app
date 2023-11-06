@@ -36,7 +36,7 @@ import { translate } from '../../../i18n'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../../store'
 import { useDispatch } from 'react-redux'
-import { palette } from '../../../theme'
+import { palette, typography } from '../../../theme'
 import { Divider } from '../../../components'
 import { SectionTitle } from '../../../components/SectionTitle'
 import { Box } from '../../../components/Box'
@@ -56,7 +56,6 @@ import {
   MASS_ATTENDANCE_LIST,
 } from '../../../constants/SettingsConstant'
 import { EditProfileSelectionType } from './EditProfileSelectionType/EditProfileSelectionType'
-import { SCREEN_WIDTH } from '../../../constants'
 import { EditProfileAge } from './EditProfileAge'
 import { EditLocation } from './EditLocation'
 import { EditHeight } from './EditHeight'
@@ -135,7 +134,10 @@ const SettingsEditProfile = () => {
   const [typeOfModal, setTypeOfModal] = useState<
     typeof ABOUT_ME_ENTITIES[number] | null
   >(null)
-
+  /*
+   * bug: UI issue in the Profile screen: The right arrow icons, whether visible or always hidden,
+   * are not aligned on the same right side.
+   */
   const dispatch = useDispatch<AppDispatch>()
   const AboutMeEntity: React.FC<AboutMeEntityProps> = ({
     title,
@@ -151,7 +153,7 @@ const SettingsEditProfile = () => {
           justifyContent="space-between"
           paddingVertical="small"
           flexDirection="row">
-          <Box flexDirection="column" width={SCREEN_WIDTH * 0.6}>
+          <Box flexDirection="column" flexShrink={1}>
             <Box flexDirection="row">
               <RestyleText
                 fontFamily="Poppins-Regular"
@@ -185,10 +187,14 @@ const SettingsEditProfile = () => {
               {value ? value : placeHolder}
             </RestyleText>
           </Box>
-          <Box flexDirection="row" alignItems="center">
+          <Box
+            flexDirection="row"
+            alignItems="center"
+            flexShrink={0}
+            paddingLeft={'small'}>
             {visibility != undefined && (
               <RestyleText
-                fontWeight="500"
+                fontFamily={typography['poppins-medium']}
                 paddingRight="small"
                 color="paragraph">
                 {visibility}
@@ -366,6 +372,7 @@ const SettingsEditProfile = () => {
           <SettingTitleText>{translate('settings.myPhotos')}</SettingTitleText>
           {userImages && (
             <UploadImage
+              isPostEdit={true}
               showPrompt={false}
               showRequired={false}
               required={REQUIRED_PHOTOS_QUANTITY}

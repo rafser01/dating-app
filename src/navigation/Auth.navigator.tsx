@@ -4,7 +4,6 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import LandingScreen from '../screens/Landing'
 import SignUpBirthdayScreen from '../screens/SignUpBirthday'
 import SignUpGenderScreen from '../screens/SignUpGender'
-import SignUpGoToMassScreen from '../screens/SignUpGoToMass'
 import SignUpLocationScreen from '../screens/SignUpLocation'
 import SignUpNameScreen from '../screens/SignUpName'
 import SignUpEmailScreen from '../screens/SignUpEmail'
@@ -15,16 +14,17 @@ import SignUpPhoneNumberScreen from '../screens/SignUpPhoneNumber'
 import SignUpPhotosScreen from '../screens/SignUpPhotos'
 import SignUpProfileAnswers from '../screens/SignUpProfileAnswers'
 import { palette } from '../theme/palette'
-import WelcomeScreen from '../screens/Welcome'
+import { GatherAnimationLogo } from '../screens/Splash/GatherAnimationLogo'
 import SignUpWelcomeScreen from '../screens/SignUpWelcomeScreen'
 import SignUpHeightScreen from '../screens/SignUpHeight/SignUpHeight'
 import SignUpSingleAnswerScreen from '../screens/SignUpSingleAnswer'
 import { RootState } from '../store'
 import { useSelector } from 'react-redux'
 import { useNavigation } from '@react-navigation/native'
-import { SIGN_UP_SCREENS } from '../constants'
+import { SCREEN_HEIGHT, SCREEN_WIDTH, SIGN_UP_SCREENS } from '../constants'
 import SignUpOptionsListScreen from '../screens/SignUpOptionsList/SignUpOptionsList'
 import { SignUpOptionsListVersion } from '../screens/SignUpOptionsList'
+import { Box } from '../components/Box'
 
 export type AuthParamList = {
   LANDING_SCREEN: undefined
@@ -55,6 +55,10 @@ export type AuthParamList = {
   SIGN_UP_HEIGHT_SCREEN: undefined
   SIGN_UP_SINGLE_ANSWER_SCREEN: undefined
   SIGN_UP_OPTIONS_LIST_SCREEN: undefined
+  AUTH_LOADING: undefined
+  SIGN_UP_OPTIONS_LIST_SCREEN_MASS: undefined
+  SIGN_UP_OPTIONS_LIST_SCREEN_CHURCH_TEACHING: undefined
+  SIGN_UP_OPTIONS_LIST_SCREEN_DATING_INTENTION: undefined
 }
 
 const Stack = createNativeStackNavigator<AuthParamList>()
@@ -75,37 +79,42 @@ export function AuthNavigator() {
       if (user?.pending_signup_step) {
         let source = -1
         switch (user.pending_signup_step) {
-          case 'SIGN_UP_HIGHEST_EDUCATION_SCREEN':
+          case 'SIGN_UP_OPTIONS_LIST_SCREEN':
             source = SignUpOptionsListVersion.HIGHEST_EDUCATION_LEVEL
             break
-          case 'SIGN_UP_GO_TO_MASS_SCREEN':
+          case 'SIGN_UP_OPTIONS_LIST_SCREEN_MASS':
             source = SignUpOptionsListVersion.MASS_ATTENDANCE
             break
-          case 'SIGN_UP_CHURCH_TEACHINGS_SCREEN':
+          case 'SIGN_UP_OPTIONS_LIST_SCREEN_CHURCH_TEACHING':
             source = SignUpOptionsListVersion.CHURCH_TEACHINGS
             break
-          case 'SIGN_UP_DATING_INTENTIONS_SCREEN':
+          case 'SIGN_UP_OPTIONS_LIST_SCREEN_DATING_INTENTION':
             source = SignUpOptionsListVersion.DATING_INTENTIONS
             break
         }
         if (source > -1) {
           // eslint-disable-next-line @typescript-eslint/ban-ts-comment
           // @ts-ignore
-          navigation.navigate('AUTH_NAVIGATOR', {
-            screen: user?.pending_signup_step,
-            params: {
-              typeOfEdit: 'sign_up',
-              source: source,
-            },
+          navigateWithLoading(3500, () => {
+            navigation.navigate('AUTH_NAVIGATOR', {
+              screen: user?.pending_signup_step,
+              params: {
+                typeOfEdit: 'sign_up',
+                source: source,
+              },
+            })
           })
         } else {
           // eslint-disable-next-line @typescript-eslint/ban-ts-comment
           // @ts-ignore
-          navigation.navigate('AUTH_NAVIGATOR', {
-            screen: user?.pending_signup_step,
-            params: {
-              typeOfEdit: 'sign_up',
-            },
+
+          navigateWithLoading(3500, () => {
+            navigation.navigate('AUTH_NAVIGATOR', {
+              screen: user?.pending_signup_step,
+              params: {
+                typeOfEdit: 'sign_up',
+              },
+            })
           })
         }
         return
@@ -120,6 +129,25 @@ export function AuthNavigator() {
       })
     }
   }, [])
+
+  const navigateWithLoading = (duration, callBack) => {
+    navigation.navigate('AUTH_LOADING')
+    setTimeout(() => {
+      callBack()
+    }, duration)
+  }
+
+  const Loader = () => {
+    return (
+      <Box
+        width={SCREEN_WIDTH}
+        height={SCREEN_HEIGHT}
+        justifyContent="center"
+        alignItems="center">
+        <GatherAnimationLogo />
+      </Box>
+    )
+  }
 
   return (
     <Stack.Navigator
@@ -178,10 +206,6 @@ export function AuthNavigator() {
         component={SignUpHeightScreen}
       />
       <Stack.Screen
-        name="SIGN_UP_GO_TO_MASS_SCREEN"
-        component={SignUpGoToMassScreen}
-      />
-      <Stack.Screen
         name="SIGN_UP_PROFILE_WITH_PERSONALITY_INFO_SCREEN"
         component={SignUpWelcomeScreen}
         initialParams={{
@@ -229,7 +253,14 @@ export function AuthNavigator() {
         }}
       />
 
-      <Stack.Screen name="SIGN_UP_WELCOME_SCREEN" component={WelcomeScreen} />
+      <Stack.Screen
+        name="SIGN_UP_WELCOME_SCREEN"
+        component={SignUpWelcomeScreen}
+        initialParams={{
+          version: 3,
+        }}
+      />
+      <Stack.Screen name="AUTH_LOADING" component={Loader} />
     </Stack.Navigator>
   )
 }

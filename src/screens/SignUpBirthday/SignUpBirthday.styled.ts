@@ -22,17 +22,16 @@ export const SignUpBirthdayAgeContainer = styled(View)`
 `
 
 export const SignUpBirthdayAgeText = styled(Text)`
-  font-weight: bold;
   font-size: 32px;
   align-self: center;
 `
 
 export const SignUpBirthdayCantChangeText = styled(Text)`
-  font-weight: normal;
-  font-size: 18px;
+  font-size: 16px;
   align-self: center;
-  color: ${theme.colors.grey4};
+  color: ${theme.colors.grey8};
   margin-top: 10px;
+  font-family: ${typography.poppins};
 `
 
 export const SignUpConfirmationBackground = styled(View)`

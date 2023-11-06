@@ -4,7 +4,6 @@ import { Title, Text } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import styled from 'styled-components/native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
-import { Color } from '../../theme/color'
 import { typography } from '../../theme/typography'
 
 export const LandingContainer = styled(View)`
@@ -13,12 +12,12 @@ export const LandingContainer = styled(View)`
 
 export const LandingSafeArea = styled(SafeAreaView)`
   flex: 1;
-  background-color: ${Color.PURPLE};
+  background: rgba(0, 0, 0, 0.25);
 `
 
 export const LandingLogoContainer = styled(View)`
   flex-direction: column;
-  bottom: ${SCREEN_HEIGHT * 0.55}px;
+  bottom: ${SCREEN_HEIGHT * 0.66}px;
   position: absolute;
   align-self: center;
   justify-content: center;
@@ -42,8 +41,8 @@ export const LandingSubTitle = styled(Text)`
 
 export const LandingActions = styled(View)`
   margin-top: auto;
-  padding-horizontal: ${SCREEN_WIDTH * 0.125}px;
-  margin-bottom: ${SCREEN_HEIGHT * 0.125}px;
+  padding-horizontal: ${SCREEN_WIDTH * 0.05}px;
+  margin-bottom: ${SCREEN_HEIGHT * 0.01}px;
 `
 
 // prettier-ignore

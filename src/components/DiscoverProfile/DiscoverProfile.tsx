@@ -46,6 +46,7 @@ import { useDispatch } from 'react-redux'
 import { updateFriendQuotes, updateSelectedElement } from '../../store/likes'
 import Animated, {
   interpolate,
+  interpolateColor,
   runOnJS,
   useAnimatedStyle,
   useSharedValue,
@@ -75,9 +76,17 @@ import DotIcon from '../../assets/icons/elipses.png'
 import { updateImageLoader } from '../../store/common'
 import { SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF } from '../../constants/staticValue'
 import { useNavigation } from '@react-navigation/native'
+import useOnceCall from '../../hooks/use-one-call/use-one-call'
+import { palette, typography } from '../../theme'
+import { SCREEN_WIDTH } from '../../constants'
 import { SCREEN_HEIGHT } from '../../constants'
 import { dynamicCSS } from '../../utils/styleUtils'
-import { palette } from '../../theme'
+import { translate } from '../../i18n'
+
+import { RestyleText } from '../ReStyleText'
+import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
+
+import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
 
 const DiscoverProfile = forwardRef(
   (
@@ -109,6 +118,7 @@ const DiscoverProfile = forwardRef(
       onAnimateStop,
       getUpdateData,
       show,
+      mutateUpdateUserProfile,
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -692,6 +702,41 @@ const DiscoverProfile = forwardRef(
         )
       }
     }
+    const isExpandingTutorial = useSharedValue(0)
+    const tutorialStyle = useAnimatedStyle(() => ({
+      backgroundColor: interpolateColor(
+        isExpandingTutorial.value,
+        [0, 1],
+        ['transparent', palette.white]
+      ),
+      position: 'absolute',
+      bottom: 35,
+      right: 30,
+      width: interpolate(
+        isExpandingTutorial.value,
+        [0, 1],
+        [0, SCREEN_WIDTH * 0.75]
+      ),
+      height: interpolate(
+        isExpandingTutorial.value,
+        [0, 1],
+        [0, SCREEN_WIDTH * 0.75]
+      ),
+
+      overflow: 'hidden',
+      borderWidth: 10,
+      borderColor: 'transparent',
+      justifyContent: 'center',
+      borderRadius: 15,
+      paddingHorizontal: 10,
+    }))
+    useOnceCall(() => {
+      if (!authUser?.tutorial_watched && from == 'discover') {
+        setTimeout(() => {
+          isExpandingTutorial.value = withTiming(1, { duration: 500 })
+        }, 3000)
+      }
+    }, !!authUser)
 
     const [intenSityState, setIntenSity] = useState<number>(0)
     return (
@@ -738,38 +783,74 @@ const DiscoverProfile = forwardRef(
                 imageUrl={imageUrls[0]}
               />
               {!showHideHeartIcon && (
-                <DiscoverProfileLikeContainer>
-                  <HeartButton
-                    hide={hideLikeButton}
-                    userId={user.id}
-                    onPressed={() => {
-                      if (getUpdateData()?.isScrolling) {
-                        onPressOnScrolling()
-                        return
+                <Animated.View>
+                  {/** Tutorial Modal */}
+
+                  <Animated.View style={tutorialStyle}>
+                    <RestyleText
+                      style={dynamicCSS('marginTop', '5%')}
+                      fontFamily={
+                        IS_IOS
+                          ? typography.sourceSerif4
+                          : typography['SourceSerif4_18pt-SemiBold']
                       }
-                      getSelectedComponentMeasurement(
-                        pic1ViewRef,
-                        'image'
-                      ).then((v) =>
-                        animateToCenter(
-                          v as SelectedComponent,
-                          {
-                            translateY: animateView1ImagePosition,
-                            zIndex: zIndexOfImage1,
-                          },
-                          () => {
-                            zIndexOfImage1.value = withTiming(
-                              Z_INDEX_OF_IMAGE,
-                              { duration: DURATION_D }
-                            )
-                          }
+                      fontSize={26}
+                      letterSpacing={-0.7}
+                      fontWeight={IS_IOS ? '600' : '100'}>
+                      {translate('discover.seeSomeYouAre')}
+                    </RestyleText>
+                    <View style={styles.dividerStyle} />
+                    <ReStyleButtonContainer
+                      onPress={() => {
+                        mutateUpdateUserProfile &&
+                          mutateUpdateUserProfile({
+                            tutorial_watched: true,
+                          })
+                        isExpandingTutorial.value = withTiming(0, {
+                          duration: 500,
+                        })
+                      }}>
+                      <RestyleText
+                        fontFamily="poppins-semibold"
+                        fontSize={IS_BIG_SCREEN ? 16 : 15}
+                        color="primary">
+                        {translate('discover.okGotIt')}
+                      </RestyleText>
+                    </ReStyleButtonContainer>
+                  </Animated.View>
+                  <Animated.View style={styles.heartButtonContainer}>
+                    <HeartButton
+                      hide={hideLikeButton}
+                      userId={user.id}
+                      onPressed={() => {
+                        if (getUpdateData()?.isScrolling) {
+                          onPressOnScrolling()
+                          return
+                        }
+                        getSelectedComponentMeasurement(
+                          pic1ViewRef,
+                          'image'
+                        ).then((v) =>
+                          animateToCenter(
+                            v as SelectedComponent,
+                            {
+                              translateY: animateView1ImagePosition,
+                              zIndex: zIndexOfImage1,
+                            },
+                            () => {
+                              zIndexOfImage1.value = withTiming(
+                                Z_INDEX_OF_IMAGE,
+                                { duration: DURATION_D }
+                              )
+                            }
+                          )
                         )
-                      )
-                      onImageLikePress(0)
-                    }}
-                    disabled={isOutOfLikes}
-                  />
-                </DiscoverProfileLikeContainer>
+                        onImageLikePress(0)
+                      }}
+                      disabled={isOutOfLikes}
+                    />
+                  </Animated.View>
+                </Animated.View>
               )}
             </Animated.View>
           </ChildBlurView>

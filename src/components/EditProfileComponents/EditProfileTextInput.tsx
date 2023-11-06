@@ -1,7 +1,7 @@
 import React, { Dispatch, SetStateAction } from 'react'
 
 import { Box } from '../Box'
-import { TextInput, StyleSheet } from 'react-native'
+import { SignUpInput } from '../Input/SignupInput'
 
 type Props = {
   inputValue: string
@@ -19,24 +19,13 @@ export const EditProfileTextInput: React.FC<Props> = ({
     <Box
       borderBottomWidth={1}
       borderBottomColor="black"
-      marginHorizontal="medium"
       height={40}
       justifyContent="center">
-      <TextInput
+      <SignUpInput
         value={inputValue}
-        onChangeText={setInputValue}
-        style={[
-          styles.input,
-          // eslint-disable-next-line
-          { fontStyle: !inputValue?.length ? 'italic' : 'normal' },
-        ]}
-        placeholder={placeHolder}
-        placeholderTextColor="#999999"
+        setValue={setInputValue}
+        placeHolderText={placeHolder}
       />
     </Box>
   )
 }
-
-const styles = StyleSheet.create({
-  input: { fontSize: 20, fontFamily: 'Poppins-Medium', fontWeight: '500' },
-})

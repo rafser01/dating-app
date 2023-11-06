@@ -86,7 +86,7 @@ export const ShareWithFriends: React.FC<Props> = ({ navigation }) => {
               fontSize={22}
               color="white">
               {translate('refer.doYouHaveFriendsIn', {
-                places: 'DC or Chicago',
+                places: 'DC',
               })}
             </RestyleText>
           </Box>

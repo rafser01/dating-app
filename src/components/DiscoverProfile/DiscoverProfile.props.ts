@@ -1,7 +1,7 @@
 import { MutableRefObject, ReactElement } from 'react'
 import { View } from 'react-native'
 import { TUpsertGradeRequest } from '../../fetchers/grades.types'
-import { RecommendedUser } from '../../fetchers/users.types'
+import { RecommendedUser, TUserUpdateRequest } from '../../fetchers/users.types'
 
 export interface DiscoverProfileProps {
   user: RecommendedUser
@@ -33,5 +33,6 @@ export interface DiscoverProfileProps {
   onAnimateStop?: () => void
   getUpdateData?: () => { isScrolling: boolean }
   show: () => void
+  mutateUpdateUserProfile?: (v: TUserUpdateRequest) => void
 }
 export type LikeType = 'image' | 'quote'

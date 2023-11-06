@@ -1,16 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { UploadImageProps } from './UploadImage.props'
-import {
-  UploadImageContainer,
-  UploadImageRequiredMessage,
-} from './UploadImage.styled'
-import { Platform, View } from 'react-native'
+import { UploadImageContainer } from './UploadImage.styled'
+import { Image, Platform, StyleSheet, View } from 'react-native'
 import { useMemo } from 'react'
 import ImageCard from '../ImageCard/ImageCard'
-import {
-  PHOTOS_QUANTITY,
-  REQUIRED_PHOTOS_QUANTITY,
-} from '../../constants/photo'
+import { PHOTOS_QUANTITY } from '../../constants/photo'
 
 import { Text } from '../../components'
 import { TUserImage } from '../../fetchers/user_images.types'
@@ -20,10 +14,12 @@ import {
   OptionLabelText,
 } from '../ImageCard/ImageCard.styled'
 import { translate } from '../../i18n'
-import { palette } from '../../theme'
+import { palette, typography } from '../../theme'
+import { RestyleText } from '../ReStyleText'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { Box } from '../Box'
 
 const UploadImage = ({
-  required = REQUIRED_PHOTOS_QUANTITY,
   onRemove,
   onLoaded,
   showRequired = true,
@@ -31,6 +27,7 @@ const UploadImage = ({
   userImages = [],
   setAlertImagesRequirement,
   loadingCompleted,
+  isPostEdit,
 }: UploadImageProps) => {
   const [openImagePickerIndex, setOpenImagePickerIndex] = useState(-1)
   const [imageToRemove, setImageToRemove] = useState<TUserImage>()
@@ -171,9 +168,44 @@ const UploadImage = ({
         ))}
       </UploadImageContainer>
       {showRequired && (
-        <UploadImageRequiredMessage>
-          {required} required
-        </UploadImageRequiredMessage>
+        <RestyleText
+          style={dynamicCSS('marginTop', 12)}
+          fontFamily={typography['poppins-medium']}
+          fontSize={14}
+          color="grey8">
+          {translate('settings.3PhotosRequired')}
+        </RestyleText>
+      )}
+      {!isPostEdit && (
+        <Box
+          style={dynamicCSS('marginTop', 52)}
+          borderWidth={0.66}
+          borderRadius={10}
+          alignItems="center"
+          justifyContent="center"
+          height={'20%'}
+          borderColor={'white2'}>
+          <Image
+            source={require('../../assets/icons/Lamp.png')}
+            resizeMode={'contain'}
+            style={styles.imgStyle}
+          />
+
+          <Box alignItems="center">
+            <RestyleText
+              style={dynamicCSS('marginTop', 5)}
+              fontSize={14}
+              color={'primary'}
+              fontFamily={typography['poppins-medium']}>
+              {translate('settings.showOffYourPersonality')}
+            </RestyleText>
+            <RestyleText
+              paddingVertical={'two'}
+              fontFamily={typography['poppins-medium']}>
+              {translate('settings.aVarietyOfPosesAndSettings')}
+            </RestyleText>
+          </Box>
+        </Box>
       )}
       <ActionSheetCustom
         ref={actionSheet}
@@ -209,3 +241,14 @@ const UploadImage = ({
 }
 
 export default UploadImage
+
+const styles = StyleSheet.create({
+  imgStyle: {
+    height: 28,
+    width: 28,
+    paddingHorizontal: 25,
+    top: -14,
+    backgroundColor: palette.white,
+    position: 'absolute',
+  },
+})
