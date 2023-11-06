@@ -42,7 +42,8 @@ export const PromptsHeader: React.FC<Props> = ({
         style={profileAnswerStyle.categoryGroup}
         flexDirection="row"
         alignItems="center"
-        justifyContent="space-between">
+        justifyContent="space-between"
+        paddingBottom={'five'}>
         <TouchableOpacity
           style={dynamicCSS('width', '33%')}
           onPress={() => handleViewAllOrBrowse()}>

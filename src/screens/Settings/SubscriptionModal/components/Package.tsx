@@ -29,7 +29,9 @@ export const Package: React.FC<PackageProps> = ({
       : item.duration > 1
       ? `$${item.price}/wk`
       : `$${item.price}/wk`
-
+  /*
+   * fix: upgrade screen package title and other text style
+   */
   return (
     <PackagePressable
       style={styles.pressAbleContainer}
@@ -52,7 +54,7 @@ export const Package: React.FC<PackageProps> = ({
           justifyContent="center"
           style={dynamicCSS('width', '100%')}>
           <RestyleText
-            fontFamily="poppins-medium"
+            fontFamily="poppins-semibold"
             textAlign="center"
             color={selected == index ? 'white' : 'black'}
             fontSize={IS_BIG_SCREEN ? 12 : 11}>
@@ -64,7 +66,7 @@ export const Package: React.FC<PackageProps> = ({
       {MONTH_TEXT[index] ? (
         <Box style={dynamicCSS('marginTop', 10)}>
           <RestyleText
-            fontFamily="poppins"
+            fontFamily="poppins-medium"
             fontWeight="400"
             fontSize={IS_BIG_SCREEN ? 15 : 12}
             textAlign="center"

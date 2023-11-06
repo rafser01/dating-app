@@ -44,6 +44,7 @@ import { useIAP, withIAPContext } from 'react-native-iap'
 import { ReStyleButtonContainer } from '../../components/ButtonContainer/ButtonContainer'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+//import FullWidthButton from './components/FullWidthButton'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { connected } = useIAP()
@@ -82,7 +83,9 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   }, [navigation.isFocused])
 
   const avatarImage = getAvatarImage(user)
-
+  /*
+   * UI Fix: Settings screen hero bg "gather+" g are edge lay in bottom
+   */
   return (
     <SettingsContainer>
       {/* =-=-=-= user info =-=-= */}
@@ -114,7 +117,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             <RestyleText
               style={styles.fontWeightForAndroid}
               fontFamily="poppins-semibold"
-              fontSize={13}
+              fontSize={IS_BIG_SCREEN ? 14 : 13}
               color="black">
               {translate('common.gatherMember')}
             </RestyleText>
@@ -145,7 +148,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
         style={styles.headerBgImgStyle}>
         <RNImage
           style={[
-            dynamicCSS('height', SCREEN_HEIGHT * 0.04),
+            dynamicCSS('height', SCREEN_HEIGHT * 0.05),
             dynamicCSS('width', SCREEN_WIDTH * 0.35),
           ]}
           source={require('../../assets/images/gatherPlusBW.png')}
@@ -177,115 +180,20 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
       {/* =-=-=-= Boost and Superlikes container =-=-=-=- */}
       <Box>
         {/* ---= Boost =--- */}
-        <ReStyleButtonContainer>
-          <Box
-            p={'ten'}
-            borderRadius={10}
-            justifyContent="center"
-            height={SCREEN_HEIGHT * 0.075}
-            width={'100%'}
-            borderColor="grey6"
-            borderWidth={1}
-            marginVertical={'small'}
-            mr={'tiny'}>
-            <Box flexDirection="row" alignItems="center">
-              <Box
-                alignItems="center"
-                justifyContent="center"
-                height={40}
-                width={40}
-                borderRadius={25}
-                bg="green1">
-                <RNImage
-                  source={require('../../assets/icons/boost.png')}
-                  style={[dynamicCSS('height', 28), dynamicCSS('width', 28)]}
-                />
-              </Box>
-              <Box>
-                <RestyleText
-                  style={styles.fontWeightForAndroid}
-                  fontFamily="poppins-semibold"
-                  fontSize={IS_BIG_SCREEN ? 16 : 15}
-                  marginLeft={'large'}>
-                  {translate('settings.boost')}
-                </RestyleText>
-                <RestyleText
-                  fontFamily="poppins"
-                  fontSize={IS_BIG_SCREEN ? 14 : 13}
-                  marginLeft={'large'}
-                  color="black3"
-                  marginTop={'two'}>
-                  {translate('upgradePremium.2xAsLikely')}
-                </RestyleText>
-              </Box>
-            </Box>
-          </Box>
-        </ReStyleButtonContainer>
+        {/* <FullWidthButton
+          title={translate('settings.boost')}
+          subTitle={translate('upgradePremium.2xAsLikely')}
+          imgSrc={require('../../assets/icons/boost.png')}
+          bg={'green1'}
+        /> */}
         {/* ---= superLikes=---- */}
-        <ReStyleButtonContainer>
-          <Box
-            p={'ten'}
-            borderRadius={10}
-            justifyContent="center"
-            height={SCREEN_HEIGHT * 0.075}
-            width={'100%'}
-            borderColor="grey6"
-            borderWidth={1}
-            marginVertical={'small'}
-            mr={'tiny'}>
-            <Box flexDirection="row" alignItems="center">
-              <Box
-                alignItems="center"
-                justifyContent="center"
-                height={40}
-                width={40}
-                borderRadius={25}
-                bg="light_purple1">
-                <RNImage
-                  source={require('../../assets/icons/superLikes.png')}
-                  style={[dynamicCSS('height', 24), dynamicCSS('width', 24)]}
-                />
-                {/* =-=-= Boost counter =-=-= */}
-                <Box
-                  position="absolute"
-                  top={-5}
-                  right={-5}
-                  height={18}
-                  width={18}
-                  borderRadius={10}
-                  bg="primary"
-                  alignItems="center"
-                  justifyContent="center"
-                  borderColor="white"
-                  borderWidth={1}>
-                  <RestyleText
-                    fontFamily="poppins-semibold"
-                    fontSize={8}
-                    color="white">
-                    1
-                  </RestyleText>
-                </Box>
-              </Box>
-              <Box flexDirection="column">
-                <RestyleText
-                  style={styles.fontWeightForAndroid}
-                  fontFamily="poppins-semibold"
-                  fontSize={IS_BIG_SCREEN ? 16 : 15}
-                  marginLeft={'large'}>
-                  {translate('settings.superLikes')}
-                </RestyleText>
-                <RestyleText
-                  fontFamily="poppins"
-                  fontSize={13}
-                  marginLeft={'large'}
-                  color="black3"
-                  marginTop={'two'}>
-                  {translate('upgradePremium.2xAsLikely')}
-                </RestyleText>
-              </Box>
-            </Box>
-          </Box>
-        </ReStyleButtonContainer>
+        {/* <FullWidthButton
+          title={translate('settings.superLikes')}
+          subTitle={translate('upgradePremium.2xAsLikely')}
+          imgSrc={require('../../assets/icons/superLikes.png')}
+          counter = {1}
+          bg={'light_purple1'}
+        /> */}
       </Box>
 
       {/* =-=-=-= what works start =-=-=-= */}
