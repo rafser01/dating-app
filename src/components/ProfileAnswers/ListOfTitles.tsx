@@ -9,6 +9,7 @@ import { TUserQuote } from '../../fetchers/user_quotes.types'
 import { CategoryButtonGroup } from './CategoryButtonGroup'
 import { PromptsHeader } from './PromptsHeader'
 import { PromptsList } from './PromptsList'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 type Props = {
   onClose: () => void
@@ -32,7 +33,7 @@ export const ListOfTitle: React.FC<Props> = ({
   }
 
   return (
-    <SafeAreaView>
+    <SafeAreaView style={dynamicCSS('flex', 1)}>
       <PromptsHeader showHideCategory={showHideCategory} onClose={onClose} />
       <CategoryButtonGroup ref={categoryButtonGroupRef} answers={answers} />
       <PromptsList onSuccess={onSuccess} />

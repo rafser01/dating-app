@@ -5,7 +5,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { ScrollView } from 'react-native'
+import { SafeAreaView, ScrollView } from 'react-native'
 
 import { TUserQuote } from '../../fetchers/user_quotes.types'
 
@@ -74,7 +74,7 @@ export const CategoryButtonGroup: React.FC<Props> = forwardRef(
     const getCurrentScrollPositionX = () => currentScrollPositionX?.current
 
     return (
-      <>
+      <SafeAreaView>
         <AnimatedScrollView
           showsHorizontalScrollIndicator={false}
           horizontal={true}
@@ -97,7 +97,7 @@ export const CategoryButtonGroup: React.FC<Props> = forwardRef(
 
         <Divider size={0.6} mt={16} />
         <PromptsAlertMessage answers={answers} />
-      </>
+      </SafeAreaView>
     )
   }
 )
