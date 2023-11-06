@@ -36,7 +36,7 @@ import { translate } from '../../../i18n'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../../store'
 import { useDispatch } from 'react-redux'
-import { palette } from '../../../theme'
+import { palette, typography } from '../../../theme'
 import { Divider } from '../../../components'
 import { SectionTitle } from '../../../components/SectionTitle'
 import { Box } from '../../../components/Box'
@@ -194,7 +194,7 @@ const SettingsEditProfile = () => {
             paddingLeft={'small'}>
             {visibility != undefined && (
               <RestyleText
-                fontWeight="500"
+                fontFamily={typography['poppins-medium']}
                 paddingRight="small"
                 color="paragraph">
                 {visibility}

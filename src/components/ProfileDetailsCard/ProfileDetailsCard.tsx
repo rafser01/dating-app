@@ -12,7 +12,7 @@ import {
 } from './ProfileDetailsCard.styled'
 import LocationIconSrc from '../../assets/icons/location.png'
 import BirthDayIconSrc from '../../assets/icons/birthday.png'
-import WorkIconSrc from '../../assets/icons/work.png'
+import WorkIconSrc from '../../assets/icons/workplaceORjobtitle_NoCircle.png'
 import HeightIconSrc from '../../assets/icons/height.png'
 import SchoolIconSrc from '../../assets/icons/schoolProfile.png'
 import MassIconSrc from '../../assets/icons/GO_TO_MASS.png'
@@ -23,6 +23,7 @@ import {
   getChurchTeachingLabel,
   getDatingIntention,
 } from '../../utils/SettingsUtils'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
   const {
@@ -108,7 +109,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
                   style={styles.workIconStyle}
                 />
                 <Text
-                  style={styles.gen_info_text}
+                  style={[styles.gen_info_text, dynamicCSS('marginLeft', 14)]}
                   numberOfLines={1}
                   ellipsizeMode="tail">{`${job_title} at ${occupation}`}</Text>
               </ProfileDetailsWorkContent>
@@ -130,7 +131,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
                   style={styles.schoolIconStyle}
                 />
                 <Text
-                  style={styles.gen_info_text}
+                  style={[styles.gen_info_text, dynamicCSS('marginLeft', 14)]}
                   numberOfLines={1}
                   ellipsizeMode="tail">
                   {school}

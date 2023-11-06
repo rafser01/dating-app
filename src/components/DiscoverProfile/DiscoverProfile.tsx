@@ -77,7 +77,7 @@ import { updateImageLoader } from '../../store/common'
 import { SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF } from '../../constants/staticValue'
 import { useNavigation } from '@react-navigation/native'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
-import { palette } from '../../theme'
+import { palette, typography } from '../../theme'
 import { SCREEN_WIDTH } from '../../constants'
 import { SCREEN_HEIGHT } from '../../constants'
 import { dynamicCSS } from '../../utils/styleUtils'
@@ -785,10 +785,17 @@ const DiscoverProfile = forwardRef(
               {!showHideHeartIcon && (
                 <Animated.View>
                   {/** Tutorial Modal */}
+
                   <Animated.View style={tutorialStyle}>
                     <RestyleText
-                      fontFamily="Source Serif 4"
-                      fontSize={24}
+                      style={dynamicCSS('marginTop', '5%')}
+                      fontFamily={
+                        IS_IOS
+                          ? typography.sourceSerif4
+                          : typography['SourceSerif4_18pt-SemiBold']
+                      }
+                      fontSize={26}
+                      letterSpacing={-0.7}
                       fontWeight={IS_IOS ? '600' : '100'}>
                       {translate('discover.seeSomeYouAre')}
                     </RestyleText>

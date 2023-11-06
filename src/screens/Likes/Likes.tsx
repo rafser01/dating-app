@@ -81,7 +81,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
 
   useOnceCall(() => {
     if (!user?.likes_tutorial_watched) {
-      setShowTutorialModal(true)
+      setTimeout(() => {
+        setShowTutorialModal(true)
+      }, 1500)
     }
   }, !!user)
   const renderHeader = () => (
