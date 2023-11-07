@@ -16,8 +16,8 @@ export const SettingsContainer = styled.View`
 `
 
 export const SettingsContainerItemIcon = styled.Image`
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 `
 export const Header = styled.View`
   margin-top: ${scale(50)}px;
@@ -142,5 +142,5 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
     overflow: 'hidden',
   },
-  fontWeightForAndroid: Platform.OS == 'android' ? { fontWeight: '700' } : {},
+  fontWeightForAndroid: Platform.OS == 'android' ? { fontFamily:typography['poppins'] , fontWeight: '700' } : { fontFamily:typography['poppins-semibold']},
 })

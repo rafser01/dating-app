@@ -126,4 +126,13 @@ export const styles = StyleSheet.create({
     paddingHorizontal: SCREEN_WIDTH * 0.075,
   },
   fontWeightForAndroid: Platform.OS == 'android' ? { fontWeight: '700' } : {},
+  subscribeContainer: {
+    borderRadius: scale(25),
+    height: scale(50),
+    width: SCREEN_WIDTH * 0.9,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    marginVertical: scale(10)
+    },
 })

@@ -54,6 +54,7 @@ import { IS_BIG_SCREEN, IS_IOS } from '../../../constants/breakpoint'
 import { ScrollView } from 'react-native-gesture-handler'
 import BGImageSrc from '../../../assets/images/gatherPlusHeader.png'
 import { palette, typography } from '../../../theme'
+import { ReStyleButtonContainer } from '../../../components/ButtonContainer/ButtonContainer'
 
 let timer: undefined | ReturnType<typeof setInterval> | number
 
@@ -303,7 +304,12 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               )
             })}
           </PackageItemContainer>
-          <PressableContinue
+          {/* UI bug: settings screen subscribe button are overwidth in android platform */}
+          <ReStyleButtonContainer
+            backgroundColor={
+              selectedProductIndex == -1 ? 'subscribeDisable' : 'activeLink'
+            }
+            style={styles.subscribeContainer}
             onPress={() => {
               if (packages) {
                 if (timer && timer == -1) {
@@ -328,7 +334,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 {translate('upgradePremium.subscribe')}
               </RestyleText>
             )}
-          </PressableContinue>
+          </ReStyleButtonContainer>
 
           <TermsGroup>
             <PressableText>

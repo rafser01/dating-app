@@ -58,4 +58,5 @@ export const palette = {
   lightPurple: '#ECE6ED',
   green1: '#047270',
   light_purple1: '#937AAF',
+  subscribeDisable: "#A88FF9"
 }

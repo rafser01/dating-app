@@ -17,9 +17,9 @@ import {
 } from './Settings.styled'
 import Text from '../../components/Text'
 import AccountModal from '../../components/AccountModal'
-import SettingIcon from '../../assets/icons/settings.png'
 import PreferenceIcon from '../../assets/icons/preference.png'
 import EditIcon from '../../assets/icons/editPen.png'
+import SettingsGearIcon from '../../assets/icons/settingsGear.png'
 import { SettingsProps } from '.'
 import WebViewModal from '../../components/WebViewModal'
 import { Url } from '../../constants/urls'
@@ -138,7 +138,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <ReStyleButtonContainer
             padding={'small'}
             onPress={() => setShowAccountModal(true)}>
-            <SettingsContainerItemIcon source={SettingIcon} />
+            <SettingsContainerItemIcon source={SettingsGearIcon} />
           </ReStyleButtonContainer>
         </Box>
       </Box>
@@ -155,7 +155,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
         />
         <RestyleText
           fontFamily="poppins-semibold"
-          fontSize={14}
+          fontSize={IS_BIG_SCREEN ? 15 : 14}
           textAlign="center"
           color="white"
           style={[dynamicCSS('width', '70%'), styles.fontWeightForAndroid]}>
@@ -227,8 +227,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               </Box>
               <RestyleText
                 style={styles.fontWeightForAndroid}
-                fontFamily="poppins-semibold"
-                fontSize={IS_BIG_SCREEN ? 16 : 15}
+                fontSize={IS_BIG_SCREEN ? 15 : 14}
                 marginLeft={'large'}>
                 {translate('settings.whatWorks')}
               </RestyleText>
@@ -263,7 +262,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               <RestyleText
                 style={styles.fontWeightForAndroid}
                 fontFamily="poppins-semibold"
-                fontSize={IS_BIG_SCREEN ? 16 : 15}
+                fontSize={IS_BIG_SCREEN ? 15 : 14}
                 marginLeft={'large'}>
                 {translate('settings.HelpCenter')}
               </RestyleText>

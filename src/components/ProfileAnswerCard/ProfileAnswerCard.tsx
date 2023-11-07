@@ -5,6 +5,7 @@ import { ProfileAnswerCardProps } from './ProfileAnswerCard.props'
 import { ProfileAnswerCardLoader, styles } from './ProfileAnswerCard.styles'
 import { Box } from '../Box'
 import { SCREEN_WIDTH } from '../../constants'
+import { RestyleText } from '../ReStyleText'
 
 function ProfileAnswerCard({
   question,
@@ -34,9 +35,9 @@ function ProfileAnswerCard({
       marginVertical={'small'}
       style={[dynamicStyles, animateStyle, styles.paddingContainer]}>
       <Box width={TEXT_CONTAINER_WIDTH}>
-        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.question}>
+        <RestyleText numberOfLines={1} ellipsizeMode="tail" style={styles.question}>
           {question}
-        </Text>
+        </RestyleText>
         <Text numberOfLines={8} ellipsizeMode="tail" style={styles.answer}>
           {answer}
         </Text>
