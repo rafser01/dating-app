@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 
 import { useSelector } from 'react-redux'
 
@@ -20,17 +20,27 @@ import { translate } from '../../i18n'
 import { setConversation } from '../../store/matches'
 import { Image, StyleSheet } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
+import TutorialModal from '../../components/TutorialModal'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { conversations, isConversationsLoading, loading } = useSelector(
     (state: RootState) => state.matches
   )
+  const [isMatchesTutorialOpen, setMatchesTutorialOpen] = useState<boolean>(false)
   const { user, isUserFetchLoading } = useSelector(
     (state: RootState) => state.auth
   )
   const dispatch = useDispatch<AppDispatch>()
 
   const theme = useTheme()
+
+  useEffect(() => {
+    if(user?.matches_tutorial_watched === false){
+      setTimeout(() => {
+        setMatchesTutorialOpen(true)
+      }, 1500);
+    }
+  }, [user])
 
   const handleChatPress = (conversation: TConversation) => {
     dispatch(setConversation(conversation))
@@ -49,6 +59,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     return <MessageListShimmer />
 
   return (
+    <>
     <MatchesContainer>
       {!conversations || conversations?.data?.length == 0 ? (
         <MatchesEmptyContainer style={styles.emptyContainer}>
@@ -70,6 +81,8 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
         <ChatList authUser={user} onChatPress={handleChatPress} />
       )}
     </MatchesContainer>
+    <TutorialModal tutorial={translate('matches.whenTwoPeopleAreConnected')} islikedPage={false} visible={isMatchesTutorialOpen} onClose={() => setMatchesTutorialOpen(false)}></TutorialModal>
+    </>
   )
 }
 
