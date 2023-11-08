@@ -34,5 +34,6 @@ export interface DiscoverProfileProps {
   getUpdateData?: () => { isScrolling: boolean }
   show: () => void
   mutateUpdateUserProfile?: (v: TUserUpdateRequest) => void
+  totalImage: number | undefined
 }
 export type LikeType = 'image' | 'quote'
