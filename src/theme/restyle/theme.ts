@@ -52,7 +52,6 @@ export const restyleTheme = createTheme<Props>({
       fontFamily: 'alata',
       fontSize: 16,
       marginTop: 'large',
-      fontWeight: 'bold',
       color: 'paragraph',
     },
   },

@@ -777,6 +777,14 @@ const DiscoverProfile = forwardRef(
           </Animated.View>
         )}
         {renderTitleAnimation()}
+
+        {/* Task : Reorder profile section
+        * 3 photos = p1->prmt1->genInfo->p2->prmt2->p3->prmt3 ...
+        * 4 photos = p1->prmt1->genInfo->p2->prmt2 ...
+        * 5 photos = p1->prmt1->genInfo->p2->p3->prmt2->p4->prmt3->p5
+        * 6 photos = p1->prmt1->genInfo->p2->p3->prmt2-p4->prmt3->p5->p6
+        */}
+
         {/* pic 1 */}
         {imageUrls[0] && (
           <ChildBlurView style={image1Style}>
@@ -920,16 +928,6 @@ const DiscoverProfile = forwardRef(
             </View>
           )}
 
-        {/* ==== about me ====
-        *Task: remove the About Me section from everywhere: profiles, post-signup
-        Comleted Task: 
-        {user?.about && user?.first_name && (
-          <View>
-            <ProfileAboutCard about={user.about} title={user.first_name} />
-          </View>
-        )}
-        */}
-
         {/* pic 2 */}
         {imageUrls[1] && (
           <>
@@ -980,7 +978,7 @@ const DiscoverProfile = forwardRef(
           </>
         )}
 
-        {/* prompt 2 */}
+        {/* prompt 2 - Logical*/}
         {user && userQuotes && userQuotes[1] && totalImage && totalImage < 5 && (
           <ChildBlurView style={prompt2Style}>
             <Animated.View ref={quote2ViewRef} collapsable={false}>
@@ -1075,7 +1073,7 @@ const DiscoverProfile = forwardRef(
           </ChildBlurView>
         )}
 
-        {/* prompt 2 */}
+        {/* prompt 2 - Logical*/}
         {user && userQuotes && userQuotes[1] && totalImage && totalImage >= 5 && (
           <ChildBlurView style={prompt2Style}>
             <Animated.View ref={quote2ViewRef} collapsable={false}>
@@ -1122,7 +1120,7 @@ const DiscoverProfile = forwardRef(
           </ChildBlurView>
         )}
 
-        {/* prompt 3 */}
+        {/* prompt 3 - Logical*/}
         {user && userQuotes && userQuotes[2] && totalImage && totalImage < 5 && (
           <ChildBlurView style={prompt3Style}>
             <Animated.View ref={quote3ViewRef} collapsable={false}>
@@ -1212,7 +1210,7 @@ const DiscoverProfile = forwardRef(
           </ChildBlurView>
         )}
 
-         {/* prompt 3 */}
+         {/* prompt 3 - Logical*/}
          {user && userQuotes && userQuotes[2] && totalImage && totalImage >= 5 && (
           <ChildBlurView style={prompt3Style}>
             <Animated.View ref={quote3ViewRef} collapsable={false}>
