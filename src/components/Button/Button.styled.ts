@@ -2,7 +2,7 @@ import styled, { css, ThemeProps } from 'styled-components/native'
 import { margin } from '../Margin/Margin'
 import { ButtonVariant } from './Button.props'
 import { FlattenInterpolation } from 'styled-components'
-import { isColor, Theme } from '../../theme'
+import { isColor, Theme, typography } from '../../theme'
 import { Colors } from '../../theme'
 import Text from '../Text'
 
@@ -31,7 +31,7 @@ const containerStyles: Record<
 export const ButtonContainer = styled.TouchableOpacity<ContainerProps>`
   ${margin}
   background-color: ${({ theme }) => theme.colors.primary};
-  height: 44px;
+  height: 50px;
   border-radius: 50px;
   align-items: center;
   justify-content: center;
@@ -39,6 +39,7 @@ export const ButtonContainer = styled.TouchableOpacity<ContainerProps>`
 `
 
 export const ButtonText = styled(Text).attrs((props) => ({
+  font:typography['poppins'],
   size: 16,
   ...props,
 }))`

@@ -9,10 +9,9 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
   },
   comment: {
+    backgroundColor: palette.white,
     width: '100%',
     height: 60,
-    borderWidth: 2,
-    borderColor: palette.grey5,
     borderRadius: 10,
     justifyContent: 'center',
     paddingHorizontal: 10,
@@ -41,12 +40,12 @@ export const styles = StyleSheet.create({
   doneGroup: { flex: 0.1, alignItems: 'center', justifyContent: 'center' },
   commentInput:
     Platform.OS == 'ios'
-      ? { flex: 0.9, lineHeight: 13 }
-      : { flex: 0.9, paddingVertical: 20, height: 80 },
+      ? { flex: 0.9, lineHeight: 15 , fontFamily: typography.poppins}
+      : { flex: 0.9, paddingVertical: 20, height: 80, fontFamily: typography.poppins},
   messageInput:
     Platform.OS == 'ios'
-      ? { flex: 0.9, lineHeight: 13 }
-      : { flex: 0.9, paddingVertical: 20, height: 80 },
+      ? { flex: 0.9, lineHeight: 13, fontFamily: typography.poppins }
+      : { flex: 0.9, paddingVertical: 20, height: 80,  fontFamily: typography.poppins },
   height: { height: 20 },
   superLikeAnimation: { backgroundColor: palette.white, zIndex: 1000 },
   reLikeButton: { width: '100%', height: 50 },
@@ -84,4 +83,8 @@ export const styles = StyleSheet.create({
   titleGroup: { flexDirection: 'row', alignItems: 'center' },
   titleWithIcon: { width: 30, height: 30, marginRight: 5 },
   messageOrComment: { paddingHorizontal: 20 },
+  cancelTextStyle:
+     Platform.OS === 'ios'
+       ? { fontFamily: typography['poppins-medium'] }
+       : { fontFamily: typography['poppins-semibold'], fontWeight: '600'},
 })

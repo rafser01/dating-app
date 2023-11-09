@@ -1,11 +1,12 @@
 import React from 'react'
-import { Image, TouchableOpacity } from 'react-native'
+import { Image, Platform, StyleSheet, TouchableOpacity } from 'react-native'
 import { View } from 'react-native-animatable'
 import { Text } from '../../../components'
 import { styles } from '../LikesDecision.styles'
 import StarIcon from '../../../assets/icons/super_like_icon.png'
 import Button from '../../../components/Button'
-import { palette } from '../../../theme'
+import { palette, typography } from '../../../theme'
+import { RestyleText } from '../../../components/ReStyleText'
 
 type Props = {
   remainingSuperLikes?: number
@@ -35,7 +36,7 @@ export const Action: React.FC<Props> = ({
             disabled={!remainingSuperLikes}
             style={styles.superLikeBtn}
             onPress={sendSuperLike}>
-            <Text>{remainingSuperLikes}</Text>
+            <RestyleText fontFamily='poppins-semibold' fontSize={15}>{remainingSuperLikes}</RestyleText>
             <Image source={StarIcon} style={styles.superLikeIndicatorIcon} />
           </TouchableOpacity>
         )}
@@ -70,7 +71,7 @@ export const Action: React.FC<Props> = ({
         />
       </View>
       <TouchableOpacity onPress={close} style={styles.cancelBtn}>
-        <Text>{cancelText}</Text>
+        <RestyleText style={styles.cancelTextStyle}>{cancelText}</RestyleText>
       </TouchableOpacity>
     </View>
   )

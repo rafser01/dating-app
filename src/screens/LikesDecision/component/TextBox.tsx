@@ -58,7 +58,7 @@ export const TextBox: React.FC<Props> = ({
             ? translate('likesDecision.add_a_comment')
             : translate('likesDecision.writeAMessage')
         }
-        placeholderTextColor={palette.grey4}
+        placeholderTextColor={palette.grey8}
         value={inputText}
         onChangeText={setInputText}
         style={type == 'comment' ? styles.commentInput : styles.messageInput} // add change here
