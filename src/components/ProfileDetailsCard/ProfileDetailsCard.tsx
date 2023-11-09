@@ -42,10 +42,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
     dating_intentions,
   } = user
   return (
-    <ProfileDetailsCardContainer
-      style={
-        Platform.OS === 'ios' ? styles.shadowStyle : styles.elevationStyle
-      }>
+    <ProfileDetailsCardContainer>
       <ProfileDetailsContentContainer
         style={styles.profileDetailsContentContainer}>
         {age ? (

@@ -13,7 +13,6 @@ function ProfileAnswerCard({
   loading,
   isAnimate,
 }: ProfileAnswerCardProps) {
-  const dynamicStyles = Platform.OS === 'ios' ? styles.shadow : styles.elevation
   const animateStyle = isAnimate
     ? {
         width: '95%',
@@ -33,7 +32,7 @@ function ProfileAnswerCard({
       backgroundColor="background"
       width={CONTAINER_WIDTH}
       marginVertical={'small'}
-      style={[dynamicStyles, animateStyle, styles.paddingContainer]}>
+      style={[animateStyle, styles.paddingContainer]}>
       <Box width={TEXT_CONTAINER_WIDTH}>
         <RestyleText numberOfLines={1} ellipsizeMode="tail" style={styles.question}>
           {question}

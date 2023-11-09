@@ -2,7 +2,7 @@ import styled from 'styled-components/native'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import FastImage from 'react-native-fast-image'
 import { StyleSheet } from 'react-native'
-import { theme, typography } from '../../theme'
+import { palette, typography } from '../../theme'
 import { spacing } from '../../theme/spacing'
 import { IS_IOS } from '../../constants/breakpoint'
 
@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
     paddingRight: spacing['tiny'],
   },
   shadowStyle: {
-    shadowColor: theme.colors.black,
+    shadowColor: palette.background,
     shadowRadius: 1,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.15,
