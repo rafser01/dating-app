@@ -36,7 +36,7 @@ export const Action: React.FC<Props> = ({
             disabled={!remainingSuperLikes}
             style={styles.superLikeBtn}
             onPress={sendSuperLike}>
-            <RestyleText fontFamily='poppins-semibold' fontSize={15}>{remainingSuperLikes}</RestyleText>
+            <RestyleText style={styles.TextStyleForAndrd} fontFamily={typography['poppins-semibold']} fontSize={15}>{remainingSuperLikes}</RestyleText>
             <Image source={StarIcon} style={styles.superLikeIndicatorIcon} />
           </TouchableOpacity>
         )}
@@ -67,11 +67,13 @@ export const Action: React.FC<Props> = ({
               : isSuperLike
               ? palette.black
               : palette.white,
+            font: 'poppins-semibold',
+            size: 14
           }}
         />
       </View>
       <TouchableOpacity onPress={close} style={styles.cancelBtn}>
-        <RestyleText style={styles.cancelTextStyle}>{cancelText}</RestyleText>
+        <RestyleText style={styles.TextStyleForAndrd}>{cancelText}</RestyleText>
       </TouchableOpacity>
     </View>
   )

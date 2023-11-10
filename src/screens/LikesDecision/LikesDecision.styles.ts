@@ -1,5 +1,6 @@
 import { Platform, StyleSheet } from 'react-native'
 import { palette, typography } from '../../theme'
+import { SCREEN_WIDTH } from '../../constants'
 
 export const styles = StyleSheet.create({
   container: { paddingHorizontal: 20, flex: 1 },
@@ -10,11 +11,11 @@ export const styles = StyleSheet.create({
   },
   comment: {
     backgroundColor: palette.white,
-    width: '100%',
-    height: 60,
+    minHeight: 60,
     borderRadius: 10,
     justifyContent: 'center',
     paddingHorizontal: 10,
+    paddingVertical: 5,
     marginBottom: 15,
     flexDirection: 'row',
     alignItems: 'center',
@@ -37,15 +38,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 20,
   },
-  doneGroup: { flex: 0.1, alignItems: 'center', justifyContent: 'center' },
+  doneGroup: { flex: 0.1, alignItems: 'center', justifyContent: 'center' , top: 5},
   commentInput:
     Platform.OS == 'ios'
       ? { flex: 0.9, lineHeight: 15 , fontFamily: typography.poppins}
-      : { flex: 0.9, paddingVertical: 20, height: 80, fontFamily: typography.poppins},
+      : { flex: 0.9, fontFamily: typography.poppins},
   messageInput:
     Platform.OS == 'ios'
       ? { flex: 0.9, lineHeight: 13, fontFamily: typography.poppins }
-      : { flex: 0.9, paddingVertical: 20, height: 80,  fontFamily: typography.poppins },
+      : { flex: 0.9, fontFamily: typography.poppins },
   height: { height: 20 },
   superLikeAnimation: { backgroundColor: palette.white, zIndex: 1000 },
   reLikeButton: { width: '100%', height: 50 },
@@ -83,8 +84,11 @@ export const styles = StyleSheet.create({
   titleGroup: { flexDirection: 'row', alignItems: 'center' },
   titleWithIcon: { width: 30, height: 30, marginRight: 5 },
   messageOrComment: { paddingHorizontal: 20 },
-  cancelTextStyle:
+  TextStyleForAndrd:
      Platform.OS === 'ios'
-       ? { fontFamily: typography['poppins-medium'] }
-       : { fontFamily: typography['poppins-semibold'], fontWeight: '600'},
+       ? { fontFamily: typography['poppins-semibold'] }
+       : { fontFamily: typography['poppins-bold'], fontWeight: '600'},
+
+  doneContainer: {position:'absolute', right: 5, bottom: 10},
+  doneTextStyle: {fontFamily: typography['poppins-bold'], fontSize:15, color: palette.activeLink }
 })

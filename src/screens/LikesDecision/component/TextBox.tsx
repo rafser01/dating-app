@@ -5,6 +5,8 @@ import {
   View,
   ViewStyle,
   TextInput,
+  Text,
+  TouchableOpacity,
 } from 'react-native'
 import KeyboardManager from 'react-native-keyboard-manager'
 
@@ -53,6 +55,7 @@ export const TextBox: React.FC<Props> = ({
         returnKeyType="next"
         maxLength={180}
         multiline={true}
+        numberOfLines={5}
         placeholder={
           type == 'comment'
             ? translate('likesDecision.add_a_comment')
@@ -83,6 +86,17 @@ export const TextBox: React.FC<Props> = ({
           </View>
         </View>
       )}
+          <TouchableOpacity onPress={()=>Keyboard.dismiss()} style={styles.doneContainer}>
+            {inputText.length > 0 && (
+              <Animatable.Text
+                easing={'ease-in-sine'}
+                useNativeDriver={true}
+                animation="fadeIn"
+                style={styles.doneTextStyle}>
+                {translate('common.done')}
+              </Animatable.Text>
+            )}
+          </TouchableOpacity>
     </KeyboardAvoidingView>
   )
 }

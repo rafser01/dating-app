@@ -749,15 +749,17 @@ const DiscoverProfile = forwardRef(
         <AnimatedBlurView
           tint={'light'}
           intensity={intenSityState}
-          reducedTransparencyFallbackColor={'black'}
+          reducedTransparencyFallbackColor={palette.black}
           blurType="thickMaterialLight"
-          blurAmount={20}
+          blurAmount={40}
+          blurRadius={2}
+          blurReductionFactor={2} //default 4, only work on android
           style={[
             StyleSheet.absoluteFill,
             styles.marginHorizontal20,
             rootBlurViewStyle,
             { marginTop: -SCREEN_HEIGHT },
-            dynamicCSS('backgroundColor', palette.white),
+            dynamicCSS('backgroundColor', palette.grey2),
           ]}
         />
         {user && ( // Non scrolled title

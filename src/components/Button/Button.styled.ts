@@ -39,7 +39,6 @@ export const ButtonContainer = styled.TouchableOpacity<ContainerProps>`
 `
 
 export const ButtonText = styled(Text).attrs((props) => ({
-  font:typography['poppins'],
   size: 16,
   ...props,
 }))`
