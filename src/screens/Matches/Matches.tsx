@@ -26,7 +26,8 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { conversations, isConversationsLoading, loading } = useSelector(
     (state: RootState) => state.matches
   )
-  const [isMatchesTutorialOpen, setMatchesTutorialOpen] = useState<boolean>(false)
+  const [isMatchesTutorialOpen, setMatchesTutorialOpen] =
+    useState<boolean>(false)
   const { user, isUserFetchLoading } = useSelector(
     (state: RootState) => state.auth
   )
@@ -35,10 +36,10 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   const theme = useTheme()
 
   useEffect(() => {
-    if(user?.matches_tutorial_watched === false){
+    if (user?.matches_tutorial_watched === false) {
       setTimeout(() => {
         setMatchesTutorialOpen(true)
-      }, 1500);
+      }, 1500)
     }
   }, [user])
 
@@ -60,28 +61,32 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
 
   return (
     <>
-    <MatchesContainer>
-      {!conversations || conversations?.data?.length == 0 ? (
-        <MatchesEmptyContainer style={styles.emptyContainer}>
-          <EmptySection
-            message={translate('matches.youAreNewHere')}
-            Image={
-              <Image
-                source={require('../../assets/icons/Matches_empty.png')}
-                style={{
-                  width: SCREEN_WIDTH * 0.6,
-                  height: SCREEN_HEIGHT * 0.3,
-                }}
-              />
-            }
-            description={translate('matches.emptyMatchesDescription')}
-          />
-        </MatchesEmptyContainer>
-      ) : (
-        <ChatList authUser={user} onChatPress={handleChatPress} />
-      )}
-    </MatchesContainer>
-    <TutorialModal tutorial={translate('matches.whenTwoPeopleAreConnected')} islikedPage={false} visible={isMatchesTutorialOpen} onClose={() => setMatchesTutorialOpen(false)}></TutorialModal>
+      <MatchesContainer>
+        {!conversations || conversations?.data?.length == 0 ? (
+          <MatchesEmptyContainer style={styles.emptyContainer}>
+            <EmptySection
+              message={translate('matches.youAreNewHere')}
+              Image={
+                <Image
+                  source={require('../../assets/icons/Matches_empty.png')}
+                  style={{
+                    width: SCREEN_WIDTH * 0.6,
+                    height: SCREEN_HEIGHT * 0.3,
+                  }}
+                />
+              }
+              description={translate('matches.emptyMatchesDescription')}
+            />
+          </MatchesEmptyContainer>
+        ) : (
+          <ChatList authUser={user} onChatPress={handleChatPress} />
+        )}
+      </MatchesContainer>
+      <TutorialModal
+        tutorial={translate('matches.whenTwoPeopleAreConnected')}
+        islikedPage={false}
+        visible={isMatchesTutorialOpen}
+        onClose={() => setMatchesTutorialOpen(false)}></TutorialModal>
     </>
   )
 }
