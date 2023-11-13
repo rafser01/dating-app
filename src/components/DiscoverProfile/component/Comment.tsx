@@ -1,12 +1,13 @@
 import React, { forwardRef, useImperativeHandle, useState } from 'react'
 import { StyleSheet, ViewStyle } from 'react-native'
-import Animated, { useAnimatedStyle } from 'react-native-reanimated'
+import Animated, { interpolate, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated'
 import { ampli } from '../../../ampli'
 import { translate } from '../../../i18n'
 import { Action } from '../../../screens/LikesDecision/component/Action'
 import { TextBox } from '../../../screens/LikesDecision/component/TextBox'
 import { TUpsertGradeRequest } from '../../../fetchers/grades.types'
 import { TUser } from '../../../fetchers/users.types'
+import { SCREEN_WIDTH } from '../../../constants'
 
 type Props = {
   remainingSuperLikes: number
@@ -39,15 +40,20 @@ export const Comment: React.FC<Props> = forwardRef(
   ) => {
     useImperativeHandle(ref, () => ({
       keyboardOpen() {
-        setTextBoxStyle({ backgroundColor: 'white' })
+        setTextBoxStyle({ backgroundColor: 'white' }),
+        commentInputWidth.value = withSequence(withTiming(1,{duration:500}))
       },
       keyboardClose() {
-        setTextBoxStyle({})
+        setTextBoxStyle({}),
+        commentInputWidth.value = withSequence(withTiming(0,{duration:500}))
       },
     }))
+    const commentInputWidth = useSharedValue<number>(0)
     const [inputText, setInputText] = useState<string>('')
     const [textBoxStyle, setTextBoxStyle] = useState<ViewStyle>({})
-    const animatedStyled = useAnimatedStyle(() => ({}))
+    const animatedStyled = useAnimatedStyle(() => ({
+      width: interpolate(commentInputWidth.value,[0,1],[SCREEN_WIDTH * 0.82,SCREEN_WIDTH])
+    }))
     const sendSuperLike = () => {
       if (remainingSuperLikes <= 0) {
         return
@@ -115,7 +121,6 @@ export const Comment: React.FC<Props> = forwardRef(
                 payload.comment = inputText
               }
             }
-
             mutateUpsertGrade(payload)
           }}
         />

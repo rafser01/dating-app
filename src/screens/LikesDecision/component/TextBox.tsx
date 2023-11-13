@@ -15,6 +15,7 @@ import { palette } from '../../../theme'
 import { styles } from '../LikesDecision.styles'
 
 import { translate } from '../../../i18n'
+import Animated, { interpolate, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
 
 type Props = {
   type: 'comment' | 'message'
@@ -46,11 +47,15 @@ export const TextBox: React.FC<Props> = ({
       KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
     }
   }, [])
+  const animatedBorderRadius = useSharedValue<number>(1)
+  const borderRadiusAnimatedStyle = useAnimatedStyle(()=>({
+    borderRadius : interpolate(animatedBorderRadius.value,[1,0],[10, 0])
+  }))
   return (
-    <KeyboardAvoidingView
-      style={[styles.comment, style]}
-      behavior={'padding'}
-      enabled>
+    <Animated.View
+      style={[borderRadiusAnimatedStyle, styles.comment]}
+      
+      >
       <TextInput
         returnKeyType="next"
         maxLength={180}
@@ -64,6 +69,7 @@ export const TextBox: React.FC<Props> = ({
         placeholderTextColor={palette.grey8}
         value={inputText}
         onChangeText={setInputText}
+        onFocus={()=>{animatedBorderRadius.value = withRepeat(withTiming(0,{duration: 1000}))}}
         style={type == 'comment' ? styles.commentInput : styles.messageInput} // add change here
       />
       {type == 'comment' && (
@@ -86,7 +92,7 @@ export const TextBox: React.FC<Props> = ({
           </View>
         </View>
       )}
-          <TouchableOpacity onPress={()=>Keyboard.dismiss()} style={styles.doneContainer}>
+          <TouchableOpacity onPress={()=>{Keyboard.dismiss()}} style={styles.doneContainer}>
             {inputText.length > 0 && (
               <Animatable.Text
                 easing={'ease-in-sine'}
@@ -97,6 +103,6 @@ export const TextBox: React.FC<Props> = ({
               </Animatable.Text>
             )}
           </TouchableOpacity>
-    </KeyboardAvoidingView>
+    </Animated.View>
   )
 }
