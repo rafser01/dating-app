@@ -336,13 +336,13 @@ export const CommentedElement: React.FC<Props> = forwardRef(
                 numberOfLines={2}
                 ellipsizeMode="tail"
                 style={dynamicCSS('marginTop', Platform.OS == 'ios' ? 0 : -10)}>
-                {comment || recommend_user?.liked_quote_id
+                {comment || (recommend_user?.liked_quote_id
                   ? translate('likesDecision.liked_your_prompt', {
                       name: recommend_user.first_name,
                     })
                   : translate('likesDecision.liked_your_photo', {
                       name: recommend_user.first_name,
-                    })}
+                    }))}
               </RestyleText>
             </Animated.View>
             <Animated.View style={commentViewTriAngle}></Animated.View>
