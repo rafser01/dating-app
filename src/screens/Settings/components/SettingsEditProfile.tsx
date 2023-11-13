@@ -370,8 +370,52 @@ const SettingsEditProfile = () => {
             </Animated.View>
           }
 
-          {/* Task: Update profile section order and remove the "About Me" section */}
-
+          {/* -=-=- My photos -=-=- */}
+          <>
+            <SettingTitleText>
+              {translate('settings.myPhotos')}
+            </SettingTitleText>
+            {userImages && (
+              <UploadImage
+                isPostEdit={true}
+                showPrompt={false}
+                showRequired={false}
+                required={REQUIRED_PHOTOS_QUANTITY}
+                onLoaded={async () => {
+                  await queryClient.invalidateQueries({
+                    queryKey: ['UserImages', user?.id],
+                  })
+                  dispatch(getUserThunk())
+                }}
+                onRemove={async (images: TUserImage[]) => {
+                  for (const image of images) {
+                    await mutateDeleteUserImage(image.id)
+                  }
+                }}
+                showMessage={() => {
+                  // pass
+                }}
+                userImages={userImages}
+                loadingCompleted={loadingCompleted}
+                setAlertImagesRequirement={(v) => {
+                  if (v) {
+                    runOnJS(
+                      (requiredPhotosViewHeight.value = withTiming(1, {
+                        duration: 500,
+                      }))
+                    )()
+                  } else {
+                    runOnJS(
+                      (requiredPhotosViewHeight.value = withTiming(0, {
+                        duration: 500,
+                      }))
+                    )()
+                  }
+                }}
+              />
+            )}
+          </>
+          
           {/* =-=-= My Details =-=-= */}
           <>
             <SectionTitle
@@ -478,52 +522,6 @@ const SettingsEditProfile = () => {
             />
           </>
           <Box marginTop="large" />
-
-          {/* -=-=- My photos -=-=- */}
-          <>
-            <SettingTitleText>
-              {translate('settings.myPhotos')}
-            </SettingTitleText>
-            {userImages && (
-              <UploadImage
-                isPostEdit={true}
-                showPrompt={false}
-                showRequired={false}
-                required={REQUIRED_PHOTOS_QUANTITY}
-                onLoaded={async () => {
-                  await queryClient.invalidateQueries({
-                    queryKey: ['UserImages', user?.id],
-                  })
-                  dispatch(getUserThunk())
-                }}
-                onRemove={async (images: TUserImage[]) => {
-                  for (const image of images) {
-                    await mutateDeleteUserImage(image.id)
-                  }
-                }}
-                showMessage={() => {
-                  // pass
-                }}
-                userImages={userImages}
-                loadingCompleted={loadingCompleted}
-                setAlertImagesRequirement={(v) => {
-                  if (v) {
-                    runOnJS(
-                      (requiredPhotosViewHeight.value = withTiming(1, {
-                        duration: 500,
-                      }))
-                    )()
-                  } else {
-                    runOnJS(
-                      (requiredPhotosViewHeight.value = withTiming(0, {
-                        duration: 500,
-                      }))
-                    )()
-                  }
-                }}
-              />
-            )}
-          </>
 
           {/* =-=-= Profile Answare =-=-= */}
           <>

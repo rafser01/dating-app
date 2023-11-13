@@ -39,6 +39,7 @@ import FastImage from 'react-native-fast-image'
 import { TUpsertGradeRequest } from '../../fetchers/grades.types'
 import { ampli } from '../../ampli'
 import { dynamicCSS } from '../../utils/styleUtils'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 type Props = {
   comment: string | null
@@ -300,7 +301,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       )
     }
     return (
-      <>
+      <SafeAreaView>
         <TouchableAnimatedView
           activeOpacity={0.9}
           onPress={() => {
@@ -387,7 +388,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
             />
           </Animated.View>
         </TouchableAnimatedView>
-      </>
+      </SafeAreaView>
     )
   }
 )

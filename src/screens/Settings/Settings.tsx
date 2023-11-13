@@ -43,7 +43,7 @@ import { dynamicCSS, dynamicSpace } from '../../utils/styleUtils'
 import { useIAP, withIAPContext } from 'react-native-iap'
 import { ReStyleButtonContainer } from '../../components/ButtonContainer/ButtonContainer'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
-import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
 //import FullWidthButton from './components/FullWidthButton'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
@@ -106,11 +106,12 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <Box paddingLeft={'ten'} marginVertical={'medium'}>
             <RestyleText
               style={[
-                dynamicCSS('marginBottom',2),
+                dynamicCSS('marginBottom',4),
                 styles.fontWeightForAndroidHeader,
               ]}
               fontFamily="poppins"
               fontSize={IS_BIG_SCREEN ? 27 : 26}
+              lineHeight={IS_IOS ? 30 : 32}
               color="black">
               {user?.first_name}
             </RestyleText>
