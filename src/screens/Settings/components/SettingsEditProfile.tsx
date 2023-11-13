@@ -29,7 +29,6 @@ import {
   REQUIRED_ANSWERS_QUANTITY,
   REQUIRED_ANSWERS_QUANTITY_TEXT,
 } from '../../../constants/answer'
-import AboutMe from '../../../components/AboutMe/AboutMe'
 
 import { SettingTitleText } from '../Settings.styled'
 import { translate } from '../../../i18n'
