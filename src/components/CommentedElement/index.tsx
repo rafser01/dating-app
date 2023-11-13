@@ -266,7 +266,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
     const AnimatedText = Animated.createAnimatedComponent(Text)
     const renderQuoteView = () => {
       return (
-        <Animated.View style={promptContainerStyle}>
+        <Animated.View style={[promptContainerStyle, styles.marginTopForQoute]}>
           <Animated.Text style={questionTextStyle}>
             {prompt.prompt.text}
           </Animated.Text>
@@ -395,4 +395,5 @@ export const CommentedElement: React.FC<Props> = forwardRef(
 const styles = StyleSheet.create({
   inputTextiOS: { flex: 0.9, lineHeight: 13 },
   inputTextAndroid: { flex: 0.9, paddingVertical: 20, height: 80 },
+  marginTopForQoute: {marginTop : 10}
 })
