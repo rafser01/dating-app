@@ -300,7 +300,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       )
     }
     return (
-      <>
+
         <TouchableAnimatedView
           activeOpacity={0.9}
           onPress={() => {
@@ -387,7 +387,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
             />
           </Animated.View>
         </TouchableAnimatedView>
-      </>
+
     )
   }
 )

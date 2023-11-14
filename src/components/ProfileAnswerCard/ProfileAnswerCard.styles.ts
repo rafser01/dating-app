@@ -30,8 +30,9 @@ export const styles = StyleSheet.create({
     fontWeight: IS_IOS ? '600' : '100',
   },
   question: {
-    fontFamily: typography['poppins-semibold'],
-    fontSize: IS_BIG_SCREEN ? 13 : 12,
+    fontFamily: IS_IOS ? typography['poppins-semibold'] : typography['poppins'],
+    fontWeight: IS_IOS ? 'normal' : "700",
+    fontSize: IS_BIG_SCREEN ? 14 : 13,
     color: palette.dark,
   },
   shadow: {

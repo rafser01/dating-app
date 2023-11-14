@@ -40,6 +40,7 @@ export type Fonts =
   | 'poppins'
   | 'poppins-medium'
   | 'poppins-semibold'
+  | 'poppins-bold'
   | 'SourceSerif4_36pt-Bold'
   | 'SourceSerif4_18pt-Bold'
   | 'poppins-bold'

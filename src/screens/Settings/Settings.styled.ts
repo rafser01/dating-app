@@ -6,6 +6,7 @@ import { scale } from '../../utils/media'
 import { Platform, StyleSheet } from 'react-native'
 import { palette, theme, typography } from '../../theme'
 import { SCREEN_HEIGHT } from '../../constants'
+import { IS_IOS } from '../../constants/breakpoint'
 
 export const SettingsContainer = styled.View`
   margin-top: ${scale(60)};
@@ -16,8 +17,8 @@ export const SettingsContainer = styled.View`
 `
 
 export const SettingsContainerItemIcon = styled.Image`
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 `
 export const Header = styled.View`
   margin-top: ${scale(50)}px;
@@ -39,8 +40,8 @@ export const IconButton = styled.Image`
 export const SettingTitleText = styled(Text)`
   font-size: 16px;
   margin-top: 20px;
-  font-weight: bold;
-  color: ${({ theme }) => theme.colors.paragraph};
+  font-weight: ${IS_IOS ? 'bold': "100"} ;
+  color: ${({ theme }) => palette.paragraph};
 `
 
 export const VersionText = styled(Text)`
@@ -125,7 +126,7 @@ export const styles = StyleSheet.create({
     alignContent: 'center',
   },
   modalHeader: {
-    marginTop: 60,
+    marginTop: Platform.OS === 'ios' ? 60 : 30 ,
     paddingHorizontal: 20,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -142,5 +143,6 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
     overflow: 'hidden',
   },
-  fontWeightForAndroid: Platform.OS == 'android' ? { fontWeight: '700' } : {},
+  fontWeightForAndroidHeader: Platform.OS == 'android' ? { fontFamily:typography['poppins-semibold'], fontWeight: '600' } : { fontFamily:typography['poppins-semibold']},
+  fontWeightForAndroidSub: Platform.OS == 'android' ? { fontFamily:typography['poppins-medium'], fontWeight: '600' } : { fontFamily:typography['poppins']},
 })

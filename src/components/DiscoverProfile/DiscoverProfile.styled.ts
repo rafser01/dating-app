@@ -20,10 +20,12 @@ export const DiscoverProfileLikeContainer = styled(View)`
   right: 7px;
   bottom: 15px;
 `
+
 export const DiscoverProfileLikeCard = styled(View)`
   position: absolute;
-  right: 7px;
-  bottom: 15px;
+  right: 10px;
+  bottom: 18px;
+  padding: 5px;
 `
 
 export const DiscoverProfileAbout = styled(Text).attrs(() => ({

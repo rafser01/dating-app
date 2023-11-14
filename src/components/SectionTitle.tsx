@@ -17,7 +17,7 @@ export const SectionTitle: React.FC<Props> = ({
 }) => {
   return (
     <Box>
-      <RestyleText marginLeft={marginLeft} variant="title">
+      <RestyleText marginLeft={marginLeft} fontFamily='Alata-Regular' variant="title">
         {title}
       </RestyleText>
       {hasDivider && (

@@ -244,6 +244,11 @@ const DiscoverProfile = forwardRef(
         ?.filter((image: TUserImage) => !image.deleted)
         .map((image) => getImageUrl(image)) || []
 
+    const totalImage = user?.images
+      ?.filter((image: TUserImage) => !image.deleted)
+      ?.map((image: TUserImage) => image.visible === true)
+      ?.length
+
     const animateView1ImagePosition = useSharedValue(0)
     const animateView2ImagePosition = useSharedValue(0)
     const animateView3ImagePosition = useSharedValue(0)
@@ -772,6 +777,14 @@ const DiscoverProfile = forwardRef(
           </Animated.View>
         )}
         {renderTitleAnimation()}
+
+        {/* Task : Reorder profile section
+        * 3 photos = p1->prmt1->genInfo->p2->prmt2->p3->prmt3 ...
+        * 4 photos = p1->prmt1->genInfo->p2->prmt2 ...
+        * 5 photos = p1->prmt1->genInfo->p2->p3->prmt2->p4->prmt3->p5
+        * 6 photos = p1->prmt1->genInfo->p2->p3->prmt2-p4->prmt3->p5->p6
+        */}
+
         {/* pic 1 */}
         {imageUrls[0] && (
           <ChildBlurView style={image1Style}>
@@ -856,12 +869,64 @@ const DiscoverProfile = forwardRef(
           </ChildBlurView>
         )}
 
-        {/* about me */}
-        {user?.about && user?.first_name && (
-          <View>
-            <ProfileAboutCard about={user.about} title={user.first_name} />
-          </View>
+        {/* prompt 1 */}
+        {user && userQuotes && userQuotes[0] && (
+          <ChildBlurView style={prompt1Style}>
+            <Animated.View ref={quote1ViewRef} collapsable={false}>
+              <ProfileAnswerCard
+                source={'discover'}
+                question={userQuotes[0].prompt.text}
+                answer={userQuotes[0].quote}
+              />
+              {!showHideHeartIcon && (
+                <DiscoverProfileLikeCard>
+                  <HeartButton
+                    hide={hideLikeButton}
+                    userId={user.id}
+                    onPressed={() => {
+                      if (getUpdateData()?.isScrolling) {
+                        onPressOnScrolling()
+                        return
+                      }
+                      getSelectedComponentMeasurement(
+                        quote1ViewRef,
+                        'quote'
+                      ).then((v) =>
+                        animateToCenter(
+                          v as SelectedComponent,
+                          {
+                            translateY: prompt1Position,
+                            zIndex: zIndexOfPrompt1,
+                          },
+                          () => {
+                            zIndexOfPrompt1.value = withTiming(
+                              Z_INDEX_OF_IMAGE,
+                              { duration: DURATION_D }
+                            )
+                          }
+                        )
+                      )
+                      onQuoteLike(0)
+                    }}
+                    disabled={isOutOfLikes}
+                  />
+                </DiscoverProfileLikeCard>
+              )}
+            </Animated.View>
+          </ChildBlurView>
         )}
+
+        {/* general info */}
+        {user &&
+          (user.age ||
+            user.location ||
+            user.company ||
+            user.occupation ||
+            user.education) && (
+            <View>
+              <ProfileDetailsCard user={user} />
+            </View>
+          )}
 
         {/* pic 2 */}
         {imageUrls[1] && (
@@ -913,26 +978,14 @@ const DiscoverProfile = forwardRef(
           </>
         )}
 
-        {/* general info */}
-        {user &&
-          (user.age ||
-            user.location ||
-            user.company ||
-            user.occupation ||
-            user.education) && (
-            <View>
-              <ProfileDetailsCard user={user} />
-            </View>
-          )}
-
-        {/* prompt 1 */}
-        {user && userQuotes && userQuotes[0] && (
-          <ChildBlurView style={prompt1Style}>
-            <Animated.View ref={quote1ViewRef} collapsable={false}>
+        {/* prompt 2 - Logical*/}
+        {user && userQuotes && userQuotes[1] && totalImage && totalImage < 5 && (
+          <ChildBlurView style={prompt2Style}>
+            <Animated.View ref={quote2ViewRef} collapsable={false}>
               <ProfileAnswerCard
                 source={'discover'}
-                question={userQuotes[0].prompt.text}
-                answer={userQuotes[0].quote}
+                question={userQuotes[1].prompt.text}
+                answer={userQuotes[1].quote}
               />
               {!showHideHeartIcon && (
                 <DiscoverProfileLikeCard>
@@ -945,24 +998,24 @@ const DiscoverProfile = forwardRef(
                         return
                       }
                       getSelectedComponentMeasurement(
-                        quote1ViewRef,
+                        quote2ViewRef,
                         'quote'
                       ).then((v) =>
                         animateToCenter(
                           v as SelectedComponent,
                           {
-                            translateY: prompt1Position,
-                            zIndex: zIndexOfPrompt1,
+                            translateY: prompt2Position,
+                            zIndex: zIndexOfPrompt2,
                           },
                           () => {
-                            zIndexOfPrompt1.value = withTiming(
+                            zIndexOfPrompt2.value = withTiming(
                               Z_INDEX_OF_IMAGE,
                               { duration: DURATION_D }
                             )
                           }
                         )
                       )
-                      onQuoteLike(0)
+                      onQuoteLike(1)
                     }}
                     disabled={isOutOfLikes}
                   />
@@ -1020,6 +1073,100 @@ const DiscoverProfile = forwardRef(
           </ChildBlurView>
         )}
 
+        {/* prompt 2 - Logical*/}
+        {user && userQuotes && userQuotes[1] && totalImage && totalImage >= 5 && (
+          <ChildBlurView style={prompt2Style}>
+            <Animated.View ref={quote2ViewRef} collapsable={false}>
+              <ProfileAnswerCard
+                source={'discover'}
+                question={userQuotes[1].prompt.text}
+                answer={userQuotes[1].quote}
+              />
+              {!showHideHeartIcon && (
+                <DiscoverProfileLikeCard>
+                  <HeartButton
+                    hide={hideLikeButton}
+                    userId={user.id}
+                    onPressed={() => {
+                      if (getUpdateData()?.isScrolling) {
+                        onPressOnScrolling()
+                        return
+                      }
+                      getSelectedComponentMeasurement(
+                        quote2ViewRef,
+                        'quote'
+                      ).then((v) =>
+                        animateToCenter(
+                          v as SelectedComponent,
+                          {
+                            translateY: prompt2Position,
+                            zIndex: zIndexOfPrompt2,
+                          },
+                          () => {
+                            zIndexOfPrompt2.value = withTiming(
+                              Z_INDEX_OF_IMAGE,
+                              { duration: DURATION_D }
+                            )
+                          }
+                        )
+                      )
+                      onQuoteLike(1)
+                    }}
+                    disabled={isOutOfLikes}
+                  />
+                </DiscoverProfileLikeCard>
+              )}
+            </Animated.View>
+          </ChildBlurView>
+        )}
+
+        {/* prompt 3 - Logical*/}
+        {user && userQuotes && userQuotes[2] && totalImage && totalImage < 5 && (
+          <ChildBlurView style={prompt3Style}>
+            <Animated.View ref={quote3ViewRef} collapsable={false}>
+              <ProfileAnswerCard
+                source={'discover'}
+                question={userQuotes[2].prompt.text}
+                answer={userQuotes[2].quote}
+              />
+              {!showHideHeartIcon && (
+                <DiscoverProfileLikeCard>
+                  <HeartButton
+                    hide={hideLikeButton}
+                    userId={user.id}
+                    onPressed={() => {
+                      if (getUpdateData()?.isScrolling) {
+                        onPressOnScrolling()
+                        return
+                      }
+                      getSelectedComponentMeasurement(
+                        quote3ViewRef,
+                        'quote'
+                      ).then((v) =>
+                        animateToCenter(
+                          v as SelectedComponent,
+                          {
+                            translateY: prompt3Position,
+                            zIndex: zIndexOfPrompt3,
+                          },
+                          () => {
+                            zIndexOfPrompt3.value = withTiming(
+                              Z_INDEX_OF_IMAGE,
+                              { duration: DURATION_D }
+                            )
+                          }
+                        )
+                      )
+                      onQuoteLike(2)
+                    }}
+                    disabled={isOutOfLikes}
+                  />
+                </DiscoverProfileLikeCard>
+              )}
+            </Animated.View>
+          </ChildBlurView>
+        )}
+
         {/* pic 4 */}
         {imageUrls[3] && (
           <ChildBlurView style={image4Style}>
@@ -1063,14 +1210,14 @@ const DiscoverProfile = forwardRef(
           </ChildBlurView>
         )}
 
-        {/* prompt 2 */}
-        {user && userQuotes && userQuotes[1] && (
-          <ChildBlurView style={prompt2Style}>
-            <Animated.View ref={quote2ViewRef} collapsable={false}>
+         {/* prompt 3 - Logical*/}
+         {user && userQuotes && userQuotes[2] && totalImage && totalImage >= 5 && (
+          <ChildBlurView style={prompt3Style}>
+            <Animated.View ref={quote3ViewRef} collapsable={false}>
               <ProfileAnswerCard
                 source={'discover'}
-                question={userQuotes[1].prompt.text}
-                answer={userQuotes[1].quote}
+                question={userQuotes[2].prompt.text}
+                answer={userQuotes[2].quote}
               />
               {!showHideHeartIcon && (
                 <DiscoverProfileLikeCard>
@@ -1083,24 +1230,24 @@ const DiscoverProfile = forwardRef(
                         return
                       }
                       getSelectedComponentMeasurement(
-                        quote2ViewRef,
+                        quote3ViewRef,
                         'quote'
                       ).then((v) =>
                         animateToCenter(
                           v as SelectedComponent,
                           {
-                            translateY: prompt2Position,
-                            zIndex: zIndexOfPrompt2,
+                            translateY: prompt3Position,
+                            zIndex: zIndexOfPrompt3,
                           },
                           () => {
-                            zIndexOfPrompt2.value = withTiming(
+                            zIndexOfPrompt3.value = withTiming(
                               Z_INDEX_OF_IMAGE,
                               { duration: DURATION_D }
                             )
                           }
                         )
                       )
-                      onQuoteLike(1)
+                      onQuoteLike(2)
                     }}
                     disabled={isOutOfLikes}
                   />
@@ -1153,53 +1300,6 @@ const DiscoverProfile = forwardRef(
           </ChildBlurView>
         )}
 
-        {/* prompt 3 */}
-        {user && userQuotes && userQuotes[2] && (
-          <ChildBlurView style={prompt3Style}>
-            <Animated.View ref={quote3ViewRef} collapsable={false}>
-              <ProfileAnswerCard
-                source={'discover'}
-                question={userQuotes[2].prompt.text}
-                answer={userQuotes[2].quote}
-              />
-              {!showHideHeartIcon && (
-                <DiscoverProfileLikeCard>
-                  <HeartButton
-                    hide={hideLikeButton}
-                    userId={user.id}
-                    onPressed={() => {
-                      if (getUpdateData()?.isScrolling) {
-                        onPressOnScrolling()
-                        return
-                      }
-                      getSelectedComponentMeasurement(
-                        quote3ViewRef,
-                        'quote'
-                      ).then((v) =>
-                        animateToCenter(
-                          v as SelectedComponent,
-                          {
-                            translateY: prompt3Position,
-                            zIndex: zIndexOfPrompt3,
-                          },
-                          () => {
-                            zIndexOfPrompt3.value = withTiming(
-                              Z_INDEX_OF_IMAGE,
-                              { duration: DURATION_D }
-                            )
-                          }
-                        )
-                      )
-                      onQuoteLike(2)
-                    }}
-                    disabled={isOutOfLikes}
-                  />
-                </DiscoverProfileLikeCard>
-              )}
-            </Animated.View>
-          </ChildBlurView>
-        )}
-
         {/* pic 6 */}
         {imageUrls[5] && (
           <ChildBlurView style={image6Style}>
@@ -1242,6 +1342,7 @@ const DiscoverProfile = forwardRef(
             </Animated.View>
           </ChildBlurView>
         )}
+
         <AnimatedBlurView
           ref={commentAnimateViewRef}
           blurAmount={20}

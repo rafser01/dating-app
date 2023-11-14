@@ -99,7 +99,7 @@ import { HowToReachSurveyModal } from './components/DiscoverySurveyModal/SurveyM
 import { KEY_NUMBER_OF_LIKES } from './components/DiscoverySurveyModal/Survey.constant'
 import { RefreshNotification } from './components/RefreshNotification'
 import { Color } from '../../theme/color'
-import { theme } from '../../theme'
+import { palette, theme } from '../../theme'
 import { AppEventsLogger } from 'react-native-fbsdk-next'
 import * as Sentry from '@sentry/react-native'
 
@@ -140,6 +140,7 @@ import { setSubscriptionVisibility } from '../../store/common'
 import { Box } from '../../components/Box'
 import { CommentedElement } from '../../components/CommentedElement/index'
 import { ElementWithCommentsWrapper } from './components/ElementWithCommentsWrapper'
+import LinearGradient from 'react-native-linear-gradient'
 let prevOffset = 0
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -976,11 +977,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
   return (
-    <DynamicView
-      ref={rootViewRef}
-      setShowtab={setShowTab}
-      setLikesDecisionVisible={setLikesDecisionVisible}
-      isLikesDecisionVisible={isLikesDecisionVisible}>
+    <>
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
@@ -1123,6 +1120,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             onRefresh={onRefresh}
           />
         }>
+      <LinearGradient
+        style={styles.container}
+        colors={[ palette.white,palette.gradientBg]}
+        locations={[0.25, 0.75]}>
         <DiscoverContent>
           {/* <TutorialModal
             visible={showTutorialModal}
@@ -1318,6 +1319,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             </DiscoverProfileContainer>
           )}
         </DiscoverContent>
+      </LinearGradient>
       </Reanimated.ScrollView>
 
       {recommendedUser && !isLikesDecisionVisible && (
@@ -1441,7 +1443,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           <GatherAnimationLogo />
         </MainContainer>
       ) : null}
-    </DynamicView>
+    </>
   )
 }
 
