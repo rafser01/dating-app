@@ -21,6 +21,9 @@ import { setConversation } from '../../store/matches'
 import { Image, StyleSheet } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import TutorialModal from '../../components/TutorialModal'
+import { useMutation } from 'react-query'
+import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
+import { updateUserProfile } from '../../fetchers/users'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { conversations, isConversationsLoading, loading } = useSelector(
@@ -34,6 +37,16 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   const dispatch = useDispatch<AppDispatch>()
 
   const theme = useTheme()
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: (response: TUser) => {
+        if (response?.likes_tutorial_watched) {
+          dispatch(getUserThunk())
+        }
+      },
+    }
+  )
 
   useEffect(() => {
     if (user?.matches_tutorial_watched === false) {
@@ -86,7 +99,13 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
         tutorial={translate('matches.whenTwoPeopleAreConnected')}
         islikedPage={false}
         visible={isMatchesTutorialOpen}
-        onClose={() => setMatchesTutorialOpen(false)}></TutorialModal>
+        onClose={() => setMatchesTutorialOpen(false)}
+        onOk={() => {
+          setMatchesTutorialOpen(false)
+          mutateUpdateUserProfile({
+            matches_tutorial_watched: true,
+          })
+        }}></TutorialModal>
     </>
   )
 }
