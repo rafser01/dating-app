@@ -16,6 +16,7 @@ import { styles } from '../LikesDecision.styles'
 
 import { translate } from '../../../i18n'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
+import { SCREEN_WIDTH } from '../../../constants'
 
 type Props = {
   type: 'comment' | 'message'
@@ -48,14 +49,21 @@ export const TextBox: React.FC<Props> = ({
     }
   }, [])
   const animatedBorderRadius = useSharedValue<number>(1)
+  const commentInputWidth = useSharedValue<number>(0)
   const borderRadiusAnimatedStyle = useAnimatedStyle(()=>({
-    borderRadius : interpolate(animatedBorderRadius.value,[1,0],[10, 0])
+    borderRadius : interpolate(animatedBorderRadius.value,[1, 0],[10, 0])
   }))
+  const inputWidthAnimatedStyled = useAnimatedStyle(() => ({
+    width: interpolate(commentInputWidth.value,[0,1],[SCREEN_WIDTH * 0.82,SCREEN_WIDTH])
+  }))
+  const AnimatedKeyboardAvoidingView = Animated.createAnimatedComponent(KeyboardAvoidingView);
   return (
     <Animated.View
-      style={[borderRadiusAnimatedStyle, styles.comment]}
-      
-      >
+      style={[
+        borderRadiusAnimatedStyle,
+        inputWidthAnimatedStyled,
+        styles.comment,
+      ]}>
       <TextInput
         returnKeyType="next"
         maxLength={180}
@@ -69,7 +77,14 @@ export const TextBox: React.FC<Props> = ({
         placeholderTextColor={palette.grey8}
         value={inputText}
         onChangeText={setInputText}
-        onFocus={()=>{animatedBorderRadius.value = withRepeat(withTiming(0,{duration: 1000}))}}
+        onPressIn={() => {
+          animatedBorderRadius.value = withTiming(0, { duration: 500 })
+          commentInputWidth.value = withTiming(1, { duration: 500 })
+        }}
+        onBlur={() => {
+          animatedBorderRadius.value = withTiming(1, { duration: 500 })
+          commentInputWidth.value = withTiming(0, { duration: 500 })
+        }}
         style={type == 'comment' ? styles.commentInput : styles.messageInput} // add change here
       />
       {type == 'comment' && (
@@ -92,17 +107,21 @@ export const TextBox: React.FC<Props> = ({
           </View>
         </View>
       )}
-          <TouchableOpacity onPress={()=>{Keyboard.dismiss()}} style={styles.doneContainer}>
-            {inputText.length > 0 && (
-              <Animatable.Text
-                easing={'ease-in-sine'}
-                useNativeDriver={true}
-                animation="fadeIn"
-                style={styles.doneTextStyle}>
-                {translate('common.done')}
-              </Animatable.Text>
-            )}
-          </TouchableOpacity>
+      <TouchableOpacity
+        onPress={() => {
+          Keyboard.dismiss()
+        }}
+        style={styles.doneContainer}>
+        {inputText.length > 0 && (
+          <Animatable.Text
+            easing={'ease-in-sine'}
+            useNativeDriver={true}
+            animation="fadeIn"
+            style={styles.doneTextStyle}>
+            {translate('common.done')}
+          </Animatable.Text>
+        )}
+      </TouchableOpacity>
     </Animated.View>
   )
 }

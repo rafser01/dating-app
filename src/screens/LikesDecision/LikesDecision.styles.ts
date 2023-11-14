@@ -1,6 +1,5 @@
 import { Platform, StyleSheet } from 'react-native'
 import { palette, typography } from '../../theme'
-import { SCREEN_WIDTH } from '../../constants'
 
 export const styles = StyleSheet.create({
   container: { paddingHorizontal: 20, flex: 1 },
@@ -11,7 +10,9 @@ export const styles = StyleSheet.create({
   },
   comment: {
     backgroundColor: palette.white,
-    minHeight: 60,
+    alignSelf: 'center',
+    height: Platform.OS === 'android' ? 60 : undefined,
+    minHeight: Platform.OS === 'ios' ? 60 : undefined,
     borderRadius: 10,
     justifyContent: 'center',
     paddingHorizontal: 10,
@@ -41,11 +42,11 @@ export const styles = StyleSheet.create({
   doneGroup: { flex: 0.1, alignItems: 'center', justifyContent: 'center' , top: 5},
   commentInput:
     Platform.OS == 'ios'
-      ? { flex: 0.9, lineHeight: 15 , fontFamily: typography.poppins}
+      ? { flex: 0.9,lineHeight: 18 , fontFamily: typography.poppins}
       : { flex: 0.9, fontFamily: typography.poppins},
   messageInput:
     Platform.OS == 'ios'
-      ? { flex: 0.9, lineHeight: 13, fontFamily: typography.poppins }
+      ? { flex: 0.9, lineHeight: 16, fontFamily: typography.poppins }
       : { flex: 0.9, fontFamily: typography.poppins },
   height: { height: 20 },
   superLikeAnimation: { backgroundColor: palette.white, zIndex: 1000 },
