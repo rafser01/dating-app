@@ -11,8 +11,6 @@ export const styles = StyleSheet.create({
   comment: {
     backgroundColor: palette.white,
     alignSelf: 'center',
-    height: Platform.OS === 'android' ? 60 : undefined,
-    minHeight: Platform.OS === 'ios' ? 60 : undefined,
     borderRadius: 10,
     justifyContent: 'center',
     paddingHorizontal: 10,

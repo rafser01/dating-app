@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -17,6 +17,8 @@ import { styles } from '../LikesDecision.styles'
 import { translate } from '../../../i18n'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
 import { SCREEN_WIDTH } from '../../../constants'
+import { dynamicCSS } from '../../../utils/styleUtils'
+import { calMax } from '../../../utils/helper'
 
 type Props = {
   type: 'comment' | 'message'
@@ -56,6 +58,7 @@ export const TextBox: React.FC<Props> = ({
   const inputWidthAnimatedStyled = useAnimatedStyle(() => ({
     width: interpolate(commentInputWidth.value,[0,1],[SCREEN_WIDTH * 0.82,SCREEN_WIDTH])
   }))
+  const [height,setHeight] = useState<number>(0)
   const AnimatedKeyboardAvoidingView = Animated.createAnimatedComponent(KeyboardAvoidingView);
   return (
     <Animated.View
@@ -85,7 +88,13 @@ export const TextBox: React.FC<Props> = ({
           animatedBorderRadius.value = withTiming(1, { duration: 500 })
           commentInputWidth.value = withTiming(0, { duration: 500 })
         }}
-        style={type == 'comment' ? styles.commentInput : styles.messageInput} // add change here
+        onContentSizeChange={(event) => {
+          setHeight(event.nativeEvent.contentSize.height)
+        }}
+        style={[
+          type == 'comment' ? styles.commentInput : styles.messageInput,
+          dynamicCSS('height', calMax(60, height)),
+        ]}
       />
       {type == 'comment' && (
         <View style={styles.doneGroup}>
