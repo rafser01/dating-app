@@ -41,7 +41,7 @@ export const SettingTitleText = styled(Text)`
   font-size: 16px;
   margin-top: 20px;
   font-weight: ${IS_IOS ? 'bold': "100"} ;
-  color: ${({ theme }) => palette.paragraph};
+  color: ${palette.paragraph};
 `
 
 export const VersionText = styled(Text)`

@@ -1360,6 +1360,9 @@ const DiscoverProfile = forwardRef(
               from={from}
               id={id}
               mutateUpsertGrade={(v) => {
+                titleViewGroupOpacity.value  = withTiming(0 , {duration: DURATION_A}, () => {
+                  titleViewGroupOpacity.value = withDelay(1500, withTiming(1, {duration: 1500}))
+                })
                 mutateUpsertGrade(v)
                 onClose(true)
               }}

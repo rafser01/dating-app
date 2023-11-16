@@ -15,7 +15,7 @@ import {
   styles,
   AVATAR_WIDTH,
 } from './Settings.styled'
-import Text from '../../components/Text'
+
 import AccountModal from '../../components/AccountModal'
 import PreferenceIcon from '../../assets/icons/preference.png'
 import EditIcon from '../../assets/icons/editPen.png'
@@ -23,7 +23,7 @@ import SettingsGearIcon from '../../assets/icons/settingsGear.png'
 import { SettingsProps } from '.'
 import WebViewModal from '../../components/WebViewModal'
 import { Url } from '../../constants/urls'
-import { palette } from '../../theme'
+
 import PreferenceModal from '../../components/PreferenceModal'
 
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
