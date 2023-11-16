@@ -564,7 +564,16 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       AppEventsLogger.logEvent(AMPLITUDE_MATCH, eventParams)
     }
   }
-
+  const rootOpacityChange=  (value: number, duration: number) => {
+    discoverContentOpacity.value = withTiming(value, {duration})
+  }
+  const nextRecommendation= () =>  {
+    setContentScrollY(0)
+    setCurrentRecommendationIndex(currentRecommendationIndex + 1)
+  }
+  const animateNextProfile= (value: number, duration: number) => {
+    discoverContentTranslateY.value = withTiming(value, {duration})
+  }
   const advanceToNextRecommendation = async (
     type: 'match' | 'like' | 'dislike'
   ) => {
@@ -581,16 +590,16 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   */}
     if(type == 'like' || type == 'match'){
       likeSkipMatchAnimationRef?.current?.onLikeAction({
-        rootOpacityChange: (value: number, duration: number) => {
-          discoverContentOpacity.value = withTiming(value, {duration})
-        },
-        nextRecommendation: () =>  {
-          setContentScrollY(0)
-          setCurrentRecommendationIndex(currentRecommendationIndex + 1)
-        },
-        animateNextProfile: (value: number, duration: number) => {
-          discoverContentTranslateY.value = withTiming(value, {duration})
-        },
+        // rootOpacityChange: (value: number, duration: number) => {
+        //   discoverContentOpacity.value = withTiming(value, {duration})
+        // },
+        // nextRecommendation: () =>  {
+        //   setContentScrollY(0)
+        //   setCurrentRecommendationIndex(currentRecommendationIndex + 1)
+        // },
+        // animateNextProfile: (value: number, duration: number) => {
+        //   discoverContentTranslateY.value = withTiming(value, {duration})
+        // },
         type
       })
       // () => {
@@ -606,6 +615,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         
       // }
       
+    } else if(type == 'dislike'){
+      likeSkipMatchAnimationRef?.current?.onSkipAction({
+        // rootOpacityChange: (value: number, duration: number) => {
+        //   discoverContentOpacity.value = withTiming(value, {duration})
+        // },
+        // nextRecommendation: () =>  {
+        //   setContentScrollY(0)
+        //   setCurrentRecommendationIndex(currentRecommendationIndex + 1)
+        // },
+        // animateNextProfile: (value: number, duration: number) => {
+        //   discoverContentTranslateY.value = withTiming(value, {duration})
+        // },
+        type
+      })
     }
     // await animateNextRecommendation(type)
   }
@@ -650,10 +673,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
       onMutate: (data) => {
         dispatch(setLoader(true))
-        if (data?.liked && recommendedUser?.interested) {
-          setIsMatch(true)
-        } else {
-          setIsMatch(false)
+        console.log('data ', data)
+        if (data?.liked && data?.isMatch) {
+          advanceToNextRecommendation('match')
+          return
         }
         if (!data?.super_like) {
           advanceToNextRecommendation(data?.liked ? 'like' : 'dislike')
@@ -736,7 +759,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       await advanceToNextRecommendation('dislike')
     } else {
       await mutateUpsertGrade({
-        recipient_user_id: recommendedUser.id,
+        // recipient_user_id: recommendedUser.id,
         liked: false,
         source: 'discover',
       })
@@ -1057,7 +1080,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           }}
         />
       )}
-      <LikeSkipMatchAnimation type='LIKE' ref={likeSkipMatchAnimationRef} />
+      <LikeSkipMatchAnimation rootOpacityChange={rootOpacityChange} animateNextProfile={animateNextProfile} nextRecommendation={nextRecommendation} type='LIKE' ref={likeSkipMatchAnimationRef} />
       {/* {shouldOpenHeartIconAnimation && (
         <HeartIconAnimation
           isMatch={isMatch}
