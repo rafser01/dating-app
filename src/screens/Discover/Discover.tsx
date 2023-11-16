@@ -66,7 +66,7 @@ import DiscoverEmptyState from './components/DiscoverEmptyState'
 
 import RoundButton from '../../components/RoundButton'
 import DislikeIcon from '../../assets/icons/dislike.png'
-import MessageIconRegular from '../../assets/icons/Message_v2_icon.png'
+import MessageIconRegular from '../../assets/icons/match_icon.png'
 import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
@@ -577,60 +577,21 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const advanceToNextRecommendation = async (
     type: 'match' | 'like' | 'dislike'
   ) => {
-    {/**
-    1. Image zoon out
-    2. BG color white
-    3. heart icon zoon in and out
-    4. change root bg opacity 0
-    5. set next recommendation
-    6. pull down to 50%
-    7. change root bg opacity to 1
-    8. shift up to 50%
-  
-  */}
+
     if(type == 'like' || type == 'match'){
       likeSkipMatchAnimationRef?.current?.onLikeAction({
-        // rootOpacityChange: (value: number, duration: number) => {
-        //   discoverContentOpacity.value = withTiming(value, {duration})
-        // },
-        // nextRecommendation: () =>  {
-        //   setContentScrollY(0)
-        //   setCurrentRecommendationIndex(currentRecommendationIndex + 1)
-        // },
-        // animateNextProfile: (value: number, duration: number) => {
-        //   discoverContentTranslateY.value = withTiming(value, {duration})
-        // },
+
         type
       })
-      // () => {
-      //   setCurrentRecommendationIndex(currentRecommendationIndex + 1)
-      //     setContentScrollY(0)
-          
-      //     discoverContentOpacity.value = withTiming(1, {duration: 200}, () => {
-      //       discoverContentTranslateY.value = withDelay(1000, withTiming(0, {duration: 500}))
-      //     })
-      //     // discoverContentTranslateY.value = withDelay(1200, withTiming(1, {duration: 1500}, () => {
-      //     //   discoverContentTranslateY.value = 0
-      //     // }))
-        
-      // }
+
       
     } else if(type == 'dislike'){
       likeSkipMatchAnimationRef?.current?.onSkipAction({
-        // rootOpacityChange: (value: number, duration: number) => {
-        //   discoverContentOpacity.value = withTiming(value, {duration})
-        // },
-        // nextRecommendation: () =>  {
-        //   setContentScrollY(0)
-        //   setCurrentRecommendationIndex(currentRecommendationIndex + 1)
-        // },
-        // animateNextProfile: (value: number, duration: number) => {
-        //   discoverContentTranslateY.value = withTiming(value, {duration})
-        // },
+
         type
       })
     }
-    // await animateNextRecommendation(type)
+ 
   }
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
@@ -866,23 +827,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
-  // useOnceCall(() => {
-  //   if (!user?.tutorial_watched) {
-  //     if (
-  //       shouldRefreshLikesPromptShow ||
-  //       isAwardedAsReferee ||
-  //       isAwardedAsReferrer
-  //     ) {
-  //       setTimeout(() => {
-  //         setShowTutorialModal(true)
-  //       }, 5000)
-  //     } else {
-  //       setTimeout(() => {
-  //         setShowTutorialModal(true)
-  //       }, 1500)
-  //     }
-  //   }
-  // }, !!user)
+ 
 
   useEffect(() => {
     if (isOutOfLikes && !shouldRefreshLikesPromptShow) {
@@ -1081,21 +1026,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         />
       )}
       <LikeSkipMatchAnimation rootOpacityChange={rootOpacityChange} animateNextProfile={animateNextProfile} nextRecommendation={nextRecommendation} type='LIKE' ref={likeSkipMatchAnimationRef} />
-      {/* {shouldOpenHeartIconAnimation && (
-        <HeartIconAnimation
-          isMatch={isMatch}
-          setItsAMatchVisibility={setItsAMatchVisibility}
-          nextRecommendation={() => {
-            setCurrentRecommendationIndex(currentRecommendationIndex + 1)
-          }}
-          setHeartIconAnimation={(v) => {
-            if (!v) {
-              setAnimationStatus(false)
-            }
-            setHeartIconAnimation(v)
-          }}
-        />
-      )} */}
+      
       <HowToReachSurveyModal
         setIsThankYou={setIsThankYou}
         setSurveyVisible={(v) => {
@@ -1195,19 +1126,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         colors={[ palette.white,palette.gradientBg]}
         locations={[0.25, 0.75]}>
         <Reanimated.View style={discoverContentStyle}>
-          {/* <TutorialModal
-            visible={showTutorialModal}
-            islikedPage={false}
-            onClose={() => setShowTutorialModal(false)}
-            onOk={async () => {
-              setShowTutorialModal(false)
-              await mutateUpdateUserProfile({
-                tutorial_watched: true,
-              })
-            }}
-            ms={5000}
-            tutorial={translate('discover.pickOneThing')}
-          /> */}
+         
 
           {!loadingUserRecommendations &&
             !recommendedUser &&
@@ -1222,34 +1141,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
           {!loadingUserRecommendations && recommendedUser && (
             <Box>
-              {/**
-               * Bring front and back
-               * Show and Hide
-               * Move up and down
-               */}
-              {/* <Animated.View
-                style={[
-                  {
-                    zIndex: firstValue.interpolate({
-                      inputRange: [0, 0.5, 1],
-                      outputRange: [0, 0, -10],
-                    }),
-                    opacity: firstValue.interpolate({
-                      inputRange: [0, 0.5, 1],
-                      outputRange: [1, 0.5, 0],
-                    }),
-                  },
-                  {
-                    transform: [
-                      {
-                        translateY: firstValue.interpolate({
-                          inputRange: [0, 0.5, 1],
-                          outputRange: [0, 50, 100],
-                        }),
-                      },
-                    ],
-                  },
-                ]}> */}
+              
                 <ElementWithCommentsWrapper
                   recommended_user={recommendedUser}
                   ref={elementWithCommentsWrapperRef}>
@@ -1264,9 +1156,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                       recommend_user={recommendedUser}
                       onExtend={onExtend}
                       onMatch={() => {
-                        discoverStyleOpacity.value = withTiming(1, {
-                          duration: 1000,
-                        })
+                        // discoverStyleOpacity.value = withTiming(1, {
+                        //   duration: 1000,
+                        // })
                       }}
                       onKeyboardOpen={() => {
                         elementWithCommentsWrapperRef?.current?.onKeyboardOpen()
@@ -1346,47 +1238,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     
                   />
                 </Reanimated.View>
-              {/* </Animated.View> */}
-              {/* <Animated.View
-                style={[
-                  styles.animatedContainer,
-                  {
-                    zIndex: secondValue.interpolate({
-                      inputRange: [0, 0.5, 1],
-                      outputRange: [0, 0, 10],
-                    }),
-                    opacity: secondValue.interpolate({
-                      inputRange: [0, 0.5, 1],
-                      outputRange: [0, 0.5, 1],
-                    }),
-                  },
-                ]}> */}
-                {/**
-                 * Animate the component bigger and smaller
-                 */}
-                {/* <Animated.View
-                  style={[
-                    styles.innerAnimatedContainer,
-                    {
-                      opacity: thirdValue.interpolate({
-                        inputRange: [0, 0.5, 1],
-                        outputRange: [0, 0.5, 1],
-                      }),
-                      transform: [
-                        {
-                          scale: thirdValue.interpolate({
-                            inputRange: [0, 0.5, 1],
-                            outputRange: [0, 1, 2],
-                          }),
-                        },
-                      ],
-                    },
-                  ]}>
-                  {!isLike && !isMatch && (
-                    <DiscoverImage source={DislikeIcon} resizeMode="contain" />
-                  )}
-                </Animated.View> */}
-              {/* </Animated.View> */}
+               
             </Box>
           )}
         </Reanimated.View>
@@ -1425,9 +1277,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               <RoundButton
                 image={
                   MessageIconRegular
-                  // recommendedUser?.super_like // TODO: for superlike
-                  //   ? MessageIconSuperLike
-                  //   : MessageIconRegular
+                 
                 }
                 size={25}
                 disabled={isOutOfLikes}
