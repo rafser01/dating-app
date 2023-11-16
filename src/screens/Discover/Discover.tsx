@@ -579,7 +579,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     8. shift up to 50%
   
   */}
-    if(type == 'like'){
+    if(type == 'like' || type == 'match'){
       likeSkipMatchAnimationRef?.current?.onLikeAction({
         rootOpacityChange: (value: number, duration: number) => {
           discoverContentOpacity.value = withTiming(value, {duration})
@@ -590,7 +590,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         },
         animateNextProfile: (value: number, duration: number) => {
           discoverContentTranslateY.value = withTiming(value, {duration})
-        }
+        },
+        type
       })
       // () => {
       //   setCurrentRecommendationIndex(currentRecommendationIndex + 1)

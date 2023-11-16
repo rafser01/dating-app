@@ -4,17 +4,22 @@ import Animated, { interpolate, interpolateColor, runOnJS, useAnimatedStyle, use
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { palette } from '../../theme'
 import HeartIcon from '../../assets/icons/like_heart_2.png'
+import SkipIcon from '../../assets/icons/dislike_2.png'
+import MatchIcon from '../../assets/icons/match_icon.png'
 import { DURATION_C, DURATION_D } from '../../constants/animation'
-type TYPE_OF_ANIMATION = 'LIKE' | 'SKIP' | 'MATCH'
+type TYPE_OF_ANIMATION = 'match' | 'like' | 'dislike'
 type Props = {
     source: 'DISCOVER' | 'LIKE'
 
 }
+type AnimateAction = {
+    rootOpacityChange:(v: number, d: number) => void , nextRecommendation: () => void, animateNextProfile: (v: number, d: number) => void , type: TYPE_OF_ANIMATION 
+}
 export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(({source}, ref) => {
-    const type: {current: TYPE_OF_ANIMATION} = useRef()
+    const type = useRef()
     useImperativeHandle(ref, () => ({
-        onLikeAction: (action) => {
-            type.current = 'LIKE'
+        onLikeAction: (action: AnimateAction ) => {
+            type.current = action.type
             setTimeout(() => {
                 action.rootOpacityChange(0, 1)
                 action.nextRecommendation()
@@ -31,10 +36,10 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(({source}, ref
          
         },
         onMatchAction: () => {
-            type.current = 'MATCH'
+ 
         },
         onSkipAction: () => {
-            type.current = 'SKIP'
+      
         }
     }))
 
@@ -64,14 +69,14 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(({source}, ref
             opacity: interpolate(isAnimating.value, [0, .2, .4, .6, 1], [0, .8, 1, 1, 0]),
             flex: 1, alignSelf: 'center',
         }))
-        if(type.current == 'SKIP'){
+        if(type.current == 'dislike'){
             return null
         }
         return (
             <Animated.View style={likeMatchStyle}>
                  <Animated.Image
                     style={likeMatchImageStyle}
-                    source={HeartIcon}
+                    source={type.current == 'like' ? HeartIcon : MatchIcon}
                     resizeMode="contain"
                 />
             </Animated.View>
