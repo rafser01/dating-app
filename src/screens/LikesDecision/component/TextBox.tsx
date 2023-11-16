@@ -4,7 +4,6 @@ import {
   KeyboardAvoidingView,
   View,
   ViewStyle,
-  TextInput,
   Text,
   TouchableOpacity,
 } from 'react-native'
@@ -15,10 +14,11 @@ import { palette } from '../../../theme'
 import { styles } from '../LikesDecision.styles'
 
 import { translate } from '../../../i18n'
-import Animated, { interpolate, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
+import Animated, { interpolate, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
 import { SCREEN_WIDTH } from '../../../constants'
 import { dynamicCSS } from '../../../utils/styleUtils'
 import { calMax } from '../../../utils/helper'
+import { ReStyleTextInput } from '../../../components/ReStyleText'
 
 type Props = {
   type: 'comment' | 'message'
@@ -38,9 +38,15 @@ export const TextBox: React.FC<Props> = ({
   useEffect(() => {
     Keyboard.addListener('keyboardWillShow', (evt) => {
       setBottomMargin && setBottomMargin(evt.endCoordinates.height)
+      setIsShowDone(true)
+      doneOpacity.value = withTiming(1,{duration: 1000})
+      console.log("=== keyboard open ===");
     })
     Keyboard.addListener('keyboardWillHide', () => {
       setBottomMargin && setBottomMargin(0)
+      setIsShowDone(false)
+      doneOpacity.value = withTiming(0,{duration: 1000})
+      console.log("=== keyboard close ===")
     })
   }, [])
 
@@ -52,85 +58,96 @@ export const TextBox: React.FC<Props> = ({
   }, [])
   const animatedBorderRadius = useSharedValue<number>(1)
   const commentInputWidth = useSharedValue<number>(0)
+  const isExpanding = useSharedValue<number>(0)
+  const doneOpacity = useSharedValue<number>(0)
+
   const borderRadiusAnimatedStyle = useAnimatedStyle(()=>({
     borderRadius : interpolate(animatedBorderRadius.value,[1, 0],[10, 0])
   }))
   const inputWidthAnimatedStyled = useAnimatedStyle(() => ({
-    width: interpolate(commentInputWidth.value,[0,1],[SCREEN_WIDTH * 0.82,SCREEN_WIDTH])
+    width: interpolate(commentInputWidth.value,[0,1],[SCREEN_WIDTH * 0.82,SCREEN_WIDTH]),
+    transform: [
+      {
+        translateY: interpolate(isExpanding.value, [0, 1], [0, -10]),
+      },
+    ]  
   }))
+    const doneAnimatedStyled = useAnimatedStyle(()=>({
+     opacity: interpolate(doneOpacity.value, [0,1],[0,1])
+    }))
   const [height,setHeight] = useState<number>(0)
+  const [isShowDone,setIsShowDone] = useState<boolean>(false)
   const AnimatedKeyboardAvoidingView = Animated.createAnimatedComponent(KeyboardAvoidingView);
   return (
-    <Animated.View
-      style={[
-        borderRadiusAnimatedStyle,
-        inputWidthAnimatedStyled,
-        styles.comment,
-      ]}>
-      <TextInput
-        returnKeyType="next"
-        maxLength={180}
-        multiline={true}
-        numberOfLines={5}
-        placeholder={
-          type == 'comment'
-            ? translate('likesDecision.add_a_comment')
-            : translate('likesDecision.writeAMessage')
-        }
-        placeholderTextColor={palette.grey8}
-        value={inputText}
-        onChangeText={setInputText}
-        onPressIn={() => {
-          animatedBorderRadius.value = withTiming(0, { duration: 500 })
-          commentInputWidth.value = withTiming(1, { duration: 500 })
-        }}
-        onBlur={() => {
-          animatedBorderRadius.value = withTiming(1, { duration: 500 })
-          commentInputWidth.value = withTiming(0, { duration: 500 })
-        }}
-        onContentSizeChange={(event) => {
-          setHeight(event.nativeEvent.contentSize.height)
-        }}
+      <Animated.View
         style={[
-          type == 'comment' ? styles.commentInput : styles.messageInput,
-          dynamicCSS('height', calMax(60, height)),
-        ]}
-      />
-      {type == 'comment' && (
-        <View style={styles.doneGroup}>
-          <View style={styles.height}>
-            {remainingCharacterLimit < 50 && (
-              <Animatable.Text
-                easing={'ease-in-out'}
-                useNativeDriver={true}
-                animation="fadeIn"
-                style={{
-                  color:
-                    remainingCharacterLimit < 10
-                      ? palette.error
-                      : palette.grey3,
-                }}>
-                {remainingCharacterLimit}
-              </Animatable.Text>
-            )}
+          borderRadiusAnimatedStyle,
+          inputWidthAnimatedStyled,
+          styles.comment,
+        ]}>
+        <ReStyleTextInput
+          returnKeyType="next"
+          maxLength={180}
+          multiline={true}
+          numberOfLines={5}
+          placeholder={
+            type == 'comment'
+              ? translate('likesDecision.add_a_comment')
+              : translate('likesDecision.writeAMessage')
+          }
+          placeholderTextColor={palette.grey8}
+          value={inputText}
+          onChangeText={setInputText}
+          onPressIn={() => {
+            animatedBorderRadius.value = withTiming(0, { duration: 500 })
+            commentInputWidth.value = withTiming(1, { duration: 500})
+            isExpanding.value =withDelay(300, withTiming(1,{duration: 300}))
+          }}
+          onBlur={() => {
+            animatedBorderRadius.value = withTiming(1, { duration: 500 })
+            commentInputWidth.value = withTiming(0, { duration: 500 })
+            isExpanding.value = withDelay(300, withTiming(0,{duration: 300}))
+          }}
+          onContentSizeChange={(event) => {
+            setHeight(event.nativeEvent.contentSize.height)
+          }}
+          style={[
+            type == 'comment' ? styles.commentInput : styles.messageInput,
+            dynamicCSS('height', calMax(60, height)),
+          ]}
+        />
+        {type == 'comment' && (
+          <View style={styles.doneGroup}>
+            <View style={styles.height}>
+              {remainingCharacterLimit < 50 && (
+                <Animatable.Text
+                  easing={'ease-in-out'}
+                  useNativeDriver={true}
+                  animation="fadeIn"
+                  style={{
+                    color:
+                      remainingCharacterLimit < 10
+                        ? palette.error
+                        : palette.grey3,
+                  }}>
+                  {remainingCharacterLimit}
+                </Animatable.Text>
+              )}
+            </View>
           </View>
-        </View>
-      )}
-      <TouchableOpacity
-        onPress={() => {
-          Keyboard.dismiss()
-        }}
-        style={styles.doneContainer}>
-        {inputText.length > 0 && (
-          <Animatable.Text
-            easing={'ease-in-sine'}
-            useNativeDriver={true}
-            animation="fadeIn"
-            style={styles.doneTextStyle}>
-            {translate('common.done')}
-          </Animatable.Text>
         )}
-      </TouchableOpacity>
-    </Animated.View>
+        <TouchableOpacity
+          onPress={() => {
+            Keyboard.dismiss()
+          }}
+          style={styles.doneContainer}>
+          {isShowDone && (
+            <Text
+              style={[styles.doneTextStyle,doneAnimatedStyled]}>
+              {translate('common.done')}
+            </Text>
+          )}
+        </TouchableOpacity>
+      </Animated.View>
   )
 }

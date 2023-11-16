@@ -88,6 +88,6 @@ export const styles = StyleSheet.create({
        ? { fontFamily: typography['poppins-semibold'] }
        : { fontFamily: typography['poppins-bold'], fontWeight: '600'},
 
-  doneContainer: {position:'absolute', right: 5, bottom: 10},
-  doneTextStyle: {fontFamily: typography['poppins-bold'], fontSize:15, color: palette.activeLink }
+  doneContainer: {position:'absolute', right: 5, marginHorizontal:'auto'},
+  doneTextStyle: {fontFamily: typography['poppins-bold'], fontSize:15, color: palette.activeLink}
 })
