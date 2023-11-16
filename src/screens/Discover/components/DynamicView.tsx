@@ -9,11 +9,10 @@ type Props = {
 }
 // eslint-disable-next-line
 export const DynamicView: React.FC<Props> = forwardRef(({ children }, ref) => {
-
   return (
     <LinearGradient
       style={styles.container}
-      colors={[ palette.white,palette.gradientBg]}
+      colors={[palette.white, palette.gradientBg]}
       locations={[0.25, 0.75]}>
       {children}
     </LinearGradient>

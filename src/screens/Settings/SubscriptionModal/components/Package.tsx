@@ -58,8 +58,7 @@ export const Package: React.FC<PackageProps> = ({
             textAlign="center"
             color={selected == index ? 'white' : 'black'}
             fontSize={IS_BIG_SCREEN ? 12 : 11}
-            fontWeight={ IS_IOS ? 'normal':'700'} 
-            >
+            fontWeight={IS_IOS ? 'normal' : '700'}>
             {' '}
             {PROMOTIONAL_TEXT[index]}
           </RestyleText>

@@ -300,95 +300,93 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       )
     }
     return (
+      <TouchableAnimatedView
+        activeOpacity={0.9}
+        onPress={() => {
+          onExtend()
+          isExpandedRef.current = 1
+          // isExpanding.value = withTiming(1, { duration: 500 })
+        }}
+        style={containerStyle}>
+        {/** Title */}
+        <Animated.View style={titleStyle}>
+          <TitleBar friend={recommend_user} hasStar={false} />
+        </Animated.View>
+        {/** Prompt */}
+        {type == 'quote' ? renderQuoteView() : renderImageView()}
 
-        <TouchableAnimatedView
-          activeOpacity={0.9}
-          onPress={() => {
-            onExtend()
-            isExpandedRef.current = 1
-            // isExpanding.value = withTiming(1, { duration: 500 })
-          }}
-          style={containerStyle}>
-          {/** Title */}
-          <Animated.View style={titleStyle}>
-            <TitleBar friend={recommend_user} hasStar={false} />
+        <>
+          {/** Comment */}
+          <Animated.View
+            onLayout={(event) => {
+              if (event?.nativeEvent?.layout?.height) {
+                // commentMarginTopForShortView.value= event?.nativeEvent?.layout?.height
+
+                commentMarginTopForShortView.value =
+                  event?.nativeEvent?.layout?.height * 0.6
+              }
+            }}
+            style={commentShortView}>
+            <RestyleText
+              lineHeight={comment?.length > 60 ? 28 : 40}
+              fontWeight="700"
+              fontSize={Platform.OS == 'ios' ? 22 : 16}
+              fontFamily={typography.nats}
+              numberOfLines={2}
+              ellipsizeMode="tail"
+              style={dynamicCSS('marginTop', Platform.OS == 'ios' ? 0 : -10)}>
+              {comment || recommend_user?.liked_quote_id
+                ? translate('likesDecision.liked_your_prompt', {
+                    name: recommend_user.first_name,
+                  })
+                : translate('likesDecision.liked_your_photo', {
+                    name: recommend_user.first_name,
+                  })}
+            </RestyleText>
           </Animated.View>
-          {/** Prompt */}
-          {type == 'quote' ? renderQuoteView() : renderImageView()}
-
-          <>
-            {/** Comment */}
-            <Animated.View
-              onLayout={(event) => {
-                if (event?.nativeEvent?.layout?.height) {
-                  // commentMarginTopForShortView.value= event?.nativeEvent?.layout?.height
-
-                  commentMarginTopForShortView.value =
-                    event?.nativeEvent?.layout?.height * 0.6
-                }
-              }}
-              style={commentShortView}>
-              <RestyleText
-                lineHeight={comment?.length > 60 ? 28 : 40}
-                fontWeight="700"
-                fontSize={Platform.OS == 'ios' ? 22 : 16}
-                fontFamily={typography.nats}
-                numberOfLines={2}
-                ellipsizeMode="tail"
-                style={dynamicCSS('marginTop', Platform.OS == 'ios' ? 0 : -10)}>
-                {comment || recommend_user?.liked_quote_id
-                  ? translate('likesDecision.liked_your_prompt', {
-                      name: recommend_user.first_name,
-                    })
-                  : translate('likesDecision.liked_your_photo', {
-                      name: recommend_user.first_name,
-                    })}
-              </RestyleText>
-            </Animated.View>
-            <Animated.View style={commentViewTriAngle}></Animated.View>
-          </>
-          <Animated.View ref={actionViewRef} style={actionStyle}>
-            <Animated.View style={inputGroupStyle}>
-              <ReStyleTextInput
-                returnKeyType="next"
-                maxLength={180}
-                multiline={true}
-                placeholder={translate('likesDecision.writeAMessage')}
-                placeholderTextColor={palette.grey4}
-                onChangeText={(text) => (inputValue = text)}
-                style={
-                  Platform.OS == 'ios'
-                    ? styles.inputTextiOS
-                    : styles.inputTextAndroid
-                }
-              />
-            </Animated.View>
-            <Action
-              close={onMinimize}
-              cancelText={translate('common.cancel')}
-              hasSuperLikeFunc={false}
-              likesText={`${translate('likesDecision.matchWith')} ${
-                recommend_user?.first_name
-              }`}
-              sendLike={() => {
-                ampli.clickSendLike()
-                const payload: TUpsertGradeRequest = {
-                  // recipient_user_id: recommend_user.id,
-                  liked: true,
-                  source: 'discover',
-                  isMatch: true
-                }
-                if (inputValue?.length) {
-                  payload.message = inputValue
-                }
-                mutateUpsertGrade(payload)
-                onMatch()
-                onMinimize()
-              }}
+          <Animated.View style={commentViewTriAngle}></Animated.View>
+        </>
+        <Animated.View ref={actionViewRef} style={actionStyle}>
+          <Animated.View style={inputGroupStyle}>
+            <ReStyleTextInput
+              returnKeyType="next"
+              maxLength={180}
+              multiline={true}
+              placeholder={translate('likesDecision.writeAMessage')}
+              placeholderTextColor={palette.grey4}
+              onChangeText={(text) => (inputValue = text)}
+              style={
+                Platform.OS == 'ios'
+                  ? styles.inputTextiOS
+                  : styles.inputTextAndroid
+              }
             />
           </Animated.View>
-        </TouchableAnimatedView>
-
+          <Action
+            close={onMinimize}
+            cancelText={translate('common.cancel')}
+            hasSuperLikeFunc={false}
+            likesText={`${translate('likesDecision.matchWith')} ${
+              recommend_user?.first_name
+            }`}
+            sendLike={() => {
+              ampli.clickSendLike()
+              const payload: TUpsertGradeRequest = {
+                // recipient_user_id: recommend_user.id,
+                liked: true,
+                source: 'discover',
+                isMatch: true,
+              }
+              if (inputValue?.length) {
+                payload.message = inputValue
+              }
+              mutateUpsertGrade(payload)
+              onMatch()
+              onMinimize()
+            }}
+          />
+        </Animated.View>
+      </TouchableAnimatedView>
     )
   }
 )
@@ -396,5 +394,5 @@ export const CommentedElement: React.FC<Props> = forwardRef(
 const styles = StyleSheet.create({
   inputTextiOS: { flex: 0.9, lineHeight: 13 },
   inputTextAndroid: { flex: 0.9, paddingVertical: 20, height: 80 },
-  marginTopForQoute: {marginTop : 10}
+  marginTopForQoute: { marginTop: 10 },
 })

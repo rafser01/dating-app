@@ -23,7 +23,6 @@ import { TUserQuote } from '../../fetchers/user_quotes.types'
 import PhotoCard from '../PhotoCard'
 import ProfileAnswerCard from '../ProfileAnswerCard'
 import ProfileDetailsCard from '../ProfileDetailsCard'
-import ProfileAboutCard from '../ProfileAboutCard'
 import HeartButton from '../HeartButton'
 
 import { DiscoverProfileProps } from './DiscoverProfile.props'
@@ -109,7 +108,6 @@ const DiscoverProfile = forwardRef(
       hideHeartIcon,
       setScrollEnabled,
       setSendSuperLikeAnimation,
-      setHeartIconAnimation,
       setAnimationStatus,
       parenScrollViewRef,
       isMatchDecision,
@@ -246,8 +244,7 @@ const DiscoverProfile = forwardRef(
 
     const totalImage = user?.images
       ?.filter((image: TUserImage) => !image.deleted)
-      ?.map((image: TUserImage) => image.visible === true)
-      ?.length
+      ?.map((image: TUserImage) => image.visible === true)?.length
 
     const animateView1ImagePosition = useSharedValue(0)
     const animateView2ImagePosition = useSharedValue(0)
@@ -399,18 +396,12 @@ const DiscoverProfile = forwardRef(
       })
       callback && callback()
     }
-    const runLikeAnimation = (type: 'like' | 'match' = 'like') => {
-      if (type == 'match') {
-        setSendSuperLikeAnimation && setSendSuperLikeAnimation(true)
-      } else {
-        setHeartIconAnimation && setHeartIconAnimation(true)
-      }
-    }
+
     const closeKeyboard = () => {
       commentViewRef?.current?.keyboardClose()
     }
 
-    const onClose = (isSending = false, type: 'like' | 'match' = 'like') => {
+    const onClose = (isSending = false) => {
       if (!elementPosition || !elementZIndex) {
         return
       }
@@ -433,7 +424,6 @@ const DiscoverProfile = forwardRef(
               DURATION_D,
               withTiming(0, { duration: DURATION_A })
             )
-            runOnJS(runLikeAnimation)(type)
 
             rootBlurViewOpacity.value = withTiming(0, { duration })
             titleZindex.value = withTiming(0, { duration })
@@ -779,11 +769,11 @@ const DiscoverProfile = forwardRef(
         {renderTitleAnimation()}
 
         {/* Task : Reorder profile section
-        * 3 photos = p1->prmt1->genInfo->p2->prmt2->p3->prmt3 ...
-        * 4 photos = p1->prmt1->genInfo->p2->prmt2 ...
-        * 5 photos = p1->prmt1->genInfo->p2->p3->prmt2->p4->prmt3->p5
-        * 6 photos = p1->prmt1->genInfo->p2->p3->prmt2-p4->prmt3->p5->p6
-        */}
+         * 3 photos = p1->prmt1->genInfo->p2->prmt2->p3->prmt3 ...
+         * 4 photos = p1->prmt1->genInfo->p2->prmt2 ...
+         * 5 photos = p1->prmt1->genInfo->p2->p3->prmt2->p4->prmt3->p5
+         * 6 photos = p1->prmt1->genInfo->p2->p3->prmt2-p4->prmt3->p5->p6
+         */}
 
         {/* pic 1 */}
         {imageUrls[0] && (
@@ -1210,8 +1200,8 @@ const DiscoverProfile = forwardRef(
           </ChildBlurView>
         )}
 
-         {/* prompt 3 - Logical*/}
-         {user && userQuotes && userQuotes[2] && totalImage && totalImage >= 5 && (
+        {/* prompt 3 - Logical*/}
+        {user && userQuotes && userQuotes[2] && totalImage && totalImage >= 5 && (
           <ChildBlurView style={prompt3Style}>
             <Animated.View ref={quote3ViewRef} collapsable={false}>
               <ProfileAnswerCard
@@ -1360,9 +1350,16 @@ const DiscoverProfile = forwardRef(
               from={from}
               id={id}
               mutateUpsertGrade={(v) => {
-                titleViewGroupOpacity.value  = withTiming(0 , {duration: DURATION_A}, () => {
-                  titleViewGroupOpacity.value = withDelay(1500, withTiming(1, {duration: 1500}))
-                })
+                titleViewGroupOpacity.value = withTiming(
+                  0,
+                  { duration: DURATION_A },
+                  () => {
+                    titleViewGroupOpacity.value = withDelay(
+                      1500,
+                      withTiming(1, { duration: 1500 })
+                    )
+                  }
+                )
                 mutateUpsertGrade(v)
                 onClose(true)
               }}

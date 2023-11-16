@@ -40,7 +40,7 @@ export const IconButton = styled.Image`
 export const SettingTitleText = styled(Text)`
   font-size: 16px;
   margin-top: 20px;
-  font-weight: ${IS_IOS ? 'bold': "100"} ;
+  font-weight: ${IS_IOS ? 'bold' : '100'};
   color: ${palette.paragraph};
 `
 
@@ -126,7 +126,7 @@ export const styles = StyleSheet.create({
     alignContent: 'center',
   },
   modalHeader: {
-    marginTop: Platform.OS === 'ios' ? 60 : 30 ,
+    marginTop: Platform.OS === 'ios' ? 60 : 30,
     paddingHorizontal: 20,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -143,6 +143,12 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
     overflow: 'hidden',
   },
-  fontWeightForAndroidHeader: Platform.OS == 'android' ? { fontFamily:typography['poppins-semibold'], fontWeight: '600' } : { fontFamily:typography['poppins-semibold']},
-  fontWeightForAndroidSub: Platform.OS == 'android' ? { fontFamily:typography['poppins-medium'], fontWeight: '600' } : { fontFamily:typography['poppins']},
+  fontWeightForAndroidHeader:
+    Platform.OS == 'android'
+      ? { fontFamily: typography['poppins-semibold'], fontWeight: '600' }
+      : { fontFamily: typography['poppins-semibold'] },
+  fontWeightForAndroidSub:
+    Platform.OS == 'android'
+      ? { fontFamily: typography['poppins-medium'], fontWeight: '600' }
+      : { fontFamily: typography['poppins'] },
 })

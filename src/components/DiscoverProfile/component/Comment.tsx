@@ -108,8 +108,8 @@ export const Comment: React.FC<Props> = forwardRef(
             } else {
               payload.quote_id = id
             }
-            if(isMatch){
-              payload.isMatch=true
+            if (isMatch) {
+              payload.isMatch = true
             }
             if (inputText?.length) {
               if (isMatch) {

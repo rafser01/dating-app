@@ -414,7 +414,7 @@ const SettingsEditProfile = () => {
               />
             )}
           </>
-          
+
           {/* =-=-= My Details =-=-= */}
           <>
             <SectionTitle

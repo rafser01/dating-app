@@ -106,7 +106,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <Box paddingLeft={'ten'} marginVertical={'medium'}>
             <RestyleText
               style={[
-                dynamicCSS('marginBottom',4),
+                dynamicCSS('marginBottom', 4),
                 styles.fontWeightForAndroidHeader,
               ]}
               fontFamily="poppins"
@@ -158,7 +158,10 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           fontSize={IS_BIG_SCREEN ? 15 : 14}
           textAlign="center"
           color="white"
-          style={[dynamicCSS('width', '70%'), styles.fontWeightForAndroidHeader]}>
+          style={[
+            dynamicCSS('width', '70%'),
+            styles.fontWeightForAndroidHeader,
+          ]}>
           {translate('settings.getSeenSooner')}
         </RestyleText>
         {connected &&
@@ -281,9 +284,9 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               <RestyleText
                 fontSize={Platform.OS === 'ios' ? 22 : 20}
                 textAlign="center"
-                fontWeight={Platform.OS === 'ios' ? 'bold' : "100"}
+                fontWeight={Platform.OS === 'ios' ? 'bold' : '100'}
                 fontFamily="Alata-Regular"
-                color='black'>
+                color="black">
                 {user?.first_name}
               </RestyleText>
             </View>
