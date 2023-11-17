@@ -29,7 +29,7 @@ function ProfileAnswerCard({
   return (
     <Box
       borderRadius={8}
-      backgroundColor="background"
+      backgroundColor="white"
       width={CONTAINER_WIDTH}
       marginVertical={'small'}
       style={[animateStyle, styles.paddingContainer]}>

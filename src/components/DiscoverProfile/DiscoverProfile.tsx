@@ -770,13 +770,6 @@ const DiscoverProfile = forwardRef(
         )}
         {renderTitleAnimation()}
 
-        {/* Task : Reorder profile section
-         * 3 photos = p1->prmt1->genInfo->p2->prmt2->p3->prmt3 ...
-         * 4 photos = p1->prmt1->genInfo->p2->prmt2 ...
-         * 5 photos = p1->prmt1->genInfo->p2->p3->prmt2->p4->prmt3->p5
-         * 6 photos = p1->prmt1->genInfo->p2->p3->prmt2-p4->prmt3->p5->p6
-         */}
-
         {/* pic 1 */}
         {imageUrls[0] && (
           <ChildBlurView style={image1Style}>

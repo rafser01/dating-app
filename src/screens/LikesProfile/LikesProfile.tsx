@@ -5,7 +5,6 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   Platform,
-  View,
 } from 'react-native'
 
 import { useMutation, useQueryClient, useQuery } from 'react-query'
@@ -62,8 +61,7 @@ import {
   contentScrollY,
   setContentScrollY,
 } from '../../constants/animation'
-import LinearGradient from 'react-native-linear-gradient'
-import { palette } from '../../theme'
+
 import { Box } from '../../components/Box'
 import { ElementWithCommentsWrapper } from '../Discover/components/ElementWithCommentsWrapper'
 import { CommentedElement } from '../../components/CommentedElement'
@@ -382,7 +380,7 @@ const LikesProfileScreen = ({
 
   return (
     <>
-      <View>
+      <Box backgroundColor="gradientBg">
         <LikeSkipMatchAnimation
           rootOpacityChange={rootOpacityChange}
           animateNextProfile={animateNextProfile}
@@ -407,91 +405,86 @@ const LikesProfileScreen = ({
           onMomentumScrollEnd={() => setScrolling(false)}
           onMomentumScrollBegin={() => setScrolling(true)}>
           {
-            <LinearGradient
-              style={styles.container}
-              colors={[palette.white, palette.gradientBg]}
-              locations={[0.25, 0.75]}>
-              <Reanimated.View style={discoverContentStyle}>
-                {/** add empty screen message here */}
+            <Reanimated.View style={discoverContentStyle}>
+              {/** add empty screen message here */}
 
-                {user && (
-                  <Box>
-                    <ElementWithCommentsWrapper
-                      recommended_user={user}
-                      ref={elementWithCommentsWrapperRef}>
-                      {user?.liked_quote_id || user?.liked_image_id ? (
-                        <CommentedElement
-                          mutateUpsertGrade={mutateUpsertGrade}
-                          onMinimize={onCloseCommentedElement}
-                          ref={commentedElementRef}
-                          comment={user.comment || null}
-                          isShortView={true}
-                          recommend_user={user}
-                          onExtend={onExtend}
-                          onMatch={() => {
-                            // discoverStyleOpacity.value = withTiming(1, {
-                            //   duration: 1000,
-                            // })
-                          }}
-                          onKeyboardOpen={() => {
-                            elementWithCommentsWrapperRef?.current?.onKeyboardOpen()
-                          }}
-                          onKeyboardClose={() => {
-                            elementWithCommentsWrapperRef?.current?.onKeyboardClose()
-                          }}
-                        />
-                      ) : null}
-                    </ElementWithCommentsWrapper>
-                    {user?.interested &&
-                      (!user.liked_image_id || !user?.liked_quote_id) && (
-                        <Box height={25}></Box>
-                      )}
-                    <Reanimated.View style={discoverStyleContainerStyle}>
-                      <DiscoverProfile
-                        setScrollEnabled={setScrollEnabled}
+              {user && (
+                <Box>
+                  <ElementWithCommentsWrapper
+                    recommended_user={user}
+                    ref={elementWithCommentsWrapperRef}>
+                    {user?.liked_quote_id || user?.liked_image_id ? (
+                      <CommentedElement
                         mutateUpsertGrade={mutateUpsertGrade}
-                        from={'discover'}
-                        id={selectedMedia?.id as string}
-                        type={selectedMedia?.type}
-                        setLikesDecisionVisible={setLikesDecisionVisible}
-                        setShowTab={setShowTab}
-                        discoveryHeaderRef={discoveryHeaderRef}
-                        showActionSheet={showActionSheet}
-                        sendLike={onPressLikeHandler}
-                        hideHeartIcon={user?.interested}
-                        headerHeight={headerComponentHeight}
-                        ref={discoverProfileRef}
-                        user={user}
-                        onPressLike={openLikesDecision}
-                        // isOutOfLikes={isOutOfLikes}
-                        hideLikeButton={true}
-                        // setAnimationStatus={setAnimationStatus}
-                        parenScrollViewRef={scrollViewRef}
-                        isScrolling={isScrolling?.current}
-                        isMatchDecision={user?.interested}
-                        updateScrollYPosition={() => {
-                          setContentScrollY(scrollY.current)
+                        onMinimize={onCloseCommentedElement}
+                        ref={commentedElementRef}
+                        comment={user.comment || null}
+                        isShortView={true}
+                        recommend_user={user}
+                        onExtend={onExtend}
+                        onMatch={() => {
+                          // discoverStyleOpacity.value = withTiming(1, {
+                          //   duration: 1000,
+                          // })
                         }}
-                        getUpdateData={() => {
-                          return { isScrolling: isScrolling.current }
+                        onKeyboardOpen={() => {
+                          elementWithCommentsWrapperRef?.current?.onKeyboardOpen()
                         }}
-                        show={() => {
-                          if (
-                            user?.interested &&
-                            (user?.liked_image_id || user?.liked_quote_id)
-                          ) {
-                            elementWithCommentsWrapperRef?.current?.show()
-                          }
+                        onKeyboardClose={() => {
+                          elementWithCommentsWrapperRef?.current?.onKeyboardClose()
                         }}
                       />
-                    </Reanimated.View>
-                  </Box>
-                )}
-              </Reanimated.View>
-            </LinearGradient>
+                    ) : null}
+                  </ElementWithCommentsWrapper>
+                  {user?.interested &&
+                    (!user.liked_image_id || !user?.liked_quote_id) && (
+                      <Box height={25}></Box>
+                    )}
+                  <Reanimated.View style={discoverStyleContainerStyle}>
+                    <DiscoverProfile
+                      setScrollEnabled={setScrollEnabled}
+                      mutateUpsertGrade={mutateUpsertGrade}
+                      from={'discover'}
+                      id={selectedMedia?.id as string}
+                      type={selectedMedia?.type}
+                      setLikesDecisionVisible={setLikesDecisionVisible}
+                      setShowTab={setShowTab}
+                      discoveryHeaderRef={discoveryHeaderRef}
+                      showActionSheet={showActionSheet}
+                      sendLike={onPressLikeHandler}
+                      hideHeartIcon={user?.interested}
+                      headerHeight={headerComponentHeight}
+                      ref={discoverProfileRef}
+                      user={user}
+                      onPressLike={openLikesDecision}
+                      // isOutOfLikes={isOutOfLikes}
+                      hideLikeButton={true}
+                      // setAnimationStatus={setAnimationStatus}
+                      parenScrollViewRef={scrollViewRef}
+                      isScrolling={isScrolling?.current}
+                      isMatchDecision={user?.interested}
+                      updateScrollYPosition={() => {
+                        setContentScrollY(scrollY.current)
+                      }}
+                      getUpdateData={() => {
+                        return { isScrolling: isScrolling.current }
+                      }}
+                      show={() => {
+                        if (
+                          user?.interested &&
+                          (user?.liked_image_id || user?.liked_quote_id)
+                        ) {
+                          elementWithCommentsWrapperRef?.current?.show()
+                        }
+                      }}
+                    />
+                  </Reanimated.View>
+                </Box>
+              )}
+            </Reanimated.View>
           }
         </Reanimated.ScrollView>
-      </View>
+      </Box>
       {!isLikesDecisionVisible && (
         <Animated.View
           style={{

@@ -96,7 +96,7 @@ import { HowToReachSurveyModal } from './components/DiscoverySurveyModal/SurveyM
 import { KEY_NUMBER_OF_LIKES } from './components/DiscoverySurveyModal/Survey.constant'
 import { RefreshNotification } from './components/RefreshNotification'
 import { Color } from '../../theme/color'
-import { palette } from '../../theme'
+
 import { AppEventsLogger } from 'react-native-fbsdk-next'
 import * as Sentry from '@sentry/react-native'
 
@@ -135,7 +135,7 @@ import { setSubscriptionVisibility } from '../../store/common'
 import { Box } from '../../components/Box'
 import { CommentedElement } from '../../components/CommentedElement/index'
 import { ElementWithCommentsWrapper } from './components/ElementWithCommentsWrapper'
-import LinearGradient from 'react-native-linear-gradient'
+
 import { LikeSkipMatchAnimation } from '../../components/LikeSkipMatchAnimation'
 let prevOffset = 0
 
@@ -915,7 +915,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
   return (
-    <>
+    <Box backgroundColor="gradientBg">
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
@@ -1044,10 +1044,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             onRefresh={onRefresh}
           />
         }>
-        <LinearGradient
-          style={styles.container}
-          colors={[palette.white, palette.gradientBg]}
-          locations={[0.25, 0.75]}>
+        <>
           <Reanimated.View style={discoverContentStyle}>
             {!loadingUserRecommendations &&
               !recommendedUser &&
@@ -1159,7 +1156,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               </Box>
             )}
           </Reanimated.View>
-        </LinearGradient>
+        </>
       </Reanimated.ScrollView>
 
       {recommendedUser && !isLikesDecisionVisible && (
@@ -1256,14 +1253,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           <GatherAnimationLogo />
         </MainContainer>
       ) : null}
-    </>
+    </Box>
   )
 }
 
 export default DiscoverScreen
 
 export const styles = StyleSheet.create({
-  container: { flex: 1 },
   roundButtonContainer: {
     bottom: 80,
     position: 'absolute',
