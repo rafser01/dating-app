@@ -1,13 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import {
-  Keyboard,
-  KeyboardAvoidingView,
-  View,
-  ViewStyle,
-  Text,
-  TouchableOpacity,
-  ScrollView,
-} from 'react-native'
+import { Keyboard, View, ViewStyle, TouchableOpacity } from 'react-native'
 import KeyboardManager from 'react-native-keyboard-manager'
 
 import * as Animatable from 'react-native-animatable'
@@ -15,7 +7,12 @@ import { palette } from '../../../theme'
 import { styles } from '../LikesDecision.styles'
 
 import { translate } from '../../../i18n'
-import Animated, { interpolate, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
+import Animated, {
+  interpolate,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants'
 import { dynamicCSS } from '../../../utils/styleUtils'
 import { findMax } from '../../../utils/helper'
@@ -33,7 +30,6 @@ export const TextBox: React.FC<Props> = ({
   setBottomMargin,
   inputText,
   setInputText,
-  style = {},
 }) => {
   const remainingCharacterLimit = 180 - inputText.length
   useEffect(() => {
@@ -56,94 +52,96 @@ export const TextBox: React.FC<Props> = ({
   const doneOpacity = useSharedValue<number>(0)
   const doneScale = useSharedValue<number>(0)
 
-  const borderRadiusAnimatedStyle = useAnimatedStyle(()=>({
-    borderRadius : interpolate(animatedBorderRadius.value,[1, 0],[10, 0])
+  const borderRadiusAnimatedStyle = useAnimatedStyle(() => ({
+    borderRadius: interpolate(animatedBorderRadius.value, [1, 0], [10, 0]),
   }))
   const inputWidthAnimatedStyled = useAnimatedStyle(() => ({
-    width: interpolate(commentInputWidth.value,[0,1],[SCREEN_WIDTH * 0.82,SCREEN_WIDTH]), 
+    width: interpolate(
+      commentInputWidth.value,
+      [0, 1],
+      [SCREEN_WIDTH * 0.82, SCREEN_WIDTH]
+    ),
   }))
-    const doneAnimatedStyled = useAnimatedStyle(()=>({
-     opacity: interpolate(doneOpacity.value, [0,1],[0,1]),
-     transform: [
+  const doneAnimatedStyled = useAnimatedStyle(() => ({
+    opacity: interpolate(doneOpacity.value, [0, 1], [0, 1]),
+    transform: [
       {
         scale: interpolate(doneScale.value, [0, 1], [0, 1]),
-      }
-    ] 
-    }))
-  const [height,setHeight] = useState<number>(0)
-  const AnimatedKeyboardAvoidingView = Animated.createAnimatedComponent(KeyboardAvoidingView);
+      },
+    ],
+  }))
+  const [height, setHeight] = useState<number>(0)
+
   return (
-      <Animated.View
+    <Animated.View
+      style={[
+        borderRadiusAnimatedStyle,
+        inputWidthAnimatedStyled,
+        styles.comment,
+      ]}>
+      <ReStyleTextInput
+        returnKeyType="next"
+        maxLength={180}
+        multiline={true}
+        numberOfLines={5}
+        placeholder={
+          type == 'comment'
+            ? translate('likesDecision.add_a_comment')
+            : translate('likesDecision.writeAMessage')
+        }
+        placeholderTextColor={palette.grey8}
+        value={inputText}
+        onChangeText={setInputText}
+        onPressIn={() => {
+          animatedBorderRadius.value = withTiming(0, { duration: 500 })
+          commentInputWidth.value = withTiming(1, { duration: 500 })
+          doneOpacity.value = withTiming(1, { duration: 300 })
+          doneScale.value = withTiming(1, { duration: 400 })
+        }}
+        onBlur={() => {
+          animatedBorderRadius.value = withTiming(1, { duration: 500 })
+          commentInputWidth.value = withTiming(0, { duration: 500 })
+          doneOpacity.value = withTiming(0, { duration: 1000 })
+          doneScale.value = withTiming(0, { duration: 400 })
+        }}
+        onContentSizeChange={(event) => {
+          setHeight(event.nativeEvent.contentSize.height)
+        }}
         style={[
-          borderRadiusAnimatedStyle,
-          inputWidthAnimatedStyled,
-          styles.comment,
-        ]}>
-        <ReStyleTextInput
-          returnKeyType="next"
-          maxLength={180}
-          multiline={true}
-          numberOfLines={5}
-          placeholder={
-            type == 'comment'
-              ? translate('likesDecision.add_a_comment')
-              : translate('likesDecision.writeAMessage')
-          }
-          placeholderTextColor={palette.grey8}
-          value={inputText}
-          onChangeText={setInputText}
-          onPressIn={() => {
-            animatedBorderRadius.value = withTiming(0, { duration: 500 })
-            commentInputWidth.value = withTiming(1, { duration: 500})
-            doneOpacity.value = withTiming(1,{duration: 300})
-            doneScale.value = withTiming(1,{duration: 400})
-          }}
-          onBlur={() => {
-            animatedBorderRadius.value = withTiming(1, { duration: 500 })
-            commentInputWidth.value = withTiming(0, { duration: 500 })
-            doneOpacity.value = withTiming(0,{duration: 1000})
-            doneScale.value = withTiming(0,{duration: 400})
-          }}
-          onContentSizeChange={(event) => {
-            setHeight(event.nativeEvent.contentSize.height)
-            
-          }}
-          style={[
-            type == 'comment' ? styles.commentInput : styles.messageInput,
-            dynamicCSS('height', findMax(SCREEN_HEIGHT * 0.055, height)),
-          ]}
-        />
-        
-        {type == 'comment' && (
-          <View style={styles.doneGroup}>
-            <View style={styles.height}>
-              {remainingCharacterLimit < 50 && (
-                <Animatable.Text
-                  easing={'ease-in-out'}
-                  useNativeDriver={true}
-                  animation="fadeIn"
-                  style={{
-                    color:
-                      remainingCharacterLimit < 10
-                        ? palette.error
-                        : palette.grey3,
-                  }}>
-                  {remainingCharacterLimit}
-                </Animatable.Text>
-              )}
-            </View>
+          type == 'comment' ? styles.commentInput : styles.messageInput,
+          dynamicCSS('height', findMax(SCREEN_HEIGHT * 0.055, height)),
+        ]}
+      />
+
+      {type == 'comment' && (
+        <View style={styles.doneGroup}>
+          <View style={styles.height}>
+            {remainingCharacterLimit < 50 && (
+              <Animatable.Text
+                easing={'ease-in-out'}
+                useNativeDriver={true}
+                animation="fadeIn"
+                style={{
+                  color:
+                    remainingCharacterLimit < 10
+                      ? palette.error
+                      : palette.grey3,
+                }}>
+                {remainingCharacterLimit}
+              </Animatable.Text>
+            )}
           </View>
-        )}
-        <TouchableOpacity
-          onPress={() => {
-            Keyboard.dismiss()
-          }}
-          style={styles.doneContainer}>
-            <Animated.Text
-              style={[styles.doneTextStyle,doneAnimatedStyled]}>
-              {translate('common.done')}
-            </Animated.Text>
-        </TouchableOpacity>
-      </Animated.View>
+        </View>
+      )}
+      <TouchableOpacity
+        onPress={() => {
+          Keyboard.dismiss()
+        }}
+        style={styles.doneContainer}>
+        <Animated.Text style={[styles.doneTextStyle, doneAnimatedStyled]}>
+          {translate('common.done')}
+        </Animated.Text>
+      </TouchableOpacity>
+    </Animated.View>
   )
 }

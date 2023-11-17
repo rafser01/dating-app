@@ -23,7 +23,6 @@ export interface DiscoverProfileProps {
   hideHeartIcon?: boolean
   setScrollEnabled?: (v: boolean) => void
   setSendSuperLikeAnimation: (v: boolean) => void
-  setHeartIconAnimation: (v: boolean) => void
   setAnimationStatus: (v: boolean) => void
   parenScrollViewRef: MutableRefObject<ReactElement>
   isScrolling: boolean

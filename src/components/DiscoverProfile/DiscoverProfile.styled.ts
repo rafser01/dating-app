@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
     marginTop: SCREEN_HEIGHT * 0.05,
     justifyContent: 'space-between',
   },
-  flex1: { flex: 1 ,},
+  flex1: { flex: 1 },
   marginHorizontal20: { marginLeft: -20, marginRight: -20 },
   flexEnd: { alignSelf: 'flex-end' },
   dividerStyle: {

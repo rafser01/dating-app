@@ -2,9 +2,9 @@ import styled from 'styled-components/native'
 import { scale } from '../../utils/media'
 
 import Text from '../../components/Text'
-import { Platform, StyleSheet } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
-import { typography } from '../../theme'
+
 const IMAGE_SIZE = SCREEN_WIDTH * 0.9
 
 export const LikesContainer = styled.View`

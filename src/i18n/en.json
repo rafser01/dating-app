@@ -93,7 +93,8 @@
   },
   "matches": {
     "youAreNewHere": "You’re new here! No messages yet.",
-    "emptyMatchesDescription": "When a Like turns into a connection you can chat here."
+    "emptyMatchesDescription": "When a Like turns into a connection you can chat here.",
+    "whenTwoPeopleAreConnected": "When two people are connected, they can chat"
   },
   "settings": {
     "upgradeToPremium": "Upgrade to premium",

@@ -43,7 +43,7 @@ export const Comment: React.FC<Props> = forwardRef(
       },
       keyboardClose() {
         setTextBoxStyle({})
-      }
+      },
     }))
     const [inputText, setInputText] = useState<string>('')
     const [textBoxStyle, setTextBoxStyle] = useState<ViewStyle>({})
@@ -82,7 +82,7 @@ export const Comment: React.FC<Props> = forwardRef(
           type={isMatch ? 'message' : 'comment'}
           style={textBoxStyle}
         />
-        <Box width='92%' alignSelf="center">
+        <Box width="92%" alignSelf="center">
           <Action
             sendSuperLike={sendSuperLike}
             remainingSuperLikes={remainingSuperLikes}
@@ -91,7 +91,9 @@ export const Comment: React.FC<Props> = forwardRef(
             hasSuperLikeFunc={hasSuperLikeFunc}
             likesText={
               isMatch
-                ? `${translate('likesDecision.matchWith')} ${friend?.first_name}`
+                ? `${translate('likesDecision.matchWith')} ${
+                    friend?.first_name
+                  }`
                 : translate('likesDecision.send_like')
             }
             sendLike={() => {
@@ -101,6 +103,9 @@ export const Comment: React.FC<Props> = forwardRef(
                 recipient_user_id: friend.id,
                 liked: true,
                 source: from,
+              }
+              if (isMatch) {
+                payload.isMatch = true
               }
               if (type == 'image') {
                 payload.image_id = id

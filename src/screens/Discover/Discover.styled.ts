@@ -42,11 +42,6 @@ export const DiscoverContentTitle = styled.View`
   padding: 0px ${DISCOVER_MARGIN}px;
 `
 
-export const DiscoverContent = styled.View`
-  justify-content: center;
-  align-items: center;
-`
-
 export const DiscoverEmptyContainer = styled.View`
   height: ${SCREEN_HEIGHT * 0.65}px;
 `
@@ -62,7 +57,6 @@ export const DiscoverHeaderContainer = styled(View)`
   top: 0;
 `
 
-export const DiscoverProfileContainer = styled(View)``
 export const UpgradeModalContainer = styled.View`
   background-color: #cecece90;
   height: ${scale(80)}px;
@@ -75,10 +69,4 @@ export const UpgradeModalContainer = styled.View`
   padding-end: ${scale(0)}px;
   margin-left: 20px;
   margin-right: 10px;
-`
-
-export const DiscoverImage = styled.Image`
-  height: 50px;
-  width: 50px;
-  align-self: center;
 `

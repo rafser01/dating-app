@@ -23,7 +23,6 @@ import {
   CloseView,
   PackageItemContainer,
   PackagesContainer,
-  PressableContinue,
   PressableText,
   styles,
   TermsGroup,

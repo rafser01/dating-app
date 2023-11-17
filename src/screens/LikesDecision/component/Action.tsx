@@ -1,7 +1,7 @@
 import React from 'react'
-import { Image, Platform, StyleSheet, TouchableOpacity } from 'react-native'
+import { Image, TouchableOpacity } from 'react-native'
 import { View } from 'react-native-animatable'
-import { Text } from '../../../components'
+
 import { styles } from '../LikesDecision.styles'
 import StarIcon from '../../../assets/icons/super_like_icon.png'
 import Button from '../../../components/Button'
@@ -36,7 +36,12 @@ export const Action: React.FC<Props> = ({
             disabled={!remainingSuperLikes}
             style={styles.superLikeBtn}
             onPress={sendSuperLike}>
-            <RestyleText style={styles.TextStyleForAndrd} fontFamily={typography['poppins-semibold']} fontSize={15}>{remainingSuperLikes}</RestyleText>
+            <RestyleText
+              style={styles.TextStyleForAndrd}
+              fontFamily={typography['poppins-semibold']}
+              fontSize={15}>
+              {remainingSuperLikes}
+            </RestyleText>
             <Image source={StarIcon} style={styles.superLikeIndicatorIcon} />
           </TouchableOpacity>
         )}
@@ -68,7 +73,7 @@ export const Action: React.FC<Props> = ({
               ? palette.black
               : palette.white,
             font: 'poppins-semibold',
-            size: 14
+            size: 14,
           }}
         />
       </View>

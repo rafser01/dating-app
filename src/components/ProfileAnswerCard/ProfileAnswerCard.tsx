@@ -1,5 +1,5 @@
 import React from 'react'
-import { Platform, Text } from 'react-native'
+import { Text } from 'react-native'
 import Loader from '../Loader'
 import { ProfileAnswerCardProps } from './ProfileAnswerCard.props'
 import { ProfileAnswerCardLoader, styles } from './ProfileAnswerCard.styles'
@@ -34,7 +34,10 @@ function ProfileAnswerCard({
       marginVertical={'small'}
       style={[animateStyle, styles.paddingContainer]}>
       <Box width={TEXT_CONTAINER_WIDTH}>
-        <RestyleText numberOfLines={1} ellipsizeMode="tail" style={styles.question}>
+        <RestyleText
+          numberOfLines={1}
+          ellipsizeMode="tail"
+          style={styles.question}>
           {question}
         </RestyleText>
         <Text numberOfLines={8} ellipsizeMode="tail" style={styles.answer}>

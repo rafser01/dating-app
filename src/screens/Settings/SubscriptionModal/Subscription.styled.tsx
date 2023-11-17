@@ -133,6 +133,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'center',
-    marginVertical: scale(10)
-    },
+    marginVertical: scale(10),
+  },
 })

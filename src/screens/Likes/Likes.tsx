@@ -94,6 +94,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           if (subscription) {
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
+              index: 0,
             })
           }
         }}>
@@ -184,6 +185,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 onPressed={() =>
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
                     user: item,
+                    index,
                   })
                 }
               />

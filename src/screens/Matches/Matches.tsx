@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 
 import { useSelector } from 'react-redux'
 
@@ -20,17 +20,41 @@ import { translate } from '../../i18n'
 import { setConversation } from '../../store/matches'
 import { Image, StyleSheet } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
+import TutorialModal from '../../components/TutorialModal'
+import { useMutation } from 'react-query'
+import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
+import { updateUserProfile } from '../../fetchers/users'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { conversations, isConversationsLoading, loading } = useSelector(
     (state: RootState) => state.matches
   )
+  const [isMatchesTutorialOpen, setMatchesTutorialOpen] =
+    useState<boolean>(false)
   const { user, isUserFetchLoading } = useSelector(
     (state: RootState) => state.auth
   )
   const dispatch = useDispatch<AppDispatch>()
 
   const theme = useTheme()
+  const { mutate: mutateUpdateUserProfile } = useMutation(
+    (body: TUserUpdateRequest) => updateUserProfile(body),
+    {
+      onSuccess: (response: TUser) => {
+        if (response?.likes_tutorial_watched) {
+          dispatch(getUserThunk())
+        }
+      },
+    }
+  )
+
+  useEffect(() => {
+    if (user?.matches_tutorial_watched === false) {
+      setTimeout(() => {
+        setMatchesTutorialOpen(true)
+      }, 1500)
+    }
+  }, [user])
 
   const handleChatPress = (conversation: TConversation) => {
     dispatch(setConversation(conversation))
@@ -49,27 +73,40 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     return <MessageListShimmer />
 
   return (
-    <MatchesContainer>
-      {!conversations || conversations?.data?.length == 0 ? (
-        <MatchesEmptyContainer style={styles.emptyContainer}>
-          <EmptySection
-            message={translate('matches.youAreNewHere')}
-            Image={
-              <Image
-                source={require('../../assets/icons/Matches_empty.png')}
-                style={{
-                  width: SCREEN_WIDTH * 0.6,
-                  height: SCREEN_HEIGHT * 0.3,
-                }}
-              />
-            }
-            description={translate('matches.emptyMatchesDescription')}
-          />
-        </MatchesEmptyContainer>
-      ) : (
-        <ChatList authUser={user} onChatPress={handleChatPress} />
-      )}
-    </MatchesContainer>
+    <>
+      <MatchesContainer>
+        {!conversations || conversations?.data?.length == 0 ? (
+          <MatchesEmptyContainer style={styles.emptyContainer}>
+            <EmptySection
+              message={translate('matches.youAreNewHere')}
+              Image={
+                <Image
+                  source={require('../../assets/icons/Matches_empty.png')}
+                  style={{
+                    width: SCREEN_WIDTH * 0.6,
+                    height: SCREEN_HEIGHT * 0.3,
+                  }}
+                />
+              }
+              description={translate('matches.emptyMatchesDescription')}
+            />
+          </MatchesEmptyContainer>
+        ) : (
+          <ChatList authUser={user} onChatPress={handleChatPress} />
+        )}
+      </MatchesContainer>
+      <TutorialModal
+        tutorial={translate('matches.whenTwoPeopleAreConnected')}
+        islikedPage={false}
+        visible={isMatchesTutorialOpen}
+        onClose={() => setMatchesTutorialOpen(false)}
+        onOk={() => {
+          setMatchesTutorialOpen(false)
+          mutateUpdateUserProfile({
+            matches_tutorial_watched: true,
+          })
+        }}></TutorialModal>
+    </>
   )
 }
 
