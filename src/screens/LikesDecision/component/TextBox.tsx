@@ -17,7 +17,7 @@ import { translate } from '../../../i18n'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
 import { SCREEN_WIDTH } from '../../../constants'
 import { dynamicCSS } from '../../../utils/styleUtils'
-import { calMax } from '../../../utils/helper'
+import { findMax } from '../../../utils/helper'
 import { ReStyleTextInput } from '../../../components/ReStyleText'
 
 type Props = {
@@ -40,13 +40,11 @@ export const TextBox: React.FC<Props> = ({
       setBottomMargin && setBottomMargin(evt.endCoordinates.height)
       setIsShowDone(true)
       doneOpacity.value = withTiming(1,{duration: 1000})
-      console.log("=== keyboard open ===");
     })
     Keyboard.addListener('keyboardWillHide', () => {
       setBottomMargin && setBottomMargin(0)
       setIsShowDone(false)
       doneOpacity.value = withTiming(0,{duration: 1000})
-      console.log("=== keyboard close ===")
     })
   }, [])
 
@@ -113,7 +111,7 @@ export const TextBox: React.FC<Props> = ({
           }}
           style={[
             type == 'comment' ? styles.commentInput : styles.messageInput,
-            dynamicCSS('height', calMax(60, height)),
+            dynamicCSS('height', findMax(60, height)),
           ]}
         />
         {type == 'comment' && (
@@ -141,7 +139,7 @@ export const TextBox: React.FC<Props> = ({
             Keyboard.dismiss()
           }}
           style={styles.doneContainer}>
-          {isShowDone && (
+          {isShowDone && inputText.length < 180 && (
             <Text
               style={[styles.doneTextStyle,doneAnimatedStyled]}>
               {translate('common.done')}

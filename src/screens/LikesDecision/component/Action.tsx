@@ -56,9 +56,9 @@ export const Action: React.FC<Props> = ({
           text={likesText}
           color={
             hasSuperLikeFunc
-              ? palette.yellow1
+              ? palette.yellow2
               : isSuperLike
-              ? palette.yellow1
+              ? palette.yellow2
               : palette.primary
           }
           textProps={{

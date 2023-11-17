@@ -50,7 +50,7 @@ export const palette = {
   lightYellow: '#FFE59A',
   yellow6: '#CDAD9E',
   yellow1: '#EBE1DA',
-  yellow2: '#ede1dc',
+  yellow2: '#eee1db',
   superLikeButtonColor: '#BDA6C1',
   mostPopularColor: '#FFBC00',
   disabled_deep: '#898989',

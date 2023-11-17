@@ -97,6 +97,6 @@ export const validateEmail = (text: string) => {
   return isValid
 }
 
-export const calMax = ( num1: number, num2: number )=>{
+export const findMax = ( num1: number, num2: number )=>{
   return Math.max(num1,num2)
 }

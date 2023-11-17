@@ -28,9 +28,10 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     paddingHorizontal: 15,
+    paddingVertical: 5
   },
   superLikeIndicatorIcon: { width: 25, height: 25 },
-  sendLikeBtn: { width: '69%', marginLeft: '5%' },
+  sendLikeBtn: { width: '69%', marginLeft: '5%',paddingVertical: 5, backgroundColor: palette.yellow2},
   cancelBtn: {
     width: '100%',
     height: 40,
