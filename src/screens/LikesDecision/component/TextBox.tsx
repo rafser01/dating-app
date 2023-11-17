@@ -18,7 +18,7 @@ import { translate } from '../../../i18n'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
 import { SCREEN_WIDTH } from '../../../constants'
 import { dynamicCSS } from '../../../utils/styleUtils'
-import { calMax } from '../../../utils/helper'
+import { findMax } from '../../../utils/helper'
 
 type Props = {
   type: 'comment' | 'message'
@@ -93,7 +93,7 @@ export const TextBox: React.FC<Props> = ({
         }}
         style={[
           type == 'comment' ? styles.commentInput : styles.messageInput,
-          dynamicCSS('height', calMax(60, height)),
+          dynamicCSS('height', findMax(60, height)),
         ]}
       />
       {type == 'comment' && (
