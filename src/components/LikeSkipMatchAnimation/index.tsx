@@ -18,6 +18,7 @@ import { palette } from '../../theme'
 import HeartIcon from '../../assets/icons/like_heart_2.png'
 import SkipIcon from '../../assets/icons/dislike_2.png'
 import MatchIcon from '../../assets/icons/match_icon.png'
+import { SCREEN_HEIGHT } from '../../constants'
 
 type TYPE_OF_ANIMATION = 'match' | 'like' | 'dislike'
 type Props = {
@@ -59,6 +60,7 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
     const likeMatchImageStyle = useAnimatedStyle(() => ({
       height: 50,
       width: 50,
+      marginTop: -(SCREEN_HEIGHT * .20),
       transform: [
         {
           scale: interpolate(

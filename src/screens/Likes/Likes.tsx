@@ -45,7 +45,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const { interestedUsersData, isLoadingUserInterested } = useSelector(
     (state: RootState) => state.likes
   )
-  const [subscription, setSubscription] = useState(user?.subscription)
+  const [subscription, setSubscription] = useState({})
   const { loading } = useSelector((state: RootState) => state.matches)
 
   useEffect(() => {
@@ -88,14 +88,14 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   }, !!user)
   const renderHeader = () => (
     <>
-      {loading && <ActivityIndicator color={Color.PURPLE} size={'large'} />}
+      {/* {loading && <ActivityIndicator color={Color.PURPLE} size={'large'} />} */}
       <LikeCardContainer
         onPress={() => {
-          if (subscription) {
+          // if (subscription) {
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
             })
-          }
+          // }
         }}>
         <LikeCardName>
           {interestedUsersData && interestedUsersData[0]?.first_name}
@@ -180,7 +180,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 user={item}
                 key={index}
                 index={index}
-                disabled={subscription ? false : true} //Changed to false since moenetisation is postponed.
+                // disabled={subscription ? false : true} //Changed to false since moenetisation is postponed.
                 onPressed={() =>
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
                     user: item,
