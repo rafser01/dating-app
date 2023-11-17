@@ -372,7 +372,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
             sendLike={() => {
               ampli.clickSendLike()
               const payload: TUpsertGradeRequest = {
-                // recipient_user_id: recommend_user.id,
+                recipient_user_id: recommend_user.id,
                 liked: true,
                 source: 'discover',
                 isMatch: true,

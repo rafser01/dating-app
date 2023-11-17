@@ -60,7 +60,7 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
     const likeMatchImageStyle = useAnimatedStyle(() => ({
       height: 50,
       width: 50,
-      marginTop: -(SCREEN_HEIGHT * .20),
+      marginTop: -(SCREEN_HEIGHT * 0.2),
       transform: [
         {
           scale: interpolate(
@@ -117,7 +117,6 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
       onSkipAction: (action: AnimateAction) => {
         type.current = action.type
         rootOpacityChange(0, 1000)
-
         animateNextProfile(1, 1000)
       },
     }))

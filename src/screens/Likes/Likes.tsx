@@ -88,13 +88,14 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   }, !!user)
   const renderHeader = () => (
     <>
-      {/* {loading && <ActivityIndicator color={Color.PURPLE} size={'large'} />} */}
+      {loading && <ActivityIndicator color={Color.PURPLE} size={'large'} />}
       <LikeCardContainer
         onPress={() => {
           // if (subscription) {
-            navigation.navigate('LIKES_PROFILE_SCREEN', {
-              user: interestedUsersData && interestedUsersData[0],
-            })
+          navigation.navigate('LIKES_PROFILE_SCREEN', {
+            user: interestedUsersData && interestedUsersData[0],
+            index: 0,
+          })
           // }
         }}>
         <LikeCardName>
@@ -184,6 +185,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 onPressed={() =>
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
                     user: item,
+                    index,
                   })
                 }
               />

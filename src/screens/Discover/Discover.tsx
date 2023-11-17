@@ -498,6 +498,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
   const nextRecommendation = () => {
     setContentScrollY(0)
+    topRef?.current?.scrollTo({
+      y: 0,
+    })
     setCurrentRecommendationIndex(currentRecommendationIndex + 1)
   }
   const animateNextProfile = (value: number, duration: number) => {
@@ -632,7 +635,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       await advanceToNextRecommendation('dislike')
     } else {
       await mutateUpsertGrade({
-        // recipient_user_id: recommendedUser.id,
+        recipient_user_id: recommendedUser.id,
         liked: false,
         source: 'discover',
       })
