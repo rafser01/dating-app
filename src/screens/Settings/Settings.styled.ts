@@ -151,4 +151,5 @@ export const styles = StyleSheet.create({
     Platform.OS == 'android'
       ? { fontFamily: typography['poppins-medium'], fontWeight: '600' }
       : { fontFamily: typography['poppins'] },
+  modal: { backgroundColor: palette.gradientBg, margin: 0 },
 })

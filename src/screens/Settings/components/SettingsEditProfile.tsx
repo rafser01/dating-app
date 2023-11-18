@@ -35,7 +35,7 @@ import { translate } from '../../../i18n'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../../store'
 import { useDispatch } from 'react-redux'
-import { palette, typography } from '../../../theme'
+import { typography } from '../../../theme'
 import { Divider } from '../../../components'
 import { SectionTitle } from '../../../components/SectionTitle'
 import { Box } from '../../../components/Box'
@@ -345,7 +345,7 @@ const SettingsEditProfile = () => {
   }))
 
   return (
-    <SafeAreaView style={{ backgroundColor: palette.white }}>
+    <SafeAreaView>
       <ScrollView>
         <Content>
           {!isLoadingImageData &&

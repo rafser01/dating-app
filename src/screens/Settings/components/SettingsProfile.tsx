@@ -5,19 +5,15 @@ import DiscoverProfile from '../../../components/DiscoverProfile'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../../store'
 
-import { DynamicView } from '../../Discover/components/DynamicView'
-
 const SettingsProfile = () => {
   const { user } = useSelector((state: RootState) => state.auth)
   return (
-    <DynamicView>
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        style={styles.container}
-        showsVerticalScrollIndicator={false}>
-        {user && <DiscoverProfile hideHeartIcon user={user} hideUserTitle />}
-      </ScrollView>
-    </DynamicView>
+    <ScrollView
+      contentContainerStyle={styles.scrollContent}
+      style={styles.container}
+      showsVerticalScrollIndicator={false}>
+      {user && <DiscoverProfile hideHeartIcon user={user} hideUserTitle />}
+    </ScrollView>
   )
 }
 

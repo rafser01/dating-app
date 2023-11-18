@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
 import {
-  Modal,
   View,
   Platform,
   TouchableOpacity,
@@ -44,7 +43,7 @@ import { useIAP, withIAPContext } from 'react-native-iap'
 import { ReStyleButtonContainer } from '../../components/ButtonContainer/ButtonContainer'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
-//import FullWidthButton from './components/FullWidthButton'
+import Modal from 'react-native-modal'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { connected } = useIAP()
@@ -276,7 +275,9 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
       <Modal
         animationType="slide"
         transparent={false}
-        visible={showProfileModal}>
+        visible={showProfileModal}
+        presentationStyle="fullScreen"
+        style={styles.modal}>
         <>
           <View style={styles.modalHeader}>
             <View style={dynamicSpace(0.33).flex} />
