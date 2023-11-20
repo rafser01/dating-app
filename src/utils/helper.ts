@@ -100,3 +100,7 @@ export const validateEmail = (text: string) => {
 export const findMax = (num1: number, num2: number) => {
   return Math.max(num1, num2)
 }
+
+export function capitalizeFirstLetter(str: string) {
+  return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase()
+}

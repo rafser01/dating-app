@@ -24,6 +24,7 @@ import {
   getDatingIntention,
 } from '../../utils/SettingsUtils'
 import { dynamicCSS } from '../../utils/styleUtils'
+import { capitalizeFirstLetter } from '../../utils/helper'
 
 const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
   const {
@@ -154,7 +155,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
                   style={styles.gen_info_text}
                   numberOfLines={1}
                   ellipsizeMode="tail">
-                  {go_to_mass}
+                  {capitalizeFirstLetter(go_to_mass)}
                 </Text>
               </ProfileDetailsWorkContent>
             </ProfileDetailsContentContainer>
