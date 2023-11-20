@@ -482,7 +482,7 @@ const DiscoverProfile = forwardRef(
       <AnimatedBlurView
         blurAmount={0}
         blurType="light"
-        style={[styles.flex1, style]}>
+        style={style}>
         {children}
       </AnimatedBlurView>
     )
@@ -678,7 +678,7 @@ const DiscoverProfile = forwardRef(
         return (
           <>
             <Text
-              style={isMatchDecision ? styles.matchDecisionName : styles.name}>
+              style={styles.matchDecisionName}>
               {user.first_name}
             </Text>
             <TouchableOpacity onPress={showActionSheet}>

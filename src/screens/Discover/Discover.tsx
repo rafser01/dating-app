@@ -520,7 +520,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
   const { mutate: mutateUpsertGrade } = useMutation(
-    (body: TUpsertGradeRequest) => upsertGrade(body),
+    (body: TUpsertGradeRequest) => () => {},// TODO: temp
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
         dispatch(setNumberOfLikesSentIncrementThunk(null))
@@ -1086,8 +1086,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     />
                   ) : null}
                 </ElementWithCommentsWrapper>
-                {recommendedUser?.interested &&
-                  !recommendedUser.liked_image_id && <Box height={25}></Box>}
+                
                 <Reanimated.View style={discoverStyleContainerStyle}>
                   <DiscoverProfile
                     setScrollEnabled={setScrollEnabled}

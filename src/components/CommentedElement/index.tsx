@@ -116,7 +116,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
     const containerHeight = useSharedValue(0)
     const containerStyle = useAnimatedStyle(() => ({
       maxWidth: SCREEN_WIDTH * 0.9,
-      marginTop: containerHeight.value + 40,
+      // marginTop: containerHeight.value + 40,
       height: containerHeight.value,
       opacity: containerShortViewOpacity.value,
       marginBottom: 10,
