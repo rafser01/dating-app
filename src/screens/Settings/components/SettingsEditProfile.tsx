@@ -415,6 +415,25 @@ const SettingsEditProfile = () => {
             )}
           </>
 
+          {/* =-=-= Profile Answare =-=-= */}
+          <>
+            <SettingTitleText>
+              {translate('settings.profileAnswers')}
+            </SettingTitleText>
+            {userQuotesData && userQuotesData.length > 0 && (
+              <ProfileAnswers
+                showRequired={false}
+                answers={userQuotesData}
+                onUserQuotesChange={async (quote: TUpsertUserQuoteRequest) => {
+                  await mutateUpsertUserQuote(quote)
+                }}
+                onDisabled={() => {
+                  // pass
+                }}
+              />
+            )}
+          </>
+
           {/* =-=-= My Details =-=-= */}
           <>
             <SectionTitle
@@ -520,26 +539,8 @@ const SettingsEditProfile = () => {
               hasNEWBubble={isLessThan1MonthCompareToJune > 0}
             />
           </>
-          <Box marginTop="large" />
 
-          {/* =-=-= Profile Answare =-=-= */}
-          <>
-            <SettingTitleText>
-              {translate('settings.profileAnswers')}
-            </SettingTitleText>
-            {userQuotesData && userQuotesData.length > 0 && (
-              <ProfileAnswers
-                showRequired={false}
-                answers={userQuotesData}
-                onUserQuotesChange={async (quote: TUpsertUserQuoteRequest) => {
-                  await mutateUpsertUserQuote(quote)
-                }}
-                onDisabled={() => {
-                  // pass
-                }}
-              />
-            )}
-          </>
+          <Box marginTop="large" />
 
           {/* <SettingTitleText>{translate('settings.aboutMe')}</SettingTitleText>
           <AboutMe /> */}

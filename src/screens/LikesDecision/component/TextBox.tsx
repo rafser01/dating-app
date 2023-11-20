@@ -47,10 +47,16 @@ export const TextBox: React.FC<Props> = ({
       KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
     }
   }, [])
+
+  useEffect(() => {
+    upperKeyboard.value = withTiming(height, { duration: 700 })
+  })
+
   const animatedBorderRadius = useSharedValue<number>(1)
   const commentInputWidth = useSharedValue<number>(0)
   const doneOpacity = useSharedValue<number>(0)
   const doneScale = useSharedValue<number>(0)
+  const upperKeyboard = useSharedValue<number>(0)
 
   const borderRadiusAnimatedStyle = useAnimatedStyle(() => ({
     borderRadius: interpolate(animatedBorderRadius.value, [1, 0], [10, 0]),
@@ -70,6 +76,27 @@ export const TextBox: React.FC<Props> = ({
       },
     ],
   }))
+
+  const keyboardAnimation = useAnimatedStyle(() => ({
+    transform: [
+      {
+        translateY: interpolate(
+          upperKeyboard.value,
+          [0, 27, 55, 82, 109, 137, 164],
+          [
+            0,
+            SCREEN_HEIGHT * 0.0006,
+            -SCREEN_HEIGHT * 0.012,
+            -SCREEN_HEIGHT * 0.043,
+            -SCREEN_HEIGHT * 0.074,
+            -SCREEN_HEIGHT * 0.105,
+            -SCREEN_HEIGHT * 0.135,
+          ]
+        ),
+      },
+    ],
+  }))
+
   const [height, setHeight] = useState<number>(0)
 
   return (
@@ -78,6 +105,7 @@ export const TextBox: React.FC<Props> = ({
         borderRadiusAnimatedStyle,
         inputWidthAnimatedStyled,
         styles.comment,
+        keyboardAnimation,
       ]}>
       <ReStyleTextInput
         returnKeyType="next"
@@ -97,15 +125,17 @@ export const TextBox: React.FC<Props> = ({
           commentInputWidth.value = withTiming(1, { duration: 500 })
           doneOpacity.value = withTiming(1, { duration: 300 })
           doneScale.value = withTiming(1, { duration: 400 })
+          upperKeyboard.value = withTiming(1, { duration: 700 })
         }}
         onBlur={() => {
           animatedBorderRadius.value = withTiming(1, { duration: 500 })
           commentInputWidth.value = withTiming(0, { duration: 500 })
           doneOpacity.value = withTiming(0, { duration: 1000 })
           doneScale.value = withTiming(0, { duration: 400 })
+          upperKeyboard.value = withTiming(0, { duration: 700 })
         }}
         onContentSizeChange={(event) => {
-          setHeight(event.nativeEvent.contentSize.height)
+          setHeight(Math.floor(event.nativeEvent.contentSize.height))
         }}
         style={[
           type == 'comment' ? styles.commentInput : styles.messageInput,

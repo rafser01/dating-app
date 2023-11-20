@@ -54,11 +54,11 @@ export const DiscoverProfileBottomView = styled(View)`
 export const styles = StyleSheet.create({
   matchDecisionName: {
     fontSize: 26,
-    fontFamily: typography.timesBold,
+    fontFamily: typography['poppins-semibold'],
   },
   name: {
     fontSize: 28,
-    fontFamily: typography.timesBold,
+    fontFamily: typography['poppins-semibold'],
     marginTop: SCREEN_HEIGHT * 0.005,
   },
   matchDecisionNameTouchable: {

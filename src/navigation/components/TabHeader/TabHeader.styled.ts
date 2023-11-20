@@ -1,6 +1,7 @@
 import styled from 'styled-components/native'
 import { typography } from '../../../theme'
 import { StyleSheet } from 'react-native'
+import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
 
 export const TabHeaderContainer = styled.View`
   background-color: ${({ theme }) => theme.colors.background};
@@ -16,8 +17,8 @@ export const TabHeaderIconContainer = styled.View<{ top: number }>`
 
 export const styles = StyleSheet.create({
   title: {
-    fontSize: 30,
-    fontFamily: typography.timesBold,
+    fontSize: IS_BIG_SCREEN ? 30 : 28,
+    fontFamily: typography['poppins-semibold'],
     marginLeft: 20,
   },
 })

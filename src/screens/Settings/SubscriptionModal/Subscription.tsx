@@ -207,7 +207,15 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   return (
     <Modal
       style={styles.modal}
+      animationType="slide"
+      backdropOpacity={0}
+      showContent={false}
       isVisible={isSubscriptionVisible}
+      animationInTiming={450}
+      animationOutTiming={500}
+      useNativeDriver={true}
+      coverScreen={true}
+      hideModalContentWhileAnimating={true}
       animationIn={'slideInUp'}
       animationOut={'slideOutDown'}>
       <View style={styles.modalContainer}>
