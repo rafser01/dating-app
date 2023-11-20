@@ -479,10 +479,7 @@ const DiscoverProfile = forwardRef(
 
     const AnimatedBlurView = Animated.createAnimatedComponent(ExpoBlurView)
     const ChildBlurView = ({ children, style }) => (
-      <AnimatedBlurView
-        blurAmount={0}
-        blurType="light"
-        style={style}>
+      <AnimatedBlurView blurAmount={0} blurType="light" style={style}>
         {children}
       </AnimatedBlurView>
     )
@@ -677,10 +674,7 @@ const DiscoverProfile = forwardRef(
       if (isMatchDecision) {
         return (
           <>
-            <Text
-              style={styles.matchDecisionName}>
-              {user.first_name}
-            </Text>
+            <Text style={styles.matchDecisionName}>{user.first_name}</Text>
             <TouchableOpacity onPress={showActionSheet}>
               <ReportIcon source={DotIcon} />
             </TouchableOpacity>

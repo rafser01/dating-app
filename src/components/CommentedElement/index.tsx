@@ -219,6 +219,9 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         {
           translateY: actionContainerTranslateY.value,
         },
+        {
+          scale: interpolate(isExpanding.value, [0, 1], [0, 1]),
+        },
       ],
     }))
     const imageCardStyle = useAnimatedStyle(() => ({
