@@ -33,7 +33,7 @@ import {
 import { LikesProfileProps } from '.'
 import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 import RoundButton from '../../components/RoundButton'
-import DislikeIcon from '../../assets/icons/dislike.png'
+import DislikeIcon from '../../assets/icons/dislike_2.png'
 import { storage } from '../../utils/storage'
 import { IS_OUT_OF_LIKES } from '../../constants/storage'
 
