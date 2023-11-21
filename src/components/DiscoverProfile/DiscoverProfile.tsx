@@ -130,7 +130,6 @@ const DiscoverProfile = forwardRef(
     )
     const navigation = useNavigation()
 
-    const [isMatch, setMatch] = useState<boolean>(false)
     const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
       queryKey: [`UserQuotes${user?.id}`],
       queryFn: () => getUserQuotes(user.id),
@@ -146,7 +145,6 @@ const DiscoverProfile = forwardRef(
       useState<Animated.SharedValue<number> | null>(null)
     const [elementZIndex, setElementZIndex] =
       useState<Animated.SharedValue<number> | null>(null)
-    const [isElementSelected, setElementSelection] = useState<boolean>(false)
 
     const pic1ViewRef = useRef(),
       pic2ViewRef = useRef(),
@@ -188,7 +186,6 @@ const DiscoverProfile = forwardRef(
 
     useImperativeHandle(ref, () => ({
       onMessageIconPress() {
-        setMatch(true)
         getSelectedComponentMeasurement(pic1ViewRef, 'image').then((v) =>
           animateToCenter(
             v as SelectedComponent,
@@ -292,6 +289,9 @@ const DiscoverProfile = forwardRef(
           {
             translateY: commentTranslateY.value,
           },
+          {
+            scale: interpolate(commentOpacity.value, [0, 1], [0, 1]),
+          },
         ],
       }
     })
@@ -332,7 +332,7 @@ const DiscoverProfile = forwardRef(
             contentScrollY - nameViewHeight - SCROLL_VIEW_TOP
           ) -
           (user?.interested && (user?.liked_image_id || user?.liked_quote_id)
-            ? +150 + 50
+            ? +150 + SCREEN_WIDTH * 0.09
             : 0)
         titleZindex.value = withTiming(Z_INDEX_OF_TITLE, {
           duration: DURATION_C,
@@ -346,12 +346,12 @@ const DiscoverProfile = forwardRef(
         const marginTopForComment =
           marginTopOfComment(component, contentScrollY - SCROLL_VIEW_TOP) -
           (user?.interested && (user?.liked_image_id || user?.liked_quote_id)
-            ? 160
+            ? 160 + (SCREEN_WIDTH * 0.09) / 2
             : 0)
         commentMarginTop.value = withTiming(marginTopForComment, {
           duration: DURATION_C,
         })
-        commentOpacity.value = withTiming(1, { duration: DURATION_D * 2 })
+        commentOpacity.value = withTiming(1, { duration: DURATION_D })
       }
     }
 
@@ -372,7 +372,7 @@ const DiscoverProfile = forwardRef(
       } else if (Platform.OS == 'ios') {
         setIntenSity(100)
       }
-      setElementSelection(true)
+      // setElementSelection(true)
       setElementPosition(translateY)
       setElementZIndex(zIndex)
       setShowTab && setShowTab(false)
@@ -409,8 +409,6 @@ const DiscoverProfile = forwardRef(
         show()
       }
       onAnimateStop && onAnimateStop()
-      setElementSelection(false)
-      setMatch(false)
       setScrollEnabled && setScrollEnabled(true)
       if (isSending) {
         // commonStyleScale.value = withTiming(0, { duration: DURATION_C * 2 })
@@ -453,17 +451,16 @@ const DiscoverProfile = forwardRef(
         return
       }
       commonStyleScale.value = withTiming(0, { duration: DURATION_C * 2 })
-      commentZindex.value = withTiming(0, { duration: 0 })
+      commentZindex.value = withTiming(0, { duration: DURATION_D })
       titleDisplay.value = withTiming(0, { duration: DURATION_C })
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
       titleZindex.value = withTiming(0, { duration: DURATION_D })
-      commentOpacity.value = withTiming(0, { duration: DURATION_A })
+      commentOpacity.value = withTiming(0, { duration: DURATION_D })
       // width.value = withTiming(100, {duration: DURATION_B})
 
       elementPosition.value = withTiming(0, { duration: DURATION_D }, () => {
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
         runOnJS(reOpenStickyHeader)(200)
-        runOnJS(setElementSelection)(false)
       })
       setLikesDecisionVisible && setLikesDecisionVisible(false)
       setShowTab(true)
@@ -669,7 +666,7 @@ const DiscoverProfile = forwardRef(
       opacity: titleViewGroupOpacity.value,
     }))
 
-    const showHideHeartIcon = hideHeartIcon || isElementSelected
+    const showHideHeartIcon = hideHeartIcon
     const renderNonScrolledTitle = () => {
       if (isMatchDecision) {
         return (
@@ -1330,7 +1327,7 @@ const DiscoverProfile = forwardRef(
           intensity={0}
           // blurReductionFactor={0}
         >
-          {isElementSelected && (
+          {
             <Comment
               hasSuperLikeFunc={!user?.interested}
               ref={commentViewRef}
@@ -1353,12 +1350,12 @@ const DiscoverProfile = forwardRef(
                 onClose(true)
               }}
               remainingSuperLikes={remainingSuperLikes}
-              isMatch={isMatch}
+              isMatch={user?.interested}
               sendLike={sendLike}
               type={type}
               setSendSuperLikeAnimation={setSendSuperLikeAnimation}
             />
-          )}
+          }
         </AnimatedBlurView>
         <DiscoverProfileBottomView />
       </>
