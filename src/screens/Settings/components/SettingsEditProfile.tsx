@@ -30,13 +30,11 @@ import {
   REQUIRED_ANSWERS_QUANTITY_TEXT,
 } from '../../../constants/answer'
 
-import { SettingTitleText } from '../Settings.styled'
 import { translate } from '../../../i18n'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../../store'
 import { useDispatch } from 'react-redux'
 import { typography } from '../../../theme'
-import { Divider } from '../../../components'
 import { SectionTitle } from '../../../components/SectionTitle'
 import { Box } from '../../../components/Box'
 import { RestyleText } from '../../../components/ReStyleText'
@@ -67,6 +65,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
+import { IS_IOS } from '../../../constants/breakpoint'
 
 const Content = styled.View`
   padding: 0px 20px;
@@ -155,9 +154,9 @@ const SettingsEditProfile = () => {
           <Box flexDirection="column" flexShrink={1}>
             <Box flexDirection="row">
               <RestyleText
-                fontFamily="Poppins-Regular"
-                fontSize={15}
-                fontWeight="400">
+                fontFamily={typography['poppins-medium']}
+                fontSize={14}
+                fontWeight={IS_IOS ? '500' : '100'}>
                 {title}
               </RestyleText>
               {hasNEWBubble ? (
@@ -178,11 +177,11 @@ const SettingsEditProfile = () => {
               ) : null}
             </Box>
             <RestyleText
-              fontFamily="Poppins-Regular"
-              fontSize={15}
+              fontFamily={typography.poppins}
+              fontSize={14}
               lineHeight={25}
               fontWeight="400"
-              color="paragraph">
+              color="grey8">
               {value ? value : placeHolder}
             </RestyleText>
           </Box>
@@ -195,7 +194,7 @@ const SettingsEditProfile = () => {
               <RestyleText
                 fontFamily={typography['poppins-medium']}
                 paddingRight="small"
-                color="paragraph">
+                color="grey8">
                 {visibility}
               </RestyleText>
             )}
@@ -203,7 +202,7 @@ const SettingsEditProfile = () => {
           </Box>
         </Box>
         <Box>
-          <Divider />
+          <Box height={0.6} backgroundColor="white5" />
         </Box>
       </TouchableOpacity>
     )
@@ -371,9 +370,10 @@ const SettingsEditProfile = () => {
 
           {/* -=-=- My photos -=-=- */}
           <>
-            <SettingTitleText>
-              {translate('settings.myPhotos')}
-            </SettingTitleText>
+            <SectionTitle
+              title={translate('settings.myPhotos')}
+              hasDivider={false}
+            />
             {userImages && (
               <UploadImage
                 isPostEdit={true}
@@ -417,9 +417,10 @@ const SettingsEditProfile = () => {
 
           {/* =-=-= Profile Answare =-=-= */}
           <>
-            <SettingTitleText>
-              {translate('settings.profileAnswers')}
-            </SettingTitleText>
+            <SectionTitle
+              title={translate('settings.writePrompts3')}
+              hasDivider={false}
+            />
             {userQuotesData && userQuotesData.length > 0 && (
               <ProfileAnswers
                 showRequired={false}
@@ -540,7 +541,7 @@ const SettingsEditProfile = () => {
             />
           </>
 
-          <Box marginTop="large" />
+          <Box marginTop="twenty" />
 
           {/* <SettingTitleText>{translate('settings.aboutMe')}</SettingTitleText>
           <AboutMe /> */}

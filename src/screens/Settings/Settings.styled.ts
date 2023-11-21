@@ -6,7 +6,6 @@ import { scale } from '../../utils/media'
 import { Platform, StyleSheet } from 'react-native'
 import { palette, theme, typography } from '../../theme'
 import { SCREEN_HEIGHT } from '../../constants'
-import { IS_IOS } from '../../constants/breakpoint'
 
 export const SettingsContainer = styled.View`
   margin-top: ${scale(60)};
@@ -36,12 +35,6 @@ export const IconButton = styled.Image`
   width: 20px;
   height: 20px;
   resize-mode: contain;
-`
-export const SettingTitleText = styled(Text)`
-  font-size: 16px;
-  margin-top: 20px;
-  font-weight: ${IS_IOS ? 'bold' : '100'};
-  color: ${palette.paragraph};
 `
 
 export const VersionText = styled(Text)`
