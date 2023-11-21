@@ -45,8 +45,8 @@ export const VersionText = styled(Text)`
 `
 
 export const SubscribeContainer = styled.TouchableOpacity`
-  width: ${scale(120)}px;
-  height: ${scale(50)}px;
+  width: ${scale(110)}px;
+  height: ${scale(45)}px;
   justify-content: center;
   align-items: center;
   background-color: ${palette.white};
@@ -128,8 +128,8 @@ export const styles = StyleSheet.create({
   modalFirstName: { justifyContent: 'center', flex: 0.33 },
   headerBgImgStyle: {
     alignItems: 'center',
-    paddingVertical: scale(30),
-    marginVertical: scale(10),
+    paddingVertical: SCREEN_HEIGHT * 0.035,
+    marginVertical: SCREEN_HEIGHT * 0.012,
     justifyContent: 'space-between',
     height: SCREEN_HEIGHT * 0.27,
     width: '100%',
@@ -145,4 +145,13 @@ export const styles = StyleSheet.create({
       ? { fontFamily: typography['poppins-medium'], fontWeight: '600' }
       : { fontFamily: typography['poppins'] },
   modal: { backgroundColor: palette.gradientBg, margin: 0 },
+  bgOverlay: {
+    position: 'absolute',
+    height: '150%',
+    width: '100%',
+    top: 0,
+    bottom: 0,
+    backgroundColor: palette.black,
+    opacity: 0.25
+  },
 })
