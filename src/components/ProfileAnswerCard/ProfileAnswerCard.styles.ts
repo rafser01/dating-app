@@ -7,7 +7,7 @@ import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
 
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
 const PADDING_VERTICLE_CONTAINER = SCREEN_HEIGHT * 0.06
-const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0775
+const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0768
 
 export const ProfileAnswerCardLoader = styled.View`
   position: absolute;
