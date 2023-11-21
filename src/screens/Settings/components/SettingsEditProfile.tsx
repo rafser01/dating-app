@@ -35,7 +35,6 @@ import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../../store'
 import { useDispatch } from 'react-redux'
 import { typography } from '../../../theme'
-import { Divider } from '../../../components'
 import { SectionTitle } from '../../../components/SectionTitle'
 import { Box } from '../../../components/Box'
 import { RestyleText } from '../../../components/ReStyleText'
@@ -157,8 +156,7 @@ const SettingsEditProfile = () => {
               <RestyleText
                 fontFamily={typography['poppins-medium']}
                 fontSize={14}
-                fontWeight={IS_IOS ? "500" : "100"}
-                >
+                fontWeight={IS_IOS ? '500' : '100'}>
                 {title}
               </RestyleText>
               {hasNEWBubble ? (
@@ -183,8 +181,7 @@ const SettingsEditProfile = () => {
               fontSize={14}
               lineHeight={25}
               fontWeight="400"
-              color="grey8"
-              >
+              color="grey8">
               {value ? value : placeHolder}
             </RestyleText>
           </Box>
@@ -205,7 +202,7 @@ const SettingsEditProfile = () => {
           </Box>
         </Box>
         <Box>
-          <Box height={0.6} backgroundColor='white5' />
+          <Box height={0.6} backgroundColor="white5" />
         </Box>
       </TouchableOpacity>
     )
@@ -373,7 +370,10 @@ const SettingsEditProfile = () => {
 
           {/* -=-=- My photos -=-=- */}
           <>
-            <SectionTitle title={translate('settings.myPhotos')} hasDivider={false}/>
+            <SectionTitle
+              title={translate('settings.myPhotos')}
+              hasDivider={false}
+            />
             {userImages && (
               <UploadImage
                 isPostEdit={true}
@@ -418,7 +418,7 @@ const SettingsEditProfile = () => {
           {/* =-=-= Profile Answare =-=-= */}
           <>
             <SectionTitle
-              title={translate('settings.profileAnswers')}
+              title={translate('settings.writePrompts3')}
               hasDivider={false}
             />
             {userQuotesData && userQuotesData.length > 0 && (

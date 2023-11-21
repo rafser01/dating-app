@@ -1,7 +1,6 @@
 import React from 'react'
 import { Box } from './Box'
 import { RestyleText } from './ReStyleText'
-import Divider from './Divider/Divider'
 import { spacing } from '../theme/spacing'
 import { typography } from '../theme'
 
@@ -22,14 +21,13 @@ export const SectionTitle: React.FC<Props> = ({
         marginLeft={marginLeft}
         fontFamily={typography['poppins-medium']}
         marginTop={'twenty'}
-        color='grey8'
-        fontSize={16}
-        >
+        color="grey8"
+        fontSize={16}>
         {title}
       </RestyleText>
       {hasDivider && (
         <Box marginTop="small">
-          <Box height={0.6} backgroundColor='white5' />
+          <Box height={0.6} backgroundColor="white5" />
         </Box>
       )}
     </>
