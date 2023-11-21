@@ -18,7 +18,7 @@ export const profileAnswerStyle = StyleSheet.create({
     fontWeight: '400',
   },
   validPromptTitle: {
-    fontFamily: typography['poppins-semibold'],
+    fontFamily: typography['poppins-medium'],
     fontWeight: '400',
 
     color: palette.dark,

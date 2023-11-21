@@ -107,7 +107,7 @@
     "requiresImagesAndResponse": "Gather requires %{REQUIRED_PHOTOS_QUANTITY_TEXT} user images and %{REQUIRED_ANSWERS_QUANTITY_TEXT} responses to ensure you get the best matches possible",
     "requiresUserImages": " Gather requires %{REQUIRED_PHOTOS_QUANTITY_TEXT} user images to ensure you get the best matches possible.",
     "myPhotos": "My Photos",
-    "profileAnswers": "Profile Answers",
+    "profileAnswers": "Written Prompts (3)",
     "aboutMe": "About Me",
     "myWorkAndEducation": "My work & education",
     "chooseMode": "Choose mode",
