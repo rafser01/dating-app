@@ -119,6 +119,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             <RestyleText
               style={styles.fontWeightForAndroidSub}
               fontSize={IS_BIG_SCREEN ? 15 : 14}
+              lineHeight={15}
               color="black">
               {translate('common.gatherMember')}
             </RestyleText>
