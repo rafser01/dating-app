@@ -26,7 +26,7 @@ export const ElementWithCommentsWrapper: React.FC<Props> = forwardRef(
       ],
       opacity: containerOpacity.value,
       zIndex: 10000,
-      marginBottom: type == 'image' ? 30 : 0,
+      marginBottom: type == 'image' ? 30 : 50,
     }))
     useImperativeHandle(ref, () => ({
       animateToCenter: (component: SelectedComponent) => {
