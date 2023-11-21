@@ -106,12 +106,12 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <Box paddingLeft={'ten'} marginVertical={'medium'}>
             <RestyleText
               style={[
-                dynamicCSS('marginBottom', 4),
+                dynamicCSS('marginBottom', 3),
                 styles.fontWeightForAndroidHeader,
               ]}
               fontFamily="poppins"
               fontSize={IS_BIG_SCREEN ? 26 : 28}
-              lineHeight={IS_IOS ? 28 : 30}
+              lineHeight={IS_IOS ? 31 : 32}
               color="black">
               {user?.first_name}
             </RestyleText>
@@ -146,7 +146,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
       <ImageBackground
         source={require('../../assets/images/settingsHeader.png')}
         style={styles.headerBgImgStyle}>
-        <Box style={styles.bgOverlay}/>
+        <Box style={styles.bgOverlay} />
         <RNImage
           style={[
             dynamicCSS('height', SCREEN_HEIGHT * 0.05),
