@@ -112,6 +112,9 @@
 		F9961DB7811B41DBA628CCD7 /* Poppins-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A4638789743B4E90A90E18E7 /* Poppins-LightItalic.ttf */; };
 		FE263B72EDFE4068BA060EC5 /* SourceSerif4_18pt-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BF4C4EBA3E054076957D9F6F /* SourceSerif4_18pt-MediumItalic.ttf */; };
 		FE4A8D4A16884B3FB797C07A /* SourceSerif4_36pt-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B944BC01726E4CB79BA882D2 /* SourceSerif4_36pt-BlackItalic.ttf */; };
+		60120F105B9E484A8413F023 /* TiemposHeadline-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8FF880926B3949239A784962 /* TiemposHeadline-Regular.ttf */; };
+		98AC2952D115416CA245D383 /* TiemposHeadline-Semibold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 765207405DC84B489FDA5B51 /* TiemposHeadline-Semibold.ttf */; };
+		17A5705C872A49028F877547 /* TiemposHeadline-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9763BE5B915043578A6CA0BB /* TiemposHeadline-Medium.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -236,6 +239,9 @@
 		F7257C9EED62421F8CFDAB86 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../src/assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
 		F770A5AE9ADC4F1DA38D9B17 /* SourceSerif4-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SourceSerif4-ExtraBoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
 		FAC715A2D49A985799AEE119 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Gather/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		8FF880926B3949239A784962 /* TiemposHeadline-Regular.ttf */ = {isa = PBXFileReference; name = "TiemposHeadline-Regular.ttf"; path = "../src/assets/fonts/TiemposHeadline-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		765207405DC84B489FDA5B51 /* TiemposHeadline-Semibold.ttf */ = {isa = PBXFileReference; name = "TiemposHeadline-Semibold.ttf"; path = "../src/assets/fonts/TiemposHeadline-Semibold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		9763BE5B915043578A6CA0BB /* TiemposHeadline-Medium.ttf */ = {isa = PBXFileReference; name = "TiemposHeadline-Medium.ttf"; path = "../src/assets/fonts/TiemposHeadline-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -365,6 +371,9 @@
 				A736112AE1D045D88B0A472B /* SourceSerif4_48pt-SemiBold.ttf */,
 				4CDC5450355243D6B2AEEA28 /* SourceSerif4_48pt-SemiBoldItalic.ttf */,
 				CE6EC7FF7C3E4E0B9A096E11 /* OFL.txt */,
+				8FF880926B3949239A784962 /* TiemposHeadline-Regular.ttf */,
+				765207405DC84B489FDA5B51 /* TiemposHeadline-Semibold.ttf */,
+				9763BE5B915043578A6CA0BB /* TiemposHeadline-Medium.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -652,6 +661,9 @@
 				E3A5DCBB91164DB7BEE50E2D /* SourceSerif4_48pt-SemiBold.ttf in Resources */,
 				DCAD29E78BE84A8CA0DDCD16 /* SourceSerif4_48pt-SemiBoldItalic.ttf in Resources */,
 				B222FC442A004A94B6CB57A4 /* OFL.txt in Resources */,
+				60120F105B9E484A8413F023 /* TiemposHeadline-Regular.ttf in Resources */,
+				98AC2952D115416CA245D383 /* TiemposHeadline-Semibold.ttf in Resources */,
+				17A5705C872A49028F877547 /* TiemposHeadline-Medium.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

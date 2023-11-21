@@ -36,6 +36,9 @@ const AppWrapper = ({ children }: Props) => {
     'HelveticaNeue-Regular': require('./src/assets/fonts/HelveticaNeue-Regular.ttf'),
     'HelveticaNeue-Bold': require('./src/assets/fonts/HelveticaNeue-Bold.ttf'),
     'HelveticaNeue-Italic': require('./src/assets/fonts/HelveticaNeue-Italic.ttf'),
+    'TiemposHeadline-Regular': require('./src/assets/fonts/TiemposHeadline-Regular.ttf'),
+    'TiemposHeadline-Semibold': require('./src/assets/fonts/TiemposHeadline-Semibold.ttf'),
+    'TiemposHeadline-Medium': require('./src/assets/fonts/TiemposHeadline-Medium.ttf'),
   })
 
   useEffect(() => {

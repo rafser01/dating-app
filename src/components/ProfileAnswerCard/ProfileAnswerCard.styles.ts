@@ -7,7 +7,7 @@ import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
 
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
 const PADDING_VERTICLE_CONTAINER = SCREEN_HEIGHT * 0.06
-const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0725
+const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0775
 
 export const ProfileAnswerCardLoader = styled.View`
   position: absolute;
@@ -21,14 +21,11 @@ export const styles = StyleSheet.create({
   answer: {
     paddingTop: SCREEN_HEIGHT * 0.025,
     paddingBottom: SCREEN_HEIGHT * 0.015,
-    fontFamily: IS_IOS
-      ? typography.sourceSerif4
-      : typography['SourceSerif4_18pt-SemiBold'],
+    fontFamily: typography['TiemposHeadline-Medium'],
     fontSize: ANSWER_FONT_SIZE,
     color: palette.dark,
     lineHeight: ANSWER_FONT_SIZE * 1.25,
     letterSpacing: 0.1,
-    fontWeight: IS_IOS ? '600' : '100',
   },
   question: {
     paddingTop: SCREEN_HEIGHT * 0.006,
