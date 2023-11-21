@@ -44,6 +44,7 @@ import { ReStyleButtonContainer } from '../../components/ButtonContainer/ButtonC
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
 import Modal from 'react-native-modal'
+import { typography } from '../../theme'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { connected } = useIAP()
@@ -105,18 +106,20 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <Box paddingLeft={'ten'} marginVertical={'medium'}>
             <RestyleText
               style={[
-                dynamicCSS('marginBottom', 4),
+                dynamicCSS('marginBottom', 3),
+                dynamicCSS('marginTop', 1),
                 styles.fontWeightForAndroidHeader,
               ]}
               fontFamily="poppins"
-              fontSize={IS_BIG_SCREEN ? 27 : 26}
+              fontSize={IS_BIG_SCREEN ? 26 : 28}
               lineHeight={IS_IOS ? 30 : 32}
               color="black">
               {user?.first_name}
             </RestyleText>
             <RestyleText
               style={styles.fontWeightForAndroidSub}
-              fontSize={IS_BIG_SCREEN ? 14 : 13}
+              fontSize={IS_BIG_SCREEN ? 15 : 14}
+              lineHeight={15}
               color="black">
               {translate('common.gatherMember')}
             </RestyleText>
@@ -145,6 +148,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
       <ImageBackground
         source={require('../../assets/images/settingsHeader.png')}
         style={styles.headerBgImgStyle}>
+        <Box style={styles.bgOverlay} />
         <RNImage
           style={[
             dynamicCSS('height', SCREEN_HEIGHT * 0.05),
@@ -168,8 +172,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <SubscribeContainer
             onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
             <RestyleText
-              style={styles.fontWeightForAndroidSub}
-              fontFamily="poppins-semibold"
+              fontFamily={typography['poppins-medium']}
               color="black"
               fontSize={IS_BIG_SCREEN ? 13 : 14}>
               {translate('settings.Upgrade')}
