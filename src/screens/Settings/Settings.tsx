@@ -107,17 +107,18 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             <RestyleText
               style={[
                 dynamicCSS('marginBottom', 3),
+                dynamicCSS('marginTop', 1),
                 styles.fontWeightForAndroidHeader,
               ]}
               fontFamily="poppins"
               fontSize={IS_BIG_SCREEN ? 26 : 28}
-              lineHeight={IS_IOS ? 31 : 32}
+              lineHeight={IS_IOS ? 30 : 32}
               color="black">
               {user?.first_name}
             </RestyleText>
             <RestyleText
               style={styles.fontWeightForAndroidSub}
-              fontSize={IS_BIG_SCREEN ? 14 : 13}
+              fontSize={IS_BIG_SCREEN ? 15 : 14}
               color="black">
               {translate('common.gatherMember')}
             </RestyleText>

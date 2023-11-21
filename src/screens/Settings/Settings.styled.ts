@@ -152,6 +152,6 @@ export const styles = StyleSheet.create({
     top: 0,
     bottom: 0,
     backgroundColor: palette.black,
-    opacity: 0.25
+    opacity: 0.40,
   },
 })
