@@ -60,7 +60,7 @@ import {
 import DiscoverEmptyState from './components/DiscoverEmptyState'
 
 import RoundButton from '../../components/RoundButton'
-import DislikeIcon from '../../assets/icons/dislike.png'
+import DislikeIcon from '../../assets/icons/dislike_2.png'
 import MessageIconRegular from '../../assets/icons/match_icon.png'
 import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 
