@@ -22,6 +22,7 @@
 		157C66A1AE25473EBBEB5A17 /* SourceSerif4_36pt-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E6EC69BD00F04BC9A622F4F9 /* SourceSerif4_36pt-ExtraBold.ttf */; };
 		15C64A99F1BF429C97A2B1EB /* SourceSerif4_36pt-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ECDC04961738491C9F35925A /* SourceSerif4_36pt-SemiBoldItalic.ttf */; };
 		16DE1D8A54AF4831B1259569 /* SourceSerif4_18pt-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9701726411BD450C91F539A7 /* SourceSerif4_18pt-Black.ttf */; };
+		17A5705C872A49028F877547 /* TiemposHeadline-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9763BE5B915043578A6CA0BB /* TiemposHeadline-Medium.ttf */; };
 		1832459CCDEC491EA6C5C283 /* Poppins-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F3D1A8F32DC54175BA1F264C /* Poppins-ExtraLight.ttf */; };
 		18ED8C2C2FDF4804AF160546 /* NATS-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0BCB027E25D040B0970A9326 /* NATS-Regular.ttf */; };
 		1F0BA61D32D34D9ABC769183 /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B4D4D7E76CED45ECB26FF353 /* Poppins-Light.ttf */; };
@@ -53,6 +54,7 @@
 		551C6CDC96B3435EBDADDEF2 /* SourceSerif4-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8C5AC2290C2344658C07710E /* SourceSerif4-Light.ttf */; };
 		59F1139842784E9AB4B51E5E /* SourceSerif4_36pt-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C4B16CBFA46141B2B681A590 /* SourceSerif4_36pt-Black.ttf */; };
 		5A178A35C8F5492380D8A4B9 /* SourceSerif4-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 18EE251A882640E6AB62A0C1 /* SourceSerif4-SemiBold.ttf */; };
+		60120F105B9E484A8413F023 /* TiemposHeadline-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8FF880926B3949239A784962 /* TiemposHeadline-Regular.ttf */; };
 		6107DCB11FC04FA0AA72CF5F /* SourceSerif4-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1972F49460E44F4295FDDA20 /* SourceSerif4-ExtraLightItalic.ttf */; };
 		6B0CE045D10E45F08140ED06 /* SourceSerif4-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 455EC541120A4D82B5CEAE35 /* SourceSerif4-BlackItalic.ttf */; };
 		6C6CD846EADB4D139FFFD068 /* SourceSerif4_18pt-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B2A838EDE7394978A7840A56 /* SourceSerif4_18pt-ExtraBoldItalic.ttf */; };
@@ -71,6 +73,7 @@
 		8EBCE27C72E740628682F3D2 /* SourceSerif4-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4EE9BE3E902543B89140CD31 /* SourceSerif4-Bold.ttf */; };
 		907AEA601B414C80ABEF367E /* SourceSerif4_36pt-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B3EF7EAF44A54E078CC8F9E3 /* SourceSerif4_36pt-SemiBold.ttf */; };
 		92F515ABB0AB427093BA4233 /* SourceSerif4_48pt-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B226D98BD9DE400EB631D853 /* SourceSerif4_48pt-ExtraLight.ttf */; };
+		98AC2952D115416CA245D383 /* TiemposHeadline-Semibold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 765207405DC84B489FDA5B51 /* TiemposHeadline-Semibold.ttf */; };
 		9A06B7945BFA4B4CA94248CF /* SourceSerif4_48pt-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E6616489C85B452CAB2DBAD5 /* SourceSerif4_48pt-MediumItalic.ttf */; };
 		9D5B0D7373D94F748CDACFE5 /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9832BC4A60DE4A4888568F46 /* Poppins-Italic.ttf */; };
 		9E116DEA87CD4BB884A646F4 /* SourceSerif4_18pt-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 110462B06E514B48AF022ECF /* SourceSerif4_18pt-BlackItalic.ttf */; };
@@ -166,6 +169,7 @@
 		7194F74366C84F1AABDD9D5A /* SourceSerif4-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SourceSerif4-Regular.ttf"; path = "../src/assets/fonts/SourceSerif4-Regular.ttf"; sourceTree = "<group>"; };
 		743702E04AAE48E2AE6FF32F /* SourceSerif4_48pt-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SourceSerif4_48pt-Regular.ttf"; path = "../src/assets/fonts/SourceSerif4_48pt-Regular.ttf"; sourceTree = "<group>"; };
 		75C613DD5B71483A8EC5D062 /* SourceSerif4-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SourceSerif4-Medium.ttf"; path = "../src/assets/fonts/SourceSerif4-Medium.ttf"; sourceTree = "<group>"; };
+		765207405DC84B489FDA5B51 /* TiemposHeadline-Semibold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "TiemposHeadline-Semibold.ttf"; path = "../src/assets/fonts/TiemposHeadline-Semibold.ttf"; sourceTree = "<group>"; };
 		7727E447F0814BE99ABE6A10 /* Poppins-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-MediumItalic.ttf"; path = "../src/assets/fonts/Poppins-MediumItalic.ttf"; sourceTree = "<group>"; };
 		7C884901752A4883A8543243 /* HelveticaNeue-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "HelveticaNeue-Regular.ttf"; path = "../src/assets/fonts/HelveticaNeue-Regular.ttf"; sourceTree = "<group>"; };
 		8091B708EBFC41F6AD5A18F4 /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-SemiBold.ttf"; path = "../src/assets/fonts/Poppins-SemiBold.ttf"; sourceTree = "<group>"; };
@@ -180,10 +184,12 @@
 		8C5AC2290C2344658C07710E /* SourceSerif4-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SourceSerif4-Light.ttf"; path = "../src/assets/fonts/SourceSerif4-Light.ttf"; sourceTree = "<group>"; };
 		8D99EC9348094768ABE4016E /* Poppins-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-BoldItalic.ttf"; path = "../src/assets/fonts/Poppins-BoldItalic.ttf"; sourceTree = "<group>"; };
 		8ED76BB5984AD51C50E4FF20 /* Pods-Gather.staging.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gather.staging.release.xcconfig"; path = "Target Support Files/Pods-Gather/Pods-Gather.staging.release.xcconfig"; sourceTree = "<group>"; };
+		8FF880926B3949239A784962 /* TiemposHeadline-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "TiemposHeadline-Regular.ttf"; path = "../src/assets/fonts/TiemposHeadline-Regular.ttf"; sourceTree = "<group>"; };
 		9106F5B7D97C4B2280155A27 /* SourceSerif4-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SourceSerif4-BoldItalic.ttf"; path = "../src/assets/fonts/SourceSerif4-BoldItalic.ttf"; sourceTree = "<group>"; };
 		912B5E48C2B64BD1BBCBE50F /* Poppins-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Black.ttf"; path = "../src/assets/fonts/Poppins-Black.ttf"; sourceTree = "<group>"; };
 		92B3E6B61098413FB03110CD /* HelveticaNeue-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "HelveticaNeue-Italic.ttf"; path = "../src/assets/fonts/HelveticaNeue-Italic.ttf"; sourceTree = "<group>"; };
 		9701726411BD450C91F539A7 /* SourceSerif4_18pt-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SourceSerif4_18pt-Black.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-Black.ttf"; sourceTree = "<group>"; };
+		9763BE5B915043578A6CA0BB /* TiemposHeadline-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "TiemposHeadline-Medium.ttf"; path = "../src/assets/fonts/TiemposHeadline-Medium.ttf"; sourceTree = "<group>"; };
 		97B8CD3F546648068002DBEC /* noop-file.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = "noop-file.swift"; path = "Gather/noop-file.swift"; sourceTree = "<group>"; };
 		9832BC4A60DE4A4888568F46 /* Poppins-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Italic.ttf"; path = "../src/assets/fonts/Poppins-Italic.ttf"; sourceTree = "<group>"; };
 		9E15C946549445D7950E2C78 /* SourceSerif4_18pt-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SourceSerif4_18pt-SemiBold.ttf"; path = "../src/assets/fonts/SourceSerif4_18pt-SemiBold.ttf"; sourceTree = "<group>"; };
@@ -365,6 +371,9 @@
 				A736112AE1D045D88B0A472B /* SourceSerif4_48pt-SemiBold.ttf */,
 				4CDC5450355243D6B2AEEA28 /* SourceSerif4_48pt-SemiBoldItalic.ttf */,
 				CE6EC7FF7C3E4E0B9A096E11 /* OFL.txt */,
+				8FF880926B3949239A784962 /* TiemposHeadline-Regular.ttf */,
+				765207405DC84B489FDA5B51 /* TiemposHeadline-Semibold.ttf */,
+				9763BE5B915043578A6CA0BB /* TiemposHeadline-Medium.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -652,6 +661,9 @@
 				E3A5DCBB91164DB7BEE50E2D /* SourceSerif4_48pt-SemiBold.ttf in Resources */,
 				DCAD29E78BE84A8CA0DDCD16 /* SourceSerif4_48pt-SemiBoldItalic.ttf in Resources */,
 				B222FC442A004A94B6CB57A4 /* OFL.txt in Resources */,
+				60120F105B9E484A8413F023 /* TiemposHeadline-Regular.ttf in Resources */,
+				98AC2952D115416CA245D383 /* TiemposHeadline-Semibold.ttf in Resources */,
+				17A5705C872A49028F877547 /* TiemposHeadline-Medium.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
