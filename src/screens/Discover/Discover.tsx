@@ -506,9 +506,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const animateNextProfile = (value: number, duration: number) => {
     discoverContentTranslateY.value = withTiming(value, { duration })
   }
-  const advanceToNextRecommendation = async (
-    type: 'match' | 'like' | 'dislike'
-  ) => {
+  const advanceToNextRecommendation = (type: 'match' | 'like' | 'dislike') => {
     if (type == 'like' || type == 'match') {
       likeSkipMatchAnimationRef?.current?.onLikeAction({
         type,
@@ -557,16 +555,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         }
         await refetchUserRecommendations()
       },
-      onMutate: (data) => {
+      onMutate: () => {
         dispatch(setLoader(true))
-
-        if (data?.liked && data?.isMatch) {
-          advanceToNextRecommendation('match')
-          return
-        }
-        if (!data?.super_like) {
-          advanceToNextRecommendation(data?.liked ? 'like' : 'dislike')
-        }
       },
       onSettled: () => {
         dispatch(setLoader(false))
@@ -632,8 +622,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const handleDislike = async () => {
     if (!recommendedUser) {
       Sentry.captureException(new Error('No recommended user to dislike'))
-      await advanceToNextRecommendation('dislike')
+      advanceToNextRecommendation('dislike')
     } else {
+      advanceToNextRecommendation('dislike')
       await mutateUpsertGrade({
         recipient_user_id: recommendedUser.id,
         liked: false,
@@ -1150,6 +1141,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                       }
                     }}
                     mutateUpdateUserProfile={mutateUpdateUserProfile}
+                    advanceToNextRecommendation={advanceToNextRecommendation}
                   />
                 </Reanimated.View>
               </Box>

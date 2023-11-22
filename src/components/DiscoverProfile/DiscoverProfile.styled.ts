@@ -15,19 +15,6 @@ export const DiscoverProfileUserName = styled(Text)`
   font-family: ${typography.alata};
 `
 
-export const DiscoverProfileLikeContainer = styled(View)`
-  position: absolute;
-  right: 7px;
-  bottom: 15px;
-`
-
-export const DiscoverProfileLikeCard = styled(View)`
-  position: absolute;
-  right: 10px;
-  bottom: 18px;
-  padding: 5px;
-`
-
 export const DiscoverProfileAbout = styled(Text).attrs(() => ({
   size: ABOUT_FONT_SIZE,
 }))`

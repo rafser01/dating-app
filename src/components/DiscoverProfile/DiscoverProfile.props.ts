@@ -34,5 +34,6 @@ export interface DiscoverProfileProps {
   show: () => void
   mutateUpdateUserProfile?: (v: TUserUpdateRequest) => void
   totalImage: number | undefined
+  advanceToNextRecommendation?: (type: 'match' | 'like' | 'dislike') => void
 }
 export type LikeType = 'image' | 'quote'
