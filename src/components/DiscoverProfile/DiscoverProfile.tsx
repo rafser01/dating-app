@@ -278,6 +278,7 @@ const DiscoverProfile = forwardRef(
         zIndex: commentZindex.value,
         position: 'absolute',
         justifyContent: 'center',
+        alignSelf: 'center',
         marginTop: commentMarginTop.value,
         backgroundColor: 'transparent',
         transform: [
