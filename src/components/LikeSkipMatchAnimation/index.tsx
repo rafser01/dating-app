@@ -36,7 +36,7 @@ type AnimateAction = {
 export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
   ({ rootOpacityChange, nextRecommendation, animateNextProfile }, ref) => {
     const type = useRef()
-
+    const lastTime = useRef() // useEffect ->  type.current  was not listening on each time update. So made a backup listener
     const inputs = [0, 0.5, 0.6, 1]
     const isAnimating = useSharedValue(0)
     const viewGroupStyle = useAnimatedStyle(() => ({
@@ -109,6 +109,7 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
     useImperativeHandle(ref, () => ({
       onLikeAction: (action: AnimateAction) => {
         type.current = action.type
+        lastTime.current = new Date().getTime()
         if (type.current == 'match') {
           rootOpacityChange(0, 500)
         }
@@ -116,6 +117,7 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
 
       onSkipAction: (action: AnimateAction) => {
         type.current = action.type
+        lastTime.current = new Date().getTime()
         rootOpacityChange(0, 1000)
         animateNextProfile(1, 1000)
       },
@@ -140,6 +142,7 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
         }
         const resetType = () => {
           type.current = undefined
+          lastTime.current = new Date().getTime()
         }
         isAnimating.value = withTiming(1, { duration: 1500 }, () => {
           isAnimating.value = 0
@@ -147,7 +150,7 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
           runOnJS(resetType)()
         })
       }
-    }, [type.current])
+    }, [type.current, lastTime.current])
 
     if (type.current == 'dislike') {
       return (
