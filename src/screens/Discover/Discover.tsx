@@ -1064,9 +1064,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                       recommend_user={recommendedUser}
                       onExtend={onExtend}
                       onMatch={() => {
-                        // discoverStyleOpacity.value = withTiming(1, {
-                        //   duration: 1000,
-                        // })
+                        advanceToNextRecommendation('match')
                       }}
                       onKeyboardOpen={() => {
                         elementWithCommentsWrapperRef?.current?.onKeyboardOpen()

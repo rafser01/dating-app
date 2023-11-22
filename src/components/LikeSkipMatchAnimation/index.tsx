@@ -1,9 +1,4 @@
-import React, {
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-} from 'react'
+import React, { forwardRef, useImperativeHandle } from 'react'
 
 import Animated, {
   interpolate,
@@ -35,9 +30,10 @@ type AnimateAction = {
 }
 export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
   ({ rootOpacityChange, nextRecommendation, animateNextProfile }, ref) => {
-    const type = useRef()
-    const lastTime = useRef() // useEffect ->  type.current  was not listening on each time update. So made a backup listener
     const inputs = [0, 0.5, 0.6, 1]
+    const isAnimatingDislike = useSharedValue(0)
+    const isAnimatingLike = useSharedValue(0)
+    const isAnimatingMatch = useSharedValue(0)
     const isAnimating = useSharedValue(0)
     const viewGroupStyle = useAnimatedStyle(() => ({
       position: 'absolute',
@@ -57,29 +53,63 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
         [0, 1000, 1000, 0]
       ),
     }))
-    const likeMatchImageStyle = useAnimatedStyle(() => ({
+    const likeImageStyle = useAnimatedStyle(() => ({
       height: 50,
       width: 50,
-      marginTop: -(SCREEN_HEIGHT * 0.2),
+      marginTop: SCREEN_HEIGHT * 0.4,
       transform: [
         {
           scale: interpolate(
-            isAnimating.value,
+            isAnimatingLike.value,
             [0, 0.2, 0.4, 0.6, 1],
             [1, 1.2, 1.6, 2, 0]
           ),
         },
         {
-          translateY: interpolate(isAnimating.value, inputs, [0, -30, -30, 0]),
+          translateY: interpolate(
+            isAnimatingLike.value,
+            inputs,
+            [0, -30, -30, 0]
+          ),
         },
       ],
       opacity: interpolate(
-        isAnimating.value,
+        isAnimatingLike.value,
         [0, 0.2, 0.4, 0.6, 1],
         [0, 0.8, 1, 1, 0]
       ),
       flex: 1,
       alignSelf: 'center',
+      position: 'absolute',
+    }))
+    const matchImageStyle = useAnimatedStyle(() => ({
+      height: 50,
+      width: 50,
+      transform: [
+        {
+          scale: interpolate(
+            isAnimatingMatch.value,
+            [0, 0.2, 0.4, 0.6, 1],
+            [1, 1.2, 1.6, 2, 0]
+          ),
+        },
+        {
+          translateY: interpolate(
+            isAnimatingMatch.value,
+            inputs,
+            [0, -30, -30, 0]
+          ),
+        },
+      ],
+      opacity: interpolate(
+        isAnimatingMatch.value,
+        [0, 0.2, 0.4, 0.6, 1],
+        [0, 0.8, 1, 1, 0]
+      ),
+      flex: 1,
+      alignSelf: 'center',
+      marginTop: '40%',
+      position: 'absolute',
     }))
     const skipImageStyle = useAnimatedStyle(() => ({
       height: 50,
@@ -87,87 +117,81 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
       transform: [
         {
           scale: interpolate(
-            isAnimating.value,
+            isAnimatingDislike.value,
             [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1],
             [1.2, 1.3, 1.4, 1.5, 1.6, 1.75, 2, 1.8, 1.4, 0]
           ),
         },
         {
-          translateY: interpolate(isAnimating.value, inputs, [0, -30, -30, 0]),
+          translateY: interpolate(
+            isAnimatingDislike.value,
+            inputs,
+            [0, -30, -30, 0]
+          ),
         },
       ],
       opacity: interpolate(
-        isAnimating.value,
+        isAnimatingDislike.value,
         [0, 0.2, 0.4, 0.6, 1],
         [0, 0.8, 1, 1, 0]
       ),
       flex: 1,
       alignSelf: 'center',
-      marginBottom: '30%',
+      marginTop: -(SCREEN_HEIGHT * 0.1),
     }))
-
+    const animateRootElement = () => {
+      rootOpacityChange(1, 50)
+      animateNextProfile(0, 1000)
+    }
     useImperativeHandle(ref, () => ({
       onLikeAction: (action: AnimateAction) => {
-        type.current = action.type
-        lastTime.current = new Date().getTime()
-        if (type.current == 'match') {
-          rootOpacityChange(0, 500)
+        rootOpacityChange(0, 1)
+        nextRecommendation()
+        animateNextProfile(1, 1)
+        isAnimating.value = withTiming(1, { duration: 1500 })
+        if (action.type == 'like') {
+          isAnimatingLike.value = withTiming(1, { duration: 1000 }, () => {
+            isAnimatingLike.value = 0
+            isAnimating.value = withTiming(0, { duration: 500 })
+            runOnJS(animateRootElement)()
+          })
+        } else {
+          isAnimatingMatch.value = withTiming(1, { duration: 1000 }, () => {
+            isAnimatingMatch.value = 0
+            isAnimating.value = withTiming(0, { duration: 500 })
+            runOnJS(animateRootElement)()
+          })
         }
       },
 
-      onSkipAction: (action: AnimateAction) => {
-        type.current = action.type
-        lastTime.current = new Date().getTime()
-        rootOpacityChange(0, 1000)
-        animateNextProfile(1, 1000)
+      onSkipAction: () => {
+        rootOpacityChange(0, 1)
+        nextRecommendation()
+        animateNextProfile(1, 1)
+
+        isAnimating.value = withTiming(1, { duration: 1500 })
+        isAnimatingDislike.value = withTiming(1, { duration: 1000 }, () => {
+          isAnimatingDislike.value = 0
+          isAnimating.value = withTiming(0, { duration: 500 })
+          runOnJS(animateRootElement)()
+        })
       },
     }))
-
-    useEffect(() => {
-      if (type.current) {
-        if (type.current == 'like') {
-          rootOpacityChange(0, 1)
-          nextRecommendation()
-          animateNextProfile(1, 1)
-        } else if (type.current == 'match') {
-          nextRecommendation()
-          animateNextProfile(1, 1)
-        } else {
-          nextRecommendation()
-        }
-
-        const animateRootElement = () => {
-          rootOpacityChange(1, 50)
-          animateNextProfile(0, 1000)
-        }
-        const resetType = () => {
-          type.current = undefined
-          lastTime.current = new Date().getTime()
-        }
-        isAnimating.value = withTiming(1, { duration: 1500 }, () => {
-          isAnimating.value = 0
-          runOnJS(animateRootElement)()
-          runOnJS(resetType)()
-        })
-      }
-    }, [type.current, lastTime.current])
-
-    if (type.current == 'dislike') {
-      return (
-        <Animated.View style={viewGroupStyle}>
-          <Animated.Image
-            style={skipImageStyle}
-            source={SkipIcon}
-            resizeMode="contain"
-          />
-        </Animated.View>
-      )
-    }
     return (
       <Animated.View style={viewGroupStyle}>
         <Animated.Image
-          style={likeMatchImageStyle}
-          source={type.current == 'like' ? HeartIcon : MatchIcon}
+          style={skipImageStyle}
+          source={SkipIcon}
+          resizeMode="contain"
+        />
+        <Animated.Image
+          style={likeImageStyle}
+          source={HeartIcon}
+          resizeMode="contain"
+        />
+        <Animated.Image
+          style={matchImageStyle}
+          source={MatchIcon}
           resizeMode="contain"
         />
       </Animated.View>
