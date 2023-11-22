@@ -196,7 +196,7 @@ export const EditProfileSelectionType: React.FC<Props> = ({
         onBackPress && onBackPress()
       }}
       title={title}>
-      <Box style={styles.container}>
+      <Box marginTop={DynamicView == View ? 'thirty' : 'none'}>
         {data.map((item, index) => (
           <Box key={index}>
             <TouchableOpacity
@@ -281,7 +281,6 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     backgroundColor: palette.grey6,
     marginVertical: 14,
-    marginRight: -3,
   },
   radioUnselect: {
     width: 20,
@@ -289,18 +288,15 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: palette.grey6,
     marginVertical: 14,
-    marginRight: -3,
   },
   radioSelected: {
     width: 20,
     height: 20,
     borderRadius: 10,
     marginVertical: 14,
-    marginRight: -3,
     borderColor: palette.primary,
     borderWidth: 7,
   },
   eyeOffIcon: { width: 30, height: 30 },
   hiddenOnProfile: { marginTop: 50 },
-  container: { marginTop: 30 },
 })
