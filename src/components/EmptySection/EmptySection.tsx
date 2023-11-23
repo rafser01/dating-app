@@ -7,17 +7,22 @@ import {
 } from './EmptySection.styled'
 import Text from '../Text/Text'
 import { palette } from '../../theme'
-import { StyleSheet } from 'react-native'
+import { ActivityIndicator, StyleSheet } from 'react-native'
 
 const EmptySection = ({
   message,
   Svg,
   Image,
   description,
+  loading = false,
 }: EmptySectionProps) => {
   return (
     <EmptySectionContainer>
       <EmptySectionImageContainer>
+        {loading && (
+          <ActivityIndicator color={palette.primary} size={'large'} />
+        )}
+
         {Image ? Image : <Svg width={100} height={100} />}
       </EmptySectionImageContainer>
       <EmptySectionMessageContainer>

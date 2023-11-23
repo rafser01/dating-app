@@ -1050,35 +1050,43 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
             {!loadingUserRecommendations && recommendedUser && (
               <Box>
-                <ElementWithCommentsWrapper
-                  recommended_user={recommendedUser}
-                  ref={elementWithCommentsWrapperRef}>
-                  {recommendedUser?.liked_quote_id ||
-                  recommendedUser?.liked_image_id ? (
-                    <CommentedElement
-                      mutateUpsertGrade={mutateUpsertGrade}
-                      onMinimize={onCloseCommentedElement}
-                      ref={commentedElementRef}
-                      comment={recommendedUser.comment || null}
-                      isShortView={true}
-                      recommend_user={recommendedUser}
-                      onExtend={onExtend}
-                      onMatch={() => {
-                        advanceToNextRecommendation('match')
-                      }}
-                      onKeyboardOpen={() => {
-                        elementWithCommentsWrapperRef?.current?.onKeyboardOpen()
-                      }}
-                      onKeyboardClose={() => {
-                        elementWithCommentsWrapperRef?.current?.onKeyboardClose()
-                      }}
-                    />
-                  ) : null}
-                </ElementWithCommentsWrapper>
+                {recommendedUser?.interested ? (
+                  <ElementWithCommentsWrapper
+                    recommended_user={recommendedUser}
+                    ref={elementWithCommentsWrapperRef}>
+                    {recommendedUser?.liked_quote_id ||
+                    recommendedUser?.liked_image_id ? (
+                      <CommentedElement
+                        mutateUpsertGrade={mutateUpsertGrade}
+                        onMinimize={onCloseCommentedElement}
+                        ref={commentedElementRef}
+                        comment={recommendedUser.comment || null}
+                        isShortView={true}
+                        recommend_user={recommendedUser}
+                        onExtend={onExtend}
+                        onMatch={() => {
+                          advanceToNextRecommendation('match')
+                        }}
+                        onKeyboardOpen={() => {
+                          elementWithCommentsWrapperRef?.current?.onKeyboardOpen()
+                        }}
+                        onKeyboardClose={() => {
+                          elementWithCommentsWrapperRef?.current?.onKeyboardClose()
+                        }}
+                      />
+                    ) : null}
+                  </ElementWithCommentsWrapper>
+                ) : null}
 
                 <Reanimated.View style={discoverStyleContainerStyle}>
                   <DiscoverProfile
-                    hasCommentedElement={true}
+                    hasCommentedElement={
+                      recommendedUser?.interested &&
+                      (recommendedUser?.liked_image_id ||
+                        recommendedUser?.liked_quote_id)
+                        ? true
+                        : false
+                    }
                     setScrollEnabled={setScrollEnabled}
                     mutateUpsertGrade={mutateUpsertGrade}
                     from={'discover'}

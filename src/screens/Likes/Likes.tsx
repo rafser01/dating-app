@@ -27,8 +27,6 @@ import { Subscription } from '../Settings/SubscriptionModal'
 import { useDispatch, useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../store'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
-import { ActivityIndicator } from '../../components/AccountModal/AccountModal.styled'
-import { Color } from '../../theme/color'
 import { translate } from '../../i18n'
 import { getUserInterestedThunk } from '../../store/likes'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
@@ -46,7 +44,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     (state: RootState) => state.likes
   )
   const [subscription, setSubscription] = useState(user?.subscription)
-  const { loading } = useSelector((state: RootState) => state.matches)
 
   useEffect(() => {
     if (user?.subscription) {
@@ -88,7 +85,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   }, !!user)
   const renderHeader = () => (
     <>
-      {loading && <ActivityIndicator color={Color.PURPLE} size={'large'} />}
       <LikeCardContainer
         onPress={() => {
           if (subscription) {
@@ -141,6 +137,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           }
           showsVerticalScrollIndicator={false}>
           <EmptySection
+            loading={isLoadingUserInterested}
             message={translate('likes.youAreNewHereKeepLiking')}
             Image={
               <RNImage

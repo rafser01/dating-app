@@ -407,6 +407,7 @@ const DiscoverProfile = forwardRef(
       if (show) {
         show()
       }
+      const type = user?.interested ? 'match' : 'like'
       onAnimateStop && onAnimateStop()
       setScrollEnabled && setScrollEnabled(true)
       if (isSending) {
@@ -415,9 +416,7 @@ const DiscoverProfile = forwardRef(
         titleDisplay.value = withTiming(0, { duration })
         commonStyleScale.value = withTiming(1, { duration: DURATION_D }, () => {
           advanceToNextRecommendation &&
-            runOnJS(advanceToNextRecommendation)(
-              user?.interested ? 'match' : 'like'
-            )
+            runOnJS(advanceToNextRecommendation)(type)
           callback && runOnJS(callback)()
           commonStyleScale.value = withDelay(
             DURATION_D,
@@ -1304,7 +1303,10 @@ const DiscoverProfile = forwardRef(
         <AnimatedBlurView
           ref={commentAnimateViewRef}
           blurAmount={20}
-          style={commentStyle}
+          style={[
+            commentStyle,
+            dynamicCSS('width', user?.interested ? '100%' : '90%'),
+          ]}
           blurType="light"
           intensity={0}
           // blurReductionFactor={0}
