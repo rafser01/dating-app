@@ -1,4 +1,9 @@
-import React, { forwardRef, useImperativeHandle, useRef } from 'react'
+import React, {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+} from 'react'
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -18,6 +23,7 @@ export const ElementWithCommentsWrapper: React.FC<Props> = forwardRef(
     const { calculate } = useAnimationUtilities({ width: 0, height: 0 })
     const containerTranslateY = useSharedValue(0)
     const containerOpacity = useSharedValue(1)
+    const marginBottomOfContainer = useSharedValue(0)
     const containerStyle = useAnimatedStyle(() => ({
       transform: [
         {
@@ -26,12 +32,16 @@ export const ElementWithCommentsWrapper: React.FC<Props> = forwardRef(
       ],
       opacity: containerOpacity.value,
       zIndex: 10000,
-      marginBottom: recommended_user?.interested
-        ? type == 'image'
-          ? 30
-          : 50
-        : 0,
+      marginBottom: marginBottomOfContainer.value,
     }))
+    useEffect(() => {
+      if (type == 'image') {
+        marginBottomOfContainer.value = withTiming(30, { duration: 300 })
+      } else if (type == 'quote') {
+        marginBottomOfContainer.value = withTiming(50, { duration: 300 })
+      }
+    }, [type])
+
     useImperativeHandle(ref, () => ({
       animateToCenter: (component: SelectedComponent) => {
         const value =

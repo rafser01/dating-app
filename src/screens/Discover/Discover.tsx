@@ -1078,6 +1078,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
                 <Reanimated.View style={discoverStyleContainerStyle}>
                   <DiscoverProfile
+                    hasCommentedElement={true}
                     setScrollEnabled={setScrollEnabled}
                     mutateUpsertGrade={mutateUpsertGrade}
                     from={'discover'}

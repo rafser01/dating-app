@@ -113,6 +113,7 @@ const DiscoverProfile = forwardRef(
       show,
       mutateUpdateUserProfile,
       advanceToNextRecommendation,
+      hasCommentedElement,
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -328,7 +329,7 @@ const DiscoverProfile = forwardRef(
             contentScrollY - nameViewHeight - SCROLL_VIEW_TOP
           ) -
           (user?.interested && (user?.liked_image_id || user?.liked_quote_id)
-            ? +150 + SCREEN_WIDTH * 0.09
+            ? +(hasCommentedElement ? 150 + SCREEN_WIDTH * 0.09 : 0)
             : 0)
         titleZindex.value = withTiming(Z_INDEX_OF_TITLE, {
           duration: DURATION_C,
@@ -341,7 +342,9 @@ const DiscoverProfile = forwardRef(
       if (isOpen) {
         const marginTopForComment =
           marginTopOfComment(component, contentScrollY - SCROLL_VIEW_TOP) -
-          (user?.interested && (user?.liked_image_id || user?.liked_quote_id)
+          (user?.interested &&
+          (user?.liked_image_id || user?.liked_quote_id) &&
+          hasCommentedElement
             ? 160 + (SCREEN_WIDTH * 0.09) / 2
             : 0)
         commentMarginTop.value = withTiming(marginTopForComment, {
