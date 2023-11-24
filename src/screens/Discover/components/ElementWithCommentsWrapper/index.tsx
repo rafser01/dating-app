@@ -5,6 +5,7 @@ import React, {
   useRef,
 } from 'react'
 import Animated, {
+  interpolate,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
@@ -28,6 +29,13 @@ export const ElementWithCommentsWrapper: React.FC<Props> = forwardRef(
       transform: [
         {
           translateY: containerTranslateY.value,
+        },
+        {
+          scaleY: interpolate(
+            containerOpacity.value,
+            [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+            [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
+          ),
         },
       ],
       opacity: containerOpacity.value,
@@ -64,6 +72,7 @@ export const ElementWithCommentsWrapper: React.FC<Props> = forwardRef(
         containerOpacity.value = withTiming(0, { duration: 500 })
       },
       show: () => {
+        containerOpacity.value = withTiming(1, { duration: 500 })
         containerTranslateY.value = withTiming(0, { duration: 500 }, () => {
           containerOpacity.value = withTiming(1, { duration: 500 })
         })

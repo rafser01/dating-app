@@ -404,10 +404,17 @@ const DiscoverProfile = forwardRef(
       if (!elementPosition || !elementZIndex) {
         return
       }
-      if (show) {
-        show()
-      }
       const type = user?.interested ? 'match' : 'like'
+      if (show) {
+        if (type == 'match') {
+          setTimeout(() => {
+            show()
+          }, 1000)
+        } else {
+          show()
+        }
+      }
+
       onAnimateStop && onAnimateStop()
       setScrollEnabled && setScrollEnabled(true)
       if (isSending) {
@@ -666,7 +673,6 @@ const DiscoverProfile = forwardRef(
       opacity: titleViewGroupOpacity.value,
     }))
 
-    const showHideHeartIcon = hideHeartIcon
     const renderNonScrolledTitle = () => {
       if (isMatchDecision) {
         return (
@@ -785,7 +791,7 @@ const DiscoverProfile = forwardRef(
                 }
                 imageUrl={imageUrls[0]}
               />
-              {!showHideHeartIcon && (
+              {!hideHeartIcon && (
                 <Animated.View>
                   {/** Tutorial Modal */}
 

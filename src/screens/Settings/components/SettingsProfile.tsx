@@ -12,7 +12,14 @@ const SettingsProfile = () => {
       contentContainerStyle={styles.scrollContent}
       style={styles.container}
       showsVerticalScrollIndicator={false}>
-      {user && <DiscoverProfile hideHeartIcon user={user} hideUserTitle />}
+      {user && (
+        <DiscoverProfile
+          hideHeartIcon={true}
+          hideLikeButton={true}
+          user={user}
+          hideUserTitle
+        />
+      )}
     </ScrollView>
   )
 }
