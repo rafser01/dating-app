@@ -161,30 +161,6 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
               }}
               sliderLength={SCREEN_WIDTH * 0.73}
             />
-            <View
-              style={{
-                backgroundColor: theme.colors.white,
-                ...styles.switchContainerStyle,
-              }}>
-              <View style={styles.textGroup}>
-                <Text size={13} style={styles.textAlign}>
-                  {translate('preferenceModal.twoYearsEitherSide')}
-                </Text>
-              </View>
-              <View style={styles.toggleGroup}>
-                <Switch
-                  thumbColor={selectAge ? 'white' : '#B4B4B4'}
-                  trackColor={{ true: theme.colors.primary, false: '#D3D3D3' }}
-                  onValueChange={async (value: boolean) => {
-                    mutateUpdateUserPreference({
-                      see_people_two_years_side: value,
-                    })
-                    setSelectAge(value)
-                  }}
-                  value={selectAge}
-                />
-              </View>
-            </View>
           </SliderSectionGroup>
         </ModalPreferenceContainerSubtitle>
 

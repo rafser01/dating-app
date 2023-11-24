@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
-import styled from 'styled-components/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import { Animated, Linking, Platform } from 'react-native'
+import { Animated, Linking, Platform, StyleSheet } from 'react-native'
 import * as Notifications from 'expo-notifications'
 import { useDispatch } from 'react-redux'
 import crashlytics from '@react-native-firebase/crashlytics'
@@ -14,10 +13,9 @@ import { phone } from 'phone'
 import { HomeNavigator } from './Home.navigator'
 import { UserNavigator } from './User.navigator'
 
-import HomeIcon from '../assets/icons/HomeIcon.png'
-import HeartIcon from '../assets/icons/HeartIcon.png'
-import MessagesIcon from '../assets/icons/MessagesIcon.png'
-import UserIcon from '../assets/icons/UserIcon.png'
+import likeIcon from '../assets/icons/BottomTab/likeIcon.png'
+import matchIcon from '../assets/icons/BottomTab/matchIcon.png'
+import gatherHome from '../assets/icons/BottomTab/gather.png'
 import { MatchesNavigator } from './Matches.navigator'
 import { LikesNavigator } from './Likes.navigator'
 import { useRouteContext } from '../contexts/route'
@@ -50,8 +48,7 @@ import {
   upsertUserPushToken,
 } from '../fetchers/users'
 import { isIOS } from '../utils/helper'
-import { Color } from '../theme/color'
-import { theme } from '../theme'
+import { palette, theme, typography } from '../theme'
 import { sendbird } from '../../AppWrapper'
 import useNotificationBadge from '../hooks/use-notification-badge'
 import { useSelector } from 'react-redux'
@@ -73,37 +70,11 @@ import { captureException } from '../utils/sentry'
 import { normalizePhone } from '../utils/normalize-phone'
 import { ampli } from '../ampli'
 import { getFeatureFlags } from '../fetchers/helper-api'
-
-const Image = styled.Image<{ focused: boolean; size?: number }>`
-  width: 24px;
-  height: ${({ size }) => (size ? size : 25)}px;
-  ${({ focused }) => focused && 'tint-color: white;'}
-`
-
-const ItemCountText = styled.Text`
-  text-align: center;
-  font-size: 8px;
-  color: white;
-  font-weight: bold;
-`
-const ItemCountContainer = styled.View`
-  width: 18px;
-  height: 18px;
-  border-radius: 10px;
-  align-self: center;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  margin-left: -5px;
-  bottom: ${SCREEN_HEIGHT * 0.01}px;
-  background-color: ${Color.PURPLE};
-`
-
-const Item = styled.View`
-  flex-direction: row;
-  padding-bottom: 10px;
-`
+import { getAvatarImage, getAvatarUrl } from '../utils/media'
+import { Image as RNImage } from 'react-native'
+import { Box } from '../components/Box'
+import { RestyleText } from '../components/ReStyleText'
+import { dynamicCSS } from '../utils/styleUtils'
 
 export type PrimaryParamList = {
   HOME_NAVIGATOR: undefined
@@ -374,6 +345,10 @@ export const PrimaryNavigator = () => {
     await crashlytics().setUserId(user?.id || '')
     await crashlytics().setAttribute('mobile', user?.mobile_number || '')
   }
+
+  //fetch avatar image
+  const avatarImage = getAvatarImage(user)
+  // const imgSrc = getAvatarUrl(avatarImage,25)
   return (
     <Tab.Navigator
       initialRouteName={primaryNavigationDefaultRootName || 'HOME_NAVIGATOR'}
@@ -409,9 +384,18 @@ export const PrimaryNavigator = () => {
         children={() => <HomeNavigator setShowTab={setShowTab} />}
         options={{
           tabBarIcon: ({ focused }) => (
-            <Item>
-              <Image source={HomeIcon} focused={focused} />
-            </Item>
+            <Box flexDirection="row" paddingBottom={'ten'}>
+              <RNImage
+                source={gatherHome}
+                style={[
+                  styles.iconStyle,
+                  dynamicCSS(
+                    'tintColor',
+                    focused ? palette.white : palette.grey3
+                  ),
+                ]}
+              />
+            </Box>
           ),
         }}
       />
@@ -421,14 +405,25 @@ export const PrimaryNavigator = () => {
         options={{
           unmountOnBlur: true,
           tabBarIcon: ({ focused }) => (
-            <Item>
-              <Image source={HeartIcon} focused={focused} size={22} />
+            <Box flexDirection="row" paddingBottom={'ten'}>
+              <RNImage
+                source={likeIcon}
+                style={[
+                  styles.iconStyle,
+                  dynamicCSS(
+                    'tintColor',
+                    focused ? palette.white : palette.grey3
+                  ),
+                ]}
+              />
               {!!countersData?.number_likes && countersData?.number_likes > 0 && (
-                <ItemCountContainer>
-                  <ItemCountText>{countersData?.number_likes}</ItemCountText>
-                </ItemCountContainer>
+                <Box flexDirection="row" style={styles.countContainer}>
+                  <RestyleText color="white" style={styles.countText}>
+                    {countersData?.number_likes}
+                  </RestyleText>
+                </Box>
               )}
-            </Item>
+            </Box>
           ),
         }}
       />
@@ -438,17 +433,26 @@ export const PrimaryNavigator = () => {
         options={{
           unmountOnBlur: true,
           tabBarIcon: ({ focused }) => (
-            <Item>
-              <Image source={MessagesIcon} focused={focused} size={22} />
+            <Box flexDirection="row" paddingBottom={'ten'}>
+              <RNImage
+                source={matchIcon}
+                style={[
+                  styles.iconStyle,
+                  dynamicCSS(
+                    'tintColor',
+                    focused ? palette.white : palette.grey3
+                  ),
+                ]}
+              />
               {!!countersData?.number_matches &&
                 countersData?.number_matches > 0 && (
-                  <ItemCountContainer>
-                    <ItemCountText>
+                  <Box flexDirection="row" style={styles.countContainer}>
+                    <RestyleText color="white" style={styles.countText}>
                       {countersData?.number_matches}
-                    </ItemCountText>
-                  </ItemCountContainer>
+                    </RestyleText>
+                  </Box>
                 )}
-            </Item>
+            </Box>
           ),
         }}
       />
@@ -457,9 +461,19 @@ export const PrimaryNavigator = () => {
         component={UserNavigator}
         options={{
           tabBarIcon: ({ focused }) => (
-            <Item>
-              <Image source={UserIcon} focused={focused} />
-            </Item>
+            <Box flexDirection="row" paddingBottom={'ten'}>
+              <Box
+                height={30}
+                width={30}
+                borderColor={focused ? 'white' : undefined}
+                borderWidth={focused ? 2 : 0}
+                borderRadius={15}>
+                <RNImage
+                  source={{ uri: getAvatarUrl(avatarImage, 25) }}
+                  style={styles.profileStyle}
+                />
+              </Box>
+            </Box>
           ),
           tabBarTestID: testAutomationIds.tabBarAccountTestID,
         }}
@@ -467,3 +481,34 @@ export const PrimaryNavigator = () => {
     </Tab.Navigator>
   )
 }
+
+const styles = StyleSheet.create({
+  profileStyle: {
+    position: 'relative',
+    height: '98%',
+    width: '98%',
+    borderRadius: 25,
+    borderColor: palette.black,
+    borderWidth: 1.5,
+  },
+  countContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    position: 'relative',
+    height: 18,
+    width: 18,
+    marginLeft: -5,
+    borderRadius: 10,
+    bottom: SCREEN_HEIGHT * 0.01,
+    backgroundColor: palette.activeLink,
+  },
+  countText: {
+    fontFamily: typography['poppins-bold'],
+    fontSize: 9,
+  },
+  iconStyle: {
+    height: 24,
+    width: 25,
+  },
+})

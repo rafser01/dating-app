@@ -286,10 +286,10 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             <View style={dynamicSpace(0.33).flex} />
             <View style={styles.modalFirstName}>
               <RestyleText
-                fontSize={Platform.OS === 'ios' ? 22 : 20}
+                fontSize={Platform.OS === 'ios' ? 21 : 20}
                 textAlign="center"
                 fontWeight={Platform.OS === 'ios' ? 'bold' : '100'}
-                fontFamily="Alata-Regular"
+                fontFamily={typography['poppins-semibold']}
                 color="black">
                 {user?.first_name}
               </RestyleText>
