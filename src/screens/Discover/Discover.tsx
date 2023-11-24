@@ -979,19 +979,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             />
           </UpgradeModalContainer>
         )}
-      {isNotificationVisible() == 'notify' && (
-        <UpgradeModalContainer>
-          <UpgradePrompt
-            promptText={translate('discover.youAreOutOfLikes')}
-            buttonText={translate('discover.notifyMe')}
-            onPressUpgrade={() =>
-              navigation.navigate('USER_NAVIGATOR', {
-                to: `account_modal_${new Date().getTime()}`,
-              })
-            }
-          />
-        </UpgradeModalContainer>
-      )}
       {!isOutOfLikes && !isAnimating && (
         <Reanimated.View style={headerStyle}>
           <DiscoverHeader

@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   container: { paddingHorizontal: 20, flex: 1 },
   name: {
     fontSize: 30,
-    fontFamily: typography.timesBold,
+    fontFamily: typography['poppins-semibold'],
     fontWeight: '600',
   },
   comment: {
