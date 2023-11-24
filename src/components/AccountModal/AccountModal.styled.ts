@@ -3,7 +3,7 @@ import { Modal, StyleSheet, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
 
 import Text from '../../components/Text'
-import { theme } from '../../theme'
+import { palette, theme, typography } from '../../theme'
 
 export const AccountModalContent = styled(Modal)`
   justify-content: flex-start;
@@ -112,6 +112,7 @@ export const styles = StyleSheet.create({
   accordianContainer: {
     paddingHorizontal: 0,
     backgroundColor: theme.colors.white,
+    fontFamily: typography['poppins-semibold']
   },
   marginRight: {
     marginRight: 20,
@@ -120,6 +121,11 @@ export const styles = StyleSheet.create({
     marginTop: 10,
   },
   marginLeft: { marginLeft: -5 },
+  modalHeader: {
+    position: 'relative',
+    borderBottomWidth: 1,
+    borderBottomColor: palette.divider,
+  },
 })
 
 export const LegalItem = styled.TouchableOpacity`

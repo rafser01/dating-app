@@ -15,11 +15,8 @@ import { AccountModalProps } from './AccountModal.props'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 import { setConversations as setConversationsAtStore } from '../../store/matches'
 import {
-  AccountModalContainer,
   AccountModalContent,
-  AccountModalHeader,
   AccountModalBody,
-  AccountModalTitle,
   AccountModalCloseIcon,
   AccountModalSubHeader,
   AccountModalText,
@@ -62,6 +59,9 @@ import { captureException } from '../../utils/sentry'
 import { sendbird } from '../../../AppWrapper'
 import { updateLikes } from '../../store/likes'
 import { EmailInput } from '../EmailInput/EmailInput'
+import { RestyleText } from '../ReStyleText'
+import { typography } from '../../theme'
+import { Box } from '../Box'
 
 const AccountModal = ({
   visible,
@@ -221,29 +221,54 @@ const AccountModal = ({
         {showLoader ? (
           <ActivityIndicator size="large" color={theme.colors.primary} />
         ) : null}
-        <ScrollView testID={testAutomationIds.testAccountModalScrollBarID}>
-          <AccountModalContainer style={{ marginTop: SCREEN_HEIGHT * 0.05 }}>
-            <AccountModalHeader>
-              <AccountModalTitle>
-                {translate('accountModal.account')}
-              </AccountModalTitle>
+        <ScrollView
+          testID={testAutomationIds.testAccountModalScrollBarID}
+          showsVerticalScrollIndicator={false}>
+          <Box position="relative" style={{ marginTop: SCREEN_HEIGHT * 0.05 }}>
+            {/* =-=-= Modal Header :: text = Settings =-=-= */}
+            <Box
+              flexDirection="row"
+              alignItems="center"
+              justifyContent="center"
+              style={styles.modalHeader}>
+              <RestyleText
+                fontFamily={typography['poppins-semibold']}
+                fontSize={24}
+                paddingVertical={'large'}>
+                {translate('accountModal.settings')}
+              </RestyleText>
               <AccountModalCloseIcon onPress={onRequestClose} />
-            </AccountModalHeader>
-            <AccountModalBody>
-              <AccountModalSubHeader>{`Phone ${'& Email'}`}</AccountModalSubHeader>
+            </Box>
+            {/* ::: modal container ::: */}
+            <Box paddingHorizontal={'twenty'} justifyContent="center">
+              {/* =-=-= Phone & Email =-=-= */}
+              <RestyleText
+                fontFamily={typography['poppins-semibold']}
+                color="paragraph"
+                paddingVertical={'ten'}
+                fontSize={15}>{`Phone ${'& Email'}`}</RestyleText>
               <Divider />
-              <AccountModalText>
+              <RestyleText
+                fontFamily={typography['poppins-semibold']}
+                paddingVertical={'large'}
+                fontSize={15}
+                color="font">
                 {user &&
                   normalizePhone(
                     user.mobile_number.slice(user.mobile_number.length - 10)
                   )}
-              </AccountModalText>
+              </RestyleText>
               <Divider />
               <EmailInput defaultEmail={user?.email as string | ''} />
-
-              <AccountModalSubHeader tall={true}>
+              {/* =-=-= Notification =-=-= */}
+              <RestyleText
+                fontFamily={typography['poppins-semibold']}
+                color="paragraph"
+                paddingTop={'thirty'}
+                paddingVertical={'ten'}
+                fontSize={15}>
                 {translate('accountModal.notifications')}
-              </AccountModalSubHeader>
+              </RestyleText>
               <Divider />
               <List.Section style={styles.marginLeft}>
                 <List.Accordion
@@ -426,7 +451,7 @@ const AccountModal = ({
                   </List.Accordion>
                 )}
               </List.Section>
-
+              {/* =-=-= Membership =-=-= */}
               {isSubscribed ? (
                 <TouchableOpacity
                   onPress={() => {
@@ -438,9 +463,14 @@ const AccountModal = ({
                       )
                     }
                   }}>
-                  <AccountModalSubHeader>
+                  <RestyleText
+                    fontFamily={typography['poppins-semibold']}
+                    color="paragraph"
+                    paddingTop={'thirty'}
+                    paddingVertical={'ten'}
+                    fontSize={15}>
                     {translate('accountModal.membership')}
-                  </AccountModalSubHeader>
+                  </RestyleText>
                   <Divider />
                   <View style={styles.membershipBlockContainer}>
                     <View>
@@ -464,9 +494,15 @@ const AccountModal = ({
               ) : (
                 <RestorePurchase />
               )}
-              <AccountModalSubHeader tall={true}>
+              {/* =-=-= Legal =-=-= */}
+              <RestyleText
+                fontFamily={typography['poppins-semibold']}
+                color="paragraph"
+                paddingTop={'thirty'}
+                paddingVertical={'ten'}
+                fontSize={15}>
                 {translate('accountModal.legal')}
-              </AccountModalSubHeader>
+              </RestyleText>
               <Divider />
               <LegalItem
                 onPress={() => {
@@ -490,9 +526,9 @@ const AccountModal = ({
                   style={styles.arrowIcon}
                 />
               </LegalItem>
-            </AccountModalBody>
+            </Box>
 
-            <AccountModalLogOut style={{ marginTop: SCREEN_HEIGHT * 0.1 }}>
+            <AccountModalLogOut style={{ marginVertical: SCREEN_HEIGHT * 0.1 }}>
               <Divider />
               <AccountModalAction center={true} onPress={logoutHandler}>
                 <AccountModalText>
@@ -512,7 +548,7 @@ const AccountModal = ({
                 <Divider />
               </AccountModalRemoveContainer>
             </AccountModalLogOut>
-          </AccountModalContainer>
+          </Box>
         </ScrollView>
         <DeleteAccountModal
           visible={showDeleteModal}

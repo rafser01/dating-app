@@ -25,6 +25,8 @@ import { AppDispatch } from '../../store'
 import { getUserThunk, setUser } from '../../store/user'
 import { translate } from '../../i18n'
 import { captureException } from '../../utils/sentry'
+import { RestyleText } from '../ReStyleText'
+import { typography } from '../../theme'
 
 let timeOutId: undefined | ReturnType<typeof setInterval>
 
@@ -67,9 +69,14 @@ const RestorePurchaseComponent: React.FC = () => {
 
   return (
     <>
-      <AccountModalSubHeader>
+      <RestyleText
+        fontFamily={typography['poppins-semibold']}
+        color="paragraph"
+        paddingTop={'thirty'}
+        paddingVertical={'ten'}
+        fontSize={15}>
         {translate('common.membership')}
-      </AccountModalSubHeader>
+      </RestyleText>
       <Divider />
       {isLoading ? (
         <ActivityIndicator color={Color.PURPLE} size={'small'} />

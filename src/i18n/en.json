@@ -330,7 +330,6 @@
     "title3": "All done! Let’s see \nwhat God has in \nstore."
   },
   "accountModal": {
-    "account": "Account",
     "notifications": "Notifications",
     "pushNotification": "Push Notifications",
     "newLikes": "New likes",
@@ -348,7 +347,8 @@
     "restorePurchase": "Restore Purchase",
     "weCouldntFind": "There are no purchases to restore.",
     "errorRestoringPurchase": "Error",
-    "restorePurchases": "Restore Purchases"
+    "restorePurchases": "Restore Purchases",
+    "settings": "Settings"
   },
   "deleteAccountModal": {
     "areYouSure": "Are you sure?",
