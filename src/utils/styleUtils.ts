@@ -11,7 +11,7 @@ export const dynamicSpace = (value: number) => {
     fontSize: { fontSize: value },
     paddingRight: { paddingRight: value },
     fontStyle: { fontStyle: value },
-    tintColor: { tintColor: value}
+    tintColor: { tintColor: value },
   })
 }
 

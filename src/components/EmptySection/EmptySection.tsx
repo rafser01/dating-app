@@ -7,7 +7,7 @@ import {
 } from './EmptySection.styled'
 import Text from '../Text/Text'
 import { palette, typography } from '../../theme'
-import {ActivityIndicator, StyleSheet } from 'react-native'
+import { ActivityIndicator, StyleSheet } from 'react-native'
 import { RestyleText } from '../ReStyleText'
 
 const EmptySection = ({
