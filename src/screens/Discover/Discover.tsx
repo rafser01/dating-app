@@ -360,6 +360,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         setCurrentRecommendationIndex(0)
       }
     },
+    initialData: [],
     onError: (err) => {
       captureException(err as Error, SENTRY_LOG.RECOMMENDATION_API_ERROR, '')
     },
@@ -906,7 +907,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
   return (
-    <Box backgroundColor="gradientBg">
+    <Box backgroundColor="gradientBg" height={SCREEN_HEIGHT}>
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
