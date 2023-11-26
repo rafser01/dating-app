@@ -55,5 +55,5 @@ const HeartButton = ({ onPressed, hide, ...props }: HeartButtonProps) => {
 export default HeartButton
 
 const styles = StyleSheet.create({
-  image: { width: 30, height: 30 },
+  image: { width: 25, height: 25 },
 })
