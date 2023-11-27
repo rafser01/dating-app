@@ -59,7 +59,7 @@ import { sendbird } from '../../../AppWrapper'
 import { updateLikes } from '../../store/likes'
 import { EmailInput } from '../EmailInput/EmailInput'
 import { RestyleText } from '../ReStyleText'
-import { typography } from '../../theme'
+import { palette, typography } from '../../theme'
 import { Box } from '../Box'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { DynamicDivider } from '../Divider'
@@ -234,19 +234,19 @@ const AccountModal = ({
               justifyContent="center"
               style={styles.modalHeader}>
               <RestyleText
-                fontFamily={typography['poppins-semibold']}
-                fontSize={24}
+                fontFamily={typography['poppins-medium']}
+                fontSize={23}
                 paddingVertical={'large'}>
                 {translate('accountModal.settings')}
               </RestyleText>
               <AccountModalCloseIcon onPress={onRequestClose} />
             </Box>
             {/* ::: modal container ::: */}
-            <Box paddingHorizontal={'twenty'} justifyContent="center">
+            <Box paddingTop={'xl'} paddingHorizontal={'twenty'} justifyContent="center">
               {/* =-=-= Profile =-=-= */}
               <RestyleText
-                fontFamily={typography['poppins-semibold']}
-                color="paragraph"
+                fontFamily={typography['poppins-medium']}
+                color="grey8"
                 paddingVertical={'ten'}
                 fontSize={15}>
                 {translate('accountModal.Profile')}
@@ -258,22 +258,22 @@ const AccountModal = ({
                 marginBottom={'ten'}>
                 <Box flex={0.85}>
                   <RestyleText
-                    fontFamily={typography['poppins-semibold']}
+                    fontFamily={typography['poppins-medium']}
                     color="black"
                     paddingTop={'ten'}
                     fontSize={15}>
                     {translate('accountModal.Pause')}
                   </RestyleText>
                   <RestyleText
-                    fontFamily={typography['poppins-semibold']}
-                    color="paragraph"
+                    fontFamily={typography['poppins-medium']}
+                    color="grey8"
                     fontSize={13}>
                     {translate('accountModal.PausingPrevent')}
                   </RestyleText>
                 </Box>
                 <Box flex={0.15}>
                   <Switch
-                    thumbColor={isPause ? theme.colors.primary : '#B4B4B4'}
+                    thumbColor={isPause ? theme.colors.primary : palette.white}
                     trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
                     style={dynamicCSS('marginTop', 10)}
                     onValueChange={(value) => {
@@ -286,8 +286,8 @@ const AccountModal = ({
               <DynamicDivider />
               {/* =-=-= Phone & Email =-=-= */}
               <RestyleText
-                fontFamily={typography['poppins-semibold']}
-                color="paragraph"
+                fontFamily={typography['poppins-medium']}
+                color="grey8"
                 marginTop={'thirty'}
                 paddingVertical={'ten'}
                 fontSize={15}>
@@ -309,8 +309,8 @@ const AccountModal = ({
               <EmailInput defaultEmail={user?.email as string | ''} />
               {/* =-=-= Notification =-=-= */}
               <RestyleText
-                fontFamily={typography['poppins-semibold']}
-                color="paragraph"
+                fontFamily={typography['poppins-medium']}
+                color="grey8"
                 paddingTop={'thirty'}
                 paddingVertical={'ten'}
                 fontSize={15}>
@@ -526,8 +526,8 @@ const AccountModal = ({
                     }
                   }}>
                   <RestyleText
-                    fontFamily={typography['poppins-semibold']}
-                    color="paragraph"
+                    fontFamily={typography['poppins-medium']}
+                    color="grey8"
                     paddingTop={'thirty'}
                     paddingVertical={'ten'}
                     fontSize={15}>
@@ -558,8 +558,8 @@ const AccountModal = ({
               )}
               {/* =-=-= Legal =-=-= */}
               <RestyleText
-                fontFamily={typography['poppins-semibold']}
-                color="paragraph"
+                fontFamily={typography['poppins-medium']}
+                color="grey8"
                 paddingTop={'thirty'}
                 paddingVertical={'ten'}
                 fontSize={15}>
@@ -572,7 +572,7 @@ const AccountModal = ({
                 }}>
                 <RestyleText
                   fontFamily={typography['poppins-medium']}
-                  fontSize={15}
+                  fontSize={14}
                   color="black"
                   paddingVertical={'large'}>
                   {translate('accountModal.privacyPolicy')}
@@ -589,7 +589,7 @@ const AccountModal = ({
                 }}>
                 <RestyleText
                   fontFamily={typography['poppins-medium']}
-                  fontSize={15}
+                  fontSize={14}
                   color="black"
                   paddingVertical={'large'}>
                   {translate('accountModal.termsOfService')}
@@ -655,6 +655,7 @@ const AccountModal = ({
             if (onRequestClose) onRequestClose()
           }}
         />
+        
       </AccountModalContent>
     </SafeAreaView>
   )

@@ -70,8 +70,8 @@ const RestorePurchaseComponent: React.FC = () => {
   return (
     <>
       <RestyleText
-        fontFamily={typography['poppins-semibold']}
-        color="paragraph"
+        fontFamily={typography['poppins-medium']}
+        color="grey8"
         paddingTop={'thirty'}
         paddingVertical={'ten'}
         fontSize={15}>
@@ -121,7 +121,7 @@ const RestorePurchaseComponent: React.FC = () => {
           <View>
             <RestyleText
               fontFamily={typography['poppins-medium']}
-              fontSize={15}
+              fontSize={14}
               color="black"
               paddingVertical={'ten'}>
               {translate('accountModal.restorePurchases')}

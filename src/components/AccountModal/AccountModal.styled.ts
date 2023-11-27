@@ -129,12 +129,12 @@ export const styles = StyleSheet.create({
   },
   listItemTextStyle: {
     fontFamily: typography['poppins-medium'],
-    fontSize: 15,
+    fontSize: 14,
     color: palette.black
   },
   listItemHeaderStyle: {
     fontFamily: typography['poppins-medium'],
-    fontSize: 15,
+    fontSize: 14,
     color: palette.black
   }
 })
