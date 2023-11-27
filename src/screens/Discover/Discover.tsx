@@ -906,7 +906,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
   return (
-    <Box backgroundColor="gradientBg">
+    <Box backgroundColor="gradientBg" height={SCREEN_HEIGHT}>
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||

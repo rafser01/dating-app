@@ -144,7 +144,11 @@ export const styles = StyleSheet.create({
     Platform.OS == 'android'
       ? { fontFamily: typography['poppins-medium'], fontWeight: '600' }
       : { fontFamily: typography['poppins'] },
-  modal: { backgroundColor: palette.gradientBg, margin: 0 },
+  modal: {
+    backgroundColor: palette.white,
+    margin: 0,
+    minHeight: SCREEN_HEIGHT * 1.1,
+  },
   bgOverlay: {
     position: 'absolute',
     height: '150%',

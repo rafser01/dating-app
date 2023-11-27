@@ -34,7 +34,7 @@ import { translate } from '../../../i18n'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../../store'
 import { useDispatch } from 'react-redux'
-import { typography } from '../../../theme'
+import { palette, typography } from '../../../theme'
 import { SectionTitle } from '../../../components/SectionTitle'
 import { Box } from '../../../components/Box'
 import { RestyleText } from '../../../components/ReStyleText'
@@ -66,11 +66,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import { IS_IOS } from '../../../constants/breakpoint'
-
-const Content = styled.View`
-  padding: 0px 20px;
-  margin-bottom: 100px;
-`
+import { dynamicCSS } from '../../../utils/styleUtils'
 
 const StyledText = styled(Text)`
   margin-top: 15px;
@@ -344,9 +340,9 @@ const SettingsEditProfile = () => {
   }))
 
   return (
-    <SafeAreaView>
-      <ScrollView>
-        <Content>
+    <SafeAreaView style={dynamicCSS('marginBottom', '22%')}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <Box style={styles.container}>
           {!isLoadingImageData &&
             (userImages.length < REQUIRED_PHOTOS_QUANTITY ||
               (userQuotesData &&
@@ -596,7 +592,7 @@ const SettingsEditProfile = () => {
               visibility={'Always Visible'}
             />
           </>
-        </Content>
+        </Box>
       </ScrollView>
       <Modal
         // animationIn={'slideInUp'}
@@ -610,3 +606,7 @@ const SettingsEditProfile = () => {
 }
 
 export default SettingsEditProfile
+
+const styles = StyleSheet.create({
+  container: { paddingHorizontal: 20, backgroundColor: palette.white },
+})

@@ -358,7 +358,7 @@ export const PrimaryNavigator = () => {
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: '#191919',
+          backgroundColor: palette.tintBlack,
           paddingTop: isIOS() ? 0 : 5,
           height: isIOS() ? '9%' : '9%',
           paddingBottom: isIOS() ? 15 : 0,
@@ -384,7 +384,7 @@ export const PrimaryNavigator = () => {
         children={() => <HomeNavigator setShowTab={setShowTab} />}
         options={{
           tabBarIcon: ({ focused }) => (
-            <Box flexDirection="row" paddingBottom={'ten'}>
+            <Box flexDirection="row" marginBottom={'ten'}>
               <RNImage
                 source={gatherHome}
                 style={[
@@ -405,7 +405,7 @@ export const PrimaryNavigator = () => {
         options={{
           unmountOnBlur: true,
           tabBarIcon: ({ focused }) => (
-            <Box flexDirection="row" paddingBottom={'ten'}>
+            <Box flexDirection="row" marginBottom={'ten'}>
               <RNImage
                 source={likeIcon}
                 style={[
@@ -433,7 +433,7 @@ export const PrimaryNavigator = () => {
         options={{
           unmountOnBlur: true,
           tabBarIcon: ({ focused }) => (
-            <Box flexDirection="row" paddingBottom={'ten'}>
+            <Box flexDirection="row" marginBottom={'ten'}>
               <RNImage
                 source={matchIcon}
                 style={[
@@ -461,7 +461,7 @@ export const PrimaryNavigator = () => {
         component={UserNavigator}
         options={{
           tabBarIcon: ({ focused }) => (
-            <Box flexDirection="row" paddingBottom={'ten'}>
+            <Box flexDirection="row" marginBottom={'ten'}>
               <Box
                 height={30}
                 width={30}
@@ -508,7 +508,7 @@ const styles = StyleSheet.create({
     fontSize: 9,
   },
   iconStyle: {
-    height: 24,
+    height: 25,
     width: 25,
   },
 })

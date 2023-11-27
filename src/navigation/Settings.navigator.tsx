@@ -39,7 +39,8 @@ export function SettingsNavigator() {
           width: 65,
         },
         tabBarStyle: {
-          backgroundColor: palette.gradientBg,
+          backgroundColor: palette.white,
+          marginHorizontal: 10,
         },
       }}>
       <Tab.Screen
