@@ -74,7 +74,8 @@
     "wouldLikeToReportPost": "Would you like to report this content?",
     "wouldLikeToReportAndBlock": "Would you like to report and block?",
     "seeSomeYouAre": "See someone you’re into? Send a like to help us learn your type.",
-    "okGotIt": "Ok, got it"
+    "okGotIt": "Ok, got it",
+    "pausedMessage": "You've paused your profile from being show to new people."
   },
   "itsAMatch": {
     "conversationError": "Conversation Error",

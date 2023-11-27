@@ -905,6 +905,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       action()
     }
   }
+  if (user?.paused) {
+    return <></>
+  }
   return (
     <Box backgroundColor="gradientBg" height={SCREEN_HEIGHT}>
       <MyStatusBar
