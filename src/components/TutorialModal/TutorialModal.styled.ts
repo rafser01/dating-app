@@ -69,10 +69,11 @@ export const styles = StyleSheet.create({
     lineHeight: 50,
   },
   tutorialText: {
-    fontSize: 30,
+    fontSize: IS_IOS ? 26 : 30,
     fontFamily: IS_IOS
       ? 'SourceSerif4-Semibold'
       : typography['SourceSerif4_18pt-SemiBold'],
     marginTop: '10%',
   },
+  modal: { marginLeft: 0, marginBottom: '30%' },
 })
