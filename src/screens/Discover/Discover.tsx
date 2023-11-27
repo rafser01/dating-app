@@ -360,7 +360,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         setCurrentRecommendationIndex(0)
       }
     },
-    initialData: [],
     onError: (err) => {
       captureException(err as Error, SENTRY_LOG.RECOMMENDATION_API_ERROR, '')
     },
