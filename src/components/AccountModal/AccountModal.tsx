@@ -4,6 +4,7 @@ import { Linking, Platform, Switch, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { useTheme } from 'styled-components'
 import { List } from 'react-native-paper'
+import FastImage from 'react-native-fast-image'
 
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { deleteUserAccount, updateUserProfile } from '../../fetchers/users'
@@ -15,19 +16,12 @@ import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 import { setConversations as setConversationsAtStore } from '../../store/matches'
 import {
   AccountModalContent,
-  AccountModalBody,
-  AccountModalCloseIcon,
-  AccountModalSubHeader,
-  AccountModalText,
   AccountModalAction,
-  AccountModalLogOut,
-  AccountModalRemoveContainer,
   ActivityIndicator,
   MembershipText,
   MembershipDetailText,
   styles,
   LegalItem,
-  LegalText,
 } from './AccountModal.styled'
 import DeleteAccountModal from '../DeleteAccountModal'
 import { useRouteContext } from '../../contexts/route'
@@ -63,6 +57,7 @@ import { palette, typography } from '../../theme'
 import { Box } from '../Box'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { DynamicDivider } from '../Divider'
+import XIcon from '../../assets/icons/CloseOrX.png'
 
 const AccountModal = ({
   visible,
@@ -234,15 +229,24 @@ const AccountModal = ({
               justifyContent="center"
               style={styles.modalHeader}>
               <RestyleText
-                fontFamily={typography['poppins-medium']}
+                fontFamily={typography['poppins-semibold']}
                 fontSize={23}
                 paddingVertical={'large'}>
                 {translate('accountModal.settings')}
               </RestyleText>
-              <AccountModalCloseIcon onPress={onRequestClose} />
+              {/* <AccountModalCloseIcon onPress={onRequestClose} />
+               */}
+              <TouchableOpacity
+                onPress={onRequestClose}
+                style={styles.closeIcon}>
+                <FastImage source={XIcon} style={styles.closeImage} />
+              </TouchableOpacity>
             </Box>
             {/* ::: modal container ::: */}
-            <Box paddingTop={'xl'} paddingHorizontal={'twenty'} justifyContent="center">
+            <Box
+              paddingTop={'xl'}
+              paddingHorizontal={'twenty'}
+              justifyContent="center">
               {/* =-=-= Profile =-=-= */}
               <RestyleText
                 fontFamily={typography['poppins-medium']}
@@ -607,7 +611,7 @@ const AccountModal = ({
                 height={0.6}
                 backgroundColor="divider"
                 width={SCREEN_WIDTH}
-                style={dynamicCSS("marginLeft",20)}
+                style={dynamicCSS('marginLeft', 20)}
               />
               <AccountModalAction center={true} onPress={logoutHandler}>
                 <RestyleText
@@ -621,7 +625,7 @@ const AccountModal = ({
               <Box
                 height={0.6}
                 backgroundColor="divider"
-                alignSelf='center'
+                alignSelf="center"
                 width={SCREEN_WIDTH * 0.9}
               />
               <Box>
@@ -639,9 +643,9 @@ const AccountModal = ({
                 <Box
                   height={0.6}
                   backgroundColor="divider"
-                  alignSelf='center'
+                  alignSelf="center"
                   width={SCREEN_WIDTH * 0.9}
-              />
+                />
               </Box>
             </Box>
           </Box>
@@ -655,7 +659,6 @@ const AccountModal = ({
             if (onRequestClose) onRequestClose()
           }}
         />
-        
       </AccountModalContent>
     </SafeAreaView>
   )

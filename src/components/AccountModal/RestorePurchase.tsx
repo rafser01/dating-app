@@ -6,12 +6,7 @@ import * as Sentry from '@sentry/react-native'
 import { SettingsContainerItemIcon } from '../../screens/Settings/Settings.styled'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 
-import {
-  AccountModalSubHeader,
-  ActivityIndicator,
-  MembershipDetailText,
-  styles,
-} from './AccountModal.styled'
+import { ActivityIndicator, styles } from './AccountModal.styled'
 
 import { useMutation } from 'react-query'
 import { updateReceipt } from '../../screens/Settings/SubscriptionModal/Subscription.api'

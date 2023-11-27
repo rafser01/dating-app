@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -49,7 +49,7 @@ export const EmailInput: React.FC<Props> = ({ defaultEmail = '' }) => {
   const dispatch = useDispatch<AppDispatch>()
   const [inputEmail, setInputEmail] = useState(defaultEmail)
   const [debounced_email] = useDebounce(inputEmail, 1000)
-
+  const [isEditAble, setEditAble] = useState<boolean>(false)
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
@@ -58,6 +58,7 @@ export const EmailInput: React.FC<Props> = ({ defaultEmail = '' }) => {
       },
     }
   )
+  const emailInputRef = useRef()
 
   useMemo(() => {
     if (inputEmail?.length && iconViewOpacity.value != 0) {
@@ -85,6 +86,11 @@ export const EmailInput: React.FC<Props> = ({ defaultEmail = '' }) => {
       })
     }
   }, [debounced_email])
+  useEffect(() => {
+    if (isEditAble) {
+      emailInputRef?.current?.focus()
+    }
+  }, [isEditAble])
 
   return (
     <Box
@@ -94,19 +100,35 @@ export const EmailInput: React.FC<Props> = ({ defaultEmail = '' }) => {
       height={60}
       style={dynamicCSS('paddingVertical', 16)}>
       <Box justifyContent="flex-start">
-        <Box width={SCREEN_WIDTH * 0.90} flexDirection='row' justifyContent='space-between' alignItems='center'>
+        <Box
+          width={SCREEN_WIDTH * 0.9}
+          flexDirection="row"
+          justifyContent="space-between"
+          alignItems="center">
           <ReStyleTextInput
-          autoCapitalize="none"
-          onChangeText={setInputEmail}
-          value={inputEmail}
-          autoFocus={false}
-          maxWidth={SCREEN_WIDTH * 0.7}
-          placeholder={translate('settings.addYourEmailAddressHere')}
-          style={styles.discriptionStyle}
-        />
-        <ReStylePressAble><RestyleText fontSize={15} fontFamily={typography['poppins-semibold']} color='primary'>Edit</RestyleText></ReStylePressAble>
+            ref={emailInputRef}
+            editable={isEditAble}
+            autoCapitalize="none"
+            onChangeText={setInputEmail}
+            value={inputEmail}
+            autoFocus={false}
+            maxWidth={SCREEN_WIDTH * 0.7}
+            placeholder={translate('settings.addYourEmailAddressHere')}
+            style={styles.discriptionStyle}
+          />
+          <ReStylePressAble>
+            <RestyleText
+              onPress={() => {
+                setEditAble(!isEditAble)
+              }}
+              fontSize={15}
+              fontFamily={typography['poppins-semibold']}
+              color="primary">
+              Edit
+            </RestyleText>
+          </ReStylePressAble>
         </Box>
-        
+
         <Animated.View style={emailErrorAnimation}>
           <RestyleText color="error">
             {translate('settings.invalidEmailAddress')}
@@ -132,6 +154,6 @@ export const EmailInput: React.FC<Props> = ({ defaultEmail = '' }) => {
 const styles = StyleSheet.create({
   discriptionStyle: {
     fontFamily: typography['poppins-medium'],
-     fontSize:15
-  }
+    fontSize: 15,
+  },
 })

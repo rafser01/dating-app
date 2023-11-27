@@ -352,8 +352,7 @@
     "phoneAndEmails": "Phone & email",
     "Profile": "Profile",
     "Pause": "Pause",
-    "PausingPrevent": "Pausing prevents your profile from being shown to new people. You can still chat with your current matches",
-
+    "PausingPrevent": "Pausing prevents your profile from being shown to new people. You can still chat with your current matches"
   },
   "deleteAccountModal": {
     "areYouSure": "Are you sure?",

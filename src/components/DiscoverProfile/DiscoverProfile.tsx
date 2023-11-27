@@ -78,7 +78,7 @@ import { dynamicCSS } from '../../utils/styleUtils'
 import { translate } from '../../i18n'
 
 import { RestyleText } from '../ReStyleText'
-import { IS_BIG_SCREEN, IS_IOS, IS_TINY_SCREEN } from '../../constants/breakpoint'
+import { IS_IOS, IS_TINY_SCREEN } from '../../constants/breakpoint'
 
 import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
 
@@ -143,7 +143,6 @@ const DiscoverProfile = forwardRef(
     const [elementZIndex, setElementZIndex] =
       useState<Animated.SharedValue<number> | null>(null)
 
-    
     // const tutorialTitleFontSize = SCREEN_WIDTH * 0.0675
     const tutorialOkFontSize = SCREEN_WIDTH * 0.0675 * 0.625
 
@@ -809,8 +808,7 @@ const DiscoverProfile = forwardRef(
                       }
                       fontSize={IS_TINY_SCREEN ? 24 : 26}
                       letterSpacing={-0.7}
-                      fontWeight={IS_IOS ? '600' : '600'}
-                      >
+                      fontWeight={IS_IOS ? '600' : '600'}>
                       {translate('discover.seeSomeYouAre')}
                     </RestyleText>
                     <View style={styles.dividerStyle} />
@@ -828,8 +826,7 @@ const DiscoverProfile = forwardRef(
                         fontFamily={typography['poppins-semibold']}
                         fontSize={tutorialOkFontSize}
                         color="primary"
-                        paddingHorizontal={'ten'}
-                        >
+                        paddingHorizontal={'ten'}>
                         {translate('discover.okGotIt')}
                       </RestyleText>
                     </ReStyleButtonContainer>

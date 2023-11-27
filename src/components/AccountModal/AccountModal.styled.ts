@@ -113,7 +113,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 0,
     backgroundColor: palette.white,
     fontFamily: typography['poppins-semibold'],
-    fontSize: 25
+    fontSize: 25,
   },
   marginRight: {
     marginRight: 20,
@@ -130,13 +130,20 @@ export const styles = StyleSheet.create({
   listItemTextStyle: {
     fontFamily: typography['poppins-medium'],
     fontSize: 14,
-    color: palette.black
+    color: palette.black,
   },
   listItemHeaderStyle: {
     fontFamily: typography['poppins-medium'],
     fontSize: 14,
-    color: palette.black
-  }
+    color: palette.black,
+  },
+  closeIcon: {
+    position: 'absolute',
+    alignSelf: 'flex-end',
+    right: 20,
+    top: 30,
+  },
+  closeImage: { width: 12, height: 12 },
 })
 
 export const LegalItem = styled.TouchableOpacity`
