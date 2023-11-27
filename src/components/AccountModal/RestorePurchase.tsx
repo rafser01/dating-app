@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Alert, Platform, TouchableOpacity, View } from 'react-native'
-import { Divider } from 'react-native-paper'
 import { getAvailablePurchases, useIAP, withIAPContext } from 'react-native-iap'
 import * as Sentry from '@sentry/react-native'
 
@@ -27,6 +26,7 @@ import { translate } from '../../i18n'
 import { captureException } from '../../utils/sentry'
 import { RestyleText } from '../ReStyleText'
 import { typography } from '../../theme'
+import { DynamicDivider } from '../Divider'
 
 let timeOutId: undefined | ReturnType<typeof setInterval>
 
@@ -75,9 +75,9 @@ const RestorePurchaseComponent: React.FC = () => {
         paddingTop={'thirty'}
         paddingVertical={'ten'}
         fontSize={15}>
-        {translate('common.membership')}
+        {translate('accountModal.subscription')}
       </RestyleText>
-      <Divider />
+      <DynamicDivider expandRight={true} />
       {isLoading ? (
         <ActivityIndicator color={Color.PURPLE} size={'small'} />
       ) : (
@@ -119,9 +119,13 @@ const RestorePurchaseComponent: React.FC = () => {
             }
           }}>
           <View>
-            <MembershipDetailText>
+            <RestyleText
+              fontFamily={typography['poppins-medium']}
+              fontSize={15}
+              color="black"
+              paddingVertical={'ten'}>
               {translate('accountModal.restorePurchases')}
-            </MembershipDetailText>
+            </RestyleText>
           </View>
           <SettingsContainerItemIcon
             source={ArrowRightIcon}

@@ -19,7 +19,10 @@ import { useMutation } from 'react-query'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, getUserThunk } from '../../store'
 import { validateEmail } from '../../utils/helper'
-import { Platform } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
+import { typography } from '../../theme'
+import { ReStylePressAble } from '../Pressable/ReStylePressable'
+import { DynamicDivider } from '../Divider'
 type Props = {
   defaultEmail?: string
 }
@@ -91,20 +94,25 @@ export const EmailInput: React.FC<Props> = ({ defaultEmail = '' }) => {
       height={60}
       style={dynamicCSS('paddingVertical', 16)}>
       <Box justifyContent="flex-start">
-        <ReStyleTextInput
+        <Box width={SCREEN_WIDTH * 0.90} flexDirection='row' justifyContent='space-between' alignItems='center'>
+          <ReStyleTextInput
           autoCapitalize="none"
           onChangeText={setInputEmail}
           value={inputEmail}
           autoFocus={false}
           maxWidth={SCREEN_WIDTH * 0.7}
           placeholder={translate('settings.addYourEmailAddressHere')}
+          style={styles.discriptionStyle}
         />
-
+        <ReStylePressAble><RestyleText fontSize={15} fontFamily={typography['poppins-semibold']} color='primary'>Edit</RestyleText></ReStylePressAble>
+        </Box>
+        
         <Animated.View style={emailErrorAnimation}>
           <RestyleText color="error">
             {translate('settings.invalidEmailAddress')}
           </RestyleText>
         </Animated.View>
+        <DynamicDivider expandRight={true} />
       </Box>
       <Animated.View style={iconViewAnimation}>
         {Platform.OS == 'ios' ? (
@@ -121,3 +129,9 @@ export const EmailInput: React.FC<Props> = ({ defaultEmail = '' }) => {
     </Box>
   )
 }
+const styles = StyleSheet.create({
+  discriptionStyle: {
+    fontFamily: typography['poppins-medium'],
+     fontSize:15
+  }
+})

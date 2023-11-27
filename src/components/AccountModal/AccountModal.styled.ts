@@ -111,8 +111,9 @@ export const styles = StyleSheet.create({
   },
   accordianContainer: {
     paddingHorizontal: 0,
-    backgroundColor: theme.colors.white,
-    fontFamily: typography['poppins-semibold']
+    backgroundColor: palette.white,
+    fontFamily: typography['poppins-semibold'],
+    fontSize: 25
   },
   marginRight: {
     marginRight: 20,
@@ -126,6 +127,16 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: palette.divider,
   },
+  listItemTextStyle: {
+    fontFamily: typography['poppins-medium'],
+    fontSize: 15,
+    color: palette.black
+  },
+  listItemHeaderStyle: {
+    fontFamily: typography['poppins-medium'],
+    fontSize: 15,
+    color: palette.black
+  }
 })
 
 export const LegalItem = styled.TouchableOpacity`
