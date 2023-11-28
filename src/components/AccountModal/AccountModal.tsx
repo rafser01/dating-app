@@ -58,6 +58,7 @@ import { Box } from '../Box'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { DynamicDivider } from '../Divider'
 import XIcon from '../../assets/icons/CloseOrX.png'
+import PauseAccountModal from '../PauseAccountModal'
 
 const AccountModal = ({
   visible,
@@ -659,6 +660,10 @@ const AccountModal = ({
             setShowDeleteModal(false)
             if (onRequestClose) onRequestClose()
           }}
+        />
+        <PauseAccountModal
+          visible={isPause}
+          onCloseModal={() => setIsPause(false)}
         />
       </AccountModalContent>
     </SafeAreaView>

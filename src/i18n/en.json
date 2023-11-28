@@ -354,6 +354,11 @@
     "Pause": "Pause",
     "PausingPrevent": "Pausing prevents your profile from being shown to new people. You can still chat with your current matches"
   },
+  "pauseAccountModal": {
+    "title": "We're pausing your profile",
+    "description": "You may still receive a few likes as we pause your profile",
+    "okGotIt": "OK got it"
+  },
   "deleteAccountModal": {
     "areYouSure": "Are you sure?",
     "description": "Deleting your account will permanently erase convos with your matches.",
