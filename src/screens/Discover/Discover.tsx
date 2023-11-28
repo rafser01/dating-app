@@ -594,7 +594,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   )
 
-  const { mutate: mutateUpdateUserProfile, isLoading } = useMutation(
+  const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: (response: TUser) => {
@@ -909,7 +909,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   if (user?.paused) {
     return (
       <UserInPauseMode
-        isLoading={isLoading}
         unpauseAction={() => {
           mutateUpdateUserProfile({
             paused: false,

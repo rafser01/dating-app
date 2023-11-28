@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Box } from '../../../components/Box'
 import { RestyleText } from '../../../components/ReStyleText'
 import { translate } from '../../../i18n'
@@ -11,12 +11,9 @@ import PauseImage from '../../../assets/images/Pause.png'
 import { dynamicCSS } from '../../../utils/styleUtils'
 type Props = {
   unpauseAction: () => void
-  isLoading: boolean
 }
-export const UserInPauseMode: React.FC<Props> = ({
-  unpauseAction,
-  isLoading,
-}) => {
+export const UserInPauseMode: React.FC<Props> = ({ unpauseAction }) => {
+  const [isLoading, setLoading] = useState<boolean>(false)
   return (
     <>
       <Box style={styles.container}>
@@ -40,7 +37,10 @@ export const UserInPauseMode: React.FC<Props> = ({
         {/** Unpause action/button */}
         <Box>
           <TouchableOpacity
-            onPress={unpauseAction}
+            onPress={() => {
+              unpauseAction()
+              setLoading(true)
+            }}
             style={dynamicCSS('alignItems', 'center')}>
             <Box style={styles.buttonGroup}>
               <RestyleText style={styles.buttonText}>
