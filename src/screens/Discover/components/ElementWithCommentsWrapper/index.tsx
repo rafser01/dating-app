@@ -43,11 +43,7 @@ export const ElementWithCommentsWrapper: React.FC<Props> = forwardRef(
       marginBottom: marginBottomOfContainer.value,
     }))
     useEffect(() => {
-      if (type == 'image') {
-        marginBottomOfContainer.value = withTiming(30, { duration: 300 })
-      } else if (type == 'quote') {
-        marginBottomOfContainer.value = withTiming(50, { duration: 300 })
-      }
+      marginBottomOfContainer.value = withTiming(20, { duration: 300 })
     }, [type])
 
     useImperativeHandle(ref, () => ({

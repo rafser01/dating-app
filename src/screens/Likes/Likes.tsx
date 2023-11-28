@@ -36,7 +36,7 @@ import { ampli } from '../../ampli'
 const LikesScreen = ({ navigation }: LikesProps) => {
   const dispatch = useDispatch<AppDispatch>()
   const queryClient = useQueryClient()
-  const [showTutorialModal, setShowTutorialModal] = useState<boolean>(true)
+  const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
   const { user } = useSelector((state: RootState) => state.auth)

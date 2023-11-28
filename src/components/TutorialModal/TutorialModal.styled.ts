@@ -75,5 +75,5 @@ export const styles = StyleSheet.create({
       : typography['SourceSerif4_18pt-SemiBold'],
     marginTop: '10%',
   },
-  modal: { marginLeft: 0, marginBottom: '30%' },
+  modal: { marginLeft: 0 },
 })

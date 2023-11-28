@@ -238,6 +238,7 @@ const AccountModal = ({
                */}
               <TouchableOpacity
                 onPress={onRequestClose}
+                hitSlop={{ bottom: 20, left: 20, right: 10, top: 20 }}
                 style={styles.closeIcon}>
                 <FastImage source={XIcon} style={styles.closeImage} />
               </TouchableOpacity>

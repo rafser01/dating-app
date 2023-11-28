@@ -409,7 +409,7 @@ const DiscoverProfile = forwardRef(
       }
       const type = user?.interested ? 'match' : 'like'
       if (show) {
-        if (type == 'match') {
+        if (type == 'match' && isSending) {
           setTimeout(() => {
             show()
           }, 1000)
@@ -486,7 +486,10 @@ const DiscoverProfile = forwardRef(
 
     const AnimatedBlurView = Animated.createAnimatedComponent(ExpoBlurView)
     const ChildBlurView = ({ children, style }) => (
-      <AnimatedBlurView blurAmount={0} blurType="light" style={style}>
+      <AnimatedBlurView
+        blurAmount={0}
+        blurType="light"
+        style={[dynamicCSS('marginVertical', 10), style]}>
         {children}
       </AnimatedBlurView>
     )
