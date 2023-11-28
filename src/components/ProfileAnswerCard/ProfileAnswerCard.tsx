@@ -31,7 +31,6 @@ function ProfileAnswerCard({
       borderRadius={8}
       backgroundColor="white"
       width={CONTAINER_WIDTH}
-      marginVertical={'small'}
       style={[animateStyle, styles.paddingContainer]}>
       <Box width={TEXT_CONTAINER_WIDTH}>
         <RestyleText

@@ -8,7 +8,7 @@ import { palette, theme, typography } from '../../theme'
 import { SCREEN_HEIGHT } from '../../constants'
 
 export const SettingsContainer = styled.View`
-  margin-top: ${scale(60)};
+  margin-top: ${scale(60)}px;
   padding: 30px 20px;
   flex-direction: column;
   flex: 1;

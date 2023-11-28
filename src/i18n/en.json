@@ -75,7 +75,8 @@
     "wouldLikeToReportAndBlock": "Would you like to report and block?",
     "seeSomeYouAre": "See someone you’re into? Send a like to help us learn your type.",
     "okGotIt": "Ok, got it",
-    "pausedMessage": "You've paused your profile from being show to new people."
+    "pausedMessage": "You've paused your profile from being show to new people.",
+    "unpauseProfile": "Unpause profile"
   },
   "itsAMatch": {
     "conversationError": "Conversation Error",
@@ -331,7 +332,6 @@
     "title3": "All done! Let’s see \nwhat God has in \nstore."
   },
   "accountModal": {
-    "account": "Account",
     "notifications": "Notifications",
     "pushNotification": "Push Notifications",
     "newLikes": "New likes",
@@ -339,17 +339,27 @@
     "email": "Email",
     "newMessage": "New messages",
     "newMatches": "New matches",
-    "membership": "Membership",
+    "subscription": "Subscription",
     "manageMySubscription": "Manage my subscription",
     "legal": "Legal",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
     "logout": "Log out",
-    "deleteAccount": "Delete account",
+    "deleteOrPauseAccount": "Delete or Pause Account",
     "restorePurchase": "Restore Purchase",
     "weCouldntFind": "There are no purchases to restore.",
     "errorRestoringPurchase": "Error",
-    "restorePurchases": "Restore Purchases"
+    "restorePurchases": "Restore Purchases",
+    "settings": "Settings",
+    "phoneAndEmails": "Phone & email",
+    "Profile": "Profile",
+    "Pause": "Pause",
+    "PausingPrevent": "Pausing prevents your profile from being shown to new people. You can still chat with your current matches"
+  },
+  "pauseAccountModal": {
+    "title": "We're pausing your profile",
+    "description": "You may still receive a few likes as we pause your profile",
+    "okGotIt": "OK got it"
   },
   "deleteAccountModal": {
     "areYouSure": "Are you sure?",

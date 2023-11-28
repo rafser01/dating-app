@@ -4,41 +4,32 @@ import { Linking, Platform, Switch, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { useTheme } from 'styled-components'
 import { List } from 'react-native-paper'
+import FastImage from 'react-native-fast-image'
+import { MaterialIndicator as Indicator } from 'react-native-indicators'
 
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { deleteUserAccount, updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest } from '../../fetchers/users.types'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { useAuthContext } from '../../contexts/auth'
-import { Divider } from 'react-native-paper'
 import { AccountModalProps } from './AccountModal.props'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 import { setConversations as setConversationsAtStore } from '../../store/matches'
 import {
-  AccountModalContainer,
   AccountModalContent,
-  AccountModalHeader,
-  AccountModalBody,
-  AccountModalTitle,
-  AccountModalCloseIcon,
-  AccountModalSubHeader,
-  AccountModalText,
   AccountModalAction,
-  AccountModalLogOut,
-  AccountModalRemoveContainer,
   ActivityIndicator,
   MembershipText,
   MembershipDetailText,
   styles,
   LegalItem,
-  LegalText,
 } from './AccountModal.styled'
 import DeleteAccountModal from '../DeleteAccountModal'
 import { useRouteContext } from '../../contexts/route'
 import { useSendbirdContext } from '../../contexts/senbird'
 import { ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { SCREEN_HEIGHT } from '../../constants/layout'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { SubscriptionProduct } from '../../screens/Settings/SubscriptionModal/Subscription.props'
@@ -62,6 +53,13 @@ import { captureException } from '../../utils/sentry'
 import { sendbird } from '../../../AppWrapper'
 import { updateLikes } from '../../store/likes'
 import { EmailInput } from '../EmailInput/EmailInput'
+import { RestyleText } from '../ReStyleText'
+import { palette, typography } from '../../theme'
+import { Box } from '../Box'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { DynamicDivider } from '../Divider'
+import XIcon from '../../assets/icons/CloseOrX.png'
+import PauseAccountModal from '../PauseAccountModal'
 
 const AccountModal = ({
   visible,
@@ -96,15 +94,27 @@ const AccountModal = ({
   const [enableEmailLikesRefresh, setEnableEmailLikesRefresh] =
     useState<boolean>(false)
   const [isSubscribed, setProduct] = useState<SubscriptionProduct | undefined>()
+
   const { user } = useSelector((state: RootState) => state.auth)
-  const { mutate: mutateUpdateUserProfile } = useMutation(
+  const [isPauseModalVisible, setIPauseModalVisible] = useState<boolean>(false)
+  const [isPaused, togglePause] = useState<boolean>(user?.paused)
+  const { mutate: mutateUpdateUserProfile, isLoading } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
-      onSuccess: () => {
+      onSuccess: (response) => {
         dispatch(getUserThunk())
+        if (response?.paused) {
+          setIPauseModalVisible(true)
+        }
       },
     }
   )
+
+  useEffect(() => {
+    if (user?.paused != isPaused) {
+      togglePause(user?.paused)
+    }
+  }, [user?.paused])
 
   useEffect(() => {
     if (!conversations) return
@@ -210,7 +220,6 @@ const AccountModal = ({
       },
     }
   )
-
   return (
     <SafeAreaView>
       <AccountModalContent
@@ -221,38 +230,126 @@ const AccountModal = ({
         {showLoader ? (
           <ActivityIndicator size="large" color={theme.colors.primary} />
         ) : null}
-        <ScrollView testID={testAutomationIds.testAccountModalScrollBarID}>
-          <AccountModalContainer style={{ marginTop: SCREEN_HEIGHT * 0.05 }}>
-            <AccountModalHeader>
-              <AccountModalTitle>
-                {translate('accountModal.account')}
-              </AccountModalTitle>
-              <AccountModalCloseIcon onPress={onRequestClose} />
-            </AccountModalHeader>
-            <AccountModalBody>
-              <AccountModalSubHeader>{`Phone ${'& Email'}`}</AccountModalSubHeader>
-              <Divider />
-              <AccountModalText>
+        <ScrollView
+          testID={testAutomationIds.testAccountModalScrollBarID}
+          showsVerticalScrollIndicator={false}>
+          <Box position="relative" style={{ marginTop: SCREEN_HEIGHT * 0.05 }}>
+            {/* =-=-= Modal Header :: text = Settings =-=-= */}
+            <Box
+              flexDirection="row"
+              alignItems="center"
+              justifyContent="center"
+              style={styles.modalHeader}>
+              <RestyleText
+                fontFamily={typography['poppins-semibold']}
+                fontSize={23}
+                paddingVertical={'large'}>
+                {translate('accountModal.settings')}
+              </RestyleText>
+              {/* <AccountModalCloseIcon onPress={onRequestClose} />
+               */}
+              <TouchableOpacity
+                onPress={onRequestClose}
+                hitSlop={{ bottom: 20, left: 20, right: 10, top: 20 }}
+                style={styles.closeIcon}>
+                <FastImage source={XIcon} style={styles.closeImage} />
+              </TouchableOpacity>
+            </Box>
+            {/* ::: modal container ::: */}
+            <Box
+              paddingTop={'xl'}
+              paddingHorizontal={'twenty'}
+              justifyContent="center">
+              {/* =-=-= Profile =-=-= */}
+              <RestyleText
+                fontFamily={typography['poppins-medium']}
+                color="grey8"
+                paddingVertical={'ten'}
+                fontSize={15}>
+                {translate('accountModal.Profile')}
+              </RestyleText>
+              <DynamicDivider expandRight={true} />
+              <Box
+                flexDirection="row"
+                style={{ width: SCREEN_WIDTH * 0.9 }}
+                marginBottom={'ten'}>
+                <Box flex={0.85}>
+                  <RestyleText
+                    fontFamily={typography['poppins-medium']}
+                    color="black"
+                    paddingTop={'ten'}
+                    fontSize={15}>
+                    {translate('accountModal.Pause')}
+                  </RestyleText>
+                  <RestyleText
+                    fontFamily={typography['poppins-medium']}
+                    color="grey8"
+                    fontSize={13}>
+                    {translate('accountModal.PausingPrevent')}
+                  </RestyleText>
+                </Box>
+                <Box flex={0.15}>
+                  <Switch
+                    thumbColor={palette.white}
+                    trackColor={{
+                      true: palette.primary,
+                      false: palette.grey12,
+                    }}
+                    style={dynamicCSS('marginTop', 10)}
+                    onValueChange={(value) => {
+                      mutateUpdateUserProfile({
+                        paused: value,
+                      })
+                      togglePause(value)
+                    }}
+                    value={isPaused}
+                  />
+                </Box>
+              </Box>
+              <DynamicDivider />
+              {/* =-=-= Phone & Email =-=-= */}
+              <RestyleText
+                fontFamily={typography['poppins-medium']}
+                color="grey8"
+                marginTop={'thirty'}
+                paddingVertical={'ten'}
+                fontSize={15}>
+                {translate('accountModal.phoneAndEmails')}
+              </RestyleText>
+              <DynamicDivider expandRight={true} />
+              <RestyleText
+                fontFamily={typography['poppins-medium']}
+                paddingVertical={'large'}
+                fontSize={15}
+                color="font">
+                +1{' '}
                 {user &&
                   normalizePhone(
                     user.mobile_number.slice(user.mobile_number.length - 10)
                   )}
-              </AccountModalText>
-              <Divider />
+              </RestyleText>
+              <DynamicDivider expandRight={true} />
               <EmailInput defaultEmail={user?.email as string | ''} />
-
-              <AccountModalSubHeader tall={true}>
+              {/* =-=-= Notification =-=-= */}
+              <RestyleText
+                fontFamily={typography['poppins-medium']}
+                color="grey8"
+                paddingTop={'thirty'}
+                paddingVertical={'ten'}
+                fontSize={15}>
                 {translate('accountModal.notifications')}
-              </AccountModalSubHeader>
-              <Divider />
+              </RestyleText>
+              <DynamicDivider expandRight={true} />
               <List.Section style={styles.marginLeft}>
                 <List.Accordion
                   title={translate('accountModal.pushNotification')}
+                  titleStyle={styles.listItemHeaderStyle}
                   expanded={expandedPush}
                   onPress={() => setExpandedPush(!expandedPush)}
                   style={styles.accordianContainer}>
                   <List.Item
                     title={translate('accountModal.newMessage')}
+                    titleStyle={styles.listItemTextStyle}
                     right={() => (
                       <Switch
                         thumbColor={
@@ -269,11 +366,13 @@ const AccountModal = ({
                           setEnablePushNewMessage(value)
                         }}
                         value={enablePushNewMessage}
+                        titleStyle={{ fontFamily: typography['poppins-bold'] }}
                       />
                     )}
                   />
                   <List.Item
                     title={translate('accountModal.newMatches')}
+                    titleStyle={styles.listItemTextStyle}
                     right={() => (
                       <Switch
                         thumbColor={
@@ -293,6 +392,7 @@ const AccountModal = ({
                   />
                   <List.Item
                     title={translate('accountModal.newLikes')}
+                    titleStyle={styles.listItemTextStyle}
                     right={() => (
                       <Switch
                         thumbColor={
@@ -312,6 +412,7 @@ const AccountModal = ({
                   />
                   <List.Item
                     title={translate('accountModal.likesRefresh')}
+                    titleStyle={styles.listItemTextStyle}
                     right={() => (
                       <Switch
                         thumbColor={
@@ -332,101 +433,110 @@ const AccountModal = ({
                     )}
                   />
                 </List.Accordion>
-
+                <DynamicDivider />
                 {user?.email && (
-                  <List.Accordion
-                    title={translate('accountModal.email')}
-                    expanded={expandedMail}
-                    onPress={() => setExpandedMail(!expandedMail)}
-                    style={styles.accordianContainer}>
-                    <List.Item
-                      title={translate('accountModal.newMessage')}
-                      right={() => (
-                        <Switch
-                          thumbColor={
-                            enableEmailNewMessage
-                              ? theme.colors.primary
-                              : '#B4B4B4'
-                          }
-                          trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                          style={styles.marginRight}
-                          onValueChange={async (value: boolean) => {
-                            await mutateUpdateUserProfile({
-                              email_enabled_new_messages: value,
-                            })
-                            setEnableEmailNewMessage(value)
-                          }}
-                          value={enableEmailNewMessage}
-                        />
-                      )}
-                    />
-                    <List.Item
-                      title={translate('accountModal.newMatches')}
-                      right={() => (
-                        <Switch
-                          thumbColor={
-                            enableEmailNewMatch
-                              ? theme.colors.primary
-                              : '#B4B4B4'
-                          }
-                          trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                          style={styles.marginRight}
-                          onValueChange={async (value: boolean) => {
-                            await mutateUpdateUserProfile({
-                              email_enabled_new_matches: value,
-                            })
-                            setEnableEmailNewMatch(value)
-                          }}
-                          value={enableEmailNewMatch}
-                        />
-                      )}
-                    />
-                    <List.Item
-                      title={translate('accountModal.newLikes')}
-                      right={() => (
-                        <Switch
-                          thumbColor={
-                            enableEmailNewLike
-                              ? theme.colors.primary
-                              : '#B4B4B4'
-                          }
-                          trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                          style={styles.marginRight}
-                          onValueChange={async (value: boolean) => {
-                            await mutateUpdateUserProfile({
-                              email_enabled_new_likes: value,
-                            })
-                            setEnableEmailNewLike(value)
-                          }}
-                          value={enableEmailNewLike}
-                        />
-                      )}
-                    />
-                    <List.Item
-                      title={translate('accountModal.likesRefresh')}
-                      right={() => (
-                        <Switch
-                          thumbColor={
-                            enableEmailLikesRefresh
-                              ? theme.colors.primary
-                              : '#B4B4B4'
-                          }
-                          trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                          style={styles.marginRight}
-                          onValueChange={async (value: boolean) => {
-                            mutateUpdateUserProfile({
-                              email_enabled_likes_refresh: value,
-                            })
-                            setEnableEmailLikesRefresh(value)
-                          }}
-                          value={enableEmailLikesRefresh}
-                        />
-                      )}
-                    />
-                  </List.Accordion>
+                  <>
+                    <List.Accordion
+                      title={translate('accountModal.email')}
+                      expanded={expandedMail}
+                      onPress={() => setExpandedMail(!expandedMail)}
+                      style={styles.accordianContainer}
+                      titleStyle={styles.listItemHeaderStyle}>
+                      <List.Item
+                        title={translate('accountModal.newMessage')}
+                        titleStyle={styles.listItemTextStyle}
+                        right={() => (
+                          <Switch
+                            thumbColor={
+                              enableEmailNewMessage
+                                ? theme.colors.primary
+                                : '#B4B4B4'
+                            }
+                            trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                            style={styles.marginRight}
+                            onValueChange={async (value: boolean) => {
+                              12
+                              await mutateUpdateUserProfile({
+                                email_enabled_new_messages: value,
+                              })
+                              setEnableEmailNewMessage(value)
+                            }}
+                            value={enableEmailNewMessage}
+                          />
+                        )}
+                      />
+                      <List.Item
+                        title={translate('accountModal.newMatches')}
+                        titleStyle={styles.listItemTextStyle}
+                        right={() => (
+                          <Switch
+                            thumbColor={
+                              enableEmailNewMatch
+                                ? theme.colors.primary
+                                : '#B4B4B4'
+                            }
+                            trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                            style={styles.marginRight}
+                            onValueChange={async (value: boolean) => {
+                              await mutateUpdateUserProfile({
+                                email_enabled_new_matches: value,
+                              })
+                              setEnableEmailNewMatch(value)
+                            }}
+                            value={enableEmailNewMatch}
+                          />
+                        )}
+                      />
+                      <List.Item
+                        title={translate('accountModal.newLikes')}
+                        titleStyle={styles.listItemTextStyle}
+                        right={() => (
+                          <Switch
+                            thumbColor={
+                              enableEmailNewLike
+                                ? theme.colors.primary
+                                : '#B4B4B4'
+                            }
+                            trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                            style={styles.marginRight}
+                            onValueChange={async (value: boolean) => {
+                              await mutateUpdateUserProfile({
+                                email_enabled_new_likes: value,
+                              })
+                              setEnableEmailNewLike(value)
+                            }}
+                            value={enableEmailNewLike}
+                          />
+                        )}
+                      />
+                      <List.Item
+                        title={translate('accountModal.likesRefresh')}
+                        titleStyle={styles.listItemTextStyle}
+                        right={() => (
+                          <Switch
+                            thumbColor={
+                              enableEmailLikesRefresh
+                                ? theme.colors.primary
+                                : '#B4B4B4'
+                            }
+                            trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                            style={styles.marginRight}
+                            onValueChange={async (value: boolean) => {
+                              mutateUpdateUserProfile({
+                                email_enabled_likes_refresh: value,
+                              })
+                              setEnableEmailLikesRefresh(value)
+                            }}
+                            value={enableEmailLikesRefresh}
+                          />
+                        )}
+                      />
+                    </List.Accordion>
+                    <DynamicDivider />
+                  </>
                 )}
               </List.Section>
-
+              {/* =-=-= Subscription =-=-= */}
               {isSubscribed ? (
                 <TouchableOpacity
                   onPress={() => {
@@ -438,10 +548,15 @@ const AccountModal = ({
                       )
                     }
                   }}>
-                  <AccountModalSubHeader>
-                    {translate('accountModal.membership')}
-                  </AccountModalSubHeader>
-                  <Divider />
+                  <RestyleText
+                    fontFamily={typography['poppins-medium']}
+                    color="grey8"
+                    paddingTop={'thirty'}
+                    paddingVertical={'ten'}
+                    fontSize={15}>
+                    {translate('accountModal.subscription')}
+                  </RestyleText>
+                  <DynamicDivider expandRight={true} />
                   <View style={styles.membershipBlockContainer}>
                     <View>
                       <MembershipDetailText>
@@ -459,61 +574,106 @@ const AccountModal = ({
                       style={styles.arrowIcon}
                     />
                   </View>
-                  <Divider style={styles.marginTop} />
+                  <DynamicDivider />
                 </TouchableOpacity>
               ) : (
                 <RestorePurchase />
               )}
-              <AccountModalSubHeader tall={true}>
+              {/* =-=-= Legal =-=-= */}
+              <RestyleText
+                fontFamily={typography['poppins-medium']}
+                color="grey8"
+                paddingTop={'thirty'}
+                paddingVertical={'ten'}
+                fontSize={15}>
                 {translate('accountModal.legal')}
-              </AccountModalSubHeader>
-              <Divider />
+              </RestyleText>
+              <DynamicDivider expandRight={true} />
               <LegalItem
                 onPress={() => {
                   Linking.openURL(Url.PRIVACY_POLICY)
                 }}>
-                <LegalText>{translate('accountModal.privacyPolicy')}</LegalText>
+                <RestyleText
+                  fontFamily={typography['poppins-medium']}
+                  fontSize={14}
+                  color="black"
+                  paddingVertical={'large'}>
+                  {translate('accountModal.privacyPolicy')}
+                </RestyleText>
                 <SettingsContainerItemIcon
                   source={ArrowRightIcon}
                   style={styles.arrowIcon}
                 />
               </LegalItem>
+              <DynamicDivider />
               <LegalItem
                 onPress={() => {
                   Linking.openURL(Url.TERMS_OF_SERVICE)
                 }}>
-                <LegalText>
+                <RestyleText
+                  fontFamily={typography['poppins-medium']}
+                  fontSize={14}
+                  color="black"
+                  paddingVertical={'large'}>
                   {translate('accountModal.termsOfService')}
-                </LegalText>
+                </RestyleText>
                 <SettingsContainerItemIcon
                   source={ArrowRightIcon}
                   style={styles.arrowIcon}
                 />
               </LegalItem>
-            </AccountModalBody>
-
-            <AccountModalLogOut style={{ marginTop: SCREEN_HEIGHT * 0.1 }}>
-              <Divider />
+              <DynamicDivider />
+            </Box>
+            {/* =-=-= Log out =-=-= */}
+            <Box style={dynamicCSS('marginVertical', SCREEN_HEIGHT * 0.1)}>
+              <Box
+                height={0.6}
+                backgroundColor="divider"
+                width={SCREEN_WIDTH}
+                style={dynamicCSS('marginLeft', 20)}
+              />
               <AccountModalAction center={true} onPress={logoutHandler}>
-                <AccountModalText>
+                <RestyleText
+                  fontFamily={typography['poppins-medium']}
+                  fontSize={15}
+                  paddingVertical={'medium'}
+                  color="font">
                   {translate('accountModal.logout')}
-                </AccountModalText>
+                </RestyleText>
               </AccountModalAction>
-              <Divider />
-              <AccountModalRemoveContainer>
-                <Divider />
+              <Box
+                height={0.6}
+                backgroundColor="divider"
+                alignSelf="center"
+                width={SCREEN_WIDTH * 0.9}
+              />
+              <Box>
                 <AccountModalAction
                   center={true}
                   onPress={() => setShowDeleteModal(true)}>
-                  <AccountModalText>
-                    {translate('accountModal.deleteAccount')}
-                  </AccountModalText>
+                  <RestyleText
+                    fontFamily={typography['poppins-medium']}
+                    fontSize={15}
+                    paddingVertical={'medium'}
+                    color="font">
+                    {translate('accountModal.deleteOrPauseAccount')}
+                  </RestyleText>
                 </AccountModalAction>
-                <Divider />
-              </AccountModalRemoveContainer>
-            </AccountModalLogOut>
-          </AccountModalContainer>
+                <Box
+                  height={0.6}
+                  backgroundColor="divider"
+                  alignSelf="center"
+                  width={SCREEN_WIDTH * 0.9}
+                />
+              </Box>
+            </Box>
+          </Box>
         </ScrollView>
+        {isLoading ? (
+          <Box style={styles.loader}>
+            <Indicator color={palette.grey5} size={40} />
+          </Box>
+        ) : null}
         <DeleteAccountModal
           visible={showDeleteModal}
           onCloseModal={() => setShowDeleteModal(false)}
@@ -522,6 +682,10 @@ const AccountModal = ({
             setShowDeleteModal(false)
             if (onRequestClose) onRequestClose()
           }}
+        />
+        <PauseAccountModal
+          visible={isPauseModalVisible}
+          onCloseModal={() => setIPauseModalVisible(false)}
         />
       </AccountModalContent>
     </SafeAreaView>

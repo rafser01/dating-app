@@ -62,4 +62,5 @@ export const palette = {
   subscribeDisable: '#A88FF9',
   gradientBg: '#f1f1f1', // rest 85-90 % bg
   gradientBgLight: '#fffdfd', // as header or first 10-15% of header
+  grey12: '#CDCDCE',
 }

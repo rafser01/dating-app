@@ -150,19 +150,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
             }
             description={translate('likes.emptyLikesDescription')}
           />
-          <TutorialModal
-            visible={showTutorialModal}
-            islikedPage={true}
-            onClose={() => setShowTutorialModal(false)}
-            onOk={async () => {
-              setShowTutorialModal(false)
-              await mutateUpdateUserProfile({
-                likes_tutorial_watched: true,
-              })
-            }}
-            ms={5000}
-            tutorial={translate('likes.youChooseWhetherToConnect')}
-          />
         </LikesEmptyContainer>
       ) : (
         interestedUsersData?.length && (
@@ -212,6 +199,19 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           isSubscriptionVisible={isSubscriptionVisible}
         />
       )}
+      <TutorialModal
+        visible={showTutorialModal}
+        islikedPage={true}
+        onClose={() => setShowTutorialModal(false)}
+        onOk={async () => {
+          setShowTutorialModal(false)
+          await mutateUpdateUserProfile({
+            likes_tutorial_watched: true,
+          })
+        }}
+        ms={5000}
+        tutorial={translate('likes.youChooseWhetherToConnect')}
+      />
     </LikesContainer>
   )
 }

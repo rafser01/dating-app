@@ -137,6 +137,7 @@ import { CommentedElement } from '../../components/CommentedElement/index'
 import { ElementWithCommentsWrapper } from './components/ElementWithCommentsWrapper'
 
 import { LikeSkipMatchAnimation } from '../../components/LikeSkipMatchAnimation'
+import { UserInPauseMode } from './components/UserInPauseMode'
 let prevOffset = 0
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
@@ -593,7 +594,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   )
 
-  const { mutate: mutateUpdateUserProfile } = useMutation(
+  const { mutate: mutateUpdateUserProfile, isLoading } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: (response: TUser) => {
@@ -906,7 +907,16 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
   if (user?.paused) {
-    return <></>
+    return (
+      <UserInPauseMode
+        isLoading={isLoading}
+        unpauseAction={() => {
+          mutateUpdateUserProfile({
+            paused: false,
+          })
+        }}
+      />
+    )
   }
   return (
     <Box backgroundColor="gradientBg" height={SCREEN_HEIGHT}>

@@ -78,7 +78,7 @@ import { dynamicCSS } from '../../utils/styleUtils'
 import { translate } from '../../i18n'
 
 import { RestyleText } from '../ReStyleText'
-import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
+import { IS_IOS, IS_TINY_SCREEN } from '../../constants/breakpoint'
 
 import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
 
@@ -142,6 +142,9 @@ const DiscoverProfile = forwardRef(
       useState<Animated.SharedValue<number> | null>(null)
     const [elementZIndex, setElementZIndex] =
       useState<Animated.SharedValue<number> | null>(null)
+
+    // const tutorialTitleFontSize = SCREEN_WIDTH * 0.0675
+    const tutorialOkFontSize = SCREEN_WIDTH * 0.0675 * 0.625
 
     const pic1ViewRef = useRef(),
       pic2ViewRef = useRef(),
@@ -406,7 +409,7 @@ const DiscoverProfile = forwardRef(
       }
       const type = user?.interested ? 'match' : 'like'
       if (show) {
-        if (type == 'match') {
+        if (type == 'match' && isSending) {
           setTimeout(() => {
             show()
           }, 1000)
@@ -483,7 +486,10 @@ const DiscoverProfile = forwardRef(
 
     const AnimatedBlurView = Animated.createAnimatedComponent(ExpoBlurView)
     const ChildBlurView = ({ children, style }) => (
-      <AnimatedBlurView blurAmount={0} blurType="light" style={style}>
+      <AnimatedBlurView
+        blurAmount={0}
+        blurType="light"
+        style={[dynamicCSS('marginVertical', 10), style]}>
         {children}
       </AnimatedBlurView>
     )
@@ -719,8 +725,8 @@ const DiscoverProfile = forwardRef(
       borderWidth: 10,
       borderColor: 'transparent',
       justifyContent: 'center',
-      borderRadius: 15,
-      paddingHorizontal: 10,
+      borderRadius: IS_IOS ? 15 : 30,
+      paddingHorizontal: IS_IOS ? 15 : 35,
     }))
     useOnceCall(() => {
       if (!authUser?.tutorial_watched && from == 'discover') {
@@ -803,9 +809,9 @@ const DiscoverProfile = forwardRef(
                           ? typography.sourceSerif4
                           : typography['SourceSerif4_18pt-SemiBold']
                       }
-                      fontSize={26}
+                      fontSize={IS_TINY_SCREEN ? 24 : 26}
                       letterSpacing={-0.7}
-                      fontWeight={IS_IOS ? '600' : '100'}>
+                      fontWeight={IS_IOS ? '600' : '600'}>
                       {translate('discover.seeSomeYouAre')}
                     </RestyleText>
                     <View style={styles.dividerStyle} />
@@ -820,9 +826,10 @@ const DiscoverProfile = forwardRef(
                         })
                       }}>
                       <RestyleText
-                        fontFamily="poppins-semibold"
-                        fontSize={IS_BIG_SCREEN ? 16 : 15}
-                        color="primary">
+                        fontFamily={typography['poppins-semibold']}
+                        fontSize={tutorialOkFontSize}
+                        color="primary"
+                        paddingHorizontal={'ten'}>
                         {translate('discover.okGotIt')}
                       </RestyleText>
                     </ReStyleButtonContainer>
