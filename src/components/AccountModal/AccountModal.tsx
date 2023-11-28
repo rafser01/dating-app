@@ -636,7 +636,7 @@ const AccountModal = ({
               <AccountModalAction center={true} onPress={logoutHandler}>
                 <RestyleText
                   fontFamily={typography['poppins-medium']}
-                  fontSize={15}
+                  fontSize={14}
                   paddingVertical={'medium'}
                   color="font">
                   {translate('accountModal.logout')}
@@ -654,10 +654,12 @@ const AccountModal = ({
                   onPress={() => setShowDeleteModal(true)}>
                   <RestyleText
                     fontFamily={typography['poppins-medium']}
-                    fontSize={15}
+                    fontSize={14}
                     paddingVertical={'medium'}
                     color="font">
-                    {translate('accountModal.deleteOrPauseAccount')}
+                    {user?.paused
+                      ? translate('accountModal.deleteAccount')
+                      : translate('accountModal.deleteOrPauseAccount')}
                   </RestyleText>
                 </AccountModalAction>
                 <Box
