@@ -1,0 +1,82 @@
+import { Image, View } from 'react-native'
+import React, { useState } from 'react'
+import FastImage from 'react-native-fast-image'
+import { RestyleText } from '../../ReStyleText'
+import { Box } from '../../Box'
+import { styles } from './DeleteReasons.styled'
+import Modal from 'react-native-modal'
+import { TouchableOpacity } from 'react-native-gesture-handler'
+import { ReStyleButtonContainer } from '../../ButtonContainer/ButtonContainer'
+import DeleteDecisionHero from '../../../assets/images/Settings/deleteDecisionHeroBg.png'
+import { typography } from '../../../theme'
+import { DynamicDivider } from '../../Divider'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants'
+import { dynamicCSS } from '../../../utils/styleUtils'
+import closeIcon from '../../../assets/icons/x-icon.png'
+
+const data = [
+  { id: 1, title: 'I met someone', showDivider: true },
+  { id: 2, title: 'I need a break from dating apps', showDivider: true },
+  { id: 3, title: "I'm Happy with my gather experience ", showDivider: true },
+  { id: 4, title: 'Prefer not to say', showDivider: false },
+]
+
+const DeleteReasons = () => {
+  const [showModal, setShowModal] = useState<boolean>(true)
+
+  return (
+    <Modal
+      animationType={'slide'}
+      backdropOpacity={1}
+      backdropColor="#ddd"
+      transparent={false}
+      visible={showModal}
+      onBackdropPress={() => {
+        setShowModal(false)
+      }}
+      style={dynamicCSS('flex', 1)}>
+      <View style={styles.container}>
+        <ReStyleButtonContainer style={styles.closeContainer}>
+          <Image style={styles.imgStyle} source={closeIcon} />
+        </ReStyleButtonContainer>
+
+        <FastImage style={styles.heroImageStyle} source={DeleteDecisionHero} />
+        <RestyleText
+          fontFamily={typography['TiemposHeadline-Semibold']}
+          style={styles.titleStyle}>
+          Why are you leaving Gather
+        </RestyleText>
+        {data.map(({ id, title, showDivider }) => (
+          <>
+            <Box
+              key={id}
+              flexDirection="row"
+              justifyContent="space-between"
+              alignItems="center"
+              paddingHorizontal={'thirty'}>
+              <RestyleText
+                fontFamily={typography.poppins}
+                style={styles.descStyle}>
+                {title}
+              </RestyleText>
+              <TouchableOpacity
+                onPress={() => alert('hello')}
+                style={false ? styles.radioSelected : styles.radioUnselect}
+              />
+            </Box>
+            {showDivider && (
+              <Box height={1} backgroundColor="divider" marginLeft={'twenty'} />
+            )}
+          </>
+        ))}
+        <ReStyleButtonContainer style={styles.cancel}>
+          <RestyleText fontFamily={typography['poppins-semibold']}>
+            Cancel
+          </RestyleText>
+        </ReStyleButtonContainer>
+      </View>
+    </Modal>
+  )
+}
+
+export default DeleteReasons

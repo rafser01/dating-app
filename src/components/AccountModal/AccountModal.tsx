@@ -60,6 +60,7 @@ import { dynamicCSS } from '../../utils/styleUtils'
 import { DynamicDivider } from '../Divider'
 import XIcon from '../../assets/icons/CloseOrX.png'
 import PauseAccountModal from '../PauseAccountModal'
+import DeleteReasons from '../PauseAccountModal/DeleteResonsModal/DeleteReasons'
 
 const AccountModal = ({
   visible,
@@ -687,6 +688,8 @@ const AccountModal = ({
           visible={isPauseModalVisible}
           onCloseModal={() => setIPauseModalVisible(false)}
         />
+        {/* =-=-= just test  =-=-= */}
+        <DeleteReasons />
       </AccountModalContent>
     </SafeAreaView>
   )
