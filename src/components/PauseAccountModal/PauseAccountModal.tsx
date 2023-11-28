@@ -27,10 +27,10 @@ const PauseAccountModal = ({
         },
       }}
       onDismiss={() => onCloseModal()}
-      contentContainerStyle={{
-        shadowColor: palette.grey4,
-      }}
-      style={styles.modalContainer}>
+      contentContainerStyle={
+        styles.modalContainer
+      }
+      >
       {/* =-=-= Image Container =-=-= */}
       <Box marginTop={'xl'} alignItems="center">
         <FastImage source={PauseModalImage} style={styles.imgStyle} />
