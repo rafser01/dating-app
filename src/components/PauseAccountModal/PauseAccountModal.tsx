@@ -1,6 +1,6 @@
 import React from 'react'
 import { PauseAccountModalProps } from './PauseAccountModal.props'
-import PauseModalImage from '../../assets/images/Settings/pauseImage.png' 
+import PauseModalImage from '../../assets/images/Settings/pauseImage.png'
 import { palette, typography } from '../../theme'
 import { translate } from '../../i18n'
 import { styles } from './PauseAccountModal.styled'
@@ -15,7 +15,8 @@ import { Modal } from 'react-native-paper'
 
 const PauseAccountModal = ({
   visible,
-  onCloseModal
+  onCloseModal,
+  onCancelPress,
 }: PauseAccountModalProps) => {
   return (
     <Modal
@@ -47,18 +48,19 @@ const PauseAccountModal = ({
           {translate('pauseAccountModal.description')}
         </RestyleText>
         <ReStyleButtonContainer style={styles.buttonContainer}>
-        {/* =-=-= Ok Button =-=-= */}
-        <Button
-            onPress={() => {
-                console.log("clicked")
-            }}>
-            {translate('pauseAccountModal.okGotIt')}
-          </Button>
+          {/* =-=-= Ok Button =-=-= */}
+          <Button>{translate('pauseAccountModal.okGotIt')}</Button>
         </ReStyleButtonContainer>
       </Box>
-      <ReStyleButtonContainer style={styles.cancel} onPress={()=>console.log("cancel")}>
-        <RestyleText fontFamily={typography.poppins} fontSize={14}>{translate("common.cancel")}</RestyleText>
-      </ReStyleButtonContainer>
+      {onCancelPress && (
+        <ReStyleButtonContainer
+          style={styles.cancel}
+          onPress={() => onCancelPress()}>
+          <RestyleText fontFamily={typography.poppins} fontSize={14}>
+            {translate('common.cancel')}
+          </RestyleText>
+        </ReStyleButtonContainer>
+      )}
     </Modal>
   )
 }

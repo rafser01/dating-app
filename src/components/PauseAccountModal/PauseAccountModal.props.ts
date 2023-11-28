@@ -1,6 +1,7 @@
 import { ModalProps } from 'react-native'
 
 export type PauseAccountModalProps = ModalProps & {
-  visible: boolean,
+  visible: boolean
   onCloseModal: () => void
+  onCancelPress?: () => void
 }
