@@ -144,6 +144,17 @@ export const styles = StyleSheet.create({
     top: 30,
   },
   closeImage: { width: 12, height: 12 },
+  loader: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: palette.gradientBgLight,
+    opacity: 0.9,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 })
 
 export const LegalItem = styled.TouchableOpacity`

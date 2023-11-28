@@ -5,6 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { useTheme } from 'styled-components'
 import { List } from 'react-native-paper'
 import FastImage from 'react-native-fast-image'
+import { MaterialIndicator as Indicator } from 'react-native-indicators'
 
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { deleteUserAccount, updateUserProfile } from '../../fetchers/users'
@@ -93,16 +94,27 @@ const AccountModal = ({
   const [enableEmailLikesRefresh, setEnableEmailLikesRefresh] =
     useState<boolean>(false)
   const [isSubscribed, setProduct] = useState<SubscriptionProduct | undefined>()
-  const [isPause, setIsPause] = useState<boolean>(false)
+
   const { user } = useSelector((state: RootState) => state.auth)
-  const { mutate: mutateUpdateUserProfile } = useMutation(
+  const [isPauseModalVisible, setIPauseModalVisible] = useState<boolean>(false)
+  const [isPaused, togglePause] = useState<boolean>(user?.paused)
+  const { mutate: mutateUpdateUserProfile, isLoading } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
-      onSuccess: () => {
+      onSuccess: (response) => {
         dispatch(getUserThunk())
+        if (response?.paused) {
+          setIPauseModalVisible(true)
+        }
       },
     }
   )
+
+  useEffect(() => {
+    if (user?.paused != isPaused) {
+      togglePause(user?.paused)
+    }
+  }, [user?.paused])
 
   useEffect(() => {
     if (!conversations) return
@@ -208,7 +220,6 @@ const AccountModal = ({
       },
     }
   )
-
   return (
     <SafeAreaView>
       <AccountModalContent
@@ -279,13 +290,19 @@ const AccountModal = ({
                 </Box>
                 <Box flex={0.15}>
                   <Switch
-                    thumbColor={isPause ? theme.colors.primary : palette.white}
-                    trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
+                    thumbColor={palette.white}
+                    trackColor={{
+                      true: palette.primary,
+                      false: palette.grey12,
+                    }}
                     style={dynamicCSS('marginTop', 10)}
                     onValueChange={(value) => {
-                      setIsPause(value)
+                      mutateUpdateUserProfile({
+                        paused: value,
+                      })
+                      togglePause(value)
                     }}
-                    value={isPause}
+                    value={isPaused}
                   />
                 </Box>
               </Box>
@@ -652,6 +669,11 @@ const AccountModal = ({
             </Box>
           </Box>
         </ScrollView>
+        {isLoading ? (
+          <Box style={styles.loader}>
+            <Indicator color={palette.grey5} size={40} />
+          </Box>
+        ) : null}
         <DeleteAccountModal
           visible={showDeleteModal}
           onCloseModal={() => setShowDeleteModal(false)}
@@ -662,8 +684,8 @@ const AccountModal = ({
           }}
         />
         <PauseAccountModal
-          visible={isPause}
-          onCloseModal={() => setIsPause(false)}
+          visible={isPauseModalVisible}
+          onCloseModal={() => setIPauseModalVisible(false)}
         />
       </AccountModalContent>
     </SafeAreaView>

@@ -45,7 +45,7 @@ export const ImageCardRemoveIcon = styled(TouchableOpacity)`
   shadow-color: ${theme.colors.black};
   shadow-offset: { width: 0, height: 1 };
   shadow-opacity: 0.125;
-  shadow-radius: 2.5;
+  shadow-radius: 2.5px;
   elevation: 2;
 `
 

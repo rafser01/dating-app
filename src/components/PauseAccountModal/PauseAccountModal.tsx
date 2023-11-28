@@ -1,7 +1,7 @@
 import React from 'react'
 import { PauseAccountModalProps } from './PauseAccountModal.props'
 import PauseModalImage from '../../assets/images/Settings/pauseImage.png'
-import { palette, typography } from '../../theme'
+import { typography } from '../../theme'
 import { translate } from '../../i18n'
 import { styles } from './PauseAccountModal.styled'
 import { Box } from '../Box'
@@ -27,10 +27,7 @@ const PauseAccountModal = ({
         },
       }}
       onDismiss={() => onCloseModal()}
-      contentContainerStyle={
-        styles.modalContainer
-      }
-      >
+      contentContainerStyle={styles.modalContainer}>
       {/* =-=-= Image Container =-=-= */}
       <Box marginTop={'xl'} alignItems="center">
         <FastImage source={PauseModalImage} style={styles.imgStyle} />
@@ -49,7 +46,9 @@ const PauseAccountModal = ({
         </RestyleText>
         <ReStyleButtonContainer style={styles.buttonContainer}>
           {/* =-=-= Ok Button =-=-= */}
-          <Button>{translate('pauseAccountModal.okGotIt')}</Button>
+          <Button onPress={onCloseModal}>
+            {translate('pauseAccountModal.okGotIt')}
+          </Button>
         </ReStyleButtonContainer>
       </Box>
       {onCancelPress && (

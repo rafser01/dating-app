@@ -1,6 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
-import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import { SCREEN_WIDTH } from '../../constants'
 import { palette } from '../../theme'
 
 const MARGIN_X_MODAL = SCREEN_WIDTH * 0.05
@@ -10,8 +9,8 @@ export const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
     justifyContent: 'flex-start',
-    alignContent:'center',
-    alignSelf:'center',
+    alignContent: 'center',
+    alignSelf: 'center',
     borderRadius: 10,
     minHeight: 460,
     maxHeight: 480,
