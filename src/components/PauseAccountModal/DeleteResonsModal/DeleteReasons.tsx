@@ -8,7 +8,7 @@ import Modal from 'react-native-modal'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { ReStyleButtonContainer } from '../../ButtonContainer/ButtonContainer'
 import DeleteDecisionHero from '../../../assets/images/Settings/deleteDecisionHeroBg.png'
-import { typography } from '../../../theme'
+import { palette, typography } from '../../../theme'
 import { DynamicDivider } from '../../Divider'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants'
 import { dynamicCSS } from '../../../utils/styleUtils'
@@ -21,19 +21,26 @@ const data = [
   { id: 4, title: 'Prefer not to say', showDivider: false },
 ]
 
-const DeleteReasons = () => {
-  const [showModal, setShowModal] = useState<boolean>(true)
-
+const DeleteReasons = ({
+  visible,
+  onCloseModal,
+  onDelete,
+}: {
+  visible: boolean
+  onCloseModal: () => void
+  onDelete: () => void
+}) => {
+  
   return (
     <Modal
       animationType={'slide'}
       backdropOpacity={1}
-      backdropColor="#ddd"
+      backdropColor={palette.grey8}
       transparent={false}
-      visible={showModal}
-      onBackdropPress={() => {
-        setShowModal(false)
-      }}
+      visible={visible}
+      useNativeDriver
+      useNativeDriverForBackdrop
+      onBackdropPress={onCloseModal}
       style={dynamicCSS('flex', 1)}>
       <View style={styles.container}>
         <ReStyleButtonContainer style={styles.closeContainer}>

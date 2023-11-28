@@ -675,7 +675,7 @@ const AccountModal = ({
             <Indicator color={palette.grey5} size={40} />
           </Box>
         ) : null}
-        <DeleteAccountModal
+        {/* <DeleteAccountModal
           visible={showDeleteModal}
           onCloseModal={() => setShowDeleteModal(false)}
           onDelete={() => {
@@ -683,13 +683,17 @@ const AccountModal = ({
             setShowDeleteModal(false)
             if (onRequestClose) onRequestClose()
           }}
-        />
+        /> */}
         <PauseAccountModal
           visible={isPauseModalVisible}
           onCloseModal={() => setIPauseModalVisible(false)}
         />
         {/* =-=-= just test  =-=-= */}
-        <DeleteReasons />
+        <DeleteReasons 
+        visible={showDeleteModal}
+        onCloseModal={() => setShowDeleteModal(false)}
+        onDelete={() => {alert('delete') }}
+        />
       </AccountModalContent>
     </SafeAreaView>
   )
