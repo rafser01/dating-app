@@ -33,7 +33,7 @@ export const DeleteConfirmation: React.FC<Props> = ({
       animationInTiming={400}
       animationOut={'slideOutDown'}
       animationOutTiming={200}
-      backdropOpacity={0.75}
+      backdropOpacity={0.9}
       backdropColor={palette.grey8}
       transparent={false}
       isVisible={visible}
@@ -43,7 +43,7 @@ export const DeleteConfirmation: React.FC<Props> = ({
         <TouchableOpacity
           hitSlop={{ bottom: 20, right: 20, top: 20, left: 20 }}
           onPress={onCloseModal}
-          style={styles.closeContainer}>
+          style={styles.deleteConfirmCloseIcon}>
           <Image style={styles.imgStyle} source={closeIcon} />
         </TouchableOpacity>
 
