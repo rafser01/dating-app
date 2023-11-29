@@ -50,6 +50,6 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         marginTop: 40
       },
-      imgStyle: { height: 15, width: 14, tintColor: palette.black },
+      imgStyle: { height: 11, width: 11, tintColor: palette.black },
       heroImageStyle: { height: 150, width: '90%', marginTop: 30 }
 })
