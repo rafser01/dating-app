@@ -64,6 +64,7 @@ import DeleteReasons from '../PauseAccountModal/DeleteResonsModal/DeleteReasons'
 import { DeleteOrPauseDecision } from '../PauseAccountModal/DeleteResonsModal/DeleteOrPauseDecision'
 import InARelationship from '../PauseAccountModal/InARelationshipModal/InARelationship'
 import { DeleteConfirmation } from '../PauseAccountModal/DeleteConformation'
+import { CongratsExcitedModal } from '../PauseAccountModal/CongratsExcitedModal/CongratsExcitedModal'
 
 const AccountModal = ({
   visible,
@@ -107,6 +108,8 @@ const AccountModal = ({
   const [isPauseModalVisible, setIPauseModalVisible] = useState<boolean>(false)
   const [isPaused, togglePause] = useState<boolean>(user?.paused)
   const [showInARelationshipModal, setShowInARelationshipModal] =
+    useState<boolean>(false)
+  const [showCongratsExcitedModal, setShowCongratsExcitedModal] =
     useState<boolean>(false)
   const { mutate: mutateUpdateUserProfile, isLoading } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
@@ -748,7 +751,7 @@ const AccountModal = ({
           visible={showInARelationshipModal}
           onCloseModal={() => setShowInARelationshipModal(false)}
           onDelete={() => {
-            //
+            setShowCongratsExcitedModal(true)
           }}
         />
         <DeleteConfirmation
@@ -761,6 +764,14 @@ const AccountModal = ({
             // navigation.navigate('AUTH_NAVIGATOR', {screen: 'LANDING_SCREEN', isDeleted: true})
             // navigation.navigate('AUTH_NAVIGATOR')
             setShowDeleteConfirmModal(false)
+          }}
+        />
+        <CongratsExcitedModal
+          visible={showCongratsExcitedModal}
+          onCloseModal={() => setShowCongratsExcitedModal(false)}
+          onDelete={() => {
+            mutateDeleteAccount()
+            setShowCongratsExcitedModal(false)
           }}
         />
       </AccountModalContent>

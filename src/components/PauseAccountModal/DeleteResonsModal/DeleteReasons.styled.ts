@@ -76,4 +76,9 @@ export const styles = StyleSheet.create({
     fontFamily: typography['poppins-semibold'],
     fontSize: 15,
   },
+  deleteConfirmCloseIcon: {
+    alignItems: 'flex-end',
+    marginRight: 30,
+    marginTop: 20,
+  },
 })

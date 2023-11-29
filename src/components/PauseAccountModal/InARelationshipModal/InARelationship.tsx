@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Image } from 'react-native'
 import FastImage from 'react-native-fast-image'
 import { RestyleText } from '../../ReStyleText'
@@ -13,8 +13,6 @@ import { palette, typography } from '../../../theme'
 import { dynamicCSS } from '../../../utils/styleUtils'
 import closeIcon from '../../../assets/icons/x-icon.png'
 
-import { CongretsExcitedModal } from '../CongretsExcitedModal/CongretsExcitedModal'
-
 const data = [
   { id: 1, title: 'I met them on Gather', showDivider: true },
   { id: 2, title: 'I met them outside of Gather', showDivider: true },
@@ -24,14 +22,12 @@ const data = [
 const InARelationship = ({
   visible,
   onCloseModal,
+  onDelete,
 }: {
   visible: boolean
   onCloseModal: () => void
   onDelete: () => void
 }) => {
-  const [selected, setSelected] = useState<number>(0)
-  const [showCongretsExcitedModal, setShowCongretsExcitedModal] =
-    useState<boolean>(false)
   return (
     <>
       <Modal
@@ -46,7 +42,9 @@ const InARelationship = ({
         onBackdropPress={onCloseModal}
         style={dynamicCSS('flex', 1)}>
         <Box paddingVertical={'large'} style={styles.container}>
-          <ReStyleButtonContainer style={styles.closeContainer}>
+          <ReStyleButtonContainer
+            onPress={onCloseModal}
+            style={styles.closeContainer}>
             <Image style={styles.imgStyle} source={closeIcon} />
           </ReStyleButtonContainer>
 
@@ -64,8 +62,7 @@ const InARelationship = ({
               <ReStyleButtonContainer
                 key={id}
                 onPress={() => {
-                  setSelected(id)
-                  setShowCongretsExcitedModal(true)
+                  onDelete()
                   onCloseModal()
                 }}
                 style={styles.itemContainer}>
@@ -74,11 +71,7 @@ const InARelationship = ({
                   style={styles.descStyle}>
                   {title}
                 </RestyleText>
-                <Box
-                  style={
-                    selected == id ? styles.radioSelected : styles.radioUnselect
-                  }
-                />
+                <Box style={styles.radioUnselect} />
               </ReStyleButtonContainer>
               {showDivider && (
                 <Box
@@ -90,19 +83,12 @@ const InARelationship = ({
             </>
           ))}
         </Box>
-        <ReStyleButtonContainer style={styles.cancel}>
+        <ReStyleButtonContainer onPress={onCloseModal} style={styles.cancel}>
           <RestyleText fontFamily={typography['poppins-semibold']}>
             Cancel
           </RestyleText>
         </ReStyleButtonContainer>
       </Modal>
-      <CongretsExcitedModal
-        visible={showCongretsExcitedModal}
-        onCloseModal={() => setShowCongretsExcitedModal(false)}
-        onDelete={() => {
-          alert('showInARelationshipModal')
-        }}
-      />
     </>
   )
 }

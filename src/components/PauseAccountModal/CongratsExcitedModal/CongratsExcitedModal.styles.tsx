@@ -26,20 +26,20 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 40,
   },
-  imgStyle: { height: 12, width: 12, tintColor: palette.black },
-  CongretsExcitedHeroImage: {
+  imgStyle: { height: 10, width: 10, tintColor: palette.black },
+  congratsExcitedHeroImage: {
     height: SCREEN_WIDTH * 0.58,
     width: '90%',
-    marginTop: SCREEN_HEIGHT * 0.033,
+    marginTop: SCREEN_HEIGHT * 0.02,
     resizeMode: 'center',
   },
   buttonContainer: {
     borderRadius: 40,
-    paddingVertical: 15,
-    paddingHorizontal: 10,
-    width: '60%',
+    paddingVertical: 17,
+    paddingHorizontal: 25,
+    // width: '60%',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: 25,
   },
 })
