@@ -3,10 +3,6 @@ import { palette } from '../../../theme'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants'
 import { IS_IOS } from '../../../constants/breakpoint'
 
-const MODAL_HEIGHT = SCREEN_HEIGHT * 0.505
-
-console.log(SCREEN_HEIGHT * 0.033)
-
 export const styles = StyleSheet.create({
   container: {
     justifyContent: 'flex-start',
@@ -57,5 +53,9 @@ export const styles = StyleSheet.create({
     marginTop: SCREEN_HEIGHT * 0.044,
   },
   imgStyle: { height: 10, width: 10, tintColor: palette.black },
-  heroImageStyle: { height: 150, width: '90%', marginTop: SCREEN_HEIGHT * 0.033 },
+  heroImageStyle: {
+    height: 150,
+    width: '90%',
+    marginTop: SCREEN_HEIGHT * 0.033,
+  },
 })

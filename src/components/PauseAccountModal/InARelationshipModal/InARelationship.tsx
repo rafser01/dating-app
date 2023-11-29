@@ -1,11 +1,11 @@
-import { Image, View } from 'react-native'
 import React, { useState } from 'react'
+import { Image } from 'react-native'
 import FastImage from 'react-native-fast-image'
 import { RestyleText } from '../../ReStyleText'
 import { Box } from '../../Box'
 import { styles } from './InARelationship.styles'
 import Modal from 'react-native-modal'
-import { TouchableOpacity } from 'react-native-gesture-handler'
+
 import { ReStyleButtonContainer } from '../../ButtonContainer/ButtonContainer'
 import DeleteDecisionHero from '../../../assets/images/Settings/deleteDecisionHeroBg.png'
 import { palette, typography } from '../../../theme'
@@ -29,7 +29,7 @@ const InARelationship = ({
   onCloseModal: () => void
   onDelete: () => void
 }) => {
-  const [selected, SetSelected] = useState<number>(0)
+  const [selected, setSelected] = useState<number>(0)
   const [showCongretsExcitedModal, setShowCongretsExcitedModal] =
     useState<boolean>(false)
   return (
@@ -62,9 +62,9 @@ const InARelationship = ({
           {data.map(({ id, title, showDivider }) => (
             <>
               <ReStyleButtonContainer
-                key={id} 
+                key={id}
                 onPress={() => {
-                  SetSelected(id)
+                  setSelected(id)
                   setShowCongretsExcitedModal(true)
                   onCloseModal()
                 }}
@@ -75,8 +75,9 @@ const InARelationship = ({
                   {title}
                 </RestyleText>
                 <Box
-                  
-                  style={ styles.radioUnselect }
+                  style={
+                    selected == id ? styles.radioSelected : styles.radioUnselect
+                  }
                 />
               </ReStyleButtonContainer>
               {showDivider && (

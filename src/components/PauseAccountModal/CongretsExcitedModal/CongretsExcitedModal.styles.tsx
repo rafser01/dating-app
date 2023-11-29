@@ -3,7 +3,6 @@ import { palette } from '../../../theme'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants'
 import { IS_IOS } from '../../../constants/breakpoint'
 
-
 export const styles = StyleSheet.create({
   container: {
     justifyContent: 'flex-start',

@@ -65,7 +65,9 @@ export const CongretsExcitedModal: React.FC<Props> = ({
               style={styles.buttonContainer}>
               <RestyleText
                 fontFamily={typography['poppins-semibold']}
-                color="white"> Delete my account
+                color="white">
+                {' '}
+                Delete my account
               </RestyleText>
             </ReStyleButtonContainer>
           </Box>

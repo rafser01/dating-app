@@ -1,11 +1,10 @@
-import { Image, View } from 'react-native'
 import React from 'react'
+import { Image } from 'react-native'
 import FastImage from 'react-native-fast-image'
 import { RestyleText } from '../../ReStyleText'
 import { Box } from '../../Box'
 import { styles } from './DeleteReasons.styled'
 import Modal from 'react-native-modal'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 import { ReStyleButtonContainer } from '../../ButtonContainer/ButtonContainer'
 import DeleteDecisionHero from '../../../assets/images/Settings/deleteDecisionHeroBg.png'
 import { palette, typography } from '../../../theme'
@@ -81,7 +80,8 @@ const DeleteReasons: React.FC<Props> = ({
                   style={styles.descStyle}>
                   {title}
                 </RestyleText>
-                <Box style={styles.radioUnselect} //false ? styles.radioSelected :
+                <Box
+                  style={styles.radioUnselect} //false ? styles.radioSelected :
                 />
               </ReStyleButtonContainer>
               {showDivider && (
