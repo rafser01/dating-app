@@ -17,7 +17,7 @@ import closeIcon from '../../../assets/icons/x-icon.png'
 const data = [
   { id: 1, title: 'I met someone', showDivider: true },
   { id: 2, title: 'I need a break from dating apps', showDivider: true },
-  { id: 3, title: "I'm Happy with my gather experience ", showDivider: true },
+  { id: 3, title: "I'm not happy with my Gather experience ", showDivider: true },
   { id: 4, title: 'Prefer not to say', showDivider: false },
 ]
 
@@ -77,12 +77,13 @@ const DeleteReasons = ({
             )}
           </>
         ))}
-        <ReStyleButtonContainer style={styles.cancel}>
+        
+      </View>
+      <ReStyleButtonContainer style={styles.cancel}>
           <RestyleText fontFamily={typography['poppins-semibold']}>
             Cancel
           </RestyleText>
         </ReStyleButtonContainer>
-      </View>
     </Modal>
   )
 }
