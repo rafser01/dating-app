@@ -33,13 +33,14 @@ const DeleteReasons = ({
   
   return (
     <Modal
-      animationType={'slide'}
-      backdropOpacity={1}
+      animationIn={'slideInUp'}
+      animationInTiming={400}
+      animationOut={"slideOutDown"}
+      animationOutTiming={200}
+      backdropOpacity={0.75}
       backdropColor={palette.grey8}
       transparent={false}
-      visible={visible}
-      useNativeDriver
-      useNativeDriverForBackdrop
+      isVisible={visible}
       onBackdropPress={onCloseModal}
       style={dynamicCSS('flex', 1)}>
       <View style={styles.container}>
