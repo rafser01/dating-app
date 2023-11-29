@@ -51,11 +51,10 @@ const DeleteReasons: React.FC<Props> = ({
       isVisible={visible}
       onBackdropPress={onCloseModal}
       style={dynamicCSS('flex', 1)}>
-      <View style={styles.container}>
+      <Box paddingVertical={'large'} style={styles.container}>
         <ReStyleButtonContainer style={styles.closeContainer}>
           <Image style={styles.imgStyle} source={closeIcon} />
         </ReStyleButtonContainer>
-
         <FastImage style={styles.heroImageStyle} source={DeleteDecisionHero} />
         <Box paddingHorizontal={'thirty'}>
           <RestyleText
@@ -65,29 +64,26 @@ const DeleteReasons: React.FC<Props> = ({
           </RestyleText>
           {data.map(({ id, title, showDivider }, index) => (
             <>
-              <Box
+              <ReStyleButtonContainer
                 key={id}
-                flexDirection="row"
-                justifyContent="space-between"
-                alignItems="center">
+                onPress={() => {
+                  if (index > 0) {
+                    setVisibleOfDelteOrPauseDecision(true)
+                    onCloseModal()
+                  } else {
+                    setShowInARelationshipModal(true)
+                    onCloseModal()
+                  }
+                }}
+                style={styles.itemContainer}>
                 <RestyleText
                   fontFamily={typography.poppins}
                   style={styles.descStyle}>
                   {title}
                 </RestyleText>
-                <TouchableOpacity
-                  onPress={() => {
-                    if (index > 0) {
-                      setVisibleOfDelteOrPauseDecision(true)
-                      onCloseModal()
-                    } else {
-                      setShowInARelationshipModal(true)
-                      onCloseModal()
-                    }
-                  }}
-                  style={styles.radioUnselect} //false ? styles.radioSelected :
+                <Box style={styles.radioUnselect} //false ? styles.radioSelected :
                 />
-              </Box>
+              </ReStyleButtonContainer>
               {showDivider && (
                 <Box
                   height={1}
@@ -98,7 +94,7 @@ const DeleteReasons: React.FC<Props> = ({
             </>
           ))}
         </Box>
-      </View>
+      </Box>
       <ReStyleButtonContainer style={styles.cancel}>
         <RestyleText fontFamily={typography['poppins-semibold']}>
           Cancel

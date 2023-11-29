@@ -37,7 +37,7 @@ export const DeleteOrPauseDecision: React.FC<Props> = ({
       isVisible={visible}
       onBackdropPress={onCloseModal}
       style={dynamicCSS('flex', 1)}>
-      <Box style={styles.deleteOrPauseContainer}>
+      <Box paddingVertical={'thirty'} style={styles.deleteOrPauseContainer}>
         <TouchableOpacity
           hitSlop={{ bottom: 20, right: 20, top: 20, left: 20 }}
           onPress={onCloseModal}

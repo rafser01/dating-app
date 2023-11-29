@@ -31,7 +31,7 @@ export const CongretsExcitedModal: React.FC<Props> = ({
       isVisible={visible}
       onBackdropPress={onCloseModal}
       style={dynamicCSS('flex', 1)}>
-      <Box style={styles.container}>
+      <Box paddingVertical={'thirty'} style={styles.container}>
         <TouchableOpacity style={styles.closeContainer}>
           <FastImage style={styles.imgStyle} source={closeIcon} />
         </TouchableOpacity>
@@ -65,9 +65,7 @@ export const CongretsExcitedModal: React.FC<Props> = ({
               style={styles.buttonContainer}>
               <RestyleText
                 fontFamily={typography['poppins-semibold']}
-                color="white">
-                {' '}
-                Delete my account{' '}
+                color="white"> Delete my account
               </RestyleText>
             </ReStyleButtonContainer>
           </Box>

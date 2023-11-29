@@ -45,7 +45,7 @@ const InARelationship = ({
         isVisible={visible}
         onBackdropPress={onCloseModal}
         style={dynamicCSS('flex', 1)}>
-        <View style={styles.container}>
+        <Box paddingVertical={'large'} style={styles.container}>
           <ReStyleButtonContainer style={styles.closeContainer}>
             <Image style={styles.imgStyle} source={closeIcon} />
           </ReStyleButtonContainer>
@@ -61,30 +61,24 @@ const InARelationship = ({
           </RestyleText>
           {data.map(({ id, title, showDivider }) => (
             <>
-              <Box
-                key={id}
-                flexDirection="row"
-                justifyContent="space-between"
-                alignItems="center"
-                paddingHorizontal={'thirty'}>
+              <ReStyleButtonContainer
+                key={id} 
+                onPress={() => {
+                  SetSelected(id)
+                  setShowCongretsExcitedModal(true)
+                  onCloseModal()
+                }}
+                style={styles.itemContainer}>
                 <RestyleText
                   fontFamily={typography.poppins}
                   style={styles.descStyle}>
                   {title}
                 </RestyleText>
-                <TouchableOpacity
-                  onPress={() => {
-                    SetSelected(id)
-                    setShowCongretsExcitedModal(true)
-                    onCloseModal()
-                  }}
-                  style={
-                    selected === id
-                      ? styles.radioSelected
-                      : styles.radioUnselect
-                  }
+                <Box
+                  
+                  style={ styles.radioUnselect }
                 />
-              </Box>
+              </ReStyleButtonContainer>
               {showDivider && (
                 <Box
                   height={1}
@@ -94,12 +88,12 @@ const InARelationship = ({
               )}
             </>
           ))}
-          <ReStyleButtonContainer style={styles.cancel}>
-            <RestyleText fontFamily={typography['poppins-semibold']}>
-              Cancel
-            </RestyleText>
-          </ReStyleButtonContainer>
-        </View>
+        </Box>
+        <ReStyleButtonContainer style={styles.cancel}>
+          <RestyleText fontFamily={typography['poppins-semibold']}>
+            Cancel
+          </RestyleText>
+        </ReStyleButtonContainer>
       </Modal>
       <CongretsExcitedModal
         visible={showCongretsExcitedModal}

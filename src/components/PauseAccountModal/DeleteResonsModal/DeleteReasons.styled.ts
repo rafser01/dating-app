@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native'
 import { palette, typography } from '../../../theme'
 
 import { SCREEN_HEIGHT } from '../../../constants'
+import { IS_IOS } from '../../../constants/breakpoint'
 
 export const MODAL_HEIGHT = SCREEN_HEIGHT * 0.6
 
@@ -9,11 +10,8 @@ export const styles = StyleSheet.create({
   container: {
     justifyContent: 'flex-start',
     backgroundColor: palette.white,
-    paddingTop: 10,
-    marginHorizontal: 10,
-    height: MODAL_HEIGHT,
+    marginHorizontal: IS_IOS ? 10 : 15,
     borderRadius: 10,
-    // paddingHorizontal: 30
   },
   closeContainer: {
     position: 'absolute',
@@ -34,6 +32,11 @@ export const styles = StyleSheet.create({
     marginVertical: 14,
     borderColor: palette.primary,
     borderWidth: 7,
+  },
+  itemContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   titleStyle: {
     paddingVertical: 20,
@@ -62,9 +65,7 @@ export const styles = StyleSheet.create({
     backgroundColor: palette.white,
     paddingTop: 10,
     marginHorizontal: 10,
-    height: SCREEN_HEIGHT * 0.7,
     borderRadius: 10,
-    // paddingHorizontal: 30
   },
   deleteOrPauseButton: {
     borderRadius: 30,
