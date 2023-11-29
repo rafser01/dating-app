@@ -13,7 +13,6 @@ import { Image, TouchableOpacity } from 'react-native'
 import Modal from 'react-native-modal'
 import { styles } from './DeleteResonsModal/DeleteReasons.styled'
 import { dynamicCSS } from '../../utils/styleUtils'
-import { SCREEN_HEIGHT } from '../../constants'
 
 type Props = {
   onDeleteConfirm: () => void
@@ -40,8 +39,7 @@ export const DeleteConfirmation: React.FC<Props> = ({
       isVisible={visible}
       onBackdropPress={onCloseModal}
       style={dynamicCSS('flex', 1)}>
-      <Box paddingBottom={'thirty'}
-        style={styles.deleteOrPauseContainer}>
+      <Box paddingBottom={'thirty'} style={styles.deleteOrPauseContainer}>
         <TouchableOpacity
           hitSlop={{ bottom: 20, right: 20, top: 20, left: 20 }}
           onPress={onCloseModal}
