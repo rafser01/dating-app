@@ -40,11 +40,8 @@ export const DeleteConfirmation: React.FC<Props> = ({
       isVisible={visible}
       onBackdropPress={onCloseModal}
       style={dynamicCSS('flex', 1)}>
-      <Box
-        style={[
-          styles.deleteOrPauseContainer,
-          { height: SCREEN_HEIGHT * 0.6 },
-        ]}>
+      <Box paddingBottom={'thirty'}
+        style={styles.deleteOrPauseContainer}>
         <TouchableOpacity
           hitSlop={{ bottom: 20, right: 20, top: 20, left: 20 }}
           onPress={onCloseModal}
@@ -72,7 +69,7 @@ export const DeleteConfirmation: React.FC<Props> = ({
               {translate('deleteAccountModal.deleteConfirmDescription')}
             </RestyleText>
           </Box>
-          <Box style={dynamicCSS('marginTop', '8%')}>
+          <Box style={dynamicCSS('marginVertical', '8%')}>
             <Box alignItems="flex-start">
               <TouchableOpacity
                 onPress={onDeleteConfirm}

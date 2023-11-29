@@ -63,8 +63,7 @@ export const styles = StyleSheet.create({
   deleteOrPauseContainer: {
     justifyContent: 'flex-start',
     backgroundColor: palette.white,
-    paddingTop: 10,
-    marginHorizontal: 10,
+    marginHorizontal: IS_IOS ? 10 : 20,
     borderRadius: 10,
   },
   deleteOrPauseButton: {
