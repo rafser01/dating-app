@@ -10,6 +10,7 @@ import closeIcon from '../../../assets/icons/x-icon.png'
 import { RestyleText } from '../../ReStyleText'
 import CongretsSoExcited from '../../../assets/images/Settings/congretSoExcitedHeroBg.png'
 import { TouchableOpacity } from 'react-native'
+import { translate } from '../../../i18n'
 
 type Props = {
   visible: boolean
@@ -55,8 +56,7 @@ export const CongretsExcitedModal: React.FC<Props> = ({
             <RestyleText
               fontFamily={typography['poppins']}
               style={styles.descStyle}>
-              Deleting your account will permanently erase convos with your
-              connections
+              {translate('deleteAccountModal.description')}
             </RestyleText>
           </Box>
           <Box>
@@ -66,8 +66,7 @@ export const CongretsExcitedModal: React.FC<Props> = ({
               <RestyleText
                 fontFamily={typography['poppins-semibold']}
                 color="white">
-                {' '}
-                Delete my account{' '}
+                Delete my account
               </RestyleText>
             </ReStyleButtonContainer>
           </Box>

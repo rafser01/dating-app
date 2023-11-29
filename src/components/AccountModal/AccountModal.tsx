@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useQueryClient, useMutation } from 'react-query'
 import { Linking, Platform, Switch, TouchableOpacity, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { CommonActions, useNavigation } from '@react-navigation/native'
 import { useTheme } from 'styled-components'
 import { List } from 'react-native-paper'
 import FastImage from 'react-native-fast-image'
@@ -63,6 +63,7 @@ import PauseAccountModal from '../PauseAccountModal'
 import DeleteReasons from '../PauseAccountModal/DeleteResonsModal/DeleteReasons'
 import { DeleteOrPauseDecision } from '../PauseAccountModal/DeleteResonsModal/DeleteOrPauseDecision'
 import InARelationship from '../PauseAccountModal/InARelationshipModal/InARelationship'
+import { DeleteConfirmation } from '../PauseAccountModal/DeleteConformation'
 
 const AccountModal = ({
   visible,
@@ -77,6 +78,8 @@ const AccountModal = ({
   const { clearMessagesFromRedux, setUser, setConversations } =
     useSendbirdContext()
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
+  const [showDeleteConfirmModal, setShowDeleteConfirmModal] =
+    useState<boolean>(false)
   const [showLoader, setShowLoader] = useState<boolean>(false)
   const [showDeleteOrPauseDecision, setVisibleOfDelteOrPauseDecision] =
     useState<boolean>(false)
@@ -211,12 +214,11 @@ const AccountModal = ({
     }
     return title
   }
-  // eslint-disable-next-line
-  const { mutate: mutateDeleteAccount } = useMutation(
-    () => deleteUserAccount(),
-    {
+
+  const { mutate: mutateDeleteAccount, isLoading: isLoadingForDeletion } =
+    useMutation(() => deleteUserAccount(), {
       onSuccess: async () => {
-        navigation.navigate('SURVEY_SCREEN' as never)
+        // navigation.navigate('SURVEY_SCREEN' as never)
         clearMessagesFromRedux()
         setCurrentUserRoute(null)
 
@@ -225,9 +227,21 @@ const AccountModal = ({
         dispatch(updateLikes([]))
 
         sendbird.disconnect()
+        // queryClient.clear()
+        const resetAction = CommonActions.reset({
+          index: 0,
+          routes: [{ name: 'AUTH_NAVIGATOR' }],
+        })
+        navigation.dispatch(resetAction)
+        logout()
+
+        await storage.setString('isDeleted', 'true')
+        navigation.navigate('AUTH_NAVIGATOR', {
+          screen: 'LANDING_SCREEN',
+          isDeleted: true,
+        })
       },
-    }
-  )
+    })
   return (
     <SafeAreaView>
       <AccountModalContent
@@ -658,7 +672,13 @@ const AccountModal = ({
               <Box>
                 <AccountModalAction
                   center={true}
-                  onPress={() => setShowDeleteModal(true)}>
+                  onPress={() => {
+                    if (user?.paused) {
+                      setShowDeleteConfirmModal(true)
+                      return
+                    }
+                    setShowDeleteModal(true)
+                  }}>
                   <RestyleText
                     fontFamily={typography['poppins-medium']}
                     fontSize={14}
@@ -679,7 +699,7 @@ const AccountModal = ({
             </Box>
           </Box>
         </ScrollView>
-        {isLoading ? (
+        {isLoading || isLoadingForDeletion ? (
           <Box style={styles.loader}>
             <Indicator color={palette.grey5} size={40} />
           </Box>
@@ -715,7 +735,10 @@ const AccountModal = ({
             setIPauseModalVisible(true)
             setVisibleOfDelteOrPauseDecision(false)
           }}
-          onDeleteAction={() => setShowDeleteModal(true)}
+          onDeleteAction={() => {
+            setShowDeleteConfirmModal(true)
+            setVisibleOfDelteOrPauseDecision(false)
+          }}
           onCloseModal={() => {
             setVisibleOfDelteOrPauseDecision(false)
           }}
@@ -725,7 +748,19 @@ const AccountModal = ({
           visible={showInARelationshipModal}
           onCloseModal={() => setShowInARelationshipModal(false)}
           onDelete={() => {
-            alert('showInARelationshipModal')
+            //
+          }}
+        />
+        <DeleteConfirmation
+          visible={showDeleteConfirmModal}
+          onCloseModal={() => {
+            setShowDeleteConfirmModal(false)
+          }}
+          onDeleteConfirm={() => {
+            mutateDeleteAccount()
+            // navigation.navigate('AUTH_NAVIGATOR', {screen: 'LANDING_SCREEN', isDeleted: true})
+            // navigation.navigate('AUTH_NAVIGATOR')
+            setShowDeleteConfirmModal(false)
           }}
         />
       </AccountModalContent>
