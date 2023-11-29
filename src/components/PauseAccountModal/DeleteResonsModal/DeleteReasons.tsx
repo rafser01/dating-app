@@ -14,6 +14,7 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants'
 import { dynamicCSS } from '../../../utils/styleUtils'
 import closeIcon from '../../../assets/icons/x-icon.png'
 import { translate } from '../../../i18n'
+import InARelationship from '../InARelationshipModal/InARelationship'
 
 const data = [
   { id: 1, title: 'I met someone', showDivider: true },
@@ -34,23 +35,26 @@ const DeleteReasons: React.FC<Props> = ({
   onDelete,
   setVisibleOfDelteOrPauseDecision
 }) => {
-  
+  const [selected, SetSelected] = useState<number>(null)
+  const [showInARelationshipModal, setShowInARelationshipModal] = useState<boolean>(false)
+  const [showDeleteOrPauseModal,setShowDeleteOrPauseModal] = useState<boolean>(false)
   return (
-    <Modal
-      animationIn={'slideInUp'}
-      animationInTiming={400}
-      animationOut={"slideOutDown"}
-      animationOutTiming={200}
-      backdropOpacity={0.75}
-      backdropColor={palette.grey8}
-      transparent={false}
-      isVisible={visible}
-      onBackdropPress={onCloseModal}
-      style={dynamicCSS('flex', 1)}>
-      <View style={styles.container}>
-        <ReStyleButtonContainer style={styles.closeContainer}>
-          <Image style={styles.imgStyle} source={closeIcon} />
-        </ReStyleButtonContainer>
+    <>
+      <Modal
+        animationIn={'slideInUp'}
+        animationInTiming={400}
+        animationOut={"slideOutDown"}
+        animationOutTiming={200}
+        backdropOpacity={0.75}
+        backdropColor={palette.grey8}
+        transparent={false}
+        isVisible={visible}
+        onBackdropPress={onCloseModal}
+        style={dynamicCSS('flex', 1)}>
+        <View style={styles.container}>
+          <ReStyleButtonContainer style={styles.closeContainer}>
+            <Image style={styles.imgStyle} source={closeIcon} />
+          </ReStyleButtonContainer>
 
         <FastImage style={styles.heroImageStyle} source={DeleteDecisionHero} />
         <Box paddingHorizontal={'thirty'}>
@@ -78,6 +82,10 @@ const DeleteReasons: React.FC<Props> = ({
                     setVisibleOfDelteOrPauseDecision(true)
                     onCloseModal()
                   }
+                  if(index==0){
+                    setShowInARelationshipModal(true)
+                    onCloseModal()
+                  } 
                 }}
                 style={false ? styles.radioSelected : styles.radioUnselect}
               />
@@ -90,12 +98,20 @@ const DeleteReasons: React.FC<Props> = ({
         </Box>
         
       </View>
-      <ReStyleButtonContainer style={styles.cancel}>
-          <RestyleText fontFamily={typography['poppins-semibold']}>
-            Cancel
-          </RestyleText>
-        </ReStyleButtonContainer>
-    </Modal>
+        <ReStyleButtonContainer style={styles.cancel}>
+            <RestyleText fontFamily={typography['poppins-semibold']}>
+              Cancel
+            </RestyleText>
+          </ReStyleButtonContainer>
+        </Modal>
+      {/* <InARelationship /> */}
+      <InARelationship 
+        visible={showInARelationshipModal}
+        onCloseModal={() => setShowInARelationshipModal(false)}
+        onDelete={() => {alert('showInARelationshipModal') }}
+        />
+    </>
+    
   )
 }
 

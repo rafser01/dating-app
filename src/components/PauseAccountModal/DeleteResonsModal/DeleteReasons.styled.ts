@@ -1,6 +1,5 @@
 import { StyleSheet } from "react-native";
 import { palette } from "../../../theme";
-
 import { SCREEN_HEIGHT } from "../../../constants";
 
 export const MODAL_HEIGHT = SCREEN_HEIGHT * 0.60
