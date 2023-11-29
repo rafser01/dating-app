@@ -11,7 +11,7 @@ import { TouchableOpacity } from 'react-native'
 import Modal from 'react-native-modal'
 import { styles } from './DeleteResonsModal/DeleteReasons.styled'
 import { dynamicCSS } from '../../utils/styleUtils'
-import { SCREEN_HEIGHT } from '../../constants'
+import { BlurView } from '@react-native-community/blur'
 
 type Props = {
   visible: boolean
@@ -25,17 +25,15 @@ export const DeleteSuccess: React.FC<Props> = ({ visible, onCloseModal }) => {
       animationInTiming={400}
       animationOut={'slideOutDown'}
       animationOutTiming={200}
-      backdropOpacity={0.9}
-      backdropColor={palette.grey8}
+      backdropOpacity={1}
+      customBackdrop={
+        <BlurView blurType='light' blurRadius={10} blurAmount={12} style={styles.blurEffect} />
+      }
       transparent={true}
       isVisible={visible}
       onBackdropPress={onCloseModal}
       style={dynamicCSS('flex', 1)}>
-      <Box
-        style={[
-          styles.deleteOrPauseContainer,
-          { height: SCREEN_HEIGHT * 0.6 },
-        ]}>
+      <Box paddingBottom={'thirty'} style={styles.deleteOrPauseContainer}>
         <Box justifyContent="center" alignItems="center">
           <FastImage
             style={styles.deletePauseHeroImage}

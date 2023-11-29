@@ -80,4 +80,5 @@ export const styles = StyleSheet.create({
     marginRight: 30,
     marginTop: 20,
   },
+  blurEffect: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
 })
