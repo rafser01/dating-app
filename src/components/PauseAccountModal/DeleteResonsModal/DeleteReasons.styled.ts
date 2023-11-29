@@ -14,9 +14,9 @@ export const styles = StyleSheet.create({
     borderRadius: 10,
   },
   closeContainer: {
-    position: 'absolute',
-    right: 20,
-    top: 30,
+    alignItems: 'flex-end',
+    marginRight: 30,
+    marginTop: 20,
   },
   radioUnselect: {
     width: 16,

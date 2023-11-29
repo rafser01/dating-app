@@ -372,7 +372,8 @@
     "confirmDelete": "Confirm delete",
     "deleteMyAccount": "Delete my account",
     "deleteConfirmDescription": "Deleting your account will permanently erase convos with your connections.",
-    "congratsWeAreSoExcited": "Congrats! We are so excited"
+    "congratsWeAreSoExcited": "Congrats! We are so excited",
+    "yourAccountIsDeleted": "Your account is deleted"
   },
   "disableNotificationsModal": {
     "areYouSure": "Are you sure?",

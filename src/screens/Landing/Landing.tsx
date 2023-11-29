@@ -23,27 +23,36 @@ import { RestyleText } from '../../components/ReStyleText'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { storage } from '../../utils'
+import { DeleteSuccess } from '../../components/PauseAccountModal/DeleteSuccessFull'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
   const [cookiePolicyVisible, setCookiePolicyVisible] = useState(false)
   const [privacyPolicyVisible, setPrivacyPolicyVisible] = useState(false)
-
+  const [isDeletedModal, setDeletedConfirmModalVisibility] =
+    useState<boolean>(false)
   useEffect(() => {
     storage.getString('isDeleted').then((r) => {
-      // eslint-disable-next-line
-      console.log('------ ', r)
+      if (r) {
+        setDeletedConfirmModalVisibility(true)
+        storage.remove('isDeleted')
+      }
     })
   }, [])
 
   return (
-    // <LandingContainer>
     <ImageBackground style={dynamicCSS('flex', 1)} source={LandingBG}>
       <WebViewModal
         uri={Url.TERMS_OF_SERVICE}
         visible={termsOfServiceVisible}
         onRequestClose={() => {
           setTermsOfServiceVisible(false)
+        }}
+      />
+      <DeleteSuccess
+        visible={isDeletedModal}
+        onCloseModal={() => {
+          setDeletedConfirmModalVisibility(false)
         }}
       />
       <WebViewModal
