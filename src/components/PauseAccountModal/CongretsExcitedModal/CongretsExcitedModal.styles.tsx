@@ -1,6 +1,6 @@
-import { StyleSheet } from "react-native";
-import { palette } from "../../../theme";
-import { SCREEN_HEIGHT } from "../../../constants";
+import { StyleSheet } from 'react-native'
+import { palette } from '../../../theme'
+import { SCREEN_HEIGHT } from '../../../constants'
 
 const MODAL_HEIGHT = SCREEN_HEIGHT * 0.63
 
@@ -44,7 +44,12 @@ export const styles = StyleSheet.create({
     marginTop: 40,
   },
   imgStyle: { height: 10, width: 10, tintColor: palette.black },
-  CongretsExcitedHeroImage: { height: 250, width: '90%', marginTop: 30, resizeMode:'center' },
+  CongretsExcitedHeroImage: {
+    height: 250,
+    width: '90%',
+    marginTop: 30,
+    resizeMode: 'center',
+  },
   buttonContainer: {
     borderRadius: 40,
     paddingVertical: 14,
@@ -52,6 +57,6 @@ export const styles = StyleSheet.create({
     width: '60%',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 20
+    marginTop: 20,
   },
 })

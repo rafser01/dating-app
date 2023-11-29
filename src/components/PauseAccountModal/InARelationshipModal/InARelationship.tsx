@@ -9,30 +9,29 @@ import { TouchableOpacity } from 'react-native-gesture-handler'
 import { ReStyleButtonContainer } from '../../ButtonContainer/ButtonContainer'
 import DeleteDecisionHero from '../../../assets/images/Settings/deleteDecisionHeroBg.png'
 import { palette, typography } from '../../../theme'
-import { DynamicDivider } from '../../Divider'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants'
+
 import { dynamicCSS } from '../../../utils/styleUtils'
 import closeIcon from '../../../assets/icons/x-icon.png'
-import DeleteOrPause from '../DeleteOrPauseModal/DeleteOrPause'
+
 import { CongretsExcitedModal } from '../CongretsExcitedModal/CongretsExcitedModal'
 
 const data = [
   { id: 1, title: 'I met them on Gather', showDivider: true },
   { id: 2, title: 'I met them outside of Gather', showDivider: true },
-  { id: 3, title: "Prefer not to say", showDivider: false },
+  { id: 3, title: 'Prefer not to say', showDivider: false },
 ]
 
 const InARelationship = ({
   visible,
   onCloseModal,
-  onDelete,
 }: {
   visible: boolean
   onCloseModal: () => void
   onDelete: () => void
 }) => {
   const [selected, SetSelected] = useState<number>(0)
-  const [showCongretsExcitedModal, setShowCongretsExcitedModal] = useState<boolean>(false)
+  const [showCongretsExcitedModal, setShowCongretsExcitedModal] =
+    useState<boolean>(false)
   return (
     <>
       <Modal

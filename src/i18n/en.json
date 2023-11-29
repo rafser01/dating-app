@@ -172,7 +172,7 @@
     "HelpCenter": "Help Center",
     "boost": "Boost",
     "superLikes": "Superlikes",
-    "whyAreYouLeaving":"Why are you leaving Gather",
+    "whyAreYouLeaving": "Why are you leaving Gather",
     "howAboutAPauseInstead": "How about a pause instead?",
     "keepYourAccountWithoutBeingShowToOthers": "Keep your account without being shown to others. You can still chat with your current matches."
   },
@@ -358,7 +358,8 @@
     "Profile": "Profile",
     "Pause": "Pause",
     "PausingPrevent": "Pausing prevents your profile from being shown to new people. You can still chat with your current matches",
-    "deleteAccount": "Delete Account"
+    "deleteAccount": "Delete Account",
+    "pauseAccount": "Pause Account"
   },
   "pauseAccountModal": {
     "title": "We're pausing your profile",
