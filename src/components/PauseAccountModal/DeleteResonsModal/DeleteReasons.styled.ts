@@ -1,7 +1,9 @@
 import { StyleSheet } from "react-native";
 import { palette } from "../../../theme";
 
+import { SCREEN_HEIGHT } from "../../../constants";
 
+const MODAL_HEIGHT = SCREEN_HEIGHT * 0.66
 
 export const styles = StyleSheet.create({
     container: {
@@ -9,7 +11,7 @@ export const styles = StyleSheet.create({
         backgroundColor: palette.white,
         paddingTop: 10,
         marginHorizontal: 10,
-        height: 520,
+        height: MODAL_HEIGHT,
         borderRadius: 10,
       },
       closeContainer: {
