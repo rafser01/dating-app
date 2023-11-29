@@ -24,7 +24,7 @@ import {
   styles,
   LegalItem,
 } from './AccountModal.styled'
-import DeleteAccountModal from '../DeleteAccountModal'
+// import DeleteAccountModal from '../DeleteAccountModal'
 import { useRouteContext } from '../../contexts/route'
 import { useSendbirdContext } from '../../contexts/senbird'
 import { ScrollView } from 'react-native-gesture-handler'
@@ -77,7 +77,8 @@ const AccountModal = ({
     useSendbirdContext()
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
   const [showLoader, setShowLoader] = useState<boolean>(false)
-  const [showDeleteOrPauseDecision, setVisibleOfDelteOrPauseDecision] = useState<boolean>(false)
+  const [showDeleteOrPauseDecision, setVisibleOfDelteOrPauseDecision] =
+    useState<boolean>(false)
   const dispatch = useDispatch<AppDispatch>()
   const { conversations } = useSelector((state: RootState) => state.matches)
 
@@ -207,6 +208,7 @@ const AccountModal = ({
     }
     return title
   }
+  // eslint-disable-next-line
   const { mutate: mutateDeleteAccount } = useMutation(
     () => deleteUserAccount(),
     {
@@ -693,15 +695,28 @@ const AccountModal = ({
           onCloseModal={() => setIPauseModalVisible(false)}
         />
         {/* =-=-= just test  =-=-= */}
-        <DeleteReasons 
-        setVisibleOfDelteOrPauseDecision={setVisibleOfDelteOrPauseDecision}
-        visible={showDeleteModal}
-        onCloseModal={() => setShowDeleteModal(false)}
-        onDelete={() => {alert('delete') }}
+        <DeleteReasons
+          setVisibleOfDelteOrPauseDecision={setVisibleOfDelteOrPauseDecision}
+          visible={showDeleteModal}
+          onCloseModal={() => setShowDeleteModal(false)}
+          onDelete={() => {
+            alert('delete')
+          }}
         />
-        <DeleteOrPauseDecision onCloseModal={() => {
-          setVisibleOfDelteOrPauseDecision(false)
-        }}  visible={showDeleteOrPauseDecision}/>
+        <DeleteOrPauseDecision
+          onPauseAction={() => {
+            mutateUpdateUserProfile({
+              paused: true,
+            })
+            setIPauseModalVisible(true)
+            setVisibleOfDelteOrPauseDecision(false)
+          }}
+          onDeleteAction={() => setShowDeleteModal(true)}
+          onCloseModal={() => {
+            setVisibleOfDelteOrPauseDecision(false)
+          }}
+          visible={showDeleteOrPauseDecision}
+        />
       </AccountModalContent>
     </SafeAreaView>
   )

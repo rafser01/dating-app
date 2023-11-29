@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native'
-import { SCREEN_WIDTH } from '../../constants'
-import { palette } from '../../theme'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
+import { palette, typography } from '../../theme'
 
-const MARGIN_X_MODAL = SCREEN_WIDTH * 0.05
+const MARGIN_X_MODAL = SCREEN_WIDTH * 0.07
 const IMAGE_SIZE = SCREEN_WIDTH * 0.6
 
 export const styles = StyleSheet.create({
@@ -12,8 +12,8 @@ export const styles = StyleSheet.create({
     alignContent: 'center',
     alignSelf: 'center',
     borderRadius: 10,
-    minHeight: 460,
-    maxHeight: 480,
+    // minHeight: 460,
+    maxHeight: SCREEN_HEIGHT * 0.6,
     marginHorizontal: MARGIN_X_MODAL,
     backgroundColor: palette.white,
   },
@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
     height: IMAGE_SIZE,
   },
   titleStyle: {
-    fontSize: 26,
+    fontSize: 27,
   },
 
   descStyle: {
@@ -33,7 +33,18 @@ export const styles = StyleSheet.create({
   },
   buttonContainer: {
     marginTop: 35,
-    width: '40%',
+    alignItems: 'flex-start',
+  },
+  button: {
+    backgroundColor: palette.primary,
+    borderRadius: 30,
+    paddingVertical: 16,
+    paddingHorizontal: 32,
+  },
+  buttonLabel: {
+    fontFamily: typography['poppins-medium'],
+    fontSize: 16,
+    color: palette.white,
   },
   cancel: { alignItems: 'center', marginTop: 60 },
 })

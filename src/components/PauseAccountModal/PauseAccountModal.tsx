@@ -8,8 +8,9 @@ import { Box } from '../Box'
 import FastImage from 'react-native-fast-image'
 import { RestyleText } from '../ReStyleText'
 import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
-import Button from '../Button'
+
 import { Modal } from 'react-native-paper'
+import { TouchableOpacity } from 'react-native'
 
 // import { ampli } from '../../ampli'
 
@@ -33,7 +34,7 @@ const PauseAccountModal = ({
         <FastImage source={PauseModalImage} style={styles.imgStyle} />
       </Box>
       {/* =-=-= Content Container =-=-= */}
-      <Box marginLeft={'thirty'}>
+      <Box marginHorizontal={'thirty'}>
         <RestyleText
           fontFamily={typography['TiemposHeadline-Semibold']}
           style={styles.titleStyle}>
@@ -46,9 +47,14 @@ const PauseAccountModal = ({
         </RestyleText>
         <ReStyleButtonContainer style={styles.buttonContainer}>
           {/* =-=-= Ok Button =-=-= */}
-          <Button onPress={onCloseModal}>
+          {/* <Button onPress={onCloseModal}>
             {translate('pauseAccountModal.okGotIt')}
-          </Button>
+          </Button> */}
+          <TouchableOpacity onPress={onCloseModal} style={styles.button}>
+            <RestyleText style={styles.buttonLabel}>
+              {translate('pauseAccountModal.okGotIt')}
+            </RestyleText>
+          </TouchableOpacity>
         </ReStyleButtonContainer>
       </Box>
       {onCancelPress && (
