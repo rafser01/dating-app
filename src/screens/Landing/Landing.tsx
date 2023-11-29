@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { ImageBackground, StyleSheet } from 'react-native'
 
 import {
@@ -22,11 +22,19 @@ import { Box } from '../../components/Box'
 import { RestyleText } from '../../components/ReStyleText'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import { storage } from '../../utils'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
   const [cookiePolicyVisible, setCookiePolicyVisible] = useState(false)
   const [privacyPolicyVisible, setPrivacyPolicyVisible] = useState(false)
+
+  useEffect(() => {
+    storage.getString('isDeleted').then((r) => {
+      // eslint-disable-next-line
+      console.log('------ ', r)
+    })
+  }, [])
 
   return (
     // <LandingContainer>

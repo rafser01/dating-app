@@ -369,7 +369,9 @@
   "deleteAccountModal": {
     "areYouSure": "Are you sure?",
     "description": "Deleting your account will permanently erase convos with your matches.",
-    "confirmDelete": "Confirm delete"
+    "confirmDelete": "Confirm delete",
+    "deleteMyAccount": "Delete my account",
+    "deleteConfirmDescription": "Deleting your account will permanently erase convos with your connections."
   },
   "disableNotificationsModal": {
     "areYouSure": "Are you sure?",
