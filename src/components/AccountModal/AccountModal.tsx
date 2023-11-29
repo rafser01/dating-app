@@ -721,59 +721,66 @@ const AccountModal = ({
           onCloseModal={() => setIPauseModalVisible(false)}
         />
         {/* =-=-= just test  =-=-= */}
-        <DeleteReasons
-          setVisibleOfDelteOrPauseDecision={setVisibleOfDelteOrPauseDecision}
-          visible={showDeleteModal}
-          onCloseModal={() => setShowDeleteModal(false)}
-          onDelete={() => {
-            alert('delete')
-          }}
-          setShowInARelationshipModal={setShowInARelationshipModal}
-        />
-        <DeleteOrPauseDecision
-          onPauseAction={() => {
-            mutateUpdateUserProfile({
-              paused: true,
-            })
-            setIPauseModalVisible(true)
-            setVisibleOfDelteOrPauseDecision(false)
-          }}
-          onDeleteAction={() => {
-            setShowDeleteConfirmModal(true)
-            setVisibleOfDelteOrPauseDecision(false)
-          }}
-          onCloseModal={() => {
-            setVisibleOfDelteOrPauseDecision(false)
-          }}
-          visible={showDeleteOrPauseDecision}
-        />
-        <InARelationship
-          visible={showInARelationshipModal}
-          onCloseModal={() => setShowInARelationshipModal(false)}
-          onDelete={() => {
-            setShowCongratsExcitedModal(true)
-          }}
-        />
-        <DeleteConfirmation
-          visible={showDeleteConfirmModal}
-          onCloseModal={() => {
-            setShowDeleteConfirmModal(false)
-          }}
-          onDeleteConfirm={() => {
-            mutateDeleteAccount()
-            // navigation.navigate('AUTH_NAVIGATOR', {screen: 'LANDING_SCREEN', isDeleted: true})
-            // navigation.navigate('AUTH_NAVIGATOR')
-            setShowDeleteConfirmModal(false)
-          }}
-        />
-        <CongratsExcitedModal
-          visible={showCongratsExcitedModal}
-          onCloseModal={() => setShowCongratsExcitedModal(false)}
-          onDelete={() => {
-            mutateDeleteAccount()
-            setShowCongratsExcitedModal(false)
-          }}
-        />
+        {showDeleteModal ? (
+          <DeleteReasons
+            setVisibleOfDelteOrPauseDecision={setVisibleOfDelteOrPauseDecision}
+            visible={showDeleteModal}
+            onCloseModal={() => setShowDeleteModal(false)}
+            setShowInARelationshipModal={setShowInARelationshipModal}
+          />
+        ) : null}
+        {showDeleteOrPauseDecision ? (
+          <DeleteOrPauseDecision
+            onPauseAction={() => {
+              mutateUpdateUserProfile({
+                paused: true,
+              })
+              setIPauseModalVisible(true)
+              setVisibleOfDelteOrPauseDecision(false)
+            }}
+            onDeleteAction={() => {
+              setShowDeleteConfirmModal(true)
+              setVisibleOfDelteOrPauseDecision(false)
+            }}
+            onCloseModal={() => {
+              setVisibleOfDelteOrPauseDecision(false)
+            }}
+            visible={showDeleteOrPauseDecision}
+          />
+        ) : null}
+        {showInARelationshipModal ? (
+          <InARelationship
+            visible={showInARelationshipModal}
+            onCloseModal={() => setShowInARelationshipModal(false)}
+            onDelete={() => {
+              setShowCongratsExcitedModal(true)
+            }}
+          />
+        ) : null}
+        {showDeleteConfirmModal ? (
+          <DeleteConfirmation
+            visible={showDeleteConfirmModal}
+            onCloseModal={() => {
+              setShowDeleteConfirmModal(false)
+            }}
+            onDeleteConfirm={() => {
+              mutateDeleteAccount()
+              // navigation.navigate('AUTH_NAVIGATOR', {screen: 'LANDING_SCREEN', isDeleted: true})
+              // navigation.navigate('AUTH_NAVIGATOR')
+              setShowDeleteConfirmModal(false)
+            }}
+          />
+        ) : null}
+        {showCongratsExcitedModal ? (
+          <CongratsExcitedModal
+            visible={showCongratsExcitedModal}
+            onCloseModal={() => setShowCongratsExcitedModal(false)}
+            onDelete={() => {
+              mutateDeleteAccount()
+              setShowCongratsExcitedModal(false)
+            }}
+          />
+        ) : null}
       </AccountModalContent>
     </SafeAreaView>
   )

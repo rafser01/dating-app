@@ -13,6 +13,7 @@ import { Image, TouchableOpacity } from 'react-native'
 import Modal from 'react-native-modal'
 import { styles } from './DeleteResonsModal/DeleteReasons.styled'
 import { dynamicCSS } from '../../utils/styleUtils'
+import { IS_IOS } from '../../constants/breakpoint'
 
 type Props = {
   onDeleteConfirm: () => void
@@ -53,7 +54,7 @@ export const DeleteConfirmation: React.FC<Props> = ({
             source={DeleteConfirmationSource}
           />
         </Box>
-        <Box paddingHorizontal={'thirty'}>
+        <Box style={dynamicCSS('paddingHorizontal', IS_IOS ? 20 : 30)}>
           <Box>
             <RestyleText
               fontFamily={typography['TiemposHeadline-Semibold']}

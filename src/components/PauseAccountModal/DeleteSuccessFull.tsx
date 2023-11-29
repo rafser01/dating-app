@@ -27,7 +27,12 @@ export const DeleteSuccess: React.FC<Props> = ({ visible, onCloseModal }) => {
       animationOutTiming={200}
       backdropOpacity={1}
       customBackdrop={
-        <BlurView blurType='light' blurRadius={10} blurAmount={12} style={styles.blurEffect} />
+        <BlurView
+          blurType="light"
+          blurRadius={10}
+          blurAmount={12}
+          style={styles.blurEffect}
+        />
       }
       transparent={true}
       isVisible={visible}

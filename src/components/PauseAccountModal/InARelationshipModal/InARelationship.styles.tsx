@@ -11,9 +11,9 @@ export const styles = StyleSheet.create({
     borderRadius: 10,
   },
   closeContainer: {
-    position: 'absolute',
-    right: 20,
-    top: 30,
+    alignItems: 'flex-end',
+    marginRight: 30,
+    marginTop: 10,
   },
   radioUnselect: {
     width: 16,
@@ -56,6 +56,6 @@ export const styles = StyleSheet.create({
   heroImageStyle: {
     height: 150,
     width: '90%',
-    marginTop: SCREEN_HEIGHT * 0.033,
+    marginTop: SCREEN_HEIGHT * 0.02,
   },
 })

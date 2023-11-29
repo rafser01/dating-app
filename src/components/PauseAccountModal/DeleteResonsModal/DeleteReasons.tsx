@@ -28,7 +28,7 @@ type Props = {
   setVisibleOfDelteOrPauseDecision: () => void
   visible: boolean
   onCloseModal: () => void
-  onDelete: () => void
+
   setShowInARelationshipModal: () => void
 }
 const DeleteReasons: React.FC<Props> = ({
@@ -51,7 +51,9 @@ const DeleteReasons: React.FC<Props> = ({
       onBackdropPress={onCloseModal}
       style={dynamicCSS('flex', 1)}>
       <Box paddingVertical={'large'} style={styles.container}>
-        <ReStyleButtonContainer style={styles.closeContainer}>
+        <ReStyleButtonContainer
+          onPress={onCloseModal}
+          style={styles.closeContainer}>
           <Image style={styles.imgStyle} source={closeIcon} />
         </ReStyleButtonContainer>
         <FastImage style={styles.heroImageStyle} source={DeleteDecisionHero} />
@@ -62,16 +64,15 @@ const DeleteReasons: React.FC<Props> = ({
             {translate('settings.whyAreYouLeaving')}
           </RestyleText>
           {data.map(({ id, title, showDivider }, index) => (
-            <>
+            <Box key={id}>
               <ReStyleButtonContainer
-                key={id}
                 onPress={() => {
                   if (index > 0) {
+                    onCloseModal()
                     setVisibleOfDelteOrPauseDecision(true)
-                    onCloseModal()
                   } else {
-                    setShowInARelationshipModal(true)
                     onCloseModal()
+                    setShowInARelationshipModal(true)
                   }
                 }}
                 style={styles.itemContainer}>
@@ -91,11 +92,11 @@ const DeleteReasons: React.FC<Props> = ({
                   marginLeft={'twenty'}
                 />
               )}
-            </>
+            </Box>
           ))}
         </Box>
       </Box>
-      <ReStyleButtonContainer style={styles.cancel}>
+      <ReStyleButtonContainer onPress={onCloseModal} style={styles.cancel}>
         <RestyleText fontFamily={typography['poppins-semibold']}>
           Cancel
         </RestyleText>

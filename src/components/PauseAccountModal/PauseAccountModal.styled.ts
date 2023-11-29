@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { palette, typography } from '../../theme'
+import { IS_IOS } from '../../constants/breakpoint'
 
 const MARGIN_X_MODAL = SCREEN_WIDTH * 0.07
 const IMAGE_SIZE = SCREEN_WIDTH * 0.6
@@ -12,7 +13,7 @@ export const styles = StyleSheet.create({
     alignContent: 'center',
     alignSelf: 'center',
     borderRadius: 10,
-    maxHeight: SCREEN_HEIGHT * 0.58,
+    maxHeight: SCREEN_HEIGHT * (IS_IOS ? 0.62 : 0.58),
     marginHorizontal: MARGIN_X_MODAL,
     backgroundColor: palette.white,
   },

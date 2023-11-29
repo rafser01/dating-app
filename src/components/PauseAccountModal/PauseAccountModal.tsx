@@ -30,7 +30,7 @@ const PauseAccountModal = ({
       onDismiss={() => onCloseModal()}
       contentContainerStyle={styles.modalContainer}>
       {/* =-=-= Image Container =-=-= */}
-      <Box marginTop={'xl'} alignItems="center">
+      <Box marginTop={'large'} alignItems="center">
         <FastImage source={PauseModalImage} style={styles.imgStyle} />
       </Box>
       {/* =-=-= Content Container =-=-= */}
@@ -47,9 +47,7 @@ const PauseAccountModal = ({
         </RestyleText>
         <ReStyleButtonContainer style={styles.buttonContainer}>
           {/* =-=-= Ok Button =-=-= */}
-          {/* <Button onPress={onCloseModal}>
-            {translate('pauseAccountModal.okGotIt')}
-          </Button> */}
+
           <TouchableOpacity onPress={onCloseModal} style={styles.button}>
             <RestyleText style={styles.buttonLabel}>
               {translate('pauseAccountModal.okGotIt')}

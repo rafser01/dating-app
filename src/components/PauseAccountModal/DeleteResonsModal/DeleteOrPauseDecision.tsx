@@ -11,6 +11,7 @@ import { RestyleText } from '../../ReStyleText'
 import { translate } from '../../../i18n'
 import DeleteOfPauseDecisionSource from '../../../assets/images/DeleteOrpauseDecision.png'
 import { Image, TouchableOpacity } from 'react-native'
+import { IS_IOS } from '../../../constants/breakpoint'
 
 type Props = {
   visible: boolean
@@ -37,7 +38,10 @@ export const DeleteOrPauseDecision: React.FC<Props> = ({
       isVisible={visible}
       onBackdropPress={onCloseModal}
       style={dynamicCSS('flex', 1)}>
-      <Box paddingVertical={'thirty'} style={styles.deleteOrPauseContainer}>
+      <Box
+        paddingVertical={IS_IOS ? 'ten' : 'thirty'}
+        paddingBottom={IS_IOS ? 'large' : 'two'}
+        style={styles.deleteOrPauseContainer}>
         <TouchableOpacity
           hitSlop={{ bottom: 20, right: 20, top: 20, left: 20 }}
           onPress={onCloseModal}

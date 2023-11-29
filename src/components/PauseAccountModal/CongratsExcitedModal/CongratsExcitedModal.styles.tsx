@@ -17,10 +17,10 @@ export const styles = StyleSheet.create({
   },
   titleStyle: {
     paddingVertical: SCREEN_HEIGHT * 0.022,
-    fontSize: 32,
+    fontSize: IS_IOS ? 28 : 32,
   },
   descStyle: {
-    fontSize: 14,
+    fontSize: 13,
   },
   cancel: {
     alignItems: 'center',

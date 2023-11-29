@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
   },
   titleStyle: {
     paddingVertical: 20,
-    fontSize: 32,
+    fontSize: IS_IOS ? 28 : 32,
   },
   descStyle: {
     width: '75%',
@@ -54,11 +54,11 @@ export const styles = StyleSheet.create({
     marginTop: 40,
   },
   imgStyle: { height: 11, width: 11, tintColor: palette.black },
-  heroImageStyle: { height: 150, width: '90%', marginTop: 30 },
+  heroImageStyle: { height: 150, width: '90%', marginTop: IS_IOS ? 0 : 30 },
   deletePauseHeroImage: {
     width: '80%',
     height: SCREEN_HEIGHT * 0.27,
-    marginTop: 30,
+    marginTop: IS_IOS ? 0 : 30,
   },
   deleteOrPauseContainer: {
     justifyContent: 'flex-start',

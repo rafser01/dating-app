@@ -58,9 +58,8 @@ const InARelationship = ({
             Where did you meet them?
           </RestyleText>
           {data.map(({ id, title, showDivider }) => (
-            <>
+            <Box key={id}>
               <ReStyleButtonContainer
-                key={id}
                 onPress={() => {
                   onDelete()
                   onCloseModal()
@@ -80,7 +79,7 @@ const InARelationship = ({
                   marginLeft={'twenty'}
                 />
               )}
-            </>
+            </Box>
           ))}
         </Box>
         <ReStyleButtonContainer onPress={onCloseModal} style={styles.cancel}>
