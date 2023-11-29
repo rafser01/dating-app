@@ -171,7 +171,10 @@
     "whatWorks": "What works",
     "HelpCenter": "Help Center",
     "boost": "Boost",
-    "superLikes": "Superlikes"
+    "superLikes": "Superlikes",
+    "whyAreYouLeaving":"Why are you leaving Gather",
+    "howAboutAPauseInstead": "How about a pause instead?",
+    "keepYourAccountWithoutBeingShowToOthers": "Keep your account without being shown to others. You can still chat with your current matches."
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",

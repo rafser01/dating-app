@@ -61,6 +61,7 @@ import { DynamicDivider } from '../Divider'
 import XIcon from '../../assets/icons/CloseOrX.png'
 import PauseAccountModal from '../PauseAccountModal'
 import DeleteReasons from '../PauseAccountModal/DeleteResonsModal/DeleteReasons'
+import { DeleteOrPauseDecision } from '../PauseAccountModal/DeleteResonsModal/DeleteOrPauseDecision'
 
 const AccountModal = ({
   visible,
@@ -76,6 +77,7 @@ const AccountModal = ({
     useSendbirdContext()
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
   const [showLoader, setShowLoader] = useState<boolean>(false)
+  const [showDeleteOrPauseDecision, setVisibleOfDelteOrPauseDecision] = useState<boolean>(false)
   const dispatch = useDispatch<AppDispatch>()
   const { conversations } = useSelector((state: RootState) => state.matches)
 
@@ -692,10 +694,14 @@ const AccountModal = ({
         />
         {/* =-=-= just test  =-=-= */}
         <DeleteReasons 
+        setVisibleOfDelteOrPauseDecision={setVisibleOfDelteOrPauseDecision}
         visible={showDeleteModal}
         onCloseModal={() => setShowDeleteModal(false)}
         onDelete={() => {alert('delete') }}
         />
+        <DeleteOrPauseDecision onCloseModal={() => {
+          setVisibleOfDelteOrPauseDecision(false)
+        }}  visible={showDeleteOrPauseDecision}/>
       </AccountModalContent>
     </SafeAreaView>
   )

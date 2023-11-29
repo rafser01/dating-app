@@ -13,6 +13,7 @@ import { DynamicDivider } from '../../Divider'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants'
 import { dynamicCSS } from '../../../utils/styleUtils'
 import closeIcon from '../../../assets/icons/x-icon.png'
+import { translate } from '../../../i18n'
 
 const data = [
   { id: 1, title: 'I met someone', showDivider: true },
@@ -21,14 +22,17 @@ const data = [
   { id: 4, title: 'Prefer not to say', showDivider: false },
 ]
 
-const DeleteReasons = ({
-  visible,
-  onCloseModal,
-  onDelete,
-}: {
+type Props = {
+  setVisibleOfDelteOrPauseDecision: ( ) => void
   visible: boolean
   onCloseModal: () => void
   onDelete: () => void
+}
+const DeleteReasons: React.FC<Props> = ({
+  visible,
+  onCloseModal,
+  onDelete,
+  setVisibleOfDelteOrPauseDecision
 }) => {
   
   return (
@@ -49,26 +53,32 @@ const DeleteReasons = ({
         </ReStyleButtonContainer>
 
         <FastImage style={styles.heroImageStyle} source={DeleteDecisionHero} />
+        <Box paddingHorizontal={'thirty'}>
         <RestyleText
           fontFamily={typography['TiemposHeadline-Semibold']}
           style={styles.titleStyle}>
-          Why are you leaving Gather
+          {translate("settings.whyAreYouLeaving")}
         </RestyleText>
-        {data.map(({ id, title, showDivider }) => (
+        {data.map(({ id, title, showDivider }, index) => (
           <>
             <Box
               key={id}
               flexDirection="row"
               justifyContent="space-between"
               alignItems="center"
-              paddingHorizontal={'thirty'}>
+              >
               <RestyleText
                 fontFamily={typography.poppins}
                 style={styles.descStyle}>
                 {title}
               </RestyleText>
               <TouchableOpacity
-                onPress={() => alert('hello')}
+                onPress={() => {
+                  if(index > 0){
+                    setVisibleOfDelteOrPauseDecision(true)
+                    onCloseModal()
+                  }
+                }}
                 style={false ? styles.radioSelected : styles.radioUnselect}
               />
             </Box>
@@ -77,6 +87,7 @@ const DeleteReasons = ({
             )}
           </>
         ))}
+        </Box>
         
       </View>
       <ReStyleButtonContainer style={styles.cancel}>

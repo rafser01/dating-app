@@ -3,17 +3,17 @@ import { palette } from "../../../theme";
 
 import { SCREEN_HEIGHT } from "../../../constants";
 
-const MODAL_HEIGHT = SCREEN_HEIGHT * 0.60
+export const MODAL_HEIGHT = SCREEN_HEIGHT * 0.60
 
 export const styles = StyleSheet.create({
-    container: {
-        justifyContent: 'flex-start',
-        backgroundColor: palette.white,
-        paddingTop: 10,
-        marginHorizontal: 10,
-        height: MODAL_HEIGHT,
-        borderRadius: 10,
-      },
+    container: {justifyContent: 'flex-start',
+    backgroundColor: palette.white,
+    paddingTop: 10,
+    marginHorizontal: 10,
+    height: MODAL_HEIGHT,
+    borderRadius: 10,
+    // paddingHorizontal: 30
+    },
       closeContainer: {
         position: 'absolute',
         right: 20, 
@@ -35,7 +35,6 @@ export const styles = StyleSheet.create({
         borderWidth: 7,
       },
       titleStyle: {
-        paddingHorizontal: 30,
         paddingVertical: 20,
         fontSize: 32,
       },
@@ -51,5 +50,6 @@ export const styles = StyleSheet.create({
         marginTop: 40
       },
       imgStyle: { height: 11, width: 11, tintColor: palette.black },
-      heroImageStyle: { height: 150, width: '90%', marginTop: 30 }
+      heroImageStyle: { height: 150, width: '90%', marginTop: 30},
+      deletePauseHeroImage: { width: '80%', height: SCREEN_HEIGHT * .27, marginTop: 30 },
 })
