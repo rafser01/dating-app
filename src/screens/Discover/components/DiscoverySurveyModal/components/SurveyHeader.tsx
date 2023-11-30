@@ -10,9 +10,11 @@ import { palette, typography } from '../../../../../theme'
 import GatherLogo from '../../../../../assets/icons/BottomTab/gather.png'
 import CloseIcon from '../../../../../assets/icons/CloseOrX.png'
 import { SCREEN_HEIGHT } from '../../../../../constants'
-interface Props {}
+interface Props {
+  closeAction: () => void
+}
 
-export const SurveyHeaderContainer: React.FC<Props> = () => {
+export const SurveyHeaderContainer: React.FC<Props> = ({ closeAction }) => {
   return (
     <Box bg="white" style={RNstyles.container}>
       {/* =-=-= logo wrapper =-=- */}
@@ -21,7 +23,7 @@ export const SurveyHeaderContainer: React.FC<Props> = () => {
       </Box>
       {/*  =-=-= close button =-=-= */}
       <Box style={RNstyles.closeContainer}>
-        <ReStyleButtonContainer onPress={() => alert('Close press')}>
+        <ReStyleButtonContainer onPress={closeAction}>
           <Image style={RNstyles.closeButtonStyle} source={CloseIcon} />
         </ReStyleButtonContainer>
       </Box>

@@ -207,7 +207,7 @@ const UserSlice = createSlice({
         state.forUpdateSequences = []
       } else {
         const latest = { time: new Date().getTime() }
-        const all = [...state.forUpdateSequences, latest]
+        const all = [...(state.forUpdateSequences || []), latest]
         state.forUpdateSequences = all
       }
     },
@@ -219,7 +219,7 @@ const UserSlice = createSlice({
         state.howToReachSurveySeenSequence = []
       } else {
         const latest = { time: new Date().getTime() }
-        const all = [...state.howToReachSurveySeenSequence, latest]
+        const all = [...(state.howToReachSurveySeenSequence || []), latest]
         state.howToReachSurveySeenSequence = all
       }
     },

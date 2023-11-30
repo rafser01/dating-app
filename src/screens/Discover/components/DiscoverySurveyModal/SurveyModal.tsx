@@ -96,7 +96,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
       animationOut={'slideOutDown'}>
       <KeyboardAvoidingView behavior="position" enabled>
         {/** Header */}
-        <SurveyHeaderContainer />
+        <SurveyHeaderContainer closeAction={() => setSurveyVisible(false)} />
         {/** Body */}
         {
           <SurveyContainer style={styles.elementContainer}>
