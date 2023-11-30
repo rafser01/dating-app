@@ -152,7 +152,8 @@ export const RootNavigator = () => {
   const { user } = useSelector((state: RootState) => state.auth)
   const [isReady, setReady] = useState<boolean>(false)
   const { initSendBird } = useSendbirdContext()
-  const { isLowerThanMinimumVersion } = useInitApp()
+  const { isLowerThanMinimumVersion, setIsLowerThanMinimumVersion } =
+    useInitApp()
   const [hasPendingDeepLinkAction, setPendingDeeplinkAction] =
     useState<boolean>(false)
 
@@ -206,7 +207,12 @@ export const RootNavigator = () => {
       })}
       ref={navigationRef}>
       <RootStack isReady={isReady} />
-      <ForceUpdate isVisible={isLowerThanMinimumVersion} />
+      {isLowerThanMinimumVersion ? (
+        <ForceUpdate
+          setIsLowerThanMinimumVersion={setIsLowerThanMinimumVersion}
+          isVisible={isLowerThanMinimumVersion}
+        />
+      ) : null}
     </NavigationContainer>
   )
 }

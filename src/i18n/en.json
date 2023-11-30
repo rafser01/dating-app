@@ -489,7 +489,7 @@
     "sendAndGatherHeader": "Send and see all the likes you want",
     "2xAsLikely": "2x as likely to lead to a date"
   },
-  "forceUpdateModal":{
+  "forceUpdateModal": {
     "updateGather": "Update the Gather app",
     "youAreUsingAnOld": "You're using an old version of the app. \nUpdate now to enjoy the best version of Gather.",
     "updateNow": "Update now"
