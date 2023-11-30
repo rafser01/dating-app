@@ -64,7 +64,9 @@ export const DeleteConfirmation: React.FC<Props> = ({
           </Box>
 
           <Box>
-            <RestyleText fontFamily={typography['poppins']}>
+            <RestyleText
+              fontSize={IS_IOS ? 14 : 12}
+              fontFamily={typography['poppins']}>
               {translate('deleteAccountModal.deleteConfirmDescription')}
             </RestyleText>
           </Box>

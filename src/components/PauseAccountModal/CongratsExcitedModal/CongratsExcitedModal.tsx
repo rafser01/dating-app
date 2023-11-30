@@ -35,7 +35,7 @@ export const CongratsExcitedModal: React.FC<Props> = ({
       onBackdropPress={onCloseModal}
       style={dynamicCSS('flex', 1)}>
       <Box paddingVertical={'thirty'} style={styles.container}>
-        <TouchableOpacity style={styles.closeContainer}>
+        <TouchableOpacity onPress={onCloseModal} style={styles.closeContainer}>
           <Image style={styles.imgStyle} source={closeIcon} />
         </TouchableOpacity>
 

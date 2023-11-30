@@ -55,7 +55,7 @@ export const DeleteOrPauseDecision: React.FC<Props> = ({
             source={DeleteOfPauseDecisionSource}
           />
         </Box>
-        <Box paddingHorizontal={'thirty'}>
+        <Box style={dynamicCSS('paddingHorizontal', IS_IOS ? 30 : 20)}>
           <Box>
             <RestyleText
               fontFamily={typography['TiemposHeadline-Semibold']}
@@ -65,7 +65,7 @@ export const DeleteOrPauseDecision: React.FC<Props> = ({
           </Box>
 
           <Box>
-            <RestyleText fontFamily={typography['poppins']}>
+            <RestyleText fontSize={13} fontFamily={typography['poppins']}>
               {translate('settings.keepYourAccountWithoutBeingShowToOthers')}
             </RestyleText>
           </Box>
