@@ -73,16 +73,16 @@ export const ForceUpdate = ({
           <Image style={styles.imgStyle} source={GatherLogo} />
         </Box>
         {/*  =-=-= close button =-=-= */}
-        <ReStyleButtonContainer
-          onPress={() => setIsLowerThanMinimumVersion(false)}
-          style={styles.closeContainer}>
-          <Image style={styles.closeButtonStyle} source={CloseIcon} />
-        </ReStyleButtonContainer>
+        <Box style={styles.closeContainer}>
+          <ReStyleButtonContainer
+            hitSlop={{ top: 20, left: 20, right: 20, bottom: 20 }}
+            onPress={() => setIsLowerThanMinimumVersion(false)}>
+            <Image style={styles.closeButtonStyle} source={CloseIcon} />
+          </ReStyleButtonContainer>
+        </Box>
         {/* =-=-= title container */}
         <Box alignItems="center">
-          <RestyleText
-            fontFamily={typography['TiemposHeadline-Semibold']}
-            style={styles.titleStyle}>
+          <RestyleText style={styles.titleStyle}>
             {translate('forceUpdateModal.updateGather')}
           </RestyleText>
           <RestyleText
@@ -114,7 +114,7 @@ export const styles = StyleSheet.create({
   },
   container: {
     borderRadius: SCREEN_WIDTH * 0.03,
-    height: SCREEN_HEIGHT * 0.38,
+    height: SCREEN_HEIGHT * 0.4,
     alignItems: 'center',
   },
   imgContainer: {
@@ -143,9 +143,10 @@ export const styles = StyleSheet.create({
   },
   titleStyle: {
     fontSize: 28,
+    fontFamily: typography['TiemposHeadline-Semibold'],
   },
   descStyle: {
-    fontSize: 15,
+    fontSize: 13,
     paddingVertical: SCREEN_HEIGHT * 0.033,
     paddingHorizontal: 20,
   },

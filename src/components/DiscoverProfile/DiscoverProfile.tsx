@@ -732,7 +732,7 @@ const DiscoverProfile = forwardRef(
       if (!authUser?.tutorial_watched && from == 'discover') {
         setTimeout(() => {
           isExpandingTutorial.value = withTiming(1, { duration: 500 })
-        }, 500)
+        }, 1000)
       }
     }, !!authUser)
     const heartButtonStyle = useAnimatedStyle(() => ({
