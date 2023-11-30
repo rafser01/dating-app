@@ -33,27 +33,28 @@ export const SurveyHeaderContainer: React.FC<Props> = ({ isThankYou }) => {
     )
   }
   return (
-
     <Box bg="white" style={RNstyles.container}>
-        {/* =-=-= logo wrapper =-=- */}
-        <Box bg="primary" style={RNstyles.imgContainer}>
-          <Image style={RNstyles.imgStyle} source={GatherLogo} />
-        </Box>
-        {/*  =-=-= close button =-=-= */}
+      {/* =-=-= logo wrapper =-=- */}
+      <Box bg="primary" style={RNstyles.imgContainer}>
+        <Image style={RNstyles.imgStyle} source={GatherLogo} />
+      </Box>
+      {/*  =-=-= close button =-=-= */}
+      <Box style={RNstyles.closeContainer}>
         <ReStyleButtonContainer
-          onPress={() => alert('Close press')}
-          style={RNstyles.closeContainer}>
+          onPress={() => alert('Close press')}>
           <Image style={RNstyles.closeButtonStyle} source={CloseIcon} />
         </ReStyleButtonContainer>
-        {/* =-=-= title container =-=-=*/}
-        <Box alignItems="center">
-          <RestyleText
-            fontFamily={typography['TiemposHeadline-Semibold']}
-            style={RNstyles.titleStyle}>
-            {translate('discover.howDidYouHearAboutUs')}
-          </RestyleText>
-        </Box>
-      </Box>  
+      </Box>
+
+      {/* =-=-= title container =-=-=*/}
+      <Box alignItems="center">
+        <RestyleText
+          fontFamily={typography['TiemposHeadline-Semibold']}
+          style={RNstyles.titleStyle}>
+          {translate('discover.howDidYouHearAboutUs')}
+        </RestyleText>
+      </Box>
+    </Box>
   )
 }
 const RNstyles = StyleSheet.create({
@@ -88,7 +89,7 @@ const RNstyles = StyleSheet.create({
     tintColor: palette.black,
   },
   titleStyle: {
-    fontSize: SCREEN_WIDTH * 0.675 * 0.105,
+    fontSize: 28,
     textAlign: 'center'
   },
 })

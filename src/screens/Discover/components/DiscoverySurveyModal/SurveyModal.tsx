@@ -169,7 +169,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
 
 const styles = StyleSheet.create({
   submitButtonContainer: {
-    marginVertical: 20,
+    marginTop: 20,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 35,

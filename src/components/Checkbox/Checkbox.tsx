@@ -4,6 +4,7 @@ import { Box } from '../Box'
 import { StyleSheet } from 'react-native'
 import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
 import { RestyleText } from '../ReStyleText'
+import { typography } from '../../theme'
 
 const Checkbox = ({ onCheckChange, checked, title }: CheckboxProps) => {
   const handleChecked = () => {
@@ -16,7 +17,7 @@ const Checkbox = ({ onCheckChange, checked, title }: CheckboxProps) => {
       <ReStyleButtonContainer
         style={styles.checkboxContainer}
         onPress={handleChecked}>
-        {title && <RestyleText style={styles.titleStyle}>{title}</RestyleText>}
+        {title && <RestyleText fontFamily={typography['poppins-medium']}  style={styles.titleStyle}>{title}</RestyleText>}
         <Box
           bg={checked ? 'primary' : 'grey6'}
           borderColor={!checked ? 'primary' : 'grey6'}
@@ -45,7 +46,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
   },
   titleStyle: {
-    marginLeft: 15,
+    marginLeft: 5,
     fontSize: 14,
     alignItems: 'center',
     justifyContent: 'center'
