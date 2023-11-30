@@ -111,6 +111,7 @@ const AccountModal = ({
     useState<boolean>(false)
   const [showCongratsExcitedModal, setShowCongratsExcitedModal] =
     useState<boolean>(false)
+  const [isGenericLoading, setGenericLoader] = useState<boolean>(false)
   const { mutate: mutateUpdateUserProfile, isLoading } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
@@ -230,7 +231,7 @@ const AccountModal = ({
         dispatch(updateLikes([]))
 
         sendbird.disconnect()
-        // queryClient.clear()
+        queryClient.clear()
         const resetAction = CommonActions.reset({
           index: 0,
           routes: [{ name: 'AUTH_NAVIGATOR' }],
@@ -239,10 +240,16 @@ const AccountModal = ({
         logout()
 
         await storage.setString('isDeleted', 'true')
-        navigation.navigate('AUTH_NAVIGATOR', {
-          screen: 'LANDING_SCREEN',
-          isDeleted: true,
-        })
+        setTimeout(() => {
+          setGenericLoader(false)
+          navigation.navigate('AUTH_NAVIGATOR', {
+            screen: 'LANDING_SCREEN',
+            isDeleted: true,
+          })
+        }, 1000)
+      },
+      onError: () => {
+        setGenericLoader(false)
       },
     })
   return (
@@ -702,20 +709,12 @@ const AccountModal = ({
             </Box>
           </Box>
         </ScrollView>
-        {isLoading || isLoadingForDeletion ? (
+        {isLoading || isLoadingForDeletion || isGenericLoading ? (
           <Box style={styles.loader}>
             <Indicator color={palette.grey5} size={40} />
           </Box>
         ) : null}
-        {/* <DeleteAccountModal
-          visible={showDeleteModal}
-          onCloseModal={() => setShowDeleteModal(false)}
-          onDelete={() => {
-            mutateDeleteAccount()
-            setShowDeleteModal(false)
-            if (onRequestClose) onRequestClose()
-          }}
-        /> */}
+
         <PauseAccountModal
           visible={isPauseModalVisible}
           onCloseModal={() => setIPauseModalVisible(false)}
@@ -764,6 +763,7 @@ const AccountModal = ({
               setShowDeleteConfirmModal(false)
             }}
             onDeleteConfirm={() => {
+              setGenericLoader(true)
               mutateDeleteAccount()
               // navigation.navigate('AUTH_NAVIGATOR', {screen: 'LANDING_SCREEN', isDeleted: true})
               // navigation.navigate('AUTH_NAVIGATOR')
