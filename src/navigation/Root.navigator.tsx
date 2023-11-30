@@ -154,6 +154,7 @@ export const RootNavigator = () => {
   const { initSendBird } = useSendbirdContext()
   const { isLowerThanMinimumVersion, setIsLowerThanMinimumVersion } =
     useInitApp()
+  const [isForceUpdateVisible, setForceUpdateVisible] = useState<boolean>(false)
   const [hasPendingDeepLinkAction, setPendingDeeplinkAction] =
     useState<boolean>(false)
 
@@ -168,6 +169,16 @@ export const RootNavigator = () => {
       initialize()
     }
   }, [conversations?.sb_user_access_token])
+
+  useEffect(() => {
+    if (isLowerThanMinimumVersion && !isForceUpdateVisible) {
+      setForceUpdateVisible(true)
+    } else if (!isLowerThanMinimumVersion && isForceUpdateVisible) {
+      setTimeout(() => {
+        setIsLowerThanMinimumVersion(false)
+      }, 1000)
+    }
+  }, [isLowerThanMinimumVersion])
 
   useEffect(() => {
     if (isReady) {
@@ -209,8 +220,8 @@ export const RootNavigator = () => {
       <RootStack isReady={isReady} />
       {isLowerThanMinimumVersion ? (
         <ForceUpdate
-          setIsLowerThanMinimumVersion={setIsLowerThanMinimumVersion}
-          isVisible={isLowerThanMinimumVersion}
+          setIsLowerThanMinimumVersion={setForceUpdateVisible}
+          isVisible={isForceUpdateVisible}
         />
       ) : null}
     </NavigationContainer>
