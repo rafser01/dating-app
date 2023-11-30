@@ -139,7 +139,8 @@ import { ElementWithCommentsWrapper } from './components/ElementWithCommentsWrap
 import { LikeSkipMatchAnimation } from '../../components/LikeSkipMatchAnimation'
 import { UserInPauseMode } from './components/UserInPauseMode'
 let prevOffset = 0
-
+const MINIMUM_NUMBER_OF_LIKES_SENT = 5
+const NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN = 240 * 60 * 60 * 1000 // 10 days to MS
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -155,7 +156,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
 
   const [isSurveyVisible, setSurveyVisible] = useState<boolean>(false)
-  const [isThankYou, setIsThankYou] = useState<boolean>(false)
+  // const [isThankYou, setIsThankYou] = useState<boolean>(false)
   const [recommendations, setRecommendations] = useState<RecommendedUser[]>([])
   const [currentRecommendationIndex, setCurrentRecommendationIndex] =
     useState<number>(0)
@@ -186,6 +187,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     isAwardedAsReferrer,
     check_screens,
     awards,
+    howToReachSurveySeenSequence,
   } = useSelector((state: RootState) => state.auth)
   const tasks = useRef([]) as MutableRefObject<TTasks>
   const isInitializationCompleted = useRef(false) as MutableRefObject<boolean>
@@ -714,7 +716,25 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useEffect(() => {
     if (!user?.has_seen_survey) {
-      surveyProcessing()
+      if (
+        numberOfLikesSent &&
+        numberOfLikesSent >= MINIMUM_NUMBER_OF_LIKES_SENT
+      ) {
+        if (howToReachSurveySeenSequence?.length) {
+          const recentSeenTime =
+            howToReachSurveySeenSequence[
+              howToReachSurveySeenSequence.length - 1
+            ].time
+          const difference = new Date().getTime() - recentSeenTime
+
+          if (difference > NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN) {
+            // 10 days to MS
+            surveyProcessing()
+          }
+        } else {
+          surveyProcessing()
+        }
+      }
     }
   }, [user?.has_seen_survey, numberOfLikesSent])
 
@@ -727,11 +747,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [isAwardedAsReferee, isAwardedAsReferrer])
 
   const surveyProcessing = async () => {
-    if (numberOfLikesSent && numberOfLikesSent > 2) {
-      setTimeout(() => {
-        setSurveyVisible(true)
-      }, 3000)
-    }
+    setTimeout(() => {
+      setSurveyVisible(true)
+    }, 1500)
   }
 
   useEffect(() => {
@@ -917,6 +935,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       />
     )
   }
+
   return (
     <Box backgroundColor="gradientBg" height={SCREEN_HEIGHT}>
       <MyStatusBar
@@ -954,13 +973,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       />
 
       <HowToReachSurveyModal
-        setIsThankYou={setIsThankYou}
-        setSurveyVisible={(v) => {
-          setSurveyVisible(v)
-          setScrollEnabled(true)
-        }}
+        setSurveyVisible={setSurveyVisible}
         isVisible={isSurveyVisible}
-        isThankYou={isThankYou}
       />
       {(isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
       isAwardedAsReferee ||

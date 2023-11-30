@@ -1,19 +1,20 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { HowToReachSurveyModalProps } from './SurveyModal.props'
 import Modal from 'react-native-modal'
 import { SurveyHeaderContainer } from './components/SurveyHeader'
 import { KeyboardAvoidingView, StyleSheet } from 'react-native'
 
-import {
-  SurveyContainer,
-} from '../../../Survey/Survey.styled'
+import { SurveyContainer } from '../../../Survey/Survey.styled'
 import { FlatList } from 'react-native-gesture-handler'
 import { SurveyCheckbox } from '../../../../types/survey-checkbox'
 import { SurveyElement } from './components/SurveyElement'
 import { HOW_TO_REACH_SURVEY_LIST } from './Survey.constant'
 import { AppDispatch } from '../../../../store'
 import { useDispatch } from 'react-redux'
-import { getUserThunk } from '../../../../store/user'
+import {
+  getUserThunk,
+  updateHowToReachSurveySeenSequence,
+} from '../../../../store/user'
 import { translate } from '../../../../i18n'
 import { useMutation } from 'react-query'
 import { updateUserProfile } from '../../../../fetchers/users'
@@ -25,33 +26,38 @@ import { RestyleText } from '../../../../components/ReStyleText'
 import { palette, typography } from '../../../../theme'
 import { Box } from '../../../../components/Box'
 
+import { dynamicCSS } from '../../../../utils/styleUtils'
+
 export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
   isVisible,
-  isThankYou,
+
   setSurveyVisible,
-  setIsThankYou,
 }) => {
   const [surveyList, setSurveyList] = useState(HOW_TO_REACH_SURVEY_LIST)
-  // const [otherValue, setOtherValue] = useState<string | null>(null)
   const dispatch = useDispatch<AppDispatch>()
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: async () => {
-        dispatch(getUserThunk()) // update user in redux store;
-        setTimeout(() => {
-          setSurveyVisible(false)
-        }, 3500)
+        dispatch(getUserThunk())
+
+        setSurveyVisible(false)
+        dispatch(updateHowToReachSurveySeenSequence(true))
       },
       onError: (error) => {
         captureException(error as Error, '', '')
-        setTimeout(() => {
-          setSurveyVisible(false)
-        }, 3500)
+
+        setSurveyVisible(false)
       },
     }
   )
+
+  useEffect(() => {
+    if (isVisible) {
+      dispatch(updateHowToReachSurveySeenSequence(false))
+    }
+  }, [isVisible])
 
   const handleCheck = (checkbox: SurveyCheckbox) => {
     const list = [...surveyList]
@@ -66,57 +72,33 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
   }
 
   const onSubmitHandler = async () => {
-    setIsThankYou(true)
-
     await logAmplitude(surveyList.filter((item) => item.checked)[0].title)
     mutateUpdateUserProfile({ has_seen_survey: true })
   }
-  // const getValue = (title: string) => {
-  //   switch (title) {
-  //     case surveyList[0].title:
-  //       return 'Ad'
-  //     case surveyList[1].title:
-  //       return 'Banner'
-  //     case surveyList[2].title:
-  //       return surveyList[2].title
-  //     case surveyList[3].title:
-  //       return 'Email'
-  //     case surveyList[4].title:
-  //       return 'Word of Mouth'
-  //     case surveyList[5].title:
-  //       return otherValue
-  //     case 'skip':
-  //       return 'Skip'
-  //   }
-  // }
 
   const logAmplitude = async () => {
-    ampli.surveyResponse({ media: surveyList.filter((item) => item.checked)[0].title || '' })
+    ampli.surveyResponse({
+      media: surveyList.filter((item) => item.checked)[0].title || '',
+    })
   }
 
-  // const onSkipHandler = async () => {
-  //   await logAmplitude('skip')
-  //   mutateUpdateUserProfile({ has_seen_survey: true })
-  //   setSurveyVisible(false)
-  // }
-
   const isDisabled = () => {
-    
     return surveyList.filter((item) => item.checked).length == 0
   }
   return (
     <Modal
-      isVisible={!isVisible}
+      isVisible={isVisible}
       style={styles.modalStyle}
+      animationInTiming={400}
+      animationOutTiming={400}
       animationIn={'slideInUp'}
-      onBackdropPress={() => isThankYou && setSurveyVisible(false)}
-      animationOut={'slideOutDown'}
-      >
+      onBackdropPress={() => setSurveyVisible(false)}
+      animationOut={'slideOutDown'}>
       <KeyboardAvoidingView behavior="position" enabled>
         {/** Header */}
-        <SurveyHeaderContainer isThankYou={isThankYou} />
+        <SurveyHeaderContainer />
         {/** Body */}
-        {!isThankYou && (
+        {
           <SurveyContainer style={styles.elementContainer}>
             <FlatList
               data={surveyList || []}
@@ -125,8 +107,6 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
                   <SurveyElement
                     title={item?.title}
                     checked={item?.checked}
-                    // inputOther={otherValue}
-                    // onChangeOther={setOtherValue}
                     handleCheck={handleCheck}
                     key={index}
                     item={item}
@@ -135,16 +115,19 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
               }}
               keyExtractor={(item) => item.id}
               ListFooterComponent={
-                <Box alignItems="center">
+                <Box
+                  alignItems="center"
+                  style={dynamicCSS('marginBottom', '15%')}>
                   <ReStyleButtonContainer
-                    backgroundColor={isDisabled() ? 'gradientBgLight' : 'primary'}
+                    backgroundColor={
+                      isDisabled() ? 'gradientBgLight' : 'primary'
+                    }
                     style={styles.submitButtonContainer}
                     onPress={onSubmitHandler}>
                     <RestyleText
                       fontFamily={typography['poppins-semibold']}
                       color={!isDisabled() ? 'white' : 'primary'}
-                      style={styles.buttonFont}
-                      >
+                      style={styles.buttonFont}>
                       {translate('common.submit')}
                     </RestyleText>
                   </ReStyleButtonContainer>
@@ -152,7 +135,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
               }
             />
           </SurveyContainer>
-        )}
+        }
       </KeyboardAvoidingView>
     </Modal>
   )

@@ -16,7 +16,7 @@ export const HOW_TO_REACH_SURVEY_LIST = [
   },
   {
     id: '4',
-    title: 'From an org I\'m part of or follow',
+    title: "From an org I'm part of or follow",
     checked: false,
   },
   {

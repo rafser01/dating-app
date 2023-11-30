@@ -38,6 +38,7 @@ const initialState = {
   awards: null as TAwards,
   isSubscriptionAwarded: true as boolean,
   forUpdateSequences: [] as { time: number }[], // 1. if app version and cloud version is same, reset 2. if app version is lower, save the current time in this array. So next time it will check if two time difference is 96 hours or more
+  howToReachSurveySeenSequence: [] as { time: number }[],
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -210,6 +211,18 @@ const UserSlice = createSlice({
         state.forUpdateSequences = all
       }
     },
+    updateHowToReachSurveySeenSequence: (
+      state,
+      { payload }: PayloadAction<boolean>
+    ) => {
+      if (payload) {
+        state.howToReachSurveySeenSequence = []
+      } else {
+        const latest = { time: new Date().getTime() }
+        const all = [...state.howToReachSurveySeenSequence, latest]
+        state.howToReachSurveySeenSequence = all
+      }
+    },
   },
   name: 'authSlice',
   extraReducers: (builder) => {
@@ -268,5 +281,6 @@ export const {
   updateCheckScreens,
   updateAwards,
   updateForceUpdateSequences,
+  updateHowToReachSurveySeenSequence,
 } = UserSlice.actions
 export default UserSlice.reducer

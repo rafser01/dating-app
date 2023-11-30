@@ -5,11 +5,11 @@ import { StyleSheet } from 'react-native'
 import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
 import { RestyleText } from '../ReStyleText'
 import { typography } from '../../theme'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 const Checkbox = ({ onCheckChange, checked, title }: CheckboxProps) => {
   const handleChecked = () => {
     onCheckChange(!checked)
-    alert('press checkbox')
   }
   return (
     /* ::: title and checkbox contaiener ::: */
@@ -17,7 +17,16 @@ const Checkbox = ({ onCheckChange, checked, title }: CheckboxProps) => {
       <ReStyleButtonContainer
         style={styles.checkboxContainer}
         onPress={handleChecked}>
-        {title && <RestyleText fontFamily={typography['poppins-medium']}  style={styles.titleStyle}>{title}</RestyleText>}
+        <Box style={dynamicCSS('maxWidth', '90%')}>
+          {title && (
+            <RestyleText
+              fontFamily={typography['poppins-medium']}
+              style={styles.titleStyle}>
+              {title}
+            </RestyleText>
+          )}
+        </Box>
+
         <Box
           bg={checked ? 'primary' : 'grey6'}
           borderColor={!checked ? 'primary' : 'grey6'}
@@ -25,7 +34,7 @@ const Checkbox = ({ onCheckChange, checked, title }: CheckboxProps) => {
           style={styles.checkBoxStyle}
         />
       </ReStyleButtonContainer>
-      <Box height={1} backgroundColor="divider" marginLeft={'twenty'} marginVertical={'medium'}/>
+      <Box height={1} backgroundColor="divider" marginVertical={'medium'} />
     </>
   )
 }
@@ -36,9 +45,9 @@ const styles = StyleSheet.create({
   checkboxContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    
+    marginVertical: 2,
   },
-  checkBoxStyle:{
+  checkBoxStyle: {
     justifyContent: 'center',
     alignContent: 'center',
     width: 18,
@@ -46,9 +55,8 @@ const styles = StyleSheet.create({
     borderRadius: 18,
   },
   titleStyle: {
-    marginLeft: 5,
-    fontSize: 14,
+    fontSize: 13,
     alignItems: 'center',
-    justifyContent: 'center'
-  }
+    justifyContent: 'center',
+  },
 })
