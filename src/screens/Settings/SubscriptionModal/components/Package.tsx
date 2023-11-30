@@ -16,19 +16,18 @@ export const Package: React.FC<PackageProps> = ({
   selected,
   setSelected,
 }) => {
-  // eslint-disable-next-line
-  const monthText =
-    item.duration == -1
-      ? 'Lifetime'
-      : item.duration > 1
-      ? item.duration + ' months'
-      : '1 Month'
-  const price =
-    item.duration == -1
-      ? `$${item.price}`
-      : item.duration > 1
-      ? `$${item.price}/wk`
-      : `$${item.price}/wk`
+  const getPriceByWeek = () => {
+    switch (item.order) {
+      case 1:
+        return `$${item.price}/wk`
+      case 2:
+        return `$7.49/wk`
+      case 3:
+        return `$4.99/wk`
+      case 4:
+        return `$3.74/wk`
+    }
+  }
   /*
    * fix: upgrade screen package title and other text style
    */
@@ -84,7 +83,7 @@ export const Package: React.FC<PackageProps> = ({
           style={[styles.priceText, styles.fontWeightForAndroid]}
           fontSize={IS_BIG_SCREEN ? 15 : 13}
           textAlign="center">
-          {price}
+          {getPriceByWeek()}
         </RestyleText>
       </Box>
 

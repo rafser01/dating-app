@@ -74,7 +74,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   )
   const { isSubscriptionListLoading, subscriptionProducts: packages } =
     useSelector((state: RootState) => state.commonStore)
-
   const { mutate: mutateReceipt } = useMutation(
     (body: ReceiptPostRequest) => updateReceipt(body),
     {
@@ -138,45 +137,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
       })
     }
   }
-  // const sliderTimer = () => {
-  //   carouselTimer = setInterval(() => {
-  //     _goToNextPage()
-  //   }, 3500)
-  // }
-
-  // useEffect(() => {
-  //   if (isSubscriptionVisible) {
-  //     sliderTimer()
-  //   }
-  //   return () => clearCarouselTimer()
-  // }, [isSubscriptionVisible])
-
-  // const _goToNextPage = (index?: number) => {
-  //   if (typeof index == 'number') {
-  //     setCarouselIndex(index)
-  //     list?.current?.scrollToIndex({
-  //       index: index,
-  //       animated: true,
-  //     })
-  //     currentSlideIndex = index
-  //     sliderTimer()
-  //     return
-  //   }
-  //   if (currentSlideIndex >= SUBSCRIPTION_CAROUSEL_DATA.length - 1)
-  //     currentSlideIndex = -1
-  //   list?.current?.scrollToIndex({
-  //     index: ++currentSlideIndex,
-  //     animated: true,
-  //   })
-  //   setCarouselIndex(currentSlideIndex)
-  // }
-
-  // const clearCarouselTimer = () => {
-  //   if (carouselTimer) {
-  //     clearInterval(carouselTimer)
-  //     carouselTimer = undefined
-  //   }
-  // }
 
   let i = 0
 
