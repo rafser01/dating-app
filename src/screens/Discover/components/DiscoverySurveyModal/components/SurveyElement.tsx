@@ -7,25 +7,25 @@ import { styles } from '../SurveyModal.styled'
 
 export const SurveyElement: React.FC<SurveyElementProps> = ({
   title,
-  onChangeOther,
+  // onChangeOther,
   inputOther,
   checked,
   handleCheck,
   item,
 }) => {
   switch (true) {
-    case title.includes('Other') && checked:
-      return (
-        <TextInput
-          value={inputOther}
-          multiline={true}
-          textAlignVertical="auto"
-          textAlign="left"
-          onChangeText={onChangeOther}
-          style={styles.surveyElementInput}
-          selectionColor={Color.PURPLE}
-        />
-      )
+    // case title.includes('Other') && checked:
+    //   return (
+    //     <TextInput
+    //       value={inputOther}
+    //       multiline={true}
+    //       textAlignVertical="auto"
+    //       textAlign="left"
+    //       // onChangeText={onChangeOther}
+    //       style={styles.surveyElementInput}
+    //       selectionColor={Color.PURPLE}
+    //     />
+    //   )
     default:
       return (
         <Checkbox

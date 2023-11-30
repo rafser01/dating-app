@@ -32,7 +32,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
   setIsThankYou,
 }) => {
   const [surveyList, setSurveyList] = useState(HOW_TO_REACH_SURVEY_LIST)
-  const [otherValue, setOtherValue] = useState<string | null>(null)
+  // const [otherValue, setOtherValue] = useState<string | null>(null)
   const dispatch = useDispatch<AppDispatch>()
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
@@ -71,46 +71,37 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
     await logAmplitude(surveyList.filter((item) => item.checked)[0].title)
     mutateUpdateUserProfile({ has_seen_survey: true })
   }
-  const getValue = (title: string) => {
-    switch (title) {
-      case surveyList[0].title:
-        return 'Ad'
-      case surveyList[1].title:
-        return 'Banner'
-      case surveyList[2].title:
-        return surveyList[2].title
-      case surveyList[3].title:
-        return 'Email'
-      case surveyList[4].title:
-        return 'Word of Mouth'
-      case surveyList[5].title:
-        return otherValue
-      case 'skip':
-        return 'Skip'
-    }
+  // const getValue = (title: string) => {
+  //   switch (title) {
+  //     case surveyList[0].title:
+  //       return 'Ad'
+  //     case surveyList[1].title:
+  //       return 'Banner'
+  //     case surveyList[2].title:
+  //       return surveyList[2].title
+  //     case surveyList[3].title:
+  //       return 'Email'
+  //     case surveyList[4].title:
+  //       return 'Word of Mouth'
+  //     case surveyList[5].title:
+  //       return otherValue
+  //     case 'skip':
+  //       return 'Skip'
+  //   }
+  // }
+
+  const logAmplitude = async () => {
+    ampli.surveyResponse({ media: surveyList.filter((item) => item.checked)[0].title || '' })
   }
 
-  const logAmplitude = async (value: string) => {
-    ampli.surveyResponse({ media: getValue(value) || '' })
-  }
-
-  const onSkipHandler = async () => {
-    await logAmplitude('skip')
-    mutateUpdateUserProfile({ has_seen_survey: true })
-    setSurveyVisible(false)
-  }
+  // const onSkipHandler = async () => {
+  //   await logAmplitude('skip')
+  //   mutateUpdateUserProfile({ has_seen_survey: true })
+  //   setSurveyVisible(false)
+  // }
 
   const isDisabled = () => {
-    if (
-      surveyList.filter((item) => item.checked).length > 0 &&
-      surveyList.filter((item) => item.checked)[0].id == '6'
-    ) {
-      if (otherValue?.length) {
-        return false
-      } else {
-        return true
-      }
-    }
+    
     return surveyList.filter((item) => item.checked).length == 0
   }
   return (
@@ -134,8 +125,8 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
                   <SurveyElement
                     title={item?.title}
                     checked={item?.checked}
-                    inputOther={otherValue}
-                    onChangeOther={setOtherValue}
+                    // inputOther={otherValue}
+                    // onChangeOther={setOtherValue}
                     handleCheck={handleCheck}
                     key={index}
                     item={item}
@@ -146,7 +137,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
               ListFooterComponent={
                 <Box alignItems="center">
                   <ReStyleButtonContainer
-                    backgroundColor={isDisabled() ? 'transparent' : 'primary'}
+                    backgroundColor={isDisabled() ? 'gradientBgLight' : 'primary'}
                     style={styles.submitButtonContainer}
                     onPress={onSubmitHandler}>
                     <RestyleText
