@@ -13,6 +13,8 @@ import { palette, typography } from '../../../theme'
 import { RestyleText } from '../../../components/ReStyleText'
 import { ReStyleButtonContainer } from '../../../components/ButtonContainer/ButtonContainer'
 import { translate } from '../../../i18n'
+import GatherLogo from '../../../assets/icons/BottomTab/gather.png'
+import CloseIcon from '../../../assets/icons/x-icon.png'
 export interface TForceUpdateProps {
   isVisible: boolean
 }
@@ -36,21 +38,28 @@ export const ForceUpdate = ({ isVisible }: TForceUpdateProps) => {
   }
 
   return (
-    <Modal isVisible={isVisible} style={styles.modalStyle}>
+    <Modal
+      isVisible={isVisible}
+      style={styles.modalStyle}
+      animationIn="slideInUp"
+      animationInTiming={400}
+      animationOut="slideOutDown"
+      animationOutTiming={400}
+      backdropOpacity={0.25}
+      backdropTransitionInTiming={400}
+      backdropTransitionOutTiming={400}
+      onBackdropPress={()=>alert('Backdrop press')}
+      >
       <Box bg="white" style={styles.container}>
         {/* =-=-= logo wrapper =-=- */}
         <Box bg="primary" style={styles.imgContainer}>
-          <Image
-            style={styles.imgStyle}
-            source={require('../../../assets/icons/BottomTab/gather.png')}
-          />
+          <Image style={styles.imgStyle} source={GatherLogo} />
         </Box>
         {/*  =-=-= close button =-=-= */}
-        <ReStyleButtonContainer style={styles.closeContainer}>
-          <Image
-            style={styles.closeButtonStyle}
-            source={require('../../../assets/icons/x-icon.png')}
-          />
+        <ReStyleButtonContainer
+          onPress={() => alert('Close press')}
+          style={styles.closeContainer}>
+          <Image style={styles.closeButtonStyle} source={CloseIcon} />
         </ReStyleButtonContainer>
         {/* =-=-= title container */}
         <Box alignItems="center">
@@ -67,7 +76,7 @@ export const ForceUpdate = ({ isVisible }: TForceUpdateProps) => {
             {translate('forceUpdateModal.youAreUsingAnOld')}
           </RestyleText>
           <ReStyleButtonContainer
-            onPress={onPress}
+            onPress={() => alert('Update press')}
             style={styles.buttonContainer}>
             <RestyleText
               fontFamily={typography['poppins-semibold']}
@@ -111,8 +120,8 @@ export const styles = StyleSheet.create({
     tintColor: palette.black,
   },
   imgStyle: {
-    height: 40,
-    width: 40,
+    height: 42,
+    width: 42,
     tintColor: palette.white,
   },
   titleStyle: {
@@ -121,14 +130,14 @@ export const styles = StyleSheet.create({
   descStyle: {
     fontSize: 15,
     paddingVertical: SCREEN_HEIGHT * 0.033,
-    paddingHorizontal: 30,
+    paddingHorizontal: 20,
   },
   buttonText: {
     fontSize: 16,
     color: palette.white,
   },
   buttonContainer: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 22,
     paddingVertical: 16,
     backgroundColor: palette.primary,
     borderRadius: 40,

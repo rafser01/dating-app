@@ -491,7 +491,7 @@
   },
   "forceUpdateModal":{
     "updateGather": "Update the Gather app",
-    "youAreUsingAnOld": "You're using an old version of the app. Update now to enjoy the best version of Gather.",
-    "updateNow": "Update Now"
+    "youAreUsingAnOld": "You're using an old version of the app. \nUpdate now to enjoy the best version of Gather.",
+    "updateNow": "Update now"
   }
 }
