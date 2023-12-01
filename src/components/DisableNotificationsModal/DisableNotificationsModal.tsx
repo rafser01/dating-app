@@ -1,20 +1,22 @@
 import React from 'react'
 import { DisableNotificationsModalProps } from './DisableNotificationsModal.props'
-import {
-  ButtonWrapper,
-  DisableNotificationsImage,
-} from './DisableNotificationsModal.styled'
-import DisableNotificationImgSrc from '../../assets/images/disableNotificationImage.png'
 import { palette, typography } from '../../theme'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
-import { SCREEN_WIDTH } from '../../constants'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import Modal from 'react-native-modal'
 import { Box } from '../Box'
 import { RestyleText } from '../ReStyleText'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { Platform, StyleSheet } from 'react-native'
-import { IS_IOS } from '../../constants/breakpoint'
+import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
+import DisableNotifImageSrc from '../../assets/images/WelcomeSignUp/DisabledNotifImage.png'
+import FastImage from 'react-native-fast-image'
+import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
+
+const MARGIN_Y_MODAL = SCREEN_HEIGHT * (IS_BIG_SCREEN ? 0.175 : 0.15)
+const IMAGE_SIZE = SCREEN_WIDTH * 0.55
+const FONT_SIZE = SCREEN_WIDTH * 0.0675 * 1.40
 
 const DisableNotificationsModal = ({
   visible,
@@ -29,19 +31,21 @@ const DisableNotificationsModal = ({
   }
 
   return (
-    <Modal
+      <Modal
       backdropColor={palette.grey8}
+      backdropOpacity={1}
+      coverScreen={true}
       isVisible={visible}
       onBackdropPress={() => onClose(false)}
       style={styles.modal}>
       <Box style={dynamicCSS('paddingVertical', 24)}>
-        <Box marginTop={'xl'}>
-          <DisableNotificationsImage source={DisableNotificationImgSrc} />
+        <Box marginTop={'xl'} style={styles.imgContainer}>
+          <FastImage style={styles.imgStyle} source={DisableNotifImageSrc} />
         </Box>
         <Box style={dynamicCSS('marginHorizontal', 30)}>
           <RestyleText
             marginTop={'medium'}
-            fontSize={40}
+            fontSize={FONT_SIZE}
             fontWeight={Platform.OS == 'ios' ? '800' : '100'}
             letterSpacing={0.5}
             fontFamily={
@@ -62,22 +66,20 @@ const DisableNotificationsModal = ({
             {translate('disableNotificationsModal.description')}
           </RestyleText>
         </Box>
-        <Box
-          style={styles.enableButton}
-          // marginTop={'fourty'} flexDirection='row' alignItems='center' paddingHorizontal={'twenty'}
-        >
-          <ButtonWrapper
+        <Box style={styles.enableButton}>
+          <ReStyleButtonContainer
+            style={styles.buttonContainer}
             onPress={() => {
               onOk()
               ampli.clickEnableNotifications()
             }}>
             <RestyleText
-              fontSize={14}
+              fontSize={15}
               fontFamily={typography['poppins-medium']}
               color="white">
               {translate('disableNotificationsModal.enableNotifications')}
             </RestyleText>
-          </ButtonWrapper>
+          </ReStyleButtonContainer>
         </Box>
       </Box>
       <RestyleText
@@ -88,19 +90,35 @@ const DisableNotificationsModal = ({
         onPress={onNotNowPressHandle}>
         {translate('disableNotificationsModal.notNow')}
       </RestyleText>
-    </Modal>
+    </Modal>   
   )
 }
-
 export default DisableNotificationsModal
 const styles = StyleSheet.create({
   modal: {
-    position: 'absolute',
-    left: -10,
-    top: '15%',
+    marginHorizontal: SCREEN_WIDTH * 0.03,
+    marginVertical: MARGIN_Y_MODAL,
+    paddingVertical: 20,
     backgroundColor: palette.white,
-    width: SCREEN_WIDTH - 20,
     borderRadius: 20,
   },
-  enableButton: { marginHorizontal: 30, flexDirection: 'row', marginTop: 50 },
+  buttonContainer: {
+    paddingHorizontal: 22,
+    paddingVertical: 13,
+    borderRadius: 35,
+    backgroundColor: palette.primary
+  },
+  imgStyle: {
+    width: IMAGE_SIZE + 100,
+    height: IMAGE_SIZE,
+  },
+  imgContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  enableButton: {
+    marginHorizontal: 30,
+    flexDirection: 'row',
+    marginTop: 50,
+  },
 })
