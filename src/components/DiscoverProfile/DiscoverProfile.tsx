@@ -78,7 +78,7 @@ import { dynamicCSS } from '../../utils/styleUtils'
 import { translate } from '../../i18n'
 
 import { RestyleText } from '../ReStyleText'
-import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
+import { IS_IOS, IS_TINY_SCREEN } from '../../constants/breakpoint'
 
 import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
 
@@ -113,6 +113,7 @@ const DiscoverProfile = forwardRef(
       show,
       mutateUpdateUserProfile,
       advanceToNextRecommendation,
+      hasCommentedElement,
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -141,6 +142,9 @@ const DiscoverProfile = forwardRef(
       useState<Animated.SharedValue<number> | null>(null)
     const [elementZIndex, setElementZIndex] =
       useState<Animated.SharedValue<number> | null>(null)
+
+    // const tutorialTitleFontSize = SCREEN_WIDTH * 0.0675
+    const tutorialOkFontSize = SCREEN_WIDTH * 0.0675 * 0.625
 
     const pic1ViewRef = useRef(),
       pic2ViewRef = useRef(),
@@ -328,7 +332,7 @@ const DiscoverProfile = forwardRef(
             contentScrollY - nameViewHeight - SCROLL_VIEW_TOP
           ) -
           (user?.interested && (user?.liked_image_id || user?.liked_quote_id)
-            ? +150 + SCREEN_WIDTH * 0.09
+            ? +(hasCommentedElement ? 150 + SCREEN_WIDTH * 0.09 : 0)
             : 0)
         titleZindex.value = withTiming(Z_INDEX_OF_TITLE, {
           duration: DURATION_C,
@@ -341,7 +345,9 @@ const DiscoverProfile = forwardRef(
       if (isOpen) {
         const marginTopForComment =
           marginTopOfComment(component, contentScrollY - SCROLL_VIEW_TOP) -
-          (user?.interested && (user?.liked_image_id || user?.liked_quote_id)
+          (user?.interested &&
+          (user?.liked_image_id || user?.liked_quote_id) &&
+          hasCommentedElement
             ? 160 + (SCREEN_WIDTH * 0.09) / 2
             : 0)
         commentMarginTop.value = withTiming(marginTopForComment, {
@@ -401,9 +407,17 @@ const DiscoverProfile = forwardRef(
       if (!elementPosition || !elementZIndex) {
         return
       }
+      const type = user?.interested ? 'match' : 'like'
       if (show) {
-        show()
+        if (type == 'match' && isSending) {
+          setTimeout(() => {
+            show()
+          }, 1000)
+        } else {
+          show()
+        }
       }
+
       onAnimateStop && onAnimateStop()
       setScrollEnabled && setScrollEnabled(true)
       if (isSending) {
@@ -412,9 +426,7 @@ const DiscoverProfile = forwardRef(
         titleDisplay.value = withTiming(0, { duration })
         commonStyleScale.value = withTiming(1, { duration: DURATION_D }, () => {
           advanceToNextRecommendation &&
-            runOnJS(advanceToNextRecommendation)(
-              user?.interested ? 'match' : 'like'
-            )
+            runOnJS(advanceToNextRecommendation)(type)
           callback && runOnJS(callback)()
           commonStyleScale.value = withDelay(
             DURATION_D,
@@ -474,7 +486,10 @@ const DiscoverProfile = forwardRef(
 
     const AnimatedBlurView = Animated.createAnimatedComponent(ExpoBlurView)
     const ChildBlurView = ({ children, style }) => (
-      <AnimatedBlurView blurAmount={0} blurType="light" style={style}>
+      <AnimatedBlurView
+        blurAmount={0}
+        blurType="light"
+        style={[dynamicCSS('marginVertical', 10), style]}>
         {children}
       </AnimatedBlurView>
     )
@@ -664,7 +679,6 @@ const DiscoverProfile = forwardRef(
       opacity: titleViewGroupOpacity.value,
     }))
 
-    const showHideHeartIcon = hideHeartIcon
     const renderNonScrolledTitle = () => {
       if (isMatchDecision) {
         return (
@@ -711,14 +725,14 @@ const DiscoverProfile = forwardRef(
       borderWidth: 10,
       borderColor: 'transparent',
       justifyContent: 'center',
-      borderRadius: 15,
-      paddingHorizontal: 10,
+      borderRadius: IS_IOS ? 15 : 30,
+      paddingHorizontal: IS_IOS ? 15 : 35,
     }))
     useOnceCall(() => {
       if (!authUser?.tutorial_watched && from == 'discover') {
         setTimeout(() => {
           isExpandingTutorial.value = withTiming(1, { duration: 500 })
-        }, 3000)
+        }, 1000)
       }
     }, !!authUser)
     const heartButtonStyle = useAnimatedStyle(() => ({
@@ -783,7 +797,7 @@ const DiscoverProfile = forwardRef(
                 }
                 imageUrl={imageUrls[0]}
               />
-              {!showHideHeartIcon && (
+              {!hideHeartIcon && (
                 <Animated.View>
                   {/** Tutorial Modal */}
 
@@ -795,9 +809,9 @@ const DiscoverProfile = forwardRef(
                           ? typography.sourceSerif4
                           : typography['SourceSerif4_18pt-SemiBold']
                       }
-                      fontSize={26}
+                      fontSize={IS_TINY_SCREEN ? 24 : 26}
                       letterSpacing={-0.7}
-                      fontWeight={IS_IOS ? '600' : '100'}>
+                      fontWeight={IS_IOS ? '600' : '600'}>
                       {translate('discover.seeSomeYouAre')}
                     </RestyleText>
                     <View style={styles.dividerStyle} />
@@ -812,9 +826,10 @@ const DiscoverProfile = forwardRef(
                         })
                       }}>
                       <RestyleText
-                        fontFamily="poppins-semibold"
-                        fontSize={IS_BIG_SCREEN ? 16 : 15}
-                        color="primary">
+                        fontFamily={typography['poppins-semibold']}
+                        fontSize={tutorialOkFontSize}
+                        color="primary"
+                        paddingHorizontal={'ten'}>
                         {translate('discover.okGotIt')}
                       </RestyleText>
                     </ReStyleButtonContainer>
@@ -1301,7 +1316,10 @@ const DiscoverProfile = forwardRef(
         <AnimatedBlurView
           ref={commentAnimateViewRef}
           blurAmount={20}
-          style={commentStyle}
+          style={[
+            commentStyle,
+            dynamicCSS('width', user?.interested ? '100%' : '90%'),
+          ]}
           blurType="light"
           intensity={0}
           // blurReductionFactor={0}

@@ -5,10 +5,6 @@ import { HeartContainer } from './HeartButton.styled'
 import RoundButton from '../RoundButton'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import { HeartButtonProps } from './HeartButton.props'
-import { ActivityIndicator } from '../AccountModal/AccountModal.styled'
-import { palette } from '../../theme'
-import { useSelector } from 'react-redux'
-import { RootState } from '../../store'
 import HeartIcon from '../../assets/icons/like_heart_2.png'
 
 const HeartButton = ({ onPressed, hide, ...props }: HeartButtonProps) => {
@@ -17,7 +13,7 @@ const HeartButton = ({ onPressed, hide, ...props }: HeartButtonProps) => {
   }
 
   const [scale] = useState(new Animated.Value(0))
-  const { loading } = useSelector((state: RootState) => state.matches)
+  // const { loading } = useSelector((state: RootState) => state.matches)
   const onPressHeart = () => {
     onPressed && onPressed()
   }
@@ -43,13 +39,13 @@ const HeartButton = ({ onPressed, hide, ...props }: HeartButtonProps) => {
           {...props}
           as={Animated.View}
           style={heartBounceButtonStyle}>
-          {loading ? (
+          {/* {loading ? (
             <ActivityIndicator size={'small'} color={palette.yellow6} />
-          ) : (
-            <>
-              <FastImage source={HeartIcon} style={styles.image} />
-            </>
-          )}
+          ) : ( */}
+          <>
+            <FastImage source={HeartIcon} style={styles.image} />
+          </>
+          {/* )} */}
         </HeartContainer>
       </RoundButton>
     </TouchableWithoutFeedback>
@@ -59,5 +55,5 @@ const HeartButton = ({ onPressed, hide, ...props }: HeartButtonProps) => {
 export default HeartButton
 
 const styles = StyleSheet.create({
-  image: { width: 30, height: 30 },
+  image: { width: 25, height: 25 },
 })

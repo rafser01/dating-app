@@ -1,40 +1,77 @@
 import React from 'react'
-import { View } from 'react-native'
-import FastImage from 'react-native-fast-image'
+import { Image, StyleSheet } from 'react-native'
 
-import { Text } from '../../../../../components'
 import { translate } from '../../../../../i18n'
-import {
-  styles,
-  SurveyHeader,
-  SurveyHeaderMainText,
-} from '../SurveyModal.styled'
+
+import { Box } from '../../../../../components/Box'
+import { ReStyleButtonContainer } from '../../../../../components/ButtonContainer/ButtonContainer'
+import { RestyleText } from '../../../../../components/ReStyleText'
+import { palette, typography } from '../../../../../theme'
+import GatherLogo from '../../../../../assets/icons/BottomTab/gather.png'
+import CloseIcon from '../../../../../assets/icons/CloseOrX.png'
+import { SCREEN_HEIGHT } from '../../../../../constants'
 interface Props {
-  isThankYou: boolean
+  closeAction: () => void
 }
 
-export const SurveyHeaderContainer: React.FC<Props> = ({ isThankYou }) => {
-  if (isThankYou) {
-    return (
-      <View style={styles.surveryHeaderContainer}>
-        <Text style={styles.thankyouText}>
-          {translate('discover.thanksForHelping')}
-        </Text>
-        <FastImage
-          style={styles.logoStyle}
-          source={require('../../../../../assets/icons/new-logo.png')}
-        />
-      </View>
-    )
-  }
+export const SurveyHeaderContainer: React.FC<Props> = ({ closeAction }) => {
   return (
-    <SurveyHeader>
-      <SurveyHeaderMainText>
-        {translate('discover.howDidYouHearAboutUs')}
-      </SurveyHeaderMainText>
-      <Text style={styles.headerSubtext}>
-        {translate('discover.helpUsGrow')}
-      </Text>
-    </SurveyHeader>
+    <Box bg="white" style={RNstyles.container}>
+      {/* =-=-= logo wrapper =-=- */}
+      <Box bg="primary" style={RNstyles.imgContainer}>
+        <Image style={RNstyles.imgStyle} source={GatherLogo} />
+      </Box>
+      {/*  =-=-= close button =-=-= */}
+      <Box style={RNstyles.closeContainer}>
+        <ReStyleButtonContainer onPress={closeAction}>
+          <Image style={RNstyles.closeButtonStyle} source={CloseIcon} />
+        </ReStyleButtonContainer>
+      </Box>
+
+      {/* =-=-= title container =-=-=*/}
+      <Box alignItems="center">
+        <RestyleText
+          fontFamily={typography['TiemposHeadline-Semibold']}
+          style={RNstyles.titleStyle}>
+          {translate('discover.howDidYouHearAboutUs')}
+        </RestyleText>
+      </Box>
+    </Box>
   )
 }
+const RNstyles = StyleSheet.create({
+  container: {
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+    alignItems: 'center',
+    paddingBottom: 30,
+  },
+  imgContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 16,
+    borderRadius: 40,
+    borderColor: palette.white,
+    borderWidth: 4,
+    top: -(SCREEN_HEIGHT * 0.05),
+  },
+  imgStyle: {
+    height: 42,
+    width: 42,
+    tintColor: palette.white,
+  },
+  closeContainer: {
+    right: 20,
+    top: 20,
+    position: 'absolute',
+  },
+  closeButtonStyle: {
+    height: 12,
+    width: 12,
+    tintColor: palette.black,
+  },
+  titleStyle: {
+    fontSize: 28,
+    textAlign: 'center',
+  },
+})

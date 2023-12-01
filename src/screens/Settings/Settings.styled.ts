@@ -8,7 +8,7 @@ import { palette, theme, typography } from '../../theme'
 import { SCREEN_HEIGHT } from '../../constants'
 
 export const SettingsContainer = styled.View`
-  margin-top: ${scale(60)};
+  margin-top: ${scale(60)}px;
   padding: 30px 20px;
   flex-direction: column;
   flex: 1;
@@ -144,7 +144,11 @@ export const styles = StyleSheet.create({
     Platform.OS == 'android'
       ? { fontFamily: typography['poppins-medium'], fontWeight: '600' }
       : { fontFamily: typography['poppins'] },
-  modal: { backgroundColor: palette.gradientBg, margin: 0 },
+  modal: {
+    backgroundColor: palette.white,
+    margin: 0,
+    minHeight: SCREEN_HEIGHT * 1.1,
+  },
   bgOverlay: {
     position: 'absolute',
     height: '150%',

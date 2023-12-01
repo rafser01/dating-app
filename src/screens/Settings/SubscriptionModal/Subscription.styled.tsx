@@ -75,7 +75,14 @@ export const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
   },
-  modal: { marginHorizontal: 0, marginBottom: 0, marginTop: -10 },
+  modal: {
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    margin: 0,
+    minHeight: SCREEN_HEIGHT * 1.02,
+  },
   priceText: {},
   subscriptionRow: { flexDirection: 'row', marginTop: SCREEN_HEIGHT * 0.035 },
   selectedPointerStyle: {

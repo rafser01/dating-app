@@ -78,6 +78,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
         {!conversations || conversations?.data?.length == 0 ? (
           <MatchesEmptyContainer style={styles.emptyContainer}>
             <EmptySection
+              loading={isConversationsLoading || loading}
               message={translate('matches.youAreNewHere')}
               Image={
                 <Image

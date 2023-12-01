@@ -6,24 +6,33 @@ import {
   EmptySectionMessageContainer,
 } from './EmptySection.styled'
 import Text from '../Text/Text'
-import { palette } from '../../theme'
-import { StyleSheet } from 'react-native'
+import { palette, typography } from '../../theme'
+import { ActivityIndicator, StyleSheet } from 'react-native'
+import { RestyleText } from '../ReStyleText'
 
 const EmptySection = ({
   message,
   Svg,
   Image,
   description,
+  loading = false,
 }: EmptySectionProps) => {
   return (
     <EmptySectionContainer>
       <EmptySectionImageContainer>
+        {loading && (
+          <ActivityIndicator color={palette.primary} size={'large'} />
+        )}
+
         {Image ? Image : <Svg width={100} height={100} />}
       </EmptySectionImageContainer>
       <EmptySectionMessageContainer>
-        <Text size={20} weight="700" align={'center'}>
+        <RestyleText
+          fontFamily={typography['poppins-semibold']}
+          fontSize={18}
+          textAlign="center">
           {message}
-        </Text>
+        </RestyleText>
         {description && (
           <Text
             size={16}

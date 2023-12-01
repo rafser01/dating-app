@@ -42,7 +42,7 @@ import { dynamicCSS, dynamicSpace } from '../../utils/styleUtils'
 import { useIAP, withIAPContext } from 'react-native-iap'
 import { ReStyleButtonContainer } from '../../components/ButtonContainer/ButtonContainer'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
-import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import Modal from 'react-native-modal'
 import { typography } from '../../theme'
 
@@ -112,7 +112,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               ]}
               fontFamily="poppins"
               fontSize={IS_BIG_SCREEN ? 26 : 28}
-              lineHeight={IS_IOS ? 30 : 32}
+              lineHeight={32}
               color="black">
               {user?.first_name}
             </RestyleText>
@@ -286,10 +286,10 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             <View style={dynamicSpace(0.33).flex} />
             <View style={styles.modalFirstName}>
               <RestyleText
-                fontSize={Platform.OS === 'ios' ? 22 : 20}
+                fontSize={Platform.OS === 'ios' ? 21 : 20}
                 textAlign="center"
                 fontWeight={Platform.OS === 'ios' ? 'bold' : '100'}
-                fontFamily="Alata-Regular"
+                fontFamily={typography['poppins-semibold']}
                 color="black">
                 {user?.first_name}
               </RestyleText>

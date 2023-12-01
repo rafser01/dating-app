@@ -9,12 +9,10 @@ import {
   TouchableOpacity,
   Platform,
 } from 'react-native'
-import GrapeFadedImage from '../../assets/images/grapes-faded-bg.png'
-import { theme, typography } from '../../theme'
+import { palette, typography } from '../../theme'
 import { scale } from '../../utils/media'
 import { SignUpWelcomeVersion } from './SignUpWelcomeScreen.props'
 import { TxKeyPath } from '../../i18n/i18n'
-import { Color } from '../../theme/color'
 import { ampli } from '../../ampli'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
 import { Box } from '../../components/Box'
@@ -30,54 +28,16 @@ import { useDispatch } from 'react-redux'
 import { AppDispatch, RootState, getUserThunk, updateAwards } from '../../store'
 import { storage } from '../../utils'
 import { useSelector } from 'react-redux'
-
-const styles = StyleSheet.create({
-  welcomeContainer: {
-    flex: 1,
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginHorizontal: 35,
-    paddingLeft: 5,
-  },
-  welcomeInnerContainer: {
-    flex: 1,
-    width: '100%',
-    flexDirection: 'column',
-    justifyContent: 'center',
-  },
-  welcomeText: {
-    fontWeight: Platform.OS == 'ios' ? '700' : '100',
-    color: Color.BLACK,
-    letterSpacing: -0.05,
-    fontSize: SCREEN_WIDTH * 0.0675 * 1.2,
-    marginBottom: 42,
-    fontFamily:
-      Platform.OS == 'ios' ? typography.sourceSerif4 : 'SourceSerif4_36pt-Bold',
-    lineHeight: 38,
-    textAlign: 'left',
-  },
-  welcomeGrapeImage: {
-    height: 200,
-    width: 200,
-    resizeMode: 'contain',
-  },
-  welcomeButton: {
-    height: scale(100),
-    width: SCREEN_WIDTH,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: theme.colors.primary,
-    position: 'absolute',
-    bottom: 0,
-  },
-  welcomeButtonText: {
-    fontStyle: 'normal',
-    fontWeight: 'bold',
-    color: Color.WHITE,
-    fontSize: 16,
-  },
-})
+/*
+ * Import all dynamic images here.
+ * To enhance readability, ensure image names are similar to the screen title.
+ * All images are rendered based on the value of route.params.version.
+ */
+import MakeYourProfileBg from '../../assets/images/WelcomeSignUp/MakeYourProfileBg.png'
+import MoreYouShareBg from '../../assets/images/WelcomeSignUp/MoreYouShareBg.png'
+import ShowOffThePersonsBg from '../../assets/images/WelcomeSignUp/ShowOffThePersonBg.png'
+import AllDoneBg from '../../assets/images/WelcomeSignUp/AllDoneBg.png'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SignUpWelcomeScreen = ({ navigation, route }: any) => {
@@ -89,23 +49,28 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
   let titleText: TxKeyPath = 'signupWelcomeScreen.title_1'
   let continueText: TxKeyPath = 'signupWelcomeScreen.continue_1'
   let nextScreen = 'SIGN_UP_NAME_SCREEN'
+  let dynamicImage = MakeYourProfileBg
   if (version == SignUpWelcomeVersion.WELCOME) {
     titleText = 'signupWelcomeScreen.title_1'
     continueText = 'signupWelcomeScreen.continue_1'
     nextScreen = 'SIGN_UP_NAME_SCREEN'
+    dynamicImage = MakeYourProfileBg
   } else if (version == SignUpWelcomeVersion.ADDING_BASIC_INFO) {
     titleText = 'signupWelcomeScreen.title_2'
     continueText = 'signupWelcomeScreen.continue_2'
     nextScreen = 'SIGN_UP_LOCATION_SCREEN'
+    dynamicImage = MoreYouShareBg
   } else if (version == SignUpWelcomeVersion.PROFILES_WITH_PERSONALITY) {
     titleText =
       'signupWelcomeScreen.show_off_the_person_behind_the_profile_with_pics'
     continueText = 'signupWelcomeScreen.fillOutYourProfile'
     nextScreen = 'SIGN_UP_PHOTOS_SCREEN'
+    dynamicImage = ShowOffThePersonsBg
   } else if (version == SignUpWelcomeVersion.START_SENDING_LIKES) {
     titleText = 'welcome.title3'
     continueText = 'welcome.startSendingLikes'
     nextScreen = 'DONE'
+    dynamicImage = AllDoneBg
   }
   const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateValidateUserProfile } = useMutation(
@@ -199,7 +164,7 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
         <View style={styles.welcomeInnerContainer}>
           <Text style={styles.welcomeText}>{translate(titleText)}</Text>
           <Box justifyContent="center" alignItems="center" marginTop={'xxl'}>
-            <Image style={styles.welcomeGrapeImage} source={GrapeFadedImage} />
+            <Image style={styles.welcomeImageStyle} source={dynamicImage} />
           </Box>
         </View>
 
@@ -216,3 +181,51 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
 }
 
 export default SignUpWelcomeScreen
+
+const styles = StyleSheet.create({
+  welcomeContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: SCREEN_WIDTH * 0.085,
+    paddingLeft: 5,
+  },
+  welcomeInnerContainer: {
+    flex: 1,
+    width: '100%',
+    flexDirection: 'column',
+    justifyContent: 'center',
+  },
+  welcomeText: {
+    fontWeight: Platform.OS == 'ios' ? '700' : '100',
+    color: palette.black,
+    letterSpacing: -0.05,
+    fontSize: SCREEN_WIDTH * 0.0675 * 1.168,
+    marginBottom: 42,
+    fontFamily:
+      Platform.OS == 'ios' ? typography.sourceSerif4 : 'SourceSerif4_36pt-Bold',
+    lineHeight: IS_BIG_SCREEN ? 41 : 38,
+    textAlign: 'left',
+  },
+  welcomeImageStyle: {
+    height: SCREEN_WIDTH * 0.73,
+    width: SCREEN_WIDTH * 0.73,
+    resizeMode: 'contain',
+  },
+  welcomeButton: {
+    height: scale(100),
+    width: SCREEN_WIDTH,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: palette.primary,
+    position: 'absolute',
+    bottom: 0,
+  },
+  welcomeButtonText: {
+    fontStyle: 'normal',
+    fontWeight: 'bold',
+    color: palette.white,
+    fontSize: 16,
+  },
+})

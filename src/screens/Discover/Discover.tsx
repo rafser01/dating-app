@@ -137,8 +137,10 @@ import { CommentedElement } from '../../components/CommentedElement/index'
 import { ElementWithCommentsWrapper } from './components/ElementWithCommentsWrapper'
 
 import { LikeSkipMatchAnimation } from '../../components/LikeSkipMatchAnimation'
+import { UserInPauseMode } from './components/UserInPauseMode'
 let prevOffset = 0
-
+const MINIMUM_NUMBER_OF_LIKES_SENT = 5
+const NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN = 240 * 60 * 60 * 1000 // 10 days to MS
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -154,7 +156,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
 
   const [isSurveyVisible, setSurveyVisible] = useState<boolean>(false)
-  const [isThankYou, setIsThankYou] = useState<boolean>(false)
+  // const [isThankYou, setIsThankYou] = useState<boolean>(false)
   const [recommendations, setRecommendations] = useState<RecommendedUser[]>([])
   const [currentRecommendationIndex, setCurrentRecommendationIndex] =
     useState<number>(0)
@@ -185,6 +187,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     isAwardedAsReferrer,
     check_screens,
     awards,
+    howToReachSurveySeenSequence,
   } = useSelector((state: RootState) => state.auth)
   const tasks = useRef([]) as MutableRefObject<TTasks>
   const isInitializationCompleted = useRef(false) as MutableRefObject<boolean>
@@ -713,7 +716,25 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useEffect(() => {
     if (!user?.has_seen_survey) {
-      surveyProcessing()
+      if (
+        numberOfLikesSent &&
+        numberOfLikesSent >= MINIMUM_NUMBER_OF_LIKES_SENT
+      ) {
+        if (howToReachSurveySeenSequence?.length) {
+          const recentSeenTime =
+            howToReachSurveySeenSequence[
+              howToReachSurveySeenSequence.length - 1
+            ].time
+          const difference = new Date().getTime() - recentSeenTime
+
+          if (difference > NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN) {
+            // 10 days to MS
+            surveyProcessing()
+          }
+        } else {
+          surveyProcessing()
+        }
+      }
     }
   }, [user?.has_seen_survey, numberOfLikesSent])
 
@@ -726,11 +747,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [isAwardedAsReferee, isAwardedAsReferrer])
 
   const surveyProcessing = async () => {
-    if (numberOfLikesSent && numberOfLikesSent > 2) {
-      setTimeout(() => {
-        setSurveyVisible(true)
-      }, 3000)
-    }
+    setTimeout(() => {
+      setSurveyVisible(true)
+    }, 1500)
   }
 
   useEffect(() => {
@@ -905,8 +924,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       action()
     }
   }
+  if (user?.paused) {
+    return (
+      <UserInPauseMode
+        unpauseAction={() => {
+          mutateUpdateUserProfile({
+            paused: false,
+          })
+        }}
+      />
+    )
+  }
+
   return (
-    <Box backgroundColor="gradientBg">
+    <Box backgroundColor="gradientBg" height={SCREEN_HEIGHT}>
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
@@ -942,13 +973,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       />
 
       <HowToReachSurveyModal
-        setIsThankYou={setIsThankYou}
-        setSurveyVisible={(v) => {
-          setSurveyVisible(v)
-          setScrollEnabled(true)
-        }}
+        setSurveyVisible={setSurveyVisible}
         isVisible={isSurveyVisible}
-        isThankYou={isThankYou}
       />
       {(isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
       isAwardedAsReferee ||
@@ -979,19 +1005,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             />
           </UpgradeModalContainer>
         )}
-      {isNotificationVisible() == 'notify' && (
-        <UpgradeModalContainer>
-          <UpgradePrompt
-            promptText={translate('discover.youAreOutOfLikes')}
-            buttonText={translate('discover.notifyMe')}
-            onPressUpgrade={() =>
-              navigation.navigate('USER_NAVIGATOR', {
-                to: `account_modal_${new Date().getTime()}`,
-              })
-            }
-          />
-        </UpgradeModalContainer>
-      )}
       {!isOutOfLikes && !isAnimating && (
         <Reanimated.View style={headerStyle}>
           <DiscoverHeader
@@ -1050,36 +1063,43 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
             {!loadingUserRecommendations && recommendedUser && (
               <Box>
-                <ElementWithCommentsWrapper
-                  recommended_user={recommendedUser}
-                  ref={elementWithCommentsWrapperRef}>
-                  {recommendedUser?.liked_quote_id ||
-                  recommendedUser?.liked_image_id ? (
-                    <CommentedElement
-                      mutateUpsertGrade={mutateUpsertGrade}
-                      onMinimize={onCloseCommentedElement}
-                      ref={commentedElementRef}
-                      comment={recommendedUser.comment || null}
-                      isShortView={true}
-                      recommend_user={recommendedUser}
-                      onExtend={onExtend}
-                      onMatch={() => {
-                        // discoverStyleOpacity.value = withTiming(1, {
-                        //   duration: 1000,
-                        // })
-                      }}
-                      onKeyboardOpen={() => {
-                        elementWithCommentsWrapperRef?.current?.onKeyboardOpen()
-                      }}
-                      onKeyboardClose={() => {
-                        elementWithCommentsWrapperRef?.current?.onKeyboardClose()
-                      }}
-                    />
-                  ) : null}
-                </ElementWithCommentsWrapper>
+                {recommendedUser?.interested ? (
+                  <ElementWithCommentsWrapper
+                    recommended_user={recommendedUser}
+                    ref={elementWithCommentsWrapperRef}>
+                    {recommendedUser?.liked_quote_id ||
+                    recommendedUser?.liked_image_id ? (
+                      <CommentedElement
+                        mutateUpsertGrade={mutateUpsertGrade}
+                        onMinimize={onCloseCommentedElement}
+                        ref={commentedElementRef}
+                        comment={recommendedUser.comment || null}
+                        isShortView={true}
+                        recommend_user={recommendedUser}
+                        onExtend={onExtend}
+                        onMatch={() => {
+                          advanceToNextRecommendation('match')
+                        }}
+                        onKeyboardOpen={() => {
+                          elementWithCommentsWrapperRef?.current?.onKeyboardOpen()
+                        }}
+                        onKeyboardClose={() => {
+                          elementWithCommentsWrapperRef?.current?.onKeyboardClose()
+                        }}
+                      />
+                    ) : null}
+                  </ElementWithCommentsWrapper>
+                ) : null}
 
                 <Reanimated.View style={discoverStyleContainerStyle}>
                   <DiscoverProfile
+                    hasCommentedElement={
+                      recommendedUser?.interested &&
+                      (recommendedUser?.liked_image_id ||
+                        recommendedUser?.liked_quote_id)
+                        ? true
+                        : false
+                    }
                     setScrollEnabled={setScrollEnabled}
                     mutateUpsertGrade={mutateUpsertGrade}
                     from={'discover'}
