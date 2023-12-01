@@ -37,6 +37,7 @@ import MakeYourProfileBg from '../../assets/images/WelcomeSignUp/MakeYourProfile
 import MoreYouShareBg from '../../assets/images/WelcomeSignUp/MoreYouShareBg.png'
 import ShowOffThePersonsBg from '../../assets/images/WelcomeSignUp/ShowOffThePersonBg.png'
 import AllDoneBg from '../../assets/images/WelcomeSignUp/AllDoneBg.png'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SignUpWelcomeScreen = ({ navigation, route }: any) => {
@@ -203,11 +204,11 @@ const styles = StyleSheet.create({
     fontWeight: Platform.OS == 'ios' ? '700' : '100',
     color: palette.black,
     letterSpacing: -0.05,
-    fontSize: SCREEN_WIDTH * 0.0675 * 1.2,
+    fontSize: SCREEN_WIDTH * 0.0675 * 1.168,
     marginBottom: 42,
     fontFamily:
       Platform.OS == 'ios' ? typography.sourceSerif4 : 'SourceSerif4_36pt-Bold',
-    lineHeight: 38,
+    lineHeight: IS_BIG_SCREEN ? 41 : 38,
     textAlign: 'left',
   },
   welcomeImageStyle: {
