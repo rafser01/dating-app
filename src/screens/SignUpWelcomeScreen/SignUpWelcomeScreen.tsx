@@ -28,11 +28,11 @@ import { useDispatch } from 'react-redux'
 import { AppDispatch, RootState, getUserThunk, updateAwards } from '../../store'
 import { storage } from '../../utils'
 import { useSelector } from 'react-redux'
-/* 
-* Import all dynamic images here.
-* To enhance readability, ensure image names are similar to the screen title.
-* All images are rendered based on the value of route.params.version.
-*/
+/*
+ * Import all dynamic images here.
+ * To enhance readability, ensure image names are similar to the screen title.
+ * All images are rendered based on the value of route.params.version.
+ */
 import MakeYourProfileBg from '../../assets/images/WelcomeSignUp/MakeYourProfileBg.png'
 import MoreYouShareBg from '../../assets/images/WelcomeSignUp/MoreYouShareBg.png'
 import ShowOffThePersonsBg from '../../assets/images/WelcomeSignUp/ShowOffThePersonBg.png'
@@ -55,13 +55,11 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
     continueText = 'signupWelcomeScreen.continue_1'
     nextScreen = 'SIGN_UP_NAME_SCREEN'
     dynamicImage = MakeYourProfileBg
-
   } else if (version == SignUpWelcomeVersion.ADDING_BASIC_INFO) {
     titleText = 'signupWelcomeScreen.title_2'
     continueText = 'signupWelcomeScreen.continue_2'
     nextScreen = 'SIGN_UP_LOCATION_SCREEN'
     dynamicImage = MoreYouShareBg
-
   } else if (version == SignUpWelcomeVersion.PROFILES_WITH_PERSONALITY) {
     titleText =
       'signupWelcomeScreen.show_off_the_person_behind_the_profile_with_pics'
@@ -73,7 +71,6 @@ const SignUpWelcomeScreen = ({ navigation, route }: any) => {
     continueText = 'welcome.startSendingLikes'
     nextScreen = 'DONE'
     dynamicImage = AllDoneBg
-
   }
   const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateValidateUserProfile } = useMutation(
