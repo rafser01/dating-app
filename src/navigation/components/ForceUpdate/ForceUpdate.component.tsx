@@ -111,9 +111,12 @@ export const styles = StyleSheet.create({
   modalStyle: {
     justifyContent: 'flex-end',
     margin: 0,
+    
   },
   container: {
-    borderRadius: SCREEN_WIDTH * 0.03,
+    // this is for modal bottom issue. check real device not work undo this.
+    borderTopLeftRadius: SCREEN_WIDTH * 0.03,
+    borderTopRightRadius: SCREEN_WIDTH * 0.03,
     height: SCREEN_HEIGHT * 0.4,
     alignItems: 'center',
   },
@@ -121,6 +124,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 16,
+    
     borderRadius: 40,
     borderColor: palette.white,
     borderWidth: 4,
@@ -143,7 +147,7 @@ export const styles = StyleSheet.create({
   },
   titleStyle: {
     fontSize: 28,
-    fontFamily: typography['TiemposHeadline-Semibold'],
+    fontFamily: typography['TiemposHeadline-Bold'],
   },
   descStyle: {
     fontSize: 13,

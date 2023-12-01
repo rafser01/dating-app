@@ -23,7 +23,9 @@ export const SurveyHeaderContainer: React.FC<Props> = ({ closeAction }) => {
       </Box>
       {/*  =-=-= close button =-=-= */}
       <Box style={RNstyles.closeContainer}>
-        <ReStyleButtonContainer onPress={closeAction}>
+        <ReStyleButtonContainer
+          hitSlop={{ top: 20, right: 20, bottom: 20, left: 20 }}
+          onPress={closeAction}>
           <Image style={RNstyles.closeButtonStyle} source={CloseIcon} />
         </ReStyleButtonContainer>
       </Box>
@@ -31,7 +33,7 @@ export const SurveyHeaderContainer: React.FC<Props> = ({ closeAction }) => {
       {/* =-=-= title container =-=-=*/}
       <Box alignItems="center">
         <RestyleText
-          fontFamily={typography['TiemposHeadline-Semibold']}
+          fontFamily={typography['TiemposHeadline-Bold']}
           style={RNstyles.titleStyle}>
           {translate('discover.howDidYouHearAboutUs')}
         </RestyleText>

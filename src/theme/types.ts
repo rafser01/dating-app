@@ -49,6 +49,7 @@ export type Fonts =
   | 'TiemposHeadline-Regular'
   | 'TiemposHeadline-Semibold'
   | 'TiemposHeadline-Medium'
+  | 'TiemposHeadline-Bold'
 
 export type Palette = Record<Colors, string>
 

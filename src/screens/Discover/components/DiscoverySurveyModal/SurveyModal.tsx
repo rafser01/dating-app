@@ -117,10 +117,10 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
               ListFooterComponent={
                 <Box
                   alignItems="center"
-                  style={dynamicCSS('marginBottom', '15%')}>
+                  style={dynamicCSS('marginBottom', '10%')}>
                   <ReStyleButtonContainer
                     backgroundColor={
-                      isDisabled() ? 'gradientBgLight' : 'primary'
+                      isDisabled() ? 'grey6' : 'primary'
                     }
                     style={styles.submitButtonContainer}
                     onPress={onSubmitHandler}>

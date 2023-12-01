@@ -29,4 +29,5 @@ export const typography: Record<Fonts, string> = {
   'TiemposHeadline-Regular': 'TiemposHeadline-Regular',
   'TiemposHeadline-Semibold': 'TiemposHeadline-Semibold',
   'TiemposHeadline-Medium': 'TiemposHeadline-Medium',
+  'TiemposHeadline-Bold' : 'TiemposHeadline-Bold'
 }
