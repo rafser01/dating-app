@@ -102,6 +102,9 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
           ampli.clickEnableMyLocation({ location: response?.name })
         }
       },
+      onError: () => {
+        setLoading(false)
+      },
     }
   )
 
