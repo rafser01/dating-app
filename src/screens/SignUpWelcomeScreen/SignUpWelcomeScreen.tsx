@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
     fontWeight: Platform.OS == 'ios' ? '700' : '100',
     color: palette.black,
     letterSpacing: -0.05,
-    fontSize: SCREEN_WIDTH * 0.0675 * 1.168,
+    fontSize: SCREEN_WIDTH * 0.0675 * 1.1675,
     marginBottom: 42,
     fontFamily:
       Platform.OS == 'ios' ? typography.sourceSerif4 : 'SourceSerif4_36pt-Bold',

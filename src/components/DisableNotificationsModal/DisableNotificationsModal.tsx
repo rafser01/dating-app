@@ -3,18 +3,17 @@ import { DisableNotificationsModalProps } from './DisableNotificationsModal.prop
 import { palette, typography } from '../../theme'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
+import { SCREEN_WIDTH } from '../../constants'
 import Modal from 'react-native-modal'
 import { Box } from '../Box'
 import { RestyleText } from '../ReStyleText'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { Platform, StyleSheet } from 'react-native'
-import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
+import { IS_IOS } from '../../constants/breakpoint'
 import DisableNotifImageSrc from '../../assets/images/WelcomeSignUp/DisabledNotifImage.png'
 import FastImage from 'react-native-fast-image'
 import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
 
-const MARGIN_Y_MODAL = SCREEN_HEIGHT * (IS_BIG_SCREEN ? 0.175 : 0.15)
 const IMAGE_SIZE = SCREEN_WIDTH * 0.55
 const FONT_SIZE = SCREEN_WIDTH * 0.0675 * 1.40
 
@@ -97,7 +96,7 @@ export default DisableNotificationsModal
 const styles = StyleSheet.create({
   modal: {
     marginHorizontal: SCREEN_WIDTH * 0.03,
-    marginVertical: MARGIN_Y_MODAL,
+    marginVertical: Platform.OS=='ios' ? '35%' : '32%',
     paddingVertical: 20,
     backgroundColor: palette.white,
     borderRadius: 20,
@@ -119,6 +118,6 @@ const styles = StyleSheet.create({
   enableButton: {
     marginHorizontal: 30,
     flexDirection: 'row',
-    marginTop: 50,
+    marginTop: 48,
   },
 })

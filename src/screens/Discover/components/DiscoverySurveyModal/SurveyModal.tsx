@@ -27,6 +27,9 @@ import { palette, typography } from '../../../../theme'
 import { Box } from '../../../../components/Box'
 
 import { dynamicCSS } from '../../../../utils/styleUtils'
+import { SCREEN_WIDTH } from '../../../../constants'
+
+const FONT_SIZE = SCREEN_WIDTH * 0.067 * 0.58
 
 export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
   isVisible,
@@ -117,7 +120,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
               ListFooterComponent={
                 <Box
                   alignItems="center"
-                  style={dynamicCSS('marginBottom', '10%')}>
+                  style={dynamicCSS('marginBottom', "5%")}>
                   <ReStyleButtonContainer
                     backgroundColor={
                       isDisabled() ? 'grey6' : 'primary'
@@ -127,7 +130,8 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
                     <RestyleText
                       fontFamily={typography['poppins-semibold']}
                       color={!isDisabled() ? 'white' : 'primary'}
-                      style={styles.buttonFont}>
+                      style={styles.buttonFont}
+                      >
                       {translate('common.submit')}
                     </RestyleText>
                   </ReStyleButtonContainer>
@@ -142,6 +146,10 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
 }
 
 const styles = StyleSheet.create({
+  modalStyle: { 
+    justifyContent: 'flex-end', 
+    margin: 0 
+  },
   submitButtonContainer: {
     marginTop: 20,
     justifyContent: 'center',
@@ -151,14 +159,11 @@ const styles = StyleSheet.create({
     borderRadius: 30,
   },
   buttonFont: {
-    fontSize: 16,
+    fontSize: FONT_SIZE,
   },
   // previous
-  modalStyle: { justifyContent: 'flex-end', margin: 0 },
   elementContainer: {
     backgroundColor: palette.white,
     paddingTop: 20,
-    borderBottomLeftRadius: 15,
-    borderBottomRightRadius: 15,
   },
 })

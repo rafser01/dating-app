@@ -146,16 +146,16 @@ export const styles = StyleSheet.create({
     tintColor: palette.white,
   },
   titleStyle: {
-    fontSize: 28,
+    fontSize: SCREEN_WIDTH * 0.0675 * 1.11,
     fontFamily: typography['TiemposHeadline-Bold'],
   },
   descStyle: {
-    fontSize: 13,
+    fontSize: SCREEN_WIDTH * 0.0675 * 0.515,
     paddingVertical: SCREEN_HEIGHT * 0.033,
     paddingHorizontal: 20,
   },
   buttonText: {
-    fontSize: 16,
+    fontSize: SCREEN_WIDTH * 0.0675 * .635,
     color: palette.white,
   },
   buttonContainer: {
