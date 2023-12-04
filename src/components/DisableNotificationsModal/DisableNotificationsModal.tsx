@@ -16,7 +16,7 @@ import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
 
 const MARGIN_Y_MODAL = SCREEN_HEIGHT * (IS_BIG_SCREEN ? 0.175 : 0.15)
 const IMAGE_SIZE = SCREEN_WIDTH * 0.55
-const FONT_SIZE = SCREEN_WIDTH * 0.0675 * 1.40
+const FONT_SIZE = SCREEN_WIDTH * 0.0675 * 1.4
 
 const DisableNotificationsModal = ({
   visible,
@@ -31,7 +31,7 @@ const DisableNotificationsModal = ({
   }
 
   return (
-      <Modal
+    <Modal
       backdropColor={palette.grey8}
       backdropOpacity={1}
       coverScreen={true}
@@ -90,7 +90,7 @@ const DisableNotificationsModal = ({
         onPress={onNotNowPressHandle}>
         {translate('disableNotificationsModal.notNow')}
       </RestyleText>
-    </Modal>   
+    </Modal>
   )
 }
 export default DisableNotificationsModal
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 22,
     paddingVertical: 13,
     borderRadius: 35,
-    backgroundColor: palette.primary
+    backgroundColor: palette.primary,
   },
   imgStyle: {
     width: IMAGE_SIZE + 100,
