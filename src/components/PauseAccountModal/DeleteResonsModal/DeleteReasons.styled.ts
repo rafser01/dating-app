@@ -1,10 +1,19 @@
 import { StyleSheet } from 'react-native'
 import { palette, typography } from '../../../theme'
 
-import { SCREEN_HEIGHT } from '../../../constants'
-import { IS_IOS } from '../../../constants/breakpoint'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants'
+import { IS_BIG_SCREEN, IS_IOS } from '../../../constants/breakpoint'
 
 export const MODAL_HEIGHT = SCREEN_HEIGHT * 0.6
+
+/* Font Size - iPhone 11
+* Title: 28
+* Description: 14
+* Cancel: 14
+*/
+const TITLE_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.848 : 1.110)
+const DESC_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.555)
+const CANCEL_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.555)
 
 export const styles = StyleSheet.create({
   container: {
@@ -40,11 +49,12 @@ export const styles = StyleSheet.create({
   },
   titleStyle: {
     paddingVertical: 20,
-    fontSize: 28,
+    width: '80%',
+    fontSize: TITLE_FONT_SIZE,
   },
   descStyle: {
     width: '75%',
-    fontSize: 14,
+    fontSize: DESC_FONT_SIZE,
     lineHeight: 17,
     paddingVertical: 10,
     marginTop: 5,
@@ -53,8 +63,16 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 40,
   },
-  imgStyle: { height: 11, width: 11, tintColor: palette.black },
-  heroImageStyle: { height: 150, width: '90%', marginTop: IS_IOS ? 0 : 30 },
+  imgStyle: { 
+    height: 11, 
+    width: 11, 
+    tintColor: palette.black 
+  },
+  heroImageStyle: {
+     height: 150, 
+     width: '90%', 
+     marginTop: IS_IOS ? 0 : 30 
+    },
   deletePauseHeroImage: {
     width: '80%',
     height: SCREEN_HEIGHT * 0.27,
@@ -80,5 +98,14 @@ export const styles = StyleSheet.create({
     marginRight: 30,
     marginTop: 20,
   },
-  blurEffect: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
+  cancelStyle: {
+    fontSize: CANCEL_FONT_SIZE
+  },
+  blurEffect: { 
+    position: 'absolute', 
+    top: 0, 
+    right: 0, 
+    bottom: 0, 
+    left: 0 
+  },
 })

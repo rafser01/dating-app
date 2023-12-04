@@ -92,7 +92,7 @@ export const DeleteConfirmation: React.FC<Props> = ({
       </Box>
       <ReStyleButtonContainer onPress={onCloseModal} style={styles.cancel}>
         <RestyleText fontFamily={typography['poppins-semibold']}>
-          Cancel
+          {translate('common.cancel')}
         </RestyleText>
       </ReStyleButtonContainer>
     </Modal>

@@ -19,6 +19,14 @@ type Props = {
   onPauseAction: () => void
   onDeleteAction: () => void
 }
+
+const HIT_SLOP ={
+  bottom: 20,
+  right: 20, 
+  top: 20, 
+  left: 20 
+}
+
 export const DeleteOrPauseDecision: React.FC<Props> = ({
   visible,
   onCloseModal,
@@ -43,7 +51,7 @@ export const DeleteOrPauseDecision: React.FC<Props> = ({
         paddingBottom={IS_IOS ? 'large' : 'two'}
         style={styles.deleteOrPauseContainer}>
         <TouchableOpacity
-          hitSlop={{ bottom: 20, right: 20, top: 20, left: 20 }}
+          hitSlop={HIT_SLOP}
           onPress={onCloseModal}
           style={styles.closeContainer}>
           <Image style={styles.imgStyle} source={closeIcon} />
@@ -65,7 +73,7 @@ export const DeleteOrPauseDecision: React.FC<Props> = ({
           </Box>
 
           <Box>
-            <RestyleText fontSize={13} fontFamily={typography['poppins']}>
+            <RestyleText fontSize={13} fontFamily={typography['poppins-medium']}>
               {translate('settings.keepYourAccountWithoutBeingShowToOthers')}
             </RestyleText>
           </Box>
@@ -110,8 +118,8 @@ export const DeleteOrPauseDecision: React.FC<Props> = ({
         </Box>
       </Box>
       <ReStyleButtonContainer onPress={onCloseModal} style={styles.cancel}>
-        <RestyleText fontFamily={typography['poppins-semibold']}>
-          Cancel
+        <RestyleText fontFamily={typography['poppins-semibold']} style={styles.cancelStyle}>
+          {translate('common.cancel')}
         </RestyleText>
       </ReStyleButtonContainer>
     </Modal>
