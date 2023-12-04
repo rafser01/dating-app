@@ -39,7 +39,7 @@ const AppWrapper = ({ children }: Props) => {
     'TiemposHeadline-Regular': require('./src/assets/fonts/TiemposHeadline-Regular.ttf'),
     'TiemposHeadline-Semibold': require('./src/assets/fonts/TiemposHeadline-Semibold.ttf'),
     'TiemposHeadline-Medium': require('./src/assets/fonts/TiemposHeadline-Medium.ttf'),
-    'TiemposHeadline-Bold': require('./src/assets/fonts/TiemposHeadline-Bold.ttf')
+    'TiemposHeadline-Bold': require('./src/assets/fonts/TiemposHeadline-Bold.ttf'),
   })
 
   useEffect(() => {
