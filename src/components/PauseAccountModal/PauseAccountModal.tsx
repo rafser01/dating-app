@@ -7,12 +7,10 @@ import FastImage from 'react-native-fast-image'
 import { RestyleText } from '../ReStyleText'
 import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
 import { Modal } from 'react-native-paper'
-import { TouchableOpacity } from 'react-native'
 import { StyleSheet } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { palette, typography } from '../../theme'
 import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
-
 
 // import { ampli } from '../../ampli'
 const MARGIN_X_MODAL = SCREEN_WIDTH * 0.07
@@ -59,14 +57,16 @@ const PauseAccountModal = ({
           style={styles.descStyle}>
           {translate('pauseAccountModal.description')}
         </RestyleText>
-        <ReStyleButtonContainer style={styles.buttonContainer}>
-          {/* =-=-= Ok Button =-=-= */}
-          <TouchableOpacity onPress={onCloseModal} style={styles.button}>
+        {/* =-=-= Ok Button =-=-= */}
+        <Box alignItems="flex-start">
+          <ReStyleButtonContainer
+            onPress={onCloseModal}
+            style={styles.buttonContainer}>
             <RestyleText style={styles.buttonLabel}>
               {translate('pauseAccountModal.okGotIt')}
             </RestyleText>
-          </TouchableOpacity>
-        </ReStyleButtonContainer>
+          </ReStyleButtonContainer>
+        </Box>
       </Box>
       {onCancelPress && (
         <ReStyleButtonContainer
@@ -111,8 +111,6 @@ export const styles = StyleSheet.create({
   buttonContainer: {
     marginTop: 35,
     alignItems: 'flex-start',
-  },
-  button: {
     backgroundColor: palette.primary,
     borderRadius: 30,
     paddingVertical: 16,
@@ -123,11 +121,11 @@ export const styles = StyleSheet.create({
     fontSize: BUTTON_FONT_SIZE,
     color: palette.white,
   },
-  cancel: { 
+  cancel: {
     alignItems: 'center', 
     marginTop: 60 
   },
   cancelTextStyle: {
-    fontSize: CANCEL_FONT_SIZE
+   fontSize: CANCEL_FONT_SIZE
   }
 })
