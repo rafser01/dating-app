@@ -359,7 +359,11 @@
     "Pause": "Pause",
     "PausingPrevent": "Pausing prevents your profile from being shown to new people. You can still chat with your current matches",
     "deleteAccount": "Delete Account",
-    "pauseAccount": "Pause Account"
+    "pauseAccount": "Pause Account",
+    "Promotions": "Promotions",
+    "Announcements": "Announcements",
+    "ExclusiverOffers": "Exclusive offers and news",
+    "WhatsNewOnGather": "What's new on Gather"
   },
   "pauseAccountModal": {
     "title": "We're pausing your profile",

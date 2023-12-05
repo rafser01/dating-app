@@ -65,6 +65,7 @@ import { DeleteOrPauseDecision } from '../PauseAccountModal/DeleteResonsModal/De
 import InARelationship from '../PauseAccountModal/InARelationshipModal/InARelationship'
 import { DeleteConfirmation } from '../PauseAccountModal/DeleteConformation'
 import { CongratsExcitedModal } from '../PauseAccountModal/CongratsExcitedModal/CongratsExcitedModal'
+import PushNotificationsModal from '../PushNotificationsModal'
 
 const AccountModal = ({
   visible,
@@ -111,6 +112,8 @@ const AccountModal = ({
     useState<boolean>(false)
   const [showCongratsExcitedModal, setShowCongratsExcitedModal] =
     useState<boolean>(false)
+  const [showPushNotifModal, setShowPushNotifModal] = useState<boolean>(false)
+
   const [isGenericLoading, setGenericLoader] = useState<boolean>(false)
   const { mutate: mutateUpdateUserProfile, isLoading } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
@@ -372,7 +375,40 @@ const AccountModal = ({
                 {translate('accountModal.notifications')}
               </RestyleText>
               <DynamicDivider expandRight={true} />
-              <List.Section style={styles.marginLeft}>
+              <TouchableOpacity style={{flexDirection:'row', justifyContent: 'space-between'}}
+                onPress={() => {
+                  setShowPushNotifModal(true)
+                }}>
+                <RestyleText
+                  fontFamily={typography['poppins-medium']}
+                  fontSize={14}
+                  color="black"
+                  paddingVertical={'large'}>
+                  {translate('accountModal.pushNotification')}
+                </RestyleText>
+                <SettingsContainerItemIcon
+                  source={ArrowRightIcon}
+                  style={styles.arrowIcon}
+                />
+              </TouchableOpacity>
+              <DynamicDivider />
+              <TouchableOpacity style={{flexDirection:'row', justifyContent: 'space-between'}}
+                onPress={() => {
+                  alert('email')
+                }}>
+                <RestyleText
+                  fontFamily={typography['poppins-medium']}
+                  fontSize={14}
+                  color="black"
+                  paddingVertical={'large'}>
+                  {translate('accountModal.email')}
+                </RestyleText>
+                <SettingsContainerItemIcon
+                  source={ArrowRightIcon}
+                  style={styles.arrowIcon}
+                />
+              </TouchableOpacity>
+              {/* <List.Section style={styles.marginLeft}>
                 <List.Accordion
                   title={translate('accountModal.pushNotification')}
                   titleStyle={styles.listItemHeaderStyle}
@@ -567,7 +603,7 @@ const AccountModal = ({
                     <DynamicDivider />
                   </>
                 )}
-              </List.Section>
+              </List.Section> */}
               {/* =-=-= Subscription =-=-= */}
               {isSubscribed ? (
                 <TouchableOpacity
@@ -779,6 +815,12 @@ const AccountModal = ({
               mutateDeleteAccount()
               setShowCongratsExcitedModal(false)
             }}
+          />
+        ) : null}
+        {showPushNotifModal ? (
+          <PushNotificationsModal
+            visible={showPushNotifModal}
+            onCloseModal={() => setShowPushNotifModal(false)}
           />
         ) : null}
       </AccountModalContent>

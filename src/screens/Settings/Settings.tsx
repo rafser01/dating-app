@@ -310,6 +310,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             </TouchableOpacity>
           </View>
         </>
+        {/* ::: Edit View ::: */}
         <SettingsNavigator />
       </Modal>
 
