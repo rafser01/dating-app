@@ -405,10 +405,10 @@
   "preferenceModal": {
     "confirmation": "Confirmation",
     "doYouWantToSave": "Do you want to save your settings?",
-    "preferences": "Preferences",
-    "age": "Age",
+    "datingPreferences": "Dating Preferences",
+    "ageRange": "Age Range",
     "twoYearsEitherSide": "See people 2 years either side if I run out",
-    "distance": "Distance",
+    "maximumDistance": "Maximum Distance",
     "upToMilesAway": "Up to %{distance} miles away",
     "seePeopleAway": "See people slightly further away if I run out"
   },
