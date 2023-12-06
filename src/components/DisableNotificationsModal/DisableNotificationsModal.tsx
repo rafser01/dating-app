@@ -96,7 +96,7 @@ export default DisableNotificationsModal
 const styles = StyleSheet.create({
   modal: {
     marginHorizontal: SCREEN_WIDTH * 0.03,
-    marginVertical: Platform.OS=='ios' ? '35%' : '32%',
+    marginVertical: Platform.OS == 'ios' ? '35%' : '32%',
     paddingVertical: 20,
     backgroundColor: palette.white,
     borderRadius: 20,
