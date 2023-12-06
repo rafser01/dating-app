@@ -29,9 +29,9 @@ const NewOption: React.FC<props> = ({
       <Box style={styles.titleWithSwitchContainer}>
         <RestyleText style={styles.textStyle}>{title}</RestyleText>
         <Switch
-          thumbColor={ParentState ? palette.primary : palette.white}
+          thumbColor={palette.white}
           trackColor={{
-            true: palette.grey12,
+            true: palette.primary,
             false: palette.grey12,
           }}
           onValueChange={async (value: boolean) => {

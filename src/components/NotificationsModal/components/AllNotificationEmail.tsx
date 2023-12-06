@@ -36,10 +36,10 @@ const AllNotificationEmail: React.FC<props> = ({
         </Box>
 
         <Switch
-          thumbColor={ParentState ? palette.primary : palette.white}
+          thumbColor={palette.white}
           trackColor={{
-            true: palette.grey6,
-            false: palette.primary,
+            true: palette.primary,
+            false: palette.grey6,
           }}
           onValueChange={async (value: boolean) => {
             /* ***TODO:Implement mutate functionality*** */
