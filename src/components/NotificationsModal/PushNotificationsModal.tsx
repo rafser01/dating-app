@@ -1,32 +1,36 @@
 import React, { useState } from 'react'
-import { Image, StyleSheet, Switch, Text } from 'react-native'
+import { StyleSheet } from 'react-native'
 import Modal from 'react-native-modal'
-import { PushNotifProps } from './PushNotificationsModal.type'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { PushNotificationsProps } from './PushNotificationsModal.type'
 import { Box } from '../Box'
-import { RestyleText } from '../ReStyleText'
-import { palette, typography } from '../../theme'
-import { SCREEN_WIDTH } from '../../constants'
+import { palette } from '../../theme'
 import HeaderTitle from './components/HeaderTitle'
 import AllNotificationEmail from './components/AllNotificationEmail'
 import NewOption from './components/NewOption'
 import { translate } from '../../i18n'
+import { SCREEN_HEIGHT } from '../../constants'
 
-const PushNotificationsModal: React.FC<PushNotifProps> = ({
+const PushNotificationsModal: React.FC<PushNotificationsProps> = ({
   visible,
-  onClose,
+  onCloseModal,
 }): JSX.Element => {
-  const [isEnableAllEmail, setIsEnableAllEmail] = useState(false)
+  const [isEnableAllNotif, setIsEnableAllNotif] = useState(false)
   const [enablePushNewMessage, setEnablePushNewMessage] =
     useState<boolean>(false)
   const [enablePushNewMatch, setEnablePushNewMatch] = useState<boolean>(false)
   const [enablePushNewLike, setEnablePushNewLike] = useState<boolean>(false)
-  const [enablePushPromotions, setEnablePushPromotions] = useState<boolean>(false)
-  const [enablePushAnnouncements, setEnablePushAnnouncement] = useState<boolean>(false)
+  const [enablePushPromotions, setEnablePushPromotions] =
+    useState<boolean>(false)
+  const [enablePushAnnouncements, setEnablePushAnnouncement] =
+    useState<boolean>(false)
   return (
     <Modal isVisible={visible} style={styles.modalStyle}>
-      <HeaderTitle title={'Push Notifications'} />
-      <AllNotificationEmail ParentState={isEnableAllEmail} ChangeParentState={setIsEnableAllEmail} />
+      <HeaderTitle onCloseModal={onCloseModal} title={'Push Notifications'} />
+      <AllNotificationEmail
+        title="All Notificatons"
+        ParentState={isEnableAllNotif}
+        ChangeParentState={setIsEnableAllNotif}
+      />
       <Box>
         <NewOption
           title={translate('accountModal.newLikes')}
@@ -67,6 +71,6 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     backgroundColor: palette.white,
     margin: 0,
-    paddingVertical: 40,
+    paddingVertical: SCREEN_HEIGHT * 0.05,
   },
 })

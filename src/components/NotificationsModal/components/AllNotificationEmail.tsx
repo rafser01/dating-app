@@ -1,27 +1,37 @@
-import { Image, StyleSheet, Switch, Text, View } from 'react-native'
-import React, { useState } from 'react'
+import React, { Dispatch, SetStateAction } from 'react'
+import { Image, StyleSheet, Switch } from 'react-native'
 import { Box } from '../../Box'
 import { RestyleText } from '../../ReStyleText'
 import { palette, typography } from '../../../theme'
 import { SCREEN_WIDTH } from '../../../constants'
+import DangerImgSrc from '../../../assets/images/Settings/DangerForNotificationModal.png'
+import { translate } from '../../../i18n'
 
-type props ={
-    ParentState:boolean
-    ChangeParentState:()=>void
+/*
+ * font size - iphone 11
+ * title: 14 || desc: 13
+ */
+const TITLE_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.55
+const DESC_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.51
+
+type props = {
+  title: string
+  ParentState: boolean
+  ChangeParentState: Dispatch<SetStateAction<boolean>> //Because of this is parent setState
 }
 
-const AllNotificationEmail:React.FC <props> = ({ParentState,ChangeParentState}) => {
-
+const AllNotificationEmail: React.FC<props> = ({
+  title,
+  ParentState,
+  ChangeParentState,
+}) => {
   return (
     <Box style={styles.container}>
       <Box style={styles.titleWithSwitchContainer}>
         <Box flexDirection="row">
-          <RestyleText style={styles.textStyle}>All Emails</RestyleText>
+          <RestyleText style={styles.textStyle}>{title}</RestyleText>
           {!ParentState && (
-            <Image
-              style={styles.imgStyle}
-              source={require('../../../assets/images/Settings/DangerForNotificationModal.png')}
-            />
+            <Image style={styles.imgStyle} source={DangerImgSrc} />
           )}
         </Box>
 
@@ -41,35 +51,42 @@ const AllNotificationEmail:React.FC <props> = ({ParentState,ChangeParentState}) 
           value={ParentState}
         />
       </Box>
-      
+
       {!ParentState && (
         <RestyleText style={styles.descStyle}>
-          By having this set to off, you may miss a connection.
+          {translate('accountModal.ByHavingThisSetToOff')}
         </RestyleText>
       )}
-      <Box height={0.6} bg="grey6" width={SCREEN_WIDTH} marginTop={'ten'}/>
-      <Box height={0.6} bg="grey6" width={SCREEN_WIDTH} marginTop={'xxxl'}/>
+      <Box height={0.6} bg="grey6" width={SCREEN_WIDTH} marginTop={'ten'} />
+      <Box height={0.6} bg="grey6" width={SCREEN_WIDTH} marginTop={'xxxl'} />
     </Box>
   )
 }
 export default AllNotificationEmail
 
 const styles = StyleSheet.create({
-  container: { paddingHorizontal: 20, paddingVertical: 30 },
+  container: {
+    paddingHorizontal: 20,
+    paddingVertical: 30,
+  },
   titleWithSwitchContainer: {
     alignItems: 'center',
     justifyContent: 'space-between',
     flexDirection: 'row',
   },
-  imgStyle: { height: 20, width: 20 , marginLeft: 5},
-  descStyle: { 
+  imgStyle: {
+    height: 18,
+    width: 18,
+    marginLeft: 5,
+  },
+  descStyle: {
     fontFamily: typography.poppins,
-    fontSize: 12, 
+    fontSize: DESC_FONT_SIZE,
     width: '80%',
-    color: palette.error 
-},
+    color: palette.error,
+  },
   textStyle: {
     fontFamily: typography['poppins-medium'],
-    fontSize: 13
-  }
+    fontSize: TITLE_FONT_SIZE,
+  },
 })

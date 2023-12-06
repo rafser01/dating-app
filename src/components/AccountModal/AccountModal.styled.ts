@@ -155,6 +155,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  buttonStyle: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
 })
 
 export const LegalItem = styled.TouchableOpacity`

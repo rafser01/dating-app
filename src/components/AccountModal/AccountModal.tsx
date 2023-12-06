@@ -3,7 +3,6 @@ import { useQueryClient, useMutation } from 'react-query'
 import { Linking, Platform, Switch, TouchableOpacity, View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { useTheme } from 'styled-components'
-import { List } from 'react-native-paper'
 import FastImage from 'react-native-fast-image'
 import { MaterialIndicator as Indicator } from 'react-native-indicators'
 
@@ -65,7 +64,10 @@ import { DeleteOrPauseDecision } from '../PauseAccountModal/DeleteResonsModal/De
 import InARelationship from '../PauseAccountModal/InARelationshipModal/InARelationship'
 import { DeleteConfirmation } from '../PauseAccountModal/DeleteConformation'
 import { CongratsExcitedModal } from '../PauseAccountModal/CongratsExcitedModal/CongratsExcitedModal'
-import PushNotificationsModal from '../PushNotificationsModal'
+import {
+  PushNotificationsModal,
+  EmailNotificationsModal,
+} from '../NotificationsModal'
 
 const AccountModal = ({
   visible,
@@ -87,7 +89,8 @@ const AccountModal = ({
     useState<boolean>(false)
   const dispatch = useDispatch<AppDispatch>()
   const { conversations } = useSelector((state: RootState) => state.matches)
-
+  /* --- remove after add functionality --- */
+  /* eslint-disable @typescript-eslint/no-unused-vars */
   const [expandedPush, setExpandedPush] = useState<boolean>(false)
   const [expandedMail, setExpandedMail] = useState<boolean>(false)
 
@@ -103,6 +106,8 @@ const AccountModal = ({
   const [enableEmailNewLike, setEnableEmailNewLike] = useState<boolean>(false)
   const [enableEmailLikesRefresh, setEnableEmailLikesRefresh] =
     useState<boolean>(false)
+  /* --- remove after add functionality --- */
+
   const [isSubscribed, setProduct] = useState<SubscriptionProduct | undefined>()
 
   const { user } = useSelector((state: RootState) => state.auth)
@@ -113,6 +118,8 @@ const AccountModal = ({
   const [showCongratsExcitedModal, setShowCongratsExcitedModal] =
     useState<boolean>(false)
   const [showPushNotifModal, setShowPushNotifModal] = useState<boolean>(false)
+  const [showEmailNotificationModal, setShowEmailNotificationModal] =
+    useState<boolean>(false)
 
   const [isGenericLoading, setGenericLoader] = useState<boolean>(false)
   const { mutate: mutateUpdateUserProfile, isLoading } = useMutation(
@@ -375,7 +382,8 @@ const AccountModal = ({
                 {translate('accountModal.notifications')}
               </RestyleText>
               <DynamicDivider expandRight={true} />
-              <TouchableOpacity style={{flexDirection:'row', justifyContent: 'space-between'}}
+              <TouchableOpacity
+                style={styles.buttonStyle}
                 onPress={() => {
                   setShowPushNotifModal(true)
                 }}>
@@ -392,9 +400,10 @@ const AccountModal = ({
                 />
               </TouchableOpacity>
               <DynamicDivider />
-              <TouchableOpacity style={{flexDirection:'row', justifyContent: 'space-between'}}
+              <TouchableOpacity
+                style={styles.buttonStyle}
                 onPress={() => {
-                  alert('email')
+                  setShowEmailNotificationModal(true)
                 }}>
                 <RestyleText
                   fontFamily={typography['poppins-medium']}
@@ -821,6 +830,12 @@ const AccountModal = ({
           <PushNotificationsModal
             visible={showPushNotifModal}
             onCloseModal={() => setShowPushNotifModal(false)}
+          />
+        ) : null}
+        {showEmailNotificationModal ? (
+          <EmailNotificationsModal
+            visible={showEmailNotificationModal}
+            onCloseModal={() => setShowEmailNotificationModal(false)}
           />
         ) : null}
       </AccountModalContent>

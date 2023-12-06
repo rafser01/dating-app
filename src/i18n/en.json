@@ -363,7 +363,8 @@
     "Promotions": "Promotions",
     "Announcements": "Announcements",
     "ExclusiverOffers": "Exclusive offers and news",
-    "WhatsNewOnGather": "What's new on Gather"
+    "WhatsNewOnGather": "What's new on Gather",
+    "ByHavingThisSetToOff": "By having this set to off, you may miss a connection."
   },
   "pauseAccountModal": {
     "title": "We're pausing your profile",
