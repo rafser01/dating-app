@@ -78,10 +78,6 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
     preference?.see_people_slightly_further_away || false
   )
 
-  const [selectAge, setSelectAge] = useState<boolean>(
-    preference?.see_people_two_years_side || false
-  )
-
   const { mutate: mutateUpdateUserPreference } = useMutation(
     (body: TUserPreference) => updateUserPreference(body),
     {
@@ -161,30 +157,6 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
               }}
               sliderLength={SCREEN_WIDTH * 0.73}
             />
-            <View
-              style={{
-                backgroundColor: theme.colors.white,
-                ...styles.switchContainerStyle,
-              }}>
-              <View style={styles.textGroup}>
-                <Text size={13} style={styles.textAlign}>
-                  {translate('preferenceModal.twoYearsEitherSide')}
-                </Text>
-              </View>
-              <View style={styles.toggleGroup}>
-                <Switch
-                  thumbColor={selectAge ? 'white' : '#B4B4B4'}
-                  trackColor={{ true: theme.colors.primary, false: '#D3D3D3' }}
-                  onValueChange={async (value: boolean) => {
-                    mutateUpdateUserPreference({
-                      see_people_two_years_side: value,
-                    })
-                    setSelectAge(value)
-                  }}
-                  value={selectAge}
-                />
-              </View>
-            </View>
           </SliderSectionGroup>
         </ModalPreferenceContainerSubtitle>
 
@@ -256,13 +228,6 @@ const styles = StyleSheet.create({
   selectedStyle: {
     borderWidth: IS_IOS ? 1.85 : 1,
   },
-  switchContainerStyle: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '100%',
-    alignItems: 'center',
-  },
-  textAlign: { textAlign: 'left' },
   distanceText: { paddingVertical: 15, marginLeft: 25 },
   milesText: { textAlign: 'left', width: '100%', paddingBottom: 10 },
   sliderStyle: { width: '100%' },

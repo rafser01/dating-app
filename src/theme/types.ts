@@ -40,11 +40,16 @@ export type Fonts =
   | 'poppins'
   | 'poppins-medium'
   | 'poppins-semibold'
+  | 'poppins-bold'
   | 'SourceSerif4_36pt-Bold'
   | 'SourceSerif4_18pt-Bold'
   | 'poppins-bold'
   | 'SourceSerif4_18pt-SemiBold'
   | 'SourceSerif4-Semibold'
+  | 'TiemposHeadline-Regular'
+  | 'TiemposHeadline-Semibold'
+  | 'TiemposHeadline-Medium'
+  | 'TiemposHeadline-Bold'
 
 export type Palette = Record<Colors, string>
 

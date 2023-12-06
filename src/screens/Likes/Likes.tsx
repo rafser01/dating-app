@@ -27,8 +27,6 @@ import { Subscription } from '../Settings/SubscriptionModal'
 import { useDispatch, useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../store'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
-import { ActivityIndicator } from '../../components/AccountModal/AccountModal.styled'
-import { Color } from '../../theme/color'
 import { translate } from '../../i18n'
 import { getUserInterestedThunk } from '../../store/likes'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
@@ -46,7 +44,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     (state: RootState) => state.likes
   )
   const [subscription, setSubscription] = useState(user?.subscription)
-  const { loading } = useSelector((state: RootState) => state.matches)
 
   useEffect(() => {
     if (user?.subscription) {
@@ -88,12 +85,12 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   }, !!user)
   const renderHeader = () => (
     <>
-      {loading && <ActivityIndicator color={Color.PURPLE} size={'large'} />}
       <LikeCardContainer
         onPress={() => {
           if (subscription) {
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
+              index: 0,
             })
           }
         }}>
@@ -140,6 +137,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           }
           showsVerticalScrollIndicator={false}>
           <EmptySection
+            loading={isLoadingUserInterested}
             message={translate('likes.youAreNewHereKeepLiking')}
             Image={
               <RNImage
@@ -151,19 +149,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
               />
             }
             description={translate('likes.emptyLikesDescription')}
-          />
-          <TutorialModal
-            visible={showTutorialModal}
-            islikedPage={true}
-            onClose={() => setShowTutorialModal(false)}
-            onOk={async () => {
-              setShowTutorialModal(false)
-              await mutateUpdateUserProfile({
-                likes_tutorial_watched: true,
-              })
-            }}
-            ms={5000}
-            tutorial={translate('likes.youChooseWhetherToConnect')}
           />
         </LikesEmptyContainer>
       ) : (
@@ -184,6 +169,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 onPressed={() =>
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
                     user: item,
+                    index,
                   })
                 }
               />
@@ -213,6 +199,19 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           isSubscriptionVisible={isSubscriptionVisible}
         />
       )}
+      <TutorialModal
+        visible={showTutorialModal}
+        islikedPage={true}
+        onClose={() => setShowTutorialModal(false)}
+        onOk={async () => {
+          setShowTutorialModal(false)
+          await mutateUpdateUserProfile({
+            likes_tutorial_watched: true,
+          })
+        }}
+        ms={5000}
+        tutorial={translate('likes.youChooseWhetherToConnect')}
+      />
     </LikesContainer>
   )
 }

@@ -26,4 +26,8 @@ export const typography: Record<Fonts, string> = {
   'SourceSerif4_18pt-Bold': 'SourceSerif4_18pt-Bold',
   'SourceSerif4_18pt-SemiBold': 'SourceSerif4_18pt-SemiBold',
   'SourceSerif4-Semibold': 'SourceSerif4-Semibold',
+  'TiemposHeadline-Regular': 'TiemposHeadline-Regular',
+  'TiemposHeadline-Semibold': 'TiemposHeadline-Semibold',
+  'TiemposHeadline-Medium': 'TiemposHeadline-Medium',
+  'TiemposHeadline-Bold': 'TiemposHeadline-Bold',
 }

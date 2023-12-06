@@ -5,7 +5,7 @@ import { Box } from '../../../../components/Box'
 import { RestyleText } from '../../../../components/ReStyleText'
 
 import { SCREEN_HEIGHT } from '../../../../constants'
-import { IS_BIG_SCREEN } from '../../../../constants/breakpoint'
+import { IS_BIG_SCREEN, IS_IOS } from '../../../../constants/breakpoint'
 import { dynamicCSS } from '../../../../utils/styleUtils'
 
 const PROMOTIONAL_TEXT = [' ', 'Save 50%', 'Save 67%', ' Save 75%']
@@ -16,19 +16,18 @@ export const Package: React.FC<PackageProps> = ({
   selected,
   setSelected,
 }) => {
-  // eslint-disable-next-line
-  const monthText =
-    item.duration == -1
-      ? 'Lifetime'
-      : item.duration > 1
-      ? item.duration + ' months'
-      : '1 Month'
-  const price =
-    item.duration == -1
-      ? `$${item.price}`
-      : item.duration > 1
-      ? `$${item.price}/wk`
-      : `$${item.price}/wk`
+  const getPriceByWeek = () => {
+    switch (item.order) {
+      case 1:
+        return `$${item.price}/wk`
+      case 2:
+        return `$7.49/wk`
+      case 3:
+        return `$4.99/wk`
+      case 4:
+        return `$3.74/wk`
+    }
+  }
   /*
    * fix: upgrade screen package title and other text style
    */
@@ -57,7 +56,8 @@ export const Package: React.FC<PackageProps> = ({
             fontFamily="poppins-semibold"
             textAlign="center"
             color={selected == index ? 'white' : 'black'}
-            fontSize={IS_BIG_SCREEN ? 12 : 11}>
+            fontSize={IS_BIG_SCREEN ? 12 : 11}
+            fontWeight={IS_IOS ? 'normal' : '700'}>
             {' '}
             {PROMOTIONAL_TEXT[index]}
           </RestyleText>
@@ -83,7 +83,7 @@ export const Package: React.FC<PackageProps> = ({
           style={[styles.priceText, styles.fontWeightForAndroid]}
           fontSize={IS_BIG_SCREEN ? 15 : 13}
           textAlign="center">
-          {price}
+          {getPriceByWeek()}
         </RestyleText>
       </Box>
 

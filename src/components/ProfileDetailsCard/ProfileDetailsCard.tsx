@@ -1,5 +1,5 @@
 import React from 'react'
-import { Platform, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { ProfileDetailsCardProps } from '.'
 import {
   ProfileDetailsCardContainer,
@@ -24,6 +24,7 @@ import {
   getDatingIntention,
 } from '../../utils/SettingsUtils'
 import { dynamicCSS } from '../../utils/styleUtils'
+import { capitalizeFirstLetter } from '../../utils/helper'
 
 const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
   const {
@@ -42,10 +43,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
     dating_intentions,
   } = user
   return (
-    <ProfileDetailsCardContainer
-      style={
-        Platform.OS === 'ios' ? styles.shadowStyle : styles.elevationStyle
-      }>
+    <ProfileDetailsCardContainer>
       <ProfileDetailsContentContainer
         style={styles.profileDetailsContentContainer}>
         {age ? (
@@ -157,7 +155,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
                   style={styles.gen_info_text}
                   numberOfLines={1}
                   ellipsizeMode="tail">
-                  {go_to_mass}
+                  {capitalizeFirstLetter(go_to_mass)}
                 </Text>
               </ProfileDetailsWorkContent>
             </ProfileDetailsContentContainer>

@@ -36,7 +36,7 @@
     "alwaysVisibleOnProfile": "Always visible on profile",
     "exclamatory_sign": "!",
     "viewAll": "View all",
-    "gatherMember": "Gather Member"
+    "gatherMember": "Gather member"
   },
   "landing": {
     "signupAgree": "By tapping ‘Sign in’ / Create account’, you agree to our ",
@@ -74,7 +74,9 @@
     "wouldLikeToReportPost": "Would you like to report this content?",
     "wouldLikeToReportAndBlock": "Would you like to report and block?",
     "seeSomeYouAre": "See someone you’re into? Send a like to help us learn your type.",
-    "okGotIt": "Ok, got it"
+    "okGotIt": "Ok, got it",
+    "pausedMessage": "You've paused your profile from being shown to new people.",
+    "unpauseProfile": "Unpause profile"
   },
   "itsAMatch": {
     "conversationError": "Conversation Error",
@@ -93,7 +95,8 @@
   },
   "matches": {
     "youAreNewHere": "You’re new here! No messages yet.",
-    "emptyMatchesDescription": "When a Like turns into a connection you can chat here."
+    "emptyMatchesDescription": "When a Like turns into a connection you can chat here.",
+    "whenTwoPeopleAreConnected": "When two people are connected, they can chat"
   },
   "settings": {
     "upgradeToPremium": "Upgrade to premium",
@@ -107,6 +110,7 @@
     "requiresUserImages": " Gather requires %{REQUIRED_PHOTOS_QUANTITY_TEXT} user images to ensure you get the best matches possible.",
     "myPhotos": "My Photos",
     "profileAnswers": "Profile Answers",
+    "writePrompts3": "Written Prompts (3)",
     "aboutMe": "About Me",
     "myWorkAndEducation": "My work & education",
     "chooseMode": "Choose mode",
@@ -165,9 +169,12 @@
     "getSeenSooner": "Get seen sooner and go on 3x as many dates",
     "Upgrade": "Upgrade",
     "whatWorks": "What works",
-    "HelpCenter": "Help center",
+    "HelpCenter": "Help Center",
     "boost": "Boost",
-    "superLikes": "Superlikes"
+    "superLikes": "Superlikes",
+    "whyAreYouLeaving": "Why are you leaving Gather?",
+    "howAboutAPauseInstead": "How about a pause instead?",
+    "keepYourAccountWithoutBeingShowToOthers": "Keep your account without being shown to others. You can still chat with your current matches."
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",
@@ -328,7 +335,6 @@
     "title3": "All done! Let’s see \nwhat God has in \nstore."
   },
   "accountModal": {
-    "account": "Account",
     "notifications": "Notifications",
     "pushNotification": "Push Notifications",
     "newLikes": "New likes",
@@ -336,22 +342,38 @@
     "email": "Email",
     "newMessage": "New messages",
     "newMatches": "New matches",
-    "membership": "Membership",
+    "subscription": "Subscription",
     "manageMySubscription": "Manage my subscription",
     "legal": "Legal",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
     "logout": "Log out",
-    "deleteAccount": "Delete account",
+    "deleteOrPauseAccount": "Delete or Pause Account",
     "restorePurchase": "Restore Purchase",
     "weCouldntFind": "There are no purchases to restore.",
     "errorRestoringPurchase": "Error",
-    "restorePurchases": "Restore Purchases"
+    "restorePurchases": "Restore Purchases",
+    "settings": "Settings",
+    "phoneAndEmails": "Phone & email",
+    "Profile": "Profile",
+    "Pause": "Pause",
+    "PausingPrevent": "Pausing prevents your profile from being shown to new people. You can still chat with your current matches",
+    "deleteAccount": "Delete Account",
+    "pauseAccount": "Pause Account"
+  },
+  "pauseAccountModal": {
+    "title": "We're pausing your profile",
+    "description": "You may still receive a few likes as we pause your profile",
+    "okGotIt": "OK got it"
   },
   "deleteAccountModal": {
     "areYouSure": "Are you sure?",
     "description": "Deleting your account will permanently erase convos with your matches.",
-    "confirmDelete": "Confirm delete"
+    "confirmDelete": "Confirm delete",
+    "deleteMyAccount": "Delete my account",
+    "deleteConfirmDescription": "Deleting your account will permanently erase convos with your connections.",
+    "congratsWeAreSoExcited": "Congrats! We are so excited",
+    "yourAccountIsDeleted": "Your account is deleted"
   },
   "disableNotificationsModal": {
     "areYouSure": "Are you sure?",
@@ -466,5 +488,10 @@
     "enjoyGather": "Enjoy Gather without ads",
     "sendAndGatherHeader": "Send and see all the likes you want",
     "2xAsLikely": "2x as likely to lead to a date"
+  },
+  "forceUpdateModal": {
+    "updateGather": "Update the Gather app",
+    "youAreUsingAnOld": "You're using an old version of the app. \nUpdate now to enjoy the best version of Gather.",
+    "updateNow": "Update now"
   }
 }

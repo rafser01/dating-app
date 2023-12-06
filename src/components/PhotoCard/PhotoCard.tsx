@@ -34,7 +34,7 @@ const PhotoCard = ({
     })
   })
   return (
-    <View style={styles.photoCardContainer}>
+    <View>
       <Image
         onLoadEnd={onLoadEnd}
         url={imageUrl}
@@ -56,9 +56,5 @@ export default PhotoCard
 const styles = StyleSheet.create({
   imageStyle: {
     borderRadius: 8,
-  },
-  photoCardContainer: {
-    marginTop: 8,
-    marginBottom: 8,
   },
 })

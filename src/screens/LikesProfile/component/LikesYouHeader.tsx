@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     position: 'absolute',
-    backgroundColor: palette.white,
+    backgroundColor: palette.gradientBg,
     marginTop:
       Platform.OS == 'ios'
         ? NativeModules?.StatusBarManager?.HEIGHT - 10

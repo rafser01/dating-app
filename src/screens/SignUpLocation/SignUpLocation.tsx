@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from 'react-query'
 import * as Location from 'expo-location'
 
-import useOnceCall from '../../hooks/use-one-call/use-one-call'
+// import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { updateUserProfile, getMe } from '../../fetchers/users'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
 import { getLocationName } from '../../fetchers/locations'
@@ -98,22 +98,16 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
             longitude: variables.lng,
           })
           setEnabledLocation(true)
+          setLoading(false)
           ampli.clickEnableMyLocation({ location: response?.name })
         }
+      },
+      onError: () => {
+        setLoading(false)
       },
     }
   )
 
-  useOnceCall(async () => {
-    if (user?.location) {
-      setLocation({
-        location: user?.location,
-        latitude: user?.latitude,
-        longitude: user?.longitude,
-      })
-      setEnabledLocation(true)
-    }
-  }, !!user)
   const openAppSettings = () => {
     if (Platform.OS === 'ios') {
       Linking.openURL('app-settings:')
@@ -155,7 +149,6 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
         lng: location.coords.longitude.toString(),
       })
     }
-    setLoading(false)
     ampli.enableLocation()
   }
 

@@ -1,0 +1,95 @@
+import React from 'react'
+import { Image } from 'react-native'
+import FastImage from 'react-native-fast-image'
+import { RestyleText } from '../../ReStyleText'
+import { Box } from '../../Box'
+import { styles } from './InARelationship.styles'
+import Modal from 'react-native-modal'
+
+import { ReStyleButtonContainer } from '../../ButtonContainer/ButtonContainer'
+import DeleteDecisionHero from '../../../assets/images/Settings/deleteDecisionHeroBg.png'
+import { palette, typography } from '../../../theme'
+
+import { dynamicCSS } from '../../../utils/styleUtils'
+import closeIcon from '../../../assets/icons/x-icon.png'
+
+const data = [
+  { id: 1, title: 'I met them on Gather', showDivider: true },
+  { id: 2, title: 'I met them outside of Gather', showDivider: true },
+  { id: 3, title: 'Prefer not to say', showDivider: false },
+]
+
+const InARelationship = ({
+  visible,
+  onCloseModal,
+  onDelete,
+}: {
+  visible: boolean
+  onCloseModal: () => void
+  onDelete: () => void
+}) => {
+  return (
+    <>
+      <Modal
+        animationIn={'slideInUp'}
+        animationInTiming={400}
+        animationOut={'slideOutDown'}
+        animationOutTiming={200}
+        backdropOpacity={0.75}
+        backdropColor={palette.grey8}
+        transparent={false}
+        isVisible={visible}
+        onBackdropPress={onCloseModal}
+        style={dynamicCSS('flex', 1)}>
+        <Box paddingVertical={'large'} style={styles.container}>
+          <ReStyleButtonContainer
+            onPress={onCloseModal}
+            style={styles.closeContainer}>
+            <Image style={styles.imgStyle} source={closeIcon} />
+          </ReStyleButtonContainer>
+
+          <FastImage
+            style={styles.heroImageStyle}
+            source={DeleteDecisionHero}
+          />
+          <RestyleText
+            fontFamily={typography['TiemposHeadline-Semibold']}
+            style={styles.titleStyle}>
+            Where did you meet them?
+          </RestyleText>
+          {data.map(({ id, title, showDivider }) => (
+            <Box key={id}>
+              <ReStyleButtonContainer
+                onPress={() => {
+                  onDelete()
+                  onCloseModal()
+                }}
+                style={styles.itemContainer}>
+                <RestyleText
+                  fontFamily={typography.poppins}
+                  style={styles.descStyle}>
+                  {title}
+                </RestyleText>
+                <Box style={styles.radioUnselect} />
+              </ReStyleButtonContainer>
+              {showDivider && (
+                <Box
+                  height={1}
+                  backgroundColor="divider"
+                  marginLeft={'twenty'}
+                />
+              )}
+            </Box>
+          ))}
+        </Box>
+        <ReStyleButtonContainer onPress={onCloseModal} style={styles.cancel}>
+          <RestyleText fontFamily={typography['poppins-semibold']}>
+            Cancel
+          </RestyleText>
+        </ReStyleButtonContainer>
+      </Modal>
+    </>
+  )
+}
+
+export default InARelationship

@@ -1,43 +1,22 @@
-import React, { useEffect, useState } from 'react'
-import { View, StyleSheet, Animated } from 'react-native'
-import {
-  HeartContainer,
-  HeartLeftSide,
-  HeartRightSide,
-  HeartTopSide,
-} from './HeartButton.styled'
+import React, { useState } from 'react'
+import { Animated, StyleSheet } from 'react-native'
+import FastImage from 'react-native-fast-image'
+import { HeartContainer } from './HeartButton.styled'
 import RoundButton from '../RoundButton'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import { HeartButtonProps } from './HeartButton.props'
-import { ActivityIndicator } from '../AccountModal/AccountModal.styled'
-import { palette } from '../../theme'
-import { useSelector } from 'react-redux'
-import { RootState } from '../../store'
+import HeartIcon from '../../assets/icons/like_heart_2.png'
 
-const HeartButton = ({
-  onPressed,
-  userId,
-  hide,
-  ...props
-}: HeartButtonProps) => {
+const HeartButton = ({ onPressed, hide, ...props }: HeartButtonProps) => {
   if (hide) {
     return null
   }
-  const [liked, setLiked] = useState(false)
-  const [scale] = useState(new Animated.Value(0))
-  const { loading } = useSelector((state: RootState) => state.matches)
-  const onPressHeart = () => {
-    // NOTE: Heart Icon non filled
-    // setLiked(!liked)
 
+  const [scale] = useState(new Animated.Value(0))
+  // const { loading } = useSelector((state: RootState) => state.matches)
+  const onPressHeart = () => {
     onPressed && onPressed()
   }
-
-  useEffect(() => {
-    setTimeout(() => {
-      setLiked(false)
-    }, 500)
-  }, [userId])
 
   const heartBounceButtonStyle = {
     transform: [
@@ -48,21 +27,10 @@ const HeartButton = ({
         }),
       },
     ],
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingTop: 2.5,
   }
-
-  const centerNonFilled = (
-    <View
-      style={[
-        StyleSheet.absoluteFill,
-        {
-          transform: [{ scale: 0.94 }],
-        },
-      ]}>
-      <HeartLeftSide emptyBackground />
-      <HeartRightSide emptyBackground />
-      <HeartTopSide emptyBackground />
-    </View>
-  )
 
   return (
     <TouchableWithoutFeedback onPress={onPressHeart} disabled={props.disabled}>
@@ -71,15 +39,13 @@ const HeartButton = ({
           {...props}
           as={Animated.View}
           style={heartBounceButtonStyle}>
-          {loading ? (
+          {/* {loading ? (
             <ActivityIndicator size={'small'} color={palette.yellow6} />
-          ) : (
-            <>
-              <HeartLeftSide />
-              <HeartRightSide />
-              {!liked && centerNonFilled}
-            </>
-          )}
+          ) : ( */}
+          <>
+            <FastImage source={HeartIcon} style={styles.image} />
+          </>
+          {/* )} */}
         </HeartContainer>
       </RoundButton>
     </TouchableWithoutFeedback>
@@ -87,3 +53,7 @@ const HeartButton = ({
 }
 
 export default HeartButton
+
+const styles = StyleSheet.create({
+  image: { width: 25, height: 25 },
+})

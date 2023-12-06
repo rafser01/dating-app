@@ -23,7 +23,6 @@ export interface DiscoverProfileProps {
   hideHeartIcon?: boolean
   setScrollEnabled?: (v: boolean) => void
   setSendSuperLikeAnimation: (v: boolean) => void
-  setHeartIconAnimation: (v: boolean) => void
   setAnimationStatus: (v: boolean) => void
   parenScrollViewRef: MutableRefObject<ReactElement>
   isScrolling: boolean
@@ -34,5 +33,8 @@ export interface DiscoverProfileProps {
   getUpdateData?: () => { isScrolling: boolean }
   show: () => void
   mutateUpdateUserProfile?: (v: TUserUpdateRequest) => void
+  totalImage: number | undefined
+  advanceToNextRecommendation?: (type: 'match' | 'like' | 'dislike') => void
+  hasCommentedElement?: boolean
 }
 export type LikeType = 'image' | 'quote'

@@ -23,7 +23,6 @@ import {
   CloseView,
   PackageItemContainer,
   PackagesContainer,
-  PressableContinue,
   PressableText,
   styles,
   TermsGroup,
@@ -54,6 +53,7 @@ import { IS_BIG_SCREEN, IS_IOS } from '../../../constants/breakpoint'
 import { ScrollView } from 'react-native-gesture-handler'
 import BGImageSrc from '../../../assets/images/gatherPlusHeader.png'
 import { palette, typography } from '../../../theme'
+import { ReStyleButtonContainer } from '../../../components/ButtonContainer/ButtonContainer'
 
 let timer: undefined | ReturnType<typeof setInterval> | number
 
@@ -74,7 +74,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   )
   const { isSubscriptionListLoading, subscriptionProducts: packages } =
     useSelector((state: RootState) => state.commonStore)
-
   const { mutate: mutateReceipt } = useMutation(
     (body: ReceiptPostRequest) => updateReceipt(body),
     {
@@ -138,45 +137,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
       })
     }
   }
-  // const sliderTimer = () => {
-  //   carouselTimer = setInterval(() => {
-  //     _goToNextPage()
-  //   }, 3500)
-  // }
-
-  // useEffect(() => {
-  //   if (isSubscriptionVisible) {
-  //     sliderTimer()
-  //   }
-  //   return () => clearCarouselTimer()
-  // }, [isSubscriptionVisible])
-
-  // const _goToNextPage = (index?: number) => {
-  //   if (typeof index == 'number') {
-  //     setCarouselIndex(index)
-  //     list?.current?.scrollToIndex({
-  //       index: index,
-  //       animated: true,
-  //     })
-  //     currentSlideIndex = index
-  //     sliderTimer()
-  //     return
-  //   }
-  //   if (currentSlideIndex >= SUBSCRIPTION_CAROUSEL_DATA.length - 1)
-  //     currentSlideIndex = -1
-  //   list?.current?.scrollToIndex({
-  //     index: ++currentSlideIndex,
-  //     animated: true,
-  //   })
-  //   setCarouselIndex(currentSlideIndex)
-  // }
-
-  // const clearCarouselTimer = () => {
-  //   if (carouselTimer) {
-  //     clearInterval(carouselTimer)
-  //     carouselTimer = undefined
-  //   }
-  // }
 
   let i = 0
 
@@ -207,7 +167,15 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   return (
     <Modal
       style={styles.modal}
+      animationType="slide"
+      backdropOpacity={0}
+      showContent={false}
       isVisible={isSubscriptionVisible}
+      animationInTiming={450}
+      animationOutTiming={500}
+      useNativeDriver={true}
+      coverScreen={true}
+      hideModalContentWhileAnimating={true}
       animationIn={'slideInUp'}
       animationOut={'slideOutDown'}>
       <View style={styles.modalContainer}>
@@ -303,7 +271,12 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               )
             })}
           </PackageItemContainer>
-          <PressableContinue
+          {/* UI bug: settings screen subscribe button are overwidth in android platform */}
+          <ReStyleButtonContainer
+            backgroundColor={
+              selectedProductIndex == -1 ? 'subscribeDisable' : 'activeLink'
+            }
+            style={styles.subscribeContainer}
             onPress={() => {
               if (packages) {
                 if (timer && timer == -1) {
@@ -328,7 +301,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 {translate('upgradePremium.subscribe')}
               </RestyleText>
             )}
-          </PressableContinue>
+          </ReStyleButtonContainer>
 
           <TermsGroup>
             <PressableText>

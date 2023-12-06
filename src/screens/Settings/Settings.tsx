@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
 import {
-  Modal,
   View,
   Platform,
   TouchableOpacity,
@@ -15,15 +14,15 @@ import {
   styles,
   AVATAR_WIDTH,
 } from './Settings.styled'
-import Text from '../../components/Text'
+
 import AccountModal from '../../components/AccountModal'
-import SettingIcon from '../../assets/icons/settings.png'
 import PreferenceIcon from '../../assets/icons/preference.png'
 import EditIcon from '../../assets/icons/editPen.png'
+import SettingsGearIcon from '../../assets/icons/settingsGear.png'
 import { SettingsProps } from '.'
 import WebViewModal from '../../components/WebViewModal'
 import { Url } from '../../constants/urls'
-import { palette } from '../../theme'
+
 import PreferenceModal from '../../components/PreferenceModal'
 
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
@@ -44,7 +43,8 @@ import { useIAP, withIAPContext } from 'react-native-iap'
 import { ReStyleButtonContainer } from '../../components/ButtonContainer/ButtonContainer'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
-//import FullWidthButton from './components/FullWidthButton'
+import Modal from 'react-native-modal'
+import { typography } from '../../theme'
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { connected } = useIAP()
@@ -106,18 +106,20 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <Box paddingLeft={'ten'} marginVertical={'medium'}>
             <RestyleText
               style={[
-                dynamicCSS('marginBottom', 5),
-                styles.fontWeightForAndroid,
+                dynamicCSS('marginBottom', 3),
+                dynamicCSS('marginTop', 1),
+                styles.fontWeightForAndroidHeader,
               ]}
-              fontFamily="poppins-semibold"
-              fontSize={25}
+              fontFamily="poppins"
+              fontSize={IS_BIG_SCREEN ? 26 : 28}
+              lineHeight={32}
               color="black">
               {user?.first_name}
             </RestyleText>
             <RestyleText
-              style={styles.fontWeightForAndroid}
-              fontFamily="poppins-semibold"
-              fontSize={IS_BIG_SCREEN ? 14 : 13}
+              style={styles.fontWeightForAndroidSub}
+              fontSize={IS_BIG_SCREEN ? 15 : 14}
+              lineHeight={15}
               color="black">
               {translate('common.gatherMember')}
             </RestyleText>
@@ -138,7 +140,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <ReStyleButtonContainer
             padding={'small'}
             onPress={() => setShowAccountModal(true)}>
-            <SettingsContainerItemIcon source={SettingIcon} />
+            <SettingsContainerItemIcon source={SettingsGearIcon} />
           </ReStyleButtonContainer>
         </Box>
       </Box>
@@ -146,6 +148,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
       <ImageBackground
         source={require('../../assets/images/settingsHeader.png')}
         style={styles.headerBgImgStyle}>
+        <Box style={styles.bgOverlay} />
         <RNImage
           style={[
             dynamicCSS('height', SCREEN_HEIGHT * 0.05),
@@ -155,10 +158,13 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
         />
         <RestyleText
           fontFamily="poppins-semibold"
-          fontSize={14}
+          fontSize={IS_BIG_SCREEN ? 15 : 14}
           textAlign="center"
           color="white"
-          style={[dynamicCSS('width', '70%'), styles.fontWeightForAndroid]}>
+          style={[
+            dynamicCSS('width', '70%'),
+            styles.fontWeightForAndroidHeader,
+          ]}>
           {translate('settings.getSeenSooner')}
         </RestyleText>
         {connected &&
@@ -166,8 +172,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           <SubscribeContainer
             onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
             <RestyleText
-              style={styles.fontWeightForAndroid}
-              fontFamily="poppins-semibold"
+              fontFamily={typography['poppins-medium']}
               color="black"
               fontSize={IS_BIG_SCREEN ? 13 : 14}>
               {translate('settings.Upgrade')}
@@ -226,9 +231,8 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                 />
               </Box>
               <RestyleText
-                style={styles.fontWeightForAndroid}
-                fontFamily="poppins-semibold"
-                fontSize={IS_BIG_SCREEN ? 16 : 15}
+                style={styles.fontWeightForAndroidHeader}
+                fontSize={IS_BIG_SCREEN ? 15 : 14}
                 marginLeft={'large'}>
                 {translate('settings.whatWorks')}
               </RestyleText>
@@ -261,9 +265,9 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                 />
               </Box>
               <RestyleText
-                style={styles.fontWeightForAndroid}
+                style={styles.fontWeightForAndroidHeader}
                 fontFamily="poppins-semibold"
-                fontSize={IS_BIG_SCREEN ? 16 : 15}
+                fontSize={IS_BIG_SCREEN ? 15 : 14}
                 marginLeft={'large'}>
                 {translate('settings.HelpCenter')}
               </RestyleText>
@@ -274,19 +278,21 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
       <Modal
         animationType="slide"
         transparent={false}
-        visible={showProfileModal}>
+        visible={showProfileModal}
+        presentationStyle="fullScreen"
+        style={styles.modal}>
         <>
           <View style={styles.modalHeader}>
             <View style={dynamicSpace(0.33).flex} />
             <View style={styles.modalFirstName}>
-              <Text
-                size={Platform.OS === 'ios' ? 22 : 20}
-                align="center"
-                weight="bold"
-                font="alata"
-                color={palette.black}>
+              <RestyleText
+                fontSize={Platform.OS === 'ios' ? 21 : 20}
+                textAlign="center"
+                fontWeight={Platform.OS === 'ios' ? 'bold' : '100'}
+                fontFamily={typography['poppins-semibold']}
+                color="black">
                 {user?.first_name}
-              </Text>
+              </RestyleText>
             </View>
             <TouchableOpacity
               style={styles.doneAction}

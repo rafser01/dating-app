@@ -15,17 +15,6 @@ export const DiscoverProfileUserName = styled(Text)`
   font-family: ${typography.alata};
 `
 
-export const DiscoverProfileLikeContainer = styled(View)`
-  position: absolute;
-  right: 7px;
-  bottom: 15px;
-`
-export const DiscoverProfileLikeCard = styled(View)`
-  position: absolute;
-  right: 7px;
-  bottom: 15px;
-`
-
 export const DiscoverProfileAbout = styled(Text).attrs(() => ({
   size: ABOUT_FONT_SIZE,
 }))`
@@ -52,11 +41,11 @@ export const DiscoverProfileBottomView = styled(View)`
 export const styles = StyleSheet.create({
   matchDecisionName: {
     fontSize: 26,
-    fontFamily: typography.timesBold,
+    fontFamily: typography['poppins-semibold'],
   },
   name: {
     fontSize: 28,
-    fontFamily: typography.timesBold,
+    fontFamily: typography['poppins-semibold'],
     marginTop: SCREEN_HEIGHT * 0.005,
   },
   matchDecisionNameTouchable: {

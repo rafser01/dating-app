@@ -36,6 +36,6 @@ export const styles = StyleSheet.create({
   },
   titleScrolled: {
     fontSize: 20,
-    fontFamily: typography.timesBold,
+    fontFamily: typography['poppins-semibold'],
   },
 })

@@ -50,6 +50,7 @@ export const palette = {
   lightYellow: '#FFE59A',
   yellow6: '#CDAD9E',
   yellow1: '#EBE1DA',
+  yellow2: '#eee1db',
   superLikeButtonColor: '#BDA6C1',
   mostPopularColor: '#FFBC00',
   disabled_deep: '#898989',
@@ -58,4 +59,8 @@ export const palette = {
   lightPurple: '#ECE6ED',
   green1: '#047270',
   light_purple1: '#937AAF',
+  subscribeDisable: '#A88FF9',
+  gradientBg: '#f1f1f1', // rest 85-90 % bg
+  gradientBgLight: '#fffdfd', // as header or first 10-15% of header
+  grey12: '#CDCDCE',
 }

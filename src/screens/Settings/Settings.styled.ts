@@ -8,7 +8,7 @@ import { palette, theme, typography } from '../../theme'
 import { SCREEN_HEIGHT } from '../../constants'
 
 export const SettingsContainer = styled.View`
-  margin-top: ${scale(60)};
+  margin-top: ${scale(60)}px;
   padding: 30px 20px;
   flex-direction: column;
   flex: 1;
@@ -16,8 +16,8 @@ export const SettingsContainer = styled.View`
 `
 
 export const SettingsContainerItemIcon = styled.Image`
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 `
 export const Header = styled.View`
   margin-top: ${scale(50)}px;
@@ -36,12 +36,6 @@ export const IconButton = styled.Image`
   height: 20px;
   resize-mode: contain;
 `
-export const SettingTitleText = styled(Text)`
-  font-size: 16px;
-  margin-top: 20px;
-  font-weight: bold;
-  color: ${({ theme }) => theme.colors.paragraph};
-`
 
 export const VersionText = styled(Text)`
   font-size: 14px;
@@ -51,8 +45,8 @@ export const VersionText = styled(Text)`
 `
 
 export const SubscribeContainer = styled.TouchableOpacity`
-  width: ${scale(120)}px;
-  height: ${scale(50)}px;
+  width: ${scale(110)}px;
+  height: ${scale(45)}px;
   justify-content: center;
   align-items: center;
   background-color: ${palette.white};
@@ -125,7 +119,7 @@ export const styles = StyleSheet.create({
     alignContent: 'center',
   },
   modalHeader: {
-    marginTop: 60,
+    marginTop: Platform.OS === 'ios' ? 60 : 30,
     paddingHorizontal: 20,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -134,13 +128,34 @@ export const styles = StyleSheet.create({
   modalFirstName: { justifyContent: 'center', flex: 0.33 },
   headerBgImgStyle: {
     alignItems: 'center',
-    paddingVertical: scale(30),
-    marginVertical: scale(10),
+    paddingVertical: SCREEN_HEIGHT * 0.035,
+    marginVertical: SCREEN_HEIGHT * 0.012,
     justifyContent: 'space-between',
     height: SCREEN_HEIGHT * 0.27,
     width: '100%',
     borderRadius: 15,
     overflow: 'hidden',
   },
-  fontWeightForAndroid: Platform.OS == 'android' ? { fontWeight: '700' } : {},
+  fontWeightForAndroidHeader:
+    Platform.OS == 'android'
+      ? { fontFamily: typography['poppins-semibold'], fontWeight: '600' }
+      : { fontFamily: typography['poppins-semibold'] },
+  fontWeightForAndroidSub:
+    Platform.OS == 'android'
+      ? { fontFamily: typography['poppins-medium'], fontWeight: '600' }
+      : { fontFamily: typography['poppins'] },
+  modal: {
+    backgroundColor: palette.white,
+    margin: 0,
+    minHeight: SCREEN_HEIGHT * 1.1,
+  },
+  bgOverlay: {
+    position: 'absolute',
+    height: '150%',
+    width: '100%',
+    top: 0,
+    bottom: 0,
+    backgroundColor: palette.black,
+    opacity: 0.4,
+  },
 })

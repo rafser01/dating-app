@@ -11,7 +11,6 @@ import Animated, {
 } from 'react-native-reanimated'
 import Modal from 'react-native-modal'
 import { RestyleText } from '../ReStyleText'
-import { dynamicCSS } from '../../utils/styleUtils'
 
 const TutorialModal = ({
   visible,
@@ -46,7 +45,7 @@ const TutorialModal = ({
       backdropOpacity={0.1}
       onBackdropPress={() => onClose()}
       isVisible={visible}
-      style={dynamicCSS('marginLeft', 0)}>
+      style={styles.modal}>
       <Animated.View style={containerStyle}>
         <View style={styles.innerContainer} />
         <View

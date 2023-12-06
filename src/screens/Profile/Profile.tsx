@@ -102,6 +102,7 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
                 user={conversationUser}
                 hideUserTitle
                 hideHeartIcon
+                hideLikeButton
               />
             </ScrollView>
           </ProfileContainer>

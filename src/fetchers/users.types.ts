@@ -111,6 +111,8 @@ export type TUser = {
   referral_link_10_super_likes?: string
   referral_link_premium1?: string
   email_enabled_marketing?: boolean
+  matches_tutorial_watched?: boolean
+  paused?: boolean
 }
 export type PENDING_STEP =
   | 'SIGN_IN_SCREEN'

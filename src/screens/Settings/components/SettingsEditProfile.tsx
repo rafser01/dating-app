@@ -29,15 +29,12 @@ import {
   REQUIRED_ANSWERS_QUANTITY,
   REQUIRED_ANSWERS_QUANTITY_TEXT,
 } from '../../../constants/answer'
-import AboutMe from '../../../components/AboutMe/AboutMe'
 
-import { SettingTitleText } from '../Settings.styled'
 import { translate } from '../../../i18n'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../../store'
 import { useDispatch } from 'react-redux'
 import { palette, typography } from '../../../theme'
-import { Divider } from '../../../components'
 import { SectionTitle } from '../../../components/SectionTitle'
 import { Box } from '../../../components/Box'
 import { RestyleText } from '../../../components/ReStyleText'
@@ -68,11 +65,8 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
-
-const Content = styled.View`
-  padding: 0px 20px;
-  margin-bottom: 100px;
-`
+import { IS_IOS } from '../../../constants/breakpoint'
+import { dynamicCSS } from '../../../utils/styleUtils'
 
 const StyledText = styled(Text)`
   margin-top: 15px;
@@ -156,9 +150,9 @@ const SettingsEditProfile = () => {
           <Box flexDirection="column" flexShrink={1}>
             <Box flexDirection="row">
               <RestyleText
-                fontFamily="Poppins-Regular"
-                fontSize={15}
-                fontWeight="400">
+                fontFamily={typography['poppins-medium']}
+                fontSize={14}
+                fontWeight={IS_IOS ? '500' : '100'}>
                 {title}
               </RestyleText>
               {hasNEWBubble ? (
@@ -179,11 +173,11 @@ const SettingsEditProfile = () => {
               ) : null}
             </Box>
             <RestyleText
-              fontFamily="Poppins-Regular"
-              fontSize={15}
+              fontFamily={typography.poppins}
+              fontSize={14}
               lineHeight={25}
               fontWeight="400"
-              color="paragraph">
+              color="grey8">
               {value ? value : placeHolder}
             </RestyleText>
           </Box>
@@ -196,7 +190,7 @@ const SettingsEditProfile = () => {
               <RestyleText
                 fontFamily={typography['poppins-medium']}
                 paddingRight="small"
-                color="paragraph">
+                color="grey8">
                 {visibility}
               </RestyleText>
             )}
@@ -204,7 +198,7 @@ const SettingsEditProfile = () => {
           </Box>
         </Box>
         <Box>
-          <Divider />
+          <Box height={0.6} backgroundColor="white5" />
         </Box>
       </TouchableOpacity>
     )
@@ -346,9 +340,9 @@ const SettingsEditProfile = () => {
   }))
 
   return (
-    <SafeAreaView style={{ backgroundColor: palette.white }}>
-      <ScrollView>
-        <Content>
+    <SafeAreaView style={dynamicCSS('marginBottom', '22%')}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <Box style={styles.container}>
           {!isLoadingImageData &&
             (userImages.length < REQUIRED_PHOTOS_QUANTITY ||
               (userQuotesData &&
@@ -369,213 +363,236 @@ const SettingsEditProfile = () => {
               </RestyleText>
             </Animated.View>
           }
-          <SettingTitleText>{translate('settings.myPhotos')}</SettingTitleText>
-          {userImages && (
-            <UploadImage
-              isPostEdit={true}
-              showPrompt={false}
-              showRequired={false}
-              required={REQUIRED_PHOTOS_QUANTITY}
-              onLoaded={async () => {
-                await queryClient.invalidateQueries({
-                  queryKey: ['UserImages', user?.id],
-                })
-                dispatch(getUserThunk())
-              }}
-              onRemove={async (images: TUserImage[]) => {
-                for (const image of images) {
-                  await mutateDeleteUserImage(image.id)
-                }
-              }}
-              showMessage={() => {
-                // pass
-              }}
-              userImages={userImages}
-              loadingCompleted={loadingCompleted}
-              setAlertImagesRequirement={(v) => {
-                if (v) {
-                  runOnJS(
-                    (requiredPhotosViewHeight.value = withTiming(1, {
-                      duration: 500,
-                    }))
-                  )()
-                } else {
-                  runOnJS(
-                    (requiredPhotosViewHeight.value = withTiming(0, {
-                      duration: 500,
-                    }))
-                  )()
-                }
-              }}
-            />
-          )}
-          <SettingTitleText>
-            {translate('settings.profileAnswers')}
-          </SettingTitleText>
-          {userQuotesData && userQuotesData.length > 0 && (
-            <ProfileAnswers
-              showRequired={false}
-              answers={userQuotesData}
-              onUserQuotesChange={async (quote: TUpsertUserQuoteRequest) => {
-                await mutateUpsertUserQuote(quote)
-              }}
-              onDisabled={() => {
-                // pass
-              }}
-            />
-          )}
-          <SettingTitleText>{translate('settings.aboutMe')}</SettingTitleText>
-          <AboutMe />
 
-          <SectionTitle
-            title={translate('settings.myDetails')}
-            hasDivider={true}
-          />
-          <AboutMeEntity
-            title={translate('settings.work')}
-            onPress={() => {
-              setTypeOfModal('work')
-              setModalVisible(true)
-            }}
-            placeHolder={translate('common.none')}
-            value={user?.occupation || undefined}
-            visibility={
-              user?.occupation == null
-                ? 'Hidden'
-                : user?.occupation_visible
-                ? 'Visible'
-                : 'Hidden'
-            }
-          />
-          <AboutMeEntity
-            title={translate('settings.jobTitle')}
-            onPress={() => {
-              setTypeOfModal('jobTitle')
-              setModalVisible(true)
-            }}
-            placeHolder={translate('common.none')}
-            value={user?.job_title || undefined}
-            visibility={
-              user?.job_title == null
-                ? 'Hidden'
-                : user?.job_title_visible
-                ? 'Visible'
-                : 'Hidden'
-            }
-          />
-          <AboutMeEntity
-            title={translate('settings.school')}
-            onPress={() => {
-              setTypeOfModal('school')
-              setModalVisible(true)
-            }}
-            placeHolder={translate('common.none')}
-            value={user?.school || undefined}
-            visibility={
-              user?.school == null
-                ? 'Hidden'
-                : user?.school_visible
-                ? 'Visible'
-                : 'Hidden'
-            }
-          />
-          <AboutMeEntity
-            title={translate('settings.educationLevel')}
-            onPress={() => {
-              setTypeOfModal('educationLevel')
-              setModalVisible(true)
-            }}
-            placeHolder={translate('common.none')}
-            value={user?.education_level || undefined}
-            visibility={'Always Hidden'}
-            hasNEWBubble={isLessThan1MonthCompareToJune > 0}
-          />
-          <AboutMeEntity
-            title={translate('settings.massAttendance')}
-            onPress={() => {
-              setTypeOfModal('massAttendance')
-              setModalVisible(true)
-            }}
-            placeHolder={translate('common.none')}
-            value={user?.go_to_mass || undefined}
-            visibility={user?.go_to_mass_visible ? 'Visible' : 'Hidden'}
-            hasNEWBubble={isLessThan1MonthCompareToJune > 0}
-          />
-          <AboutMeEntity
-            title={translate('settings.churchTeachings')}
-            onPress={() => {
-              setTypeOfModal('churchTeachings')
-              setModalVisible(true)
-            }}
-            placeHolder={translate('common.none')}
-            value={getChurchTeachingLabel(user) || undefined}
-            visibility={user?.church_teaching_visible ? 'Visible' : 'Hidden'}
-            hasNEWBubble={isLessThan1MonthCompareToJune > 0}
-          />
-          <AboutMeEntity
-            title={translate('settings.datingIntensions')}
-            onPress={() => {
-              setTypeOfModal('datingIntentions')
-              setModalVisible(true)
-            }}
-            placeHolder={translate('common.none')}
-            value={
-              user?.dating_intentions
-                ? getDatingIntention(user?.dating_intentions)
-                : undefined
-            }
-            visibility={user?.dating_intentions_visible ? 'Visible' : 'Hidden'}
-            hasNEWBubble={isLessThan1MonthCompareToJune > 0}
-          />
-          <Box marginTop="large" />
-          <SectionTitle
-            title={translate('settings.myBasics')}
-            hasDivider={true}
-          />
-          <AboutMeEntity
-            title={translate('settings.name')}
-            onPress={() => {
-              setTypeOfModal('name')
-              setModalVisible(true)
-            }}
-            placeHolder={translate('common.none')}
-            value={user?.first_name}
-            visibility={undefined}
-          />
-          <AboutMeEntity
-            title={translate('settings.age')}
-            onPress={() => {
-              setTypeOfModal('age')
-              setModalVisible(true)
-            }}
-            placeHolder={translate('common.none')}
-            value={user?.age}
-            visibility={'Always Visible'}
-          />
-          <AboutMeEntity
-            title={translate('settings.height')}
-            onPress={() => {
-              setTypeOfModal('height')
-              setModalVisible(true)
-            }}
-            placeHolder={translate('common.none')}
-            value={
-              user?.height ? convertToFeetAndInches(user?.height) : undefined
-            }
-            visibility={'Always Visible'}
-            hasNEWBubble={isLessThan1MonthCompareToJune > 0}
-          />
-          <AboutMeEntity
-            title={translate('settings.location')}
-            onPress={() => {
-              setTypeOfModal('location')
-              setModalVisible(true)
-            }}
-            placeHolder={translate('common.none')}
-            value={user?.location}
-            visibility={'Always Visible'}
-          />
-        </Content>
+          {/* -=-=- My photos -=-=- */}
+          <>
+            <SectionTitle
+              title={translate('settings.myPhotos')}
+              hasDivider={false}
+            />
+            {userImages && (
+              <UploadImage
+                isPostEdit={true}
+                showPrompt={false}
+                showRequired={false}
+                required={REQUIRED_PHOTOS_QUANTITY}
+                onLoaded={async () => {
+                  await queryClient.invalidateQueries({
+                    queryKey: ['UserImages', user?.id],
+                  })
+                  dispatch(getUserThunk())
+                }}
+                onRemove={async (images: TUserImage[]) => {
+                  for (const image of images) {
+                    await mutateDeleteUserImage(image.id)
+                  }
+                }}
+                showMessage={() => {
+                  // pass
+                }}
+                userImages={userImages}
+                loadingCompleted={loadingCompleted}
+                setAlertImagesRequirement={(v) => {
+                  if (v) {
+                    runOnJS(
+                      (requiredPhotosViewHeight.value = withTiming(1, {
+                        duration: 500,
+                      }))
+                    )()
+                  } else {
+                    runOnJS(
+                      (requiredPhotosViewHeight.value = withTiming(0, {
+                        duration: 500,
+                      }))
+                    )()
+                  }
+                }}
+              />
+            )}
+          </>
+
+          {/* =-=-= Profile Answare =-=-= */}
+          <>
+            <SectionTitle
+              title={translate('settings.writePrompts3')}
+              hasDivider={false}
+            />
+            {userQuotesData && userQuotesData.length > 0 && (
+              <ProfileAnswers
+                showRequired={false}
+                answers={userQuotesData}
+                onUserQuotesChange={async (quote: TUpsertUserQuoteRequest) => {
+                  await mutateUpsertUserQuote(quote)
+                }}
+                onDisabled={() => {
+                  // pass
+                }}
+              />
+            )}
+          </>
+
+          {/* =-=-= My Details =-=-= */}
+          <>
+            <SectionTitle
+              title={translate('settings.myDetails')}
+              hasDivider={true}
+            />
+            <AboutMeEntity
+              title={translate('settings.work')}
+              onPress={() => {
+                setTypeOfModal('work')
+                setModalVisible(true)
+              }}
+              placeHolder={translate('common.none')}
+              value={user?.occupation || undefined}
+              visibility={
+                user?.occupation == null
+                  ? 'Hidden'
+                  : user?.occupation_visible
+                  ? 'Visible'
+                  : 'Hidden'
+              }
+            />
+            <AboutMeEntity
+              title={translate('settings.jobTitle')}
+              onPress={() => {
+                setTypeOfModal('jobTitle')
+                setModalVisible(true)
+              }}
+              placeHolder={translate('common.none')}
+              value={user?.job_title || undefined}
+              visibility={
+                user?.job_title == null
+                  ? 'Hidden'
+                  : user?.job_title_visible
+                  ? 'Visible'
+                  : 'Hidden'
+              }
+            />
+            <AboutMeEntity
+              title={translate('settings.school')}
+              onPress={() => {
+                setTypeOfModal('school')
+                setModalVisible(true)
+              }}
+              placeHolder={translate('common.none')}
+              value={user?.school || undefined}
+              visibility={
+                user?.school == null
+                  ? 'Hidden'
+                  : user?.school_visible
+                  ? 'Visible'
+                  : 'Hidden'
+              }
+            />
+            <AboutMeEntity
+              title={translate('settings.educationLevel')}
+              onPress={() => {
+                setTypeOfModal('educationLevel')
+                setModalVisible(true)
+              }}
+              placeHolder={translate('common.none')}
+              value={user?.education_level || undefined}
+              visibility={'Always Hidden'}
+              hasNEWBubble={isLessThan1MonthCompareToJune > 0}
+            />
+            <AboutMeEntity
+              title={translate('settings.massAttendance')}
+              onPress={() => {
+                setTypeOfModal('massAttendance')
+                setModalVisible(true)
+              }}
+              placeHolder={translate('common.none')}
+              value={user?.go_to_mass || undefined}
+              visibility={user?.go_to_mass_visible ? 'Visible' : 'Hidden'}
+              hasNEWBubble={isLessThan1MonthCompareToJune > 0}
+            />
+            <AboutMeEntity
+              title={translate('settings.churchTeachings')}
+              onPress={() => {
+                setTypeOfModal('churchTeachings')
+                setModalVisible(true)
+              }}
+              placeHolder={translate('common.none')}
+              value={getChurchTeachingLabel(user) || undefined}
+              visibility={user?.church_teaching_visible ? 'Visible' : 'Hidden'}
+              hasNEWBubble={isLessThan1MonthCompareToJune > 0}
+            />
+            <AboutMeEntity
+              title={translate('settings.datingIntensions')}
+              onPress={() => {
+                setTypeOfModal('datingIntentions')
+                setModalVisible(true)
+              }}
+              placeHolder={translate('common.none')}
+              value={
+                user?.dating_intentions
+                  ? getDatingIntention(user?.dating_intentions)
+                  : undefined
+              }
+              visibility={
+                user?.dating_intentions_visible ? 'Visible' : 'Hidden'
+              }
+              hasNEWBubble={isLessThan1MonthCompareToJune > 0}
+            />
+          </>
+
+          <Box marginTop="twenty" />
+
+          {/* <SettingTitleText>{translate('settings.aboutMe')}</SettingTitleText>
+          <AboutMe /> */}
+
+          {/* -=-=- My Basics -=-=- */}
+          <>
+            <SectionTitle
+              title={translate('settings.myBasics')}
+              hasDivider={true}
+            />
+            <AboutMeEntity
+              title={translate('settings.name')}
+              onPress={() => {
+                setTypeOfModal('name')
+                setModalVisible(true)
+              }}
+              placeHolder={translate('common.none')}
+              value={user?.first_name}
+              visibility={undefined}
+            />
+            <AboutMeEntity
+              title={translate('settings.age')}
+              onPress={() => {
+                setTypeOfModal('age')
+                setModalVisible(true)
+              }}
+              placeHolder={translate('common.none')}
+              value={user?.age}
+              visibility={'Always Visible'}
+            />
+            <AboutMeEntity
+              title={translate('settings.height')}
+              onPress={() => {
+                setTypeOfModal('height')
+                setModalVisible(true)
+              }}
+              placeHolder={translate('common.none')}
+              value={
+                user?.height ? convertToFeetAndInches(user?.height) : undefined
+              }
+              visibility={'Always Visible'}
+              hasNEWBubble={isLessThan1MonthCompareToJune > 0}
+            />
+            <AboutMeEntity
+              title={translate('settings.location')}
+              onPress={() => {
+                setTypeOfModal('location')
+                setModalVisible(true)
+              }}
+              placeHolder={translate('common.none')}
+              value={user?.location}
+              visibility={'Always Visible'}
+            />
+          </>
+        </Box>
       </ScrollView>
       <Modal
         // animationIn={'slideInUp'}
@@ -589,3 +606,7 @@ const SettingsEditProfile = () => {
 }
 
 export default SettingsEditProfile
+
+const styles = StyleSheet.create({
+  container: { paddingHorizontal: 20, backgroundColor: palette.white },
+})
