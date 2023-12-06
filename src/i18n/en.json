@@ -371,6 +371,9 @@
     "description": "You may still receive a few likes as we pause your profile",
     "okGotIt": "OK got it"
   },
+  "inRelationShipModal": {
+   "title" : "Where did you meet them?"
+  },
   "deleteAccountModal": {
     "areYouSure": "Are you sure?",
     "description": "Deleting your account will permanently erase convos with your matches.",
