@@ -360,7 +360,7 @@ export const PrimaryNavigator = () => {
         tabBarStyle: {
           backgroundColor: palette.tintBlack,
           paddingTop: isIOS() ? 0 : 5,
-          height: isIOS() ? '9%' : '9%',
+          height: '9%',
           paddingBottom: isIOS() ? 15 : 0,
           position: 'absolute',
           transform: [

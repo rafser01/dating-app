@@ -24,16 +24,21 @@ import TutorialModal from '../../components/TutorialModal'
 import { useMutation } from 'react-query'
 import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
 import { updateUserProfile } from '../../fetchers/users'
+import { PushNotificationPreferencePrompt } from '../../components/Prompts/PushNotificationPreference'
+import { dynamicCSS } from '../../utils/styleUtils'
+
+const REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT = 2 * 60 * 1000 // 240 * 60 * 60 * 1000 // 10 days to MS
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
+  const [isVisibleNotificationEnablePrompt, setVisibleOfNotificationPrompt] =
+    useState<boolean>(false)
   const { conversations, isConversationsLoading, loading } = useSelector(
     (state: RootState) => state.matches
   )
   const [isMatchesTutorialOpen, setMatchesTutorialOpen] =
     useState<boolean>(false)
-  const { user, isUserFetchLoading } = useSelector(
-    (state: RootState) => state.auth
-  )
+  const { user, isUserFetchLoading, seenEnablePushNotificationPreferences } =
+    useSelector((state: RootState) => state.auth)
   const dispatch = useDispatch<AppDispatch>()
 
   const theme = useTheme()
@@ -56,6 +61,31 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     }
   }, [user])
 
+  useEffect(() => {
+    setTimeout(() => {
+      if (!user?.push_enabled_new_matches || !user?.push_enabled_new_messages) {
+        if (seenEnablePushNotificationPreferences?.length) {
+          const recentSeenTime =
+            seenEnablePushNotificationPreferences[
+              seenEnablePushNotificationPreferences.length - 1
+            ].time
+          const difference = new Date().getTime() - recentSeenTime
+
+          if (difference > REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT) {
+            // 10 days to MS
+            processVisibilityOfEnablePreferencePrompt()
+          }
+        } else {
+          processVisibilityOfEnablePreferencePrompt()
+        }
+      }
+    }, 1000)
+  }, [])
+
+  const processVisibilityOfEnablePreferencePrompt = () => {
+    setVisibleOfNotificationPrompt(true)
+  }
+
   const handleChatPress = (conversation: TConversation) => {
     dispatch(setConversation(conversation))
     navigation.push('MESSAGES_NAVIGATOR')
@@ -74,7 +104,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
 
   return (
     <>
-      <MatchesContainer>
+      <MatchesContainer style={dynamicCSS('marginBottom', '15%')}>
         {!conversations || conversations?.data?.length == 0 ? (
           <MatchesEmptyContainer style={styles.emptyContainer}>
             <EmptySection
@@ -96,6 +126,19 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
           <ChatList authUser={user} onChatPress={handleChatPress} />
         )}
       </MatchesContainer>
+      <PushNotificationPreferencePrompt
+        enableAction={() => {
+          mutateUpdateUserProfile({
+            push_enabled_new_matches: true,
+            push_enabled_new_messages: true,
+          })
+          setVisibleOfNotificationPrompt(false)
+        }}
+        isVisible={isVisibleNotificationEnablePrompt}
+        close={() => {
+          setVisibleOfNotificationPrompt(false)
+        }}
+      />
       <TutorialModal
         tutorial={translate('matches.whenTwoPeopleAreConnected')}
         islikedPage={false}
