@@ -79,7 +79,7 @@ const PushNotificationsModal: React.FC<PushNotificationsProps> = ({
         isAlertMessageEnabled={
           isEnableALikes || isEnableAMessages || isEnableMatches
         }
-        title="All Notificatons"
+        title={translate('accountModal.allNotifications')}
         onChange={(value) => {
           setIsEnableAllNotification(value)
           const reqData: TUserUpdateRequest = {}

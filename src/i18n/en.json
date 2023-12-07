@@ -364,7 +364,9 @@
     "Announcements": "Announcements",
     "ExclusiverOffers": "Exclusive offers and news",
     "WhatsNewOnGather": "What's new on Gather",
-    "ByHavingThisSetToOff": "By having this set to off, you may miss a connection."
+    "ByHavingThisSetToOff": "By having this set to off, you may miss a connection.",
+    "allNotifications": "All Notifications",
+    "allEmails": "All Emails"
   },
   "pauseAccountModal": {
     "title": "We're pausing your profile",
