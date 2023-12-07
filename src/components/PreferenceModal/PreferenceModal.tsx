@@ -96,33 +96,35 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
         animationType="slide">
         <Margin mt={`${top}px`} />
         {/* =-=-= Modal Header :: text = Settings =-=-= */}
-          <Box
-            flexDirection="row"
-            alignItems="flex-end"
-            justifyContent="center"
-            style={styles.modalHeader}>
-            <RestyleText
-              fontFamily={typography['poppins-semibold']}
-              fontSize={21}
-              paddingVertical={'small'}>
-              {translate('preferenceModal.datingPreferences')}
-            </RestyleText>
-            {/* <AccountModalCloseIcon onPress={onRequestClose} />
-             */}
-            <TouchableOpacity
-              onPress={onRequestClose}
-              hitSlop={HIT_SLOP}
-              style={styles.closeIcon}>
-              <FastImage source={XIcon} style={styles.closeImage} />
-            </TouchableOpacity>
-          </Box>
+        <Box
+          flexDirection="row"
+          alignItems="flex-end"
+          justifyContent="center"
+          style={styles.modalHeader}>
+          <RestyleText
+            fontFamily={typography['poppins-semibold']}
+            fontSize={21}
+            paddingVertical={'small'}>
+            {translate('preferenceModal.datingPreferences')}
+          </RestyleText>
+          {/* <AccountModalCloseIcon onPress={onRequestClose} />
+           */}
+          <TouchableOpacity
+            onPress={onRequestClose}
+            hitSlop={HIT_SLOP}
+            style={styles.closeIcon}>
+            <FastImage source={XIcon} style={styles.closeImage} />
+          </TouchableOpacity>
+        </Box>
         <Divider />
         {/* =-=-= slider Saction =-=-= */}
         <Box marginTop={'thirty'} marginHorizontal={'xl'}>
-          <RestyleText fontFamily={typography['poppins-semibold']} style={styles.ageTextStyle}>
+          <RestyleText
+            fontFamily={typography['poppins-semibold']}
+            style={styles.ageTextStyle}>
             {translate('preferenceModal.ageRange')}
           </RestyleText>
-          <Divider style={{width: SCREEN_WIDTH}}/>
+          <Divider style={{ width: SCREEN_WIDTH }} />
           <Box style={styles.sliderSactionGrp}>
             <RestyleText style={styles.betweenText}>
               Between {multiSliderValue[0]} and {multiSliderValue[1]}
@@ -131,16 +133,16 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
               values={[multiSliderValue[0], multiSliderValue[1]]}
               markerStyle={styles.markerStyle}
               onValuesChange={(values: number[]) => {
-                const [minValue, maxValue] = values;
+                const [minValue, maxValue] = values
                 if (maxValue - minValue < 3) {
                   if (minValue === multiSliderValue[0]) {
-                    values[1] = minValue + 3;
+                    values[1] = minValue + 3
                   } else {
-                    values[0] = maxValue - 3;
+                    values[0] = maxValue - 3
                   }
                 }
-                setModalChange(true);
-                handleMultiSliderValuesChange(values);
+                setModalChange(true)
+                handleMultiSliderValuesChange(values)
               }}
               min={MIN_AGE}
               max={MAX_AGE}
@@ -158,13 +160,15 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
           </Box>
         </Box>
         <Box marginTop={'thirty'} marginHorizontal={'xl'}>
-          <RestyleText fontFamily={typography['poppins-semibold']} style={styles.ageTextStyle}>
+          <RestyleText
+            fontFamily={typography['poppins-semibold']}
+            style={styles.ageTextStyle}>
             {translate('preferenceModal.maximumDistance')}
           </RestyleText>
-          <Divider style={{width: SCREEN_WIDTH}}/>
+          <Divider style={{ width: SCREEN_WIDTH }} />
           <Box style={styles.sliderSactionGrp}>
             <RestyleText style={styles.betweenText}>
-            {translate('preferenceModal.upToMilesAway', {
+              {translate('preferenceModal.upToMilesAway', {
                 distance: Math.floor(distance),
               })}
             </RestyleText>
@@ -192,22 +196,22 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
 export default PreferenceModal
 
 const styles = StyleSheet.create({
-  modalPreferenceStyle: { 
-  height: '100%',
-  justifyContent: 'flex-start',
-  backgroundColor: palette.white,
-  margin: 0
-},
+  modalPreferenceStyle: {
+    height: '100%',
+    justifyContent: 'flex-start',
+    backgroundColor: palette.white,
+    margin: 0,
+  },
   ageTextStyle: {
     paddingVertical: 10,
     fontSize: 15,
-    color: palette.grey4
-    },
+    color: palette.grey4,
+  },
   betweenText: {
     alignSelf: 'flex-start',
     paddingVertical: 5,
     fontFamily: typography['poppins-medium'],
-    fontSize: 14
+    fontSize: 14,
   },
   unselectedStyle: {
     borderWidth: IS_IOS ? 1.85 : 1,
