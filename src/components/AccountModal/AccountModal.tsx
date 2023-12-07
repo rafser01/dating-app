@@ -830,12 +830,16 @@ const AccountModal = ({
           <PushNotificationsModal
             visible={showPushNotifModal}
             onCloseModal={() => setShowPushNotifModal(false)}
+            user={user}
+            mutateUpdateUserProfile={mutateUpdateUserProfile}
           />
         ) : null}
         {showEmailNotificationModal ? (
           <EmailNotificationsModal
+            user={user}
             visible={showEmailNotificationModal}
             onCloseModal={() => setShowEmailNotificationModal(false)}
+            mutateUpdateUserProfile={mutateUpdateUserProfile}
           />
         ) : null}
       </AccountModalContent>

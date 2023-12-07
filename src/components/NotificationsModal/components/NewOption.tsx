@@ -13,35 +13,34 @@ const FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.59
 
 type props = {
   title: string
-  ParentState: boolean
-  ChangeParentState: Dispatch<SetStateAction<boolean>>
+  isActive: boolean
+  onChangeAction: Dispatch<SetStateAction<boolean>>
   desc?: string
+  disabled?: boolean
 }
 
 const NewOption: React.FC<props> = ({
   title,
-  ParentState,
-  ChangeParentState,
+  isActive,
+  onChangeAction,
   desc,
+  disabled = false,
 }) => {
   return (
     <Box style={styles.container}>
       <Box style={styles.titleWithSwitchContainer}>
         <RestyleText style={styles.textStyle}>{title}</RestyleText>
         <Switch
+          disabled={disabled}
           thumbColor={palette.white}
           trackColor={{
             true: palette.primary,
             false: palette.grey12,
           }}
           onValueChange={async (value: boolean) => {
-            /* ***TODO:Implement mutate functionality*** */
-            // await mutateUpdateUserProfile({
-            //   push_enabled_new_messages: value,
-            // })
-            ChangeParentState(value)
+            onChangeAction(value)
           }}
-          value={ParentState}
+          value={isActive}
         />
       </Box>
 

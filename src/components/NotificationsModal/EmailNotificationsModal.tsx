@@ -1,7 +1,7 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { StyleSheet } from 'react-native'
 import Modal from 'react-native-modal'
-import { EmailNotificationsProps } from './EmailNotificationsModal.type'
+
 import { Box } from '../Box'
 import { palette } from '../../theme'
 import HeaderTitle from './components/HeaderTitle'
@@ -9,54 +9,160 @@ import AllNotificationEmail from './components/AllNotificationEmail'
 import NewOption from './components/NewOption'
 import { translate } from '../../i18n'
 import { SCREEN_HEIGHT } from '../../constants'
+import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
+type EmailNotificationsProps = {
+  visible: boolean
+  onCloseModal: () => void
+  user: TUser
+  mutateUpdateUserProfile: (v: TUserUpdateRequest) => void
+}
 
 const EmailNotificationsModal: React.FC<EmailNotificationsProps> = ({
   visible,
   onCloseModal,
+  user,
+  mutateUpdateUserProfile,
 }): JSX.Element => {
+  const {
+    email_enabled_likes_refresh,
+    email_enabled_marketing,
+    email_enabled_new_likes,
+    email_enabled_new_matches,
+    email_enabled_new_messages,
+  } = user
+
+  useEffect(() => {
+    if (
+      !email_enabled_marketing &&
+      !email_enabled_new_likes &&
+      !email_enabled_new_matches &&
+      !email_enabled_new_messages &&
+      !email_enabled_likes_refresh
+    ) {
+      setIsEnableAllEmail(false)
+    } else {
+      setIsEnableAllEmail(true)
+    }
+    setIsEnableALikes(email_enabled_new_likes)
+    setIsEnableMatches(email_enabled_new_matches)
+    setIsEnableAlMessage(email_enabled_new_messages)
+    setIsEnableForAnnouncements(email_enabled_marketing)
+    setIsEnableForLikesRefresh(email_enabled_likes_refresh)
+  }, [])
+  const [isEnableALikes, setIsEnableALikes] = useState(false)
+  const [isEnableMatches, setIsEnableMatches] = useState(false)
+  const [isEnableAMessages, setIsEnableAlMessage] = useState(false)
+  const [isEnableForAnnouncements, setIsEnableForAnnouncements] =
+    useState(false)
+  const [isEnableForLikesRefresh, setIsEnableForLikesRefresh] = useState(false)
+
   const [isEnableAllEmail, setIsEnableAllEmail] = useState(false)
-  const [enableEmailNewMessage, setEnableEmailNewMessage] =
-    useState<boolean>(false)
-  const [enableEmailNewMatch, setEnableEmailNewMatch] = useState<boolean>(false)
-  const [enableEmailNewLikes, setEnableEmailNewLikes] = useState<boolean>(false)
-  const [enableEmailPromotions, setEnableEmailPromotions] =
-    useState<boolean>(false)
-  const [enableEmailAnnouncements, setEnableEmailAnnouncement] =
-    useState<boolean>(false)
+
+  useEffect(() => {
+    if (
+      isEnableALikes &&
+      isEnableAMessages &&
+      isEnableMatches &&
+      isEnableForAnnouncements &&
+      isEnableForLikesRefresh
+    ) {
+      setIsEnableAllEmail(true)
+    } else {
+      setIsEnableAllEmail(false)
+    }
+
+    mutateUpdateUserProfile({
+      email_enabled_likes_refresh: isEnableForLikesRefresh,
+      email_enabled_marketing: isEnableForAnnouncements,
+      email_enabled_new_likes: isEnableALikes,
+      email_enabled_new_matches: isEnableMatches,
+      email_enabled_new_messages: isEnableAMessages,
+    })
+  }, [
+    isEnableALikes,
+    isEnableAMessages,
+    isEnableForLikesRefresh,
+    isEnableMatches,
+    isEnableForAnnouncements,
+  ])
+
+  const updateAll = (v: boolean) => {
+    setIsEnableALikes(v)
+    setIsEnableMatches(v)
+    setIsEnableAlMessage(v)
+    setIsEnableForAnnouncements(v)
+    setIsEnableForLikesRefresh(v)
+  }
+
   return (
     <Modal isVisible={visible} style={styles.modalStyle}>
       <HeaderTitle title="Email" onCloseModal={onCloseModal} />
       <AllNotificationEmail
-        title="All Emails"
-        ParentState={isEnableAllEmail}
-        ChangeParentState={setIsEnableAllEmail}
+        title={translate('accountModal.allEmails')}
+        isEnabled={isEnableAllEmail}
+        isAlertMessageEnabled={
+          isEnableALikes ||
+          isEnableAMessages ||
+          isEnableForAnnouncements ||
+          isEnableForLikesRefresh ||
+          isEnableMatches
+        }
+        onChange={(value) => {
+          setIsEnableAllEmail(value)
+          const reqData: TUserUpdateRequest = {}
+          if (value) {
+            reqData['email_enabled_likes_refresh'] = true
+            reqData['email_enabled_marketing'] = true
+            reqData['email_enabled_new_likes'] = true
+            reqData['email_enabled_new_matches'] = true
+            reqData['email_enabled_new_messages'] = true
+            updateAll(true)
+          } else {
+            reqData['email_enabled_likes_refresh'] = false
+            reqData['email_enabled_marketing'] = false
+            reqData['email_enabled_new_likes'] = false
+            reqData['email_enabled_new_matches'] = false
+            reqData['email_enabled_new_messages'] = false
+            updateAll(false)
+          }
+          mutateUpdateUserProfile(reqData)
+        }}
+        type={'email'}
       />
       <Box>
         <NewOption
           title={translate('accountModal.newLikes')}
-          ParentState={enableEmailNewLikes}
-          ChangeParentState={setEnableEmailNewLikes}
+          isActive={isEnableALikes}
+          onChangeAction={(v) => setIsEnableALikes(v)}
         />
         <NewOption
           title={translate('accountModal.newMatches')}
-          ParentState={enableEmailNewMatch}
-          ChangeParentState={setEnableEmailNewMatch}
+          isActive={isEnableMatches}
+          onChangeAction={(v) => {
+            setIsEnableMatches(v)
+          }}
         />
         <NewOption
           title={translate('accountModal.newMessage')}
-          ParentState={enableEmailNewMessage}
-          ChangeParentState={setEnableEmailNewMessage}
+          isActive={isEnableAMessages}
+          onChangeAction={(v) => {
+            setIsEnableAlMessage(v)
+          }}
         />
         <NewOption
-          title={translate('accountModal.Promotions')}
-          ParentState={enableEmailPromotions}
-          ChangeParentState={setEnableEmailPromotions}
-          desc={translate('accountModal.ExclusiverOffers')}
+          title={translate('accountModal.likesRefresh')}
+          isActive={isEnableForLikesRefresh}
+          onChangeAction={(v) => {
+            setIsEnableForLikesRefresh(v)
+          }}
+          // desc={translate('accountModal.ExclusiverOffers')}
         />
         <NewOption
           title={translate('accountModal.Announcements')}
-          ParentState={enableEmailAnnouncements}
-          ChangeParentState={setEnableEmailAnnouncement}
+          isActive={isEnableForAnnouncements}
+          onChangeAction={(v) => {
+            setIsEnableForAnnouncements(v)
+          }}
           desc={translate('accountModal.WhatsNewOnGather')}
         />
       </Box>

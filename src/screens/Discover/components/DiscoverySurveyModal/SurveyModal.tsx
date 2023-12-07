@@ -120,7 +120,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
               ListFooterComponent={
                 <Box
                   alignItems="center"
-                  style={dynamicCSS('marginBottom', "5%")}>
+                  style={dynamicCSS('marginBottom', '5%')}>
                   <ReStyleButtonContainer
                     backgroundColor={isDisabled() ? 'grey6' : 'primary'}
                     style={styles.submitButtonContainer}
@@ -128,8 +128,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
                     <RestyleText
                       fontFamily={typography['poppins-semibold']}
                       color={!isDisabled() ? 'white' : 'primary'}
-                      style={styles.buttonFont}
-                      >
+                      style={styles.buttonFont}>
                       {translate('common.submit')}
                     </RestyleText>
                   </ReStyleButtonContainer>
@@ -144,9 +143,9 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
 }
 
 const styles = StyleSheet.create({
-  modalStyle: { 
-    justifyContent: 'flex-end', 
-    margin: 0 
+  modalStyle: {
+    justifyContent: 'flex-end',
+    margin: 0,
   },
   submitButtonContainer: {
     marginTop: 20,

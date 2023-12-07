@@ -28,9 +28,16 @@ type Props = {
   setVisibleOfDelteOrPauseDecision: () => void
   visible: boolean
   onCloseModal: () => void
-
   setShowInARelationshipModal: () => void
 }
+
+const HIT_SLOP = {
+  bottom: 20,
+  right: 20,
+  top: 20,
+  left: 20,
+}
+
 const DeleteReasons: React.FC<Props> = ({
   visible,
   onCloseModal,
@@ -52,6 +59,7 @@ const DeleteReasons: React.FC<Props> = ({
       style={dynamicCSS('flex', 1)}>
       <Box paddingVertical={'large'} style={styles.container}>
         <ReStyleButtonContainer
+          hitSlop={HIT_SLOP}
           onPress={onCloseModal}
           style={styles.closeContainer}>
           <Image style={styles.imgStyle} source={closeIcon} />
@@ -97,8 +105,10 @@ const DeleteReasons: React.FC<Props> = ({
         </Box>
       </Box>
       <ReStyleButtonContainer onPress={onCloseModal} style={styles.cancel}>
-        <RestyleText fontFamily={typography['poppins-semibold']}>
-          Cancel
+        <RestyleText
+          fontFamily={typography['poppins-semibold']}
+          style={styles.cancelStyle}>
+          {translate('common.cancel')}
         </RestyleText>
       </ReStyleButtonContainer>
     </Modal>
