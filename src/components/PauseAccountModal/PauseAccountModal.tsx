@@ -16,11 +16,11 @@ import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
 const MARGIN_X_MODAL = SCREEN_WIDTH * 0.07
 const IMAGE_SIZE = SCREEN_WIDTH * 0.6
 /* Font Size - iPhone 11
-* Title: 27
-* Description: 14
-* Button: 16
-* Cancel: 14
-*/
+ * Title: 27
+ * Description: 14
+ * Button: 16
+ * Cancel: 14
+ */
 const TITLE_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.815 : 1.068)
 const DESC_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.555)
 const BUTTON_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.485 : 0.635)
@@ -72,7 +72,9 @@ const PauseAccountModal = ({
         <ReStyleButtonContainer
           style={styles.cancel}
           onPress={() => onCancelPress()}>
-          <RestyleText fontFamily={typography.poppins} style={styles.cancelTextStyle}>
+          <RestyleText
+            fontFamily={typography.poppins}
+            style={styles.cancelTextStyle}>
             {translate('common.cancel')}
           </RestyleText>
         </ReStyleButtonContainer>
@@ -122,10 +124,10 @@ export const styles = StyleSheet.create({
     color: palette.white,
   },
   cancel: {
-    alignItems: 'center', 
-    marginTop: 60 
+    alignItems: 'center',
+    marginTop: 60,
   },
   cancelTextStyle: {
-   fontSize: CANCEL_FONT_SIZE
-  }
+    fontSize: CANCEL_FONT_SIZE,
+  },
 })

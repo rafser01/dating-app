@@ -28,8 +28,9 @@ const EmailNotificationsModal: React.FC<EmailNotificationsProps> = ({
       <HeaderTitle title="Email" onCloseModal={onCloseModal} />
       <AllNotificationEmail
         title="All Emails"
-        ParentState={isEnableAllEmail}
-        ChangeParentState={setIsEnableAllEmail}
+        isEnabled={isEnableAllEmail}
+        onChange={setIsEnableAllEmail}
+        type={'email'}
       />
       <Box>
         <NewOption

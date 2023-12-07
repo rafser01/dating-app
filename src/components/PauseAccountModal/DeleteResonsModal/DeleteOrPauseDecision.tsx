@@ -20,11 +20,11 @@ type Props = {
   onDeleteAction: () => void
 }
 
-const HIT_SLOP ={
+const HIT_SLOP = {
   bottom: 20,
-  right: 20, 
-  top: 20, 
-  left: 20 
+  right: 20,
+  top: 20,
+  left: 20,
 }
 
 export const DeleteOrPauseDecision: React.FC<Props> = ({
@@ -73,7 +73,9 @@ export const DeleteOrPauseDecision: React.FC<Props> = ({
           </Box>
 
           <Box>
-            <RestyleText fontSize={13} fontFamily={typography['poppins-medium']}>
+            <RestyleText
+              fontSize={13}
+              fontFamily={typography['poppins-medium']}>
               {translate('settings.keepYourAccountWithoutBeingShowToOthers')}
             </RestyleText>
           </Box>
@@ -118,7 +120,9 @@ export const DeleteOrPauseDecision: React.FC<Props> = ({
         </Box>
       </Box>
       <ReStyleButtonContainer onPress={onCloseModal} style={styles.cancel}>
-        <RestyleText fontFamily={typography['poppins-semibold']} style={styles.cancelStyle}>
+        <RestyleText
+          fontFamily={typography['poppins-semibold']}
+          style={styles.cancelStyle}>
           {translate('common.cancel')}
         </RestyleText>
       </ReStyleButtonContainer>

@@ -20,11 +20,11 @@ const data = [
   { id: 3, title: 'Prefer not to say', showDivider: false },
 ]
 /* Font Size - iPhone 11
-* Title: 32
-* Description: 14
-* Button: 16
-* Cancel: 14
-*/
+ * Title: 32
+ * Description: 14
+ * Button: 16
+ * Cancel: 14
+ */
 const TITLE_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.968 : 1.265)
 const DESC_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.555)
 const CANCEL_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.555)
@@ -85,7 +85,9 @@ const InARelationship = ({
         ))}
       </Box>
       <ReStyleButtonContainer onPress={onCloseModal} style={styles.cancel}>
-        <RestyleText fontFamily={typography['poppins-semibold']} style={styles.cancelText}>
+        <RestyleText
+          fontFamily={typography['poppins-semibold']}
+          style={styles.cancelText}>
           {translate('common.cancel')}
         </RestyleText>
       </ReStyleButtonContainer>
@@ -137,7 +139,7 @@ export const styles = StyleSheet.create({
     marginTop: SCREEN_HEIGHT * 0.044,
   },
   cancelText: {
-    fontSize: CANCEL_FONT_SIZE
+    fontSize: CANCEL_FONT_SIZE,
   },
   imgStyle: { height: 10, width: 10, tintColor: palette.black },
   heroImageStyle: {

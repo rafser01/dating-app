@@ -7,11 +7,11 @@ import { IS_BIG_SCREEN, IS_IOS } from '../../../constants/breakpoint'
 export const MODAL_HEIGHT = SCREEN_HEIGHT * 0.6
 
 /* Font Size - iPhone 11
-* Title: 28
-* Description: 14
-* Cancel: 14
-*/
-const TITLE_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.848 : 1.110)
+ * Title: 28
+ * Description: 14
+ * Cancel: 14
+ */
+const TITLE_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.848 : 1.11)
 const DESC_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.555)
 const CANCEL_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.555)
 
@@ -63,16 +63,16 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 40,
   },
-  imgStyle: { 
-    height: 11, 
-    width: 11, 
-    tintColor: palette.black 
+  imgStyle: {
+    height: 11,
+    width: 11,
+    tintColor: palette.black,
   },
   heroImageStyle: {
-     height: 150, 
-     width: '90%', 
-     marginTop: IS_IOS ? 0 : 30 
-    },
+    height: 150,
+    width: '90%',
+    marginTop: IS_IOS ? 0 : 30,
+  },
   deletePauseHeroImage: {
     width: '80%',
     height: SCREEN_HEIGHT * 0.27,
@@ -99,13 +99,13 @@ export const styles = StyleSheet.create({
     marginTop: 20,
   },
   cancelStyle: {
-    fontSize: CANCEL_FONT_SIZE
+    fontSize: CANCEL_FONT_SIZE,
   },
-  blurEffect: { 
-    position: 'absolute', 
-    top: 0, 
-    right: 0, 
-    bottom: 0, 
-    left: 0 
+  blurEffect: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
   },
 })
