@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     marginLeft: 5,
   },
   descStyle: {
-    fontFamily: typography.poppins,
+    fontFamily: typography['poppins-medium'],
     fontSize: DESC_FONT_SIZE,
     width: '80%',
     color: palette.error,

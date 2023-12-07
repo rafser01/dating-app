@@ -9,7 +9,7 @@ import { SCREEN_WIDTH } from '../../../constants'
  * font size - iphone 11
  * title: 15
  */
-const FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.59
+const FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.575
 
 type props = {
   title: string
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     fontFamily: typography.poppins,
     fontSize: FONT_SIZE,
     width: '80%',
-    color: palette.grey4,
+    color: palette.grey8,
   },
   textStyle: {
     fontFamily: typography.poppins,
