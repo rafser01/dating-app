@@ -24,6 +24,9 @@ import TutorialModal from '../../components/TutorialModal'
 import { useMutation } from 'react-query'
 import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
 import { updateUserProfile } from '../../fetchers/users'
+import MatchesEmptyImgSrc from '../../assets/icons/Matches_empty.png'
+import { Box } from '../../components/Box'
+import { palette } from '../../theme'
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const { conversations, isConversationsLoading, loading } = useSelector(
@@ -71,18 +74,18 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   }
   if ((isConversationsLoading || loading) && !conversations?.data?.length)
     return <MessageListShimmer />
-
+// console.log(conversations?.data, "=-=-= conversation =-=-=")
   return (
     <>
-      <MatchesContainer>
+      <Box style={styles.matchesContainer}>
         {!conversations || conversations?.data?.length == 0 ? (
-          <MatchesEmptyContainer style={styles.emptyContainer}>
+          <Box style={styles.emptyContainer}>
             <EmptySection
               loading={isConversationsLoading || loading}
               message={translate('matches.youAreNewHere')}
               Image={
                 <Image
-                  source={require('../../assets/icons/Matches_empty.png')}
+                  source={MatchesEmptyImgSrc}
                   style={{
                     width: SCREEN_WIDTH * 0.6,
                     height: SCREEN_HEIGHT * 0.3,
@@ -91,11 +94,11 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
               }
               description={translate('matches.emptyMatchesDescription')}
             />
-          </MatchesEmptyContainer>
+          </Box>
         ) : (
           <ChatList authUser={user} onChatPress={handleChatPress} />
         )}
-      </MatchesContainer>
+      </Box>
       <TutorialModal
         tutorial={translate('matches.whenTwoPeopleAreConnected')}
         islikedPage={false}
@@ -113,5 +116,12 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
 
 export default MatchesScreen
 const styles = StyleSheet.create({
-  emptyContainer: { alignSelf: 'center', marginTop: SCREEN_HEIGHT * 0.11 },
+  emptyContainer: { 
+    alignSelf: 'center', 
+    marginTop: SCREEN_HEIGHT * 0.11 
+  },
+  matchesContainer: {
+    flex: 1,
+    backgroundColor: palette.background
+  }
 })

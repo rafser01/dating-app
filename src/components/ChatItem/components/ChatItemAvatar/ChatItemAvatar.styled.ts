@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native'
 import { palette } from '../../../../theme'
 
-export const CHAT_AVATAR_WIDTH = 60
+export const CHAT_AVATAR_WIDTH = 65
 const EMPTY_CHAT_AVATAR_WIDTH = CHAT_AVATAR_WIDTH + 4
 
 export const styles = StyleSheet.create({
