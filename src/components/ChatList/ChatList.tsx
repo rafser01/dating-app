@@ -89,11 +89,12 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
       },
     ],
   }))
+  const numberOfYourTernMessages = yourTernMessages?.length || 0
   const yourTernFlatListStyle = useAnimatedStyle(() => ({
     height: interpolate(
       isExpandingYourTern.value,
       [0, 1],
-      [0, yourTernMessages?.length * CHAT_ITEM_HEIGHT || 0]
+      [0, numberOfYourTernMessages * CHAT_ITEM_HEIGHT || 0]
     ),
   }))
   const isExpandingTheirTern = useSharedValue(1)
@@ -110,11 +111,12 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
       },
     ],
   }))
+  const numberOfTheirTernMessages = theirTernMessages?.length || 0
   const theirTernFlatListStyle = useAnimatedStyle(() => ({
     height: interpolate(
       isExpandingTheirTern.value,
       [0, 1],
-      [0, theirTernMessages?.length * CHAT_ITEM_HEIGHT || 0]
+      [0, numberOfTheirTernMessages * CHAT_ITEM_HEIGHT || 0]
     ),
   }))
 
