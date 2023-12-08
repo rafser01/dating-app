@@ -12,13 +12,15 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
+import { IS_BIG_SCREEN, IS_IOS } from '../../../constants/breakpoint'
+import ToggleSwitch from 'toggle-switch-react-native'
 
 /*
  * font size - iphone 11
  * title: 14 || desc: 13
  */
-const TITLE_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.55
-const DESC_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 0.51
+const TITLE_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.45 : 0.55)
+const DESC_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.42 : 0.51)
 
 type type = 'email' | 'notification'
 type props = {
@@ -70,29 +72,45 @@ const AllNotificationEmail: React.FC<props> = ({
   return (
     <Box style={styles.container}>
       <Box style={styles.titleWithSwitchContainer}>
-        <Box flexDirection="row">
+        <Box flexDirection="row" alignItems="center">
           <RestyleText style={styles.textStyle}>{title}</RestyleText>
 
           <Animated.View style={alertIconStyle}>
             <Image style={styles.imgStyle} source={DangerImgSrc} />
           </Animated.View>
         </Box>
-
-        <Switch
-          thumbColor={palette.white}
-          trackColor={{
-            true: palette.primary,
-            false: palette.grey6,
-          }}
-          onValueChange={async (value: boolean) => {
-            /* ***TODO:Implement mutate functionality*** */
-            // await mutateUpdateUserProfile({
-            //   push_enabled_new_messages: value,
-            // })
-            onChange(value, type)
-          }}
-          value={isEnabled}
-        />
+        {IS_IOS ? (
+          <Switch
+            thumbColor={palette.white}
+            trackColor={{
+              true: palette.primary,
+              false: palette.grey6,
+            }}
+            onValueChange={async (value: boolean) => {
+              /* ***TODO:Implement mutate functionality*** */
+              // await mutateUpdateUserProfile({
+              //   push_enabled_new_messages: value,
+              // })
+              onChange(value, type)
+            }}
+            value={isEnabled}
+          />
+        ) : (
+          <ToggleSwitch
+            trackOffStyle={styles.trackOffStyle}
+            trackOnStyle={styles.trackOnStyle}
+            thumbOffStyle={styles.thumbOffStyle}
+            thumbOnStyle={styles.thumbOnStyle}
+            animationSpeed={400}
+            isOn={isEnabled}
+            onColor={palette.primary}
+            offColor={palette.grey10}
+            size="large"
+            onToggle={() => {
+              onChange(!isEnabled, type)
+            }}
+          />
+        )}
       </Box>
 
       <Animated.View style={alertMessageStyle}>
@@ -119,9 +137,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   imgStyle: {
-    height: 18,
-    width: 18,
+    height: IS_IOS ? 18 : 22,
+    width: IS_IOS ? 18 : 22,
     marginLeft: 5,
+    alignSelf: 'center',
   },
   descStyle: {
     fontFamily: typography['poppins-medium'],
@@ -133,4 +152,9 @@ const styles = StyleSheet.create({
     fontFamily: typography['poppins-medium'],
     fontSize: TITLE_FONT_SIZE,
   },
+  // =-=-= Toggler style for looklike iOS =-=-=
+  trackOffStyle: { height: 41, borderRadius: 45 },
+  trackOnStyle: { height: 41, borderRadius: 42 },
+  thumbOffStyle: { height: 35, width: 35, borderRadius: 35 },
+  thumbOnStyle: { height: 35, width: 35, borderRadius: 35, left: -3 },
 })

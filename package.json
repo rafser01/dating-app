@@ -171,6 +171,7 @@
     "postinstall-postinstall": "^2.1.0",
     "prettier": "^2.5.1",
     "react-native-svg-transformer": "^1.0.0",
+    "toggle-switch-react-native": "^3.3.0",
     "typescript": "~4.3.5"
   },
   "private": true,

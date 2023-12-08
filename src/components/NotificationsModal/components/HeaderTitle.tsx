@@ -5,6 +5,12 @@ import { RestyleText } from '../../ReStyleText'
 import { palette, typography } from '../../../theme'
 import { SCREEN_WIDTH } from '../../../constants'
 import { translate } from '../../../i18n'
+import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
+/* Font size - iPhone15
+ * btn: 15 | title: 18
+ */
+const BTN_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.455 : 0.568)
+const TITLE_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.55 : 0.685)
 
 const HeaderTitle: React.FC<{ title: string; onCloseModal: () => void }> = ({
   title,
@@ -42,11 +48,11 @@ const styles = StyleSheet.create({
   touchBtnStyle: {
     fontFamily: typography['poppins-semibold'],
     color: palette.primary,
-    font: 15,
+    font: BTN_FONT_SIZE,
   },
   centerTextStyle: {
     fontFamily: typography['poppins-semibold'],
     color: palette.black,
-    fontSize: 18,
+    fontSize: TITLE_FONT_SIZE,
   },
 })
