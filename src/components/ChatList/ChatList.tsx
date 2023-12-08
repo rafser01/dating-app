@@ -84,7 +84,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
         rotate: `${interpolate(
           isExpandingYourTern.value,
           [0, 1],
-          [-90, 90]
+          [90, -90]
         )}deg`,
       },
     ],
@@ -105,7 +105,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
         rotate: `${interpolate(
           isExpandingTheirTern.value,
           [0, 1],
-          [-90, 90]
+          [90, -90]
         )}deg`,
       },
     ],

@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     borderRadius: 20,
     position: 'absolute',
-    right: 5,
+    right: 10,
     top: 0,
   },
   startChatFont: {
