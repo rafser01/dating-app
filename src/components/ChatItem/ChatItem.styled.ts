@@ -1,7 +1,7 @@
 import styled from 'styled-components/native'
 import { TouchableOpacity, View } from 'react-native'
 import Text from '../Text'
-import { SCREEN_WIDTH } from '../../constants/layout'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { scale } from '../../utils/media'
 
 export const ChatItemContainer = styled(TouchableOpacity)`
@@ -31,3 +31,4 @@ export const ChatItemMessage = styled(Text)<{ read: boolean }>`
 export const ChatName = styled(Text)`
   font-size: ${scale(20)}px;
 `
+export const CHAT_ITEM_HEIGHT = SCREEN_HEIGHT * 0.108
