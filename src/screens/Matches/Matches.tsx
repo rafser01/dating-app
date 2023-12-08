@@ -7,7 +7,6 @@ import { MessageListShimmer } from '../../components/MessageList/Shimmer'
 import EmptySection from '../../components/EmptySection'
 
 import { MatchesProps } from './Matches.props'
-import { MatchesContainer, MatchesEmptyContainer } from './Matches.styled'
 import { TConversation } from '../../fetchers/conversations.types'
 
 import { AppDispatch, RootState } from '../../store'
@@ -74,7 +73,7 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   }
   if ((isConversationsLoading || loading) && !conversations?.data?.length)
     return <MessageListShimmer />
-// console.log(conversations?.data, "=-=-= conversation =-=-=")
+
   return (
     <>
       <Box style={styles.matchesContainer}>
@@ -116,12 +115,12 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
 
 export default MatchesScreen
 const styles = StyleSheet.create({
-  emptyContainer: { 
-    alignSelf: 'center', 
-    marginTop: SCREEN_HEIGHT * 0.11 
+  emptyContainer: {
+    alignSelf: 'center',
+    marginTop: SCREEN_HEIGHT * 0.11,
   },
   matchesContainer: {
     flex: 1,
-    backgroundColor: palette.background
-  }
+    backgroundColor: palette.background,
+  },
 })

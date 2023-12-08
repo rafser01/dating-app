@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet } from 'react-native'
 
 import {
+  CHAT_ITEM_HEIGHT,
   ChatItemContainer,
-  ChatItemTextContainer,
 } from '../ChatItem/ChatItem.styled'
 import Divider from '../Divider'
 import { useSendbirdContext } from '../../contexts/senbird'
@@ -14,6 +14,8 @@ import { RootState } from '../../store'
 import { RestyleText } from '../ReStyleText'
 import { palette, typography } from '../../theme'
 import { Box } from '../Box'
+import Animated from 'react-native-reanimated'
+import { translate } from '../../i18n'
 
 const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
   // console.log(conversation.members, "=-=- conversation =-=-")
@@ -25,7 +27,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
     (member) => member?.user_id !== authUser.id
   )
   const isDeleted = !otherUser
-  const nickName = currentConversation?.members
+  // const nickName = currentConversation?.members
   useEffect(() => {
     if (user) {
       setUser(user)
@@ -33,7 +35,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
   }, [user?.id])
 
   return (
-    <View>
+    <Animated.View style={{ height: CHAT_ITEM_HEIGHT }}>
       {!isDeleted && (
         <>
           <ChatItemContainer onPress={onSelected}>
@@ -43,7 +45,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
                 conversationMember={otherUser}
               />
             )}
-            <ChatItemTextContainer>
+            <Box style={styles.content}>
               <RestyleText
                 fontFamily={
                   currentConversation?.unread_message_count === 0
@@ -57,8 +59,8 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
                 <RestyleText
                   color={
                     currentConversation?.unread_message_count === 0
-                      ? 'paragraph'
-                      : 'font'
+                      ? 'grey8'
+                      : 'black'
                   }
                   fontFamily={
                     currentConversation?.unread_message_count === 0
@@ -67,22 +69,26 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
                   }
                   numberOfLines={1}
                   style={styles.lastMsgStyle}>
-                  {lastMessage?.message}
+                  {lastMessage?.message?.includes('start the chat')
+                    ? `Start the chat with ${
+                        lastMessage?.message.split('invited')[0]
+                      }`
+                    : lastMessage?.message}
                 </RestyleText>
               )}
-            </ChatItemTextContainer>
-            {true && (
+            </Box>
+            {lastMessage?.message?.includes('start the chat') && (
               <Box style={styles.startChatStyle}>
                 <RestyleText style={styles.startChatFont}>
-                  Start Chat
+                  {translate('matches.startChat')}
                 </RestyleText>
               </Box>
             )}
           </ChatItemContainer>
-          <Divider mt={7.5} ml={12} mr={11} />
+          <Divider size={0.5} mt={7.5} ml={12} mr={11} />
         </>
       )}
-    </View>
+    </Animated.View>
   )
 }
 
@@ -90,11 +96,12 @@ export default ChatItem
 
 const styles = StyleSheet.create({
   nickNameStyle: {
-    fontSize: 20,
-    // fontFamily: typography['poppins-medium']
+    fontSize: 18,
+    fontFamily: typography['poppins-medium'],
   },
   lastMsgStyle: {
-    fontSize: 16,
+    fontSize: 14,
+    marginTop: 3,
   },
   startChatStyle: {
     backgroundColor: palette.green1,
@@ -106,8 +113,9 @@ const styles = StyleSheet.create({
     top: 0,
   },
   startChatFont: {
-    fontFamily: typography['poppins-medium'],
+    fontFamily: typography['poppins-semibold'],
     fontSize: 10,
     color: palette.white,
   },
+  content: { width: '55%', marginLeft: 15, justifyContent: 'center' },
 })

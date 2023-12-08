@@ -154,7 +154,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   buttonText: {
-    fontSize: SCREEN_WIDTH * 0.0675 * .635,
+    fontSize: SCREEN_WIDTH * 0.0675 * 0.635,
     color: palette.white,
   },
   buttonContainer: {

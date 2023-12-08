@@ -1,79 +1,207 @@
-import React, { useState } from 'react'
-import { ActivityIndicator, FlatList, Image, StyleSheet, TouchableOpacity } from 'react-native'
+import React, { useMemo, useState } from 'react'
+import {
+  FlatList,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+} from 'react-native'
 
 import ChatItem from '../ChatItem'
 import { ChatListProps } from './ChatList.props'
-import { useDispatch, useSelector } from 'react-redux'
-import {
-  getConversationsThunk,
-  setConversations,
-} from '../../store/matches/Match.slice'
-import { AppDispatch, RootState } from '../../store'
-import { getConversations } from '../../fetchers/conversations'
+import { useSelector } from 'react-redux'
+
+import { RootState } from '../../store'
+
 import { RestyleText } from '../ReStyleText'
 import { Box } from '../Box'
 import { typography } from '../../theme'
-import { ScrollView } from 'react-native-gesture-handler'
-import { SCREEN_WIDTH } from '../../constants'
 
+import { SCREEN_HEIGHT } from '../../constants'
+import Animated, {
+  interpolate,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated'
+import { CHAT_ITEM_HEIGHT } from '../ChatItem/ChatItem.styled'
+import RightArrowIconSource from '../../assets/icons/arrow-right.png'
+import { TConversation } from '../../fetchers/conversations.types'
+import { FullScreenLoader } from '../Loader/FullScreenLoader'
 const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
-  const dispatch = useDispatch<AppDispatch>()
+  // const dispatch = useDispatch<AppDispatch>()
   const { isConversationsLoading, conversations } = useSelector(
     (state: RootState) => state.matches
   )
-  const [loading, setloading] = useState(false)
-  const onRefresh = () => {
-    dispatch(getConversationsThunk())
-  }
+  // const [loading, setloading] = useState(false)
 
-  const handleLoadMore = async () => {
-    // If total_count > conversation.length then call the api again and
-    // Update the offset with conversation.length
-    // Get The response and put the data into setConversations.
-    if (!(conversations?.total_count && conversations?.data)) return
+  // const onRefresh = () => {
+  //   dispatch(getConversationsThunk())
+  // }
 
-    if (conversations?.total_count > conversations?.data?.length) {
-      setloading(true)
-      const conv = await getConversations(conversations?.data?.length)
-      conv.data = [...(conversations?.data || []), ...conv.data]
-      dispatch(setConversations(conv))
-      setloading(false)
-    }
-  }
+  // const handleLoadMore = async () => {
+
+  //   if (!(conversations?.total_count && conversations?.data)) return
+
+  //   if (conversations?.total_count > conversations?.data?.length) {
+  //     setloading(true)
+  //     const conv = await getConversations(conversations?.data?.length)
+  //     conv.data = [...(conversations?.data || []), ...conv.data]
+  //     dispatch(setConversations(conv))
+  //     setloading(false)
+  //   }
+  // }
+  const AnimatedScrollView = Animated.createAnimatedComponent(ScrollView)
+  const AnimatedImage = Animated.createAnimatedComponent(Image)
+  const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
+
+  const [theirTernMessages, setTheirTernMessages] = useState<TConversation[]>(
+    []
+  )
+  const [yourTernMessages, setYourTernMessages] = useState<TConversation[]>([])
+  useMemo(() => {
+    if (!conversations?.data) return
+    const data = conversations?.data?.filter((item) => item.members?.length > 1)
+    const theirTernMessages = data?.filter(
+      (item) =>
+        item.last_message?.user?.user_id == authUser?.id &&
+        !item?.last_message?.message.includes('start the chat')
+    )
+    const yourTernMessages = data?.filter(
+      (item) =>
+        item.last_message?.user?.user_id != authUser?.id ||
+        item?.last_message?.message.includes('start the chat')
+    )
+    setTheirTernMessages(theirTernMessages)
+    setYourTernMessages(yourTernMessages)
+  }, [conversations?.data])
+  const isExpandingYourTern = useSharedValue(1)
+  const yourTernArrowStyle = useAnimatedStyle(() => ({
+    height: 13,
+    width: 13,
+    transform: [
+      {
+        rotate: `${interpolate(
+          isExpandingYourTern.value,
+          [0, 1],
+          [-90, 90]
+        )}deg`,
+      },
+    ],
+  }))
+  const yourTernFlatListStyle = useAnimatedStyle(() => ({
+    height: interpolate(
+      isExpandingYourTern.value,
+      [0, 1],
+      [0, yourTernMessages?.length * CHAT_ITEM_HEIGHT || 0]
+    ),
+  }))
+  const isExpandingTheirTern = useSharedValue(1)
+  const theirTernArrowStyle = useAnimatedStyle(() => ({
+    height: 13,
+    width: 13,
+    transform: [
+      {
+        rotate: `${interpolate(
+          isExpandingTheirTern.value,
+          [0, 1],
+          [-90, 90]
+        )}deg`,
+      },
+    ],
+  }))
+  const theirTernFlatListStyle = useAnimatedStyle(() => ({
+    height: interpolate(
+      isExpandingTheirTern.value,
+      [0, 1],
+      [0, theirTernMessages?.length * CHAT_ITEM_HEIGHT || 0]
+    ),
+  }))
 
   return (
     <>
-      <TouchableOpacity
-        onPress={()=>alert('hello')}
-        style={styles.sactionHeaderContainer}>
-        <RestyleText
-          style={styles.headerTextStyle}>
-          Your turn (2)
-        </RestyleText>
-        <Image
-          source={require('../../assets/icons/arrow-right.png')}
-          style={styles.arrowBtnStyle}
-        />
-      </TouchableOpacity>
-      <Box height={1} width={SCREEN_WIDTH} marginLeft={'large'} backgroundColor='grey6' marginTop={'medium'}/>
-
-      <ScrollView
-        removeClippedSubviews={false}
-        onRefresh={onRefresh}
-        refreshing={isConversationsLoading}
-        onEndReached={handleLoadMore}
-        onEndReachedThreshold={0}
-        showsVerticalScrollIndicator={false}>
-        {conversations?.data.map((item) => (
-          <ChatItem
-            key={`${item?.last_message?.message_id}`}
-            authUser={authUser}
-            conversation={item}
-            onSelected={() => onChatPress(item)}
+      {isConversationsLoading && <FullScreenLoader />}
+      <AnimatedScrollView
+        showsVerticalScrollIndicator={false}
+        style={{ marginBottom: SCREEN_HEIGHT * 0.1 }}>
+        <>
+          {/** Your Tern */}
+          <TouchableOpacity
+            onPress={() => {
+              isExpandingYourTern.value = withTiming(
+                isExpandingYourTern.value == 1 ? 0 : 1,
+                { duration: 300 }
+              )
+            }}
+            style={styles.sactionHeaderContainer}>
+            <RestyleText style={styles.headerTextStyle}>
+              {`Your turn (${yourTernMessages?.length})`}
+            </RestyleText>
+            <AnimatedImage
+              source={RightArrowIconSource}
+              style={yourTernArrowStyle}
+            />
+          </TouchableOpacity>
+          <Box
+            marginHorizontal={'large'}
+            height={1}
+            marginLeft={'large'}
+            backgroundColor="grey6"
+            marginTop={'medium'}
           />
-        ))}
-        {loading && <ActivityIndicator animating={loading} />}
-      </ScrollView>
+          <AnimatedFlatList
+            style={yourTernFlatListStyle}
+            data={yourTernMessages}
+            renderItem={({ item }) => (
+              <ChatItem
+                authUser={authUser}
+                conversation={item}
+                onSelected={() => onChatPress(item)}
+              />
+            )}
+            keyExtractor={({ item }) => item?.last_message?.message_id}
+          />
+        </>
+
+        <>
+          {/** Their Tern */}
+          <TouchableOpacity
+            onPress={() => {
+              isExpandingTheirTern.value = withTiming(
+                isExpandingTheirTern.value == 1 ? 0 : 1,
+                { duration: 300 }
+              )
+            }}
+            style={styles.sactionHeaderContainer}>
+            <RestyleText style={styles.headerTextStyle}>
+              {`Their turn (${theirTernMessages?.length})`}
+            </RestyleText>
+            <AnimatedImage
+              source={RightArrowIconSource}
+              style={theirTernArrowStyle}
+            />
+          </TouchableOpacity>
+          <Box
+            marginHorizontal={'large'}
+            height={1}
+            marginLeft={'large'}
+            backgroundColor="grey6"
+            marginTop={'medium'}
+          />
+          <AnimatedFlatList
+            style={theirTernFlatListStyle}
+            data={theirTernMessages}
+            renderItem={({ item }) => (
+              <ChatItem
+                authUser={authUser}
+                conversation={item}
+                onSelected={() => onChatPress(item)}
+              />
+            )}
+            keyExtractor={({ item }) => item?.last_message?.message_id}
+          />
+        </>
+      </AnimatedScrollView>
     </>
   )
 }
@@ -86,10 +214,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 20,
     marginTop: 15,
+    marginVertical: 10,
   },
-  headerTextStyle: { fontFamily: typography['poppins-semibold'], fontSize: 16 },
-  arrowBtnStyle: { 
-    height: 16,
-    width: 16, 
-    transform: [{rotate: '-90deg'}]}
+  headerTextStyle: { fontFamily: typography['poppins-medium'], fontSize: 14 },
 })

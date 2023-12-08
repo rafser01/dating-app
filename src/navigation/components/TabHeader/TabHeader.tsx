@@ -9,8 +9,8 @@ import { palette, typography } from '../../../theme'
 import { RestyleText } from '../../../components/ReStyleText'
 
 /* Font Size - iPhone 15
-* title: 29
-*/
+ * title: 29
+ */
 const FONT_SIZE = SCREEN_WIDTH * 0.0675 * 1.095
 
 const TabHeader = ({ title, iconProps, renderIcon }: TabHeaderProps) => {
