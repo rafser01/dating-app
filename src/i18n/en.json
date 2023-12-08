@@ -36,7 +36,8 @@
     "alwaysVisibleOnProfile": "Always visible on profile",
     "exclamatory_sign": "!",
     "viewAll": "View all",
-    "gatherMember": "Gather member"
+    "gatherMember": "Gather member",
+    "enable": "Enable"
   },
   "landing": {
     "signupAgree": "By tapping ‘Sign in’ / Create account’, you agree to our ",
@@ -406,7 +407,8 @@
   "notificationAlert": {
     "seeWhenReplies": "See when %{firstName} replies",
     "turnOnNotifications": "Turn on notifications so you know right away when %{gender} messages you",
-    "enable": "ENABLE PUSH NOTIFICATIONS"
+    "enable": "ENABLE PUSH NOTIFICATIONS",
+    "promptMessage": "Turn on push notifications for new matches and messages"
   },
   "preferenceModal": {
     "confirmation": "Confirmation",

@@ -59,6 +59,8 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
     []
   )
   const [yourTernMessages, setYourTernMessages] = useState<TConversation[]>([])
+  const numberOfYourTernMessages = useSharedValue(0)
+  const numberOfTheirTernMessages = useSharedValue(0)
   useMemo(() => {
     if (!conversations?.data) return
     const data = conversations?.data?.filter((item) => item.members?.length > 1)
@@ -72,6 +74,12 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
         item.last_message?.user?.user_id != authUser?.id ||
         item?.last_message?.message.includes('start the chat')
     )
+    numberOfYourTernMessages.value = withTiming(yourTernMessages?.length, {
+      duration: 100,
+    })
+    numberOfTheirTernMessages.value = withTiming(theirTernMessages?.length, {
+      duration: 100,
+    })
     setTheirTernMessages(theirTernMessages)
     setYourTernMessages(yourTernMessages)
   }, [conversations?.data])
@@ -89,12 +97,12 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
       },
     ],
   }))
-  const numberOfYourTernMessages = yourTernMessages?.length || 0
+
   const yourTernFlatListStyle = useAnimatedStyle(() => ({
     height: interpolate(
       isExpandingYourTern.value,
       [0, 1],
-      [0, numberOfYourTernMessages * CHAT_ITEM_HEIGHT || 0]
+      [0, numberOfYourTernMessages.value * CHAT_ITEM_HEIGHT || 0]
     ),
   }))
   const isExpandingTheirTern = useSharedValue(1)
@@ -111,12 +119,12 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
       },
     ],
   }))
-  const numberOfTheirTernMessages = theirTernMessages?.length || 0
+
   const theirTernFlatListStyle = useAnimatedStyle(() => ({
     height: interpolate(
       isExpandingTheirTern.value,
       [0, 1],
-      [0, numberOfTheirTernMessages * CHAT_ITEM_HEIGHT || 0]
+      [0, numberOfTheirTernMessages.value * CHAT_ITEM_HEIGHT || 0]
     ),
   }))
 

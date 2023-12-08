@@ -26,16 +26,20 @@ import { updateUserProfile } from '../../fetchers/users'
 import MatchesEmptyImgSrc from '../../assets/icons/Matches_empty.png'
 import { Box } from '../../components/Box'
 import { palette } from '../../theme'
+import { PushNotificationPreferencePrompt } from '../../components/Prompts/PushNotificationPreference'
+
+const REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT = 72 * 60 * 60 * 1000 // 3 days to MS
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
+  const [isVisibleNotificationEnablePrompt, setVisibleOfNotificationPrompt] =
+    useState<boolean>(false)
   const { conversations, isConversationsLoading, loading } = useSelector(
     (state: RootState) => state.matches
   )
   const [isMatchesTutorialOpen, setMatchesTutorialOpen] =
     useState<boolean>(false)
-  const { user, isUserFetchLoading } = useSelector(
-    (state: RootState) => state.auth
-  )
+  const { user, isUserFetchLoading, seenEnablePushNotificationPreferences } =
+    useSelector((state: RootState) => state.auth)
   const dispatch = useDispatch<AppDispatch>()
 
   const theme = useTheme()
@@ -57,6 +61,52 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
       }, 1500)
     }
   }, [user])
+
+  useEffect(() => {
+    setTimeout(() => {
+      if (!user?.push_enabled_new_matches || !user?.push_enabled_new_messages) {
+        if (seenEnablePushNotificationPreferences?.length) {
+          const recentSeenTime =
+            seenEnablePushNotificationPreferences[
+              seenEnablePushNotificationPreferences.length - 1
+            ].time
+          const difference = new Date().getTime() - recentSeenTime
+
+          if (difference > REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT) {
+            // 10 days to MS
+            processVisibilityOfEnablePreferencePrompt()
+          }
+        } else {
+          processVisibilityOfEnablePreferencePrompt()
+        }
+      }
+    }, 1000)
+  }, [])
+
+  useEffect(() => {
+    setTimeout(() => {
+      if (!user?.push_enabled_new_matches || !user?.push_enabled_new_messages) {
+        if (seenEnablePushNotificationPreferences?.length) {
+          const recentSeenTime =
+            seenEnablePushNotificationPreferences[
+              seenEnablePushNotificationPreferences.length - 1
+            ].time
+          const difference = new Date().getTime() - recentSeenTime
+
+          if (difference > REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT) {
+            // 10 days to MS
+            processVisibilityOfEnablePreferencePrompt()
+          }
+        } else {
+          processVisibilityOfEnablePreferencePrompt()
+        }
+      }
+    }, 1000)
+  }, [])
+
+  const processVisibilityOfEnablePreferencePrompt = () => {
+    setVisibleOfNotificationPrompt(true)
+  }
 
   const handleChatPress = (conversation: TConversation) => {
     dispatch(setConversation(conversation))
@@ -98,6 +148,19 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
           <ChatList authUser={user} onChatPress={handleChatPress} />
         )}
       </Box>
+      <PushNotificationPreferencePrompt
+        enableAction={() => {
+          mutateUpdateUserProfile({
+            push_enabled_new_matches: true,
+            push_enabled_new_messages: true,
+          })
+          setVisibleOfNotificationPrompt(false)
+        }}
+        isVisible={isVisibleNotificationEnablePrompt}
+        close={() => {
+          setVisibleOfNotificationPrompt(false)
+        }}
+      />
       <TutorialModal
         tutorial={translate('matches.whenTwoPeopleAreConnected')}
         islikedPage={false}
