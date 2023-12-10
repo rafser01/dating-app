@@ -147,7 +147,6 @@ const PushNotificationsModal: React.FC<PushNotificationsProps> = ({
     </Modal>
   )
 }
-
 export default PushNotificationsModal
 
 const styles = StyleSheet.create({
