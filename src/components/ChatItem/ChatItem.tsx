@@ -100,6 +100,7 @@ const styles = StyleSheet.create({
   lastMsgStyle: {
     fontSize: 14,
     marginTop: 3,
+    fontFamily: typography['poppins'],
   },
   startChatStyle: {
     backgroundColor: palette.green1,

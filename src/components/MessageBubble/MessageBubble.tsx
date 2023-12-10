@@ -16,14 +16,16 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
         {...props}
         textStyle={{
           left: {
-            fontFamily: typography.alata,
+            fontFamily: typography['poppins-medium'],
             color: 'black',
             paddingVertical: 4,
+            fontSize: 16,
           },
           right: {
-            fontFamily: typography.alata,
+            fontFamily: typography['poppins-medium'],
             color: 'white',
             paddingVertical: 4,
+            fontSize: 16,
           },
         }}
         wrapperStyle={{

@@ -8,6 +8,7 @@ import Animated, {
 } from 'react-native-reanimated'
 import { palette } from '../../../theme'
 import { SCREEN_WIDTH } from '../../../constants'
+import { dynamicCSS } from '../../../utils/styleUtils'
 
 type Props = {
   composerInputRef: MutableRefObject<TextInput>
@@ -34,7 +35,7 @@ export const InputComposer: React.FC<Props> = ({
     flex: 1,
     height: composerMinHeight.value,
     justifyContent: 'center',
-    paddingHorizontal: 16,
+    paddingHorizontal: 20,
     maxHeight:
       default_height + perLineHeight.current * 4 <= 50
         ? 50
@@ -52,7 +53,7 @@ export const InputComposer: React.FC<Props> = ({
             default_height + event.nativeEvent.contentSize.height,
             { duration: 500 }
           )
-          if (default_height + event.nativeEvent.contentSize.height > 50) {
+          if (default_height + event.nativeEvent.contentSize.height > 55) {
             borderRadius.value = withTiming(15, { duration: 500 })
           } else {
             borderRadius.value = withTiming(30, { duration: 1000 })
@@ -62,6 +63,7 @@ export const InputComposer: React.FC<Props> = ({
             perLineHeight.current = event.nativeEvent.contentSize.height
           }
         }}
+        style={dynamicCSS('fontSize', 17)}
         onChangeText={(text) => {
           onTextChanged && onTextChanged(text)
         }}
