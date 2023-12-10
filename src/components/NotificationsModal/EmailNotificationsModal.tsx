@@ -95,7 +95,19 @@ const EmailNotificationsModal: React.FC<EmailNotificationsProps> = ({
   }
 
   return (
-    <Modal isVisible={visible} style={styles.modalStyle}>
+    <Modal
+      isVisible={visible}
+      style={styles.modalStyle}
+      animationType="slide"
+      backdropOpacity={0}
+      showContent={false}
+      animationInTiming={450}
+      animationOutTiming={500}
+      useNativeDriver={true}
+      coverScreen={true}
+      hideModalContentWhileAnimating={true}
+      animationIn={'slideInUp'}
+      animationOut={'slideOutDown'}>
       <HeaderTitle title="Email" onCloseModal={onCloseModal} />
       <AllNotificationEmail
         title={translate('accountModal.allEmails')}

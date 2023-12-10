@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import {
   FlatList,
-  Image,
   StyleSheet,
   TouchableOpacity,
   ScrollView,
@@ -28,6 +27,7 @@ import { CHAT_ITEM_HEIGHT } from '../ChatItem/ChatItem.styled'
 import RightArrowIconSource from '../../assets/icons/arrow-right.png'
 import { TConversation } from '../../fetchers/conversations.types'
 import { FullScreenLoader } from '../Loader/FullScreenLoader'
+import FastImage from 'react-native-fast-image'
 const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
   // const dispatch = useDispatch<AppDispatch>()
   const { isConversationsLoading, conversations } = useSelector(
@@ -52,7 +52,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
   //   }
   // }
   const AnimatedScrollView = Animated.createAnimatedComponent(ScrollView)
-  const AnimatedImage = Animated.createAnimatedComponent(Image)
+  const AnimatedImage = Animated.createAnimatedComponent(FastImage)
   const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
   const [theirTernMessages, setTheirTernMessages] = useState<TConversation[]>(

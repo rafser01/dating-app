@@ -70,9 +70,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
                   numberOfLines={1}
                   style={styles.lastMsgStyle}>
                   {lastMessage?.message?.includes('start the chat')
-                    ? `Start the chat with ${
-                        lastMessage?.message.split('invited')[0]
-                      }`
+                    ? `Start the chat with ${otherUser?.nickname}`
                     : lastMessage?.message}
                 </RestyleText>
               )}

@@ -73,7 +73,19 @@ const PushNotificationsModal: React.FC<PushNotificationsProps> = ({
     })
   }, [isEnableALikes, isEnableAMessages, isEnableMatches])
   return (
-    <Modal isVisible={visible} style={styles.modalStyle}>
+    <Modal
+      isVisible={visible}
+      style={styles.modalStyle}
+      animationType="slide"
+      backdropOpacity={0}
+      showContent={false}
+      animationInTiming={450}
+      animationOutTiming={500}
+      useNativeDriver={true}
+      coverScreen={true}
+      hideModalContentWhileAnimating={true}
+      animationIn={'slideInUp'}
+      animationOut={'slideOutDown'}>
       <HeaderTitle onCloseModal={onCloseModal} title={'Push Notifications'} />
       <AllNotificationEmail
         isAlertMessageEnabled={
