@@ -23,10 +23,10 @@ import TutorialModal from '../../components/TutorialModal'
 import { useMutation } from 'react-query'
 import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
 import { updateUserProfile } from '../../fetchers/users'
-import MatchesEmptyImgSrc from '../../assets/icons/Matches_empty.png'
 import { Box } from '../../components/Box'
 import { palette } from '../../theme'
 import { PushNotificationPreferencePrompt } from '../../components/Prompts/PushNotificationPreference'
+import MatchesEmptyImageSource from '../../assets/images/DeleteSuccess.png'
 
 const REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT = 72 * 60 * 60 * 1000 // 3 days to MS
 
@@ -131,17 +131,17 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
           <Box style={styles.emptyContainer}>
             <EmptySection
               loading={isConversationsLoading || loading}
-              message={translate('matches.youAreNewHere')}
+              message={translate('matches.noMatchesRightNow')}
               Image={
                 <Image
-                  source={MatchesEmptyImgSrc}
+                  source={MatchesEmptyImageSource}
                   style={{
-                    width: SCREEN_WIDTH * 0.6,
-                    height: SCREEN_HEIGHT * 0.3,
+                    width: SCREEN_WIDTH * 0.65,
+                    height: SCREEN_HEIGHT * 0.325,
                   }}
                 />
               }
-              description={translate('matches.emptyMatchesDescription')}
+              description={translate('matches.matchesAreMoreIntentional')}
             />
           </Box>
         ) : (
@@ -180,7 +180,6 @@ export default MatchesScreen
 const styles = StyleSheet.create({
   emptyContainer: {
     alignSelf: 'center',
-    marginTop: SCREEN_HEIGHT * 0.11,
   },
   matchesContainer: {
     flex: 1,

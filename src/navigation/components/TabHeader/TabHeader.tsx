@@ -7,11 +7,12 @@ import { TabHeaderProps } from './TabHeader.props'
 import { Box } from '../../../components/Box'
 import { palette, typography } from '../../../theme'
 import { RestyleText } from '../../../components/ReStyleText'
+import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
 
 /* Font Size - iPhone 15
- * title: 29
+ * title: 27
  */
-const FONT_SIZE = SCREEN_WIDTH * 0.0675 * 1.095
+const FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.835 : 1.075)
 
 const TabHeader = ({ title, iconProps, renderIcon }: TabHeaderProps) => {
   const { top } = useSafeAreaInsets()

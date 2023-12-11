@@ -1,5 +1,5 @@
 import { Image as RNImage, ImageSourcePropType } from 'react-native'
-import React from 'react'
+import React, { useState } from 'react'
 import { ReStyleButtonContainer } from '../../../components/ButtonContainer/ButtonContainer'
 import { Box } from '../../../components/Box'
 import { SCREEN_HEIGHT } from '../../../constants'
@@ -7,6 +7,7 @@ import { RestyleText } from '../../../components/ReStyleText'
 import { dynamicCSS } from '../../../utils/styleUtils'
 import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
 import { styles } from '../Settings.styled'
+import { Subscription } from '../SubscriptionModal'
 
 type ButtonProps = {
   imgSrc: ImageSourcePropType
@@ -23,8 +24,10 @@ const FullWidthButton: React.FC<ButtonProps> = ({
   bg,
   counter,
 }: ButtonProps): JSX.Element => {
+  const [isSubscriptionVisible,setIsSubscriptionVisible] = useState(false)
   return (
-    <ReStyleButtonContainer>
+    <>
+    <ReStyleButtonContainer onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
       <Box
         p={'ten'}
         borderRadius={10}
@@ -89,6 +92,13 @@ const FullWidthButton: React.FC<ButtonProps> = ({
         </Box>
       </Box>
     </ReStyleButtonContainer>
+    {isSubscriptionVisible && (
+        <Subscription
+          close={() => setIsSubscriptionVisible(false)}
+          isSubscriptionVisible={isSubscriptionVisible}
+        />
+      )}
+  </>
   )
 }
 

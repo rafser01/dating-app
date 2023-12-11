@@ -89,16 +89,16 @@
   "likes": {
     "upNext": "Up Next",
     "premiumCanViewLikesAtOnce": "Premium members can view all their likes at once",
-    "youAreNewHereKeepLiking": "You're new here! No likes yet.",
     "youChooseWhetherToConnect": "You choose whether to connect with the people that like you",
     "seeAndMatchByUpgrading": "See and match with who likes you by upgrading to Premium",
-    "emptyLikesDescription": "Likes are more intentional on Gather so don’t worry, you’ll get some soon."
+    "noLikesYet": "No Likes yet—we're here to help",
+    "WeCanGetYou": "We can get you seen by more daters, sooner."
   },
   "matches": {
-    "youAreNewHere": "You’re new here! No messages yet.",
-    "emptyMatchesDescription": "When a Like turns into a connection you can chat here.",
     "whenTwoPeopleAreConnected": "When two people are connected, they can chat",
-    "startChat": "Start Chat"
+    "startChat": "Start Chat",
+    "noMatchesRightNow": "No matches right now",
+    "matchesAreMoreIntentional": "Matches are more intentional on Gather. We can \n help improve your chances."
   },
   "settings": {
     "upgradeToPremium": "Upgrade to premium",

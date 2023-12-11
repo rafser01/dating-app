@@ -35,7 +35,6 @@ import { translate } from '../../i18n'
 import { getAvatarImage, getAvatarUrl } from '../../utils/media'
 import { useDispatch } from 'react-redux'
 import { setOpenEmailSettings } from '../../store/navigation'
-import { EmptySectionContainer } from '../../components/EmptySection/EmptySection.styled'
 import { RestyleText } from '../../components/ReStyleText'
 import { Box } from '../../components/Box'
 import { dynamicCSS, dynamicSpace } from '../../utils/styleUtils'
@@ -179,7 +178,8 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             </RestyleText>
           </SubscribeContainer>
         ) : (
-          <EmptySectionContainer />
+          /* <EmptySectionContainer /> :: previous from styled component */
+          <Box justifyContent='center' alignItems='center' />
         )}
       </ImageBackground>
       {/* =-=-=-= Boost and Superlikes container =-=-=-=- */}
