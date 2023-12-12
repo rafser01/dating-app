@@ -179,7 +179,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           </SubscribeContainer>
         ) : (
           /* <EmptySectionContainer /> :: previous from styled component */
-          <Box justifyContent='center' alignItems='center' />
+          <Box justifyContent="center" alignItems="center" />
         )}
       </ImageBackground>
       {/* =-=-=-= Boost and Superlikes container =-=-=-=- */}
