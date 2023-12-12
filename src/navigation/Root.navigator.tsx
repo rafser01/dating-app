@@ -143,7 +143,11 @@ const RootStack = ({ isReady }: Props) => {
             component={DeleteAccountLandingScreen}
           />
           <Stack.Screen name="REFER" component={ReferNavigation} />
-          <Stack.Screen name="SUBSCRIPTION_SCREEN" component={SubscriptionScreen} options={{animation: 'slide_from_bottom'}}/>
+          <Stack.Screen
+            name="SUBSCRIPTION_SCREEN"
+            component={SubscriptionScreen}
+            options={{ animation: 'slide_from_bottom' }}
+          />
         </>
       }
     </Stack.Navigator>
@@ -227,7 +231,6 @@ export const RootNavigator = () => {
           isVisible={isForceUpdateVisible}
         />
       ) : null}
-
     </NavigationContainer>
   )
 }

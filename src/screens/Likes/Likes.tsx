@@ -136,7 +136,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           //   />
           // }
           //showsVerticalScrollIndicator={false}
-          >
+        >
           <EmptySection
             loading={isLoadingUserInterested}
             message={translate('likes.noLikesYet')}
@@ -220,9 +220,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
 export default withIAPContext(LikesScreen)
 
 const RNstyles = StyleSheet.create({
-  likesContainer:{
+  likesContainer: {
     flex: 1,
     paddingHorizontal: 20,
-    paddingVertical: 10
-  }
+    paddingVertical: 10,
+  },
 })

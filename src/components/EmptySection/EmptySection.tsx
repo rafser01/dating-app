@@ -14,7 +14,7 @@ import { IS_BIG_SCREEN } from '../../constants/breakpoint'
  * Title: 19
  * Description: 13
  */
-const TITLE_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.625 : 0.755)
+const TITLE_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.625 : 0.8)
 const DESC_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.385 : 0.495)
 
 const EmptySection = ({
@@ -22,40 +22,39 @@ const EmptySection = ({
   Svg,
   Image,
   description,
-  // loading = false,
-}: EmptySectionProps) => {
-
+}: // loading = false,
+EmptySectionProps) => {
   return (
     <>
-    <Box style={styles.emptySectionContainer}>
-      <Box style={styles.emptySectionImgContainer}>
-        {/* {loading && (
+      <Box style={styles.emptySectionContainer}>
+        <Box style={styles.emptySectionImgContainer}>
+          {/* {loading && (
           <ActivityIndicator color={palette.primary} size={'large'} />
         )} */}
 
-        {Image ? Image : <Svg width={100} height={100} />}
-      </Box>
-      <Box style={styles.EmptySectionTitleContainer}>
-        <RestyleText
-          fontFamily={typography['TiemposHeadline-Semibold']}
-          style={styles.titleStyle}>
-          {message}
-        </RestyleText>
-        {description && (
-          <RestyleText style={styles.descriptionStyle}>
-            {description}
+          {Image ? Image : <Svg width={100} height={100} />}
+        </Box>
+        <Box style={styles.EmptySectionTitleContainer}>
+          <RestyleText
+            fontFamily={typography['TiemposHeadline-Semibold']}
+            style={styles.titleStyle}>
+            {message}
           </RestyleText>
-        )}
+          {description && (
+            <RestyleText style={styles.descriptionStyle}>
+              {description}
+            </RestyleText>
+          )}
+        </Box>
+        <Box width={SCREEN_WIDTH * 0.885}>
+          <FullWidthButton
+            title="Gather+"
+            subTitle="Get recommended sooner"
+            imgSrc={GatherLogoSrc}
+            bg="primary"
+          />
+        </Box>
       </Box>
-      <Box width={SCREEN_WIDTH * 0.885}>
-        <FullWidthButton
-          title="Gather+"
-          subTitle="Get recommended sooner"
-          imgSrc={GatherLogoSrc}
-          bg="primary"
-        />
-      </Box>
-    </Box>
     </>
   )
 }
@@ -65,10 +64,10 @@ export default EmptySection
 const styles = StyleSheet.create({
   emptySectionContainer: {
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   emptySectionImgContainer: {
-    padding: 1
+    padding: 1,
   },
   EmptySectionTitleContainer: {
     marginVertical: '8%',

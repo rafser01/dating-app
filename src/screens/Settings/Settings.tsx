@@ -27,7 +27,7 @@ import PreferenceModal from '../../components/PreferenceModal'
 
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
 import Image from '../../components/Image'
-import { Subscription } from './SubscriptionModal'
+
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../store'
 
@@ -179,7 +179,6 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             </RestyleText>
           </ReStyleButtonContainer>
         ) : (
-          /* <EmptySectionContainer /> :: previous from styled component */
           <ReStyleButtonContainer
             style={RNstyles.checkItButtonStyle}
             onPress={() => navigation.navigate('SUBSCRIPTION_SCREEN')}>

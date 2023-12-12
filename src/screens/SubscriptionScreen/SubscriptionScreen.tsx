@@ -43,6 +43,7 @@ import { ReStyleButtonContainer } from './../../components/ButtonContainer/Butto
 import { updateReceipt } from '../Settings/SubscriptionModal/Subscription.api'
 import { Package } from '../Settings/SubscriptionModal/components/Package'
 import { useIAP } from 'react-native-iap'
+import { FullScreenLoader } from '../../components/Loader/FullScreenLoader'
 
 let timer: undefined | ReturnType<typeof setInterval> | number
 
@@ -150,6 +151,8 @@ const SubscriptionScreen = ({ navigation }) => {
   ]
   return (
     <View style={styles.container}>
+      {/** Loader */}
+      {isSubscriptionListLoading ? <FullScreenLoader /> : null}
       {/* =-=-= Terms and condition :: modal =-=-= */}
       <WebViewModal
         uri={Url.TERMS_OF_SERVICE}
@@ -211,7 +214,8 @@ const SubscriptionScreen = ({ navigation }) => {
             />
           ))}
         </Box>
-        {connected && (!user?.subscription || user?.subscription?.from_award) ? (
+        {connected &&
+        (!user?.subscription || user?.subscription?.from_award) ? (
           <>
             <Box style={styles.packageItemContainer}>
               {_.chunk(packages, 4).map((rowArray, index) => {
