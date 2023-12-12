@@ -303,6 +303,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       return
     }
     const { regular } = remainingLikesData
+    console.log(regular)
     if (regular <= 0) {
       setOutOfLikes(true)
     } else {
@@ -987,7 +988,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       {isNotificationVisible() == true && !shouldRefreshLikesPromptShow && (
         <NotifyMe />
       )}
-      {!subscription?.is_subscribed &&
+
+       {/* {!subscription?.is_subscribed &&
         isOutOfLikes &&
         !loadingUserRecommendations &&
         !isImageLoading && (
@@ -1004,7 +1006,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               buttonText="Upgrade"
             />
           </UpgradeModalContainer>
-        )}
+        )}  */}
       {!isOutOfLikes && !isAnimating && (
         <Reanimated.View style={headerStyle}>
           <DiscoverHeader

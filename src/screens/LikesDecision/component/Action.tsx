@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Image, TouchableOpacity } from 'react-native'
 import { View } from 'react-native-animatable'
 
@@ -7,6 +7,16 @@ import StarIcon from '../../../assets/icons/super_like_icon.png'
 import Button from '../../../components/Button'
 import { palette, typography } from '../../../theme'
 import { RestyleText } from '../../../components/ReStyleText'
+import { useSelector } from 'react-redux'
+import { useMutation, useQueryClient } from 'react-query'
+import { upsertGrade } from '../../../fetchers/grades'
+import { TUpsertGradeRequest, TUpsertGradeResponse } from '../../../fetchers/grades.types'
+import { QUERY_USER_REMAINING_LIKES } from '../../../constants/queries'
+import { storage } from '../../../utils'
+import { IS_OUT_OF_LIKES } from '../../../constants'
+import { SENTRY_LOG } from '../../../constants/sentryLog'
+import { captureException } from '../../../utils/sentry'
+import { useNavigation } from '@react-navigation/native'
 
 type Props = {
   remainingSuperLikes?: number
@@ -28,6 +38,38 @@ export const Action: React.FC<Props> = ({
   hasSuperLikeFunc,
   isSuperLike,
 }) => {
+  // to bring subscribe or not
+  const { user } = useSelector((state: RootState) => state.auth)
+  const [isOutOfLikes, setOutOfLikes] = useState<boolean>(false)
+  const queryClient = useQueryClient()
+  const { mutate: mutateUpsertGrade } = useMutation(
+    (body: TUpsertGradeRequest) => upsertGrade(body),
+    {
+      onSuccess: async (response: TUpsertGradeResponse) => {
+        console.log("success")
+      },
+      // eslint-disable-next-line
+      onError: async (err: any) => {
+        await queryClient.invalidateQueries({
+          queryKey: [QUERY_USER_REMAINING_LIKES],
+        })
+        if (err?.response?.data?.msg === 'Out of likes') {
+          await storage.setObject(IS_OUT_OF_LIKES, true)
+          setOutOfLikes(true)
+        } else {
+          captureException(
+            err?.response?.data?.msg
+              ? new Error(err?.response?.data?.msg)
+              : new Error(JSON.stringify(err?.response?.data)),
+            SENTRY_LOG.UPSERT_GRADE_API_ERROR,
+            ''
+          )
+        }
+        await refetchUserRecommendations()
+      },
+    }
+  )
+  const navigation = useNavigation()
   return (
     <View>
       <View style={styles.actionContainer}>
@@ -45,11 +87,18 @@ export const Action: React.FC<Props> = ({
             <Image source={StarIcon} style={styles.superLikeIndicatorIcon} />
           </TouchableOpacity>
         )}
+        {console.log(!user?.subscription?.is_subscribed, "===isOutOfLikes===")}
         <Button
           onPress={() => {
-            if (sendLike) {
-              sendLike()
-            }
+            if(!user?.subscription?.is_subscribed &&
+              !isOutOfLikes){
+                navigation.navigate('SUBSCRIPTION_SCREEN')
+              }else{
+                sendLike()
+              }
+            // if (sendLike) {
+            //   sendLike()
+            // }
           }}
           style={
             hasSuperLikeFunc

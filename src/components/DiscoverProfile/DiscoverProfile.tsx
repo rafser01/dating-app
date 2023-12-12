@@ -863,7 +863,7 @@ const DiscoverProfile = forwardRef(
                         )
                         onImageLikePress(0)
                       }}
-                      disabled={isOutOfLikes}
+                      // disabled={isOutOfLikes}
                     />
                   </Animated.View>
                 </Animated.View>
@@ -886,6 +886,7 @@ const DiscoverProfile = forwardRef(
                   hide={hideLikeButton}
                   userId={user.id}
                   onPressed={() => {
+                    alert('hello world')
                     if (getUpdateData()?.isScrolling) {
                       onPressOnScrolling()
                       return
@@ -909,7 +910,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(0)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -968,7 +969,7 @@ const DiscoverProfile = forwardRef(
                       )
                       onImageLikePress(1)
                     }}
-                    disabled={isOutOfLikes}
+                    // disabled={isOutOfLikes}
                   />
                 </Animated.View>
               </Animated.View>
@@ -1013,7 +1014,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(1)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1057,7 +1058,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onImageLikePress(2)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1101,7 +1102,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(1)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1145,7 +1146,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(2)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1184,7 +1185,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onImageLikePress(3)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1228,7 +1229,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(2)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}s
                 />
               </Animated.View>
             </Animated.View>
@@ -1306,7 +1307,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onImageLikePress(5)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
