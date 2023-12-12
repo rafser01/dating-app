@@ -37,6 +37,7 @@ import { DefaultScreen } from '../screens/DefaultScreen'
 import { getInitialAttributeFromBranch } from '../utils/branch-sdk'
 import { PENDING_STEP } from '../fetchers/users.types'
 import { useDispatch } from 'react-redux'
+import SubscriptionScreen from '../screens/SubscriptionScreen/SubscriptionScreen'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: { screen: PENDING_STEP }
@@ -45,6 +46,7 @@ export type RootParamList = {
   Splash: undefined
   REFER: undefined
   DEFAULT_SCREEN: undefined
+  SUBSCRIPTION_SCREEN: undefined
 }
 
 const Stack = createStackNavigator<RootParamList>()
@@ -141,6 +143,7 @@ const RootStack = ({ isReady }: Props) => {
             component={DeleteAccountLandingScreen}
           />
           <Stack.Screen name="REFER" component={ReferNavigation} />
+          <Stack.Screen name="SUBSCRIPTION_SCREEN" component={SubscriptionScreen} options={{animation: 'slide_from_bottom'}}/>
         </>
       }
     </Stack.Navigator>
@@ -224,6 +227,7 @@ export const RootNavigator = () => {
           isVisible={isForceUpdateVisible}
         />
       ) : null}
+
     </NavigationContainer>
   )
 }

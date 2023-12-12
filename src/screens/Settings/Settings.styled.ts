@@ -143,7 +143,7 @@ export const styles = StyleSheet.create({
   fontWeightForAndroidSub:
     Platform.OS == 'android'
       ? { fontFamily: typography['poppins-medium'], fontWeight: '600' }
-      : { fontFamily: typography['poppins'] },
+      : { fontFamily: typography['poppins-medium'] },
   modal: {
     backgroundColor: palette.white,
     margin: 0,
