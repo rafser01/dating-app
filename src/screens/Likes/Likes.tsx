@@ -87,7 +87,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     <>
       <LikeCardContainer
         onPress={() => {
-          if (subscription) {
+          if (!subscription) {
+            navigation.navigate('SUBSCRIPTION_SCREEN')
+          }else{
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
               index: 0,
@@ -173,6 +175,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                     index,
                   })
                 }
+                subscription={subscription}
               />
             )}
             onRefresh={() => dispatch(getUserInterestedThunk())}
