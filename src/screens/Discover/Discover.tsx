@@ -303,7 +303,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       return
     }
     const { regular } = remainingLikesData
-    console.log(regular)
     if (regular <= 0) {
       setOutOfLikes(true)
     } else {
@@ -636,7 +635,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       })
     }
   }
-
   const scrollPercentRef = useRef(0)
   const elementWithCommentsWrapperRef = useRef()
   useEffect(() => {

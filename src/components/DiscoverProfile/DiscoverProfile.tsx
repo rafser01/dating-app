@@ -886,7 +886,6 @@ const DiscoverProfile = forwardRef(
                   hide={hideLikeButton}
                   userId={user.id}
                   onPressed={() => {
-                    alert('hello world')
                     if (getUpdateData()?.isScrolling) {
                       onPressOnScrolling()
                       return

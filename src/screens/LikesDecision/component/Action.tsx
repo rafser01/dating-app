@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Image, TouchableOpacity } from 'react-native'
 import { View } from 'react-native-animatable'
 
@@ -10,7 +10,10 @@ import { RestyleText } from '../../../components/ReStyleText'
 import { useSelector } from 'react-redux'
 import { useMutation, useQueryClient } from 'react-query'
 import { upsertGrade } from '../../../fetchers/grades'
-import { TUpsertGradeRequest, TUpsertGradeResponse } from '../../../fetchers/grades.types'
+import {
+  TUpsertGradeRequest,
+  TUpsertGradeResponse,
+} from '../../../fetchers/grades.types'
 import { QUERY_USER_REMAINING_LIKES } from '../../../constants/queries'
 import { storage } from '../../../utils'
 import { IS_OUT_OF_LIKES } from '../../../constants'
@@ -28,6 +31,13 @@ type Props = {
   isSuperLike?: boolean
   hasSuperLikeFunc: boolean
 }
+//must be delete after added functionality
+const DATA = {
+  liked: false,
+  recipient_user_id: 'b8acbef7-9552-40f5-af1a-e9e65ec5acd8',
+  source: 'discover',
+}
+
 export const Action: React.FC<Props> = ({
   likesText,
   remainingSuperLikes,
@@ -46,7 +56,7 @@ export const Action: React.FC<Props> = ({
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
-        console.log("success")
+        //on success functionality
       },
       // eslint-disable-next-line
       onError: async (err: any) => {
@@ -87,18 +97,13 @@ export const Action: React.FC<Props> = ({
             <Image source={StarIcon} style={styles.superLikeIndicatorIcon} />
           </TouchableOpacity>
         )}
-        {console.log(!user?.subscription?.is_subscribed, "===isOutOfLikes===")}
         <Button
           onPress={() => {
-            if(!user?.subscription?.is_subscribed &&
-              !isOutOfLikes){
-                navigation.navigate('SUBSCRIPTION_SCREEN')
-              }else{
-                sendLike()
-              }
-            // if (sendLike) {
-            //   sendLike()
-            // }
+            if (!user?.subscription?.is_subscribed && IS_OUT_OF_LIKES) {
+              navigation.navigate('SUBSCRIPTION_SCREEN')
+            } else {
+              sendLike()
+            }
           }}
           style={
             hasSuperLikeFunc
