@@ -50,6 +50,8 @@ export type Fonts =
   | 'TiemposHeadline-Semibold'
   | 'TiemposHeadline-Medium'
   | 'TiemposHeadline-Bold'
+  | 'Goulong'
+  | 'GoulongBold'
 
 export type Palette = Record<Colors, string>
 
