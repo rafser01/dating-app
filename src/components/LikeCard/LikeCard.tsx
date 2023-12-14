@@ -21,7 +21,7 @@ const LikeCard = ({ user, onPressed, disabled, subscription }: LikeCardProps) =>
         if (!subscription) {
           navigation.navigate('SUBSCRIPTION_SCREEN')
         } else {
-          onPressed
+          onPressed()
         }
       }}
       //  disabled={disabled}

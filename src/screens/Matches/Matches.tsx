@@ -29,6 +29,8 @@ import { PushNotificationPreferencePrompt } from '../../components/Prompts/PushN
 import MatchesEmptyImageSource from '../../assets/images/DeleteSuccess.png'
 
 const REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT = 72 * 60 * 60 * 1000 // 3 days to MS
+const IMG_WIDTH_SIZE = SCREEN_WIDTH * 0.65
+const IMG_HEIGHT_SIZE = SCREEN_HEIGHT * 0.325
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const [isVisibleNotificationEnablePrompt, setVisibleOfNotificationPrompt] =
@@ -136,8 +138,8 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
                 <Image
                   source={MatchesEmptyImageSource}
                   style={{
-                    width: SCREEN_WIDTH * 0.65,
-                    height: SCREEN_HEIGHT * 0.325,
+                    width: IMG_WIDTH_SIZE,
+                    height: IMG_HEIGHT_SIZE,
                   }}
                 />
               }

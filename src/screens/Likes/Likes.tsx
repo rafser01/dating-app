@@ -89,7 +89,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
         onPress={() => {
           if (!subscription) {
             navigation.navigate('SUBSCRIPTION_SCREEN')
-          }else{
+          } else {
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
               index: 0,
@@ -169,12 +169,12 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 key={index}
                 index={index}
                 disabled={subscription ? false : true} //Changed to false since moenetisation is postponed.
-                onPressed={() =>
+                onPressed={() => {
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
                     user: item,
-                    index,
+                    index: index + 1,
                   })
-                }
+                }}
                 subscription={subscription}
               />
             )}

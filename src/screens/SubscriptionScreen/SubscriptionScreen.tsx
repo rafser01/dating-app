@@ -44,10 +44,12 @@ import { updateReceipt } from '../Settings/SubscriptionModal/Subscription.api'
 import { Package } from '../Settings/SubscriptionModal/components/Package'
 import { useIAP } from 'react-native-iap'
 import { FullScreenLoader } from '../../components/Loader/FullScreenLoader'
+import useNavigationBack from '../../hooks/use-goBack/useNavigationBack'
 
 let timer: undefined | ReturnType<typeof setInterval> | number
 
-const SubscriptionScreen = ({ navigation }) => {
+const SubscriptionScreen = () => {
+  const goBack = useNavigationBack()
   const { connected } = useIAP()
   const [selectedProductIndex, setSelectedProductIndex] = useState<number>(2)
   const [isLoading, setLoading] = useState<boolean>(false)
@@ -179,7 +181,7 @@ const SubscriptionScreen = ({ navigation }) => {
               <IconButton
                 onPress={() => {
                   if (isLoading) return
-                  navigation.goBack()
+                  goBack()
                 }}
                 color="white"
                 icon={'close'}
