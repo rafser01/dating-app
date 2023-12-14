@@ -36,5 +36,6 @@ export interface DiscoverProfileProps {
   totalImage: number | undefined
   advanceToNextRecommendation?: (type: 'match' | 'like' | 'dislike') => void
   hasCommentedElement?: boolean
+  isSubscribe?: boolean
 }
 export type LikeType = 'image' | 'quote'

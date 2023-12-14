@@ -19,6 +19,8 @@ type Props = {
   type: 'comment' | 'message'
   isMatch: boolean
   hasSuperLikeFunc: boolean
+  isSubscribe?: boolean
+  isOutOfLikes?: boolean
 }
 
 export const Comment: React.FC<Props> = forwardRef(
@@ -34,6 +36,8 @@ export const Comment: React.FC<Props> = forwardRef(
       type,
       isMatch,
       hasSuperLikeFunc,
+      isSubscribe,
+      isOutOfLikes,
     },
     ref
   ) => {
@@ -121,6 +125,8 @@ export const Comment: React.FC<Props> = forwardRef(
               }
               mutateUpsertGrade(payload)
             }}
+            isSubscribe={isSubscribe}
+            isOutOfLikes={isOutOfLikes}
           />
         </Box>
       </>

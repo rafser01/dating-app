@@ -49,11 +49,9 @@ import {
 } from '../../fetchers/grades.types'
 
 import PreferenceModal from '../../components/PreferenceModal'
-import { UpgradePrompt } from '../../components/UpgradePrompt'
 import {
   DiscoverEmptyContainer,
   ReportIcon,
-  UpgradeModalContainer,
   DiscoverPreferenceContainer,
 } from './Discover.styled'
 
@@ -987,7 +985,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         <NotifyMe />
       )}
 
-       {/* {!subscription?.is_subscribed &&
+      {/* {!subscription?.is_subscribed &&
         isOutOfLikes &&
         !loadingUserRecommendations &&
         !isImageLoading && (
@@ -1162,6 +1160,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     }}
                     mutateUpdateUserProfile={mutateUpdateUserProfile}
                     advanceToNextRecommendation={advanceToNextRecommendation}
+                    isSubscribe={subscription?.is_subscribed}
                   />
                 </Reanimated.View>
               </Box>
@@ -1280,11 +1279,6 @@ export const styles = StyleSheet.create({
   },
   width100: { width: '100%' },
   reportIcon: { alignSelf: 'center', paddingRight: 15 },
-  upgradeModal: {
-    marginTop: SCREEN_HEIGHT * 0.05,
-    position: 'absolute',
-    zIndex: 9999,
-  },
   // eslint-disable-next-line
   marginHorizontal20: { marginHorizontal: 20 },
   loaderAnimationStyle: {

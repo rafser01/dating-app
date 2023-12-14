@@ -114,6 +114,7 @@ const DiscoverProfile = forwardRef(
       mutateUpdateUserProfile,
       advanceToNextRecommendation,
       hasCommentedElement,
+      isSubscribe,
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -1352,6 +1353,8 @@ const DiscoverProfile = forwardRef(
               sendLike={sendLike}
               type={type}
               setSendSuperLikeAnimation={setSendSuperLikeAnimation}
+              isOutOfLikes={isOutOfLikes}
+              isSubscribe={isSubscribe}
             />
           }
         </AnimatedBlurView>

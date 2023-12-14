@@ -58,6 +58,7 @@ const SubscriptionScreen = ({ navigation }) => {
   const { isSubscriptionVisibleFromEmail } = useSelector(
     (state: RootState) => state.commonStore
   )
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { isSubscriptionListLoading, subscriptionProducts: packages } =
     useSelector((state: RootState) => state.commonStore)
   const { mutate: mutateReceipt } = useMutation(
@@ -211,7 +212,8 @@ const SubscriptionScreen = ({ navigation }) => {
             />
           ))}
         </Box>
-        {connected && (!user?.subscription || user?.subscription?.from_award) ? (
+        {connected &&
+        (!user?.subscription || user?.subscription?.from_award) ? (
           <>
             <Box style={styles.packageItemContainer}>
               {_.chunk(packages, 4).map((rowArray, index) => {

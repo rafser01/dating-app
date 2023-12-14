@@ -27,7 +27,6 @@ import PreferenceModal from '../../components/PreferenceModal'
 
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
 import Image from '../../components/Image'
-import { Subscription } from './SubscriptionModal'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../store'
 

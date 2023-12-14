@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { Image, TouchableOpacity } from 'react-native'
 import { View } from 'react-native-animatable'
 
@@ -7,18 +7,6 @@ import StarIcon from '../../../assets/icons/super_like_icon.png'
 import Button from '../../../components/Button'
 import { palette, typography } from '../../../theme'
 import { RestyleText } from '../../../components/ReStyleText'
-import { useSelector } from 'react-redux'
-import { useMutation, useQueryClient } from 'react-query'
-import { upsertGrade } from '../../../fetchers/grades'
-import {
-  TUpsertGradeRequest,
-  TUpsertGradeResponse,
-} from '../../../fetchers/grades.types'
-import { QUERY_USER_REMAINING_LIKES } from '../../../constants/queries'
-import { storage } from '../../../utils'
-import { IS_OUT_OF_LIKES } from '../../../constants'
-import { SENTRY_LOG } from '../../../constants/sentryLog'
-import { captureException } from '../../../utils/sentry'
 import { useNavigation } from '@react-navigation/native'
 
 type Props = {
@@ -30,13 +18,20 @@ type Props = {
   close?: () => void
   isSuperLike?: boolean
   hasSuperLikeFunc: boolean
+  isSubscribe?: boolean
+  isOutOfLikes?: boolean
 }
-//must be delete after added functionality
-const DATA = {
-  liked: false,
-  recipient_user_id: 'b8acbef7-9552-40f5-af1a-e9e65ec5acd8',
-  source: 'discover',
-}
+/**
+ * Task: When the user is out of likes and taps the "Send Like" button, display the Subscription Purchase page.
+ *
+ * Description: Users have a maximum of 8 likes for general users. After sending 8 likes, we prompt the subscription page.
+ *
+ * @prop {boolean} isSubscribe - Indicates whether the user has an active subscription.
+ * @prop {boolean} isOutOfLikes - Indicates whether the user is out of likes(max:8).
+ *
+ * Comment: While props drilling is not an ideal solution, it serves the current purpose.
+ * Consider refactoring using context or state management for better scalability.
+ */
 
 export const Action: React.FC<Props> = ({
   likesText,
@@ -47,38 +42,9 @@ export const Action: React.FC<Props> = ({
   cancelText,
   hasSuperLikeFunc,
   isSuperLike,
+  isOutOfLikes,
+  isSubscribe,
 }) => {
-  // to bring subscribe or not
-  const { user } = useSelector((state: RootState) => state.auth)
-  const [isOutOfLikes, setOutOfLikes] = useState<boolean>(false)
-  const queryClient = useQueryClient()
-  const { mutate: mutateUpsertGrade } = useMutation(
-    (body: TUpsertGradeRequest) => upsertGrade(body),
-    {
-      onSuccess: async (response: TUpsertGradeResponse) => {
-        //on success functionality
-      },
-      // eslint-disable-next-line
-      onError: async (err: any) => {
-        await queryClient.invalidateQueries({
-          queryKey: [QUERY_USER_REMAINING_LIKES],
-        })
-        if (err?.response?.data?.msg === 'Out of likes') {
-          await storage.setObject(IS_OUT_OF_LIKES, true)
-          setOutOfLikes(true)
-        } else {
-          captureException(
-            err?.response?.data?.msg
-              ? new Error(err?.response?.data?.msg)
-              : new Error(JSON.stringify(err?.response?.data)),
-            SENTRY_LOG.UPSERT_GRADE_API_ERROR,
-            ''
-          )
-        }
-        await refetchUserRecommendations()
-      },
-    }
-  )
   const navigation = useNavigation()
   return (
     <View>
@@ -99,7 +65,7 @@ export const Action: React.FC<Props> = ({
         )}
         <Button
           onPress={() => {
-            if (!user?.subscription?.is_subscribed && IS_OUT_OF_LIKES) {
+            if (isOutOfLikes && !isSubscribe) {
               navigation.navigate('SUBSCRIPTION_SCREEN')
             } else {
               sendLike()
