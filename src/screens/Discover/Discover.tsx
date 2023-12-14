@@ -199,6 +199,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   )
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
   const [isAnimating, setAnimationStatus] = useState<boolean>(false)
+  const [isOutOfLikes, setOutOfLikes] = useState(false)
+  const [isScrollEnabled, setScrollEnabled] = useState<boolean>(true)
   const isScrolling = useRef(false) as MutableRefObject<boolean>
   const scrolled = useRef(false) as MutableRefObject<boolean>
   const scrollY = useRef(0) as MutableRefObject<number>
@@ -296,7 +298,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }
     }
   }, [conversations?.data?.length])
+
   useEffect(() => {
+   
     if (!remainingLikesData) {
       return
     }
@@ -306,7 +310,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     } else {
       setOutOfLikes(false)
     }
-  }, [remainingLikesData?.regular, remainingLikesData?.super])
+  }, [remainingLikesData])
 
   useEffect(() => {
     if (!user) return
@@ -331,9 +335,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }
     }
   }
-
-  const [isOutOfLikes, setOutOfLikes] = useState(false)
-  const [isScrollEnabled, setScrollEnabled] = useState<boolean>(true)
 
   //animations
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -528,12 +529,15 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         await queryClient.invalidateQueries({
           queryKey: [QUERY_USER_REMAINING_LIKES],
         })
-        await queryClient.invalidateQueries({ queryKey: ['Counters'] })
+        // await queryClient.invalidateQueries({ queryKey: ['Counters'] })
         if (recommendedUser) {
+         
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
           if (response.matched_user) {
+        
             dispatch(getConversationsThunk())
             await queryClient.invalidateQueries({ queryKey: ['Matches'] })
+        
           }
         }
       },
