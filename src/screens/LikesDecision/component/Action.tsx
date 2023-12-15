@@ -1,7 +1,6 @@
 import React from 'react'
 import { Image, TouchableOpacity } from 'react-native'
 import { View } from 'react-native-animatable'
-
 import { styles } from '../LikesDecision.styles'
 import StarIcon from '../../../assets/icons/super_like_icon.png'
 import Button from '../../../components/Button'

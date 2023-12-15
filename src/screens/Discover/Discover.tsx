@@ -300,7 +300,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [conversations?.data?.length])
 
   useEffect(() => {
-   
     if (!remainingLikesData) {
       return
     }
@@ -310,7 +309,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     } else {
       setOutOfLikes(false)
     }
-  }, [remainingLikesData])
+  }, [remainingLikesData?.regular, remainingLikesData?.super])
 
   useEffect(() => {
     if (!user) return
@@ -529,15 +528,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         await queryClient.invalidateQueries({
           queryKey: [QUERY_USER_REMAINING_LIKES],
         })
-        // await queryClient.invalidateQueries({ queryKey: ['Counters'] })
+        await queryClient.invalidateQueries({ queryKey: ['Counters'] })
         if (recommendedUser) {
-         
           if (user) await sendGradeAnalytics(user, recommendedUser, response)
           if (response.matched_user) {
-        
             dispatch(getConversationsThunk())
             await queryClient.invalidateQueries({ queryKey: ['Matches'] })
-        
           }
         }
       },

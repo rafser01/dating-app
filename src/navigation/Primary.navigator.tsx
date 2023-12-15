@@ -213,7 +213,7 @@ export const PrimaryNavigator = () => {
 
   const channelHandler = new sendbird.ChannelHandler()
   channelHandler.onMessageReceived = async (channel, message) => {
-    dispatch(updateConversations({ ...channel, sort: true }))
+    dispatch(updateConversations({ ...channel, sort: true, user: user }))
     const messages = store?.getState().matches?.messages
     const previousMessage = messages[channel?.url]
     if (previousMessage) {

@@ -3,6 +3,13 @@ import { Bubble, IMessage, BubbleProps } from 'react-native-gifted-chat'
 import { SCREEN_WIDTH } from '../../constants/layout'
 import { typography, palette } from '../../theme'
 import { MessageListBubbleContainer } from './MessageBubble.styled'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+
+/*
+ * font size - iphone 11
+ * font: 16
+ */
+const FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.535 : 0.65)
 
 type Props = {
   isSuperLike?: boolean
@@ -16,16 +23,16 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
         {...props}
         textStyle={{
           left: {
-            fontFamily: typography['poppins-medium'],
-            color: 'black',
+            fontFamily: typography.Goulong,
+            color: palette.black2,
             paddingVertical: 4,
-            fontSize: 16,
+            fontSize: FONT_SIZE,
           },
           right: {
-            fontFamily: typography['poppins-medium'],
-            color: 'white',
+            fontFamily: typography.Goulong,
+            color: palette.white,
             paddingVertical: 4,
-            fontSize: 16,
+            fontSize: FONT_SIZE,
           },
         }}
         wrapperStyle={{
@@ -34,11 +41,12 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
               ? props?.isSuperLike
                 ? palette.lightYellow
                 : palette.orangeLight
-              : palette.white4,
+              : palette.grey6,
             paddingHorizontal: 3,
             paddingVertical: 3,
             borderRadius: 12,
             maxWidth: SCREEN_WIDTH * 0.7,
+            marginTop: -8,
           },
           right: {
             backgroundColor: palette.accent,
@@ -47,7 +55,7 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
             paddingVertical: 3,
             borderRadius: 12,
             maxWidth: SCREEN_WIDTH * 0.7,
-            marginTop: -7,
+            marginTop: -8,
           },
         }}
         renderTime={() => <></>}

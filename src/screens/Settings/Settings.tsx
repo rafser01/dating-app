@@ -178,7 +178,6 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             </RestyleText>
           </ReStyleButtonContainer>
         ) : (
-          /* <EmptySectionContainer /> :: previous from styled component */
           <ReStyleButtonContainer
             style={RNstyles.checkItButtonStyle}
             onPress={() => navigation.navigate('SUBSCRIPTION_SCREEN')}>

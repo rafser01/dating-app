@@ -43,10 +43,14 @@ import { ReStyleButtonContainer } from './../../components/ButtonContainer/Butto
 import { updateReceipt } from '../Settings/SubscriptionModal/Subscription.api'
 import { Package } from '../Settings/SubscriptionModal/components/Package'
 import { useIAP } from 'react-native-iap'
+import { FullScreenLoader } from '../../components/Loader/FullScreenLoader'
+import useNavigationBack from '../../hooks/use-goBack/useNavigationBack'
+import { formatDate } from '../../utils/dateUtils'
 
 let timer: undefined | ReturnType<typeof setInterval> | number
 
-const SubscriptionScreen = ({ navigation }) => {
+const SubscriptionScreen = () => {
+  const goBack = useNavigationBack()
   const { connected } = useIAP()
   const [selectedProductIndex, setSelectedProductIndex] = useState<number>(2)
   const [isLoading, setLoading] = useState<boolean>(false)
@@ -58,7 +62,7 @@ const SubscriptionScreen = ({ navigation }) => {
   const { isSubscriptionVisibleFromEmail } = useSelector(
     (state: RootState) => state.commonStore
   )
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
   const { isSubscriptionListLoading, subscriptionProducts: packages } =
     useSelector((state: RootState) => state.commonStore)
   const { mutate: mutateReceipt } = useMutation(
@@ -104,7 +108,7 @@ const SubscriptionScreen = ({ navigation }) => {
       clearInterval(timer)
       Alert.alert('Thank you for subscribing')
       timer = -1
-      close()
+      goBack()
     }
   }, [isPullUser])
 
@@ -151,6 +155,8 @@ const SubscriptionScreen = ({ navigation }) => {
   ]
   return (
     <View style={styles.container}>
+      {/** Loader */}
+      {isSubscriptionListLoading ? <FullScreenLoader /> : null}
       {/* =-=-= Terms and condition :: modal =-=-= */}
       <WebViewModal
         uri={Url.TERMS_OF_SERVICE}
@@ -177,7 +183,7 @@ const SubscriptionScreen = ({ navigation }) => {
               <IconButton
                 onPress={() => {
                   if (isLoading) return
-                  navigation.goBack()
+                  goBack()
                 }}
                 color="white"
                 icon={'close'}
@@ -302,13 +308,13 @@ const SubscriptionScreen = ({ navigation }) => {
               </Pressable>
             </View>
           </>
-        ) : (
+        ) : user?.subscription?.expiration_date ? (
           <Box style={styles.renewsContainer}>
             <RestyleText style={styles.renewTextStyle}>
-              Renews on Dec 12, 2023
+              {`Renews on ${formatDate(user?.subscription?.expiration_date)}`}
             </RestyleText>
           </Box>
-        )}
+        ) : null}
       </Box>
     </View>
   )

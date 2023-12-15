@@ -87,7 +87,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     <>
       <LikeCardContainer
         onPress={() => {
-          if (subscription) {
+          if (!subscription) {
+            navigation.navigate('SUBSCRIPTION_SCREEN')
+          } else {
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
               index: 0,
@@ -136,7 +138,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           //   />
           // }
           //showsVerticalScrollIndicator={false}
-          >
+        >
           <EmptySection
             loading={isLoadingUserInterested}
             message={translate('likes.noLikesYet')}
@@ -167,12 +169,13 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 key={index}
                 index={index}
                 disabled={subscription ? false : true} //Changed to false since moenetisation is postponed.
-                onPressed={() =>
+                onPressed={() => {
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
                     user: item,
-                    index,
+                    index: index + 1,
                   })
-                }
+                }}
+                subscription={subscription}
               />
             )}
             onRefresh={() => dispatch(getUserInterestedThunk())}
@@ -220,9 +223,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
 export default withIAPContext(LikesScreen)
 
 const RNstyles = StyleSheet.create({
-  likesContainer:{
+  likesContainer: {
     flex: 1,
     paddingHorizontal: 20,
-    paddingVertical: 10
-  }
+    paddingVertical: 10,
+  },
 })

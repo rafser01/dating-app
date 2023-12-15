@@ -68,6 +68,7 @@ import {
   PushNotificationsModal,
   EmailNotificationsModal,
 } from '../NotificationsModal'
+import { HIT_SLOP } from '../../constants/staticValue'
 
 const AccountModal = ({
   visible,
@@ -266,7 +267,7 @@ const AccountModal = ({
                */}
               <TouchableOpacity
                 onPress={onRequestClose}
-                hitSlop={{ bottom: 20, left: 20, right: 10, top: 20 }}
+                hitSlop={HIT_SLOP}
                 style={styles.closeIcon}>
                 <FastImage source={XIcon} style={styles.closeImage} />
               </TouchableOpacity>

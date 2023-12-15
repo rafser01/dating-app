@@ -71,7 +71,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const conversationUserChat = conversation?.members?.find(
     (member) => member?.user_id !== authUser?.id
   )
-  const { users } = useSelector((state: RootState) => state.auth)
+  const { users, user } = useSelector((state: RootState) => state.auth)
 
   const [conversationUser, setConversationUser] = useState<TUser | null>(null)
   const { data: readConversationUserData, isLoading } = useQuery<TUser, Error>({
@@ -299,9 +299,10 @@ const MessageList = ({ authUser, conversation }: Props) => {
     dispatch(
       updateConversations({
         url: messageResponse?.channelUrl,
-        lastMessage: messageResponse,
+        lastMessage: { ...messageResponse, user: user },
         unreadMessageCount: 0,
         sort: true,
+        user: user,
       })
     )
     const previousMessages = messagesList[conversation?.channel_url]
