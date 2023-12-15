@@ -1,14 +1,20 @@
 import React, { MutableRefObject, useRef } from 'react'
 import { ReStyleTextInput } from '../../ReStyleText'
-import { Platform, TextInput } from 'react-native'
+import { Platform, StyleSheet, TextInput } from 'react-native'
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
-import { palette } from '../../../theme'
+import { palette, typography } from '../../../theme'
 import { SCREEN_WIDTH } from '../../../constants'
-import { dynamicCSS } from '../../../utils/styleUtils'
+import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
+
+/*
+ * font size - iphone 11
+ * font: 16
+ */
+const FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.56 : 0.67)
 
 type Props = {
   composerInputRef: MutableRefObject<TextInput>
@@ -63,7 +69,7 @@ export const InputComposer: React.FC<Props> = ({
             perLineHeight.current = event.nativeEvent.contentSize.height
           }
         }}
-        style={dynamicCSS('fontSize', 17)}
+        style={styles.inputTextStyle}
         onChangeText={(text) => {
           onTextChanged && onTextChanged(text)
         }}
@@ -71,3 +77,11 @@ export const InputComposer: React.FC<Props> = ({
     </Animated.View>
   )
 }
+
+const styles = StyleSheet.create({
+  inputTextStyle: {
+    /* [dynamicCSS('fontSize', 17),{fontFamily: typography.Goulong}] */
+    fontFamily: typography.Goulong,
+    fontSize: FONT_SIZE,
+  },
+})
