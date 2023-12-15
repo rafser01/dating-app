@@ -1,1 +1,1 @@
-export {default} from './useNavigationBack'
+export { default } from './useNavigationBack'

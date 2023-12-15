@@ -5,7 +5,7 @@ const useNavigationBack = (count = 1): (() => void) => {
   const navigation = useNavigation()
   /*
    * optimized back handler(closure concept)
-   * if we need two step back, we can. 
+   * if we need two step back, we can.
    */
   const goBack = useCallback(() => {
     const popAciton = StackActions.pop(count)

@@ -45,6 +45,7 @@ import { Package } from '../Settings/SubscriptionModal/components/Package'
 import { useIAP } from 'react-native-iap'
 import { FullScreenLoader } from '../../components/Loader/FullScreenLoader'
 import useNavigationBack from '../../hooks/use-goBack/useNavigationBack'
+import { formatDate } from '../../utils/dateUtils'
 
 let timer: undefined | ReturnType<typeof setInterval> | number
 
@@ -106,7 +107,7 @@ const SubscriptionScreen = () => {
       clearInterval(timer)
       Alert.alert('Thank you for subscribing')
       timer = -1
-      close()
+      goBack()
     }
   }, [isPullUser])
 
@@ -306,13 +307,13 @@ const SubscriptionScreen = () => {
               </Pressable>
             </View>
           </>
-        ) : (
+        ) : user?.subscription?.expiration_date ? (
           <Box style={styles.renewsContainer}>
             <RestyleText style={styles.renewTextStyle}>
-              Renews on Dec 12, 2023
+              {`Renews on ${formatDate(user?.subscription?.expiration_date)}`}
             </RestyleText>
           </Box>
-        )}
+        ) : null}
       </Box>
     </View>
   )

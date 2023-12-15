@@ -11,8 +11,12 @@ import {
 } from './LikeCard.styled'
 import { useNavigation } from '@react-navigation/native'
 
-const LikeCard = ({ user, onPressed, disabled, subscription }: LikeCardProps) => {
-
+const LikeCard = ({
+  user,
+  onPressed,
+  disabled,
+  subscription,
+}: LikeCardProps) => {
   const navigation = useNavigation()
 
   return (

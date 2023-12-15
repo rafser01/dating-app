@@ -35,7 +35,7 @@ const FullWidthButton: React.FC<ButtonProps> = ({
   return (
     <>
       <ReStyleButtonContainer
-        onPress={() => navigation.navigate("SUBSCRIPTION_SCREEN")}>
+        onPress={() => navigation.navigate('SUBSCRIPTION_SCREEN')}>
         <Box
           p={'ten'}
           borderRadius={10}

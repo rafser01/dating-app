@@ -41,11 +41,11 @@ const FeatureList: React.FC<featureProps> = ({
 export default FeatureList
 
 const styles = StyleSheet.create({
-  imgStyle: { 
-    height: 45, 
-    width: 45, 
-    resizeMode: 'contain', 
-    marginRight: 15 
+  imgStyle: {
+    height: 45,
+    width: 45,
+    resizeMode: 'contain',
+    marginRight: 15,
   },
   fontWeightForAndroid: Platform.OS == 'android' ? { fontWeight: '700' } : {},
 })
