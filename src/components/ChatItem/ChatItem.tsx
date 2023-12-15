@@ -47,28 +47,19 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
             )}
             <Box style={styles.content}>
               <RestyleText
-                fontFamily={
-                  currentConversation?.unread_message_count === 0
-                    ? typography.poppins
-                    : typography['poppins-medium']
-                }
+                fontFamily={typography['poppins-medium']}
                 style={styles.nickNameStyle}>
                 {otherUser?.nickname}
               </RestyleText>
               {lastMessage && (
                 <RestyleText
-                  color={
-                    currentConversation?.unread_message_count === 0
-                      ? 'grey8'
-                      : 'black'
-                  }
-                  fontFamily={
-                    currentConversation?.unread_message_count === 0
-                      ? typography.poppins
-                      : typography['poppins-medium']
-                  }
                   numberOfLines={1}
-                  style={styles.lastMsgStyle}>
+                  style={
+                    lastMessage?.message?.includes('start the chat') ||
+                    conversation?.unread_mention_count > 0
+                      ? styles.unSeenLastMsgStyle
+                      : styles.lastMsgStyle
+                  }>
                   {lastMessage?.message?.includes('start the chat')
                     ? `Start the chat with ${otherUser?.nickname}`
                     : lastMessage?.message}
@@ -101,6 +92,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
     marginTop: 3,
     fontFamily: typography['poppins'],
+    color: palette.grey8,
+  },
+  unSeenLastMsgStyle: {
+    fontSize: 14,
+    marginTop: 3,
+    fontFamily: typography['poppins-medium'],
+    color: palette.black,
   },
   startChatStyle: {
     backgroundColor: palette.green1,
