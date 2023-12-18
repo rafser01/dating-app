@@ -198,7 +198,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     (state: RootState) => state.likes
   )
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
-  const [isAnimating, setAnimationStatus] = useState<boolean>(false)
+
   const [isOutOfLikes, setOutOfLikes] = useState(false)
   const [isScrollEnabled, setScrollEnabled] = useState<boolean>(true)
   const isScrolling = useRef(false) as MutableRefObject<boolean>
@@ -1003,7 +1003,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             />
           </UpgradeModalContainer>
         )}  */}
-      {!isOutOfLikes && !isAnimating && (
+      {
         <Reanimated.View style={headerStyle}>
           <DiscoverHeader
             headerComponentHeight={headerComponentHeight}
@@ -1024,7 +1024,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             }
           />
         </Reanimated.View>
-      )}
+      }
 
       <Reanimated.ScrollView
         style={{ marginTop: SCROLL_VIEW_TOP_DISCOVER }}
@@ -1049,8 +1049,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         <>
           <Reanimated.View style={discoverContentStyle}>
             {!loadingUserRecommendations &&
-              !recommendedUser &&
-              !isAnimating && ( //TODO: test and do the same thing for likes you
+              !recommendedUser && ( //TODO: test and do the same thing for likes you
                 <DiscoverEmptyContainer>
                   <DiscoverEmptyState
                     isLocationEnabled={isLocationEnabled}
@@ -1125,7 +1124,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                         refetchUserRecommendations()
                       }
                     }}
-                    setAnimationStatus={setAnimationStatus}
                     parenScrollViewRef={topRef}
                     isScrolling={isScrolling?.current}
                     isMatchDecision={recommendedUser?.interested}
@@ -1190,7 +1188,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               image={DislikeIcon}
               size={25}
               imageSize={25}
-              disabled={isOutOfLikes}
               shadowBackground
               onPress={() => {
                 handleDislike()
@@ -1200,7 +1197,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               <RoundButton
                 image={MessageIconRegular}
                 size={25}
-                disabled={isOutOfLikes}
                 imageSize={30}
                 shadowBackground
                 padding={14}
