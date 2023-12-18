@@ -11,6 +11,7 @@ import { differenceBy } from 'lodash'
 import { GroupChannel } from 'sendbird'
 
 import { TUpsertGradeResponse } from '../../fetchers/grades.types'
+import { TUser } from '../../fetchers/users.types'
 
 const initialState = {
   conversations: null as TConversationResponse | null,
@@ -21,6 +22,8 @@ const initialState = {
   isSendBirdConnected: false as boolean,
   conversation: null as TConversation | null,
   matchedApiResponse: null as TUpsertGradeResponse | null,
+  yourTernConversations: [] as TConversation[],
+  theirTernConversation: [] as TConversation[],
 }
 export const getConversationsThunk = createAsyncThunk(
   'matches/getConversations',
@@ -28,7 +31,9 @@ export const getConversationsThunk = createAsyncThunk(
     const {
       matches: { conversations: conv },
     } = getState()
-
+    const {
+      auth: { user },
+    } = getState()
     const response: TConversationResponse = await getConversations()
     if (conv?.data?.length > 0) {
       // compare new conversation and old conversation array and
@@ -38,9 +43,9 @@ export const getConversationsThunk = createAsyncThunk(
       const diff = differenceBy(oldConversation, newConversation, 'channel_url')
       const combinedArray = [...response.data, ...diff]
       response.data = combinedArray
-      return response
+      return { response, user }
     } else {
-      return response
+      return { response, user }
     }
   }
 )
@@ -52,6 +57,10 @@ const MatchSlice = createSlice({
       { payload }: PayloadAction<TConversationResponse | null>
     ) => {
       state.conversations = payload
+      if (payload == null) {
+        state.yourTernConversations = []
+        state.theirTernConversation = []
+      }
     },
     removeConversation: (state, { payload }: PayloadAction<string>) => {
       state.conversations.data = state?.conversations?.data.filter(
@@ -70,7 +79,10 @@ const MatchSlice = createSlice({
     setSendBirdConnection: (state, { payload }: PayloadAction<boolean>) => {
       state.isSendBirdConnected = payload
     },
-    updateConversations: (state, { payload }: PayloadAction<GroupChannel>) => {
+    updateConversations: (
+      state,
+      { payload }: PayloadAction<GroupChannel & { user: TUser; sort: true }>
+    ) => {
       if (state?.conversations) {
         const messages = [...(state?.conversations?.data || [])]
         let data = [
@@ -100,6 +112,34 @@ const MatchSlice = createSlice({
             ...data.filter((item) => item?.channel_url != payload.url),
           ]
         }
+        const user = payload.user
+        const allotment_of_data = data?.filter(
+          (item) => item?.members?.length > 1
+        )
+
+        const theirTernMessages = allotment_of_data?.filter(
+          (item) =>
+            (item.last_message?.user?.user_id == user?.id ||
+              item.last_message?.user?.id == user?.id) &&
+            !item?.last_message?.message.includes('start the chat')
+        )
+        const yourTernMessages = allotment_of_data?.filter((item) => {
+          if (item.last_message?.user?.id) {
+            return (
+              item.last_message?.user?.id != user?.id ||
+              item?.last_message?.message.includes('start the chat')
+            )
+          } else if (item.last_message?.user?.user_id) {
+            return (
+              item.last_message?.user?.user_id != user?.id ||
+              item?.last_message?.message.includes('start the chat')
+            )
+          } else {
+            return false
+          }
+        })
+        state.yourTernConversations = yourTernMessages
+        state.theirTernConversation = theirTernMessages
         state.conversations = {
           ...state.conversations,
           data: data,
@@ -130,9 +170,30 @@ const MatchSlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(
       getConversationsThunk.fulfilled,
-      (state, { payload }: PayloadAction<TConversationResponse>) => {
+      (
+        state,
+        {
+          payload,
+        }: PayloadAction<{ response: TConversationResponse; user: TUser }>
+      ) => {
         state.isConversationsLoading = false
-        state.conversations = payload
+        state.conversations = payload.response
+        const user = payload.user
+        const data = payload.response?.data?.filter(
+          (item) => item.members?.length > 1
+        )
+        const theirTernMessages = data?.filter(
+          (item) =>
+            item.last_message?.user?.user_id == user?.id &&
+            !item?.last_message?.message.includes('start the chat')
+        )
+        const yourTernMessages = data?.filter(
+          (item) =>
+            item.last_message?.user?.user_id != user?.id ||
+            item?.last_message?.message.includes('start the chat')
+        )
+        state.yourTernConversations = yourTernMessages
+        state.theirTernConversation = theirTernMessages
       }
     ),
       builder.addCase(getConversationsThunk.rejected, (_state, { error }) => {

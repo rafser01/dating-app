@@ -5,12 +5,12 @@ import {
   TouchableOpacity,
   Image as RNImage,
   ImageBackground,
+  StyleSheet,
 } from 'react-native'
 
 import {
   SettingsContainer,
   SettingsContainerItemIcon,
-  SubscribeContainer,
   styles,
   AVATAR_WIDTH,
 } from './Settings.styled'
@@ -27,7 +27,6 @@ import PreferenceModal from '../../components/PreferenceModal'
 
 import { SettingsNavigator } from '../../navigation/Settings.navigator'
 import Image from '../../components/Image'
-import { Subscription } from './SubscriptionModal'
 import { useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../store'
 
@@ -35,7 +34,6 @@ import { translate } from '../../i18n'
 import { getAvatarImage, getAvatarUrl } from '../../utils/media'
 import { useDispatch } from 'react-redux'
 import { setOpenEmailSettings } from '../../store/navigation'
-import { EmptySectionContainer } from '../../components/EmptySection/EmptySection.styled'
 import { RestyleText } from '../../components/ReStyleText'
 import { Box } from '../../components/Box'
 import { dynamicCSS, dynamicSpace } from '../../utils/styleUtils'
@@ -44,7 +42,11 @@ import { ReStyleButtonContainer } from '../../components/ButtonContainer/ButtonC
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import Modal from 'react-native-modal'
-import { typography } from '../../theme'
+import { palette, typography } from '../../theme'
+/* font size - iPhone11
+ * btn:13
+ */
+const BTN_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.535)
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
   const { connected } = useIAP()
@@ -59,8 +61,6 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
     useState<boolean>(false)
   const [showHelpModal, setShowHelpModal] = useState<boolean>(false)
   const [showAccountModal, setShowAccountModal] = useState<boolean>(false)
-  const [isSubscriptionVisible, setIsSubscriptionVisible] =
-    useState<boolean>(false)
   const [showWhatWorksModal, setShowWhatWorksModal] = useState<boolean>(false)
 
   useEffect(() => {
@@ -118,28 +118,27 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             </RestyleText>
             <RestyleText
               style={styles.fontWeightForAndroidSub}
-              fontSize={IS_BIG_SCREEN ? 15 : 14}
+              fontSize={IS_BIG_SCREEN ? 14 : 13}
               lineHeight={15}
               color="black">
-              {translate('common.gatherMember')}
+              {connected &&
+              (!user?.subscription || user?.subscription?.from_award)
+                ? translate('common.gatherMember')
+                : translate('settings.getherSubscriber')}
             </RestyleText>
           </Box>
         </Box>
 
         <Box flexDirection="row" alignItems="center">
-          <ReStyleButtonContainer
-            padding={'small'}
-            onPress={() => setShowProfileModal(true)}>
+          <ReStyleButtonContainer onPress={() => setShowProfileModal(true)}>
             <SettingsContainerItemIcon source={EditIcon} />
           </ReStyleButtonContainer>
           <ReStyleButtonContainer
-            padding={'small'}
+            padding={'ten'}
             onPress={() => setShowPreferencesModal(true)}>
             <SettingsContainerItemIcon source={PreferenceIcon} />
           </ReStyleButtonContainer>
-          <ReStyleButtonContainer
-            padding={'small'}
-            onPress={() => setShowAccountModal(true)}>
+          <ReStyleButtonContainer onPress={() => setShowAccountModal(true)}>
             <SettingsContainerItemIcon source={SettingsGearIcon} />
           </ReStyleButtonContainer>
         </Box>
@@ -165,21 +164,29 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             dynamicCSS('width', '70%'),
             styles.fontWeightForAndroidHeader,
           ]}>
-          {translate('settings.getSeenSooner')}
+          {translate('settings.hereWhatCome')}
         </RestyleText>
         {connected &&
         (!user?.subscription || user?.subscription?.from_award) ? (
-          <SubscribeContainer
-            onPress={() => setIsSubscriptionVisible(!isSubscriptionVisible)}>
+          <ReStyleButtonContainer
+            style={RNstyles.checkItButtonStyle}
+            onPress={() => navigation.navigate('SUBSCRIPTION_SCREEN')}>
             <RestyleText
               fontFamily={typography['poppins-medium']}
-              color="black"
-              fontSize={IS_BIG_SCREEN ? 13 : 14}>
+              style={RNstyles.btnTextStyle}>
               {translate('settings.Upgrade')}
             </RestyleText>
-          </SubscribeContainer>
+          </ReStyleButtonContainer>
         ) : (
-          <EmptySectionContainer />
+          <ReStyleButtonContainer
+            style={RNstyles.checkItButtonStyle}
+            onPress={() => navigation.navigate('SUBSCRIPTION_SCREEN')}>
+            <RestyleText
+              fontFamily={typography['poppins-medium']}
+              style={RNstyles.btnTextStyle}>
+              {translate('settings.checkItOut')}
+            </RestyleText>
+          </ReStyleButtonContainer>
         )}
       </ImageBackground>
       {/* =-=-=-= Boost and Superlikes container =-=-=-=- */}
@@ -310,6 +317,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             </TouchableOpacity>
           </View>
         </>
+        {/* ::: Edit View ::: */}
         <SettingsNavigator />
       </Modal>
 
@@ -342,14 +350,23 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           }}
         />
       )}
-      {isSubscriptionVisible && (
-        <Subscription
-          close={() => setIsSubscriptionVisible(false)}
-          isSubscriptionVisible={isSubscriptionVisible}
-        />
-      )}
     </SettingsContainer>
   )
 }
 
 export default withIAPContext(SettingsScreen)
+
+const RNstyles = StyleSheet.create({
+  checkItButtonStyle: {
+    paddingHorizontal: 21,
+    paddingVertical: 11,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: palette.white,
+    borderRadius: 30,
+  },
+  btnTextStyle: {
+    color: palette.black,
+    fontSize: BTN_FONT_SIZE,
+  },
+})

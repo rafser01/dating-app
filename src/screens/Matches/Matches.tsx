@@ -7,7 +7,6 @@ import { MessageListShimmer } from '../../components/MessageList/Shimmer'
 import EmptySection from '../../components/EmptySection'
 
 import { MatchesProps } from './Matches.props'
-import { MatchesContainer, MatchesEmptyContainer } from './Matches.styled'
 import { TConversation } from '../../fetchers/conversations.types'
 
 import { AppDispatch, RootState } from '../../store'
@@ -24,10 +23,14 @@ import TutorialModal from '../../components/TutorialModal'
 import { useMutation } from 'react-query'
 import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
 import { updateUserProfile } from '../../fetchers/users'
+import { Box } from '../../components/Box'
+import { palette } from '../../theme'
 import { PushNotificationPreferencePrompt } from '../../components/Prompts/PushNotificationPreference'
-import { dynamicCSS } from '../../utils/styleUtils'
+import MatchesEmptyImageSource from '../../assets/images/DeleteSuccess.png'
 
-const REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT = 2 * 60 * 1000 // 240 * 60 * 60 * 1000 // 10 days to MS
+const REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT = 72 * 60 * 60 * 1000 // 3 days to MS
+const IMG_WIDTH_SIZE = SCREEN_WIDTH * 0.65
+const IMG_HEIGHT_SIZE = SCREEN_HEIGHT * 0.325
 
 const MatchesScreen = ({ navigation }: MatchesProps) => {
   const [isVisibleNotificationEnablePrompt, setVisibleOfNotificationPrompt] =
@@ -82,6 +85,27 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     }, 1000)
   }, [])
 
+  useEffect(() => {
+    setTimeout(() => {
+      if (!user?.push_enabled_new_matches || !user?.push_enabled_new_messages) {
+        if (seenEnablePushNotificationPreferences?.length) {
+          const recentSeenTime =
+            seenEnablePushNotificationPreferences[
+              seenEnablePushNotificationPreferences.length - 1
+            ].time
+          const difference = new Date().getTime() - recentSeenTime
+
+          if (difference > REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT) {
+            // 10 days to MS
+            processVisibilityOfEnablePreferencePrompt()
+          }
+        } else {
+          processVisibilityOfEnablePreferencePrompt()
+        }
+      }
+    }, 1000)
+  }, [])
+
   const processVisibilityOfEnablePreferencePrompt = () => {
     setVisibleOfNotificationPrompt(true)
   }
@@ -104,28 +128,28 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
 
   return (
     <>
-      <MatchesContainer style={dynamicCSS('marginBottom', '15%')}>
+      <Box style={styles.matchesContainer}>
         {!conversations || conversations?.data?.length == 0 ? (
-          <MatchesEmptyContainer style={styles.emptyContainer}>
+          <Box style={styles.emptyContainer}>
             <EmptySection
               loading={isConversationsLoading || loading}
-              message={translate('matches.youAreNewHere')}
+              message={translate('matches.noMatchesRightNow')}
               Image={
                 <Image
-                  source={require('../../assets/icons/Matches_empty.png')}
+                  source={MatchesEmptyImageSource}
                   style={{
-                    width: SCREEN_WIDTH * 0.6,
-                    height: SCREEN_HEIGHT * 0.3,
+                    width: IMG_WIDTH_SIZE,
+                    height: IMG_HEIGHT_SIZE,
                   }}
                 />
               }
-              description={translate('matches.emptyMatchesDescription')}
+              description={translate('matches.matchesAreMoreIntentional')}
             />
-          </MatchesEmptyContainer>
+          </Box>
         ) : (
           <ChatList authUser={user} onChatPress={handleChatPress} />
         )}
-      </MatchesContainer>
+      </Box>
       <PushNotificationPreferencePrompt
         enableAction={() => {
           mutateUpdateUserProfile({
@@ -156,5 +180,11 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
 
 export default MatchesScreen
 const styles = StyleSheet.create({
-  emptyContainer: { alignSelf: 'center', marginTop: SCREEN_HEIGHT * 0.11 },
+  emptyContainer: {
+    alignSelf: 'center',
+  },
+  matchesContainer: {
+    flex: 1,
+    backgroundColor: palette.background,
+  },
 })

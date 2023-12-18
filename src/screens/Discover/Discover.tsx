@@ -49,11 +49,9 @@ import {
 } from '../../fetchers/grades.types'
 
 import PreferenceModal from '../../components/PreferenceModal'
-import { UpgradePrompt } from '../../components/UpgradePrompt'
 import {
   DiscoverEmptyContainer,
   ReportIcon,
-  UpgradeModalContainer,
   DiscoverPreferenceContainer,
 } from './Discover.styled'
 
@@ -200,7 +198,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     (state: RootState) => state.likes
   )
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
-  const [isAnimating, setAnimationStatus] = useState<boolean>(false)
+
+  const [isOutOfLikes, setOutOfLikes] = useState(false)
+  const [isScrollEnabled, setScrollEnabled] = useState<boolean>(true)
   const isScrolling = useRef(false) as MutableRefObject<boolean>
   const scrolled = useRef(false) as MutableRefObject<boolean>
   const scrollY = useRef(0) as MutableRefObject<number>
@@ -298,6 +298,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }
     }
   }, [conversations?.data?.length])
+
   useEffect(() => {
     if (!remainingLikesData) {
       return
@@ -334,9 +335,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
-  const [isOutOfLikes, setOutOfLikes] = useState(false)
-  const [isScrollEnabled, setScrollEnabled] = useState<boolean>(true)
-
   //animations
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const topRef = useRef<any>(null)
@@ -352,7 +350,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     queryFn: () => getUserRecommendations(),
     enabled: !!token,
     onSuccess: async (response: RecommendedUser[]) => {
-      if (response && response.length) {
+      if (response && response?.length) {
         const updated = mergeRecommendations(recommendations, response)
         setRecommendations(updated)
       } else {
@@ -635,7 +633,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       })
     }
   }
-
   const scrollPercentRef = useRef(0)
   const elementWithCommentsWrapperRef = useRef()
   useEffect(() => {
@@ -987,7 +984,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       {isNotificationVisible() == true && !shouldRefreshLikesPromptShow && (
         <NotifyMe />
       )}
-      {!subscription?.is_subscribed &&
+
+      {/* {!subscription?.is_subscribed &&
         isOutOfLikes &&
         !loadingUserRecommendations &&
         !isImageLoading && (
@@ -1004,8 +1002,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               buttonText="Upgrade"
             />
           </UpgradeModalContainer>
-        )}
-      {!isOutOfLikes && !isAnimating && (
+        )}  */}
+      {
         <Reanimated.View style={headerStyle}>
           <DiscoverHeader
             headerComponentHeight={headerComponentHeight}
@@ -1026,7 +1024,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             }
           />
         </Reanimated.View>
-      )}
+      }
 
       <Reanimated.ScrollView
         style={{ marginTop: SCROLL_VIEW_TOP_DISCOVER }}
@@ -1051,8 +1049,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         <>
           <Reanimated.View style={discoverContentStyle}>
             {!loadingUserRecommendations &&
-              !recommendedUser &&
-              !isAnimating && ( //TODO: test and do the same thing for likes you
+              !recommendedUser && ( //TODO: test and do the same thing for likes you
                 <DiscoverEmptyContainer>
                   <DiscoverEmptyState
                     isLocationEnabled={isLocationEnabled}
@@ -1127,7 +1124,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                         refetchUserRecommendations()
                       }
                     }}
-                    setAnimationStatus={setAnimationStatus}
                     parenScrollViewRef={topRef}
                     isScrolling={isScrolling?.current}
                     isMatchDecision={recommendedUser?.interested}
@@ -1162,6 +1158,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     }}
                     mutateUpdateUserProfile={mutateUpdateUserProfile}
                     advanceToNextRecommendation={advanceToNextRecommendation}
+                    isSubscribe={subscription?.is_subscribed}
                   />
                 </Reanimated.View>
               </Box>
@@ -1191,7 +1188,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               image={DislikeIcon}
               size={25}
               imageSize={25}
-              disabled={isOutOfLikes}
               shadowBackground
               onPress={() => {
                 handleDislike()
@@ -1201,7 +1197,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
               <RoundButton
                 image={MessageIconRegular}
                 size={25}
-                disabled={isOutOfLikes}
                 imageSize={30}
                 shadowBackground
                 padding={14}
@@ -1280,11 +1275,6 @@ export const styles = StyleSheet.create({
   },
   width100: { width: '100%' },
   reportIcon: { alignSelf: 'center', paddingRight: 15 },
-  upgradeModal: {
-    marginTop: SCREEN_HEIGHT * 0.05,
-    position: 'absolute',
-    zIndex: 9999,
-  },
   // eslint-disable-next-line
   marginHorizontal20: { marginHorizontal: 20 },
   loaderAnimationStyle: {

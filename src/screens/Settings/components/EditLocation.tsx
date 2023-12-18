@@ -14,7 +14,7 @@ import { useDispatch } from 'react-redux'
 import { PermissionHandler } from '../../../utils/permission-handler'
 import { TGetUserLocationRequest } from '../../../fetchers/locations.types'
 import { getLocationName } from '../../../fetchers/locations'
-import { ActivityIndicator } from 'react-native'
+import { ActivityIndicator, Alert } from 'react-native'
 import { palette } from '../../../theme'
 
 type Props = {
@@ -30,6 +30,10 @@ export const EditLocation: React.FC<Props> = ({ onBackPress }) => {
     {
       onSuccess: () => {
         dispatch(getUserThunk())
+      },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        Alert.alert('Error', err?.response?.data?.msg || 'Location Error')
       },
     }
   )
@@ -56,7 +60,9 @@ export const EditLocation: React.FC<Props> = ({ onBackPress }) => {
       </Box>
       <ReStylePressAble
         disabled={isLoading}
-        onPress={handleUserLocation}
+        onPress={() => {
+          handleUserLocation()
+        }}
         alignItems="center"
         marginTop={'xxxl'}
         backgroundColor="primary"

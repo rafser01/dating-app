@@ -89,15 +89,16 @@
   "likes": {
     "upNext": "Up Next",
     "premiumCanViewLikesAtOnce": "Premium members can view all their likes at once",
-    "youAreNewHereKeepLiking": "You're new here! No likes yet.",
     "youChooseWhetherToConnect": "You choose whether to connect with the people that like you",
     "seeAndMatchByUpgrading": "See and match with who likes you by upgrading to Premium",
-    "emptyLikesDescription": "Likes are more intentional on Gather so don’t worry, you’ll get some soon."
+    "noLikesYet": "No likes yet—we're here to help",
+    "WeCanGetYou": "We can get you seen by more daters, sooner."
   },
   "matches": {
-    "youAreNewHere": "You’re new here! No messages yet.",
-    "emptyMatchesDescription": "When a Like turns into a connection you can chat here.",
-    "whenTwoPeopleAreConnected": "When two people are connected, they can chat"
+    "whenTwoPeopleAreConnected": "When two people are connected, they can chat",
+    "startChat": "Start Chat",
+    "noMatchesRightNow": "No matches right now",
+    "matchesAreMoreIntentional": "Matches are more intentional on Gather. We can \n help improve your chances."
   },
   "settings": {
     "upgradeToPremium": "Upgrade to premium",
@@ -167,15 +168,17 @@
     "3PhotosRequired": "3 photos required",
     "showOffYourPersonality": "Show off your personality!",
     "aVarietyOfPosesAndSettings": "A variety of poses and settings work best.",
-    "getSeenSooner": "Get seen sooner and go on 3x as many dates",
-    "Upgrade": "Upgrade",
     "whatWorks": "What works",
     "HelpCenter": "Help Center",
     "boost": "Boost",
     "superLikes": "Superlikes",
     "whyAreYouLeaving": "Why are you leaving Gather?",
     "howAboutAPauseInstead": "How about a pause instead?",
-    "keepYourAccountWithoutBeingShowToOthers": "Keep your account without being shown to others. You can still chat with your current matches."
+    "keepYourAccountWithoutBeingShowToOthers": "Keep your account without being shown to others. You can still chat with your current matches.",
+    "hereWhatCome": "Here’s what comes with your subscription",
+    "checkItOut": "Check it out",
+    "Upgrade": "Upgrade",
+    "getherSubscriber": "Gather+ Subscriber"
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",
@@ -338,11 +341,11 @@
   "accountModal": {
     "notifications": "Notifications",
     "pushNotification": "Push Notifications",
-    "newLikes": "New likes",
-    "likesRefresh": "Likes refresh",
+    "newLikes": "New Likes",
+    "likesRefresh": "Likes Refresh",
     "email": "Email",
-    "newMessage": "New messages",
-    "newMatches": "New matches",
+    "newMessage": "New Messages",
+    "newMatches": "New Matches",
     "subscription": "Subscription",
     "manageMySubscription": "Manage my subscription",
     "legal": "Legal",
@@ -360,12 +363,22 @@
     "Pause": "Pause",
     "PausingPrevent": "Pausing prevents your profile from being shown to new people. You can still chat with your current matches",
     "deleteAccount": "Delete Account",
-    "pauseAccount": "Pause Account"
+    "pauseAccount": "Pause Account",
+    "Promotions": "Promotions",
+    "Announcements": "Announcements",
+    "ExclusiverOffers": "Exclusive offers and news",
+    "WhatsNewOnGather": "What's new on Gather",
+    "ByHavingThisSetToOff": "By having this set to off, you may miss a connection.",
+    "allNotifications": "All Notifications",
+    "allEmails": "All Emails"
   },
   "pauseAccountModal": {
     "title": "We're pausing your profile",
     "description": "You may still receive a few likes as we pause your profile",
     "okGotIt": "OK got it"
+  },
+  "inRelationShipModal": {
+    "title": "Where did you meet them?"
   },
   "deleteAccountModal": {
     "areYouSure": "Are you sure?",
@@ -402,10 +415,10 @@
   "preferenceModal": {
     "confirmation": "Confirmation",
     "doYouWantToSave": "Do you want to save your settings?",
-    "preferences": "Preferences",
-    "age": "Age",
+    "datingPreferences": "Dating Preferences",
+    "ageRange": "Age Range",
     "twoYearsEitherSide": "See people 2 years either side if I run out",
-    "distance": "Distance",
+    "maximumDistance": "Maximum Distance",
     "upToMilesAway": "Up to %{distance} miles away",
     "seePeopleAway": "See people slightly further away if I run out"
   },

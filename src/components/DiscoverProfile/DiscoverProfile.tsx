@@ -103,7 +103,7 @@ const DiscoverProfile = forwardRef(
       hideHeartIcon,
       setScrollEnabled,
       setSendSuperLikeAnimation,
-      setAnimationStatus,
+
       parenScrollViewRef,
       isMatchDecision,
       updateScrollYPosition,
@@ -114,6 +114,7 @@ const DiscoverProfile = forwardRef(
       mutateUpdateUserProfile,
       advanceToNextRecommendation,
       hasCommentedElement,
+      isSubscribe,
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -421,7 +422,6 @@ const DiscoverProfile = forwardRef(
       onAnimateStop && onAnimateStop()
       setScrollEnabled && setScrollEnabled(true)
       if (isSending) {
-        setAnimationStatus && setAnimationStatus(true)
         const duration = 0
         titleDisplay.value = withTiming(0, { duration })
         commonStyleScale.value = withTiming(1, { duration: DURATION_D }, () => {
@@ -863,7 +863,7 @@ const DiscoverProfile = forwardRef(
                         )
                         onImageLikePress(0)
                       }}
-                      disabled={isOutOfLikes}
+                      // disabled={isOutOfLikes}
                     />
                   </Animated.View>
                 </Animated.View>
@@ -909,7 +909,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(0)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -968,7 +968,7 @@ const DiscoverProfile = forwardRef(
                       )
                       onImageLikePress(1)
                     }}
-                    disabled={isOutOfLikes}
+                    // disabled={isOutOfLikes}
                   />
                 </Animated.View>
               </Animated.View>
@@ -1013,7 +1013,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(1)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1057,7 +1057,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onImageLikePress(2)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1101,7 +1101,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(1)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1145,7 +1145,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(2)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1184,7 +1184,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onImageLikePress(3)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1228,7 +1228,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(2)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}s
                 />
               </Animated.View>
             </Animated.View>
@@ -1306,7 +1306,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onImageLikePress(5)
                   }}
-                  disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1352,6 +1352,8 @@ const DiscoverProfile = forwardRef(
               sendLike={sendLike}
               type={type}
               setSendSuperLikeAnimation={setSendSuperLikeAnimation}
+              isOutOfLikes={isOutOfLikes}
+              isSubscribe={isSubscribe}
             />
           }
         </AnimatedBlurView>

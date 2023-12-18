@@ -3,7 +3,6 @@ import { useQueryClient, useMutation } from 'react-query'
 import { Linking, Platform, Switch, TouchableOpacity, View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { useTheme } from 'styled-components'
-import { List } from 'react-native-paper'
 import FastImage from 'react-native-fast-image'
 import { MaterialIndicator as Indicator } from 'react-native-indicators'
 
@@ -65,6 +64,11 @@ import { DeleteOrPauseDecision } from '../PauseAccountModal/DeleteResonsModal/De
 import InARelationship from '../PauseAccountModal/InARelationshipModal/InARelationship'
 import { DeleteConfirmation } from '../PauseAccountModal/DeleteConformation'
 import { CongratsExcitedModal } from '../PauseAccountModal/CongratsExcitedModal/CongratsExcitedModal'
+import {
+  PushNotificationsModal,
+  EmailNotificationsModal,
+} from '../NotificationsModal'
+import { HIT_SLOP } from '../../constants/staticValue'
 
 const AccountModal = ({
   visible,
@@ -87,21 +91,6 @@ const AccountModal = ({
   const dispatch = useDispatch<AppDispatch>()
   const { conversations } = useSelector((state: RootState) => state.matches)
 
-  const [expandedPush, setExpandedPush] = useState<boolean>(false)
-  const [expandedMail, setExpandedMail] = useState<boolean>(false)
-
-  const [enablePushNewMessage, setEnablePushNewMessage] =
-    useState<boolean>(false)
-  const [enablePushNewMatch, setEnablePushNewMatch] = useState<boolean>(false)
-  const [enablePushNewLike, setEnablePushNewLike] = useState<boolean>(false)
-  const [enablePushLikesRefresh, setEnablePushLikesRefresh] =
-    useState<boolean>(false)
-  const [enableEmailNewMessage, setEnableEmailNewMessage] =
-    useState<boolean>(false)
-  const [enableEmailNewMatch, setEnableEmailNewMatch] = useState<boolean>(false)
-  const [enableEmailNewLike, setEnableEmailNewLike] = useState<boolean>(false)
-  const [enableEmailLikesRefresh, setEnableEmailLikesRefresh] =
-    useState<boolean>(false)
   const [isSubscribed, setProduct] = useState<SubscriptionProduct | undefined>()
 
   const { user } = useSelector((state: RootState) => state.auth)
@@ -111,6 +100,10 @@ const AccountModal = ({
     useState<boolean>(false)
   const [showCongratsExcitedModal, setShowCongratsExcitedModal] =
     useState<boolean>(false)
+  const [showPushNotifModal, setShowPushNotifModal] = useState<boolean>(false)
+  const [showEmailNotificationModal, setShowEmailNotificationModal] =
+    useState<boolean>(false)
+
   const [isGenericLoading, setGenericLoader] = useState<boolean>(false)
   const { mutate: mutateUpdateUserProfile, isLoading } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
@@ -137,14 +130,6 @@ const AccountModal = ({
 
   useEffect(() => {
     if (user) {
-      setEnablePushNewMessage(user.push_enabled_new_messages || false)
-      setEnablePushNewMatch(user.push_enabled_new_matches || false)
-      setEnablePushNewLike(user.push_enabled_new_likes || false)
-      setEnablePushLikesRefresh(user.push_enabled_likes_refresh || false)
-      setEnableEmailNewMessage(user.email_enabled_new_messages || false)
-      setEnableEmailNewMatch(user.email_enabled_new_matches || false)
-      setEnableEmailNewLike(user.email_enabled_new_likes || false)
-      setEnableEmailLikesRefresh(user.email_enabled_likes_refresh || false)
       setUser(user)
     }
   }, [
@@ -282,7 +267,7 @@ const AccountModal = ({
                */}
               <TouchableOpacity
                 onPress={onRequestClose}
-                hitSlop={{ bottom: 20, left: 20, right: 10, top: 20 }}
+                hitSlop={HIT_SLOP}
                 style={styles.closeIcon}>
                 <FastImage source={XIcon} style={styles.closeImage} />
               </TouchableOpacity>
@@ -372,202 +357,41 @@ const AccountModal = ({
                 {translate('accountModal.notifications')}
               </RestyleText>
               <DynamicDivider expandRight={true} />
-              <List.Section style={styles.marginLeft}>
-                <List.Accordion
-                  title={translate('accountModal.pushNotification')}
-                  titleStyle={styles.listItemHeaderStyle}
-                  expanded={expandedPush}
-                  onPress={() => setExpandedPush(!expandedPush)}
-                  style={styles.accordianContainer}>
-                  <List.Item
-                    title={translate('accountModal.newMessage')}
-                    titleStyle={styles.listItemTextStyle}
-                    right={() => (
-                      <Switch
-                        thumbColor={
-                          enablePushNewMessage
-                            ? theme.colors.primary
-                            : '#B4B4B4'
-                        }
-                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                        style={styles.marginRight}
-                        onValueChange={async (value: boolean) => {
-                          await mutateUpdateUserProfile({
-                            push_enabled_new_messages: value,
-                          })
-                          setEnablePushNewMessage(value)
-                        }}
-                        value={enablePushNewMessage}
-                        titleStyle={{ fontFamily: typography['poppins-bold'] }}
-                      />
-                    )}
-                  />
-                  <List.Item
-                    title={translate('accountModal.newMatches')}
-                    titleStyle={styles.listItemTextStyle}
-                    right={() => (
-                      <Switch
-                        thumbColor={
-                          enablePushNewMatch ? theme.colors.primary : '#B4B4B4'
-                        }
-                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                        style={styles.marginRight}
-                        onValueChange={async (value: boolean) => {
-                          await mutateUpdateUserProfile({
-                            push_enabled_new_matches: value,
-                          })
-                          setEnablePushNewMatch(value)
-                        }}
-                        value={enablePushNewMatch}
-                      />
-                    )}
-                  />
-                  <List.Item
-                    title={translate('accountModal.newLikes')}
-                    titleStyle={styles.listItemTextStyle}
-                    right={() => (
-                      <Switch
-                        thumbColor={
-                          enablePushNewLike ? theme.colors.primary : '#B4B4B4'
-                        }
-                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                        style={styles.marginRight}
-                        onValueChange={async (value: boolean) => {
-                          await mutateUpdateUserProfile({
-                            push_enabled_new_likes: value,
-                          })
-                          setEnablePushNewLike(value)
-                        }}
-                        value={enablePushNewLike}
-                      />
-                    )}
-                  />
-                  <List.Item
-                    title={translate('accountModal.likesRefresh')}
-                    titleStyle={styles.listItemTextStyle}
-                    right={() => (
-                      <Switch
-                        thumbColor={
-                          enablePushLikesRefresh
-                            ? theme.colors.primary
-                            : '#B4B4B4'
-                        }
-                        trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                        style={styles.marginRight}
-                        onValueChange={async (value: boolean) => {
-                          mutateUpdateUserProfile({
-                            push_enabled_likes_refresh: value,
-                          })
-                          setEnablePushLikesRefresh(value)
-                        }}
-                        value={enablePushLikesRefresh}
-                      />
-                    )}
-                  />
-                </List.Accordion>
-                <DynamicDivider />
-                {user?.email && (
-                  <>
-                    <List.Accordion
-                      title={translate('accountModal.email')}
-                      expanded={expandedMail}
-                      onPress={() => setExpandedMail(!expandedMail)}
-                      style={styles.accordianContainer}
-                      titleStyle={styles.listItemHeaderStyle}>
-                      <List.Item
-                        title={translate('accountModal.newMessage')}
-                        titleStyle={styles.listItemTextStyle}
-                        right={() => (
-                          <Switch
-                            thumbColor={
-                              enableEmailNewMessage
-                                ? theme.colors.primary
-                                : '#B4B4B4'
-                            }
-                            trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                            style={styles.marginRight}
-                            onValueChange={async (value: boolean) => {
-                              12
-                              await mutateUpdateUserProfile({
-                                email_enabled_new_messages: value,
-                              })
-                              setEnableEmailNewMessage(value)
-                            }}
-                            value={enableEmailNewMessage}
-                          />
-                        )}
-                      />
-                      <List.Item
-                        title={translate('accountModal.newMatches')}
-                        titleStyle={styles.listItemTextStyle}
-                        right={() => (
-                          <Switch
-                            thumbColor={
-                              enableEmailNewMatch
-                                ? theme.colors.primary
-                                : '#B4B4B4'
-                            }
-                            trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                            style={styles.marginRight}
-                            onValueChange={async (value: boolean) => {
-                              await mutateUpdateUserProfile({
-                                email_enabled_new_matches: value,
-                              })
-                              setEnableEmailNewMatch(value)
-                            }}
-                            value={enableEmailNewMatch}
-                          />
-                        )}
-                      />
-                      <List.Item
-                        title={translate('accountModal.newLikes')}
-                        titleStyle={styles.listItemTextStyle}
-                        right={() => (
-                          <Switch
-                            thumbColor={
-                              enableEmailNewLike
-                                ? theme.colors.primary
-                                : '#B4B4B4'
-                            }
-                            trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                            style={styles.marginRight}
-                            onValueChange={async (value: boolean) => {
-                              await mutateUpdateUserProfile({
-                                email_enabled_new_likes: value,
-                              })
-                              setEnableEmailNewLike(value)
-                            }}
-                            value={enableEmailNewLike}
-                          />
-                        )}
-                      />
-                      <List.Item
-                        title={translate('accountModal.likesRefresh')}
-                        titleStyle={styles.listItemTextStyle}
-                        right={() => (
-                          <Switch
-                            thumbColor={
-                              enableEmailLikesRefresh
-                                ? theme.colors.primary
-                                : '#B4B4B4'
-                            }
-                            trackColor={{ true: '#D3D3D3', false: '#D3D3D3' }}
-                            style={styles.marginRight}
-                            onValueChange={async (value: boolean) => {
-                              mutateUpdateUserProfile({
-                                email_enabled_likes_refresh: value,
-                              })
-                              setEnableEmailLikesRefresh(value)
-                            }}
-                            value={enableEmailLikesRefresh}
-                          />
-                        )}
-                      />
-                    </List.Accordion>
-                    <DynamicDivider />
-                  </>
-                )}
-              </List.Section>
+              <TouchableOpacity
+                style={styles.buttonStyle}
+                onPress={() => {
+                  setShowPushNotifModal(true)
+                }}>
+                <RestyleText
+                  fontFamily={typography['poppins-medium']}
+                  fontSize={14}
+                  color="black"
+                  paddingVertical={'large'}>
+                  {translate('accountModal.pushNotification')}
+                </RestyleText>
+                <SettingsContainerItemIcon
+                  source={ArrowRightIcon}
+                  style={styles.arrowIcon}
+                />
+              </TouchableOpacity>
+              <DynamicDivider />
+              <TouchableOpacity
+                style={styles.buttonStyle}
+                onPress={() => {
+                  setShowEmailNotificationModal(true)
+                }}>
+                <RestyleText
+                  fontFamily={typography['poppins-medium']}
+                  fontSize={14}
+                  color="black"
+                  paddingVertical={'large'}>
+                  {translate('accountModal.email')}
+                </RestyleText>
+                <SettingsContainerItemIcon
+                  source={ArrowRightIcon}
+                  style={styles.arrowIcon}
+                />
+              </TouchableOpacity>
               {/* =-=-= Subscription =-=-= */}
               {isSubscribed ? (
                 <TouchableOpacity
@@ -779,6 +603,22 @@ const AccountModal = ({
               mutateDeleteAccount()
               setShowCongratsExcitedModal(false)
             }}
+          />
+        ) : null}
+        {showPushNotifModal ? (
+          <PushNotificationsModal
+            visible={showPushNotifModal}
+            onCloseModal={() => setShowPushNotifModal(false)}
+            user={user}
+            mutateUpdateUserProfile={mutateUpdateUserProfile}
+          />
+        ) : null}
+        {showEmailNotificationModal ? (
+          <EmailNotificationsModal
+            user={user}
+            visible={showEmailNotificationModal}
+            onCloseModal={() => setShowEmailNotificationModal(false)}
+            mutateUpdateUserProfile={mutateUpdateUserProfile}
           />
         ) : null}
       </AccountModalContent>

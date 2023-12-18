@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react'
 import Image from '../../components/Image'
 import { useMutation, useQueryClient } from 'react-query'
 import { BlurView } from '@react-native-community/blur'
-import { Platform, RefreshControl, View, Image as RNImage } from 'react-native'
-
+import { Platform, View, Image as RNImage, StyleSheet } from 'react-native'
+// import { RefreshControl, ScrollView } from 'react-native'
 import { updateUserProfile } from '../../fetchers/users'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { TUserUpdateRequest, TUser } from '../../fetchers/users.types'
@@ -12,8 +12,6 @@ import LikeCard from '../../components/LikeCard'
 import { LikesProps } from './Likes.props'
 import TutorialModal from '../../components/TutorialModal'
 import {
-  LikesContainer,
-  LikesEmptyContainer,
   UpgradeModalContainer,
   PhotoCardContainer,
   LikeCardName,
@@ -32,6 +30,8 @@ import { getUserInterestedThunk } from '../../store/likes'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { useIAP, withIAPContext } from 'react-native-iap'
 import { ampli } from '../../ampli'
+import EmptyLikesImageSrc from '../../assets/icons/EmptyLikesImage.png'
+import { Box } from '../../components/Box'
 
 const LikesScreen = ({ navigation }: LikesProps) => {
   const dispatch = useDispatch<AppDispatch>()
@@ -87,7 +87,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     <>
       <LikeCardContainer
         onPress={() => {
-          if (subscription) {
+          if (!subscription) {
+            navigation.navigate('SUBSCRIPTION_SCREEN')
+          } else {
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
               index: 0,
@@ -125,32 +127,33 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     </>
   )
   return (
-    <LikesContainer>
+    <Box style={RNstyles.likesContainer}>
       {interestedUsersData?.length === 0 ? (
-        <LikesEmptyContainer
-          contentContainerStyle={styles.emptyContainerStyle}
-          refreshControl={
-            <RefreshControl
-              refreshing={false}
-              onRefresh={() => dispatch(getUserInterestedThunk())}
-            />
-          }
-          showsVerticalScrollIndicator={false}>
+        <View
+          style={styles.emptyContainerStyle}
+          // refreshControl={
+          //   <RefreshControl
+          //     refreshing={false}
+          //     onRefresh={() => dispatch(getUserInterestedThunk())}
+          //   />
+          // }
+          //showsVerticalScrollIndicator={false}
+        >
           <EmptySection
             loading={isLoadingUserInterested}
-            message={translate('likes.youAreNewHereKeepLiking')}
+            message={translate('likes.noLikesYet')}
             Image={
               <RNImage
-                source={require('../../assets/icons/EmptyLikes.png')}
+                source={EmptyLikesImageSrc}
                 style={{
-                  width: SCREEN_WIDTH * 0.6,
-                  height: SCREEN_HEIGHT * 0.3,
+                  width: SCREEN_WIDTH * 0.65,
+                  height: SCREEN_HEIGHT * 0.325,
                 }}
               />
             }
-            description={translate('likes.emptyLikesDescription')}
+            description={translate('likes.WeCanGetYou')}
           />
-        </LikesEmptyContainer>
+        </View>
       ) : (
         interestedUsersData?.length && (
           <LikesListContainer
@@ -166,12 +169,13 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 key={index}
                 index={index}
                 disabled={subscription ? false : true} //Changed to false since moenetisation is postponed.
-                onPressed={() =>
+                onPressed={() => {
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
                     user: item,
-                    index,
+                    index: index + 1,
                   })
-                }
+                }}
+                subscription={subscription}
               />
             )}
             onRefresh={() => dispatch(getUserInterestedThunk())}
@@ -212,8 +216,16 @@ const LikesScreen = ({ navigation }: LikesProps) => {
         ms={5000}
         tutorial={translate('likes.youChooseWhetherToConnect')}
       />
-    </LikesContainer>
+    </Box>
   )
 }
 
 export default withIAPContext(LikesScreen)
+
+const RNstyles = StyleSheet.create({
+  likesContainer: {
+    flex: 1,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+  },
+})

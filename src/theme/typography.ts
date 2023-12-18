@@ -30,4 +30,6 @@ export const typography: Record<Fonts, string> = {
   'TiemposHeadline-Semibold': 'TiemposHeadline-Semibold',
   'TiemposHeadline-Medium': 'TiemposHeadline-Medium',
   'TiemposHeadline-Bold': 'TiemposHeadline-Bold',
+  Goulong: 'Goulong',
+  GoulongBold: 'GoulongBold',
 }

@@ -16,6 +16,7 @@ import { SignUpLocationProps } from './SignUpLocation.props'
 import { PermissionHandler } from '../../utils/permission-handler'
 import {
   ActivityIndicator,
+  Alert,
   Linking,
   Platform,
   StyleProp,
@@ -38,6 +39,7 @@ import { RestyleText } from '../../components/ReStyleText'
 import { Box } from '../../components/Box'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { MORE_INFO } from '../../components/ProgressBar/ProgressBar.type'
+import useGoBack from '../../hooks/use-goBack'
 
 const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   const queryClient = useQueryClient()
@@ -49,6 +51,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   // const [progress, setProgress] = useState(
   //   onboardingProgress('SIGN_UP_LOCATION_SCREEN', false)
   // )
+  const goBack = useGoBack()
   const dispatch = useDispatch<AppDispatch>()
   const from = route.params ? route.params.from : 'auth'
   const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>({
@@ -102,7 +105,10 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
           ampli.clickEnableMyLocation({ location: response?.name })
         }
       },
-      onError: () => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onError: (err: any) => {
+        Alert.alert('Error', err?.response?.data?.msg || 'Location Error')
+        setEnabledLocation(true)
         setLoading(false)
       },
     }
@@ -161,7 +167,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       navigation.navigate('SIGN_UP_GENDER_SCREEN')
     }
     if (from === 'settings') {
-      navigation.goBack()
+      goBack()
     }
   }
 
