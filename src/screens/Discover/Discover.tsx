@@ -350,7 +350,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     queryFn: () => getUserRecommendations(),
     enabled: !!token,
     onSuccess: async (response: RecommendedUser[]) => {
-      if (response && response.length) {
+      if (response && response?.length) {
         const updated = mergeRecommendations(recommendations, response)
         setRecommendations(updated)
       } else {
