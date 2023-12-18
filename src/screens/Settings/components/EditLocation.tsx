@@ -32,9 +32,9 @@ export const EditLocation: React.FC<Props> = ({ onBackPress }) => {
         dispatch(getUserThunk())
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err : any) => {
+      onError: (err: any) => {
         Alert.alert('Error', err?.response?.data?.msg || 'Location Error')
-      }
+      },
     }
   )
   const handleUserLocation = async () => {

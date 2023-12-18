@@ -51,7 +51,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
   // const [progress, setProgress] = useState(
   //   onboardingProgress('SIGN_UP_LOCATION_SCREEN', false)
   // )
-  const goBack = useGoBack();
+  const goBack = useGoBack()
   const dispatch = useDispatch<AppDispatch>()
   const from = route.params ? route.params.from : 'auth'
   const { data: user, isLoading: loadingUser } = useQuery<TUser, Error>({
@@ -106,7 +106,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
         }
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onError: (err : any) => {
+      onError: (err: any) => {
         Alert.alert('Error', err?.response?.data?.msg || 'Location Error')
         setEnabledLocation(true)
         setLoading(false)
@@ -140,7 +140,6 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
     if (status) {
       const location = await Location.getCurrentPositionAsync({
         accuracy: Location.Accuracy.Balanced,
-        
       })
       addAuthBreadCrumbs(
         'SIGN_UP_LOCATION_SCREEN',
