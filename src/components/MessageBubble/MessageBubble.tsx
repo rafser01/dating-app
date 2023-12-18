@@ -27,12 +27,14 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
             color: palette.black2,
             paddingVertical: 4,
             fontSize: FONT_SIZE,
+            lineHeight: FONT_SIZE * 1.5
           },
           right: {
             fontFamily: typography.Goulong,
             color: palette.white,
             paddingVertical: 4,
             fontSize: FONT_SIZE,
+            lineHeight: FONT_SIZE * 1.5
           },
         }}
         wrapperStyle={{

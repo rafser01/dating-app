@@ -15,6 +15,8 @@ import { styles } from '../MessageList.styled'
 import { Box } from '../../Box'
 import ArrowTopIcon from '../../../assets/icons/arrow_top.png'
 import { InputComposer } from './InputComposer'
+import useKeyboardListener from '../../../hooks/use-keyboardListener/useKeyboardListener'
+import { useKeyboardEvent } from '../../../hooks/use-keyboard-event/useKeyboardEvent'
 type Props = {
   onSend: (message: string) => void
   props: unknown
@@ -32,6 +34,7 @@ export const CustomInputToolbar: React.FC<Props> = ({
   source = 'chat',
 }) => {
   const DynamicView = Platform.OS == 'ios' ? KeyboardAvoidingView : View
+  // const {} = useKeyboardListener()
   useEffect(() => {
     if (Platform.OS == 'android') {
       setAdjustResize()
