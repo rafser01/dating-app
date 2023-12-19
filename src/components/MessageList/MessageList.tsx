@@ -20,7 +20,7 @@ import { registerForPushNotificationsAsync } from '../../utils/push-notification
 import { getUserProfile } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import MessageBubble from '../../components/MessageBubble'
-import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
+// import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
 import {
   SendbirdIncomingMessage,
   useSendbirdContext,
@@ -55,12 +55,16 @@ import {
 import { ampli } from '../../ampli'
 import { Box } from '../Box'
 import { CustomInputToolbar } from './components/CustomInputToolbar'
+import useKeyboardListener from '../../hooks/use-keyboardListener'
 type Props = {
   authUser: TUser
   conversation: TConversation
 }
 
 const MessageList = ({ authUser, conversation }: Props) => {
+  const { numberOfLine } = useSelector((state: RootState) => state.keyboardSlice)
+  const [bottomOffset, setBottomOffset] = useState(undefined);
+  console.log(numberOfLine)
   const composerInputRef = useRef(null)
   const pushToken = registerForPushNotificationsAsync()
   const [showNotifation, setShowNotification] = useState<boolean>(false)
@@ -79,6 +83,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
     queryFn: () => getUserProfile(conversationUserChat?.user_id || ''),
     enabled: !!conversationUserChat,
   })
+  const {keyboardVisible} = useKeyboardListener()
 
   const compareAndUpdate = (origin: TUser | unknown, updated: TUser) => {
     if (origin && updated) {
@@ -241,7 +246,27 @@ const MessageList = ({ authUser, conversation }: Props) => {
       return formatMsgs
     }
   }
-
+  // whole screen up when text box increase
+  useEffect(() => {
+    let offset;
+    if (Platform.OS === 'ios') {
+      switch (numberOfLine) {
+        case 1:
+          offset = 0;
+          break;
+        case 2:
+          offset = -20;
+          break;
+        case 3:
+          offset = -60;
+          break;
+        default:
+          offset = numberOfLine >= 4 ? -40 : undefined;
+      }
+    }
+    setBottomOffset(offset);
+  }, [numberOfLine,bottomOffset]);
+console.log(bottomOffset, "bottom offset")
   const handleSend = async (message: string) => {
     if (!conversation) {
       captureException(
@@ -383,7 +408,8 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
   }
   return (
-    <Box marginBottom={'xxxl'} flex={1}>
+
+    <Box marginBottom={keyboardVisible ? 'small' : 'medium'} flex={1}>
       {showNotifation && conversationUser && !pushToken ? (
         <NotificationAlert
           onClose={() => setShowNotification(false)}
@@ -401,9 +427,8 @@ const MessageList = ({ authUser, conversation }: Props) => {
           isTyping
           infiniteScroll
           placeholder={translate('common.sendAMessage')}
-          bottomOffset={
-            Platform.OS === 'ios' ? giftedKeyboardOffset() - 20 : undefined
-          }
+          isCustomViewBottom={true}
+          // bottomOffset={bottomOffset}
           onSend={(messages: IMessage[]) => {
             messages.forEach(async (message: IMessage) => {
               await handleSend(message.text)
@@ -533,6 +558,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
           }}
           maxComposerHeight={isDeleted ? 0 : undefined}
           minInputToolbarHeight={isDeleted ? 0 : undefined}
+          // minInputToolbarHeight={numberOfLine > 2 && isDeleted ? 60 : 20}
+          // minComposerHeight={100}
+          // alignTop={true}
         />
       )}
     </Box>

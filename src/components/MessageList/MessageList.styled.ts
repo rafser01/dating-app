@@ -49,8 +49,16 @@ export const styles = StyleSheet.create({
     width: SCREEN_WIDTH * 0.65,
     height: SCREEN_HEIGHT * 0.26,
   },
-  messageContainer: { marginTop: Platform.OS == 'ios' ? -40 : -20 },
+  // messageContainer: { marginTop: Platform.OS == 'ios' ? -40 : -20 },
+  messageContainer: {
+    // remove all negative 
+    // marginBottom: 50
+    paddingBottom: 5
+  },
   inputToolBarStyle: {
+    position: 'relative',
+    // bottom: 0,
+    marginTop: 20,
     borderTopWidth: 0,
     backgroundColor: Platform.OS == 'ios' ? palette.transparent : palette.white,
   },

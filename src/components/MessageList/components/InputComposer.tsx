@@ -1,4 +1,4 @@
-import React, { MutableRefObject, useRef } from 'react'
+import React, { MutableRefObject, useRef, useState } from 'react'
 import { ReStyleTextInput } from '../../ReStyleText'
 import { Platform, StyleSheet, TextInput } from 'react-native'
 import Animated, {
@@ -9,6 +9,7 @@ import Animated, {
 import { palette, typography } from '../../../theme'
 import { SCREEN_WIDTH } from '../../../constants'
 import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
+import { useLineCount } from '../../../hooks/use-inputLineCount/useLineCount'
 
 /*
  * font size - iphone 11
@@ -28,6 +29,8 @@ export const InputComposer: React.FC<Props> = ({
   composerProps,
   onTextChanged,
 }) => {
+  const [text, setText] = useState('');
+  const lineCount = useLineCount(text)
   const borderRadius = useSharedValue(30)
   const composerMinHeight = useSharedValue(50)
   const perLineHeight = useRef(Platform.OS == 'ios' ? 1 : 17)
@@ -55,6 +58,8 @@ export const InputComposer: React.FC<Props> = ({
         {...composerProps}
         multiline={true}
         onContentSizeChange={(event) => {
+         
+
           composerMinHeight.value = withTiming(
             default_height + event.nativeEvent.contentSize.height,
             { duration: 500 }
@@ -71,6 +76,7 @@ export const InputComposer: React.FC<Props> = ({
         }}
         style={styles.inputTextStyle}
         onChangeText={(text) => {
+          setText(text)
           onTextChanged && onTextChanged(text)
         }}
       />
@@ -80,7 +86,6 @@ export const InputComposer: React.FC<Props> = ({
 
 const styles = StyleSheet.create({
   inputTextStyle: {
-    /* [dynamicCSS('fontSize', 17),{fontFamily: typography.Goulong}] */
     fontFamily: typography.Goulong,
     fontSize: FONT_SIZE,
   },

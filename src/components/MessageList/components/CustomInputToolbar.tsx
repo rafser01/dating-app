@@ -16,7 +16,10 @@ import { Box } from '../../Box'
 import ArrowTopIcon from '../../../assets/icons/arrow_top.png'
 import { InputComposer } from './InputComposer'
 import useKeyboardListener from '../../../hooks/use-keyboardListener/useKeyboardListener'
-import { useKeyboardEvent } from '../../../hooks/use-keyboard-event/useKeyboardEvent'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../../store'
+import { useLineCount } from '../../../hooks/use-inputLineCount/useLineCount'
+
 type Props = {
   onSend: (message: string) => void
   props: unknown
@@ -34,7 +37,10 @@ export const CustomInputToolbar: React.FC<Props> = ({
   source = 'chat',
 }) => {
   const DynamicView = Platform.OS == 'ios' ? KeyboardAvoidingView : View
-  // const {} = useKeyboardListener()
+  const {keyboardVisible} = useKeyboardListener()
+  const { bottomMargin,numberOfLine } = useSelector((state: RootState) => state.keyboardSlice)
+  
+// console.log(visible, bottomMargin, "=== hello world ===")
   useEffect(() => {
     if (Platform.OS == 'android') {
       setAdjustResize()
@@ -52,9 +58,10 @@ export const CustomInputToolbar: React.FC<Props> = ({
       <InputToolbar
         {...props}
         containerStyle={
-          source == 'chat'
+          [source == 'chat'
             ? styles.inputToolBarStyle
-            : styles.inputToolBarForProfile
+            : styles.inputToolBarForProfile]
+            {}
         }
         renderSend={() => (
           <TouchableOpacity

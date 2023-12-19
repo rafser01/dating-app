@@ -5,7 +5,7 @@ import common from './common'
 import likes from './likes'
 import navigation from './navigation'
 import SignupSlice from './signup/Signup.slice'
-import KeyboardSlice from './common/Keyboard.slice'
+import KeyboardSlice from './common/keyboard/Keyboard.slice'
 const rootReducer = combineReducers({
   auth: user,
   matches: matches,

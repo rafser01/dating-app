@@ -2,10 +2,10 @@ import React, { useEffect } from 'react'
 
 import { useSendbirdContext } from '../../contexts/senbird'
 import MessageList from '../../components/MessageList'
-import { ChatContainer } from './Chat.styled'
-
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
+import { SafeAreaView, StyleSheet } from 'react-native'
+import { palette } from '../../theme'
 
 const ChatScreen = () => {
   const { user } = useSelector((state: RootState) => state.auth)
@@ -24,10 +24,17 @@ const ChatScreen = () => {
   }, [user?.id, conversations?.data?.length])
 
   return (
-    <ChatContainer>
-      {user && <MessageList authUser={user} conversation={conversation} />}
-    </ChatContainer>
+    <SafeAreaView style={styles.chatContainer}>
+        {user && <MessageList authUser={user} conversation={conversation} />}
+    </SafeAreaView>
   )
 }
 
 export default ChatScreen
+
+const styles = StyleSheet.create({
+  chatContainer: {
+    flex: 1,
+    backgroundColor: palette.background
+  },
+})
