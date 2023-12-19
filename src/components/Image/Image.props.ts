@@ -5,4 +5,5 @@ export type ImageProps = {
   style: StyleProp<ImageStyle>
   loaderStyle?: StyleProp<ViewStyle>
   onLoadEnd?: () => void
+  onLoadStart?: () => void
 }

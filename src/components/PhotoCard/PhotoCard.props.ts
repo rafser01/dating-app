@@ -5,4 +5,5 @@ export interface PhotoCardProps {
   imageStyle?: ImageStyle
   isAnimate?: boolean
   onLoadEnd?: () => void
+  hasImageLoader?: boolean
 }
