@@ -58,8 +58,6 @@ export const InputComposer: React.FC<Props> = ({
         {...composerProps}
         multiline={true}
         onContentSizeChange={(event) => {
-         
-
           composerMinHeight.value = withTiming(
             default_height + event.nativeEvent.contentSize.height,
             { duration: 500 }

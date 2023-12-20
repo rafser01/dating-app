@@ -56,6 +56,8 @@ import { ampli } from '../../ampli'
 import { Box } from '../Box'
 import { CustomInputToolbar } from './components/CustomInputToolbar'
 import useKeyboardListener from '../../hooks/use-keyboardListener'
+// import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
+import { IS_IOS } from '../../constants/breakpoint'
 type Props = {
   authUser: TUser
   conversation: TConversation
@@ -64,7 +66,6 @@ type Props = {
 const MessageList = ({ authUser, conversation }: Props) => {
   const { numberOfLine } = useSelector((state: RootState) => state.keyboardSlice)
   const [bottomOffset, setBottomOffset] = useState(undefined);
-  console.log(numberOfLine)
   const composerInputRef = useRef(null)
   const pushToken = registerForPushNotificationsAsync()
   const [showNotifation, setShowNotification] = useState<boolean>(false)
@@ -255,18 +256,18 @@ const MessageList = ({ authUser, conversation }: Props) => {
           offset = 0;
           break;
         case 2:
-          offset = -20;
+          offset = 2;
           break;
         case 3:
-          offset = -60;
+          offset = 5;
           break;
         default:
-          offset = numberOfLine >= 4 ? -40 : undefined;
+          offset = numberOfLine >= 4 ? 6 : undefined;
       }
     }
     setBottomOffset(offset);
   }, [numberOfLine,bottomOffset]);
-console.log(bottomOffset, "bottom offset")
+
   const handleSend = async (message: string) => {
     if (!conversation) {
       captureException(
@@ -409,7 +410,7 @@ console.log(bottomOffset, "bottom offset")
   }
   return (
 
-    <Box marginBottom={keyboardVisible ? 'small' : 'medium'} flex={1}>
+    <Box flex={1}>
       {showNotifation && conversationUser && !pushToken ? (
         <NotificationAlert
           onClose={() => setShowNotification(false)}
@@ -421,14 +422,14 @@ console.log(bottomOffset, "bottom offset")
         <MessageListShimmer />
       ) : (
         <GiftedChat
-          messagesContainerStyle={[styles.messageContainer]}
+          messagesContainerStyle={numberOfLine <= 2 ? styles.messageContainerPaddingZero : styles.messageContainerPaddingTen}
           dateFormat="llll"
           scrollToBottom
           isTyping
           infiniteScroll
           placeholder={translate('common.sendAMessage')}
           isCustomViewBottom={true}
-          // bottomOffset={bottomOffset}
+          bottomOffset={IS_IOS ? bottomOffset : undefined}
           onSend={(messages: IMessage[]) => {
             messages.forEach(async (message: IMessage) => {
               await handleSend(message.text)

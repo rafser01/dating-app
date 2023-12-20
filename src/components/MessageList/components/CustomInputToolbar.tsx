@@ -60,9 +60,10 @@ export const CustomInputToolbar: React.FC<Props> = ({
         containerStyle={
           [source == 'chat'
             ? styles.inputToolBarStyle
-            : styles.inputToolBarForProfile]
-            {}
+            : styles.inputToolBarForProfile]        
         }
+        primaryStyle={{ height: 45}}
+        // accessoryStyle={{marginBottom: 100}}
         renderSend={() => (
           <TouchableOpacity
             activeOpacity={Platform.OS == 'android' ? 0.5 : 1}
