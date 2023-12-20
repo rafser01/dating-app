@@ -792,6 +792,7 @@ const DiscoverProfile = forwardRef(
           <ChildBlurView style={image1Style}>
             <Animated.View ref={pic1ViewRef} collapsable={false}>
               <PhotoCard
+                hasImageLoader={true}
                 onLoadEnd={() =>
                   dispatch(updateImageLoader({ key: '0', value: false }))
                 }
