@@ -237,7 +237,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         async (openChannel, error) => {
           if (error) {
             captureException(
-              error as Error,
+              new Error(`getChannel error ${error}`),
               SENTRY_LOG_SENDBIRD.OPEN_CHANNEL_ISSUE,
               'Open channel issue'
             )
@@ -250,7 +250,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
             async (message: UserMessage, error) => {
               if (error) {
                 captureException(
-                  error as Error,
+                  new Error(`Sending message error ${error}`),
                   SENTRY_LOG.SENDBIRD,
                   'Sending message error'
                 )
