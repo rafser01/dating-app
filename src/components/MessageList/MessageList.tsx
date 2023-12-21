@@ -6,7 +6,7 @@ import {
   MessageImage,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
-import { Alert, Platform, View } from 'react-native'
+import { Alert, Platform, StyleSheet, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { useDispatch } from 'react-redux'
 import { MaterialIndicator as Indicator } from 'react-native-indicators'
@@ -20,14 +20,13 @@ import { registerForPushNotificationsAsync } from '../../utils/push-notification
 import { getUserProfile } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import MessageBubble from '../../components/MessageBubble'
-import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
+// import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
 import {
   SendbirdIncomingMessage,
   useSendbirdContext,
 } from '../../contexts/senbird'
 import formatMessages, { sortMessageBy } from '../../utils/format-messages'
 import Image from '../../components/Image'
-import { DateView, DayText, TimeText, styles } from './MessageList.styled'
 import { TConversation } from '../../fetchers/conversations.types'
 
 import NotificationAlert from './components/NotificationAlert'
@@ -63,13 +62,22 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
-import { palette } from '../../theme'
+import { palette, typography } from '../../theme'
+import { IS_IOS } from '../../constants/breakpoint'
+import { Box } from '../Box'
+import { RestyleText } from '../ReStyleText'
+import useKeyboardListener from '../../hooks/use-keyboardListener'
 type Props = {
   authUser: TUser
   conversation: TConversation
 }
 
 const MessageList = ({ authUser, conversation }: Props) => {
+  const { numberOfLine } = useSelector(
+    (state: RootState) => state.keyboardSlice
+  )
+  const { keyboardVisible } = useKeyboardListener()
+  const [bottomOffset, setBottomOffset] = useState(undefined)
   const composerInputRef = useRef(null)
   const pushToken = registerForPushNotificationsAsync()
   const [showNotifation, setShowNotification] = useState<boolean>(false)
@@ -244,6 +252,28 @@ const MessageList = ({ authUser, conversation }: Props) => {
       return formatMsgs
     }
   }
+  // whole screen up when text box increase
+  useEffect(() => {
+    let offset
+    if (Platform.OS === 'ios') {
+      switch (numberOfLine) {
+        case 1:
+          offset = 0
+          break
+        case 2:
+          offset = 3
+          break
+        case 3:
+          offset = 6
+          break
+        default:
+          offset = numberOfLine >= 4 ? 7 : undefined
+      }
+    }
+    setBottomOffset(offset)
+  }, [numberOfLine, bottomOffset])
+
+  // dynamic padding style
 
   const handleSend = async (message: string) => {
     if (!conversation) {
@@ -354,6 +384,14 @@ const MessageList = ({ authUser, conversation }: Props) => {
     isSendBirdConnected,
   ])
 
+  useEffect(() => {
+    if (keyboardVisible) {
+      isKeyboardVisible.value = withTiming(1, { duration: 100 })
+    } else {
+      isKeyboardVisible.value = withTiming(0, { duration: 100 })
+    }
+  }, [keyboardVisible])
+
   const refetchEarlierMessage = async () => {
     const channelUrl = conversation?.channel_url
     if (!channelUrl) {
@@ -395,6 +433,21 @@ const MessageList = ({ authUser, conversation }: Props) => {
       setNoMoreMessages(false)
     }
   }
+
+  const getMessageContainerStyle = (numberOfLine: number) => {
+    if (numberOfLine == 1) {
+      return styles.messageContainerPaddingFive
+    } else if (numberOfLine == 2) {
+      return styles.messageContainerPaddingTen
+    } else if (numberOfLine == 3) {
+      return styles.messageContainerPaddingTwenty
+    } else if (numberOfLine >= 4) {
+      return styles.messageContainerPaddingFourty
+    } else {
+      return styles.messageContainerPaddingZero
+    }
+  }
+
   const isMessageLoading = useSharedValue(0)
   const loaderStyle = useAnimatedStyle(() => ({
     width: SCREEN_WIDTH,
@@ -412,10 +465,11 @@ const MessageList = ({ authUser, conversation }: Props) => {
     backgroundColor: palette.transparent,
     opacity: interpolate(isMessageLoading.value, [0, 1], [0, 1]),
   }))
+  const isKeyboardVisible = useSharedValue(0)
   return (
     <Animated.View
       style={useAnimatedStyle(() => ({
-        marginBottom: 48,
+        marginBottom: interpolate(isKeyboardVisible.value, [0, 1], [24, 16]),
         flex: 1,
       }))}>
       {showNotifation && conversationUser && !pushToken ? (
@@ -426,15 +480,14 @@ const MessageList = ({ authUser, conversation }: Props) => {
       ) : null}
 
       <GiftedChat
-        messagesContainerStyle={[styles.messageContainer]}
+        messagesContainerStyle={getMessageContainerStyle(numberOfLine)}
         dateFormat="llll"
         scrollToBottom
         isTyping
         infiniteScroll
+        isCustomViewBottom={true}
         placeholder={translate('common.sendAMessage')}
-        bottomOffset={
-          Platform.OS === 'ios' ? giftedKeyboardOffset() - 20 : undefined
-        }
+        bottomOffset={IS_IOS ? bottomOffset : undefined}
         onSend={(ms: IMessage[]) => {
           ms.forEach(async (message: IMessage) => {
             await handleSend(message.text)
@@ -468,10 +521,10 @@ const MessageList = ({ authUser, conversation }: Props) => {
             messageDate - previousMessageDate > ONE_HOUR_IN_MS
           ) {
             return (
-              <DateView>
-                <DayText>{dayString}</DayText>
-                <TimeText>{timeString}</TimeText>
-              </DateView>
+              <Box style={styles.dateView}>
+                <RestyleText style={styles.dayText}>{dayString}</RestyleText>
+                <RestyleText style={styles.dayText}>{timeString}</RestyleText>
+              </Box>
             )
           }
         }}
@@ -558,3 +611,53 @@ const MessageList = ({ authUser, conversation }: Props) => {
 }
 
 export default MessageList
+
+export const styles = StyleSheet.create({
+  imageStyle: {
+    width: 35,
+    height: 35,
+    borderRadius: 20,
+  },
+  loaderStyle: {
+    marginLeft: 15,
+    marginTop: 15,
+  },
+  renderEarlierMessageLoader: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  customImageStyle: {
+    width: SCREEN_WIDTH * 0.65,
+    height: SCREEN_HEIGHT * 0.26,
+  },
+  /* :::Here is Bottom padding:::
+   * Line 1: 5
+   * Line 2: 20
+   * Line 3: 40
+   * Line 4: 45
+   */
+  messageContainerPaddingZero: {
+    paddingBottom: 0,
+  },
+  messageContainerPaddingFive: {
+    paddingBottom: 5,
+  },
+  messageContainerPaddingTen: {
+    paddingBottom: 20,
+  },
+  messageContainerPaddingTwenty: {
+    paddingBottom: 40,
+  },
+  messageContainerPaddingFourty: {
+    paddingBottom: 45,
+  },
+  dateView: {
+    alignSelf: 'center',
+    flexDirection: 'row',
+  },
+  dayText: {
+    fontFamily: typography['poppins-bold'],
+    color: palette.disabled,
+    fontSize: 10,
+  },
+})

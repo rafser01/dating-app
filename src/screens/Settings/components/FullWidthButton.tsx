@@ -56,7 +56,7 @@ const FullWidthButton: React.FC<ButtonProps> = ({
               bg={bg}>
               <RNImage
                 source={imgSrc}
-                style={[dynamicCSS('height', 28), dynamicCSS('width', 28)]}
+                style={[dynamicCSS('height', 34), dynamicCSS('width', 34)]}
               />
               {counter ? (
                 <Box
