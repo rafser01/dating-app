@@ -30,7 +30,7 @@ type Props = {
   source: 'chat' | 'profile'
 }
 
-const HEIGHT = SCREEN_HEIGHT * (IS_LONG_SCREEN ? 0.068 : 0.060) 
+const HEIGHT = SCREEN_HEIGHT * (IS_LONG_SCREEN ? 0.068 : 0.06)
 
 export const CustomInputToolbar: React.FC<Props> = ({
   onSend,
@@ -41,7 +41,7 @@ export const CustomInputToolbar: React.FC<Props> = ({
   source = 'chat',
 }) => {
   const DynamicView = Platform.OS == 'ios' ? KeyboardAvoidingView : View
-  const dispatch = useDispatch();
+  const dispatch = useDispatch()
   useEffect(() => {
     if (Platform.OS == 'android') {
       setAdjustResize()
@@ -120,7 +120,7 @@ export const styles = StyleSheet.create({
     padding: 10,
     marginBottom: 10,
   },
-  inputToolbarPrimaryStyle:{
+  inputToolbarPrimaryStyle: {
     height: HEIGHT,
-  }
+  },
 })

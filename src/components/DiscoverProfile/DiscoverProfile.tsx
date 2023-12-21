@@ -103,7 +103,7 @@ const DiscoverProfile = forwardRef(
       hideHeartIcon,
       setScrollEnabled,
       setSendSuperLikeAnimation,
-      setAnimationStatus,
+
       parenScrollViewRef,
       isMatchDecision,
       updateScrollYPosition,
@@ -422,7 +422,6 @@ const DiscoverProfile = forwardRef(
       onAnimateStop && onAnimateStop()
       setScrollEnabled && setScrollEnabled(true)
       if (isSending) {
-        setAnimationStatus && setAnimationStatus(true)
         const duration = 0
         titleDisplay.value = withTiming(0, { duration })
         commonStyleScale.value = withTiming(1, { duration: DURATION_D }, () => {
@@ -793,6 +792,7 @@ const DiscoverProfile = forwardRef(
           <ChildBlurView style={image1Style}>
             <Animated.View ref={pic1ViewRef} collapsable={false}>
               <PhotoCard
+                hasImageLoader={true}
                 onLoadEnd={() =>
                   dispatch(updateImageLoader({ key: '0', value: false }))
                 }

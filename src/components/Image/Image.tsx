@@ -3,10 +3,11 @@ import FastImage from 'react-native-fast-image'
 
 import { ImageProps } from './Image.props'
 
-const Image = ({ url, style, onLoadEnd }: ImageProps) => {
+const Image = ({ url, style, onLoadEnd, onLoadStart }: ImageProps) => {
   const imageWidget = useMemo(() => {
     return (
       <FastImage
+        onLoadStart={onLoadStart && onLoadStart}
         onLoadEnd={onLoadEnd && onLoadEnd}
         source={{
           uri: url,
