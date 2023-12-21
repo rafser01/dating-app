@@ -180,7 +180,7 @@ const MatchSlice = createSlice({
         state.conversations = payload.response
         const user = payload.user
         const data = payload.response?.data?.filter(
-          (item) => item.members?.length > 1
+          (item) => item?.members?.length > 1
         )
         const theirTernMessages = data?.filter(
           (item) =>
