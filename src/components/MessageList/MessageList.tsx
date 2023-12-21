@@ -6,7 +6,7 @@ import {
   MessageImage,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
-import { Alert, Platform, View } from 'react-native'
+import { Alert, Platform, StyleSheet, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { useDispatch } from 'react-redux'
 import { MaterialIndicator as Indicator } from 'react-native-indicators'
@@ -27,7 +27,7 @@ import {
 } from '../../contexts/senbird'
 import formatMessages, { sortMessageBy } from '../../utils/format-messages'
 import Image from '../../components/Image'
-import { DateView, DayText, TimeText, styles } from './MessageList.styled'
+import { DateView, DayText, TimeText } from './MessageList.styled'
 import { TConversation } from '../../fetchers/conversations.types'
 
 import NotificationAlert from './components/NotificationAlert'
@@ -63,11 +63,19 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
-import { palette } from '../../theme'
+import { palette, typography } from '../../theme'
+import { Box } from '../Box'
+import { RestyleText } from '../ReStyleText'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import { timeStringWithoutLeadingZero } from '../../utils/formatTime'
 type Props = {
   authUser: TUser
   conversation: TConversation
 }
+/* Font Size - iPhone 11
+ * Date & Time Font: 12.5
+ */
+const FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.48)
 
 const MessageList = ({ authUser, conversation }: Props) => {
   const composerInputRef = useRef(null)
@@ -462,16 +470,17 @@ const MessageList = ({ authUser, conversation }: Props) => {
             ? 'Yesterday, '
             : format(messageDate, 'E, MMM do, ')
           const timeString = format(messageDate, 'hh:mm a')
-
           if (
             !previousMessageDate ||
             messageDate - previousMessageDate > ONE_HOUR_IN_MS
           ) {
             return (
-              <DateView>
-                <DayText>{dayString}</DayText>
-                <TimeText>{timeString}</TimeText>
-              </DateView>
+              <Box style={styles.dateView}>
+                <RestyleText style={styles.dayText}>{dayString}</RestyleText>
+                <RestyleText style={styles.timeText}>
+                  {timeStringWithoutLeadingZero(timeString)}
+                </RestyleText>
+              </Box>
             )
           }
         }}
@@ -558,3 +567,43 @@ const MessageList = ({ authUser, conversation }: Props) => {
 }
 
 export default MessageList
+
+
+export const styles = StyleSheet.create({
+  imageStyle: {
+    width: 35,
+    height: 35,
+    borderRadius: 20,
+  },
+  loaderStyle: {
+    marginLeft: 15,
+    marginTop: 15,
+  },
+  renderEarlierMessageLoader: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  customImageStyle: {
+    width: SCREEN_WIDTH * 0.65,
+    height: SCREEN_HEIGHT * 0.26,
+  },
+  messageContainer: { marginTop: Platform.OS == 'ios' ? -40 : -20 },
+
+  /* style for timestamp */
+  dateView: {
+    alignSelf: 'center',
+    flexDirection: 'row',
+    marginTop: 25,
+    marginBottom: 10
+  },
+  dayText: {
+    fontFamily: typography.GoulongBold,
+    color: palette.grey15,
+    fontSize: FONT_SIZE * 1.05,//12
+  },
+  timeText: {
+    fontFamily: typography.Goulong,
+    color: palette.grey8,
+    fontSize: FONT_SIZE,//12
+  }
+})
