@@ -30,6 +30,7 @@ export const InputComposer: React.FC<Props> = ({
   onTextChanged,
 }) => {
   const [text, setText] = useState('');
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const lineCount = useLineCount(text)
   const borderRadius = useSharedValue(30)
   const composerMinHeight = useSharedValue(50)
@@ -52,7 +53,7 @@ export const InputComposer: React.FC<Props> = ({
     maxWidth: SCREEN_WIDTH - SCREEN_WIDTH * 0.07 - SCREEN_WIDTH * 0.15,
   }))
   return (
-    <Animated.View style={containerStyle}>
+    <Animated.View style={[containerStyle,styles.initialStyle]}>
       <ReStyleTextInput
         ref={composerInputRef}
         {...composerProps}
@@ -87,4 +88,16 @@ const styles = StyleSheet.create({
     fontFamily: typography.Goulong,
     fontSize: FONT_SIZE,
   },
+  initialStyle: {
+    flex: 1,
+    justifyContent: 'center',
+    borderRadius: 30,
+    borderWidth: 1,
+    borderColor: palette.grey4,
+    marginHorizontal: 14,
+    backgroundColor: palette.white,
+    height: 50,
+    paddingHorizontal: 20,
+    maxHeight:50,
+  }
 })

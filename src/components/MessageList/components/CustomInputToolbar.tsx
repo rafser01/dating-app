@@ -6,19 +6,20 @@ import {
   View,
   Image,
   TextInput,
+  StyleSheet,
 } from 'react-native'
 import { InputToolbar } from 'react-native-gifted-chat'
 import { setAdjustResize, setAdjustPan } from 'rn-android-keyboard-adjust'
 
 import { dynamicCSS, dynamicSpace } from '../../../utils/styleUtils'
-import { styles } from '../MessageList.styled'
 import { Box } from '../../Box'
 import ArrowTopIcon from '../../../assets/icons/arrow_top.png'
 import { InputComposer } from './InputComposer'
-import useKeyboardListener from '../../../hooks/use-keyboardListener/useKeyboardListener'
-import { useSelector } from 'react-redux'
-import { RootState } from '../../../store'
-import { useLineCount } from '../../../hooks/use-inputLineCount/useLineCount'
+import { useDispatch } from 'react-redux'
+import { palette } from '../../../theme'
+import { SCREEN_HEIGHT } from '../../../constants'
+import { IS_LONG_SCREEN } from '../../../constants/breakpoint'
+import { setNumberOfInputLine } from '../../../store/common/keyboard'
 
 type Props = {
   onSend: (message: string) => void
@@ -28,6 +29,9 @@ type Props = {
   composerInputRef?: MutableRefObject<TextInput>
   source: 'chat' | 'profile'
 }
+
+const HEIGHT = SCREEN_HEIGHT * (IS_LONG_SCREEN ? 0.068 : 0.060) 
+
 export const CustomInputToolbar: React.FC<Props> = ({
   onSend,
   props,
@@ -37,10 +41,7 @@ export const CustomInputToolbar: React.FC<Props> = ({
   source = 'chat',
 }) => {
   const DynamicView = Platform.OS == 'ios' ? KeyboardAvoidingView : View
-  const {keyboardVisible} = useKeyboardListener()
-  const { bottomMargin,numberOfLine } = useSelector((state: RootState) => state.keyboardSlice)
-  
-// console.log(visible, bottomMargin, "=== hello world ===")
+  const dispatch = useDispatch();
   useEffect(() => {
     if (Platform.OS == 'android') {
       setAdjustResize()
@@ -57,13 +58,14 @@ export const CustomInputToolbar: React.FC<Props> = ({
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <InputToolbar
         {...props}
-        containerStyle={
-          [source == 'chat'
+        containerStyle={[
+          source == 'chat'
             ? styles.inputToolBarStyle
-            : styles.inputToolBarForProfile]        
-        }
-        primaryStyle={{ height: 45}}
-        // accessoryStyle={{marginBottom: 100}}
+            : styles.inputToolBarForProfile,
+        ]}
+        primaryStyle={[
+          source == 'chat' ? styles.inputToolbarPrimaryStyle : undefined,
+        ]}
         renderSend={() => (
           <TouchableOpacity
             activeOpacity={Platform.OS == 'android' ? 0.5 : 1}
@@ -74,6 +76,7 @@ export const CustomInputToolbar: React.FC<Props> = ({
               }
               onSend(text?.trim())
               onTextChanged && onTextChanged('')
+              dispatch(setNumberOfInputLine(1))
             }}
             disabled={!text}>
             <Box
@@ -101,3 +104,23 @@ export const CustomInputToolbar: React.FC<Props> = ({
     </DynamicView>
   )
 }
+
+export const styles = StyleSheet.create({
+  inputToolBarStyle: {
+    borderTopWidth: 0,
+    backgroundColor: Platform.OS == 'ios' ? palette.transparent : palette.white,
+    paddingHorizontal: 5,
+  },
+  sendIcon: {
+    width: 15,
+    height: 25,
+  },
+  inputToolBarForProfile: {
+    borderTopWidth: 0,
+    padding: 10,
+    marginBottom: 10,
+  },
+  inputToolbarPrimaryStyle:{
+    height: HEIGHT,
+  }
+})

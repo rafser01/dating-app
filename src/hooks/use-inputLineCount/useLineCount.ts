@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { setNumberOfInputLine } from '../../store/common/keyboard/Keyboard.slice'
 
-export function useLineCount(input: any) {
+export function useLineCount(input: string) {
   const dispatch = useDispatch()
   const [lineCount, setLineCount] = useState(0)
 
