@@ -18,7 +18,6 @@ import Animated from 'react-native-reanimated'
 import { translate } from '../../i18n'
 
 const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
-  // console.log(conversation.members, "=-=- conversation =-=-")
   const { user } = useSelector((state: RootState) => state.auth)
   const { setUser } = useSendbirdContext()
   const currentConversation = conversation
@@ -27,7 +26,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
     (member) => member?.user_id !== authUser.id
   )
   const isDeleted = !otherUser
-  // const nickName = currentConversation?.members
+
   useEffect(() => {
     if (user) {
       setUser(user)
