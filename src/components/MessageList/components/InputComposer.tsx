@@ -1,4 +1,4 @@
-import React, { MutableRefObject, useRef } from 'react'
+import React, { MutableRefObject, useRef, useState } from 'react'
 import { ReStyleTextInput } from '../../ReStyleText'
 import { Platform, StyleSheet, TextInput } from 'react-native'
 import Animated, {
@@ -9,6 +9,7 @@ import Animated, {
 import { palette, typography } from '../../../theme'
 import { SCREEN_WIDTH } from '../../../constants'
 import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
+import { useLineCount } from '../../../hooks/use-inputLineCount/useLineCount'
 
 /*
  * font size - iphone 11
@@ -28,6 +29,9 @@ export const InputComposer: React.FC<Props> = ({
   composerProps,
   onTextChanged,
 }) => {
+  const [text, setText] = useState('')
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const lineCount = useLineCount(text)
   const borderRadius = useSharedValue(30)
   const composerMinHeight = useSharedValue(50)
   const perLineHeight = useRef(Platform.OS == 'ios' ? 1 : 17)
@@ -49,7 +53,7 @@ export const InputComposer: React.FC<Props> = ({
     maxWidth: SCREEN_WIDTH - SCREEN_WIDTH * 0.07 - SCREEN_WIDTH * 0.15,
   }))
   return (
-    <Animated.View style={containerStyle}>
+    <Animated.View style={[containerStyle, styles.initialStyle]}>
       <ReStyleTextInput
         ref={composerInputRef}
         {...composerProps}
@@ -71,6 +75,7 @@ export const InputComposer: React.FC<Props> = ({
         }}
         style={styles.inputTextStyle}
         onChangeText={(text) => {
+          setText(text)
           onTextChanged && onTextChanged(text)
         }}
       />
@@ -80,8 +85,19 @@ export const InputComposer: React.FC<Props> = ({
 
 const styles = StyleSheet.create({
   inputTextStyle: {
-    /* [dynamicCSS('fontSize', 17),{fontFamily: typography.Goulong}] */
     fontFamily: typography.Goulong,
     fontSize: FONT_SIZE,
+  },
+  initialStyle: {
+    flex: 1,
+    justifyContent: 'center',
+    borderRadius: 30,
+    borderWidth: 1,
+    borderColor: palette.grey4,
+    marginHorizontal: 14,
+    backgroundColor: palette.white,
+    height: 50,
+    paddingHorizontal: 20,
+    maxHeight: 50,
   },
 })
