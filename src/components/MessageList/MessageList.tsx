@@ -225,7 +225,6 @@ const MessageList = ({ authUser, conversation }: Props) => {
             _id: conversationUser?.id,
             name: conversationUser?.first_name,
           },
-          createdAt: new Date(conversationUserGrades?.created_at).getTime(),
         }
         if (
           conversationUserGrades?.image_id &&
@@ -238,7 +237,11 @@ const MessageList = ({ authUser, conversation }: Props) => {
           )
           if (images && images.length && images[0].url) {
             payload.image = images[0].url
-            formatMsgs?.splice(formatMsgs?.length - 1, 0, payload)
+
+            payload.createdAt = new Date(
+              conversationUserGrades?.created_at
+            ).getTime()
+            formatMsgs?.splice(formatMsgs?.length, 0, payload)
           }
         } else if (
           conversationUserGrades?.quote_id &&
@@ -253,13 +256,17 @@ const MessageList = ({ authUser, conversation }: Props) => {
             )
           payload.question = quote && quote.length && quote[0].prompt.text
           payload.answer = quote && quote.length && quote[0].quote
-          formatMsgs?.splice(formatMsgs?.length - 1, 0, payload)
+
+          payload.createdAt = new Date(
+            conversationUserGrades?.created_at
+          ).getTime()
+          formatMsgs?.splice(formatMsgs?.length, 0, payload)
         }
       }
       return formatMsgs
     }
   }
-  // whole screen up when text box increase
+
   useEffect(() => {
     let offset
     if (Platform.OS === 'ios') {
