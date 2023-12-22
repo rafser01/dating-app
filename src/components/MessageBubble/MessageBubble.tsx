@@ -16,6 +16,9 @@ type Props = {
 }
 
 const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
+  const isItalicText = !!props.currentMessage?.text.includes(
+    'Liked from retool' || 'Liked your photo' || 'Liked your answer'
+  )
   const isLikedAnswer = props.currentMessage?._id == 1000
   return (
     <MessageListBubbleContainer>
@@ -23,11 +26,13 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
         {...props}
         textStyle={{
           left: {
-            fontFamily: typography.Goulong,
+            // position: 'absolute',
+            fontFamily: isItalicText ? typography.poppins : typography.Goulong,
             color: palette.black2,
             paddingVertical: 4,
             fontSize: FONT_SIZE,
             lineHeight: FONT_SIZE * 1.4,
+            fontStyle: isItalicText ? 'italic' : undefined
           },
           right: {
             fontFamily: typography.Goulong,
@@ -42,10 +47,10 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
             backgroundColor: isLikedAnswer
               ? props?.isSuperLike
                 ? palette.lightYellow
-                : palette.orangeLight
+                : palette.grey6
               : palette.grey6,
-            paddingHorizontal: 3,
-            paddingVertical: 3,
+            paddingHorizontal: !isLikedAnswer ? 3 : undefined,
+            paddingVertical: !isLikedAnswer ? 3 : undefined,
             borderRadius: 12,
             maxWidth: SCREEN_WIDTH * 0.7,
             marginTop: -8,
@@ -53,8 +58,8 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
           right: {
             backgroundColor: palette.accent,
             marginRight: 6,
-            paddingHorizontal: 3,
-            paddingVertical: 3,
+            paddingHorizontal: !isLikedAnswer ? 3 : undefined,
+            paddingVertical: !isLikedAnswer ? 3 : undefined,
             borderRadius: 12,
             maxWidth: SCREEN_WIDTH * 0.7,
             marginTop: -8,

@@ -233,7 +233,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
           authUser?.images &&
           Array.isArray(authUser?.images)
         ) {
-          payload.text = conversationUserGrades?.comment || `Liked your photo.`
+          payload.text = conversationUserGrades?.comment || `Liked your photo`
           const images = authUser?.images?.filter(
             (item) => item.id == conversationUserGrades.image_id
           )
@@ -250,7 +250,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
           userQuotesData &&
           Array.isArray(userQuotesData)
         ) {
-          payload.text = `Liked your answer.`
+          payload.text = `Liked your answer`
           const quote =
             userQuotesData &&
             userQuotesData.filter(
@@ -583,11 +583,18 @@ const MessageList = ({ authUser, conversation }: Props) => {
                 answer={props?.currentMessage?.answer}
                 question={props?.currentMessage?.question}
               />
+              /* Sample - after test .delete it
+              <LikedComponent
+                answer={"morning , design, a good workout, dancing, singing, piano/lofi/jazz , writing, better understanding myself and the world"}
+                question={"My simple pleasure "}
+              />
+              */
             )
           }
           return null
         }}
         renderMessageImage={(props) => {
+          console.log(props, "props===")
           return (
             <MessageImage {...props} imageStyle={styles.customImageStyle} />
           )
@@ -666,6 +673,7 @@ export const styles = StyleSheet.create({
   customImageStyle: {
     width: SCREEN_WIDTH * 0.65,
     height: SCREEN_HEIGHT * 0.26,
+    
   },
 
   /* style for timestamp */
