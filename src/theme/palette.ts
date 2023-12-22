@@ -64,4 +64,5 @@ export const palette = {
   gradientBgLight: '#fffdfd', // as header or first 10-15% of header
   grey13: '#CDCDCE', //grey12 already available
   grey14: '#4d4e4d',
+  grey15: '#aaaaab',
 }

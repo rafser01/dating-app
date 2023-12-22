@@ -20,13 +20,13 @@ import { registerForPushNotificationsAsync } from '../../utils/push-notification
 import { getUserProfile } from '../../fetchers/users'
 import { TUser } from '../../fetchers/users.types'
 import MessageBubble from '../../components/MessageBubble'
+import Image from '../../components/Image'
 // import { giftedKeyboardOffset } from '../../utils/keyboard-offset'
 import {
   SendbirdIncomingMessage,
   useSendbirdContext,
 } from '../../contexts/senbird'
 import formatMessages, { sortMessageBy } from '../../utils/format-messages'
-import Image from '../../components/Image'
 import { TConversation } from '../../fetchers/conversations.types'
 
 import NotificationAlert from './components/NotificationAlert'
@@ -63,14 +63,23 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import { palette, typography } from '../../theme'
-import { IS_IOS } from '../../constants/breakpoint'
-import { Box } from '../Box'
+
 import { RestyleText } from '../ReStyleText'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import { timeStringWithoutLeadingZero } from '../../utils/formatTime'
+import { IS_IOS } from '../../constants/breakpoint'
+
+import { Box } from '../Box'
+
 import useKeyboardListener from '../../hooks/use-keyboardListener'
 type Props = {
   authUser: TUser
   conversation: TConversation
 }
+/* Font Size - iPhone 11
+ * Date & Time Font: 12.5
+ */
+const FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.48)
 
 const MessageList = ({ authUser, conversation }: Props) => {
   const { numberOfLine } = useSelector(
@@ -200,7 +209,6 @@ const MessageList = ({ authUser, conversation }: Props) => {
     messagesList[conversation?.channel_url]?.length,
     matches?.id,
   ])
-
   const getFormattedMessages = () => {
     if (messagesList[conversation?.channel_url]) {
       const formatMsgs =
@@ -231,7 +239,11 @@ const MessageList = ({ authUser, conversation }: Props) => {
           )
           if (images && images.length && images[0].url) {
             payload.image = images[0].url
-            formatMsgs?.splice(formatMsgs?.length - 1, 0, payload)
+
+            payload.createdAt = new Date(
+              conversationUserGrades?.created_at
+            ).getTime()
+            formatMsgs?.splice(formatMsgs?.length, 0, payload)
           }
         } else if (
           conversationUserGrades?.quote_id &&
@@ -246,7 +258,11 @@ const MessageList = ({ authUser, conversation }: Props) => {
             )
           payload.question = quote && quote.length && quote[0].prompt.text
           payload.answer = quote && quote.length && quote[0].quote
-          formatMsgs?.splice(formatMsgs?.length - 1, 0, payload)
+
+          payload.createdAt = new Date(
+            conversationUserGrades?.created_at
+          ).getTime()
+          formatMsgs?.splice(formatMsgs?.length, 0, payload)
         }
       }
       return formatMsgs
@@ -274,6 +290,26 @@ const MessageList = ({ authUser, conversation }: Props) => {
   }, [numberOfLine, bottomOffset])
 
   // dynamic padding style
+
+  useEffect(() => {
+    let offset
+    if (Platform.OS === 'ios') {
+      switch (numberOfLine) {
+        case 1:
+          offset = 0
+          break
+        case 2:
+          offset = 3
+          break
+        case 3:
+          offset = 6
+          break
+        default:
+          offset = numberOfLine >= 4 ? 7 : undefined
+      }
+    }
+    setBottomOffset(offset)
+  }, [numberOfLine, bottomOffset])
 
   const handleSend = async (message: string) => {
     if (!conversation) {
@@ -515,7 +551,6 @@ const MessageList = ({ authUser, conversation }: Props) => {
             ? 'Yesterday, '
             : format(messageDate, 'E, MMM do, ')
           const timeString = format(messageDate, 'hh:mm a')
-
           if (
             !previousMessageDate ||
             messageDate - previousMessageDate > ONE_HOUR_IN_MS
@@ -523,7 +558,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
             return (
               <Box style={styles.dateView}>
                 <RestyleText style={styles.dayText}>{dayString}</RestyleText>
-                <RestyleText style={styles.dayText}>{timeString}</RestyleText>
+                <RestyleText style={styles.timeText}>
+                  {timeStringWithoutLeadingZero(timeString)}
+                </RestyleText>
               </Box>
             )
           }
@@ -630,6 +667,24 @@ export const styles = StyleSheet.create({
     width: SCREEN_WIDTH * 0.65,
     height: SCREEN_HEIGHT * 0.26,
   },
+
+  /* style for timestamp */
+  dateView: {
+    alignSelf: 'center',
+    flexDirection: 'row',
+    marginTop: 25,
+    marginBottom: 10,
+  },
+  dayText: {
+    fontFamily: typography.GoulongBold,
+    color: palette.grey15,
+    fontSize: FONT_SIZE * 1.05, //12
+  },
+  timeText: {
+    fontFamily: typography.Goulong,
+    color: palette.grey8,
+    fontSize: FONT_SIZE, //12
+  },
   /* :::Here is Bottom padding:::
    * Line 1: 5
    * Line 2: 20
@@ -650,14 +705,5 @@ export const styles = StyleSheet.create({
   },
   messageContainerPaddingFourty: {
     paddingBottom: 45,
-  },
-  dateView: {
-    alignSelf: 'center',
-    flexDirection: 'row',
-  },
-  dayText: {
-    fontFamily: typography['poppins-bold'],
-    color: palette.disabled,
-    fontSize: 10,
   },
 })
