@@ -27,7 +27,6 @@ import {
   useSendbirdContext,
 } from '../../contexts/senbird'
 import formatMessages, { sortMessageBy } from '../../utils/format-messages'
-
 import { TConversation } from '../../fetchers/conversations.types'
 
 import NotificationAlert from './components/NotificationAlert'
@@ -64,11 +63,14 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import { palette, typography } from '../../theme'
-import { Box } from '../Box'
+
 import { RestyleText } from '../ReStyleText'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { timeStringWithoutLeadingZero } from '../../utils/formatTime'
 import { IS_IOS } from '../../constants/breakpoint'
+
+import { Box } from '../Box'
+
 import useKeyboardListener from '../../hooks/use-keyboardListener'
 type Props = {
   authUser: TUser
@@ -266,6 +268,28 @@ const MessageList = ({ authUser, conversation }: Props) => {
       return formatMsgs
     }
   }
+  // whole screen up when text box increase
+  useEffect(() => {
+    let offset
+    if (Platform.OS === 'ios') {
+      switch (numberOfLine) {
+        case 1:
+          offset = 0
+          break
+        case 2:
+          offset = 3
+          break
+        case 3:
+          offset = 6
+          break
+        default:
+          offset = numberOfLine >= 4 ? 7 : undefined
+      }
+    }
+    setBottomOffset(offset)
+  }, [numberOfLine, bottomOffset])
+
+  // dynamic padding style
 
   useEffect(() => {
     let offset
