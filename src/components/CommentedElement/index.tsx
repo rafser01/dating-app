@@ -65,6 +65,9 @@ export const CommentedElement: React.FC<Props> = forwardRef(
     },
     ref
   ) => {
+    console.log(
+      recommend_user,
+      "allllllllllllll")
     const type = recommend_user?.liked_image_id ? 'image' : 'quote'
     const isExpandedRef = useRef(0)
     const actionViewRef = useRef()
@@ -73,7 +76,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
     const queryClient = useQueryClient()
     const prompts: TUserQuote = queryClient
       .getQueryData([`UserQuotes${user?.id}`])
-      ?.find((prompt: TUserQuote) => prompt.id == recommend_user.liked_quote_id)
+      ?.find((prompt: TUserQuote) => prompt.id == recommend_user?.liked_quote_id)
     const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
       queryKey: [`UserQuotes${user?.id}`],
       queryFn: () => getUserQuotes(user?.id),

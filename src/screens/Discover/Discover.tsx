@@ -198,7 +198,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     (state: RootState) => state.likes
   )
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
-
+ 
   const [isOutOfLikes, setOutOfLikes] = useState(false)
   const [isScrollEnabled, setScrollEnabled] = useState<boolean>(true)
   const isScrolling = useRef(false) as MutableRefObject<boolean>
@@ -985,24 +985,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         <NotifyMe />
       )}
 
-      {/* {!subscription?.is_subscribed &&
-        isOutOfLikes &&
-        !loadingUserRecommendations &&
-        !isImageLoading && (
-          <UpgradeModalContainer style={styles.upgradeModal}>
-            <UpgradePrompt
-              promptText={translate('discover.noMoreLikesToday')}
-              onPressUpgrade={() => {
-                setIsSubscriptionVisible(!isSubscriptionVisible)
-                ampli.openSubscriptionPopUp({
-                  source: 'discover',
-                  isOutOfLikes: isOutOfLikes,
-                })
-              }}
-              buttonText="Upgrade"
-            />
-          </UpgradeModalContainer>
-        )}  */}
       {
         <Reanimated.View style={headerStyle}>
           <DiscoverHeader
@@ -1060,7 +1042,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
             {!loadingUserRecommendations && recommendedUser && (
               <Box>
-                {recommendedUser?.interested ? (
+                {/* {recommendedUser?.interested ? (
                   <ElementWithCommentsWrapper
                     recommended_user={recommendedUser}
                     ref={elementWithCommentsWrapperRef}>
@@ -1086,7 +1068,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                       />
                     ) : null}
                   </ElementWithCommentsWrapper>
-                ) : null}
+                ) : null} */}
 
                 <Reanimated.View style={discoverStyleContainerStyle}>
                   <DiscoverProfile
@@ -1159,6 +1141,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     mutateUpdateUserProfile={mutateUpdateUserProfile}
                     advanceToNextRecommendation={advanceToNextRecommendation}
                     isSubscribe={subscription?.is_subscribed}
+                    // recommended_user={recommendedUser}
                   />
                 </Reanimated.View>
               </Box>

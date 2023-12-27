@@ -68,7 +68,7 @@ import { Comment } from './component/Comment'
 import { ReportIcon } from '../../screens/Discover/Discover.styled'
 import DotIcon from '../../assets/icons/elipses.png'
 import { updateImageLoader } from '../../store/common'
-import { SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF } from '../../constants/staticValue'
+import { HIT_SLOP, SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF } from '../../constants/staticValue'
 import { useNavigation } from '@react-navigation/native'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { palette, typography } from '../../theme'
@@ -81,6 +81,7 @@ import { RestyleText } from '../ReStyleText'
 import { IS_IOS, IS_TINY_SCREEN } from '../../constants/breakpoint'
 
 import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
+import CommentedWrapper from './component/CommentedWrapper'
 
 const DiscoverProfile = forwardRef(
   (
@@ -115,6 +116,7 @@ const DiscoverProfile = forwardRef(
       advanceToNextRecommendation,
       hasCommentedElement,
       isSubscribe,
+      recommended_user
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -143,6 +145,8 @@ const DiscoverProfile = forwardRef(
       useState<Animated.SharedValue<number> | null>(null)
     const [elementZIndex, setElementZIndex] =
       useState<Animated.SharedValue<number> | null>(null)
+
+      const [recommendations, setRecommendations] = useState<RecommendedUser[]>([])
 
     // const tutorialTitleFontSize = SCREEN_WIDTH * 0.0675
     const tutorialOkFontSize = SCREEN_WIDTH * 0.0675 * 0.625
@@ -243,6 +247,13 @@ const DiscoverProfile = forwardRef(
     const totalImage = user?.images
       ?.filter((image: TUserImage) => !image.deleted)
       ?.map((image: TUserImage) => image.visible === true)?.length
+
+/* for commented wrapper */
+const elementWithCommentsWrapperRef = useRef()
+    const recommendedUser =
+      recommendations?.length > 0
+        ? recommendations[currentRecommendationIndex]
+        : null
 
     const animateView1ImagePosition = useSharedValue(0)
     const animateView2ImagePosition = useSharedValue(0)
@@ -769,6 +780,12 @@ const DiscoverProfile = forwardRef(
             dynamicCSS('backgroundColor', palette.grey2),
           ]}
         />
+        {/* :::commented wrapper::: */}
+        {true && <CommentedWrapper 
+        recommended_user = {recommended_user}
+        ref={elementWithCommentsWrapperRef}
+        />}
+        
         {user && ( // Non scrolled title
           <Animated.View
             onLayout={(event) => {
@@ -1335,7 +1352,8 @@ const DiscoverProfile = forwardRef(
               id={id}
               mutateUpsertGrade={(v) => {
                 onClose(true, () => {
-                  mutateUpsertGrade(v)
+                  // mutateUpsertGrade(v)
+                  alert('mutateUpsertGrade')
                 })
                 titleViewGroupOpacity.value = withTiming(
                   0,
