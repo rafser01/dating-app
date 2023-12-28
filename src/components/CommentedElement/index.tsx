@@ -15,11 +15,9 @@ import Animated, {
 import {
   TouchableOpacity,
   Text,
-  Keyboard,
   Platform,
   StyleSheet,
 } from 'react-native'
-import KeyboardManager from 'react-native-keyboard-manager'
 
 import { ReStyleTextInput, RestyleText } from '../ReStyleText'
 import { translate } from '../../i18n'
@@ -47,8 +45,6 @@ type Props = {
   onMinimize: () => void
   mutateUpsertGrade: (v: TUpsertGradeRequest) => void
   onMatch: () => void
-  onKeyboardOpen: () => void
-  onKeyboardClose: () => void
 }
 let inputValue = ''
 export const CommentedElement: React.FC<Props> = forwardRef(
@@ -60,14 +56,10 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       onMinimize,
       mutateUpsertGrade,
       onMatch,
-      onKeyboardOpen,
-      onKeyboardClose,
+      // elementWithCommentsWrapperRef
     },
     ref
   ) => {
-    console.log(
-      recommend_user,
-      "allllllllllllll")
     const type = recommend_user?.liked_image_id ? 'image' : 'quote'
     const isExpandedRef = useRef(0)
     const actionViewRef = useRef()
@@ -138,21 +130,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         containerShortViewOpacity.value = withTiming(1, { duration: 500 })
       }, 1000)
     }, [prompt])
-    useEffect(() => {
-      Keyboard.addListener('keyboardDidShow', () => {
-        onKeyboardOpen && onKeyboardOpen()
-      })
 
-      Keyboard.addListener('keyboardDidHide', () => {
-        onKeyboardClose && onKeyboardClose()
-      })
-    }, [])
-    useEffect(() => {
-      KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
-      return () => {
-        KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
-      }
-    }, [])
     useImperativeHandle(ref, () => ({
       onExtend: () => {
         isExpanding.value = withTiming(1, { duration: 500 })

@@ -64,7 +64,6 @@ export const mergeRecommendations = (
   source: RecommendedUser[],
   latest: RecommendedUser[]
 ) => {
-  console.log("merge recommendation00000")
   const updated = _.unionBy(source, latest, 'id')
   return updated
 }

@@ -87,7 +87,6 @@ import {
   AMPLITUDE_LIKE,
   AMPLITUDE_MATCH,
   SCREEN_HEIGHT,
-  SCREEN_WIDTH,
   IS_OUT_OF_LIKES,
 } from '../../constants'
 import { HowToReachSurveyModal } from './components/DiscoverySurveyModal/SurveyModal'
@@ -126,13 +125,11 @@ import {
   Z_INDEX_DISCOVER_FULL_SCREEN_LOADER,
 } from '../../constants/animation'
 
-import { isIOS, mergeRecommendations } from '../../utils/helper'
+import { mergeRecommendations } from '../../utils/helper'
 import { useIsFocused } from '@react-navigation/native'
 import { PermissionHandler } from '../../utils/permission-handler'
 import { setSubscriptionVisibility } from '../../store/common'
 import { Box } from '../../components/Box'
-import { CommentedElement } from '../../components/CommentedElement/index'
-import { ElementWithCommentsWrapper } from './components/ElementWithCommentsWrapper'
 
 import { LikeSkipMatchAnimation } from '../../components/LikeSkipMatchAnimation'
 import { UserInPauseMode } from './components/UserInPauseMode'
@@ -872,55 +869,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     justifyContent: 'center',
     alignItems: 'center',
   }))
-  const commentedElementRef = useRef()
-  const onExtend = () => {
-    const action = () => {
-      const width = Math.round(SCREEN_WIDTH * 0.9)
-      elementWithCommentsWrapperRef?.current?.animateToCenter({
-        width,
-        height: width,
-        py: SCROLL_VIEW_TOP_DISCOVER,
-      })
-
-      discoverStyleOpacity.value = withTiming(Platform.OS == 'ios' ? 0.02 : 0, {
-        duration: 500,
-      })
-      if (Platform.OS == 'ios') {
-        hideOnExtendingElements(true)
-      }
-      commentedElementRef?.current?.onExtend(width, 0, 0)
-    }
-    if (Platform.OS == 'android') {
-      hideOnExtendingElements(true)
-      setTimeout(() => {
-        action()
-      }, 100)
-    } else {
-      action()
-    }
-  }
-  const hideOnExtendingElements = (value: boolean) => {
-    setLikesDecisionVisible(value)
-    setShowTab(!value)
-  }
-  const onCloseCommentedElement = () => {
-    const action = () => {
-      elementWithCommentsWrapperRef?.current?.backToTop()
-      commentedElementRef?.current?.onClose()
-      discoverStyleOpacity.value = withTiming(1, { duration: 500 })
-      if (isIOS()) {
-        hideOnExtendingElements(false)
-      }
-    }
-    if (!isIOS()) {
-      hideOnExtendingElements(false)
-      setTimeout(() => {
-        action()
-      }, 100)
-    } else {
-      action()
-    }
-  }
+  // const commentedElementRef = useRef()
   if (user?.paused) {
     return (
       <UserInPauseMode
@@ -1069,7 +1018,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     ) : null}
                   </ElementWithCommentsWrapper>
                 ) : null} */}
-
                 <Reanimated.View style={discoverStyleContainerStyle}>
                   <DiscoverProfile
                     hasCommentedElement={
@@ -1141,7 +1089,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     mutateUpdateUserProfile={mutateUpdateUserProfile}
                     advanceToNextRecommendation={advanceToNextRecommendation}
                     isSubscribe={subscription?.is_subscribed}
-                    // recommended_user={recommendedUser}
+                    recommendedUser={recommendedUser}
+                    interested={recommendedUser?.interested}
                   />
                 </Reanimated.View>
               </Box>
@@ -1149,7 +1098,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           </Reanimated.View>
         </>
       </Reanimated.ScrollView>
-
       {recommendedUser && !isLikesDecisionVisible && (
         <Animated.View
           style={{

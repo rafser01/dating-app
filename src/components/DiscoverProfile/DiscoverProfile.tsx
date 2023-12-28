@@ -68,7 +68,7 @@ import { Comment } from './component/Comment'
 import { ReportIcon } from '../../screens/Discover/Discover.styled'
 import DotIcon from '../../assets/icons/elipses.png'
 import { updateImageLoader } from '../../store/common'
-import { HIT_SLOP, SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF } from '../../constants/staticValue'
+import { SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF } from '../../constants/staticValue'
 import { useNavigation } from '@react-navigation/native'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { palette, typography } from '../../theme'
@@ -95,7 +95,6 @@ const DiscoverProfile = forwardRef(
       discoveryHeaderRef,
       setShowTab,
       setLikesDecisionVisible,
-      mutateUpsertGrade,
       remainingSuperLikes,
       sendLike,
       from,
@@ -116,7 +115,8 @@ const DiscoverProfile = forwardRef(
       advanceToNextRecommendation,
       hasCommentedElement,
       isSubscribe,
-      recommended_user
+      recommendedUser,
+      interested
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -146,8 +146,6 @@ const DiscoverProfile = forwardRef(
     const [elementZIndex, setElementZIndex] =
       useState<Animated.SharedValue<number> | null>(null)
 
-      const [recommendations, setRecommendations] = useState<RecommendedUser[]>([])
-
     // const tutorialTitleFontSize = SCREEN_WIDTH * 0.0675
     const tutorialOkFontSize = SCREEN_WIDTH * 0.0675 * 0.625
 
@@ -161,7 +159,8 @@ const DiscoverProfile = forwardRef(
       pic5ViewRef = useRef(),
       pic6ViewRef = useRef(),
       commentAnimateViewRef = useRef(),
-      commentViewRef = useRef()
+      commentViewRef = useRef(),
+      commentWrapperRef = useRef()
 
     useEffect(() => {
       if (!icon && user && authUser) {
@@ -208,7 +207,7 @@ const DiscoverProfile = forwardRef(
         onImageLikePress(0)
       },
     }))
-
+    
     const getSelectedComponentMeasurement = (
       compoent: MutableRefObject<ReactElement>,
       type: 'image' | 'quote'
@@ -248,12 +247,8 @@ const DiscoverProfile = forwardRef(
       ?.filter((image: TUserImage) => !image.deleted)
       ?.map((image: TUserImage) => image.visible === true)?.length
 
-/* for commented wrapper */
-const elementWithCommentsWrapperRef = useRef()
-    const recommendedUser =
-      recommendations?.length > 0
-        ? recommendations[currentRecommendationIndex]
-        : null
+    /* for commented wrapper ref */
+    // const elementWithCommentsWrapperRef = useRef()
 
     const animateView1ImagePosition = useSharedValue(0)
     const animateView2ImagePosition = useSharedValue(0)
@@ -780,12 +775,17 @@ const elementWithCommentsWrapperRef = useRef()
             dynamicCSS('backgroundColor', palette.grey2),
           ]}
         />
+
         {/* :::commented wrapper::: */}
-        {true && <CommentedWrapper 
-        recommended_user = {recommended_user}
-        ref={elementWithCommentsWrapperRef}
-        />}
-        
+        {interested &&
+          (recommendedUser?.liked_image_id ||
+            recommendedUser?.liked_quote_id) && (
+            <CommentedWrapper
+              recommendUser={recommendedUser}
+              ref={commentWrapperRef}
+            />
+          )}
+
         {user && ( // Non scrolled title
           <Animated.View
             onLayout={(event) => {
@@ -1352,8 +1352,7 @@ const elementWithCommentsWrapperRef = useRef()
               id={id}
               mutateUpsertGrade={(v) => {
                 onClose(true, () => {
-                  // mutateUpsertGrade(v)
-                  alert('mutateUpsertGrade')
+                  mutateUpsertGrade(v)
                 })
                 titleViewGroupOpacity.value = withTiming(
                   0,
