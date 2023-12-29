@@ -1,4 +1,4 @@
-import { createStackNavigator } from '@react-navigation/stack'
+
 import React, { Dispatch, SetStateAction } from 'react'
 
 import DiscoverScreen from '../screens/Discover'
@@ -10,12 +10,14 @@ import { AddEmail } from '../screens/SignUpEmail/AddEmail'
 import { useSelector } from 'react-redux'
 import { RootState } from '../store'
 import { isIOS } from '../utils/helper'
+import tempCommentedElement from '../components/CommentedElement/tempCommentedElement'
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
 
 interface Props {
   setShowTab: Dispatch<SetStateAction<boolean>>
 }
 
-const Stack = createStackNavigator<HomeParamList>()
+const Stack = createNativeStackNavigator<HomeParamList>()
 export function HomeNavigator({ setShowTab }: Props) {
   const { user, numberOfSessionsOfTheCurrentWeek } = useSelector(
     (state: RootState) => state.auth
@@ -74,6 +76,7 @@ export function HomeNavigator({ setShowTab }: Props) {
           },
         }}
       />
+      <Stack.Screen name="TEST" component={tempCommentedElement} options={{headerShown: false, animation:'fade'}}/>
     </Stack.Navigator>
   )
 }

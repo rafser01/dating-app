@@ -37,6 +37,7 @@ import FastImage from 'react-native-fast-image'
 import { TUpsertGradeRequest } from '../../fetchers/grades.types'
 import { ampli } from '../../ampli'
 import { dynamicCSS } from '../../utils/styleUtils'
+import { useNavigation } from '@react-navigation/native'
 
 type Props = {
   comment: string | null
@@ -60,6 +61,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
     },
     ref
   ) => {
+    const navigation = useNavigation()
     const type = recommend_user?.liked_image_id ? 'image' : 'quote'
     const isExpandedRef = useRef(0)
     const actionViewRef = useRef()
@@ -285,6 +287,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
     }
     return (
       <TouchableAnimatedView
+      // sharedTransitionTag='test'
         activeOpacity={0.9}
         onPress={() => {
           onExtend()
