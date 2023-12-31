@@ -624,6 +624,12 @@ const MessageList = ({ authUser, conversation }: Props) => {
                 answer={props?.currentMessage?.answer}
                 question={props?.currentMessage?.question}
               />
+              /* Sample - after test .delete it
+              <LikedComponent
+                answer={"morning , design, a good workout, dancing, singing, piano/lofi/jazz , writing, better understanding myself and the world"}
+                question={"My simple pleasure "}
+              />
+              */
             )
           }
           return null
