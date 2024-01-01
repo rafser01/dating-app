@@ -26,7 +26,7 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
         {...props}
         textStyle={{
           left: {
-            // position: 'absolute',
+            display: isLikedAnswer || props?.isSuperLike ? 'none' : undefined,
             fontFamily: isItalicText ? typography.poppins : typography.Goulong,
             color: palette.black2,
             paddingVertical: 4,
@@ -35,6 +35,7 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
             fontStyle: isItalicText ? 'italic' : undefined,
           },
           right: {
+            display: isLikedAnswer || props?.isSuperLike ? 'none' : undefined,
             fontFamily: typography.Goulong,
             color: palette.white,
             paddingVertical: 4,
@@ -47,7 +48,7 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
             backgroundColor: isLikedAnswer
               ? props?.isSuperLike
                 ? palette.lightYellow
-                : palette.grey6
+                : palette.white
               : palette.grey6,
             paddingHorizontal: !isLikedAnswer ? 3 : undefined,
             paddingVertical: !isLikedAnswer ? 3 : undefined,
@@ -58,8 +59,8 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
           right: {
             backgroundColor: palette.accent,
             marginRight: 6,
-            paddingHorizontal: !isLikedAnswer ? 3 : undefined,
-            paddingVertical: !isLikedAnswer ? 3 : undefined,
+            paddingHorizontal: !isLikedAnswer ? 3 : 0,
+            paddingVertical: !isLikedAnswer ? 3 : 0,
             borderRadius: 12,
             maxWidth: SCREEN_WIDTH * 0.7,
             marginTop: -8,

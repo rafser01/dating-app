@@ -3,7 +3,6 @@ import {
   GiftedChat,
   IMessage,
   DayProps,
-  MessageImage,
 } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
 import { Alert, Platform, StyleSheet, View } from 'react-native'
@@ -72,6 +71,7 @@ import { IS_IOS } from '../../constants/breakpoint'
 import { Box } from '../Box'
 
 import useKeyboardListener from '../../hooks/use-keyboardListener'
+import LikedImage from './components/LikedImage'
 type Props = {
   authUser: TUser
   conversation: TConversation
@@ -623,21 +623,25 @@ const MessageList = ({ authUser, conversation }: Props) => {
               <LikedComponent
                 answer={props?.currentMessage?.answer}
                 question={props?.currentMessage?.question}
+                text={props?.currentMessage?.text}
+                position={props?.position}
               />
-              /* Sample - after test .delete it
-              <LikedComponent
-                answer={"morning , design, a good workout, dancing, singing, piano/lofi/jazz , writing, better understanding myself and the world"}
-                question={"My simple pleasure "}
-              />
-              */
             )
-          }
+          } 
           return null
         }}
         renderMessageImage={(props) => {
-          return (
-            <MessageImage {...props} imageStyle={styles.customImageStyle} />
+          if(props?.currentMessage?.image){
+            return (
+            <LikedImage
+              source={props?.currentMessage?.image}
+              imageStyle={styles.customImageStyle}
+              text={props?.currentMessage?.text}
+              position={props?.position}
+            />
           )
+          }
+          return null
         }}
         onLoadEarlier={refetchEarlierMessage}
         renderLoadEarlier={({ onLoadEarlier, isLoadingEarlier }) => {
@@ -710,6 +714,8 @@ export const styles = StyleSheet.create({
   customImageStyle: {
     width: SCREEN_WIDTH * 0.65,
     height: SCREEN_HEIGHT * 0.26,
+    margin: 0,
+    borderBottomLeftRadius: 10
   },
 
   /* style for timestamp */
