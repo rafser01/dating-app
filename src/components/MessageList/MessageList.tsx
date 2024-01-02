@@ -713,9 +713,9 @@ export const styles = StyleSheet.create({
   },
   customImageStyle: {
     width: SCREEN_WIDTH * 0.65,
-    height: SCREEN_HEIGHT * 0.26,
+    height: SCREEN_HEIGHT * 0.295,
     margin: 0,
-    borderBottomLeftRadius: 10
+    borderRadius: 10
   },
 
   /* style for timestamp */

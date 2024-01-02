@@ -12,11 +12,18 @@ import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
  * answare font: 19
  * liked font: 14.5
  */
+
 const QUESTION_FONT_SIZE =
-  SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.485 : 0.556)
+  SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.487 : 0.559)
 const ANSWARE_FONT_SIZE =
-  SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.6125 : 0.756)
-const LIKED_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.495 : 0.575)
+  SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.6125 : 0.755)
+const LIKED_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.5 : 0.58)
+
+/* spacing
+ * space = 30
+ */
+const SPACE = 30
+const DECREASE_BOTTOM_SPACE = -(SPACE)
 
 type Props = {
   question: string
@@ -31,7 +38,9 @@ export const LikedComponent: React.FC<Props> = ({
   text,
   position,
 }) => {
+
   return (
+    <>
     <Box style={styles.container}>
       {question && (
         <Box style={styles.questionGroup}>
@@ -43,12 +52,18 @@ export const LikedComponent: React.FC<Props> = ({
           <RestyleText style={styles.answerText}>{answer}</RestyleText>
         </Box>
       )}
-      {text && (
-        <Box style={styles.likedTextContainer(position)}>
-          <RestyleText style={styles.likedText}>{text}</RestyleText>
-        </Box>
-      )}
+      
     </Box>
+    {text && (
+      <Box
+        style={[
+          styles.likedTextContainer,
+          position == 'right' ? styles.rightBubble : styles.leftBubble,
+        ]}>
+        <RestyleText style={styles.likedText}>{text}</RestyleText>
+      </Box>
+    )}
+    </>
   )
 }
 
@@ -57,14 +72,14 @@ const styles = StyleSheet.create({
     backgroundColor: palette.grey6,
     paddingHorizontal: 20,
     paddingVertical: 40,
-    marginBottom: 10,
+    marginBottom: 8,
     borderRadius: 12,
   },
   questionGroup: {
     paddingVertical: 10,
   },
   questionText: {
-    fontFamily: typography.GoulongBold,
+    fontFamily: typography.Goulong,
     fontSize: QUESTION_FONT_SIZE,
   },
   answerGroup: { paddingBottom: 20 },
@@ -72,18 +87,25 @@ const styles = StyleSheet.create({
     fontFamily: typography['TiemposHeadline-Medium'],
     fontSize: ANSWARE_FONT_SIZE,
   },
-  likedTextContainer: (position: string) => ({
-    position: 'absolute',
+  likedTextContainer: {
     backgroundColor: palette.yellow2,
-    bottom: -10,
-    right: position == 'right' ? 0 : undefined,
+    top: -SPACE,
+    marginBottom: DECREASE_BOTTOM_SPACE,
     paddingVertical: 10,
-    paddingHorizontal: 12.5,
+    paddingHorizontal: 10,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
-    borderBottomRightRadius: position == 'right' ? undefined : 10,
-    borderBottomLeftRadius: position == 'right' ? 10 : undefined,
-  }),
+  },
+  leftBubble: {
+    alignSelf: 'flex-start',
+    marginRight: 20,
+    borderBottomRightRadius: 10,
+  },
+  rightBubble: {
+    alignSelf: 'flex-end',
+    marginLeft: 20,
+    borderBottomLeftRadius: 10,
+  },
   likedText: {
     fontFamily: typography.poppins,
     fontStyle: 'italic',

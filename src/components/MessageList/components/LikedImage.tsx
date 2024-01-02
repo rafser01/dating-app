@@ -1,4 +1,10 @@
-import { Image, StyleSheet, View } from 'react-native'
+import {
+  Image,
+  ImageStyle,
+  StyleProp,
+  StyleSheet,
+  View,
+} from 'react-native'
 import React from 'react'
 import { palette, typography } from '../../../theme'
 import { RestyleText } from '../../ReStyleText'
@@ -12,12 +18,15 @@ import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
  */
 const LIKED_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.535 : 0.555)
 
-// temp - delete after backend implementation
-const captionText = `Caption This Photo`
+/* spacing
+ * space = 30
+ */
+const SPACE = 30
+const DECREASE_BOTTOM_SPACE = -(SPACE + 10)
 
 type Props = {
   source?: string
-  imageStyle?: unknown
+  imageStyle?: StyleProp<ImageStyle>
   text?: string
   position?: string
 }
@@ -30,12 +39,13 @@ const LikedImage: React.FC<Props> = ({
 }) => {
   return (
     <View style={styles.imageContainer}>
-      <View style={styles.header}>
-        <RestyleText style={styles.headerStyle}>{captionText}</RestyleText>
-      </View>
       <Image style={imageStyle} source={{ uri: source }} />
       {text && (
-        <Box style={styles.likedTextContainer(position)}>
+        <Box
+          style={[
+            styles.likedTextContainer,
+            position == 'right' ? styles.rightBubble : styles.leftBubble,
+          ]}>
           <RestyleText style={styles.likedText}>{text}</RestyleText>
         </Box>
       )}
@@ -46,34 +56,30 @@ const LikedImage: React.FC<Props> = ({
 export default LikedImage
 
 const styles = StyleSheet.create({
-  header: {
-    paddingHorizontal: 15,
-    paddingVertical: 12,
-    borderWidth: 0.25,
-    borderColor: palette.grey12,
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
-  },
   imageContainer: {
     backgroundColor: palette.white,
     paddingBottom: 10,
   },
-  headerStyle: {
-    fontFamily: typography.GoulongBold,
-    fontSize: LIKED_FONT_SIZE,
-  },
-  likedTextContainer: (position: string) => ({
-    position: 'absolute',
+  likedTextContainer: {
+    height: undefined,
     backgroundColor: palette.yellow2,
-    bottom: -5,
-    right: position == 'right' ? 0 : undefined,
+    top: -SPACE,
+    marginBottom: DECREASE_BOTTOM_SPACE,
     paddingVertical: 10,
-    paddingHorizontal: 8,
+    paddingHorizontal: 10,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
-    borderBottomLeftRadius: position == 'right' ? 10 : undefined,
-    borderBottomRightRadius: position == 'right' ? undefined : 10,
-  }),
+  },
+  leftBubble: {
+    alignSelf: 'flex-start',
+    marginRight: 10,
+    borderBottomRightRadius: 10,
+  },
+  rightBubble: {
+    alignSelf: 'flex-end',
+    marginLeft: 10,
+    borderBottomLeftRadius: 10,
+  },
   likedText: {
     fontFamily: typography.poppins,
     fontStyle: 'italic',
