@@ -89,7 +89,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const [bottomOffset, setBottomOffset] = useState(undefined)
   const composerInputRef = useRef(null)
   const pushToken = registerForPushNotificationsAsync()
-  const [showNotifation, setShowNotification] = useState<boolean>(false)
+  const [showNotification, setShowNotification] = useState<boolean>(false)
   const [isLoadingEarlierMessage, setLoadingEarlierMessage] =
     useState<boolean>(false)
   const [hasMoreMessages, setNoMoreMessages] = useState<boolean>(true)
@@ -508,12 +508,15 @@ const MessageList = ({ authUser, conversation }: Props) => {
         marginBottom: interpolate(isKeyboardVisible.value, [0, 1], [24, 16]),
         flex: 1,
       }))}>
-      {showNotifation && conversationUser && !pushToken ? (
+      {showNotification && conversationUser && !pushToken ? (
         <NotificationAlert
           onClose={() => setShowNotification(false)}
           conversationUser={conversationUser}
         />
       ) : null}
+      <Animated.View style={loaderStyle}>
+        <Indicator color={palette.grey5} size={40} />
+      </Animated.View>
 
       <GiftedChat
         messagesContainerStyle={getMessageContainerStyle(numberOfLine)}
@@ -640,9 +643,6 @@ const MessageList = ({ authUser, conversation }: Props) => {
         maxComposerHeight={isDeleted ? 0 : undefined}
         minInputToolbarHeight={isDeleted ? 0 : undefined}
       />
-      <Animated.View style={loaderStyle}>
-        <Indicator color={palette.grey5} size={40} />
-      </Animated.View>
     </Animated.View>
   )
 }

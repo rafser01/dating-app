@@ -141,6 +141,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
       const location = await Location.getCurrentPositionAsync({
         accuracy: Location.Accuracy.Balanced,
       })
+      ampli.enableLocation()
       addAuthBreadCrumbs(
         'SIGN_UP_LOCATION_SCREEN',
         'click',
@@ -155,7 +156,6 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
         lng: location.coords.longitude.toString(),
       })
     }
-    ampli.enableLocation()
   }
 
   const nextStep = async () => {
