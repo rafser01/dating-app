@@ -23,7 +23,7 @@ const LIKED_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.5 : 0.58)
  * space = 30
  */
 const SPACE = 30
-const DECREASE_BOTTOM_SPACE = -(SPACE)
+const DECREASE_BOTTOM_SPACE = -SPACE
 
 type Props = {
   question: string
@@ -38,31 +38,29 @@ export const LikedComponent: React.FC<Props> = ({
   text,
   position,
 }) => {
-
   return (
     <>
-    <Box style={styles.container}>
-      {question && (
-        <Box style={styles.questionGroup}>
-          <RestyleText style={styles.questionText}>{question}</RestyleText>
-        </Box>
-      )}
-      {answer && (
-        <Box style={styles.answerGroup}>
-          <RestyleText style={styles.answerText}>{answer}</RestyleText>
-        </Box>
-      )}
-      
-    </Box>
-    {text && (
-      <Box
-        style={[
-          styles.likedTextContainer,
-          position == 'right' ? styles.rightBubble : styles.leftBubble,
-        ]}>
-        <RestyleText style={styles.likedText}>{text}</RestyleText>
+      <Box style={styles.container}>
+        {question && (
+          <Box style={styles.questionGroup}>
+            <RestyleText style={styles.questionText}>{question}</RestyleText>
+          </Box>
+        )}
+        {answer && (
+          <Box style={styles.answerGroup}>
+            <RestyleText style={styles.answerText}>{answer}</RestyleText>
+          </Box>
+        )}
       </Box>
-    )}
+      {text && (
+        <Box
+          style={[
+            styles.likedTextContainer,
+            position == 'right' ? styles.rightBubble : styles.leftBubble,
+          ]}>
+          <RestyleText style={styles.likedText}>{text}</RestyleText>
+        </Box>
+      )}
     </>
   )
 }

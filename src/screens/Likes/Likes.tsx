@@ -2,7 +2,14 @@ import React, { useEffect, useState } from 'react'
 import Image from '../../components/Image'
 import { useMutation, useQueryClient } from 'react-query'
 import { BlurView } from '@react-native-community/blur'
-import { Platform, View, Image as RNImage, StyleSheet, FlatList, TouchableOpacity } from 'react-native'
+import {
+  Platform,
+  View,
+  Image as RNImage,
+  StyleSheet,
+  FlatList,
+  TouchableOpacity,
+} from 'react-native'
 // import { RefreshControl, ScrollView } from 'react-native'
 import { updateUserProfile } from '../../fetchers/users'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
@@ -11,9 +18,7 @@ import EmptySection from '../../components/EmptySection'
 import LikeCard from '../../components/LikeCard'
 import { LikesProps } from './Likes.props'
 import TutorialModal from '../../components/TutorialModal'
-import {
-  UpgradeModalContainer,
-} from './Likes.styled'
+import { UpgradeModalContainer } from './Likes.styled'
 import { Subscription } from '../Settings/SubscriptionModal'
 import { useDispatch, useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../store'
@@ -33,8 +38,10 @@ import { IS_BIG_SCREEN } from '../../constants/breakpoint'
  * up next font size : 20
  * sub header font size : 14
  */
-const UP_NEXT_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.635 : 0.795)
-const SUB_HEADER_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.455 : 0.565)
+const UP_NEXT_FONT_SIZE =
+  SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.635 : 0.795)
+const SUB_HEADER_FONT_SIZE =
+  SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.455 : 0.565)
 
 /* image size */
 const IMAGE_SIZE = SCREEN_WIDTH * 0.9
@@ -128,7 +135,8 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           <RestyleText style={styles.upNextText}>
             {translate('likes.upNext')}
           </RestyleText>
-          <RestyleText style={styles.upCardSubText}
+          <RestyleText
+            style={styles.upCardSubText}
             fontFamily={typography['poppins-medium']}
             fontSize={15}
             lineHeight={23}>
@@ -248,8 +256,8 @@ export const styles = StyleSheet.create({
     bottom: 0,
     right: 0,
   },
-  likesListContainer:{
-    marginBottom: 70
+  likesListContainer: {
+    marginBottom: 70,
   },
   contentContainerStyle: {
     paddingBottom: 60,
@@ -270,30 +278,29 @@ export const styles = StyleSheet.create({
   },
   upNextText: {
     fontFamily: typography['poppins-medium'],
-    fontSize: UP_NEXT_FONT_SIZE
+    fontSize: UP_NEXT_FONT_SIZE,
   },
   upCardSubText: {
     fontFamily: typography.poppins,
     fontSize: SUB_HEADER_FONT_SIZE,
   },
   photoCardContainer: {
-  marginTop: 8,
-  marginBottom: 8,
-  alignItems: 'center',
-  justifyContent: 'center',
-  borderRadius: 10,
-  overflow: 'hidden'
+    marginTop: 8,
+    marginBottom: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 10,
+    overflow: 'hidden',
   },
   likeCardName: {
     fontFamily: typography.alata,
-    fontSize: 24
+    fontSize: 24,
   },
-  likeCardContainer:{
+  likeCardContainer: {
     padding: 10,
     borderRadius: 10,
     borderWidth: 1,
     borderColor: palette.grey13,
-    opacity: 0.90
-  }
-  
+    opacity: 0.9,
+  },
 })
