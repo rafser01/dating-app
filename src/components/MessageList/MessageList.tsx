@@ -1,9 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import {
-  GiftedChat,
-  IMessage,
-  DayProps,
-} from 'react-native-gifted-chat'
+import { GiftedChat, IMessage, DayProps } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
 import { Alert, Platform, StyleSheet, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
@@ -266,13 +262,12 @@ const MessageList = ({ authUser, conversation }: Props) => {
             payload.createdAt = new Date(
               first_like_or_prompt?.created_at
             ).getTime()
-            payload.text =
-              conversationUserGrades?.comment || `Liked your photo.`
+            payload.text = conversationUserGrades?.comment || `Liked your photo`
             formatMsgs?.splice(formatMsgs?.length, 0, payload)
           } else if (first_like_or_prompt?.quote_id) {
             if (!userQuotesData || !conversationUserQuotesData) return
             payload.text =
-              conversationUserGrades?.comment || `Liked your answer.`
+              conversationUserGrades?.comment || `Liked your answer`
             let quote
             if (
               userQuotesData &&
@@ -627,19 +622,19 @@ const MessageList = ({ authUser, conversation }: Props) => {
                 position={props?.position}
               />
             )
-          } 
+          }
           return null
         }}
         renderMessageImage={(props) => {
-          if(props?.currentMessage?.image){
+          if (props?.currentMessage?.image) {
             return (
-            <LikedImage
-              source={props?.currentMessage?.image}
-              imageStyle={styles.customImageStyle}
-              text={props?.currentMessage?.text}
-              position={props?.position}
-            />
-          )
+              <LikedImage
+                source={props?.currentMessage?.image}
+                imageStyle={styles.customImageStyle}
+                text={props?.currentMessage?.text}
+                position={props?.position}
+              />
+            )
           }
           return null
         }}
@@ -715,7 +710,7 @@ export const styles = StyleSheet.create({
     width: SCREEN_WIDTH * 0.65,
     height: SCREEN_HEIGHT * 0.295,
     margin: 0,
-    borderRadius: 10
+    borderRadius: 10,
   },
 
   /* style for timestamp */
