@@ -1,10 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import {
-  GiftedChat,
-  IMessage,
-  DayProps,
-  MessageImage,
-} from 'react-native-gifted-chat'
+import { GiftedChat, IMessage, DayProps } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
 import { Alert, Platform, StyleSheet, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
@@ -72,6 +67,7 @@ import { IS_IOS } from '../../constants/breakpoint'
 import { Box } from '../Box'
 
 import useKeyboardListener from '../../hooks/use-keyboardListener'
+import LikedImage from './components/LikedImage'
 type Props = {
   authUser: TUser
   conversation: TConversation
@@ -142,6 +138,10 @@ const MessageList = ({ authUser, conversation }: Props) => {
     queryKey: [`UserQuotes${authUser?.id}`],
     queryFn: () => getUserQuotes(authUser.id),
   })
+  const { data: conversationUserQuotesData } = useQuery<TUserQuote[], Error>({
+    queryKey: [`UserQuotes${conversationUser?.id}`],
+    queryFn: () => getUserQuotes(conversationUser?.id),
+  })
   const {
     data: matches,
     isLoading: isMatchDataLoading,
@@ -208,6 +208,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
     messagesList[conversation?.channel_url],
     messagesList[conversation?.channel_url]?.length,
     matches?.id,
+    conversationUserQuotesData,
   ])
   const getFormattedMessages = () => {
     if (messagesList[conversation?.channel_url]) {
@@ -217,54 +218,86 @@ const MessageList = ({ authUser, conversation }: Props) => {
       const conversationUserGrades =
         matches &&
         matches.grades?.filter((item) => item?.user_id != authUser.id)[0]
-      const isInitialMessage = formatMsgs?.filter((item) =>
-        item?.text.includes('to start the chat')
+      const sortedGrades = matches?.grades?.sort(
+        (a, b) => new Date(a.created_at) - new Date(b.created_at)
       )
-      if (conversationUserGrades && isInitialMessage?.length > 0) {
-        const payload: IMessage = {
-          _id: GRADE_MESSAGE_ID,
-          user: {
-            _id: conversationUser?.id,
-            name: conversationUser?.first_name,
-          },
-        }
-        if (
-          conversationUserGrades?.image_id &&
-          authUser?.images &&
-          Array.isArray(authUser?.images)
-        ) {
-          payload.text = conversationUserGrades?.comment || `Liked your photo.`
-          const images = authUser?.images?.filter(
-            (item) => item.id == conversationUserGrades.image_id
-          )
-          if (images && images.length && images[0].url) {
-            payload.image = images[0].url
-
+      if (sortedGrades && sortedGrades?.length > 1) {
+        const first_like_or_prompt = sortedGrades[0]
+        const isInitialMessage = formatMsgs?.filter((item) =>
+          item?.text?.toLowerCase().includes('start the chat'.toLowerCase())
+        )
+        if (isInitialMessage?.length > 0) {
+          const first_acted_user =
+            first_like_or_prompt?.user_id == authUser?.id
+              ? authUser
+              : conversationUser
+          const payload: IMessage = {
+            _id: GRADE_MESSAGE_ID,
+            user: {
+              _id: first_acted_user?.id,
+              name: first_acted_user?.first_name,
+            },
+          }
+          if (first_like_or_prompt?.image_id) {
+            let url = ''
+            if (
+              authUser?.images?.filter(
+                (item) => item.id == first_like_or_prompt?.image_id
+              ).length
+            ) {
+              url = authUser?.images?.filter(
+                (item) => item.id == first_like_or_prompt?.image_id
+              )[0].url
+            } else if (
+              conversationUser?.images?.filter(
+                (item) => item.id == first_like_or_prompt?.image_id
+              ).length
+            ) {
+              url = conversationUser?.images?.filter(
+                (item) => item.id == first_like_or_prompt?.image_id
+              )[0].url
+            }
+            if (!url) return
+            payload.image = url
             payload.createdAt = new Date(
-              conversationUserGrades?.created_at
+              first_like_or_prompt?.created_at
+            ).getTime()
+            payload.text = conversationUserGrades?.comment || `Liked your photo`
+            formatMsgs?.splice(formatMsgs?.length, 0, payload)
+          } else if (first_like_or_prompt?.quote_id) {
+            if (!userQuotesData || !conversationUserQuotesData) return
+            payload.text =
+              conversationUserGrades?.comment || `Liked your answer`
+            let quote
+            if (
+              userQuotesData &&
+              userQuotesData.filter(
+                (item) => item.id == first_like_or_prompt.quote_id
+              )
+            ) {
+              quote = userQuotesData.filter(
+                (item) => item.id == first_like_or_prompt.quote_id
+              )
+            } else if (
+              conversationUserQuotesData &&
+              conversationUserQuotesData.filter(
+                (item) => item.id == first_like_or_prompt.quote_id
+              )
+            ) {
+              quote = conversationUserQuotesData.filter(
+                (item) => item.id == first_like_or_prompt.quote_id
+              )
+            }
+            payload.question = quote && quote.length && quote[0].prompt.text
+            payload.answer = quote && quote.length && quote[0].quote
+            payload.createdAt = new Date(
+              first_like_or_prompt?.created_at
             ).getTime()
             formatMsgs?.splice(formatMsgs?.length, 0, payload)
           }
-        } else if (
-          conversationUserGrades?.quote_id &&
-          userQuotesData &&
-          Array.isArray(userQuotesData)
-        ) {
-          payload.text = `Liked your answer.`
-          const quote =
-            userQuotesData &&
-            userQuotesData.filter(
-              (item) => item.id == conversationUserGrades.quote_id
-            )
-          payload.question = quote && quote.length && quote[0].prompt.text
-          payload.answer = quote && quote.length && quote[0].quote
-
-          payload.createdAt = new Date(
-            conversationUserGrades?.created_at
-          ).getTime()
-          formatMsgs?.splice(formatMsgs?.length, 0, payload)
         }
       }
+
       return formatMsgs
     }
   }
@@ -585,15 +618,25 @@ const MessageList = ({ authUser, conversation }: Props) => {
               <LikedComponent
                 answer={props?.currentMessage?.answer}
                 question={props?.currentMessage?.question}
+                text={props?.currentMessage?.text}
+                position={props?.position}
               />
             )
           }
           return null
         }}
         renderMessageImage={(props) => {
-          return (
-            <MessageImage {...props} imageStyle={styles.customImageStyle} />
-          )
+          if (props?.currentMessage?.image) {
+            return (
+              <LikedImage
+                source={props?.currentMessage?.image}
+                imageStyle={styles.customImageStyle}
+                text={props?.currentMessage?.text}
+                position={props?.position}
+              />
+            )
+          }
+          return null
         }}
         onLoadEarlier={refetchEarlierMessage}
         renderLoadEarlier={({ onLoadEarlier, isLoadingEarlier }) => {
@@ -665,7 +708,9 @@ export const styles = StyleSheet.create({
   },
   customImageStyle: {
     width: SCREEN_WIDTH * 0.65,
-    height: SCREEN_HEIGHT * 0.26,
+    height: SCREEN_HEIGHT * 0.295,
+    margin: 0,
+    borderRadius: 10,
   },
 
   /* style for timestamp */

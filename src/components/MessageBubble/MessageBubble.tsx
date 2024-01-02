@@ -16,6 +16,9 @@ type Props = {
 }
 
 const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
+  const isItalicText = !!props.currentMessage?.text.includes(
+    'Liked from retool' || 'Liked your photo' || 'Liked your answer'
+  )
   const isLikedAnswer = props.currentMessage?._id == 1000
   return (
     <MessageListBubbleContainer>
@@ -23,13 +26,16 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
         {...props}
         textStyle={{
           left: {
-            fontFamily: typography.Goulong,
+            display: isLikedAnswer || props?.isSuperLike ? 'none' : undefined,
+            fontFamily: isItalicText ? typography.poppins : typography.Goulong,
             color: palette.black2,
             paddingVertical: 4,
             fontSize: FONT_SIZE,
             lineHeight: FONT_SIZE * 1.4,
+            fontStyle: isItalicText ? 'italic' : undefined,
           },
           right: {
+            display: isLikedAnswer || props?.isSuperLike ? 'none' : undefined,
             fontFamily: typography.Goulong,
             color: palette.white,
             paddingVertical: 4,
@@ -42,10 +48,10 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
             backgroundColor: isLikedAnswer
               ? props?.isSuperLike
                 ? palette.lightYellow
-                : palette.orangeLight
+                : palette.white
               : palette.grey6,
-            paddingHorizontal: 3,
-            paddingVertical: 3,
+            paddingHorizontal: !isLikedAnswer ? 3 : undefined,
+            paddingVertical: !isLikedAnswer ? 3 : undefined,
             borderRadius: 12,
             maxWidth: SCREEN_WIDTH * 0.7,
             marginTop: -8,
@@ -53,8 +59,8 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
           right: {
             backgroundColor: palette.accent,
             marginRight: 6,
-            paddingHorizontal: 3,
-            paddingVertical: 3,
+            paddingHorizontal: !isLikedAnswer ? 3 : 0,
+            paddingVertical: !isLikedAnswer ? 3 : 0,
             borderRadius: 12,
             maxWidth: SCREEN_WIDTH * 0.7,
             marginTop: -8,

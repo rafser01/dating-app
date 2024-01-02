@@ -9,8 +9,8 @@ export type TUserImage = {
   url?: string
   user_id: string
   visible: boolean
-  s3_url?: string
-  cloudinary_url?: string
+  // s3_url?: string
+  // cloudinary_url?: string
   path?: string
 }
 
