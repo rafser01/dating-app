@@ -88,11 +88,11 @@
   },
   "likes": {
     "upNext": "Up Next",
-    "premiumCanViewLikesAtOnce": "Premium members can view all their likes at once",
     "youChooseWhetherToConnect": "You choose whether to connect with the people that like you",
     "seeAndMatchByUpgrading": "See and match with who likes you by upgrading to Premium",
     "noLikesYet": "No likes yet—we're here to help",
-    "WeCanGetYou": "We can get you seen by more daters, sooner."
+    "WeCanGetYou": "We can get you seen by more daters, sooner.",
+    "subscribeToSee": "Subscribe to see who likes you!"
   },
   "matches": {
     "whenTwoPeopleAreConnected": "When two people are connected, they can chat",
