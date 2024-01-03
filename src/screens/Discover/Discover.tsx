@@ -304,6 +304,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       return
     }
     const { regular } = remainingLikesData
+    if (regular == -1) return
     if (regular <= 0) {
       setOutOfLikes(true)
     } else {
@@ -348,7 +349,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   } = useQuery<RecommendedUser[], Error>({
     queryKey: ['UserRecommendations'],
     queryFn: () => getUserRecommendations(),
-    enabled: !!token,
+    enabled: !!token && !user?.paused,
     onSuccess: async (response: RecommendedUser[]) => {
       if (response && response?.length) {
         const updated = mergeRecommendations(recommendations, response)
@@ -365,6 +366,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       captureException(err as Error, SENTRY_LOG.RECOMMENDATION_API_ERROR, '')
     },
   })
+
+  const refetchRecommendations = async () => {
+    if (!user?.paused) {
+      await refetchUserRecommendations()
+    }
+  }
 
   useEffect(() => {
     if (!loadingUserRecommendations) {
@@ -522,6 +529,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
+        if (remainingLikesData?.regular <= 3) {
+          refetchRecommendations()
+        }
         dispatch(setNumberOfLikesSentIncrementThunk(null))
         dispatch(updateMatchedApiResponse(response))
         dispatch(getUserThunk()) // should open survey modal or not based on updated user data
@@ -554,7 +564,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             ''
           )
         }
-        await refetchUserRecommendations()
+        await refetchRecommendations()
       },
       onMutate: () => {
         dispatch(setLoader(true))
@@ -585,7 +595,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             translate('discover.successMessageOnReport')
           )
         }
-        await refetchUserRecommendations()
+        await refetchRecommendations()
         dispatch(getUserInterestedThunk())
       },
       onError: (error) => {
@@ -608,15 +618,17 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   useEffect(() => {
     if (!isRefreshTokenLoading) {
       dispatch(getUserThunk())
-      refetchUserRecommendations().then((response) => {
-        if (response?.data) {
-          const updated = mergeRecommendations(
-            [...recommendations],
-            [...response.data]
-          )
-          setRecommendations(updated)
-        }
-      })
+      if (!user?.paused) {
+        refetchUserRecommendations().then((response) => {
+          if (response?.data) {
+            const updated = mergeRecommendations(
+              [...recommendations],
+              [...response.data]
+            )
+            setRecommendations(updated)
+          }
+        })
+      }
     }
   }, [isRefreshTokenLoading])
 
@@ -773,6 +785,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       setIsSubscriptionVisible(true)
     }
   }, [isSubscriptionVisibleFromEmail])
+  useEffect(() => {
+    refetchRecommendations()
+  }, [user?.paused])
   useMemo(() => {
     if (awards == 'premium1') {
       navigation.navigate('REFER', {
@@ -843,7 +858,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   )
 
   const onRefresh = async () => {
-    await refetchUserRecommendations()
+    await refetchRecommendations()
   }
 
   const refreshNotificationMessage = isAwardedAsReferee
@@ -1121,7 +1136,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                         currentRecommendationIndex + 1 >=
                         recommendations.length
                       ) {
-                        refetchUserRecommendations()
+                        refetchRecommendations()
                       }
                     }}
                     parenScrollViewRef={topRef}
