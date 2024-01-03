@@ -99,6 +99,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const renderHeader = () => (
     <>
       <TouchableOpacity
+        activeOpacity={0.99}
         style={styles.likeCardContainer}
         onPress={() => {
           if (!subscription) {

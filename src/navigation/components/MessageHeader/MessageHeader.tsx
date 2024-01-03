@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { Alert } from 'react-native'
+import { Alert, Image, StyleSheet, TouchableOpacity } from 'react-native'
 import ActionSheet from '@alessiocancian/react-native-actionsheet'
 import { useNavigation } from '@react-navigation/native'
 import Entypo from 'react-native-vector-icons/Entypo'
@@ -25,6 +25,9 @@ import { captureException } from '../../../utils/sentry'
 import { useMutation, useQuery } from 'react-query'
 import { useSelector } from 'react-redux'
 import { OtherOptionModal } from './components/OtherOptionModal'
+import { HIT_SLOP } from '../../../constants/staticValue'
+import { RestyleText } from '../../../components/ReStyleText'
+import { typography } from '../../../theme'
 
 export interface MessageHeaderProps {
   onBack: () => void
@@ -184,12 +187,16 @@ const MessageHeader = ({ onBack }: MessageHeaderProps) => {
   return (
     <MessageHeaderContainer>
       <MessageHeaderWrapper>
-        <ImageWrapper onPress={handleBack}>
-          <MessageHeaderIcon source={BackIcon} />
-          <MessageHeaderTitle onPress={handleBack}>
+        <TouchableOpacity
+          hitSlop={HIT_SLOP}
+          activeOpacity={0.95}
+          style={styles.imageWrapper}
+          onPress={handleBack}>
+          <Image style={styles.messageHeaderIcon} source={BackIcon} />
+          <RestyleText style={styles.messageHeaderTitle}>
             {conversationUserChat?.nickname}
-          </MessageHeaderTitle>
-        </ImageWrapper>
+          </RestyleText>
+        </TouchableOpacity>
         <ImageWrapper
           onPress={() => {
             actionSheet?.current?.show()
@@ -291,3 +298,24 @@ const MessageHeader = ({ onBack }: MessageHeaderProps) => {
 }
 
 export default MessageHeader
+
+const styles = StyleSheet.create({
+  imageWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  messageHeaderIcon: {
+    height: 18,
+    width: 18,
+  },
+  messageHeaderTitle: {
+    /* margin-left: ${scale(10)}px;
+  margin-bottom: ${scale(3)}px;
+  font-size: ${scale(24)}px; */
+    marginLeft: 10,
+    marginBottom: 3,
+    fontFamily: typography.alata,
+    fontSize: 24,
+  },
+})

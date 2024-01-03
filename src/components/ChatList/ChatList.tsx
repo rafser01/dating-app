@@ -18,12 +18,14 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
-import { CHAT_ITEM_HEIGHT } from '../ChatItem/ChatItem.styled'
 import RightArrowIconSource from '../../assets/icons/arrow-right.png'
 
 import { FullScreenLoader } from '../Loader/FullScreenLoader'
 import FastImage from 'react-native-fast-image'
 import { dynamicCSS } from '../../utils/styleUtils'
+
+const CHAT_ITEM_HEIGHT = SCREEN_HEIGHT * 0.108
+
 const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
   // const dispatch = useDispatch<AppDispatch>()
   const {
