@@ -304,6 +304,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       return
     }
     const { regular } = remainingLikesData
+    if (regular == -1) return
     if (regular <= 0) {
       setOutOfLikes(true)
     } else {

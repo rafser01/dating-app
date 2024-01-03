@@ -12,6 +12,7 @@ import { palette, typography } from '../../../theme'
 import { dynamicCSS } from '../../../utils/styleUtils'
 import closeIcon from '../../../assets/icons/x-icon.png'
 import { translate } from '../../../i18n'
+import { DELETE_REASON } from '../../AccountModal/AccountModal.props'
 
 const data = [
   { id: 1, title: 'I met someone', showDivider: true },
@@ -29,6 +30,7 @@ type Props = {
   visible: boolean
   onCloseModal: () => void
   setShowInARelationshipModal: () => void
+  setDeleteReason: (v: DELETE_REASON) => void
 }
 
 const HIT_SLOP = {
@@ -44,6 +46,7 @@ const DeleteReasons: React.FC<Props> = ({
 
   setVisibleOfDelteOrPauseDecision,
   setShowInARelationshipModal,
+  setDeleteReason,
 }) => {
   return (
     <Modal
@@ -75,6 +78,21 @@ const DeleteReasons: React.FC<Props> = ({
             <Box key={id}>
               <ReStyleButtonContainer
                 onPress={() => {
+                  let reason: DELETE_REASON = 'met_someone'
+                  switch (index) {
+                    case 0:
+                      break
+                    case 1:
+                      reason = 'need_break'
+                      break
+                    case 2:
+                      reason = 'not_happy_with_gather'
+                      break
+                    default:
+                      reason = 'prefer_not_to_say'
+                      break
+                  }
+                  setDeleteReason(reason)
                   if (index > 0) {
                     onCloseModal()
                     setVisibleOfDelteOrPauseDecision(true)

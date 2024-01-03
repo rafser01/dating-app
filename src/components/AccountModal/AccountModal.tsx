@@ -11,7 +11,7 @@ import { deleteUserAccount, updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest } from '../../fetchers/users.types'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { useAuthContext } from '../../contexts/auth'
-import { AccountModalProps } from './AccountModal.props'
+import { AccountModalProps, DELETE_REASON } from './AccountModal.props'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 import { setConversations as setConversationsAtStore } from '../../store/matches'
 import {
@@ -105,6 +105,7 @@ const AccountModal = ({
     useState<boolean>(false)
 
   const [isGenericLoading, setGenericLoader] = useState<boolean>(false)
+  const [delete_reason, setDeleteReason] = useState<DELETE_REASON | null>(null)
   const { mutate: mutateUpdateUserProfile, isLoading } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
@@ -205,7 +206,7 @@ const AccountModal = ({
   }
 
   const { mutate: mutateDeleteAccount, isLoading: isLoadingForDeletion } =
-    useMutation(() => deleteUserAccount(), {
+    useMutation((reason: DELETE_REASON) => deleteUserAccount(reason), {
       onSuccess: async () => {
         // navigation.navigate('SURVEY_SCREEN' as never)
         clearMessagesFromRedux()
@@ -550,6 +551,7 @@ const AccountModal = ({
             visible={showDeleteModal}
             onCloseModal={() => setShowDeleteModal(false)}
             setShowInARelationshipModal={setShowInARelationshipModal}
+            setDeleteReason={setDeleteReason}
           />
         ) : null}
         {showDeleteOrPauseDecision ? (
@@ -588,7 +590,7 @@ const AccountModal = ({
             }}
             onDeleteConfirm={() => {
               setGenericLoader(true)
-              mutateDeleteAccount()
+              mutateDeleteAccount(delete_reason as DELETE_REASON)
               // navigation.navigate('AUTH_NAVIGATOR', {screen: 'LANDING_SCREEN', isDeleted: true})
               // navigation.navigate('AUTH_NAVIGATOR')
               setShowDeleteConfirmModal(false)
@@ -600,7 +602,7 @@ const AccountModal = ({
             visible={showCongratsExcitedModal}
             onCloseModal={() => setShowCongratsExcitedModal(false)}
             onDelete={() => {
-              mutateDeleteAccount()
+              mutateDeleteAccount(delete_reason as DELETE_REASON)
               setShowCongratsExcitedModal(false)
             }}
           />
