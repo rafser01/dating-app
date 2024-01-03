@@ -11,7 +11,11 @@ import { deleteUserAccount, updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest } from '../../fetchers/users.types'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { useAuthContext } from '../../contexts/auth'
-import { AccountModalProps, DELETE_REASON } from './AccountModal.props'
+import {
+  AccountModalProps,
+  DELETE_REASON,
+  DELETE_REASON_IN_A_RELATION_SHIP,
+} from './AccountModal.props'
 import ArrowRightIcon from '../../assets/icons/arrow-right.png'
 import { setConversations as setConversationsAtStore } from '../../store/matches'
 import {
@@ -106,6 +110,8 @@ const AccountModal = ({
 
   const [isGenericLoading, setGenericLoader] = useState<boolean>(false)
   const [delete_reason, setDeleteReason] = useState<DELETE_REASON | null>(null)
+  const [delete_reason_in_relation, setDeleteReasonInARelation] =
+    useState<DELETE_REASON_IN_A_RELATION_SHIP | null>(null)
   const { mutate: mutateUpdateUserProfile, isLoading } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
@@ -206,38 +212,45 @@ const AccountModal = ({
   }
 
   const { mutate: mutateDeleteAccount, isLoading: isLoadingForDeletion } =
-    useMutation((reason: DELETE_REASON) => deleteUserAccount(reason), {
-      onSuccess: async () => {
-        // navigation.navigate('SURVEY_SCREEN' as never)
-        clearMessagesFromRedux()
-        setCurrentUserRoute(null)
+    useMutation(
+      () =>
+        deleteUserAccount(
+          delete_reason as DELETE_REASON,
+          delete_reason_in_relation
+        ),
+      {
+        onSuccess: async () => {
+          // navigation.navigate('SURVEY_SCREEN' as never)
+          clearMessagesFromRedux()
+          setCurrentUserRoute(null)
 
-        dispatch(setConversationsAtStore(null))
-        dispatch(setNumberOfLikesSentIncrementThunk(0))
-        dispatch(updateLikes([]))
+          dispatch(setConversationsAtStore(null))
+          dispatch(setNumberOfLikesSentIncrementThunk(0))
+          dispatch(updateLikes([]))
 
-        sendbird.disconnect()
-        queryClient.clear()
-        const resetAction = CommonActions.reset({
-          index: 0,
-          routes: [{ name: 'AUTH_NAVIGATOR' }],
-        })
-        navigation.dispatch(resetAction)
-        logout()
-
-        await storage.setString('isDeleted', 'true')
-        setTimeout(() => {
-          setGenericLoader(false)
-          navigation.navigate('AUTH_NAVIGATOR', {
-            screen: 'LANDING_SCREEN',
-            isDeleted: true,
+          sendbird.disconnect()
+          queryClient.clear()
+          const resetAction = CommonActions.reset({
+            index: 0,
+            routes: [{ name: 'AUTH_NAVIGATOR' }],
           })
-        }, 1000)
-      },
-      onError: () => {
-        setGenericLoader(false)
-      },
-    })
+          navigation.dispatch(resetAction)
+          logout()
+
+          await storage.setString('isDeleted', 'true')
+          setTimeout(() => {
+            setGenericLoader(false)
+            navigation.navigate('AUTH_NAVIGATOR', {
+              screen: 'LANDING_SCREEN',
+              isDeleted: true,
+            })
+          }, 1000)
+        },
+        onError: () => {
+          setGenericLoader(false)
+        },
+      }
+    )
   return (
     <SafeAreaView>
       <AccountModalContent
@@ -575,6 +588,7 @@ const AccountModal = ({
         ) : null}
         {showInARelationshipModal ? (
           <InARelationship
+            setDeleteReasonInARelation={setDeleteReasonInARelation}
             visible={showInARelationshipModal}
             onCloseModal={() => setShowInARelationshipModal(false)}
             onDelete={() => {
@@ -590,7 +604,7 @@ const AccountModal = ({
             }}
             onDeleteConfirm={() => {
               setGenericLoader(true)
-              mutateDeleteAccount(delete_reason as DELETE_REASON)
+              mutateDeleteAccount()
               // navigation.navigate('AUTH_NAVIGATOR', {screen: 'LANDING_SCREEN', isDeleted: true})
               // navigation.navigate('AUTH_NAVIGATOR')
               setShowDeleteConfirmModal(false)
@@ -602,7 +616,7 @@ const AccountModal = ({
             visible={showCongratsExcitedModal}
             onCloseModal={() => setShowCongratsExcitedModal(false)}
             onDelete={() => {
-              mutateDeleteAccount(delete_reason as DELETE_REASON)
+              mutateDeleteAccount()
               setShowCongratsExcitedModal(false)
             }}
           />

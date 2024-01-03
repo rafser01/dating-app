@@ -13,6 +13,7 @@ import { translate } from '../../../i18n'
 import { StyleSheet } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants'
 import { IS_BIG_SCREEN, IS_IOS } from '../../../constants/breakpoint'
+import { DELETE_REASON_IN_A_RELATION_SHIP } from '../../AccountModal/AccountModal.props'
 
 const data = [
   { id: 1, title: 'I met them on Gather', showDivider: true },
@@ -33,10 +34,12 @@ const InARelationship = ({
   visible,
   onCloseModal,
   onDelete,
+  setDeleteReasonInARelation,
 }: {
   visible: boolean
   onCloseModal: () => void
   onDelete: () => void
+  setDeleteReasonInARelation: (v: DELETE_REASON_IN_A_RELATION_SHIP) => void
 }) => {
   return (
     <Modal
@@ -63,10 +66,17 @@ const InARelationship = ({
           style={styles.titleStyle}>
           {translate('inRelationShipModal.title')}
         </RestyleText>
-        {data.map(({ id, title, showDivider }) => (
+        {data.map(({ id, title, showDivider }, index) => (
           <Box key={id}>
             <ReStyleButtonContainer
               onPress={() => {
+                if (index == 0) {
+                  setDeleteReasonInARelation('gather')
+                } else if (index == 1) {
+                  setDeleteReasonInARelation('outside_gather')
+                } else if (index == 2) {
+                  setDeleteReasonInARelation('prefer_not_to_say')
+                }
                 onDelete()
                 onCloseModal()
               }}

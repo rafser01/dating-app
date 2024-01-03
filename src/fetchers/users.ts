@@ -32,7 +32,10 @@ import {
 } from './users.types'
 
 import { ampli } from '../ampli'
-import { DELETE_REASON } from '../components/AccountModal/AccountModal.props'
+import {
+  DELETE_REASON,
+  DELETE_REASON_IN_A_RELATION_SHIP,
+} from '../components/AccountModal/AccountModal.props'
 
 export const validateUserProfile =
   async (): Promise<TUserProfileCompletedResponse> => {
@@ -82,11 +85,13 @@ export const getUserProfile = async (
 }
 
 export const deleteUserAccount = async (
-  reason: DELETE_REASON
+  reason: DELETE_REASON,
+  deleted_met_someone: DELETE_REASON_IN_A_RELATION_SHIP | null
 ): // reasons: string[]
 Promise<{ message: string }> => {
   const res = await axios.post(URL_USERS_DELETE.path(), {
     deleted_reason: reason,
+    deleted_met_someone,
   })
 
   ampli.deleteUser({
