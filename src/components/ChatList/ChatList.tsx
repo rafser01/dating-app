@@ -24,6 +24,7 @@ import RightArrowIconSource from '../../assets/icons/arrow-right.png'
 import { FullScreenLoader } from '../Loader/FullScreenLoader'
 import FastImage from 'react-native-fast-image'
 import { dynamicCSS } from '../../utils/styleUtils'
+import TabHeader from '../../navigation/components/TabHeader'
 const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
   // const dispatch = useDispatch<AppDispatch>()
   const {
@@ -55,6 +56,8 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
 
   const numberOfYourTernMessages = useSharedValue(0)
   const numberOfTheirTernMessages = useSharedValue(0)
+  const isExpandingTheirTern = useSharedValue(1)
+  const isExpandingYourTern = useSharedValue(1)
   useMemo(() => {
     if (!conversations?.data) return
 
@@ -67,8 +70,14 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
         duration: 100,
       }
     )
+    if (isExpandingTheirTern.value && !theirTernConversation.length) {
+      isExpandingTheirTern.value = withTiming(0, { duration: 100 })
+    }
+    if (isExpandingYourTern.value && !yourTernConversations.length) {
+      isExpandingYourTern.value = withTiming(0, { duration: 100 })
+    }
   }, [yourTernConversations?.length, theirTernConversation?.length])
-  const isExpandingYourTern = useSharedValue(1)
+
   const yourTernArrowStyle = useAnimatedStyle(() => ({
     height: 13,
     width: 13,
@@ -91,7 +100,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
     ),
     opacity: interpolate(isExpandingYourTern.value, [0, 1], [0, 1]),
   }))
-  const isExpandingTheirTern = useSharedValue(1)
+
   const theirTernArrowStyle = useAnimatedStyle(() => ({
     height: 13,
     width: 13,
@@ -121,9 +130,12 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
       <AnimatedScrollView
         showsVerticalScrollIndicator={false}
         style={{ marginBottom: SCREEN_HEIGHT * 0.1 }}>
+        <Box style={dynamicCSS('marginBottom', '5%')}>
+          <TabHeader title="Matches"></TabHeader>
+        </Box>
         <Box style={dynamicCSS('marginBottom', 10)}>
           {/** Your Tern */}
-          {yourTernConversations?.length ? (
+          {
             <>
               <TouchableOpacity
                 onPress={() => {
@@ -132,7 +144,11 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
                     { duration: 300 }
                   )
                 }}
-                style={styles.sactionHeaderContainer}>
+                disabled={!yourTernConversations.length ? true : false}
+                style={[
+                  styles.sactionHeaderContainer,
+                  dynamicCSS('opacity', yourTernConversations.length ? 1 : 0),
+                ]}>
                 <RestyleText style={styles.headerTextStyle}>
                   {`Your turn (${yourTernConversations?.length})`}
                 </RestyleText>
@@ -156,12 +172,12 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
                 }))}
               />
             </>
-          ) : null}
+          }
 
           <Animated.View style={yourTernFlatListStyle}>
-            {yourTernConversations?.map((item, index) => (
+            {yourTernConversations?.map((item) => (
               <ChatItem
-                key={index}
+                key={item.channel_url}
                 authUser={authUser}
                 conversation={item}
                 onSelected={() => onChatPress(item)}
@@ -172,7 +188,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
 
         <Box style={dynamicCSS('paddingTop', 10)}>
           {/** Their Tern */}
-          {theirTernConversation?.length ? (
+          {
             <>
               <TouchableOpacity
                 onPress={() => {
@@ -181,7 +197,11 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
                     { duration: 300 }
                   )
                 }}
-                style={styles.sactionHeaderContainer}>
+                disabled={!theirTernConversation.length ? true : false}
+                style={[
+                  styles.sactionHeaderContainer,
+                  dynamicCSS('opacity', theirTernConversation.length ? 1 : 0),
+                ]}>
                 <RestyleText style={styles.headerTextStyle}>
                   {`Their turn (${theirTernConversation?.length})`}
                 </RestyleText>
@@ -190,26 +210,28 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
                   style={theirTernArrowStyle}
                 />
               </TouchableOpacity>
-              <Animated.View
-                style={useAnimatedStyle(() => ({
-                  opacity: interpolate(
-                    isExpandingTheirTern.value,
-                    [0, 1],
-                    [0, 1]
-                  ),
-                  marginHorizontal: 20,
-                  height: 1,
-                  backgroundColor: palette.grey6,
-                  marginTop: 10,
-                }))}
-              />
+              {
+                <Animated.View
+                  style={useAnimatedStyle(() => ({
+                    opacity: interpolate(
+                      isExpandingTheirTern.value,
+                      [0, 1],
+                      [0, 1]
+                    ),
+                    marginHorizontal: 20,
+                    height: 1,
+                    backgroundColor: palette.grey6,
+                    marginTop: 10,
+                  }))}
+                />
+              }
             </>
-          ) : null}
+          }
 
           <Animated.View style={theirTernFlatListStyle}>
-            {theirTernConversation?.map((item, index) => (
+            {theirTernConversation?.map((item) => (
               <ChatItem
-                key={index}
+                key={item.channel_url}
                 authUser={authUser}
                 conversation={item}
                 onSelected={() => onChatPress(item)}

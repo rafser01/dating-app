@@ -19,12 +19,12 @@ const useKeyboardListener = () => {
       setkeyboardVisible(false)
     }
 
-    Keyboard.addListener('keyboardWillShow', keyboardWillShow)
-    Keyboard.addListener('keyboardWillHide', keyboardWillHide)
+    const willShow = Keyboard.addListener('keyboardWillShow', keyboardWillShow)
+    const willHide = Keyboard.addListener('keyboardWillHide', keyboardWillHide)
 
     return () => {
-      Keyboard.removeListener('keyboardWillShow', keyboardWillShow)
-      Keyboard.removeListener('keyboardWillHide', keyboardWillHide)
+      willShow.remove()
+      willHide.remove()
     }
   }, [dispatch])
 
