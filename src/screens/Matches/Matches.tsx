@@ -27,6 +27,7 @@ import { Box } from '../../components/Box'
 import { palette } from '../../theme'
 import { PushNotificationPreferencePrompt } from '../../components/Prompts/PushNotificationPreference'
 import MatchesEmptyImageSource from '../../assets/images/DeleteSuccess.png'
+import TabHeader from '../../navigation/components/TabHeader'
 
 const REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT = 72 * 60 * 60 * 1000 // 3 days to MS
 const IMG_WIDTH_SIZE = SCREEN_WIDTH * 0.65
@@ -85,27 +86,6 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     }, 1000)
   }, [])
 
-  useEffect(() => {
-    setTimeout(() => {
-      if (!user?.push_enabled_new_matches || !user?.push_enabled_new_messages) {
-        if (seenEnablePushNotificationPreferences?.length) {
-          const recentSeenTime =
-            seenEnablePushNotificationPreferences[
-              seenEnablePushNotificationPreferences.length - 1
-            ].time
-          const difference = new Date().getTime() - recentSeenTime
-
-          if (difference > REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT) {
-            // 10 days to MS
-            processVisibilityOfEnablePreferencePrompt()
-          }
-        } else {
-          processVisibilityOfEnablePreferencePrompt()
-        }
-      }
-    }, 1000)
-  }, [])
-
   const processVisibilityOfEnablePreferencePrompt = () => {
     setVisibleOfNotificationPrompt(true)
   }
@@ -130,22 +110,25 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
     <>
       <Box style={styles.matchesContainer}>
         {!conversations || conversations?.data?.length == 0 ? (
-          <Box style={styles.emptyContainer}>
-            <EmptySection
-              loading={isConversationsLoading || loading}
-              message={translate('matches.noMatchesRightNow')}
-              Image={
-                <Image
-                  source={MatchesEmptyImageSource}
-                  style={{
-                    width: IMG_WIDTH_SIZE,
-                    height: IMG_HEIGHT_SIZE,
-                  }}
-                />
-              }
-              description={translate('matches.matchesAreMoreIntentional')}
-            />
-          </Box>
+          <>
+            <TabHeader title="Matches" />
+            <Box style={styles.emptyContainer}>
+              <EmptySection
+                loading={isConversationsLoading || loading}
+                message={translate('matches.noMatchesRightNow')}
+                Image={
+                  <Image
+                    source={MatchesEmptyImageSource}
+                    style={{
+                      width: IMG_WIDTH_SIZE,
+                      height: IMG_HEIGHT_SIZE,
+                    }}
+                  />
+                }
+                description={translate('matches.matchesAreMoreIntentional')}
+              />
+            </Box>
+          </>
         ) : (
           <ChatList authUser={user} onChatPress={handleChatPress} />
         )}

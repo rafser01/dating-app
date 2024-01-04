@@ -6,7 +6,6 @@ import {
 } from '@react-navigation/native'
 
 import MatchesScreen from '../screens/Matches'
-import TabHeader from './components/TabHeader'
 import { MessagesNavigator } from './Messages.navigator'
 import MessageHeader from './components/MessageHeader'
 import { useSelector } from 'react-redux'
@@ -52,7 +51,7 @@ export function MatchesNavigator({ setShowTab }: Props) {
         name="MATCHES_SCREEN"
         children={(props) => <MatchesScreen {...props} />}
         options={{
-          header: () => <TabHeader title="Matches" divider />,
+          header: () => null,
         }}
       />
       <Stack.Screen
