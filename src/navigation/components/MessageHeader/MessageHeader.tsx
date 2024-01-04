@@ -12,8 +12,6 @@ import {
 } from '../../../fetchers/grades.types'
 import {
   MessageHeaderContainer,
-  MessageHeaderIcon,
-  MessageHeaderTitle,
   MessageHeaderWrapper,
   ImageWrapper,
 } from './MessageHeader.styled'

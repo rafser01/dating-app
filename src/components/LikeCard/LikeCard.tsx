@@ -3,7 +3,6 @@ import { StyleSheet, TouchableOpacity } from 'react-native'
 import Image from '../Image'
 import { LikeCardProps } from './LikeCard.props'
 import {
-  LikeCardContainer,
   LikeCardImageContainer,
   LikeCardName,
   PhotoBlurContainer,
@@ -74,5 +73,5 @@ const styles = StyleSheet.create({
     borderStyle: 'solid',
     borderRadius: 10,
     marginVertical: 10,
-  }
+  },
 })

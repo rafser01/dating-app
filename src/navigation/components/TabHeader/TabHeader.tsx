@@ -51,7 +51,6 @@ export const styles = StyleSheet.create({
   },
   tabHeaderContainer: {
     backgroundColor: palette.white,
-    paddingBottom: '5%',
     paddingTop: SCREEN_HEIGHT * 0.125,
   },
 })

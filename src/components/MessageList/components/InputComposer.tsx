@@ -53,7 +53,7 @@ export const InputComposer: React.FC<Props> = ({
     maxWidth: SCREEN_WIDTH - SCREEN_WIDTH * 0.07 - SCREEN_WIDTH * 0.15,
   }))
   return (
-    <Animated.View style={[styles.initialStyle,containerStyle]}>
+    <Animated.View style={[styles.initialStyle, containerStyle]}>
       <ReStyleTextInput
         ref={composerInputRef}
         {...composerProps}

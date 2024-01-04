@@ -62,7 +62,6 @@ import { palette, typography } from '../../theme'
 import { RestyleText } from '../ReStyleText'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { timeStringWithoutLeadingZero } from '../../utils/formatTime'
-import { IS_IOS } from '../../constants/breakpoint'
 
 import { Box } from '../Box'
 

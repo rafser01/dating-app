@@ -11,11 +11,14 @@ const ChatItemAvatar: React.FC<ChatItemAvatarProps> = ({
   conversationMember,
   hasStarIcon,
 }) => {
-  const avatarUrl = getAvatarUrl(conversationMember.avatar, CHAT_AVATAR_WIDTH) 
+  const avatarUrl = getAvatarUrl(conversationMember.avatar, CHAT_AVATAR_WIDTH)
 
   return !avatarUrl ? (
     <View style={styles.emptyAvatarContainer}>
-      <RestyleText style={RNstyles.chatName}>{`${conversationMember.nickname.charAt(0)}`}</RestyleText>
+      <RestyleText
+        style={RNstyles.chatName}>{`${conversationMember.nickname.charAt(
+        0
+      )}`}</RestyleText>
     </View>
   ) : (
     <View>
@@ -41,6 +44,6 @@ export default ChatItemAvatar
 const RNstyles = StyleSheet.create({
   chatName: {
     fontFamily: typography.alata,
-    fontSize: 20
-  }
+    fontSize: 20,
+  },
 })

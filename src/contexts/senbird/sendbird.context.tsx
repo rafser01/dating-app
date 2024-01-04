@@ -215,8 +215,13 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
           .matches.conversations?.data.filter(
             (conversation) => conversation?.channel_url == channelUrl
           )[0]
+        const sourceUser = store?.getState()?.auth?.user
         store.dispatch(
-          updateConversation({ ...conversation, unread_message_count: 0 })
+          updateConversation({
+            ...conversation,
+            unread_message_count: 0,
+            sourceUser,
+          })
         )
         await updateBadge(queryClient)
       })

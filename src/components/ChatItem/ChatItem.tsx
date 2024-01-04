@@ -30,7 +30,6 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
       setUser(user)
     }
   }, [user?.id])
-
   return (
     <Animated.View style={{ height: CHAT_ITEM_HEIGHT }}>
       {!isDeleted && (
@@ -56,7 +55,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
                   numberOfLines={1}
                   style={
                     lastMessage?.message?.includes('start the chat') ||
-                    conversation?.unread_mention_count > 0
+                    conversation?.unread_message_count > 0
                       ? styles.unSeenLastMsgStyle
                       : styles.lastMsgStyle
                   }>

@@ -147,15 +147,44 @@ const MatchSlice = createSlice({
       }
     },
     updateConversation: (state, { payload }: PayloadAction<TConversation>) => {
+      const user = payload?.sourceUser
+      const data = state.conversations?.data?.map((item) => {
+        if (item.channel_url == payload?.channel_url) {
+          return payload
+        }
+        return item
+      })
       state.conversations = {
         ...state.conversations,
-        data: state.conversations?.data.map((item) => {
-          if (item.channel_url == payload?.channel_url) {
-            return payload
-          }
-          return item
-        }),
+        data: data,
       }
+      const allotment_of_data = data?.filter(
+        (item) => item?.members?.length > 1
+      )
+
+      const theirTernMessages = allotment_of_data?.filter(
+        (item) =>
+          (item.last_message?.user?.user_id == user?.id ||
+            item.last_message?.user?.id == user?.id) &&
+          !item?.last_message?.message.includes('start the chat')
+      )
+      const yourTernMessages = allotment_of_data?.filter((item) => {
+        if (item.last_message?.user?.id) {
+          return (
+            item.last_message?.user?.id != user?.id ||
+            item?.last_message?.message.includes('start the chat')
+          )
+        } else if (item.last_message?.user?.user_id) {
+          return (
+            item.last_message?.user?.user_id != user?.id ||
+            item?.last_message?.message.includes('start the chat')
+          )
+        } else {
+          return false
+        }
+      })
+      state.yourTernConversations = yourTernMessages
+      state.theirTernConversation = theirTernMessages
     },
     setConversation: (state, { payload }: PayloadAction<TConversation>) => {
       state.conversation = payload
