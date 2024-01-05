@@ -81,6 +81,7 @@ import { RestyleText } from '../ReStyleText'
 import { IS_IOS, IS_TINY_SCREEN } from '../../constants/breakpoint'
 
 import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
+import { CommentedElement } from '../CommentedElement/index2'
 
 const DiscoverProfile = forwardRef(
   (
@@ -749,8 +750,32 @@ const DiscoverProfile = forwardRef(
         },
       ],
     }))
-
+    console.log(user)
     const [intenSityState, setIntenSity] = useState<number>(0)
+    const commentedImage = useAnimatedStyle(() => ({
+      opacity: 1,
+      zIndex: zIndexOfImage1.value,
+      transform: [
+        {
+          translateY: interpolate(
+            animateView1ImagePosition.value,
+            [0, 100],
+            [0, 100]
+          ),
+        },
+        {
+          scale: interpolate(commonStyleScale.value, [0, 1], [1, 0]),
+        },
+      ],
+    }))
+    const renderCommentedElement = () => {
+      return (<>
+        {user?.interested ? <ChildBlurView style={commentedImage}>
+            <CommentedElement comment={user?.comment || null} onExtend={() => {}} recommend_user={user} />
+        </ChildBlurView> : null}
+        
+      </>)
+    }
     return (
       <>
         <AnimatedBlurView
@@ -769,6 +794,7 @@ const DiscoverProfile = forwardRef(
             dynamicCSS('backgroundColor', palette.grey2),
           ]}
         />
+        {renderCommentedElement()}
         {user && ( // Non scrolled title
           <Animated.View
             onLayout={(event) => {
@@ -781,11 +807,13 @@ const DiscoverProfile = forwardRef(
                 ? styles.matchDecisionNameTouchable
                 : styles.nameTouchable,
               titleViewGroup,
-            ]}>
+            ]}
+            >
             {renderNonScrolledTitle()}
           </Animated.View>
         )}
         {renderTitleAnimation()}
+        
 
         {/* pic 1 */}
         {imageUrls[0] && (

@@ -646,7 +646,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
   const scrollPercentRef = useRef(0)
-  const elementWithCommentsWrapperRef = useRef()
+  // const elementWithCommentsWrapperRef = useRef()
   useEffect(() => {
     if (Platform.OS == 'android') {
       if (scrollPercentRef?.current > 4 && scrolled?.current) {
@@ -891,11 +891,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const onExtend = () => {
     const action = () => {
       const width = Math.round(SCREEN_WIDTH * 0.9)
-      elementWithCommentsWrapperRef?.current?.animateToCenter({
-        width,
-        height: width,
-        py: SCROLL_VIEW_TOP_DISCOVER,
-      })
+      // elementWithCommentsWrapperRef?.current?.animateToCenter({
+      //   width,
+      //   height: width,
+      //   py: SCROLL_VIEW_TOP_DISCOVER,
+      // })
 
       discoverStyleOpacity.value = withTiming(Platform.OS == 'ios' ? 0.02 : 0, {
         duration: 500,
@@ -920,7 +920,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
   const onCloseCommentedElement = () => {
     const action = () => {
-      elementWithCommentsWrapperRef?.current?.backToTop()
+      // elementWithCommentsWrapperRef?.current?.backToTop()
       commentedElementRef?.current?.onClose()
       discoverStyleOpacity.value = withTiming(1, { duration: 500 })
       if (isIOS()) {
@@ -1075,7 +1075,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
             {!loadingUserRecommendations && recommendedUser && (
               <Box>
-                {recommendedUser?.interested ? (
+                {/* {recommendedUser?.interested ? (
                   <ElementWithCommentsWrapper
                     recommended_user={recommendedUser}
                     ref={elementWithCommentsWrapperRef}>
@@ -1101,7 +1101,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                       />
                     ) : null}
                   </ElementWithCommentsWrapper>
-                ) : null}
+                ) : null} */}
 
                 <Reanimated.View style={discoverStyleContainerStyle}>
                   <DiscoverProfile
@@ -1168,7 +1168,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                         (recommendedUser?.liked_image_id ||
                           recommendedUser?.liked_quote_id)
                       ) {
-                        elementWithCommentsWrapperRef?.current?.show()
+                        // elementWithCommentsWrapperRef?.current?.show()
                       }
                     }}
                     mutateUpdateUserProfile={mutateUpdateUserProfile}
@@ -1216,9 +1216,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 shadowBackground
                 padding={14}
                 onPress={() => {
-                  if (recommendedUser.interested) {
-                    elementWithCommentsWrapperRef?.current?.hide()
-                  }
+                  // if (recommendedUser.interested) {
+                  //   elementWithCommentsWrapperRef?.current?.hide()
+                  // }
                   if (isScrolling?.current) {
                     topRef.current?.scrollTo({
                       y: contentScrollY,
