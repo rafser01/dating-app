@@ -188,6 +188,7 @@ const DiscoverProfile = forwardRef(
 
     useImperativeHandle(ref, () => ({
       onMessageIconPress() {
+        hideCommentedElement()
         getSelectedComponentMeasurement(pic1ViewRef, 'image').then((v) =>
           animateToCenter(
             v as SelectedComponent,
@@ -408,6 +409,9 @@ const DiscoverProfile = forwardRef(
     const onClose = (isSending = false, callback) => {
       if (!elementPosition || !elementZIndex) {
         return
+      }
+      if(user?.interested){
+        showCommentedElement()
       }
       const type = user?.interested ? 'match' : 'like'
       if (show) {
@@ -750,24 +754,22 @@ const DiscoverProfile = forwardRef(
         },
       ],
     }))
-    console.log(user)
     const [intenSityState, setIntenSity] = useState<number>(0)
+    // Commented Element block --- 
+    const commentedElementSharedValue = useSharedValue(1)
     const commentedImage = useAnimatedStyle(() => ({
-      opacity: 1,
-      zIndex: zIndexOfImage1.value,
-      transform: [
-        {
-          translateY: interpolate(
-            animateView1ImagePosition.value,
-            [0, 100],
-            [0, 100]
-          ),
-        },
-        {
-          scale: interpolate(commonStyleScale.value, [0, 1], [1, 0]),
-        },
-      ],
+      opacity: interpolate(commentedElementSharedValue.value, [0,1], [0,1]),
+      
+      // zIndex: zIndexOfImage1.value,
+      
     }))
+    const hideCommentedElement = () => {
+      commentedElementSharedValue.value = withTiming(0, {duration: 50})
+    }
+    const showCommentedElement = () => {
+      commentedElementSharedValue.value = withTiming(1, {duration: 50})
+    }
+    // End of  Commented Element block --- 
     const renderCommentedElement = () => {
       return (<>
         {user?.interested ? <ChildBlurView style={commentedImage}>

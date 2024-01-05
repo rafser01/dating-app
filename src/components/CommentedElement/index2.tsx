@@ -156,6 +156,7 @@ import React, {
           isExpanding.value = withTiming(0, { duration: 500 })
           isExpandedRef.current = 1
         },
+
       }))
       const isExpanding = useSharedValue(0)
       const promptContainerStyle = useAnimatedStyle(() => ({
