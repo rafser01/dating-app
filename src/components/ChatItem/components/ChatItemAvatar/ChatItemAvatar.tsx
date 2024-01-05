@@ -1,10 +1,11 @@
 import React from 'react'
 import Image from '../../../Image'
 import { ChatItemAvatarProps } from './ChatItemAvatar.props'
-import { ChatName } from '../../ChatItem.styled'
 import { getAvatarUrl } from '../../../../utils/media'
 import { CHAT_AVATAR_WIDTH, styles } from './ChatItemAvatar.styled'
-import { View, Image as RNImage } from 'react-native'
+import { View, Image as RNImage, StyleSheet } from 'react-native'
+import { RestyleText } from '../../../ReStyleText'
+import { typography } from '../../../../theme'
 
 const ChatItemAvatar: React.FC<ChatItemAvatarProps> = ({
   conversationMember,
@@ -14,7 +15,10 @@ const ChatItemAvatar: React.FC<ChatItemAvatarProps> = ({
 
   return !avatarUrl ? (
     <View style={styles.emptyAvatarContainer}>
-      <ChatName>{`${conversationMember.nickname.charAt(0)}`}</ChatName>
+      <RestyleText
+        style={RNstyles.chatName}>{`${conversationMember.nickname.charAt(
+        0
+      )}`}</RestyleText>
     </View>
   ) : (
     <View>
@@ -36,3 +40,10 @@ const ChatItemAvatar: React.FC<ChatItemAvatarProps> = ({
 }
 
 export default ChatItemAvatar
+
+const RNstyles = StyleSheet.create({
+  chatName: {
+    fontFamily: typography.alata,
+    fontSize: 20,
+  },
+})

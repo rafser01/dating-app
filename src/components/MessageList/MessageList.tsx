@@ -62,7 +62,6 @@ import { palette, typography } from '../../theme'
 import { RestyleText } from '../ReStyleText'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
 import { timeStringWithoutLeadingZero } from '../../utils/formatTime'
-import { IS_IOS } from '../../constants/breakpoint'
 
 import { Box } from '../Box'
 
@@ -505,13 +504,13 @@ const MessageList = ({ authUser, conversation }: Props) => {
 
   const getMessageContainerStyle = (numberOfLine: number) => {
     if (numberOfLine == 1) {
-      return styles.messageContainerPaddingFive
+      return styles.messageContainerPaddingLineOne
     } else if (numberOfLine == 2) {
-      return styles.messageContainerPaddingTen
+      return styles.messageContainerPaddingLineTwo
     } else if (numberOfLine == 3) {
-      return styles.messageContainerPaddingTwenty
+      return styles.messageContainerPaddingLineThree
     } else if (numberOfLine >= 4) {
-      return styles.messageContainerPaddingFourty
+      return styles.messageContainerPaddingLineFour
     } else {
       return styles.messageContainerPaddingZero
     }
@@ -559,7 +558,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
         infiniteScroll
         isCustomViewBottom={true}
         placeholder={translate('common.sendAMessage')}
-        bottomOffset={IS_IOS ? bottomOffset : undefined}
+        // bottomOffset={IS_IOS ? bottomOffset : undefined}
         onSend={(ms: IMessage[]) => {
           ms.forEach(async (message: IMessage) => {
             await handleSend(message.text)
@@ -731,24 +730,24 @@ export const styles = StyleSheet.create({
     fontSize: FONT_SIZE, //12
   },
   /* :::Here is Bottom padding:::
-   * Line 1: 5
-   * Line 2: 20
-   * Line 3: 40
-   * Line 4: 45
+   * Line 1: 15
+   * Line 2: 25
+   * Line 3: 45
+   * Line 4: 50
    */
   messageContainerPaddingZero: {
     paddingBottom: 0,
   },
-  messageContainerPaddingFive: {
-    paddingBottom: 5,
+  messageContainerPaddingLineOne: {
+    paddingBottom: 12,
   },
-  messageContainerPaddingTen: {
-    paddingBottom: 20,
+  messageContainerPaddingLineTwo: {
+    paddingBottom: 25,
   },
-  messageContainerPaddingTwenty: {
-    paddingBottom: 40,
-  },
-  messageContainerPaddingFourty: {
+  messageContainerPaddingLineThree: {
     paddingBottom: 45,
+  },
+  messageContainerPaddingLineFour: {
+    paddingBottom: 50,
   },
 })

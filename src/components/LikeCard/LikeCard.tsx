@@ -1,15 +1,15 @@
 import React from 'react'
-import { StyleSheet } from 'react-native'
+import { StyleSheet, TouchableOpacity } from 'react-native'
 import Image from '../Image'
 import { LikeCardProps } from './LikeCard.props'
 import {
-  LikeCardContainer,
   LikeCardImageContainer,
   LikeCardName,
   PhotoBlurContainer,
   LikeCardDivider,
 } from './LikeCard.styled'
 import { useNavigation } from '@react-navigation/native'
+import { palette } from '../../theme'
 
 const LikeCard = ({
   user,
@@ -20,7 +20,9 @@ const LikeCard = ({
   const navigation = useNavigation()
 
   return (
-    <LikeCardContainer
+    <TouchableOpacity
+      activeOpacity={0.99}
+      style={styles.likeCardCotainer}
       onPress={() => {
         if (!subscription) {
           navigation.navigate('SUBSCRIPTION_SCREEN')
@@ -40,7 +42,7 @@ const LikeCard = ({
           </>
         )}
       </LikeCardImageContainer>
-    </LikeCardContainer>
+    </TouchableOpacity>
   )
 }
 
@@ -62,5 +64,14 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 0,
     borderBottomLeftRadius: 10,
     borderBottomRightRadius: 10,
+  },
+  likeCardCotainer: {
+    width: '48%',
+    marginRight: 10,
+    borderWidth: 1,
+    borderColor: palette.divider,
+    borderStyle: 'solid',
+    borderRadius: 10,
+    marginVertical: 10,
   },
 })

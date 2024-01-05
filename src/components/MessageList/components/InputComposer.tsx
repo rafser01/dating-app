@@ -15,7 +15,7 @@ import { useLineCount } from '../../../hooks/use-inputLineCount/useLineCount'
  * font size - iphone 11
  * font: 16
  */
-const FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.56 : 0.67)
+const FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.558 : 0.665)
 
 type Props = {
   composerInputRef: MutableRefObject<TextInput>
@@ -33,9 +33,9 @@ export const InputComposer: React.FC<Props> = ({
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const lineCount = useLineCount(text)
   const borderRadius = useSharedValue(30)
-  const composerMinHeight = useSharedValue(50)
+  const composerMinHeight = useSharedValue(44)
   const perLineHeight = useRef(Platform.OS == 'ios' ? 1 : 17)
-  const default_height = Platform.OS == 'ios' ? 33 : 17
+  const default_height = Platform.OS == 'ios' ? 26 : 17
   const containerStyle = useAnimatedStyle(() => ({
     borderRadius: borderRadius.value,
     borderWidth: 1,
@@ -48,12 +48,12 @@ export const InputComposer: React.FC<Props> = ({
     paddingHorizontal: 20,
     maxHeight:
       default_height + perLineHeight.current * 4 <= 50
-        ? 50
+        ? 43
         : default_height + perLineHeight.current * 4,
     maxWidth: SCREEN_WIDTH - SCREEN_WIDTH * 0.07 - SCREEN_WIDTH * 0.15,
   }))
   return (
-    <Animated.View style={[containerStyle, styles.initialStyle]}>
+    <Animated.View style={[styles.initialStyle, containerStyle]}>
       <ReStyleTextInput
         ref={composerInputRef}
         {...composerProps}
@@ -87,6 +87,7 @@ const styles = StyleSheet.create({
   inputTextStyle: {
     fontFamily: typography.Goulong,
     fontSize: FONT_SIZE,
+    paddingBottom: 4,
   },
   initialStyle: {
     flex: 1,
@@ -96,7 +97,7 @@ const styles = StyleSheet.create({
     borderColor: palette.grey4,
     marginHorizontal: 14,
     backgroundColor: palette.white,
-    height: 50,
+    height: 44,
     paddingHorizontal: 20,
     maxHeight: 50,
   },

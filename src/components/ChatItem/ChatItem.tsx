@@ -1,10 +1,5 @@
 import React, { useEffect } from 'react'
-import { StyleSheet } from 'react-native'
-
-import {
-  CHAT_ITEM_HEIGHT,
-  ChatItemContainer,
-} from '../ChatItem/ChatItem.styled'
+import { StyleSheet, TouchableOpacity } from 'react-native'
 import Divider from '../Divider'
 import { useSendbirdContext } from '../../contexts/senbird'
 import { ChatItemProps } from './ChatItem.props'
@@ -16,6 +11,9 @@ import { palette, typography } from '../../theme'
 import { Box } from '../Box'
 import Animated from 'react-native-reanimated'
 import { translate } from '../../i18n'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
+
+const CHAT_ITEM_HEIGHT = SCREEN_HEIGHT * 0.108
 
 const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
@@ -36,7 +34,10 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
     <Animated.View style={{ height: CHAT_ITEM_HEIGHT }}>
       {!isDeleted && (
         <>
-          <ChatItemContainer onPress={onSelected}>
+          <TouchableOpacity
+            activeOpacity={0.99}
+            style={styles.chatItemContainer}
+            onPress={onSelected}>
             {otherUser && (
               <ChatItemAvatar
                 hasStarIcon={conversation?.isSuperLike}
@@ -71,7 +72,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
                 </RestyleText>
               </Box>
             )}
-          </ChatItemContainer>
+          </TouchableOpacity>
           <Divider size={0.5} mt={7.5} ml={12} mr={11} />
         </>
       )}
@@ -112,5 +113,11 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: palette.white,
   },
-  content: { width: '55%', marginLeft: 15, justifyContent: 'center' },
+  content: { width: '70%', marginLeft: 15, justifyContent: 'center' },
+  chatItemContainer: {
+    flexDirection: 'row',
+    paddingHorizontal: 15,
+    marginTop: 15,
+    width: SCREEN_WIDTH,
+  },
 })

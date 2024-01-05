@@ -28,7 +28,9 @@ const containerStyles: Record<
   text: textStyle,
 }
 
-export const ButtonContainer = styled.TouchableOpacity<ContainerProps>`
+export const ButtonContainer = styled.TouchableOpacity.attrs({
+  activeOpacity: 0.99,
+})<ContainerProps>`
   ${margin}
   background-color: ${({ theme }) => theme.colors.primary};
   height: 44px;

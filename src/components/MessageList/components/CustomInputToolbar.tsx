@@ -20,6 +20,7 @@ import { palette } from '../../../theme'
 import { SCREEN_HEIGHT } from '../../../constants'
 import { IS_LONG_SCREEN } from '../../../constants/breakpoint'
 import { setNumberOfInputLine } from '../../../store/common/keyboard'
+import { HIT_SLOP } from '../../../constants/staticValue'
 
 type Props = {
   onSend: (message: string) => void
@@ -31,7 +32,6 @@ type Props = {
 }
 
 const HEIGHT = SCREEN_HEIGHT * (IS_LONG_SCREEN ? 0.068 : 0.06)
-
 export const CustomInputToolbar: React.FC<Props> = ({
   onSend,
   props,
@@ -69,6 +69,7 @@ export const CustomInputToolbar: React.FC<Props> = ({
         renderSend={() => (
           <TouchableOpacity
             activeOpacity={Platform.OS == 'android' ? 0.5 : 1}
+            hitSlop={HIT_SLOP}
             style={dynamicCSS('maxWidth', 40)}
             onPress={() => {
               if (!onSend) {
@@ -80,9 +81,9 @@ export const CustomInputToolbar: React.FC<Props> = ({
             }}
             disabled={!text}>
             <Box
-              marginBottom={'five'}
-              width={40}
-              height={40}
+              marginBottom={'tiny'}
+              width={37}
+              height={37}
               justifyContent="center"
               alignItems="center"
               backgroundColor={props?.text ? 'primary' : 'disabled_deep'}
@@ -112,8 +113,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 5,
   },
   sendIcon: {
-    width: 15,
-    height: 25,
+    width: 13,
+    height: 22,
   },
   inputToolBarForProfile: {
     borderTopWidth: 0,
