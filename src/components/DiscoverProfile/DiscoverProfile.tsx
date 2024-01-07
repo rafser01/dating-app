@@ -82,7 +82,9 @@ import { IS_IOS, IS_TINY_SCREEN } from '../../constants/breakpoint'
 
 import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
 import { CommentedElement } from '../CommentedElement/index2'
-
+import RoundButton from '../RoundButton'
+import DislikeIcon from '../../assets/icons/dislike_2.png'
+import MessageIconRegular from '../../assets/icons/match_icon.png'
 const DiscoverProfile = forwardRef(
   (
     {
@@ -188,22 +190,28 @@ const DiscoverProfile = forwardRef(
 
     useImperativeHandle(ref, () => ({
       onMessageIconPress() {
-        hideCommentedElement()
+       
         getSelectedComponentMeasurement(pic1ViewRef, 'image').then((v) =>
-          animateToCenter(
-            v as SelectedComponent,
-            {
-              translateY: animateView1ImagePosition,
-              zIndex: zIndexOfImage1,
-            },
-            () => {
-              zIndexOfImage1.value = withTiming(Z_INDEX_OF_IMAGE, {
-                duration: DURATION_D,
-              })
-            }
-          )
+          {
+            hideCommentedElement()
+            setTimeout(() => {
+              showCommentedElement()
+            }, 3000);
+            animateToCenter(
+              v as SelectedComponent,
+              {
+                translateY: animateView1ImagePosition,
+                zIndex: zIndexOfImage1,
+              },
+              () => {
+                zIndexOfImage1.value = withTiming(Z_INDEX_OF_IMAGE, {
+                  duration: DURATION_D,
+                })
+              }
+            )
+          }
         )
-        onImageLikePress(0)
+        // onImageLikePress(0)
       },
     }))
 
@@ -368,6 +376,10 @@ const DiscoverProfile = forwardRef(
       if (!translateY || !zIndex) {
         return
       }
+      translateY.value = withTiming(
+        calculate(component)?.animateTo(component),
+        { duration: DURATION_D }
+      )
       onAnimateStart && onAnimateStart()
       commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, {
         duration: DURATION_D * 2,
@@ -381,7 +393,7 @@ const DiscoverProfile = forwardRef(
       setElementPosition(translateY)
       setElementZIndex(zIndex)
       setShowTab && setShowTab(false)
-      setScrollEnabled && setScrollEnabled(false)
+      // setScrollEnabled && setScrollEnabled(false) TODO: jerky issue cause
       // width.value = withTiming(98, {duration: DURATION_B})
       discoveryHeaderRef?.current?.onOpen()
       commonStyleScale.value = withTiming(0.1, { duration: DURATION_D })
@@ -391,10 +403,7 @@ const DiscoverProfile = forwardRef(
 
       commentEngine(true, component)
 
-      translateY.value = withTiming(
-        calculate(component)?.animateTo(component),
-        { duration: DURATION_D }
-      )
+      
 
       zIndex.value = withTiming(Z_INDEX_ANIMATED_ELEMENT, {
         duration: DURATION_B,
@@ -757,22 +766,24 @@ const DiscoverProfile = forwardRef(
     const [intenSityState, setIntenSity] = useState<number>(0)
     // Commented Element block --- 
     const commentedElementSharedValue = useSharedValue(1)
-    const commentedImage = useAnimatedStyle(() => ({
+    const commentedElementStyle = useAnimatedStyle(() => ({
       opacity: interpolate(commentedElementSharedValue.value, [0,1], [0,1]),
-      
+      transform: [
+        {scaleY: interpolate(commentedElementSharedValue.value, [0,.1,1], [-0,.3,1])}
+      ]
       // zIndex: zIndexOfImage1.value,
       
     }))
     const hideCommentedElement = () => {
-      commentedElementSharedValue.value = withTiming(0, {duration: 50})
+      commentedElementSharedValue.value = withTiming(0, {duration: 100})
     }
     const showCommentedElement = () => {
-      commentedElementSharedValue.value = withTiming(1, {duration: 50})
+      commentedElementSharedValue.value = withTiming(1, {duration: 100})
     }
     // End of  Commented Element block --- 
     const renderCommentedElement = () => {
       return (<>
-        {user?.interested ? <ChildBlurView style={commentedImage}>
+        {user?.interested ? <ChildBlurView style={commentedElementStyle}>
             <CommentedElement comment={user?.comment || null} onExtend={() => {}} recommend_user={user} />
         </ChildBlurView> : null}
         
@@ -946,7 +957,6 @@ const DiscoverProfile = forwardRef(
             </Animated.View>
           </ChildBlurView>
         )}
-
         {/* general info */}
         {user &&
           (user.age ||
@@ -1343,7 +1353,6 @@ const DiscoverProfile = forwardRef(
             </Animated.View>
           </ChildBlurView>
         )}
-
         <AnimatedBlurView
           ref={commentAnimateViewRef}
           blurAmount={20}

@@ -1112,7 +1112,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                         ? true
                         : false
                     }
-                    setScrollEnabled={setScrollEnabled}
+                    setScrollEnabled={() => {}}//setScrollEnabled TODO: jerky issue
                     mutateUpsertGrade={mutateUpsertGrade}
                     from={'discover'}
                     id={selectedMedia?.id as string}
@@ -1219,6 +1219,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   // if (recommendedUser.interested) {
                   //   elementWithCommentsWrapperRef?.current?.hide()
                   // }
+                  
                   if (isScrolling?.current) {
                     topRef.current?.scrollTo({
                       y: contentScrollY,
