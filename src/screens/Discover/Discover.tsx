@@ -148,7 +148,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
 
-  const transformBtn = useRef(new Animated.Value(0)).current
+  // const transformBtn = useRef(new Animated.Value(0)).current
+  const transformBtn = useSharedValue(0)
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   // const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
@@ -209,7 +210,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     opacity: interpolate(headerZIndex.value, [0, 1], [0, 1]),
     zIndex: interpolate(headerZIndex.value, [0, 1], [-10, 99999]),
   }))
-  const scrollDown = useRef(false) as MutableRefObject<boolean>
+  const scrollDown = useRef(0) as MutableRefObject<number>
   useLocations()
 
   const { data: remainingLikesData } = useQuery({
@@ -676,7 +677,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     const isScrollDown = prevOffset && offset > 0 && prevOffset < offset
     prevOffset = offset
     setShowTab(!isScrollDown)
-    scrollDown.current = !!isScrollDown
+    console.log(scrollDown.current != isScrollDown, scrollDown.current , isScrollDown)
+    if(scrollDown.current != isScrollDown){
+      scrollDown.current = isScrollDown ? 1 : 0
+    }
+ 
+
     scrollY.current = e?.nativeEvent?.contentOffset?.y
   }
   useEffect(() => {
@@ -711,12 +717,24 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [recommendedUser])
 
   useEffect(() => {
-    Animated.timing(transformBtn, {
-      toValue: !scrollDown.current ? 1 : 0,
-      duration: 1000,
-      useNativeDriver: true,
-    }).start()
+    // Animated.timing(transformBtn, {
+    //   toValue: !scrollDown.current ? 1 : 0,
+    //   duration: 1000,
+    //   useNativeDriver: true,
+    // }).start()
+    console.log(scrollDown, 'in useeffect')
+    const value = !scrollDown.current ? 1 : 0
+    transformBtn.value = withTiming(value, {duration: 500})
   }, [scrollDown.current])
+
+  const roundButtonStyle = useAnimatedStyle(() => ({
+    // transform: [
+    //   {
+    //     translateY: interpolate(transformBtn.value, [0,1], [70, 0])
+    //   }
+    // ],
+    // opacity: interpolate(transformBtn.value, [0,1], [0, 1])
+  }))
 
   useEffect(() => {
     dispatch(getUserThunk())
@@ -1183,18 +1201,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       </Reanimated.ScrollView>
 
       {recommendedUser && !isLikesDecisionVisible && (
-        <Animated.View
-          style={{
-            transform: [
-              {
-                translateY: transformBtn.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [70, 0],
-                }),
-              },
-            ],
-          }}>
-          <Animated.View
+        <Reanimated.View
+          style={
+          roundButtonStyle
+          
+          }>
+          <Reanimated.View
             style={[
               styles.roundButtonContainer,
               recommendedUser?.interested && styles.width100,
@@ -1230,11 +1242,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   setContentScrollY(scrollY?.current)
                   recommendedUser?.images?.length &&
                     discoverProfileRef?.current?.onMessageIconPress()
+                  // Animated.timing(transformBtn, {toValue: 0, duration: 200, useNativeDriver:true}).start()
+                  transformBtn.value = withTiming(0, {duration: 200})
                 }}
               />
             )}
-          </Animated.View>
-        </Animated.View>
+          </Reanimated.View>
+        </Reanimated.View>
       )}
 
       {showPreferenceModal && (

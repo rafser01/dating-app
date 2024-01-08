@@ -194,9 +194,6 @@ const DiscoverProfile = forwardRef(
         getSelectedComponentMeasurement(pic1ViewRef, 'image').then((v) =>
           {
             hideCommentedElement()
-            setTimeout(() => {
-              showCommentedElement()
-            }, 3000);
             animateToCenter(
               v as SelectedComponent,
               {
@@ -343,7 +340,7 @@ const DiscoverProfile = forwardRef(
             contentScrollY - nameViewHeight - SCROLL_VIEW_TOP
           ) -
           (user?.interested && (user?.liked_image_id || user?.liked_quote_id)
-            ? +(hasCommentedElement ? 150 + SCREEN_WIDTH * 0.09 : 0)
+            ? +(hasCommentedElement ?   (SCREEN_WIDTH * 0.04 ): 0)
             : 0)
         titleZindex.value = withTiming(Z_INDEX_OF_TITLE, {
           duration: DURATION_C,
@@ -359,7 +356,7 @@ const DiscoverProfile = forwardRef(
           (user?.interested &&
           (user?.liked_image_id || user?.liked_quote_id) &&
           hasCommentedElement
-            ? 160 + (SCREEN_WIDTH * 0.09) / 2
+            ?  10- (SCREEN_WIDTH * 0.09) / 2 
             : 0)
         commentMarginTop.value = withTiming(marginTopForComment, {
           duration: DURATION_C,
@@ -419,9 +416,7 @@ const DiscoverProfile = forwardRef(
       if (!elementPosition || !elementZIndex) {
         return
       }
-      if(user?.interested){
-        showCommentedElement()
-      }
+      
       const type = user?.interested ? 'match' : 'like'
       if (show) {
         if (type == 'match' && isSending) {
@@ -433,8 +428,8 @@ const DiscoverProfile = forwardRef(
         }
       }
 
-      onAnimateStop && onAnimateStop()
-      setScrollEnabled && setScrollEnabled(true)
+      // onAnimateStop && onAnimateStop() TODO: check performance
+      // setScrollEnabled && setScrollEnabled(true) 
       if (isSending) {
         const duration = 0
         titleDisplay.value = withTiming(0, { duration })
@@ -464,8 +459,8 @@ const DiscoverProfile = forwardRef(
           runOnJS(setShowTab)(true)
 
           commentTranslateY.value = withTiming(0, { duration: DURATION_D })
-
           runOnJS(closeKeyboard)()
+          runOnJS(showCommentedElement)()
         })
 
         if (Platform.OS == 'android') {
@@ -473,6 +468,9 @@ const DiscoverProfile = forwardRef(
         }
 
         return
+      }
+      if(user?.interested){
+        showCommentedElement()
       }
       commonStyleScale.value = withTiming(0, { duration: DURATION_C * 2 })
       commentZindex.value = withTiming(0, { duration: DURATION_D })
@@ -768,10 +766,6 @@ const DiscoverProfile = forwardRef(
     const commentedElementSharedValue = useSharedValue(1)
     const commentedElementStyle = useAnimatedStyle(() => ({
       opacity: interpolate(commentedElementSharedValue.value, [0,1], [0,1]),
-      transform: [
-        {scaleY: interpolate(commentedElementSharedValue.value, [0,.1,1], [-0,.3,1])}
-      ]
-      // zIndex: zIndexOfImage1.value,
       
     }))
     const hideCommentedElement = () => {
@@ -1374,7 +1368,7 @@ const DiscoverProfile = forwardRef(
               id={id}
               mutateUpsertGrade={(v) => {
                 onClose(true, () => {
-                  mutateUpsertGrade(v)
+                  // mutateUpsertGrade(v)
                 })
                 titleViewGroupOpacity.value = withTiming(
                   0,
