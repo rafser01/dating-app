@@ -40,15 +40,16 @@ const PushNotificationsModal: React.FC<PushNotificationsProps> = ({
     } else {
       setIsEnableAllNotification(true)
     }
-    setIsEnableALikes(push_enabled_new_likes)
-    setIsEnableMatches(push_enabled_new_matches)
-    setIsEnableAlMessage(push_enabled_new_messages)
   }, [])
   const [isEnableAllNotification, setIsEnableAllNotification] = useState(false)
-  const [isEnableALikes, setIsEnableALikes] = useState(false)
-  const [isEnableMatches, setIsEnableMatches] = useState(false)
-  const [isEnableAMessages, setIsEnableAlMessage] = useState(false)
-
+  const [isEnableALikes, setIsEnableALikes] = useState(push_enabled_new_likes)
+  const [isEnableMatches, setIsEnableMatches] = useState(
+    push_enabled_new_matches
+  )
+  const [isEnableAMessages, setIsEnableAlMessage] = useState(
+    push_enabled_new_messages
+  )
+  const [hasUpdated, setUpdateFlag] = useState(false)
   const [enablePushPromotions, setEnablePushPromotions] =
     useState<boolean>(false)
   const [enablePushAnnouncements, setEnablePushAnnouncement] =
@@ -66,12 +67,15 @@ const PushNotificationsModal: React.FC<PushNotificationsProps> = ({
       setIsEnableAllNotification(false)
     }
 
-    mutateUpdateUserProfile({
-      push_enabled_new_likes: isEnableALikes,
-      push_enabled_new_matches: isEnableMatches,
-      push_enabled_new_messages: isEnableAMessages,
-    })
-  }, [isEnableALikes, isEnableAMessages, isEnableMatches])
+    if (hasUpdated) {
+      mutateUpdateUserProfile({
+        push_enabled_new_likes: isEnableALikes,
+        push_enabled_new_matches: isEnableMatches,
+        push_enabled_new_messages: isEnableAMessages,
+      })
+      setUpdateFlag(false)
+    }
+  }, [hasUpdated])
   return (
     <Modal
       isVisible={visible}
@@ -117,17 +121,26 @@ const PushNotificationsModal: React.FC<PushNotificationsProps> = ({
         <NewOption
           title={translate('accountModal.newLikes')}
           isActive={isEnableALikes}
-          onChangeAction={(v) => setIsEnableALikes(v)}
+          onChangeAction={(v) => {
+            setIsEnableALikes(v)
+            setUpdateFlag(true)
+          }}
         />
         <NewOption
           title={translate('accountModal.newMatches')}
           isActive={isEnableMatches}
-          onChangeAction={(v) => setIsEnableMatches(v)}
+          onChangeAction={(v) => {
+            setIsEnableMatches(v)
+            setUpdateFlag(true)
+          }}
         />
         <NewOption
           title={translate('accountModal.newMessage')}
           isActive={isEnableAMessages}
-          onChangeAction={(v) => setIsEnableAlMessage(v)}
+          onChangeAction={(v) => {
+            setIsEnableAlMessage(v)
+            setUpdateFlag(true)
+          }}
         />
         <NewOption
           title={translate('accountModal.Promotions')}
