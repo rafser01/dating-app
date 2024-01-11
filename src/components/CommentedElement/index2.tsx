@@ -40,7 +40,6 @@ import React, {
   import { ampli } from '../../ampli'
   import { dynamicCSS } from '../../utils/styleUtils'
 import { Box } from '../Box'
-import { Image } from 'react-native-animatable'
   
   type Props = {
     comment: string | null
@@ -284,7 +283,7 @@ import { Image } from 'react-native-animatable'
         )
       }
   
-      const AnimatedImage = Animated.createAnimatedComponent(Image)
+      const AnimatedImage = Animated.createAnimatedComponent(FastImage)
       const renderImageView = () => {
         return (
           <Animated.View style={imageCardStyle}>
