@@ -116,7 +116,7 @@ import { Box } from '../Box'
   
       const containerHeight = useSharedValue(ELEMENT_INITIAL_HEIGHT)
       const containerStyle = useAnimatedStyle(() => ({
-        maxWidth: SCREEN_WIDTH * 0.85,
+        maxWidth: SCREEN_WIDTH * 0.9,
         // marginTop: containerHeight.value + 40,
         // height: containerHeight.value,
         opacity: containerShortViewOpacity.value,
@@ -174,7 +174,8 @@ import { Box } from '../Box'
           [0, 1],
           [palette.grey6, palette.white]
         ),
-        paddingHorizontal: spacing.xxl,
+        paddingLeft: spacing.large,
+        paddingRight: spacing.xxl,
         paddingTop: spacing.medium,
         paddingBottom: spacing.xxl,
         // marginBottom: spacing.xl,
@@ -202,7 +203,7 @@ import { Box } from '../Box'
       const questionAnswer = useAnimatedStyle(() => ({
         fontSize: 21,
         lineHeight: 35,
-        fontFamily: typography['TiemposHeadline-Regular'],
+        fontFamily: typography['TiemposHeadline-Medium'],
         // numberOfLines: interpolate(isExpanding.value, [0, 1], [2, 4]),
         marginTop: interpolate(isExpanding.value, [0, 1], [0, 20]),
       }))
@@ -242,23 +243,7 @@ import { Box } from '../Box'
         borderRadius: interpolate(isExpanding.value, [0, 1], [10, 20]),
       }))
       const isKeyboardOpen = useSharedValue(0)
-      const inputGroupStyle = useAnimatedStyle(() => ({
-        width: '100%',
-        height: 60,
-        borderWidth: 2,
-        borderColor: palette.grey5,
-        borderRadius: 10,
-        justifyContent: 'center',
-        paddingHorizontal: 10,
-        marginBottom: 15,
-        flexDirection: 'row',
-        alignItems: 'center',
-        backgroundColor: interpolateColor(
-          isKeyboardOpen.value,
-          [0, 1],
-          ['transparent', palette.white]
-        ),
-      }))
+     
   
       if (type == 'quote' && (!prompts || !userQuotesData)) {
         return null
@@ -362,14 +347,14 @@ import { Box } from '../Box'
     },
     commentedStyle: {
       paddingBottom:10,
-      paddingLeft: 12,
+      paddingLeft: 2,
       fontSize: 20,
       fontFamily: typography.Goulong,
       fontStyle: 'normal'
     },
     unCommentedStyle: {
       paddingBottom:10,
-      paddingLeft: 10,
+      paddingLeft: 2,
       fontSize: 19,
       fontFamily: typography.poppins,
       fontStyle:'italic'
