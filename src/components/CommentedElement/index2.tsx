@@ -177,6 +177,7 @@ import { Box } from '../Box'
         paddingHorizontal: spacing.xxl,
         paddingTop: spacing.medium,
         paddingBottom: spacing.xxl,
+        // marginBottom: spacing.xl,
         height: interpolate(
           isExpanding.value,
           [0, 1],
@@ -325,7 +326,7 @@ import { Box } from '../Box'
                 if (event?.nativeEvent?.layout?.height) {
    
                   commentMarginTopForShortView.value =
-                    event?.nativeEvent?.layout?.height * 0.6
+                    event?.nativeEvent?.layout?.height * 0.625
                 }
               }}
               style={[commentShortViewStyle,styles.shortViewStyle]}>
@@ -353,7 +354,7 @@ import { Box } from '../Box'
   )
   
   const styles = StyleSheet.create({
-    marginTopForQoute: { marginTop: 10 },
+    marginTopForQoute: { marginTop: 0 },
     shortViewStyle: {
       borderRadius: 10,
       backgroundColor: palette.yellow1,
