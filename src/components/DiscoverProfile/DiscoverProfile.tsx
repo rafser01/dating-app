@@ -98,7 +98,7 @@ const DiscoverProfile = forwardRef(
       showActionSheet,
       discoveryHeaderRef,
       setShowTab,
-      setLikesDecisionVisible,
+
       mutateUpsertGrade,
       remainingSuperLikes,
       sendLike,
@@ -283,11 +283,13 @@ const DiscoverProfile = forwardRef(
       }
     })
 
-    const commentOpacity = useSharedValue(0)
-    const commentMarginTop = useSharedValue(0)
-    const commentZindex = useSharedValue(0)
+    const commentOpacity = useSharedValue(1)
+    const commentMarginTop = useSharedValue(SCREEN_HEIGHT /2)// TODO: incomplete
+    const commentZindex = useSharedValue(-1)
     const commentTranslateY = useSharedValue(0)
+    const commentScale = useSharedValue(0)
     const commentStyle = useAnimatedStyle(() => {
+      const widthPercent = user?.interested ? '100%' : '90%'
       return {
         opacity: commentOpacity.value,
         zIndex: commentZindex.value,
@@ -301,9 +303,10 @@ const DiscoverProfile = forwardRef(
             translateY: commentTranslateY.value,
           },
           {
-            scale: interpolate(commentOpacity.value, [0, 1], [0, 1]),
+            scale: interpolate(commentScale.value, [0, 1], [0, 1]),
           },
         ],
+        width: widthPercent,
       }
     })
     const initAnimationVariables = ()=> {
@@ -372,7 +375,10 @@ const DiscoverProfile = forwardRef(
         commentMarginTop.value = withTiming(marginTopForComment, {
           duration: DURATION_C,
         })
-        commentOpacity.value = withTiming(1, { duration: DURATION_D })
+        commentScale.value = withTiming(1, {duration: 1}, ()=> {
+          commentOpacity.value = withTiming(1, { duration: DURATION_D })
+        })
+        
       }
     }
 
@@ -412,9 +418,6 @@ const DiscoverProfile = forwardRef(
       nameEngine(true, component)
 
       commentEngine(true, component, hasLikedElementPressed)
-
-
-
       zIndex.value = withTiming(Z_INDEX_ANIMATED_ELEMENT, {
         duration: DURATION_B,
       })
@@ -435,18 +438,10 @@ const DiscoverProfile = forwardRef(
       }
 
       const type = user?.interested ? 'match' : 'like'
-      // if (show) {
-      //   if (type == 'match' && isSending) {
-      //     setTimeout(() => {
-      //       show()
-      //     }, 1000)
-      //   } else {
-      //     show()
-      //   }
-      // }
+    
       if(user?.liked_image_id || user?.liked_quote_id){
         showHideNonScrollTitle(true)
-        likedElementRef?.current?.onClose()
+        // likedElementRef?.current?.onClose()
         
       }
       
@@ -467,18 +462,18 @@ const DiscoverProfile = forwardRef(
 
           rootBlurViewOpacity.value = withTiming(0, { duration })
           titleZindex.value = withTiming(0, { duration })
-          commentZindex.value = withTiming(0, { duration })
+          commentZindex.value = withTiming(-1, { duration })
           commentOpacity.value = withTiming(0, { duration: DURATION_A })
+          commentMarginTop.value = withTiming(SCREEN_HEIGHT/2, { duration })
           // width.value = withTiming(100, {duration: DURATION_B})
           elementPosition.value = withTiming(
             0,
             { duration: DURATION_B },
             () => {
               elementZIndex.value = withTiming(0, { duration })
-
             }
           )
-          runOnJS(setLikesDecisionVisible)(false)
+          // runOnJS(setLikesDecisionVisible)(false)
           runOnJS(setShowTab)(true)
 
           commentTranslateY.value = withTiming(0, { duration: DURATION_D })
@@ -496,18 +491,21 @@ const DiscoverProfile = forwardRef(
         showCommentedElement()
       }
       commonStyleScale.value = withTiming(0, { duration: DURATION_C * 2 })
-      commentZindex.value = withTiming(0, { duration: DURATION_D })
+      commentZindex.value = withTiming(-1, { duration: 100 })
       titleDisplay.value = withTiming(0, { duration: DURATION_C })
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
       titleZindex.value = withTiming(0, { duration: DURATION_D })
-      commentOpacity.value = withTiming(0, { duration: DURATION_D })
+      commentOpacity.value = withTiming(0, { duration: DURATION_D }, ()=> {
+        commentScale.value = withTiming(0, {duration: 1})
+      })
       // width.value = withTiming(100, {duration: DURATION_B})
+      commentMarginTop.value = withTiming(SCREEN_HEIGHT/2, { duration: DURATION_C })
 
       elementPosition.value = withTiming(0, { duration: DURATION_D }, () => {
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
 
       })
-      setLikesDecisionVisible && setLikesDecisionVisible(false)
+      // setLikesDecisionVisible && setLikesDecisionVisible(false)
       setShowTab(true)
       if (Platform.OS == 'android') {
         // setIntenSity(0)
@@ -1435,10 +1433,10 @@ const DiscoverProfile = forwardRef(
         <AnimatedBlurView
           ref={commentAnimateViewRef}
           blurAmount={20}
-          style={[
-            commentStyle,
-            dynamicCSS('width', user?.interested ? '100%' : '90%'),
-          ]}
+          style={
+            commentStyle
+           
+          }
           blurType="light"
           intensity={0}
         // blurReductionFactor={0}

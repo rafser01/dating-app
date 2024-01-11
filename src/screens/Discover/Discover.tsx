@@ -166,8 +166,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [ratingVisibleType, setRatingVisibleType] = useState<
     'initial' | 'twoWeeks' | 'fourWeeks' | null
   >(null)
-  const [isLikesDecisionVisible, setLikesDecisionVisible] =
-    useState<boolean>(false)
+  // const [isLikesDecisionVisible, setLikesDecisionVisible] =
+  //   useState<boolean>(false)
   const [selectedMedia, setLikesMedia] = useState<{
     id: string
     type: 'image' | 'quote'
@@ -828,11 +828,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   const onPressLikeHandler = () => {
-    setLikesDecisionVisible(false)
+    // setLikesDecisionVisible(false)
   }
 
   const openLikesDecision = (id: string, type: LikeType) => {
-    setLikesDecisionVisible(true)
+    // setLikesDecisionVisible(true)
     setLikesMedia({ id, type })
   }
 
@@ -929,7 +929,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
   const hideOnExtendingElements = (value: boolean) => {
-    setLikesDecisionVisible(value)
+    // setLikesDecisionVisible(value)
     setShowTab(!value)
   }
   const onCloseCommentedElement = () => {
@@ -1114,12 +1114,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     from={'discover'}
                     id={selectedMedia?.id as string}
                     type={selectedMedia?.type}
-                    setLikesDecisionVisible={setLikesDecisionVisible}
+                    // setLikesDecisionVisible={setLikesDecisionVisible}
                     setShowTab={(v) => {
                       setShowTab(v)
-                      if(recommendedUser.interested && v){
+                      if( v){
                         animateMatchSkipButton(1)
-                      } else if(recommendedUser.interested && !v){
+                      } else if(!v){
                         animateMatchSkipButton(-1)
                       }
                     }}
@@ -1186,7 +1186,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         </>
       </Reanimated.ScrollView>
 
-      {recommendedUser && !isLikesDecisionVisible && (
+      {recommendedUser  && (
         <Reanimated.View
           style={
           roundButtonStyle

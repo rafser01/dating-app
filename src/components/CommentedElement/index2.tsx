@@ -222,7 +222,6 @@ import { Box } from '../Box'
         return {}
       })
       const imageCardStyle = useAnimatedStyle(() => {
-        console.log('expanding ',isExpanding.value)
         return({
           height: interpolate(
             isExpanding.value,
