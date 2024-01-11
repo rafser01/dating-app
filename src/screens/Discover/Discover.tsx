@@ -24,7 +24,9 @@ import { useMutation, useQuery, useQueryClient } from 'react-query'
 
 import Reanimated, {
   interpolate,
+  useAnimatedRef,
   useAnimatedStyle,
+  useScrollViewOffset,
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
@@ -139,6 +141,7 @@ import { UserInPauseMode } from './components/UserInPauseMode'
 let prevOffset = 0
 const MINIMUM_NUMBER_OF_LIKES_SENT = 5
 const NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN = 240 * 60 * 60 * 1000 // 10 days to MS
+let TEMP_VALUE_IS_SCROLL_DOWN =false
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -148,14 +151,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
 
-  // const transformBtn = useRef(new Animated.Value(0)).current
-  const transformBtn = useSharedValue(0)
+  const transformBtn = useSharedValue(1)
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   // const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
 
   const [isSurveyVisible, setSurveyVisible] = useState<boolean>(false)
-  // const [isThankYou, setIsThankYou] = useState<boolean>(false)
+ 
   const [recommendations, setRecommendations] = useState<RecommendedUser[]>([])
   const [currentRecommendationIndex, setCurrentRecommendationIndex] =
     useState<number>(0)
@@ -210,7 +212,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     opacity: interpolate(headerZIndex.value, [0, 1], [0, 1]),
     zIndex: interpolate(headerZIndex.value, [0, 1], [-10, 99999]),
   }))
-  const scrollDown = useRef(0) as MutableRefObject<number>
   useLocations()
 
   const { data: remainingLikesData } = useQuery({
@@ -339,7 +340,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   //animations
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const topRef = useRef<any>(null)
+  const topRef = useAnimatedRef() //useRef<any>(null)
   const firstValue = useRef(new Animated.Value(0)).current
 
   const discoveryHeaderRef = useRef()
@@ -676,14 +677,19 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
     const isScrollDown = prevOffset && offset > 0 && prevOffset < offset
     prevOffset = offset
-    setShowTab(!isScrollDown)
-    console.log(scrollDown.current != isScrollDown, scrollDown.current , isScrollDown)
-    if(scrollDown.current != isScrollDown){
-      scrollDown.current = isScrollDown ? 1 : 0
+    if(TEMP_VALUE_IS_SCROLL_DOWN != isScrollDown){
+
+      setShowTab(!isScrollDown)
+      const value = !isScrollDown ? 1 : 0
+      animateMatchSkipButton(value)
     }
- 
+
+    TEMP_VALUE_IS_SCROLL_DOWN = isScrollDown
 
     scrollY.current = e?.nativeEvent?.contentOffset?.y
+  }
+  const animateMatchSkipButton = (v: number)=> {
+    transformBtn.value = withTiming(v, {duration: 300})
   }
   useEffect(() => {
     async function updateLocation() {
@@ -716,24 +722,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [recommendedUser])
 
-  useEffect(() => {
-    // Animated.timing(transformBtn, {
-    //   toValue: !scrollDown.current ? 1 : 0,
-    //   duration: 1000,
-    //   useNativeDriver: true,
-    // }).start()
-    console.log(scrollDown, 'in useeffect')
-    const value = !scrollDown.current ? 1 : 0
-    transformBtn.value = withTiming(value, {duration: 500})
-  }, [scrollDown.current])
 
   const roundButtonStyle = useAnimatedStyle(() => ({
-    // transform: [
-    //   {
-    //     translateY: interpolate(transformBtn.value, [0,1], [70, 0])
-    //   }
-    // ],
-    // opacity: interpolate(transformBtn.value, [0,1], [0, 1])
+    transform: [
+      {
+        translateY: interpolate(transformBtn.value, [ 0,1], [70, 0])
+      }
+    ],
+    opacity: interpolate(transformBtn.value, [-1, 0,1], [0,1, 1]),
   }))
 
   useEffect(() => {
@@ -1018,24 +1014,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         <NotifyMe />
       )}
 
-      {/* {!subscription?.is_subscribed &&
-        isOutOfLikes &&
-        !loadingUserRecommendations &&
-        !isImageLoading && (
-          <UpgradeModalContainer style={styles.upgradeModal}>
-            <UpgradePrompt
-              promptText={translate('discover.noMoreLikesToday')}
-              onPressUpgrade={() => {
-                setIsSubscriptionVisible(!isSubscriptionVisible)
-                ampli.openSubscriptionPopUp({
-                  source: 'discover',
-                  isOutOfLikes: isOutOfLikes,
-                })
-              }}
-              buttonText="Upgrade"
-            />
-          </UpgradeModalContainer>
-        )}  */}
+      
       {
         <Reanimated.View style={headerStyle}>
           <DiscoverHeader
@@ -1136,7 +1115,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     id={selectedMedia?.id as string}
                     type={selectedMedia?.type}
                     setLikesDecisionVisible={setLikesDecisionVisible}
-                    setShowTab={setShowTab}
+                    setShowTab={(v) => {
+                      setShowTab(v)
+                      if(recommendedUser.interested && v){
+                        animateMatchSkipButton(1)
+                      } else if(recommendedUser.interested && !v){
+                        animateMatchSkipButton(-1)
+                      }
+                    }}
                     discoveryHeaderRef={discoveryHeaderRef}
                     showActionSheet={showActionSheet}
                     sendLike={onPressLikeHandler}
@@ -1242,8 +1228,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   setContentScrollY(scrollY?.current)
                   recommendedUser?.images?.length &&
                     discoverProfileRef?.current?.onMessageIconPress()
-                  // Animated.timing(transformBtn, {toValue: 0, duration: 200, useNativeDriver:true}).start()
-                  transformBtn.value = withTiming(0, {duration: 200})
+                  animateMatchSkipButton(0)
                 }}
               />
             )}

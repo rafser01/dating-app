@@ -20,6 +20,7 @@ export const useLocations = () => {
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: (response: TUser) => {
+        console.log('response of success')
         dispatch(setUser(response))
         setUpdated(true)
       },

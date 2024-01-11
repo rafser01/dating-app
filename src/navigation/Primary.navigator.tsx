@@ -270,7 +270,7 @@ export const PrimaryNavigator = () => {
     const toValue = value ? 1 : 0
     Animated.timing(transform, {
       toValue,
-      duration: 1000,
+      duration: 400,
       useNativeDriver: true,
     }).start()
   }

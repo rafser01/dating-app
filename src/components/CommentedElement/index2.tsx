@@ -29,7 +29,7 @@ import React, {
   import { getUserQuotes } from '../../fetchers/user_quotes'
   import { useSelector } from 'react-redux'
   import { RootState } from '../../store'
-  import { SCREEN_WIDTH } from '../../constants'
+  import { ELEMENT_INITIAL_HEIGHT, SCREEN_WIDTH, WIDTH_HEIGHT_ELEMENT } from '../../constants'
   import { palette, typography } from '../../theme'
   import { spacing } from '../../theme/spacing'
   import { TitleBar } from '../../screens/LikesDecision/component/TitleBar'
@@ -39,11 +39,13 @@ import React, {
   import { TUpsertGradeRequest } from '../../fetchers/grades.types'
   import { ampli } from '../../ampli'
   import { dynamicCSS } from '../../utils/styleUtils'
+import { Box } from '../Box'
+import { Image } from 'react-native-animatable'
   
   type Props = {
     comment: string | null
     recommend_user: RecommendedUser
-    onExtend: () => void
+    onExtend: (callback: () => void) => void
     // onMinimize: () => void
     // mutateUpsertGrade: (v: TUpsertGradeRequest) => void
     // onMatch: () => void
@@ -63,11 +65,12 @@ import React, {
       },
       ref
     ) => {
+
+      const isExpanding = useSharedValue(0)
       const type = recommend_user?.liked_image_id ? 'image' : 'quote'
       const isExpandedRef = useRef(0)
-
+      
       const { user } = useSelector((state: RootState) => state.auth)
-      const width_height_of_element = Math.round(SCREEN_WIDTH * 0.8)
       const queryClient = useQueryClient()
       const prompts: TUserQuote = queryClient
         .getQueryData([`UserQuotes${user?.id}`])
@@ -80,7 +83,7 @@ import React, {
       const commentMarginTopForShortView = useSharedValue(0)
       const containerShortViewOpacity = useSharedValue(1)
       const commentShortViewOpacity = useSharedValue(1)
-      const commentShortView = useAnimatedStyle(() => ({
+      const commentShortViewStyle = useAnimatedStyle(() => ({
         marginTop: -commentMarginTopForShortView.value,
         paddingTop: 10,
         borderRadius: 10,
@@ -88,9 +91,9 @@ import React, {
         paddingLeft: 10,
         paddingRight: 30,
         maxWidth: SCREEN_WIDTH * 0.83,
-        opacity: commentShortViewOpacity.value,
+        opacity: interpolate(commentShortViewOpacity.value, [0,1], [0,1]),
       }))
-      const commentViewTriAngle = useAnimatedStyle(() => ({
+      const commentViewTriAngle = {
         width: 0,
         marginTop: -10,
         marginLeft: -5,
@@ -108,14 +111,14 @@ import React, {
             rotate: '213deg',
           },
         ],
-        opacity: commentShortViewOpacity.value,
-      }))
+        opacity: 1
+      }
   
-      const containerHeight = useSharedValue(150)
+      const containerHeight = useSharedValue(ELEMENT_INITIAL_HEIGHT)
       const containerStyle = useAnimatedStyle(() => ({
         maxWidth: SCREEN_WIDTH * 0.9,
         // marginTop: containerHeight.value + 40,
-        height: containerHeight.value,
+        // height: containerHeight.value,
         opacity: containerShortViewOpacity.value,
         marginBottom: 10,
       }))
@@ -125,6 +128,13 @@ import React, {
         userQuotesData?.find(
           (prompt: TUserQuote) => prompt.id == recommend_user.liked_quote_id
         )
+
+      useEffect(() => {
+        // setTimeout(() => {
+        //   commentShortViewOpacity.value = withTiming(1, {duration: 500})
+        // }, 1500);
+      }, [])
+      
       useEffect(() => {
         // setTimeout(() => {
         //   containerHeight.value = withTiming(150, { duration: 500 }, () => {
@@ -149,16 +159,13 @@ import React, {
         }
       }, [])
       useImperativeHandle(ref, () => ({
-        onExtend: () => {
-          isExpanding.value = withTiming(1, { duration: 500 })
-        },
+        
         onClose: () => {
           isExpanding.value = withTiming(0, { duration: 500 })
           isExpandedRef.current = 1
         },
 
       }))
-      const isExpanding = useSharedValue(0)
       const promptContainerStyle = useAnimatedStyle(() => ({
         borderRadius: interpolate(isExpanding.value, [0, 1], [10, 20]),
         backgroundColor: interpolateColor(
@@ -173,7 +180,7 @@ import React, {
         height: interpolate(
           isExpanding.value,
           [0, 1],
-          [150, width_height_of_element]
+          [ELEMENT_INITIAL_HEIGHT, WIDTH_HEIGHT_ELEMENT]
         ),
         alignSelf: 'center',
         justifyContent: 'center',
@@ -200,32 +207,38 @@ import React, {
         marginTop: interpolate(isExpanding.value, [0, 1], [0, 20]),
       }))
   
-      const titleStyle = useAnimatedStyle(() => ({
-        opacity: interpolate(isExpanding.value, [0, 1], [0, 1]),
-        height: interpolate(isExpanding.value, [0, 1], [0, 40]),
-        transform: [
-          {
-            translateY: interpolate(isExpanding.value, [0, 1], [0, -10]),
-          },
-        ],
-      }))
+      // const titleStyle = useAnimatedStyle(() => ({
+      //   opacity: interpolate(isExpanding.value, [0, 1], [0, 1]),
+      //   height: interpolate(isExpanding.value, [0, 1], [0, 40]),
+      //   transform: [
+      //     {
+      //       translateY: interpolate(isExpanding.value, [0, 1], [0, -10]),
+      //     },
+      //   ],
+      // }))
   
     
-      
-      const imageCardStyle = useAnimatedStyle(() => ({
-        height: interpolate(
-          isExpanding.value,
-          [0, 1],
-          [150, width_height_of_element]
-        ),
-        borderRadius: interpolate(isExpanding.value, [0, 1], [10, 20]),
-      }))
+      useAnimatedStyle(() => {
+        console.log('----- ', isExpanding.value)
+        return {}
+      })
+      const imageCardStyle = useAnimatedStyle(() => {
+        console.log('expanding ',isExpanding.value)
+        return({
+          height: interpolate(
+            isExpanding.value,
+            [0, 1],
+            [ELEMENT_INITIAL_HEIGHT, WIDTH_HEIGHT_ELEMENT]
+          ),
+          borderRadius: interpolate(isExpanding.value, [0, 1], [10, 20]),
+        })
+      })
       const imageStyle = useAnimatedStyle(() => ({
         width: SCREEN_WIDTH * 0.9,
         height: interpolate(
           isExpanding.value,
           [0, 1],
-          [150, width_height_of_element]
+          [ELEMENT_INITIAL_HEIGHT, WIDTH_HEIGHT_ELEMENT]
         ),
         borderRadius: interpolate(isExpanding.value, [0, 1], [10, 20]),
       }))
@@ -271,9 +284,8 @@ import React, {
         )
       }
   
-      const AnimatedImage = Animated.createAnimatedComponent(FastImage)
+      const AnimatedImage = Animated.createAnimatedComponent(Image)
       const renderImageView = () => {
-        console.log('---------')
         return (
           <Animated.View style={imageCardStyle}>
             <AnimatedImage
@@ -292,17 +304,19 @@ import React, {
       }
       return (
         <TouchableAnimatedView
-          activeOpacity={0.9}
+          activeOpacity={1}
           onPress={() => {
-            onExtend()
-            isExpandedRef.current = 1
+            
+            onExtend(() => {
+              isExpanding.value = withTiming(1, {duration: 300})
+              isExpandedRef.current = 1           
+              
+            })
+            
+            
            }}
           style={containerStyle}>
-          {/** Title */}
-          <Animated.View style={titleStyle}>
-            <TitleBar friend={recommend_user} hasStar={false} />
-          </Animated.View>
-          {/** Prompt */}
+
           {type == 'quote' ? renderQuoteView() : renderImageView()}
   
           <>
@@ -315,7 +329,7 @@ import React, {
                     event?.nativeEvent?.layout?.height * 0.6
                 }
               }}
-              style={commentShortView}>
+              style={commentShortViewStyle}>
               <RestyleText
                 lineHeight={comment?.length > 60 ? 28 : 40}
                 fontWeight="700"
@@ -335,7 +349,7 @@ import React, {
                     })}
               </RestyleText>
             </Animated.View>
-            <Animated.View style={commentViewTriAngle}></Animated.View>
+            <Box style={commentViewTriAngle}></Box>
           </>
           
         </TouchableAnimatedView>

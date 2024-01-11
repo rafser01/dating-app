@@ -72,7 +72,7 @@ import { SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF } from '../../constan
 import { useNavigation } from '@react-navigation/native'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { palette, typography } from '../../theme'
-import { SCREEN_WIDTH } from '../../constants'
+import { ELEMENT_INITIAL_HEIGHT, SCREEN_WIDTH, WIDTH_HEIGHT_ELEMENT } from '../../constants'
 import { SCREEN_HEIGHT } from '../../constants'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { translate } from '../../i18n'
@@ -85,6 +85,8 @@ import { CommentedElement } from '../CommentedElement/index2'
 import RoundButton from '../RoundButton'
 import DislikeIcon from '../../assets/icons/dislike_2.png'
 import MessageIconRegular from '../../assets/icons/match_icon.png'
+let elementPosition = undefined
+let elementZIndex = undefined
 const DiscoverProfile = forwardRef(
   (
     {
@@ -142,10 +144,10 @@ const DiscoverProfile = forwardRef(
     const dispatch = useDispatch<AppDispatch>()
     const [icon, setIcon] = useState<'clap' | 'heart'>()
     const [nameViewHeight, setNameViewHeight] = useState<number>(0)
-    const [elementPosition, setElementPosition] =
-      useState<Animated.SharedValue<number> | null>(null)
-    const [elementZIndex, setElementZIndex] =
-      useState<Animated.SharedValue<number> | null>(null)
+    // const [elementPosition, setElementPosition] =
+    //   useState<Animated.SharedValue<number> | null>(null)
+    // const [elementZIndex, setElementZIndex] =
+    //   useState<Animated.SharedValue<number> | null>(null)
 
     // const tutorialTitleFontSize = SCREEN_WIDTH * 0.0675
     const tutorialOkFontSize = SCREEN_WIDTH * 0.0675 * 0.625
@@ -160,7 +162,9 @@ const DiscoverProfile = forwardRef(
       pic5ViewRef = useRef(),
       pic6ViewRef = useRef(),
       commentAnimateViewRef = useRef(),
-      commentViewRef = useRef()
+      commentViewRef = useRef(),
+      likedElementViewRef = useRef(),
+      likedElementRef = useRef()
 
     useEffect(() => {
       if (!icon && user && authUser) {
@@ -190,23 +194,22 @@ const DiscoverProfile = forwardRef(
 
     useImperativeHandle(ref, () => ({
       onMessageIconPress() {
-       
-        getSelectedComponentMeasurement(pic1ViewRef, 'image').then((v) =>
-          {
-            hideCommentedElement()
-            animateToCenter(
-              v as SelectedComponent,
-              {
-                translateY: animateView1ImagePosition,
-                zIndex: zIndexOfImage1,
-              },
-              () => {
-                zIndexOfImage1.value = withTiming(Z_INDEX_OF_IMAGE, {
-                  duration: DURATION_D,
-                })
-              }
-            )
-          }
+
+        getSelectedComponentMeasurement(pic1ViewRef, 'image').then((v) => {
+          hideCommentedElement()
+          animateToCenter(
+            v as SelectedComponent,
+            {
+              translateY: animateView1ImagePosition,
+              zIndex: zIndexOfImage1,
+            },
+            () => {
+              zIndexOfImage1.value = withTiming(Z_INDEX_OF_IMAGE, {
+                duration: DURATION_D,
+              })
+            }
+          )
+        }
         )
         // onImageLikePress(0)
       },
@@ -257,7 +260,7 @@ const DiscoverProfile = forwardRef(
     const animateView4ImagePosition = useSharedValue(0)
     const animateView5ImagePosition = useSharedValue(0)
     const animateView6ImagePosition = useSharedValue(0)
-
+    const animateViewCommentedElementPosition = useSharedValue(0)
     const titleDisplay = useSharedValue(0)
 
     const titleMarginTop = useSharedValue(0)
@@ -268,15 +271,15 @@ const DiscoverProfile = forwardRef(
         opacity: titleDisplay.value,
         zIndex: titleZindex.value,
         position: 'absolute',
-        width: '100%',
+        width: '91%',
         alignSelf: 'center',
         marginTop: titleMarginTop.value,
         backgroundColor: 'transparent',
-        transform: [
-          {
-            scaleX: interpolate(titleDisplay.value, [0, 1], [1, 0.91]),
-          },
-        ],
+        // transform: [
+        //   {
+        //     scaleX: interpolate(titleDisplay.value, [0, 1], [1, 0.91]),
+        //   },
+        // ],
       }
     })
 
@@ -303,8 +306,12 @@ const DiscoverProfile = forwardRef(
         ],
       }
     })
+    const initAnimationVariables = ()=> {
+      // TODO: init those sharedValue variables where first load does not works
+    }
     useEffect(() => {
-      Keyboard.addListener('keyboardDidShow', (evt) => {
+      initAnimationVariables()
+      const subscribeShow = Keyboard.addListener('keyboardDidShow', (evt) => {
         if (Platform.OS == 'ios') {
           commentAnimateViewRef?.current?.measure(
             (fx, fy, width, height, px, py) => {
@@ -318,10 +325,14 @@ const DiscoverProfile = forwardRef(
           )
         }
       })
-      Keyboard.addListener('keyboardWillHide', () => {
+      const subscribeHide = Keyboard.addListener('keyboardWillHide', () => {
         commentTranslateY.value = withTiming(0, { duration: DURATION_C })
         commentViewRef?.current?.keyboardClose()
       })
+      return () => {
+        subscribeShow.remove()
+        subscribeHide.remove()
+      }
     }, [])
 
     const rootBlurViewOpacity = useSharedValue(0)
@@ -340,7 +351,7 @@ const DiscoverProfile = forwardRef(
             contentScrollY - nameViewHeight - SCROLL_VIEW_TOP
           ) -
           (user?.interested && (user?.liked_image_id || user?.liked_quote_id)
-            ? +(hasCommentedElement ?   (SCREEN_WIDTH * 0.04 ): 0)
+            ? +(hasCommentedElement ? (SCREEN_WIDTH * 0.04) : 0)
             : 0)
         titleZindex.value = withTiming(Z_INDEX_OF_TITLE, {
           duration: DURATION_C,
@@ -354,9 +365,9 @@ const DiscoverProfile = forwardRef(
         const marginTopForComment =
           marginTopOfComment(component, contentScrollY - SCROLL_VIEW_TOP) -
           (user?.interested &&
-          (user?.liked_image_id || user?.liked_quote_id) &&
-          hasCommentedElement
-            ?  10- (SCREEN_WIDTH * 0.09) / 2 
+            (user?.liked_image_id || user?.liked_quote_id) &&
+            hasCommentedElement
+            ? 10 - (SCREEN_WIDTH * 0.09) / 2
             : 0)
         commentMarginTop.value = withTiming(marginTopForComment, {
           duration: DURATION_C,
@@ -387,12 +398,15 @@ const DiscoverProfile = forwardRef(
         setIntenSity(100)
       }
       // setElementSelection(true)
-      setElementPosition(translateY)
-      setElementZIndex(zIndex)
+      // setElementPosition(translateY)
+      elementPosition = translateY
+      // setElementZIndex(zIndex)
+      elementZIndex = zIndex
       setShowTab && setShowTab(false)
       // setScrollEnabled && setScrollEnabled(false) TODO: jerky issue cause
       // width.value = withTiming(98, {duration: DURATION_B})
-      discoveryHeaderRef?.current?.onOpen()
+
+
       commonStyleScale.value = withTiming(0.1, { duration: DURATION_D })
       commentTranslateY.value = withTiming(0, { duration: 0 }) // Reset comment position
       rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_B })
@@ -400,7 +414,7 @@ const DiscoverProfile = forwardRef(
 
       commentEngine(true, component)
 
-      
+
 
       zIndex.value = withTiming(Z_INDEX_ANIMATED_ELEMENT, {
         duration: DURATION_B,
@@ -411,22 +425,32 @@ const DiscoverProfile = forwardRef(
     const closeKeyboard = () => {
       commentViewRef?.current?.keyboardClose()
     }
+    const showHideNonScrollTitle = (isEnable: boolean, duration = 100 ) => {
+      const value = isEnable ? 1: 0
+      titleViewGroupOpacity.value = withTiming(value, { duration })
+    }
 
     const onClose = (isSending = false, callback) => {
       if (!elementPosition || !elementZIndex) {
         return
       }
-      
+
       const type = user?.interested ? 'match' : 'like'
-      if (show) {
-        if (type == 'match' && isSending) {
-          setTimeout(() => {
-            show()
-          }, 1000)
-        } else {
-          show()
-        }
+      // if (show) {
+      //   if (type == 'match' && isSending) {
+      //     setTimeout(() => {
+      //       show()
+      //     }, 1000)
+      //   } else {
+      //     show()
+      //   }
+      // }
+      if(user?.liked_image_id || user?.liked_quote_id){
+        showHideNonScrollTitle(true)
+        likedElementRef?.current?.onClose()
+        
       }
+      
 
       // onAnimateStop && onAnimateStop() TODO: check performance
       // setScrollEnabled && setScrollEnabled(true) 
@@ -452,7 +476,7 @@ const DiscoverProfile = forwardRef(
             { duration: DURATION_B },
             () => {
               elementZIndex.value = withTiming(0, { duration })
-              runOnJS(reOpenStickyHeader)(1000)
+
             }
           )
           runOnJS(setLikesDecisionVisible)(false)
@@ -469,7 +493,7 @@ const DiscoverProfile = forwardRef(
 
         return
       }
-      if(user?.interested){
+      if (user?.interested) {
         showCommentedElement()
       }
       commonStyleScale.value = withTiming(0, { duration: DURATION_C * 2 })
@@ -482,7 +506,7 @@ const DiscoverProfile = forwardRef(
 
       elementPosition.value = withTiming(0, { duration: DURATION_D }, () => {
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
-        runOnJS(reOpenStickyHeader)(200)
+
       })
       setLikesDecisionVisible && setLikesDecisionVisible(false)
       setShowTab(true)
@@ -490,11 +514,7 @@ const DiscoverProfile = forwardRef(
         setIntenSity(0)
       }
     }
-    const reOpenStickyHeader = (duration: number) => {
-      setTimeout(() => {
-        discoveryHeaderRef?.current?.onClose()
-      }, duration)
-    }
+
 
     const AnimatedBlurView = Animated.createAnimatedComponent(ExpoBlurView)
     const ChildBlurView = ({ children, style }) => (
@@ -640,7 +660,8 @@ const DiscoverProfile = forwardRef(
           intensity={0}
           blurAmount={0}
           blurType="light"
-          style={titleStyle}>
+          style={titleStyle}
+        >
           <TitleBar
             friend={user}
             hasStar={false}
@@ -656,13 +677,13 @@ const DiscoverProfile = forwardRef(
         animated: true,
       })
     }
-    useEffect(() => {
-      if (!hideUserTitle) {
-        titleViewGroupOpacity.value = withTiming(1, { duration: DURATION_D })
-      } else {
-        titleViewGroupOpacity.value = withTiming(0, { duration: DURATION_D })
-      }
-    }, [hideUserTitle])
+    // useEffect(() => {
+    //   if (!hideUserTitle) {
+    //     titleViewGroupOpacity.value = withTiming(1, { duration: DURATION_D })
+    //   } else {
+    //     titleViewGroupOpacity.value = withTiming(0, { duration: DURATION_D })
+    //   }
+    // }, [hideUserTitle])
 
     useEffect(() => {
       if (
@@ -674,11 +695,11 @@ const DiscoverProfile = forwardRef(
         from == 'discover' &&
         numberOfProfilesExplored?.length > 0 &&
         seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile !=
-          numberOfProfilesExplored.length
+        numberOfProfilesExplored.length
       ) {
         const is10thProfile =
           numberOfProfilesExplored.length %
-            SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF ==
+          SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF ==
           0
         if (is10thProfile && feature_dc_chicago_campaign) {
           navigation.navigate('REFER', { screen: 'REFERRAL_SHARE_TO_FRIENDS' })
@@ -687,8 +708,17 @@ const DiscoverProfile = forwardRef(
     }, [numberOfProfilesExplored])
 
     const titleViewGroupOpacity = useSharedValue(1)
+
+
+    // flexDirection: 'row',
+    // paddingHorizontal: 3,
+    // marginTop: SCREEN_HEIGHT * 0.05,
+    // justifyContent: 'space-between',
     const titleViewGroup = useAnimatedStyle(() => ({
-      opacity: titleViewGroupOpacity.value,
+      opacity: interpolate(titleViewGroupOpacity.value, [0,1], [0,1]),
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingHorizontal: 3,
     }))
 
     const renderNonScrolledTitle = () => {
@@ -764,23 +794,81 @@ const DiscoverProfile = forwardRef(
     const [intenSityState, setIntenSity] = useState<number>(0)
     // Commented Element block --- 
     const commentedElementSharedValue = useSharedValue(1)
+    const commentedElementZIndex = useSharedValue(0)
+
     const commentedElementStyle = useAnimatedStyle(() => ({
-      opacity: interpolate(commentedElementSharedValue.value, [0,1], [0,1]),
-      
+      opacity: interpolate(commentedElementSharedValue.value, [0, 1], [0, 1]),
+      marginBottom: interpolate(animateViewCommentedElementPosition.value, [0, 1], [25, 0]),
+      zIndex: commentedElementZIndex.value,
+      transform: [
+        {
+          translateY: animateViewCommentedElementPosition.value,
+        },
+        {
+          scale: interpolate(commonStyleScale.value, [0, 1], [1, 0]),
+        },
+      ],
+      position: 'absolute',
+      // minHeight: interpolate(commentedElementZIndex.value, [0,1], [ELEMENT_INITIAL_HEIGHT, WIDTH_HEIGHT_ELEMENT])
+
     }))
     const hideCommentedElement = () => {
-      commentedElementSharedValue.value = withTiming(0, {duration: 100})
+      commentedElementSharedValue.value = withTiming(0, { duration: 100 })
     }
     const showCommentedElement = () => {
-      commentedElementSharedValue.value = withTiming(1, {duration: 100})
+      commentedElementSharedValue.value = withTiming(1, { duration: 100 })
     }
     // End of  Commented Element block --- 
     const renderCommentedElement = () => {
       return (<>
-        {user?.interested ? <ChildBlurView style={commentedElementStyle}>
-            <CommentedElement comment={user?.comment || null} onExtend={() => {}} recommend_user={user} />
-        </ChildBlurView> : null}
-        
+        {user?.interested ? <>
+          <Animated.View style={{height: ELEMENT_INITIAL_HEIGHT + 40, backgroundColor: 'transparent', flexDirection: 'column'}} >
+          </Animated.View>
+          <ChildBlurView style={commentedElementStyle}>
+            <Animated.View ref={likedElementViewRef}>
+              <CommentedElement ref={likedElementRef} comment={user?.comment || null} onExtend={(callback) => {
+                // commentedElementHeight.value = withTiming(WIDTH_HEIGHT_ELEMENT, {duration: 200})
+                // titleViewGroupOpacity.value = withTiming(0, { duration: DURATION_D })
+                showHideNonScrollTitle(false)
+                if (getUpdateData()?.isScrolling) {
+                  onPressOnScrolling()
+                  return
+                }
+                const makeItCenter = () => {
+                  getSelectedComponentMeasurement(
+                    likedElementViewRef,
+                    user?.liked_image_id ? 'image' : 'quote'
+                  ).then((v) => {
+                    
+                    const adjustedElement = {...v, height: WIDTH_HEIGHT_ELEMENT}
+                    animateToCenter(
+                      adjustedElement as SelectedComponent,
+                      {
+                        translateY: animateViewCommentedElementPosition,
+                        zIndex: commentedElementZIndex,
+                      },
+                      () => {
+                        commentedElementZIndex.value = withTiming(
+                          100,
+                          { duration: DURATION_D }
+                        )
+                      }
+                    )
+                    callback()
+                  }
+                    
+                  )
+                }
+                // commentedElementZIndex.value = withTiming(20000, {duration: 10})
+                runOnJS(makeItCenter)()
+              }} recommend_user={user} />
+            </Animated.View>
+
+          </ChildBlurView>
+
+
+        </> : null}
+
       </>)
     }
     return (
@@ -802,25 +890,22 @@ const DiscoverProfile = forwardRef(
           ]}
         />
         {renderCommentedElement()}
-        {user && ( // Non scrolled title
+        {user ? ( // Non scrolled title
           <Animated.View
             onLayout={(event) => {
               if (event?.nativeEvent?.layout?.height) {
                 setNameViewHeight(event?.nativeEvent?.layout?.height)
               }
             }}
-            style={[
-              isMatchDecision
-                ? styles.matchDecisionNameTouchable
-                : styles.nameTouchable,
-              titleViewGroup,
-            ]}
-            >
+            style={
+              titleViewGroup
+            }
+          >
             {renderNonScrolledTitle()}
           </Animated.View>
-        )}
+        ) : null}
         {renderTitleAnimation()}
-        
+
 
         {/* pic 1 */}
         {imageUrls[0] && (
@@ -899,7 +984,7 @@ const DiscoverProfile = forwardRef(
                         )
                         onImageLikePress(0)
                       }}
-                      // disabled={isOutOfLikes}
+                    // disabled={isOutOfLikes}
                     />
                   </Animated.View>
                 </Animated.View>
@@ -945,7 +1030,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(0)
                   }}
-                  // disabled={isOutOfLikes}
+                // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1003,7 +1088,7 @@ const DiscoverProfile = forwardRef(
                       )
                       onImageLikePress(1)
                     }}
-                    // disabled={isOutOfLikes}
+                  // disabled={isOutOfLikes}
                   />
                 </Animated.View>
               </Animated.View>
@@ -1048,7 +1133,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(1)
                   }}
-                  // disabled={isOutOfLikes}
+                // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1092,7 +1177,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onImageLikePress(2)
                   }}
-                  // disabled={isOutOfLikes}
+                // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1136,7 +1221,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(1)
                   }}
-                  // disabled={isOutOfLikes}
+                // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1180,7 +1265,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(2)
                   }}
-                  // disabled={isOutOfLikes}
+                // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1219,7 +1304,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onImageLikePress(3)
                   }}
-                  // disabled={isOutOfLikes}
+                // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1263,7 +1348,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onQuoteLike(2)
                   }}
-                  // disabled={isOutOfLikes}s
+                // disabled={isOutOfLikes}s
                 />
               </Animated.View>
             </Animated.View>
@@ -1341,7 +1426,7 @@ const DiscoverProfile = forwardRef(
                     )
                     onImageLikePress(5)
                   }}
-                  // disabled={isOutOfLikes}
+                // disabled={isOutOfLikes}
                 />
               </Animated.View>
             </Animated.View>
@@ -1356,7 +1441,7 @@ const DiscoverProfile = forwardRef(
           ]}
           blurType="light"
           intensity={0}
-          // blurReductionFactor={0}
+        // blurReductionFactor={0}
         >
           {
             <Comment
@@ -1368,18 +1453,9 @@ const DiscoverProfile = forwardRef(
               id={id}
               mutateUpsertGrade={(v) => {
                 onClose(true, () => {
-                  // mutateUpsertGrade(v)
+                  // mutateUpsertGrade(v) TODO: enable once edit done
                 })
-                titleViewGroupOpacity.value = withTiming(
-                  0,
-                  { duration: DURATION_A },
-                  () => {
-                    titleViewGroupOpacity.value = withDelay(
-                      1500,
-                      withTiming(1, { duration: 1500 })
-                    )
-                  }
-                )
+    
               }}
               remainingSuperLikes={remainingSuperLikes}
               isMatch={user?.interested}
