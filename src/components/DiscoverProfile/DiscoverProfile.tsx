@@ -518,7 +518,7 @@ const DiscoverProfile = forwardRef(
     const AnimatedBlurView = Animated.createAnimatedComponent(ExpoBlurView)
     const ChildBlurView = ({ children, style }) => (
       <AnimatedBlurView
-        blurAmount={0}
+        blurAmount={10}
         blurType="light"
         style={[dynamicCSS('marginVertical', 10), style]}>
         {children}

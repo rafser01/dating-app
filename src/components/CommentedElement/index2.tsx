@@ -64,6 +64,7 @@ import { Box } from '../Box'
       },
       ref
     ) => {
+      console.log(ref, "===ref ===")
 
       const isExpanding = useSharedValue(0)
       const type = recommend_user?.liked_image_id ? 'image' : 'quote'
@@ -173,10 +174,9 @@ import { Box } from '../Box'
           [0, 1],
           [palette.grey6, palette.white]
         ),
-        paddingLeft: spacing.large,
-        paddingRight: spacing.xxl,
+        paddingHorizontal: spacing.xxl,
         paddingTop: spacing.medium,
-        paddingBottom: spacing.xxxl,
+        paddingBottom: spacing.xxl,
         height: interpolate(
           isExpanding.value,
           [0, 1],
@@ -199,10 +199,9 @@ import { Box } from '../Box'
         maxHeight: interpolate(isExpanding.value, [0, 1], [0, 50]),
       }))
       const questionAnswer = useAnimatedStyle(() => ({
-        fontSize: 22,
+        fontSize: 21,
         lineHeight: 35,
-        fontWeight: '700',
-        fontFamily: typography.sourceSerif4,
+        fontFamily: typography['TiemposHeadline-Regular'],
         // numberOfLines: interpolate(isExpanding.value, [0, 1], [2, 4]),
         marginTop: interpolate(isExpanding.value, [0, 1], [0, 20]),
       }))
@@ -331,13 +330,9 @@ import { Box } from '../Box'
               }}
               style={[commentShortViewStyle,styles.shortViewStyle]}>
               <RestyleText
-                lineHeight={comment?.length > 60 ? 28 : 40}
-                fontWeight="700"
-                fontSize={Platform.OS == 'ios' ? 22 : 16}
-                fontFamily={typography.nats}
                 numberOfLines={2}
                 ellipsizeMode="tail"
-                style={dynamicCSS('marginTop', Platform.OS == 'ios' ? 0 : -10)}>
+                style={comment ? styles.commentedStyle : styles.unCommentedStyle}>
                 {comment
                   ? comment
                   : recommend_user?.liked_quote_id
@@ -359,13 +354,25 @@ import { Box } from '../Box'
   
   const styles = StyleSheet.create({
     marginTopForQoute: { marginTop: 10 },
-    commentStyle: {
-      paddingVertical:12,
-      paddingHorizontal: 20,
-    },
     shortViewStyle: {
       borderRadius: 10,
       backgroundColor: palette.yellow1,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    commentedStyle: {
+      paddingBottom:10,
+      paddingLeft: 12,
+      fontSize: 20,
+      fontFamily: typography.Goulong,
+      fontStyle: 'normal'
+    },
+    unCommentedStyle: {
+      paddingBottom:10,
+      paddingLeft: 10,
+      fontSize: 19,
+      fontFamily: typography.poppins,
+      fontStyle:'italic'
     }
   })
   
