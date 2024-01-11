@@ -201,6 +201,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   useEffect(() => {
     const formatMsgs = getFormattedMessages()
     const formatMsgsWithStartTheChat = formatMsgs?.map((message) => {
+      const otherUser = conversationUserChat?.nickname
       if (
         message?.text
           ?.toLowerCase()
@@ -208,7 +209,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
       ) {
         return {
           ...message,
-          text: `Start the chat with ${message?.user?.name}`,
+          text: `Start the chat with ${otherUser}`,
         }
       }
       return message
