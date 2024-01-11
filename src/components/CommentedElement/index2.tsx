@@ -116,11 +116,12 @@ import { Image } from 'react-native-animatable'
   
       const containerHeight = useSharedValue(ELEMENT_INITIAL_HEIGHT)
       const containerStyle = useAnimatedStyle(() => ({
-        maxWidth: SCREEN_WIDTH * 0.9,
+        maxWidth: SCREEN_WIDTH * 0.85,
         // marginTop: containerHeight.value + 40,
         // height: containerHeight.value,
         opacity: containerShortViewOpacity.value,
-        marginBottom: 10,
+        marginBottom: 15,
+        alignItems: 'flex-start'
       }))
   
       const prompt =
@@ -275,7 +276,7 @@ import { Image } from 'react-native-animatable'
               {prompt.prompt.text}
             </Animated.Text>
             <AnimatedText
-              numberOfLines={isExpandedRef.current == 1 ? 4 : 2}
+              numberOfLines={isExpandedRef.current == 1 ? 4 : 1}
               ellipsizeMode={'tail'}
               style={questionAnswer}>
               {prompt.quote}
@@ -329,7 +330,7 @@ import { Image } from 'react-native-animatable'
                     event?.nativeEvent?.layout?.height * 0.6
                 }
               }}
-              style={commentShortViewStyle}>
+              style={[commentShortViewStyle,styles.shortViewStyle]}>
               <RestyleText
                 lineHeight={comment?.length > 60 ? 28 : 40}
                 fontWeight="700"
@@ -358,7 +359,14 @@ import { Image } from 'react-native-animatable'
   )
   
   const styles = StyleSheet.create({
- 
     marginTopForQoute: { marginTop: 10 },
+    commentStyle: {
+      paddingVertical:12,
+      paddingHorizontal: 20,
+    },
+    shortViewStyle: {
+      borderRadius: 10,
+      backgroundColor: palette.yellow1,
+    }
   })
   
