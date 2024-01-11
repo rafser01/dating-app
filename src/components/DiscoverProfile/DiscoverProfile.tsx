@@ -441,7 +441,7 @@ const DiscoverProfile = forwardRef(
     
       if(user?.liked_image_id || user?.liked_quote_id){
         showHideNonScrollTitle(true)
-        // likedElementRef?.current?.onClose()
+        likedElementRef?.current?.onClose()
         
       }
       
