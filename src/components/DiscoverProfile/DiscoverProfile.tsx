@@ -360,14 +360,14 @@ const DiscoverProfile = forwardRef(
         titleDisplay.value = withTiming(1, { duration: DURATION_D })
       }
     }
-    const commentEngine = (isOpen: boolean, component: SelectedComponent) => {
+    const commentEngine = (isOpen: boolean, component: SelectedComponent, hasLikedElementPressed=false) => {
       if (isOpen) {
         const marginTopForComment =
           marginTopOfComment(component, contentScrollY - SCROLL_VIEW_TOP) -
           (user?.interested &&
             (user?.liked_image_id || user?.liked_quote_id) &&
             hasCommentedElement
-            ? 10 - (SCREEN_WIDTH * 0.09) / 2
+            ? (hasLikedElementPressed ? -10 : 10) - (SCREEN_WIDTH * 0.09) / 2
             : 0)
         commentMarginTop.value = withTiming(marginTopForComment, {
           duration: DURATION_C,
@@ -379,7 +379,8 @@ const DiscoverProfile = forwardRef(
     const animateToCenter = (
       component: SelectedComponent,
       { translateY, zIndex },
-      callback
+      callback,
+      hasLikedElementPressed = false
     ) => {
       if (!translateY || !zIndex) {
         return
@@ -392,11 +393,9 @@ const DiscoverProfile = forwardRef(
       commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, {
         duration: DURATION_D * 2,
       })
-      if (Platform.OS == 'android') {
-        setIntenSity(ANDROID_INTENSITY_FOR_BLUR_VIEW)
-      } else if (Platform.OS == 'ios') {
-        setIntenSity(100)
-      }
+      // if (Platform.OS == 'android') {
+      //   setIntenSity(ANDROID_INTENSITY_FOR_BLUR_VIEW)
+      // }
       // setElementSelection(true)
       // setElementPosition(translateY)
       elementPosition = translateY
@@ -412,7 +411,7 @@ const DiscoverProfile = forwardRef(
       rootBlurViewOpacity.value = withTiming(1, { duration: DURATION_B })
       nameEngine(true, component)
 
-      commentEngine(true, component)
+      commentEngine(true, component, hasLikedElementPressed)
 
 
 
@@ -488,7 +487,7 @@ const DiscoverProfile = forwardRef(
         })
 
         if (Platform.OS == 'android') {
-          setIntenSity(0)
+          // setIntenSity(0)
         }
 
         return
@@ -511,7 +510,7 @@ const DiscoverProfile = forwardRef(
       setLikesDecisionVisible && setLikesDecisionVisible(false)
       setShowTab(true)
       if (Platform.OS == 'android') {
-        setIntenSity(0)
+        // setIntenSity(0)
       }
     }
 
@@ -791,7 +790,8 @@ const DiscoverProfile = forwardRef(
         },
       ],
     }))
-    const [intenSityState, setIntenSity] = useState<number>(0)
+    // const [intenSityState, setIntenSity] = useState<number>(0)
+
     // Commented Element block --- 
     const commentedElementSharedValue = useSharedValue(1)
     const commentedElementZIndex = useSharedValue(0)
@@ -852,15 +852,15 @@ const DiscoverProfile = forwardRef(
                           100,
                           { duration: DURATION_D }
                         )
-                      }
+                      },
+                      true
                     )
                     callback()
-                  }
-                    
-                  )
+                  })
                 }
                 // commentedElementZIndex.value = withTiming(20000, {duration: 10})
-                runOnJS(makeItCenter)()
+                // runOnJS(makeItCenter)()
+                makeItCenter()
               }} recommend_user={user} />
             </Animated.View>
 
@@ -875,7 +875,7 @@ const DiscoverProfile = forwardRef(
       <>
         <AnimatedBlurView
           tint={'light'}
-          intensity={intenSityState}
+          intensity={Platform.OS == 'ios' ? 100 : ANDROID_INTENSITY_FOR_BLUR_VIEW}// Note: Do not change value of iOS
           reducedTransparencyFallbackColor={palette.black}
           blurType="thickMaterialLight"
           blurAmount={40}
