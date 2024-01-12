@@ -906,8 +906,9 @@ const DiscoverProfile = forwardRef(
         }
       </AnimatedBlurView>)
     }
-    return (
-      <>
+
+    const renderFullScreenBlur = () => {
+      return (
         <AnimatedBlurView
           tint={'light'}
           intensity={Platform.OS == 'ios' ? 100 : ANDROID_INTENSITY_FOR_BLUR_VIEW}// Note: Do not change value of iOS
@@ -924,6 +925,14 @@ const DiscoverProfile = forwardRef(
             dynamicCSS('backgroundColor', palette.grey2),
           ]}
         />
+      )
+    }
+    return (
+      <>
+        {renderFullScreenBlur()}
+
+        <>
+        
         {renderCommentedElement()}
         {user ? ( // Non scrolled title
           <Animated.View
@@ -939,7 +948,7 @@ const DiscoverProfile = forwardRef(
             {renderNonScrolledTitle()}
           </Animated.View>
         ) : null}
-        {renderTitleAnimation()}
+        {/* {renderTitleAnimation()} */}
 
 
         {/* pic 1 */}
@@ -1467,10 +1476,12 @@ const DiscoverProfile = forwardRef(
             </Animated.View>
           </ChildBlurView>
         )}
+        </>
+        {renderTitleAnimation()}
         {
           renderComment()
         }
-        <DiscoverProfileBottomView />
+        {/* <DiscoverProfileBottomView /> */}
       </>
     )
   }
