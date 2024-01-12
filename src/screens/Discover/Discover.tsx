@@ -138,6 +138,8 @@ import { ElementWithCommentsWrapper } from './components/ElementWithCommentsWrap
 
 import { LikeSkipMatchAnimation } from '../../components/LikeSkipMatchAnimation'
 import { UserInPauseMode } from './components/UserInPauseMode'
+import { palette } from '../../theme'
+import LinearGradient from 'react-native-linear-gradient'
 let prevOffset = 0
 const MINIMUM_NUMBER_OF_LIKES_SENT = 5
 const NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN = 240 * 60 * 60 * 1000 // 10 days to MS
@@ -963,7 +965,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   return (
-    <Box backgroundColor="gradientBg" height={SCREEN_HEIGHT}>
+    <LinearGradient
+      style={{height:SCREEN_HEIGHT}}
+      colors={[palette.white, palette.gradientBg]}
+      locations={[0.50, 0.75]}>
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
@@ -1274,7 +1279,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           <GatherAnimationLogo />
         </MainContainer>
       ) : null}
-    </Box>
+    </LinearGradient>
   )
 }
 

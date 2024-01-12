@@ -64,7 +64,7 @@ import { Box } from '../Box'
       },
       ref
     ) => {
-      console.log(ref, "===ref ===")
+
 
       const isExpanding = useSharedValue(0)
       const type = recommend_user?.liked_image_id ? 'image' : 'quote'
@@ -89,7 +89,7 @@ import { Box } from '../Box'
         borderRadius: 10,
         backgroundColor: palette.yellow1,
         paddingLeft: 10,
-        paddingRight: 30,
+        paddingRight: 15,
         maxWidth: SCREEN_WIDTH * 0.83,
         opacity: interpolate(commentShortViewOpacity.value, [0,1], [0,1]),
       }))
@@ -172,7 +172,7 @@ import { Box } from '../Box'
         backgroundColor: interpolateColor(
           isExpanding.value,
           [0, 1],
-          [palette.grey6, palette.white]
+          ['#eeeeee', palette.white]
         ),
         paddingLeft: spacing.large,
         paddingRight: spacing.xxl,
@@ -347,14 +347,14 @@ import { Box } from '../Box'
     },
     commentedStyle: {
       paddingBottom:10,
-      paddingLeft: 2,
+      paddingLeft: 5,
       fontSize: 20,
       fontFamily: typography.Goulong,
       fontStyle: 'normal'
     },
     unCommentedStyle: {
       paddingBottom:10,
-      paddingLeft: 2,
+      paddingLeft: 5,
       fontSize: 19,
       fontFamily: typography.poppins,
       fontStyle:'italic'
