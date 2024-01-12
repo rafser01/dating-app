@@ -215,8 +215,8 @@ const MessageList = ({ authUser, conversation }: Props) => {
       return message
     })
 
-    if (messages?.length != formatMsgs?.length) {
-      formatMsgs && setConversationMessages(formatMsgsWithStartTheChat)
+    if (messages?.length != formatMsgsWithStartTheChat?.length) {
+      formatMsgsWithStartTheChat && setConversationMessages(formatMsgsWithStartTheChat)
     }
   }, [
     messagesList[conversation?.channel_url],

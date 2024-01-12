@@ -869,6 +869,43 @@ const DiscoverProfile = forwardRef(
 
       </>)
     }
+    const renderComment = () => {
+      return (<AnimatedBlurView
+        ref={commentAnimateViewRef}
+        blurAmount={20}
+        style={
+          commentStyle
+         
+        }
+        blurType="light"
+        intensity={0}
+      // blurReductionFactor={0}
+      >
+        {
+          <Comment
+            hasSuperLikeFunc={!user?.interested}
+            ref={commentViewRef}
+            close={onClose}
+            friend={user}
+            from={from}
+            id={id}
+            mutateUpsertGrade={(v) => {
+              onClose(true, () => {
+                // mutateUpsertGrade(v) TODO: enable once edit done
+              })
+  
+            }}
+            remainingSuperLikes={remainingSuperLikes}
+            isMatch={user?.interested}
+            sendLike={sendLike}
+            type={type}
+            setSendSuperLikeAnimation={setSendSuperLikeAnimation}
+            isOutOfLikes={isOutOfLikes}
+            isSubscribe={isSubscribe}
+          />
+        }
+      </AnimatedBlurView>)
+    }
     return (
       <>
         <AnimatedBlurView
@@ -1430,41 +1467,9 @@ const DiscoverProfile = forwardRef(
             </Animated.View>
           </ChildBlurView>
         )}
-        <AnimatedBlurView
-          ref={commentAnimateViewRef}
-          blurAmount={20}
-          style={
-            commentStyle
-           
-          }
-          blurType="light"
-          intensity={0}
-        // blurReductionFactor={0}
-        >
-          {
-            <Comment
-              hasSuperLikeFunc={!user?.interested}
-              ref={commentViewRef}
-              close={onClose}
-              friend={user}
-              from={from}
-              id={id}
-              mutateUpsertGrade={(v) => {
-                onClose(true, () => {
-                  // mutateUpsertGrade(v) TODO: enable once edit done
-                })
-    
-              }}
-              remainingSuperLikes={remainingSuperLikes}
-              isMatch={user?.interested}
-              sendLike={sendLike}
-              type={type}
-              setSendSuperLikeAnimation={setSendSuperLikeAnimation}
-              isOutOfLikes={isOutOfLikes}
-              isSubscribe={isSubscribe}
-            />
-          }
-        </AnimatedBlurView>
+        {
+          renderComment()
+        }
         <DiscoverProfileBottomView />
       </>
     )
