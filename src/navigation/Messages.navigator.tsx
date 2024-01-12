@@ -61,14 +61,14 @@ export function MessagesNavigator({ route }: any) {
         }}
         initialParams={route.params}
       />
-      <Tab.Screen
+      {/* <Tab.Screen TODO:
         name="PROFILE_SCREEN"
         component={ProfileScreen}
         options={{
           tabBarLabel: 'Profile',
         }}
         initialParams={route.params}
-      />
+      /> */}
     </Tab.Navigator>
   )
 }

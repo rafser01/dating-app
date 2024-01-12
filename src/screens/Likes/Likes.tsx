@@ -105,10 +105,10 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           if (!subscription) {
             navigation.navigate('SUBSCRIPTION_SCREEN')
           } else {
-            navigation.navigate('LIKES_PROFILE_SCREEN', {
-              user: interestedUsersData && interestedUsersData[0],
-              index: 0,
-            })
+            // navigation.navigate('LIKES_PROFILE_SCREEN', { TODO: 
+            //   user: interestedUsersData && interestedUsersData[0],
+            //   index: 0,
+            // })
           }
         }}>
         <RestyleText style={styles.likeCardName}>

@@ -674,13 +674,13 @@ const DiscoverProfile = forwardRef(
         animated: true,
       })
     }
-    // useEffect(() => {
-    //   if (!hideUserTitle) {
-    //     titleViewGroupOpacity.value = withTiming(1, { duration: DURATION_D })
-    //   } else {
-    //     titleViewGroupOpacity.value = withTiming(0, { duration: DURATION_D })
-    //   }
-    // }, [hideUserTitle])
+    useEffect(() => {
+      if (!hideUserTitle) {
+        titleViewGroupOpacity.value = withTiming(1, { duration: DURATION_D })
+      } else {
+        titleViewGroupOpacity.value = withTiming(0, { duration: DURATION_D })
+      }
+    }, [hideUserTitle])
 
     useEffect(() => {
       if (
@@ -819,7 +819,7 @@ const DiscoverProfile = forwardRef(
     // End of  Commented Element block --- 
     const renderCommentedElement = () => {
       return (<>
-        {user?.interested ? <>
+        {user?.interested && from == 'discover' ? <>
           <Animated.View style={{height: ELEMENT_INITIAL_HEIGHT + 40, backgroundColor: 'transparent', flexDirection: 'column'}} >
           </Animated.View>
           <ChildBlurView style={commentedElementStyle}>

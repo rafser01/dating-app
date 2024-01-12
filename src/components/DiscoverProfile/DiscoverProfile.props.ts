@@ -16,7 +16,7 @@ export interface DiscoverProfileProps {
   mutateUpsertGrade: (v: TUpsertGradeRequest) => void
   setLikesDecisionVisible: (v: boolean) => boolean
   sendLike: () => void
-  from: 'discover' | 'likes'
+  from: 'discover' | 'likes' | 'messages'
   type: 'image' | 'quote'
   id: string
   remainingSuperLikes?: number
