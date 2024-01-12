@@ -22,9 +22,18 @@ const MessageBubble = (props: BubbleProps<IMessage> & Props) => {
         'Liked your photo'.toLowerCase() ||
         'Liked your answer'.toLowerCase()
     )
-  const isStartTheChatWith = !!props.currentMessage?.text.includes(
-    'Start the chat with'
-  )
+  const isStartTheChatWith =
+    (props.currentMessage?.text
+      ?.toLowerCase()
+      .includes('Start the chat with'.toLowerCase()) &&
+      props.currentMessage?.genarated) ||
+    props.previousMessage?.text
+      ?.toLowerCase()
+      .includes(
+        'Liked from retool'.toLowerCase() ||
+          'Liked your photo'.toLowerCase() ||
+          'Liked your answer'.toLowerCase()
+      )
 
   const isLikedAnswer = props.currentMessage?._id == 1000
 

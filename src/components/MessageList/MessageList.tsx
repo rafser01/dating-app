@@ -200,20 +200,29 @@ const MessageList = ({ authUser, conversation }: Props) => {
 
   useEffect(() => {
     const formatMsgs = getFormattedMessages()
-    const formatMsgsWithStartTheChat = formatMsgs?.map((message) => {
-      const otherUser = conversationUserChat?.nickname
-      if (
-        message?.text
-          ?.toLowerCase()
-          ?.includes('to start the chat'.toLowerCase())
-      ) {
-        return {
-          ...message,
-          text: `Start the chat with ${otherUser}`,
+    const formatMsgsWithStartTheChat = formatMsgs?.map(
+      (message, index, arr) => {
+        const otherUser = conversationUserChat?.nickname
+        const firstMessage = arr.length - 1
+        const secondMessage = arr.length - 2
+        const isGenarated = !!(
+          index === firstMessage || index === secondMessage
+        )
+        if (
+          message?.text
+            ?.toLowerCase()
+            ?.includes('to start the chat'.toLowerCase()) &&
+          isGenarated
+        ) {
+          return {
+            ...message,
+            text: `Start the chat with ${otherUser}`,
+            genarated: true,
+          }
         }
+        return message
       }
-      return message
-    })
+    )
 
     if (messages?.length != formatMsgsWithStartTheChat?.length) {
       formatMsgsWithStartTheChat && setConversationMessages(formatMsgsWithStartTheChat)
@@ -597,9 +606,6 @@ const MessageList = ({ authUser, conversation }: Props) => {
         ) => {
           const previousMessageDate = props.previousMessage?.createdAt as number
           const messageDate = props.currentMessage?.createdAt as number
-          const isStartTheChatWith = !!props?.previousMessage?.text
-            ?.toLowerCase()
-            ?.includes('Start the chat with'.toLowerCase()) as boolean
           const dayString = isToday(messageDate)
             ? 'Today, '
             : isYesterday(messageDate)
@@ -608,8 +614,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
           const timeString = format(messageDate, 'hh:mm a')
           if (
             !previousMessageDate ||
-            messageDate - previousMessageDate > ONE_HOUR_IN_MS ||
-            isStartTheChatWith
+            messageDate - previousMessageDate > ONE_HOUR_IN_MS 
           ) {
             return (
               <Box style={styles.dateView}>
