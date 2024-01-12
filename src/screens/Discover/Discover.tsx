@@ -14,7 +14,7 @@ import {
   SafeAreaView,
   StyleSheet,
   Alert,
-  RefreshControl,
+ 
   NativeModules,
   TouchableOpacity,
   Platform,
@@ -110,7 +110,7 @@ import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetI
 import { ampli } from '../../ampli'
 import {
   getUserInterestedThunk,
-  updateRecommendations,
+ 
 } from '../../store/likes'
 import { SendSuperLikesAnimation } from '../LikesDecision/SendSuperLikesAnimation'
 
@@ -126,8 +126,8 @@ import {
   Z_INDEX_DISCOVER_FULL_SCREEN_LOADER,
 } from '../../constants/animation'
 
-import { isIOS, mergeRecommendations } from '../../utils/helper'
-import { useIsFocused } from '@react-navigation/native'
+import { isIOS } from '../../utils/helper'
+ 
 import { PermissionHandler } from '../../utils/permission-handler'
 import { setSubscriptionVisibility } from '../../store/common'
 import { Box } from '../../components/Box'
@@ -155,9 +155,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const [isSurveyVisible, setSurveyVisible] = useState<boolean>(false)
   // const [isThankYou, setIsThankYou] = useState<boolean>(false)
-  const [recommendations, setRecommendations] = useState<RecommendedUser[]>([])
-  const [currentRecommendationIndex, setCurrentRecommendationIndex] =
-    useState<number>(0)
+  // const [recommendations, ] = useState<RecommendedUser[]>([])
+  const recommendations = useRef([])
+  // const [currentRecommendationIndex, setCurrentRecommendationIndex] =
+  //   useState<number>(0)
+  const [recommendedUser, setRecommendedUser] = useState<RecommendedUser | null>(null)
   const dispatch = useDispatch<AppDispatch>()
   const [isVisibleRating, setVisibleRating] = useState<boolean>(false)
   const [ratingVisibleType, setRatingVisibleType] = useState<
@@ -194,9 +196,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { isImageLoading, isSubscriptionVisibleFromEmail } = useSelector(
     (state: RootState) => state.commonStore
   )
-  const { temp_recommendations, temp_currentRecommendationIndex } = useSelector(
-    (state: RootState) => state.likes
-  )
+  // const { temp_recommendations, temp_currentRecommendationIndex } = useSelector(
+  //   (state: RootState) => state.likes
+  // )
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
 
   const [isOutOfLikes, setOutOfLikes] = useState(false)
@@ -219,20 +221,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       captureException(error as Error, '', '')
     },
   })
-  const isFocused = useIsFocused()
+ 
   const likeSkipMatchAnimationRef = useRef()
-  useEffect(() => {
-    if (temp_recommendations?.length && isFocused) {
-      if (typeof temp_currentRecommendationIndex == 'number') {
-        setCurrentRecommendationIndex(temp_currentRecommendationIndex)
-      }
-      setRecommendations(temp_recommendations)
+  // useEffect(() => {
+  //   if (temp_recommendations?.length && isFocused) {
+  //     if (typeof temp_currentRecommendationIndex == 'number') {
+  //       setCurrentRecommendationIndex(temp_currentRecommendationIndex)
+  //     }
+  //     setRecommendations(temp_recommendations)
 
-      setTimeout(() => {
-        dispatch(updateRecommendations({ recommendations: [], index: 0 }))
-      }, 1000)
-    }
-  }, [isFocused])
+  //     setTimeout(() => {
+  //       dispatch(updateRecommendations({ recommendations: [], index: 0 }))
+  //     }, 1000)
+  //   }
+  // }, [isFocused])
   const showRatePopup = (sequence: number) => {
     if (sequence == 0) {
       setRatingVisibleType('initial')
@@ -350,17 +352,19 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     queryKey: ['UserRecommendations'],
     queryFn: () => getUserRecommendations(),
     enabled: !!token && !user?.paused,
+    cacheTime: 0,
     onSuccess: async (response: RecommendedUser[]) => {
-      if (response && response?.length) {
-        const updated = mergeRecommendations(recommendations, response)
-        setRecommendations(updated)
-      } else {
-        setRecommendations([])
+      if (response && response?.length >= 0) {
+        // const updated = mergeRecommendations(recommendations, response)
+        setRecommendations(response)
       }
+      //  else {
+      //   setRecommendations([])
+      // }
 
-      if (response?.length == 1) {
-        setCurrentRecommendationIndex(0)
-      }
+      // if (response?.length == 1) {
+      //   setCurrentRecommendationIndex(0)
+      // }
     },
     onError: (err) => {
       captureException(err as Error, SENTRY_LOG.RECOMMENDATION_API_ERROR, '')
@@ -375,13 +379,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useEffect(() => {
     if (!loadingUserRecommendations) {
-      if (recommendations?.length && !isImageLoading) {
+      if (recommendations?.current?.length && !isImageLoading) {
         isInitializationCompleted.current = true
-      } else if (recommendations.length == 0) {
+      } else if (recommendations?.current.length == 0) {
         isInitializationCompleted.current = true
       }
     }
-  }, [loadingUserRecommendations, isImageLoading, recommendations])
+  }, [loadingUserRecommendations, isImageLoading, recommendations?.current])
 
   const runTask = (index?: number): Promise<boolean> => {
     return new Promise((resolve) => {
@@ -446,10 +450,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     queryFn: () => getReportReasons(),
   })
 
-  const recommendedUser =
-    recommendations?.length > 0
-      ? recommendations[currentRecommendationIndex]
-      : null
   useEffect(() => {
     if (!recommendedUser) {
       setContentScrollY(0)
@@ -509,8 +509,21 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     topRef?.current?.scrollTo({
       y: 0,
     })
-    setCurrentRecommendationIndex(currentRecommendationIndex + 1)
+    // setCurrentRecommendationIndex(currentRecommendationIndex + 1)
+    
+    const data = [...recommendations?.current]
+    data.shift()
+    setRecommendations(data)
+    if(data?.length > 0){
+      setRecommendedUser(data[0])
+      if(data.length ==1){
+        setRecommendations([])
+      }
+    } else {
+      setRecommendedUser(null)
+    }
   }
+
   const animateNextProfile = (value: number, duration: number) => {
     discoverContentTranslateY.value = withTiming(value, { duration })
   }
@@ -529,9 +542,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
       onSuccess: async (response: TUpsertGradeResponse) => {
-        if (remainingLikesData?.regular <= 3) {
-          refetchRecommendations()
-        }
         dispatch(setNumberOfLikesSentIncrementThunk(null))
         dispatch(updateMatchedApiResponse(response))
         dispatch(getUserThunk()) // should open survey modal or not based on updated user data
@@ -621,16 +631,19 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       if (!user?.paused) {
         refetchUserRecommendations().then((response) => {
           if (response?.data) {
-            const updated = mergeRecommendations(
-              [...recommendations],
-              [...response.data]
-            )
-            setRecommendations(updated)
+            setRecommendations(response?.data)
           }
         })
       }
     }
   }, [isRefreshTokenLoading])
+  const setRecommendations = (data: [RecommendedUser])=> {
+
+    recommendations.current = data
+    if(!recommendedUser && data?.length){
+      setRecommendedUser(data[0])
+    }
+  }
 
   const handleDislike = async () => {
     if (!recommendedUser) {
@@ -788,6 +801,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   useEffect(() => {
     refetchRecommendations()
   }, [user?.paused])
+  useEffect(() => {
+    if(recommendations?.current?.length <= 3){
+      refetchRecommendations()
+    }
+  }, [recommendations?.current])
   useMemo(() => {
     if (awards == 'premium1') {
       navigation.navigate('REFER', {
@@ -857,9 +875,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     </View>
   )
 
-  const onRefresh = async () => {
-    await refetchRecommendations()
-  }
+ 
 
   const refreshNotificationMessage = isAwardedAsReferee
     ? translate('refer.congrats_as_referee')
@@ -1055,12 +1071,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         scrollEnabled={isScrollEnabled}
         keyboardDismissMode={'interactive'}
         ref={topRef}
-        refreshControl={
-          <RefreshControl
-            refreshing={loadingUserRecommendations}
-            onRefresh={onRefresh}
-          />
-        }>
+       
+        >
         <>
           <Reanimated.View style={discoverContentStyle}>
             {!loadingUserRecommendations &&
@@ -1132,12 +1144,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     remainingSuperLikes={remainingLikesData?.super as number}
                     setSendSuperLikeAnimation={(v: boolean) => {
                       setSendSuperLikeAnimation(v)
-                      if (
-                        currentRecommendationIndex + 1 >=
-                        recommendations.length
-                      ) {
-                        refetchRecommendations()
-                      }
+                      
                     }}
                     parenScrollViewRef={topRef}
                     isScrolling={isScrolling?.current}
@@ -1268,8 +1275,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       />
 
       {loadingUserRecommendations ||
-      (recommendations?.length && isImageLoading) ||
-      temp_recommendations?.length ? (
+      (recommendations?.current?.length && isImageLoading)  ? (
         <MainContainer style={styles.loaderAnimationStyle}>
           <GatherAnimationLogo />
         </MainContainer>
