@@ -14,6 +14,8 @@ import {
   TouchableOpacity,
   Keyboard,
   Platform,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
 } from 'react-native'
 import { useQuery } from 'react-query'
 
@@ -58,6 +60,7 @@ import {
   DURATION_C,
   DURATION_D,
   SCROLL_VIEW_TOP,
+  SCROLL_VIEW_TOP_DISCOVER,
   Z_INDEX_ANIMATED_ELEMENT,
   Z_INDEX_OF_COMMENT,
   Z_INDEX_OF_IMAGE,
@@ -927,11 +930,62 @@ const DiscoverProfile = forwardRef(
         />
       )
     }
+    const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const scrollSensitivity = 4 / 3
+      const offset = e?.nativeEvent?.contentOffset?.y / scrollSensitivity
+      const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
+      if (scrolledPercent > 4 && !scrolled?.current) {
+        scrolled.current = true
+  
+        if (Platform.OS == 'ios') {
+          headerZIndex.value = withTiming(1, { duration: 300 })
+        }
+      } else if (scrolledPercent < 4) {
+        scrolled.current = false
+  
+        headerZIndex.value = withTiming(0, { duration: 300 })
+      }
+      if (Platform.OS == 'android') {
+        scrollPercentRef.current = scrolledPercent
+      }
+  
+      const isScrollDown = prevOffset && offset > 0 && prevOffset < offset
+      prevOffset = offset
+      if(TEMP_VALUE_IS_SCROLL_DOWN != isScrollDown){
+  
+        setShowTab(!isScrollDown)
+        const value = !isScrollDown ? 1 : 0
+        animateMatchSkipButton(value)
+      }
+  
+      TEMP_VALUE_IS_SCROLL_DOWN = isScrollDown
+  
+      scrollY.current = e?.nativeEvent?.contentOffset?.y
+    }
     return (
       <>
         {renderFullScreenBlur()}
 
-        <>
+        <Animated.ScrollView
+        style={{ marginTop: SCROLL_VIEW_TOP_DISCOVER }}
+        showsVerticalScrollIndicator={false}
+        scrollEventThrottle={20}
+        onScroll={onScroll}
+        onMomentumScrollEnd={() => {
+          if (isScrolling?.current) {
+            isScrolling.current = false
+          }
+        }}
+        onMomentumScrollBegin={() => (isScrolling.current = true)}
+        scrollEnabled={isScrollEnabled}
+        keyboardDismissMode={'interactive'}
+        ref={topRef}
+        refreshControl={
+          <RefreshControl
+            refreshing={loadingUserRecommendations}
+            onRefresh={onRefresh}
+          />
+        }>
         
         {renderCommentedElement()}
         {user ? ( // Non scrolled title
