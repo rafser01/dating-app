@@ -124,7 +124,7 @@ import {
   contentScrollY,
   DURATION_C,
   SCROLL_VIEW_TOP_DISCOVER,
-  setContentScrollY,
+  // setContentScrollY,
   Z_INDEX_DISCOVER_FULL_SCREEN_LOADER,
 } from '../../constants/animation'
 
@@ -141,10 +141,12 @@ import { UserInPauseMode } from './components/UserInPauseMode'
 import { palette } from '../../theme'
 import LinearGradient from 'react-native-linear-gradient'
 let prevOffset = 0
-const MINIMUM_NUMBER_OF_LIKES_SENT = 5
-const NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN = 240 * 60 * 60 * 1000 // 10 days to MS
+
+
 let TEMP_VALUE_IS_SCROLL_DOWN =false
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
+  const MINIMUM_NUMBER_OF_LIKES_SENT = 5
+  const NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN = 240 * 60 * 60 * 1000 // 10 days to MS
   const { StatusBarManager } = NativeModules
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
@@ -456,7 +458,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       : null
   useEffect(() => {
     if (!recommendedUser) {
-      setContentScrollY(0)
+      // setContentScrollY(0)
       topRef.current?.scrollTo({ y: 0, animated: true })
     }
   }, [recommendedUser])
@@ -509,7 +511,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     discoverContentOpacity.value = withTiming(value, { duration })
   }
   const nextRecommendation = () => {
-    setContentScrollY(0)
+    // setContentScrollY(0)
     topRef?.current?.scrollTo({
       y: 0,
     })
@@ -649,12 +651,23 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       })
     }
   }
+  {/** All Control Functions */}
+  const animateMatchSkipButton = (v: number)=> {
+    transformBtn.value = withTiming(v, {duration: 300})
+  }
+  const controlHeaderVisibility = (value: number, duration = 300) => {
+    headerZIndex.value = withTiming(value, { duration })
+  }
+
+
+  {/** End of control functions */}
   const scrollPercentRef = useRef(0)
   // const elementWithCommentsWrapperRef = useRef()
   useEffect(() => {
     if (Platform.OS == 'android') {
       if (scrollPercentRef?.current > 4 && scrolled?.current) {
-        headerZIndex.value = withTiming(1, { duration: 300 })
+        // headerZIndex.value = withTiming(1, { duration: 300 })
+        controlHeaderVisibility(1)
       }
     }
   }, [scrollPercentRef.current])
@@ -666,12 +679,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       scrolled.current = true
 
       if (Platform.OS == 'ios') {
-        headerZIndex.value = withTiming(1, { duration: 300 })
+        // headerZIndex.value = withTiming(1, { duration: 300 })
+        controlHeaderVisibility(1)
       }
     } else if (scrolledPercent < 4) {
       scrolled.current = false
 
-      headerZIndex.value = withTiming(0, { duration: 300 })
+      // headerZIndex.value = withTiming(0, { duration: 300 })
+      controlHeaderVisibility(0)
     }
     if (Platform.OS == 'android') {
       scrollPercentRef.current = scrolledPercent
@@ -690,9 +705,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
     scrollY.current = e?.nativeEvent?.contentOffset?.y
   }
-  const animateMatchSkipButton = (v: number)=> {
-    transformBtn.value = withTiming(v, {duration: 300})
-  }
+  
   useEffect(() => {
     async function updateLocation() {
       const permission = await PermissionHandler.requestLocationPermission()
@@ -900,8 +913,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
     ],
     opacity: interpolate(discoverContentOpacity.value, [1, 0], [1, 0]),
-    justifyContent: 'center',
-    alignItems: 'center',
+    // justifyContent: 'center',
+    // alignItems: 'center',
   }))
   const commentedElementRef = useRef()
   const onExtend = () => {
@@ -966,7 +979,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   return (
     <LinearGradient
-      style={{height:SCREEN_HEIGHT}}
+      style={{height:SCREEN_HEIGHT, padding: 0, margin: 0}}
       colors={[palette.white, palette.gradientBg]}
       locations={[0.50, 0.75]}>
       <MyStatusBar
@@ -1043,7 +1056,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         </Reanimated.View>
       }
 
-      <Reanimated.ScrollView
+      {/* <Reanimated.ScrollView
         style={{ marginTop: SCROLL_VIEW_TOP_DISCOVER }}
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={20}
@@ -1062,7 +1075,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             refreshing={loadingUserRecommendations}
             onRefresh={onRefresh}
           />
-        }>
+        }> */}
         <>
           <Reanimated.View style={discoverContentStyle}>
             {!loadingUserRecommendations &&
@@ -1114,6 +1127,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                         ? true
                         : false
                     }
+                    controlHeaderVisibility={(v: number, duration=300) => {
+                      
+                      controlHeaderVisibility(v, duration)
+                    }}
                     setScrollEnabled={() => {}}//setScrollEnabled TODO: jerky issue
                     mutateUpsertGrade={mutateUpsertGrade}
                     from={'discover'}
@@ -1151,21 +1168,23 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     parenScrollViewRef={topRef}
                     isScrolling={isScrolling?.current}
                     isMatchDecision={recommendedUser?.interested}
-                    updateScrollYPosition={() => {
-                      setContentScrollY(scrollY.current)
-                    }}
-                    onAnimateStart={() => {
-                      if (scrolled.current) {
-                        headerZIndex.value = withTiming(0, {
-                          duration: DURATION_C * 1.5,
-                        })
-                      }
-                    }}
+                    // updateScrollYPosition={() => {
+                    //   setContentScrollY(scrollY.current)
+                    // }}
+                    // onAnimateStart={() => {
+                    //   if (scrolled.current) {
+                    //     // headerZIndex.value = withTiming(0, {
+                    //     //   duration: DURATION_C * 1.5,
+                    //     // })
+                    //     controlHeaderVisibility(0,DURATION_C * 1.5 )
+                    //   }
+                    // }}
                     onAnimateStop={() => {
                       if (scrolled.current) {
-                        headerZIndex.value = withTiming(1, {
-                          duration: DURATION_C * 1.5,
-                        })
+                        // headerZIndex.value = withTiming(1, {
+                        //   duration: DURATION_C * 1.5,
+                        // })
+                        controlHeaderVisibility(1, DURATION_C * 1.5)
                       }
                     }}
                     getUpdateData={() => {
@@ -1189,7 +1208,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
             )}
           </Reanimated.View>
         </>
-      </Reanimated.ScrollView>
+      {/* </Reanimated.ScrollView> */}
 
       {recommendedUser  && (
         <Reanimated.View
@@ -1230,7 +1249,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     })
                     return
                   }
-                  setContentScrollY(scrollY?.current)
+                  // setContentScrollY(scrollY?.current)
                   recommendedUser?.images?.length &&
                     discoverProfileRef?.current?.onMessageIconPress()
                   animateMatchSkipButton(0)
