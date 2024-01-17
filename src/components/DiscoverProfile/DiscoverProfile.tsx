@@ -383,10 +383,10 @@ const DiscoverProfile = forwardRef(
             hasCommentedElement
             ? (hasLikedElementPressed ? -10 : 10) - (SCREEN_WIDTH * 0.09) / 2
             : 0)
-        commentMarginTop.value = withTiming(marginTopForComment, {
+        commentMarginTop.value = withDelay(150, withTiming(marginTopForComment, {
           duration: DURATION_C,
-        })
-        commentOpacity.value = withTiming(1, { duration: DURATION_D })
+        }))
+        commentOpacity.value = withDelay(150, withTiming(1, { duration: DURATION_D }))
         // commentScale.value = withTiming(.9, { duration: 1 }, () => {
         //   commentOpacity.value = withTiming(1, { duration: DURATION_D })
         // })
@@ -508,7 +508,7 @@ const DiscoverProfile = forwardRef(
         showCommentedElement()
       }
       commonStyleScale.value = withTiming(0, { duration: DURATION_C * 2 })
-      commentZindex.value = withTiming(-1, { duration: 100 })
+      commentZindex.value = withTiming(-1, { duration: 1 })
       titleDisplay.value = withTiming(0, { duration: DURATION_C })
       rootBlurViewOpacity.value = withTiming(0, { duration: DURATION_D })
       titleZindex.value = withTiming(0, { duration: DURATION_D })
@@ -518,10 +518,10 @@ const DiscoverProfile = forwardRef(
       // width.value = withTiming(100, {duration: DURATION_B})
       commentMarginTop.value = withTiming(SCREEN_HEIGHT / 2, { duration: DURATION_C })
 
-      elementPosition.value = withTiming(0, { duration: DURATION_B * 2 }, () => {
+      elementPosition.value = withDelay(50, withTiming(0, { duration: DURATION_B * 2 }, () => {
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
 
-      })
+      }))
       // setLikesDecisionVisible && setLikesDecisionVisible(false)
       setShowTab(true)
       if (Platform.OS == 'android') {
