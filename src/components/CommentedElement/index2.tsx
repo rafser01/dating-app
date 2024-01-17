@@ -81,11 +81,9 @@ import React, {
         queryFn: () => getUserQuotes(user?.id),
         enabled: !prompts,
       })
-      const commentMarginTopForShortView = useSharedValue(0)
       const containerShortViewOpacity = useSharedValue(1)
       const commentShortViewOpacity = useSharedValue(1)
       const commentShortViewStyle = useAnimatedStyle(() => ({
-        marginTop: -commentMarginTopForShortView.value,
         paddingTop: 10,
         borderRadius: 10,
         backgroundColor: palette.yellow1,
@@ -252,13 +250,21 @@ import React, {
         return null
       }
   
-      const TouchableAnimatedView =
-        Animated.createAnimatedComponent(TouchableOpacity)
+      const TouchableAnimatedView = Animated.createAnimatedComponent(TouchableOpacity)
       const AnimatedText = Animated.createAnimatedComponent(Text)
-      const renderQuoteView = () => {
-        return (
-            <Animated.View
-              style={promptContainerStyle}>
+      const AnimatedImage = Animated.createAnimatedComponent(FastImage)
+      return (
+        <TouchableAnimatedView
+          activeOpacity={1}
+          onPress={() => {
+            onExtend(() => {
+              isExpanding.value = withTiming(1, { duration: 300 })
+              isExpandedRef.current = 1
+            })
+          }}
+          style={containerStyle}>
+          {type == 'quote' ? (
+            <Animated.View style={promptContainerStyle}>
               <Animated.Text
                 style={[questionTextStyle, styles.questionTextStyleRN]}>
                 {prompt.prompt.text}
@@ -270,55 +276,32 @@ import React, {
                 {prompt.quote}
               </AnimatedText>
             </Animated.View>
-       
-        )
-      }
-  
-      const AnimatedImage = Animated.createAnimatedComponent(FastImage)
-      const renderImageView = () => {
-        return (
-          <Animated.View style={imageCardStyle}>
-            <AnimatedImage
-              style={imageStyle}
-              source={{
-                uri:
-                  getImageUrl(
-                    user?.images?.filter(
-                      (image) => image.id == recommend_user?.liked_image_id
-                    )[0]
-                  ) || null,
-              }}
-            />
-           </Animated.View>
-        )
-      }
-      return (
-        <TouchableAnimatedView
-          activeOpacity={1}
-          onPress={() => {
-            
-            onExtend(() => {
-              isExpanding.value = withTiming(1, {duration: 300})
-              isExpandedRef.current = 1           
-              
-            })
-            
-            
-           }}
-          style={containerStyle}>
+          ) : (
+            <Animated.View style={imageCardStyle}>
+              <AnimatedImage
+                style={imageStyle}
+                source={{
+                  uri:
+                    getImageUrl(
+                      user?.images?.filter(
+                        (image) => image.id == recommend_user?.liked_image_id
+                      )[0]
+                    ) || null,
+                }}
+              />
+            </Animated.View>
+          )}
 
-          {type == 'quote' ? renderQuoteView() : renderImageView()}
-  
           <>
             {/** Comment */}
             <Animated.View
-              onLayout={(event) => {
-                if (event?.nativeEvent?.layout?.height) {
-                  commentMarginTopForShortView.value =
-                    event?.nativeEvent?.layout?.height * 0.625
-                }
-              }}
-              style={[commentShortViewStyle,styles.shortViewStyle]}>
+              // onLayout={(event) => {
+              //   if (event?.nativeEvent?.layout?.height) {
+              //     commentMarginTopForShortView.value =
+              //       event?.nativeEvent?.layout?.height * 0.625
+              //   }
+              // }}
+              style={[commentShortViewStyle, styles.shortViewStyle]}>
               <RestyleText
                 numberOfLines={2}
                 ellipsizeMode="tail"
@@ -345,6 +328,7 @@ import React, {
   
   const styles = StyleSheet.create({
     shortViewStyle: {
+      marginTop: -20,
       borderRadius: 10,
       backgroundColor: palette.yellow1,
       alignItems: 'center',
