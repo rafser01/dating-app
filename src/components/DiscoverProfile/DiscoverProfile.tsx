@@ -91,6 +91,7 @@ import RoundButton from '../RoundButton'
 import DislikeIcon from '../../assets/icons/dislike_2.png'
 import MessageIconRegular from '../../assets/icons/match_icon.png'
 import { Box } from '../Box'
+import { ActivityIndicator } from 'react-native-paper'
 let elementPosition = null
 let elementZIndex = null
 let prevOffset = 0
@@ -838,7 +839,8 @@ const DiscoverProfile = forwardRef(
     const renderCommentedElement = () => {
       return (<>
         {user?.interested ? <>
-          <Animated.View style={{ height: ELEMENT_INITIAL_HEIGHT + 40, backgroundColor: 'transparent', flexDirection: 'column' }} >
+          <Animated.View style={{ height: ELEMENT_INITIAL_HEIGHT + 40, backgroundColor: 'transparent', flexDirection: 'column', justifyContent: 'center' }} >
+            <ActivityIndicator color={palette.primary} size={'small'} />
           </Animated.View>
           <ChildBlurView style={commentedElementStyle}>
             <Animated.View ref={likedElementViewRef}>

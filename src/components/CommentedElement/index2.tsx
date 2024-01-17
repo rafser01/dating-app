@@ -39,7 +39,8 @@ import React, {
   import { TUpsertGradeRequest } from '../../fetchers/grades.types'
   import { ampli } from '../../ampli'
   import { dynamicCSS } from '../../utils/styleUtils'
-import { Box } from '../Box'
+  import { Box } from '../Box'
+  import { IS_IOS } from '../../constants/breakpoint'
   
   type Props = {
     comment: string | null
@@ -174,9 +175,9 @@ import { Box } from '../Box'
           [0, 1],
           ['#eeeeee', palette.white]
         ),
-        paddingLeft: spacing.large,
-        paddingRight: spacing.xxl,
-        paddingTop: spacing.medium,
+        paddingLeft: spacing.twenty,
+        paddingRight: spacing.thirty,
+        paddingTop: spacing.small,
         paddingBottom: spacing.xxl,
         // marginBottom: spacing.xl,
         height: interpolate(
@@ -198,7 +199,8 @@ import { Box } from '../Box'
         fontSize: interpolate(isExpanding.value, [0, 1], [0, 24]),
         fontFamily: typography.nats,
         fontWeight: '700',
-        maxHeight: interpolate(isExpanding.value, [0, 1], [0, 50]),
+        // maxHeight: interpolate(isExpanding.value, [0, 1], [0, 50]),
+        paddingTop: interpolate(isExpanding.value,[0,1],[0,5])
       }))
       const questionAnswer = useAnimatedStyle(() => ({
         fontSize: 21,
@@ -206,7 +208,8 @@ import { Box } from '../Box'
         fontFamily: typography['TiemposHeadline-Medium'],
         // numberOfLines: interpolate(isExpanding.value, [0, 1], [2, 4]),
         marginTop: interpolate(isExpanding.value, [0, 1], [0, 20]),
-      }))
+        numberOfLines: isExpanding.value === 0 ? 1 : 4,
+      }),[isExpanding.value])
   
       // const titleStyle = useAnimatedStyle(() => ({
       //   opacity: interpolate(isExpanding.value, [0, 1], [0, 1]),
@@ -254,17 +257,20 @@ import { Box } from '../Box'
       const AnimatedText = Animated.createAnimatedComponent(Text)
       const renderQuoteView = () => {
         return (
-          <Animated.View style={[promptContainerStyle, styles.marginTopForQoute]}>
-            <Animated.Text style={questionTextStyle}>
-              {prompt.prompt.text}
-            </Animated.Text>
-            <AnimatedText
-              numberOfLines={isExpandedRef.current == 1 ? 4 : 1}
-              ellipsizeMode={'tail'}
-              style={questionAnswer}>
-              {prompt.quote}
-            </AnimatedText>
-          </Animated.View>
+            <Animated.View
+              style={promptContainerStyle}>
+              <Animated.Text
+                style={[questionTextStyle, styles.questionTextStyleRN]}>
+                {prompt.prompt.text}
+              </Animated.Text>
+              <AnimatedText
+                ellipsizeMode={'tail'}
+                // numberOfLines={IS_IOS ? (isExpanding.value == 1 ? 4 : 1) : undefined}
+                style={[questionAnswer, styles.questionAnswareTextStyle]}>
+                {prompt.quote}
+              </AnimatedText>
+            </Animated.View>
+       
         )
       }
   
@@ -308,7 +314,6 @@ import { Box } from '../Box'
             <Animated.View
               onLayout={(event) => {
                 if (event?.nativeEvent?.layout?.height) {
-   
                   commentMarginTopForShortView.value =
                     event?.nativeEvent?.layout?.height * 0.625
                 }
@@ -317,7 +322,9 @@ import { Box } from '../Box'
               <RestyleText
                 numberOfLines={2}
                 ellipsizeMode="tail"
-                style={comment ? styles.commentedStyle : styles.unCommentedStyle}>
+                style={
+                  comment ? styles.commentedStyle : styles.unCommentedStyle
+                }>
                 {comment
                   ? comment
                   : recommend_user?.liked_quote_id
@@ -331,14 +338,12 @@ import { Box } from '../Box'
             </Animated.View>
             <Box style={commentViewTriAngle}></Box>
           </>
-          
         </TouchableAnimatedView>
       )
     }
   )
   
   const styles = StyleSheet.create({
-    marginTopForQoute: { marginTop: 0 },
     shortViewStyle: {
       borderRadius: 10,
       backgroundColor: palette.yellow1,
@@ -358,6 +363,20 @@ import { Box } from '../Box'
       fontSize: 19,
       fontFamily: typography.poppins,
       fontStyle:'italic'
+    },
+    questionAnswareTextStyle: {
+      fontSize: 21,
+      lineHeight: 35,
+      fontFamily: typography['TiemposHeadline-Medium'],
+      marginTop: 0,
+      numberOfLines: 1,
+      height: "60%"
+    },
+    questionTextStyleRN: {
+      fontSize: 27,
+      fontFamily: typography.nats,
+      lineHeight: 28,
+      height: Platform.OS=='android' ? '30%' : undefined,
     }
   })
   
