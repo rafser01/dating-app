@@ -50,7 +50,7 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
       zIndex: interpolate(
         isAnimating.value,
         [0, 0.01, 0.6, 1],
-        [0, 1000, 1000, 0]
+        [-100, 1000, 1000, 0]
       ),
     }))
     const likeImageStyle = useAnimatedStyle(() => ({

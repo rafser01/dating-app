@@ -762,6 +762,12 @@ export interface ProfileShownProperties {
   preference_distance?: any
   profile_age?: any
   profile_miles_away?: any
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Type | number |
+   */
+  remaining_recommendations?: number
 }
 
 export interface ReferralAwardedAsRefereeProperties {
