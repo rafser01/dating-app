@@ -6,6 +6,7 @@ import Animated, {
   runOnJS,
   useAnimatedStyle,
   useSharedValue,
+  withDelay,
   withTiming,
 } from 'react-native-reanimated'
 
@@ -111,6 +112,7 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
       marginTop: '40%',
       position: 'absolute',
     }))
+    
     const skipImageStyle = useAnimatedStyle(() => ({
       height: 50,
       width: 50,
@@ -171,12 +173,20 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
 
         isAnimating.value = withTiming(1, { duration: 1500 })
         isAnimatingDislike.value = withTiming(1, { duration: 1000 }, () => {
-          isAnimatingDislike.value = 0
+          // isAnimatingDislike.value = 0
           isAnimating.value = withTiming(0, { duration: 500 })
           runOnJS(animateRootElement)()
         })
+
+        setTimeout(() => {
+          // reset
+          resetValues()
+        }, 3000);
       },
     }))
+    const resetValues = () => {
+      isAnimatingDislike.value = 0
+    }
     return (
       <Animated.View style={viewGroupStyle}>
         <Animated.Image

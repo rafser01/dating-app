@@ -85,7 +85,7 @@ import React, {
      
  
       useEffect(() => {
-        console.log(isLoading,  )
+
         if(isLoading){
          
           setLoading(true)

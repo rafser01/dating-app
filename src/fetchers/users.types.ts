@@ -113,6 +113,7 @@ export type TUser = {
   email_enabled_marketing?: boolean
   matches_tutorial_watched?: boolean
   paused?: boolean
+  heard_about_us?: 'word_of_mouth' |  'advertisement' | 'search_result' | 'organization' |  'gather_contacted' |  'other' 
 }
 export type PENDING_STEP =
   | 'SIGN_IN_SCREEN'

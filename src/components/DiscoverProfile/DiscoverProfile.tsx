@@ -1004,7 +1004,7 @@ const DiscoverProfile = forwardRef(
     const roundButtonStyle = useAnimatedStyle(() => ({
       transform: [
         {
-          translateY: interpolate(transformBtn.value, [ 0,1], [70, 0])
+          translateY: interpolate(transformBtn.value, [ 0,1], [90, 0])
         }
       ],
       opacity: interpolate(transformBtn.value, [-1, 0,1], [0,1, 1]),
