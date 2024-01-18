@@ -46,6 +46,7 @@ import React, {
     comment: string | null
     recommend_user: RecommendedUser
     onExtend: (callback: () => void) => void
+    setLoading: (v: boolean) => void
     // onMinimize: () => void
     // mutateUpsertGrade: (v: TUpsertGradeRequest) => void
     // onMatch: () => void
@@ -59,7 +60,7 @@ import React, {
         comment,
         recommend_user,
         onExtend,
-     
+        setLoading
         // onKeyboardOpen,
         // onKeyboardClose,
       },
@@ -76,11 +77,22 @@ import React, {
       const prompts: TUserQuote = queryClient
         .getQueryData([`UserQuotes${user?.id}`])
         ?.find((prompt: TUserQuote) => prompt.id == recommend_user.liked_quote_id)
-      const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
+      const { data: userQuotesData, isLoading } = useQuery<TUserQuote[], Error>({
         queryKey: [`UserQuotes${user?.id}`],
         queryFn: () => getUserQuotes(user?.id),
         enabled: !prompts,
       })
+      const temp_data_of_loading = useRef(false)
+
+      useEffect(() => {
+        if(isLoading){
+          temp_data_of_loading.current = true
+          setLoading(true)
+        } else if(temp_data_of_loading.current && isLoading==false){
+          temp_data_of_loading.current = false
+          setLoading(false)
+        }
+      }, [isLoading])
       const containerShortViewOpacity = useSharedValue(1)
       const commentShortViewOpacity = useSharedValue(1)
       const commentShortViewStyle = useAnimatedStyle(() => ({

@@ -83,4 +83,12 @@ export const styles = StyleSheet.create({
     bottom: 15,
     zIndex: 1000,
   },
+  roundButtonContainer: {
+    bottom: 80,
+    position: 'absolute',
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    paddingHorizontal: 20,
+  },
+  width100: { width: '100%' }
 })

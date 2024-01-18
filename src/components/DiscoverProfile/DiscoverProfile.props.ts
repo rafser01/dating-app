@@ -37,5 +37,9 @@ export interface DiscoverProfileProps {
   advanceToNextRecommendation?: (type: 'match' | 'like' | 'dislike') => void
   hasCommentedElement?: boolean
   isSubscribe?: boolean
+  rootOpacityChange?: (value: number, duration: number) => void
+  animateNextProfile?: (value: number, duration: number) => void
+  controlHeaderVisibility?: (value: number, duration: number) => void
+  nextRecommendation?: () => void
 }
 export type LikeType = 'image' | 'quote'

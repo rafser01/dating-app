@@ -92,6 +92,7 @@ import DislikeIcon from '../../assets/icons/dislike_2.png'
 import MessageIconRegular from '../../assets/icons/match_icon.png'
 import { Box } from '../Box'
 import { ActivityIndicator } from 'react-native-paper'
+import { LikeSkipMatchAnimation } from '../LikeSkipMatchAnimation'
 let elementPosition = null
 let elementZIndex = null
 let prevOffset = 0
@@ -118,7 +119,7 @@ const DiscoverProfile = forwardRef(
       setScrollEnabled,
       setSendSuperLikeAnimation,
 
-      parenScrollViewRef,
+
       isMatchDecision,
       // updateScrollYPosition,
       onAnimateStart,
@@ -126,10 +127,14 @@ const DiscoverProfile = forwardRef(
       getUpdateData,
       show,
       mutateUpdateUserProfile,
-      advanceToNextRecommendation,
+      // advanceToNextRecommendation,
       hasCommentedElement,
       isSubscribe,
-      controlHeaderVisibility
+      controlHeaderVisibility,
+      rootOpacityChange,
+      animateNextProfile,
+      nextRecommendation,
+      setLoading
     }: DiscoverProfileProps,
     ref
   ) => {
@@ -175,7 +180,8 @@ const DiscoverProfile = forwardRef(
       topRef = useAnimatedRef(),
       isScrolling = useRef(false) as MutableRefObject<boolean>,
       scrolled = useRef(false) as MutableRefObject<boolean>,
-      nameViewHeight = useRef(0)as MutableRefObject<number>
+      nameViewHeight = useRef(0)as MutableRefObject<number>,
+      likeSkipMatchAnimationRef = useRef()
 
     useEffect(() => {
       if (!icon && user && authUser) {
@@ -203,8 +209,8 @@ const DiscoverProfile = forwardRef(
       }
     }, [user?.id])
 
-    useImperativeHandle(ref, () => ({
-      onMessageIconPress() {
+    // useImperativeHandle(ref, () => ({
+      const onMessageIconPress = ()=>{
 
         getSelectedComponentMeasurement(pic1ViewRef, 'image').then((v) => {
           hideCommentedElement()
@@ -223,8 +229,8 @@ const DiscoverProfile = forwardRef(
         }
         )
         // onImageLikePress(0)
-      },
-    }))
+      }
+    // }))
 
     const getSelectedComponentMeasurement = (
       compoent: MutableRefObject<ReactElement>,
@@ -840,11 +846,11 @@ const DiscoverProfile = forwardRef(
       return (<>
         {user?.interested ? <>
           <Animated.View style={{ height: ELEMENT_INITIAL_HEIGHT + 40, backgroundColor: 'transparent', flexDirection: 'column', justifyContent: 'center' }} >
-            <ActivityIndicator color={palette.primary} size={'small'} />
+           
           </Animated.View>
           <ChildBlurView style={commentedElementStyle}>
             <Animated.View ref={likedElementViewRef}>
-              <CommentedElement ref={likedElementRef} comment={user?.comment || null} onExtend={(callback) => {
+              <CommentedElement setLoading={setLoading} ref={likedElementRef} comment={user?.comment || null} onExtend={(callback) => {
                 // commentedElementHeight.value = withTiming(WIDTH_HEIGHT_ELEMENT, {duration: 200})
                 // titleViewGroupOpacity.value = withTiming(0, { duration: DURATION_D })
                 showHideNonScrollTitle(false)
@@ -983,7 +989,6 @@ const DiscoverProfile = forwardRef(
 
         controlBottomMenuBar(!isScrollDown)
         const value = !isScrollDown ? 1 : 0
-
         animateMatchSkipCircleButton(value)
       }
 
@@ -992,9 +997,109 @@ const DiscoverProfile = forwardRef(
 
 
     }
+ 
     const animateMatchSkipCircleButton = (v: number) => {
       transformBtn.value = withTiming(v, { duration: 300 })
     }
+    const roundButtonStyle = useAnimatedStyle(() => ({
+      transform: [
+        {
+          translateY: interpolate(transformBtn.value, [ 0,1], [70, 0])
+        }
+      ],
+      opacity: interpolate(transformBtn.value, [-1, 0,1], [0,1, 1]),
+    }))
+
+    const advanceToNextRecommendation = (type: 'match' | 'like' | 'dislike') => {
+      if (type == 'like' || type == 'match') {
+        likeSkipMatchAnimationRef?.current?.onLikeAction({
+          type,
+        })
+      } else if (type == 'dislike') {
+        likeSkipMatchAnimationRef?.current?.onSkipAction({
+          type,
+        })
+      }
+    }
+
+    const handleDislike = async () => {
+     
+        advanceToNextRecommendation('dislike')
+        //TODO: uncomment next lines
+        // await mutateUpsertGrade({
+        //   recipient_user_id: user.id,
+        //   liked: false,
+        //   source: 'discover',
+        // })
+      
+    }
+
+    const renderCircleFloatingButtons = () => {
+      return   (
+        <Animated.View
+          style={
+          roundButtonStyle
+          
+          }
+          >
+          <Animated.View
+            style={[
+              styles.roundButtonContainer,
+              user?.interested && styles.width100,
+            ]}>
+            <RoundButton
+              image={DislikeIcon}
+              size={25}
+              imageSize={25}
+              shadowBackground
+              onPress={() => {
+                handleDislike()
+              }}
+            />
+            {user.interested ? (
+              <RoundButton
+                image={MessageIconRegular}
+                size={25}
+                imageSize={30}
+                shadowBackground
+                padding={14}
+                onPress={() => {
+                  // if (recommendedUser.interested) {
+                  //   elementWithCommentsWrapperRef?.current?.hide()
+                  // }
+                  
+                  if (isScrolling?.current) {
+                    topRef.current?.scrollTo({
+                      y: contentScrollY,
+                      animated: true,
+                    })
+                    return
+                  }
+                  // setContentScrollY(scrollY?.current)
+                  user?.images?.length &&
+                    onMessageIconPress()
+                  animateMatchSkipCircleButton(0)
+                }}
+              />
+            ) : null}
+          </Animated.View>
+        </Animated.View>)
+         
+    }
+
+    const renderLikeMatchSkipAnimation = () => {
+      return (
+        <LikeSkipMatchAnimation
+        rootOpacityChange={rootOpacityChange}
+        animateNextProfile={animateNextProfile}
+        nextRecommendation={nextRecommendation}
+        type="LIKE"
+        ref={likeSkipMatchAnimationRef}
+      />
+      )
+    }
+
+
 
     return (
       <>
@@ -1569,6 +1674,12 @@ const DiscoverProfile = forwardRef(
         {renderTitleAnimation()}
         {
           renderComment()
+        }
+        {
+          renderLikeMatchSkipAnimation()
+        }
+        {
+          renderCircleFloatingButtons()
         }
         {/* <DiscoverProfileBottomView /> */}
       </>
