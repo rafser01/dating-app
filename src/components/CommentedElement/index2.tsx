@@ -39,12 +39,14 @@ import React, {
   import { TUpsertGradeRequest } from '../../fetchers/grades.types'
   import { ampli } from '../../ampli'
   import { dynamicCSS } from '../../utils/styleUtils'
-import { Box } from '../Box'
+  import { Box } from '../Box'
+  import { IS_IOS } from '../../constants/breakpoint'
   
   type Props = {
     comment: string | null
     recommend_user: RecommendedUser
     onExtend: (callback: () => void) => void
+    setLoading: (v: boolean) => void
     // onMinimize: () => void
     // mutateUpsertGrade: (v: TUpsertGradeRequest) => void
     // onMatch: () => void
@@ -58,7 +60,7 @@ import { Box } from '../Box'
         comment,
         recommend_user,
         onExtend,
-     
+        setLoading
         // onKeyboardOpen,
         // onKeyboardClose,
       },
@@ -75,16 +77,26 @@ import { Box } from '../Box'
       const prompts: TUserQuote = queryClient
         .getQueryData([`UserQuotes${user?.id}`])
         ?.find((prompt: TUserQuote) => prompt.id == recommend_user.liked_quote_id)
-      const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
+      const { data: userQuotesData, isLoading } = useQuery<TUserQuote[], Error>({
         queryKey: [`UserQuotes${user?.id}`],
         queryFn: () => getUserQuotes(user?.id),
         enabled: !prompts,
       })
-      const commentMarginTopForShortView = useSharedValue(0)
+     
+ 
+      useEffect(() => {
+        console.log(isLoading,  )
+        if(isLoading){
+         
+          setLoading(true)
+        } else {
+         
+          setLoading(false)
+        }
+      }, [isLoading])
       const containerShortViewOpacity = useSharedValue(1)
       const commentShortViewOpacity = useSharedValue(1)
       const commentShortViewStyle = useAnimatedStyle(() => ({
-        marginTop: -commentMarginTopForShortView.value,
         paddingTop: 10,
         borderRadius: 10,
         backgroundColor: palette.yellow1,
@@ -174,9 +186,9 @@ import { Box } from '../Box'
           [0, 1],
           ['#eeeeee', palette.white]
         ),
-        paddingLeft: spacing.large,
-        paddingRight: spacing.xxl,
-        paddingTop: spacing.medium,
+        paddingLeft: spacing.twenty,
+        paddingRight: spacing.thirty,
+        paddingTop: spacing.small,
         paddingBottom: spacing.xxl,
         // marginBottom: spacing.xl,
         height: interpolate(
@@ -198,15 +210,22 @@ import { Box } from '../Box'
         fontSize: interpolate(isExpanding.value, [0, 1], [0, 24]),
         fontFamily: typography.nats,
         fontWeight: '700',
-        maxHeight: interpolate(isExpanding.value, [0, 1], [0, 50]),
+        // maxHeight: interpolate(isExpanding.value, [0, 1], [0, 50]),
+        paddingTop: interpolate(isExpanding.value,[0,1],[0,5])
       }))
-      const questionAnswer = useAnimatedStyle(() => ({
-        fontSize: 21,
-        lineHeight: 35,
-        fontFamily: typography['TiemposHeadline-Medium'],
-        // numberOfLines: interpolate(isExpanding.value, [0, 1], [2, 4]),
-        marginTop: interpolate(isExpanding.value, [0, 1], [0, 20]),
-      }))
+      const questionAnswer = useAnimatedStyle(() => {
+        const value = isExpanding.value === 0 ? 1 : 4
+        return (
+          {
+            fontSize: 21,
+            lineHeight: 35,
+            fontFamily: typography['TiemposHeadline-Medium'],
+            // numberOfLines: interpolate(isExpanding.value, [0, 1], [2, 4]),
+            marginTop: interpolate(isExpanding.value, [0, 1], [0, 20]),
+            numberOfLines: value,
+          }
+        )
+      },[isExpanding.value])
   
       // const titleStyle = useAnimatedStyle(() => ({
       //   opacity: interpolate(isExpanding.value, [0, 1], [0, 1]),
@@ -249,75 +268,64 @@ import { Box } from '../Box'
         return null
       }
   
-      const TouchableAnimatedView =
-        Animated.createAnimatedComponent(TouchableOpacity)
+      const TouchableAnimatedView = Animated.createAnimatedComponent(TouchableOpacity)
       const AnimatedText = Animated.createAnimatedComponent(Text)
-      const renderQuoteView = () => {
-        return (
-          <Animated.View style={[promptContainerStyle, styles.marginTopForQoute]}>
-            <Animated.Text style={questionTextStyle}>
-              {prompt.prompt.text}
-            </Animated.Text>
-            <AnimatedText
-              numberOfLines={isExpandedRef.current == 1 ? 4 : 1}
-              ellipsizeMode={'tail'}
-              style={questionAnswer}>
-              {prompt.quote}
-            </AnimatedText>
-          </Animated.View>
-        )
-      }
-  
       const AnimatedImage = Animated.createAnimatedComponent(FastImage)
-      const renderImageView = () => {
-        return (
-          <Animated.View style={imageCardStyle}>
-            <AnimatedImage
-              style={imageStyle}
-              source={{
-                uri:
-                  getImageUrl(
-                    user?.images?.filter(
-                      (image) => image.id == recommend_user?.liked_image_id
-                    )[0]
-                  ) || null,
-              }}
-            />
-           </Animated.View>
-        )
-      }
       return (
         <TouchableAnimatedView
           activeOpacity={1}
           onPress={() => {
-            
             onExtend(() => {
-              isExpanding.value = withTiming(1, {duration: 300})
-              isExpandedRef.current = 1           
-              
+              isExpanding.value = withTiming(1, { duration: 300 })
+              isExpandedRef.current = 1
             })
-            
-            
-           }}
+          }}
           style={containerStyle}>
+          {type == 'quote' ? (
+            <Animated.View style={promptContainerStyle}>
+              <Animated.Text
+                style={[questionTextStyle, styles.questionTextStyleRN]}>
+                {prompt.prompt.text}
+              </Animated.Text>
+              <Animated.Text
+                ellipsizeMode={'tail'}
+                // numberOfLines={IS_IOS ? (isExpanding.value == 1 ? 4 : 1) : undefined}
+                style={[questionAnswer, styles.questionAnswareTextStyle]}>
+                {prompt.quote}
+              </Animated.Text>
+            </Animated.View>
+          ) : (
+            <Animated.View style={imageCardStyle}>
+              <AnimatedImage
+                style={imageStyle}
+                source={{
+                  uri:
+                    getImageUrl(
+                      user?.images?.filter(
+                        (image) => image.id == recommend_user?.liked_image_id
+                      )[0]
+                    ) || null,
+                }}
+              />
+            </Animated.View>
+          )}
 
-          {type == 'quote' ? renderQuoteView() : renderImageView()}
-  
           <>
             {/** Comment */}
             <Animated.View
-              onLayout={(event) => {
-                if (event?.nativeEvent?.layout?.height) {
-   
-                  commentMarginTopForShortView.value =
-                    event?.nativeEvent?.layout?.height * 0.625
-                }
-              }}
-              style={[commentShortViewStyle,styles.shortViewStyle]}>
+              // onLayout={(event) => {
+              //   if (event?.nativeEvent?.layout?.height) {
+              //     commentMarginTopForShortView.value =
+              //       event?.nativeEvent?.layout?.height * 0.625
+              //   }
+              // }}
+              style={[commentShortViewStyle, styles.shortViewStyle]}>
               <RestyleText
                 numberOfLines={2}
                 ellipsizeMode="tail"
-                style={comment ? styles.commentedStyle : styles.unCommentedStyle}>
+                style={
+                  comment ? styles.commentedStyle : styles.unCommentedStyle
+                }>
                 {comment
                   ? comment
                   : recommend_user?.liked_quote_id
@@ -331,15 +339,14 @@ import { Box } from '../Box'
             </Animated.View>
             <Box style={commentViewTriAngle}></Box>
           </>
-          
         </TouchableAnimatedView>
       )
     }
   )
   
   const styles = StyleSheet.create({
-    marginTopForQoute: { marginTop: 0 },
     shortViewStyle: {
+      marginTop: -20,
       borderRadius: 10,
       backgroundColor: palette.yellow1,
       alignItems: 'center',
@@ -358,6 +365,20 @@ import { Box } from '../Box'
       fontSize: 19,
       fontFamily: typography.poppins,
       fontStyle:'italic'
+    },
+    questionAnswareTextStyle: {
+      fontSize: 21,
+      lineHeight: 35,
+      fontFamily: typography['TiemposHeadline-Medium'],
+      marginTop: 0,
+      numberOfLines: 1,
+      height: "60%"
+    },
+    questionTextStyleRN: {
+      fontSize: 27,
+      fontFamily: typography.nats,
+      lineHeight: 28,
+      height: Platform.OS=='android' ? '30%' : undefined,
     }
   })
   

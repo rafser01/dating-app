@@ -67,6 +67,7 @@ export const TextBox: React.FC<Props> = ({
       [0, 1],
       [SCREEN_WIDTH * 0.82, SCREEN_WIDTH]
     ),
+    // minWidth: SCREEN_WIDTH * .
   }))
   const doneAnimatedStyled = useAnimatedStyle(() => ({
     opacity: interpolate(doneOpacity.value, [0, 1], [0, 1]),
@@ -106,6 +107,7 @@ export const TextBox: React.FC<Props> = ({
         inputWidthAnimatedStyled,
         styles.comment,
         keyboardAnimation,
+        {minWidth: SCREEN_WIDTH * .8}
       ]}>
       <ReStyleTextInput
         returnKeyType="next"
@@ -143,10 +145,10 @@ export const TextBox: React.FC<Props> = ({
         ]}
       />
 
-      {type == 'comment' && (
+      {type == 'comment' && remainingCharacterLimit < 50 ? (
         <View style={styles.doneGroup}>
           <View style={styles.height}>
-            {remainingCharacterLimit < 50 && (
+            {/* {remainingCharacterLimit < 50 ? ( */}
               <Animatable.Text
                 easing={'ease-in-out'}
                 useNativeDriver={true}
@@ -159,10 +161,10 @@ export const TextBox: React.FC<Props> = ({
                 }}>
                 {remainingCharacterLimit}
               </Animatable.Text>
-            )}
+            {/* ): null} */}
           </View>
         </View>
-      )}
+      ) : null}
       <TouchableOpacity
         onPress={() => {
           Keyboard.dismiss()

@@ -44,20 +44,20 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 20,
   },
-  doneGroup: { flex: 0.1, height: '100%', alignItems: 'center', top: 5 },
+  doneGroup: { flex: 0.18, height: '100%', alignItems: 'center', top: 5 },
   commentInput:
     Platform.OS == 'ios'
       ? {
-          flex: 0.9,
+          flex: 0.82,
           lineHeight: 26,
           fontFamily: typography.poppins,
           textAlignVertical: 'center',
         }
-      : { flex: 0.9, fontFamily: typography.poppins },
+      : { flex: 0.82, fontFamily: typography.poppins },
   messageInput:
     Platform.OS == 'ios'
-      ? { flex: 0.9, lineHeight: 26, fontFamily: typography.poppins }
-      : { flex: 0.9, fontFamily: typography.poppins },
+      ? { flex: 0.82, lineHeight: 26, fontFamily: typography.poppins }
+      : { flex: 0.82, fontFamily: typography.poppins },
   height: { height: 20 },
   superLikeAnimation: { backgroundColor: palette.white, zIndex: 1000 },
   reLikeButton: { width: '100%', height: 50 },
