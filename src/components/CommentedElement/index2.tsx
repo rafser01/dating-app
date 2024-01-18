@@ -18,6 +18,7 @@ import React, {
     Keyboard,
     Platform,
     StyleSheet,
+    ViewStyle,
   } from 'react-native'
   import KeyboardManager from 'react-native-keyboard-manager'
   
@@ -53,6 +54,9 @@ import React, {
     // onKeyboardOpen: () => void
     // onKeyboardClose: () => void
   }
+  type Style = {
+    shortViewStyle: (comment: string | null) => ViewStyle
+  }
   let inputValue = ''
   export const CommentedElement: React.FC<Props> = forwardRef(
     (
@@ -85,7 +89,6 @@ import React, {
      
  
       useEffect(() => {
-        console.log(isLoading,  )
         if(isLoading){
          
           setLoading(true)
@@ -214,15 +217,12 @@ import React, {
         paddingTop: interpolate(isExpanding.value,[0,1],[0,5])
       }))
       const questionAnswer = useAnimatedStyle(() => {
-        const value = isExpanding.value === 0 ? 1 : 4
         return (
           {
             fontSize: 21,
             lineHeight: 35,
             fontFamily: typography['TiemposHeadline-Medium'],
-            // numberOfLines: interpolate(isExpanding.value, [0, 1], [2, 4]),
             marginTop: interpolate(isExpanding.value, [0, 1], [0, 20]),
-            numberOfLines: value,
           }
         )
       },[isExpanding.value])
@@ -237,11 +237,6 @@ import React, {
       //   ],
       // }))
   
-    
-      useAnimatedStyle(() => {
-        console.log('----- ', isExpanding.value)
-        return {}
-      })
       const imageCardStyle = useAnimatedStyle(() => {
         return({
           height: interpolate(
@@ -289,7 +284,6 @@ import React, {
               </Animated.Text>
               <Animated.Text
                 ellipsizeMode={'tail'}
-                // numberOfLines={IS_IOS ? (isExpanding.value == 1 ? 4 : 1) : undefined}
                 style={[questionAnswer, styles.questionAnswareTextStyle]}>
                 {prompt.quote}
               </Animated.Text>
@@ -319,7 +313,7 @@ import React, {
               //       event?.nativeEvent?.layout?.height * 0.625
               //   }
               // }}
-              style={[commentShortViewStyle, styles.shortViewStyle]}>
+              style={[commentShortViewStyle, styles.shortViewStyle(comment)]}>
               <RestyleText
                 numberOfLines={2}
                 ellipsizeMode="tail"
@@ -344,41 +338,38 @@ import React, {
     }
   )
   
-  const styles = StyleSheet.create({
-    shortViewStyle: {
-      marginTop: -20,
+  const styles = StyleSheet.create<Style>({
+    shortViewStyle: (comment: string) => ({
+      marginTop: (comment?.length > 35) ? -40 : -22,
       borderRadius: 10,
       backgroundColor: palette.yellow1,
       alignItems: 'center',
       justifyContent: 'center',
-    },
+    }),
     commentedStyle: {
-      paddingBottom:10,
+      paddingBottom: 10,
       paddingLeft: 5,
       fontSize: 20,
       fontFamily: typography.Goulong,
-      fontStyle: 'normal'
+      fontStyle: 'normal',
     },
     unCommentedStyle: {
-      paddingBottom:10,
+      paddingBottom: 10,
       paddingLeft: 5,
       fontSize: 19,
       fontFamily: typography.poppins,
-      fontStyle:'italic'
+      fontStyle: 'italic',
     },
     questionAnswareTextStyle: {
       fontSize: 21,
-      lineHeight: 35,
       fontFamily: typography['TiemposHeadline-Medium'],
       marginTop: 0,
-      numberOfLines: 1,
-      height: "60%"
+      height: '60%',
     },
     questionTextStyleRN: {
       fontSize: 27,
       fontFamily: typography.nats,
-      lineHeight: 28,
-      height: Platform.OS=='android' ? '30%' : undefined,
-    }
+      height: '30%',
+    },
   })
   
