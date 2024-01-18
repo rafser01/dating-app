@@ -831,7 +831,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     // setLikesDecisionVisible(true)
     setLikesMedia({ id, type })
   }
-
+  console.log(isImageLoading, isLoading)
   const isNotificationVisible = (): boolean | 'notify' => {
     if (!user || !user?.subscription) return false
 

@@ -1070,7 +1070,7 @@ const DiscoverProfile = forwardRef(
                   
                   if (isScrolling?.current) {
                     topRef.current?.scrollTo({
-                      y: contentScrollY,
+                      y: scrollHandler.value,
                       animated: true,
                     })
                     return

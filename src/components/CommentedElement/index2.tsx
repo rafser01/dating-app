@@ -82,14 +82,15 @@ import React, {
         queryFn: () => getUserQuotes(user?.id),
         enabled: !prompts,
       })
-      const temp_data_of_loading = useRef(false)
-
+     
+ 
       useEffect(() => {
+        console.log(isLoading,  )
         if(isLoading){
-          temp_data_of_loading.current = true
+         
           setLoading(true)
-        } else if(temp_data_of_loading.current && isLoading==false){
-          temp_data_of_loading.current = false
+        } else {
+         
           setLoading(false)
         }
       }, [isLoading])
@@ -212,14 +213,19 @@ import React, {
         // maxHeight: interpolate(isExpanding.value, [0, 1], [0, 50]),
         paddingTop: interpolate(isExpanding.value,[0,1],[0,5])
       }))
-      const questionAnswer = useAnimatedStyle(() => ({
-        fontSize: 21,
-        lineHeight: 35,
-        fontFamily: typography['TiemposHeadline-Medium'],
-        // numberOfLines: interpolate(isExpanding.value, [0, 1], [2, 4]),
-        marginTop: interpolate(isExpanding.value, [0, 1], [0, 20]),
-        numberOfLines: isExpanding.value === 0 ? 1 : 4,
-      }),[isExpanding.value])
+      const questionAnswer = useAnimatedStyle(() => {
+        const value = isExpanding.value === 0 ? 1 : 4
+        return (
+          {
+            fontSize: 21,
+            lineHeight: 35,
+            fontFamily: typography['TiemposHeadline-Medium'],
+            // numberOfLines: interpolate(isExpanding.value, [0, 1], [2, 4]),
+            marginTop: interpolate(isExpanding.value, [0, 1], [0, 20]),
+            numberOfLines: value,
+          }
+        )
+      },[isExpanding.value])
   
       // const titleStyle = useAnimatedStyle(() => ({
       //   opacity: interpolate(isExpanding.value, [0, 1], [0, 1]),
@@ -281,12 +287,12 @@ import React, {
                 style={[questionTextStyle, styles.questionTextStyleRN]}>
                 {prompt.prompt.text}
               </Animated.Text>
-              <AnimatedText
+              <Animated.Text
                 ellipsizeMode={'tail'}
                 // numberOfLines={IS_IOS ? (isExpanding.value == 1 ? 4 : 1) : undefined}
                 style={[questionAnswer, styles.questionAnswareTextStyle]}>
                 {prompt.quote}
-              </AnimatedText>
+              </Animated.Text>
             </Animated.View>
           ) : (
             <Animated.View style={imageCardStyle}>
