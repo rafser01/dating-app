@@ -210,19 +210,18 @@ import React, {
         // position: 'absolute',
         opacity: interpolate(isExpanding.value, [0, 1], [0, 1]),
         // paddingLeft: spacing.large,
-        fontSize: interpolate(isExpanding.value, [0, 1], [0, 24]),
-        fontFamily: typography.nats,
-        fontWeight: '700',
+        fontSize: interpolate(isExpanding.value, [0, 1], [0, 18]),
+        fontFamily: typography['TiemposHeadline-Regular'],
         // maxHeight: interpolate(isExpanding.value, [0, 1], [0, 50]),
         paddingTop: interpolate(isExpanding.value,[0,1],[0,5])
       }))
       const questionAnswer = useAnimatedStyle(() => {
         return (
           {
-            fontSize: 21,
+            fontSize: 20,
             lineHeight: 35,
             fontFamily: typography['TiemposHeadline-Medium'],
-            marginTop: interpolate(isExpanding.value, [0, 1], [0, 20]),
+            marginTop: interpolate(isExpanding.value, [0, 1], [0, 10]),
           }
         )
       },[isExpanding.value])
@@ -361,14 +360,14 @@ import React, {
       fontStyle: 'italic',
     },
     questionAnswareTextStyle: {
-      fontSize: 21,
+      fontSize: 20,
       fontFamily: typography['TiemposHeadline-Medium'],
       marginTop: 0,
       height: '60%',
     },
     questionTextStyleRN: {
-      fontSize: 27,
-      fontFamily: typography.nats,
+      fontSize: 18,
+      fontFamily: typography['TiemposHeadline-Regular'],
       height: '30%',
     },
   })
