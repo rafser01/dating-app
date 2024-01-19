@@ -19,18 +19,18 @@ import { SCREEN_HEIGHT } from '../../constants'
 type TYPE_OF_ANIMATION = 'match' | 'like' | 'dislike'
 type Props = {
   source?: 'DISCOVER' | 'LIKE'
-  rootOpacityChange: (v: number, d: number) => void
+  // rootOpacityChange: (v: number, d: number) => void
   nextRecommendation: () => void
   animateNextProfile: (v: number, d: number) => void
 }
 type AnimateAction = {
-  rootOpacityChange: (v: number, d: number) => void
+  // rootOpacityChange: (v: number, d: number) => void
   nextRecommendation: () => void
   animateNextProfile: (v: number, d: number) => void
   type: TYPE_OF_ANIMATION
 }
 export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
-  ({ rootOpacityChange, nextRecommendation, animateNextProfile }, ref) => {
+  ({   nextRecommendation, animateNextProfile }, ref) => {
     const inputs = [0, 0.5, 0.6, 1]
     const isAnimatingDislike = useSharedValue(0)
     const isAnimatingLike = useSharedValue(0)
@@ -114,8 +114,8 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
     }))
     
     const skipImageStyle = useAnimatedStyle(() => ({
-      height: 50,
-      width: 50,
+      height: 30,
+      width: 30,
       transform: [
         {
           scale: interpolate(
@@ -128,26 +128,33 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
           translateY: interpolate(
             isAnimatingDislike.value,
             inputs,
-            [0, -30, -30, 0]
+            [0, -30, -40, -40]
           ),
         },
       ],
       opacity: interpolate(
         isAnimatingDislike.value,
         [0, 0.2, 0.4, 0.6, 1],
-        [0, 0.8, 1, 1, 0]
+        [0, 0.8, 1, 1, 1]
       ),
       flex: 1,
       alignSelf: 'center',
       marginTop: -(SCREEN_HEIGHT * 0.1),
+      zIndex: interpolate(
+        isAnimatingDislike.value,
+        [0,  1],
+        [0, 10000]
+      )
     }))
     const animateRootElement = () => {
-      rootOpacityChange(1, 50)
+      // rootOpacityChange(1, 50)
       animateNextProfile(0, 1000)
+      // resetValues()
     }
+    const test = useSharedValue(0)
     useImperativeHandle(ref, () => ({
       onLikeAction: (action: AnimateAction) => {
-        rootOpacityChange(0, 1)
+        // rootOpacityChange(0, 1)
         nextRecommendation()
         animateNextProfile(1, 1)
         isAnimating.value = withTiming(1, { duration: 1500 })
@@ -165,27 +172,35 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
           })
         }
       },
-
+    
       onSkipAction: () => {
-        rootOpacityChange(0, 1)
-        nextRecommendation()
-        animateNextProfile(1, 1)
 
-        isAnimating.value = withTiming(1, { duration: 1500 })
-        isAnimatingDislike.value = withTiming(1, { duration: 1000 }, () => {
-          // isAnimatingDislike.value = 0
-          isAnimating.value = withTiming(0, { duration: 500 })
-          runOnJS(animateRootElement)()
+        isAnimating.value = withTiming(.6, { duration: 1 })
+
+        isAnimatingDislike.value = withTiming(.6, { duration: 400 }, () => {
+
+          runOnJS(animateNextProfile)(1,1)
+          
+          
         })
-
-        setTimeout(() => {
-          // reset
-          resetValues()
-        }, 3000);
+        test.value = withTiming(1, {duration: 400}, () => {
+          runOnJS(nextRecommendation)()
+        })
+        
+        isAnimating.value = withDelay(800, withTiming(1, { duration: 300 }, () => {
+          isAnimating.value = 0
+          runOnJS(animateNextProfile)(0,600)
+        }))
+        isAnimatingDislike.value = withDelay(800, withTiming(1, { duration: 300 }, () => {
+          isAnimatingDislike.value = 0
+        }))
       },
     }))
+
+     
     const resetValues = () => {
       isAnimatingDislike.value = 0
+      isAnimating.value = 0
     }
     return (
       <Animated.View style={viewGroupStyle}>

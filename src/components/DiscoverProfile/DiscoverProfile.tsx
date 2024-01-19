@@ -93,11 +93,12 @@ import MessageIconRegular from '../../assets/icons/match_icon.png'
 import { Box } from '../Box'
 import { ActivityIndicator } from 'react-native-paper'
 import { LikeSkipMatchAnimation } from '../LikeSkipMatchAnimation'
+import DiscoverEmptyState from '../../screens/Discover/components/DiscoverEmptyState'
 let elementPosition = null
 let elementZIndex = null
 let prevOffset = 0
 let TEMP_VALUE_IS_SCROLL_DOWN = false
-const DiscoverProfile = forwardRef(
+const DiscoverProfile = 
   (
     {
       user,
@@ -131,12 +132,13 @@ const DiscoverProfile = forwardRef(
       hasCommentedElement,
       isSubscribe,
       controlHeaderVisibility,
-      rootOpacityChange,
-      animateNextProfile,
+      // rootOpacityChange,
+      // animateNextProfile,
       nextRecommendation,
-      setLoading
-    }: DiscoverProfileProps,
-    ref
+      setLoading,
+      isEmpty,
+      renderComponent
+    }: DiscoverProfileProps
   ) => {
     const {
       user: authUser,
@@ -150,7 +152,7 @@ const DiscoverProfile = forwardRef(
 
     const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
       queryKey: [`UserQuotes${user?.id}`],
-      queryFn: () => getUserQuotes(user.id),
+      queryFn: () => getUserQuotes(user?.id),
     })
 
     const { calculate, marginTopOfTitle, marginTopOfComment } =
@@ -531,6 +533,7 @@ const DiscoverProfile = forwardRef(
       }))
       // setLikesDecisionVisible && setLikesDecisionVisible(false)
       setShowTab(true)
+      animateMatchSkipCircleButton(1)
       if (Platform.OS == 'android') {
         // setIntenSity(0)
       }
@@ -747,7 +750,7 @@ const DiscoverProfile = forwardRef(
       if (isMatchDecision) {
         return (
           <Animated.View style={{ justifyContent: 'space-between', flexDirection: 'row', width: SCREEN_WIDTH * .9 }}>
-            <Text style={styles.matchDecisionName}>{user.first_name}</Text>
+            <Text style={styles.matchDecisionName}>{user?.first_name}</Text>
             <TouchableOpacity onPress={showActionSheet}>
               <ReportIcon source={DotIcon} />
             </TouchableOpacity>
@@ -756,7 +759,7 @@ const DiscoverProfile = forwardRef(
       } else {
         return (
           <>
-            <Text style={styles.name}>{user.first_name}</Text>
+            <Text style={styles.name}>{user?.first_name}</Text>
             <TouchableOpacity style={styles.flexEnd} onPress={showActionSheet}>
               <ReportIcon source={DotIcon} />
             </TouchableOpacity>
@@ -968,7 +971,7 @@ const DiscoverProfile = forwardRef(
       const offset = e?.nativeEvent?.contentOffset?.y / scrollSensitivity
       const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
       
-      const SCALE = user?.interested && (user.liked_image_id ||  user?.liked_quote_id) ? 10 : 4
+      const SCALE = user?.interested && (user?.liked_image_id ||  user?.liked_quote_id) ? 10 : 4
 
 
       if (scrolledPercent > SCALE && !scrolled?.current) {
@@ -1027,7 +1030,7 @@ const DiscoverProfile = forwardRef(
         advanceToNextRecommendation('dislike')
         //TODO: uncomment next lines
         // await mutateUpsertGrade({
-        //   recipient_user_id: user.id,
+        //   recipient_user_id: user?.id,
         //   liked: false,
         //   source: 'discover',
         // })
@@ -1056,7 +1059,7 @@ const DiscoverProfile = forwardRef(
                 handleDislike()
               }}
             />
-            {user.interested ? (
+            {user?.interested ? (
               <RoundButton
                 image={MessageIconRegular}
                 size={25}
@@ -1078,7 +1081,7 @@ const DiscoverProfile = forwardRef(
                   // setContentScrollY(scrollY?.current)
                   user?.images?.length &&
                     onMessageIconPress()
-                  animateMatchSkipCircleButton(0)
+                  animateMatchSkipCircleButton(-1)
                 }}
               />
             ) : null}
@@ -1090,7 +1093,7 @@ const DiscoverProfile = forwardRef(
     const renderLikeMatchSkipAnimation = () => {
       return (
         <LikeSkipMatchAnimation
-        rootOpacityChange={rootOpacityChange}
+        // rootOpacityChange={rootOpacityChange}
         animateNextProfile={animateNextProfile}
         nextRecommendation={nextRecommendation}
         type="LIKE"
@@ -1099,14 +1102,59 @@ const DiscoverProfile = forwardRef(
       )
     }
 
+    // const renderEmptyStateForDiscover = ()=> {
+    //   return(
+    //     <Animated.View style={{height: SCREEN_HEIGHT }}>
+    //     <DiscoverEmptyState
+    //       isLocationEnabled={true}
+    //       onPreferencePopup={() => {}}
+    //     />
+    //     </Animated.View>
+    //   )
+    // }
+
+    const renderEmptyStateForLikes = () => {
+      return null
+    }
+ 
+    const animateNextProfile = (value: number, duration: number, callBack: {shouldCallNextRecommendation?: boolean}) => {
+      if(callBack?.shouldCallNextRecommendation){
+        discoverContentTranslateY.value = withTiming(value, { duration }, () => {
+          // runOnJS(nextRecommendation)()
+          
+        })
+        return
+      }
+      discoverContentTranslateY.value = withTiming(value, { duration })
+    }
+
+    const discoverContentTranslateY = useSharedValue(0)
+    const discoverContentOpacity = useSharedValue(1)
+    const discoverContentStyle = useAnimatedStyle(() => ({
+      transform: [
+        {
+          translateY: interpolate(
+            discoverContentTranslateY.value,
+            [0, 1],
+            [0, SCREEN_HEIGHT * 0.25]
+          ),
+        },
+      ],
+      opacity: interpolate(discoverContentOpacity.value, [1, 0], [1, 0]),
+      marginTop: SCROLL_VIEW_TOP_DISCOVER
+      // justifyContent: 'center',
+      // alignItems: 'center',
+    }))
+
 
 
     return (
       <>
 
 
-        <Animated.ScrollView
-          style={{ marginTop: SCROLL_VIEW_TOP_DISCOVER, }}
+        {
+          !isEmpty ? <Animated.ScrollView
+          style={discoverContentStyle}
           contentContainerStyle={{ alignItems: 'center' }}
           showsVerticalScrollIndicator={false}
           scrollEventThrottle={20}
@@ -1123,7 +1171,7 @@ const DiscoverProfile = forwardRef(
 
         >
           {renderFullScreenBlur()}
-
+          
           {renderCommentedElement()}
           {user ? ( // Non scrolled title
             <Animated.View
@@ -1194,7 +1242,7 @@ const DiscoverProfile = forwardRef(
                     <Animated.View style={heartButtonStyle}>
                       <HeartButton
                         hide={hideLikeButton}
-                        userId={user.id}
+                        userId={user?.id}
                         onPressed={() => {
                           if (getUpdateData()?.isScrolling) {
                             onPressOnScrolling()
@@ -1241,7 +1289,7 @@ const DiscoverProfile = forwardRef(
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
-                    userId={user.id}
+                    userId={user?.id}
                     onPressed={() => {
                       if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
@@ -1274,11 +1322,11 @@ const DiscoverProfile = forwardRef(
           )}
           {/* general info */}
           {user &&
-            (user.age ||
-              user.location ||
-              user.company ||
-              user.occupation ||
-              user.education) && (
+            (user?.age ||
+              user?.location ||
+              user?.company ||
+              user?.occupation ||
+              user?.education) && (
               <View>
                 <ProfileDetailsCard user={user} />
               </View>
@@ -1298,7 +1346,7 @@ const DiscoverProfile = forwardRef(
                   <Animated.View style={heartButtonStyle}>
                     <HeartButton
                       hide={hideLikeButton}
-                      userId={user.id}
+                      userId={user?.id}
                       onPressed={() => {
                         if (getUpdateData()?.isScrolling) {
                           onPressOnScrolling()
@@ -1344,7 +1392,7 @@ const DiscoverProfile = forwardRef(
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
-                    userId={user.id}
+                    userId={user?.id}
                     onPressed={() => {
                       if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
@@ -1389,7 +1437,7 @@ const DiscoverProfile = forwardRef(
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
-                    userId={user.id}
+                    userId={user?.id}
                     onPressed={() => {
                       if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
@@ -1432,7 +1480,7 @@ const DiscoverProfile = forwardRef(
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
-                    userId={user.id}
+                    userId={user?.id}
                     onPressed={() => {
                       if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
@@ -1476,7 +1524,7 @@ const DiscoverProfile = forwardRef(
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
-                    userId={user.id}
+                    userId={user?.id}
                     onPressed={() => {
                       if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
@@ -1516,7 +1564,7 @@ const DiscoverProfile = forwardRef(
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
-                    userId={user.id}
+                    userId={user?.id}
                     onPressed={() => {
                       if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
@@ -1559,7 +1607,7 @@ const DiscoverProfile = forwardRef(
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
-                    userId={user.id}
+                    userId={user?.id}
                     onPressed={() => {
                       if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
@@ -1599,7 +1647,7 @@ const DiscoverProfile = forwardRef(
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
-                    userId={user.id}
+                    userId={user?.id}
                     onPressed={() => {
                       if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
@@ -1638,7 +1686,7 @@ const DiscoverProfile = forwardRef(
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
-                    userId={user.id}
+                    userId={user?.id}
                     onPressed={() => {
                       if (getUpdateData()?.isScrolling) {
                         onPressOnScrolling()
@@ -1668,23 +1716,27 @@ const DiscoverProfile = forwardRef(
               </Animated.View>
             </ChildBlurView>
           )}
-        </Animated.ScrollView>
+        </Animated.ScrollView> :  
+                  from == 'discover' ? renderComponent() : renderEmptyStateForLikes()
+              
+        }
 
-
-        {renderTitleAnimation()}
+        
+        {!isEmpty &&  renderTitleAnimation()}
         {
-          renderComment()
+          !isEmpty && renderComment()
         }
         {
           renderLikeMatchSkipAnimation()
         }
+        
         {
-          renderCircleFloatingButtons()
+          !isEmpty &&  renderCircleFloatingButtons()
         }
+        
         {/* <DiscoverProfileBottomView /> */}
       </>
     )
   }
-)
 
 export default DiscoverProfile
