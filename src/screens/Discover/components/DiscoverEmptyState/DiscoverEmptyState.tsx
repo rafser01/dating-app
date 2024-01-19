@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 
 import { DiscoverEmptyStateProps } from './DiscoverEmptyState.props'
 import {
-  DiscoverEmptyStateConatainer,
+
   DiscoverEmptyStateIcon,
   DiscoverEmptyStateTexts,
   DiscoverEmptyStateText,
@@ -15,6 +15,9 @@ import { translate } from '../../../../i18n'
 import { ampli } from '../../../../ampli'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../../../store'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../../constants'
+import { StyleSheet } from 'react-native'
+import { Box } from '../../../../components/Box'
 
 const DiscoverEmptyState = ({
   isLocationEnabled,
@@ -28,7 +31,7 @@ const DiscoverEmptyState = ({
     })
   }, [])
   return (
-    <DiscoverEmptyStateConatainer>
+    <Box style={styles.container}>
       <DiscoverEmptyStateIcon source={DiscoverEmptyStateImage} />
       <DiscoverEmptyStateTexts>
         {!isLocationEnabled ? (
@@ -47,8 +50,19 @@ const DiscoverEmptyState = ({
           {translate('discover.widenPreferences')}
         </DiscoverEmptyStateButtonText>
       </DiscoverEmptyStateButton>
-    </DiscoverEmptyStateConatainer>
+    </Box>
   )
 }
 
 export default DiscoverEmptyState
+
+const styles = StyleSheet.create({
+  container: {flex: 1, 
+      
+    alignItems: 'center',
+     justifyContent: 'center',
+     paddingVertical: 20,
+     paddingHorizontal: SCREEN_WIDTH * .05,
+     marginTop: - (SCREEN_HEIGHT * .1)
+     }
+})

@@ -1,4 +1,4 @@
-import React, { forwardRef, useImperativeHandle } from 'react'
+import React, { forwardRef, memo, useImperativeHandle } from 'react'
 
 import Animated, {
   interpolate,
@@ -29,7 +29,7 @@ type AnimateAction = {
   animateNextProfile: (v: number, d: number) => void
   type: TYPE_OF_ANIMATION
 }
-export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
+ const Animation: React.FC<Props> = forwardRef(
   ({   nextRecommendation, animateNextProfile }, ref) => {
     const inputs = [0, 0.5, 0.6, 1]
     const isAnimatingDislike = useSharedValue(0)
@@ -112,7 +112,6 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
       marginTop: '40%',
       position: 'absolute',
     }))
-    
     const skipImageStyle = useAnimatedStyle(() => ({
       height: 30,
       width: 30,
@@ -128,7 +127,7 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
           translateY: interpolate(
             isAnimatingDislike.value,
             inputs,
-            [0, -30, -40, -40]
+            [0, -50, -60, -60]
           ),
         },
       ],
@@ -139,13 +138,13 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
       ),
       flex: 1,
       alignSelf: 'center',
-      marginTop: -(SCREEN_HEIGHT * 0.1),
+      // marginTop: -(SCREEN_HEIGHT * 0.1),
       zIndex: interpolate(
         isAnimatingDislike.value,
         [0,  1],
         [0, 10000]
       )
-    }))
+    }),[isAnimatingDislike.value])
     const animateRootElement = () => {
       // rootOpacityChange(1, 50)
       animateNextProfile(0, 1000)
@@ -174,30 +173,32 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
       },
     
       onSkipAction: () => {
-
+        const runNextProfile = () => {
+          nextRecommendation()
+          setTimeout(() => {
+            isAnimating.value = withTiming(1, { duration: 300 }, () => {
+              // isAnimating.value = 0
+              // runOnJS(animateNextProfile)(0,400)
+            })
+            isAnimatingDislike.value =  withTiming(1, { duration: 300 }, () => {
+              // isAnimatingDislike.value = 0
+              runOnJS(resetValues)()
+            })
+          }, 200);
+        }
+       
         isAnimating.value = withTiming(.6, { duration: 1 })
 
         isAnimatingDislike.value = withTiming(.6, { duration: 400 }, () => {
-
+          
           runOnJS(animateNextProfile)(1,1)
-          
+          runOnJS(runNextProfile)()
           
         })
-        test.value = withTiming(1, {duration: 400}, () => {
-          runOnJS(nextRecommendation)()
-        })
-        
-        isAnimating.value = withDelay(800, withTiming(1, { duration: 300 }, () => {
-          isAnimating.value = 0
-          runOnJS(animateNextProfile)(0,600)
-        }))
-        isAnimatingDislike.value = withDelay(800, withTiming(1, { duration: 300 }, () => {
-          isAnimatingDislike.value = 0
-        }))
+ 
       },
     }))
 
-     
     const resetValues = () => {
       isAnimatingDislike.value = 0
       isAnimating.value = 0
@@ -223,3 +224,4 @@ export const LikeSkipMatchAnimation: React.FC<Props> = forwardRef(
     )
   }
 )
+export const LikeSkipMatchAnimation = memo(Animation, () => true)

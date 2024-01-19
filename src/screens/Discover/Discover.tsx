@@ -519,7 +519,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     //   y: 0,
     // })
     // setCurrentRecommendationIndex(currentRecommendationIndex + 1)
-console.log('in next re')
+
     const data = [...recommendations.current]
 
     data.shift()
@@ -774,7 +774,6 @@ console.log('in next re')
       setSurveyVisible(true)
     }, 1500)
   }
-
   useEffect(() => {
     if (isOutOfLikes && !shouldRefreshLikesPromptShow) {
       dispatch(updateRefreshNotificationVisibility(true))
@@ -1062,7 +1061,7 @@ console.log('in next re')
                 <DiscoverProfile
                   renderComponent={() => {
                     return (
-                      <Animated.View style={{ height: SCREEN_HEIGHT, marginTop: - (SCREEN_HEIGHT *.1) }}>
+                      <Animated.View style={{ height: SCREEN_HEIGHT }}>
                         
                         <DiscoverEmptyState
                           isLocationEnabled={true}

@@ -2,6 +2,7 @@ import React, {
   MutableRefObject,
   ReactElement,
   forwardRef,
+  memo,
   useImperativeHandle,
   useRef,
   useState,
@@ -98,7 +99,7 @@ let elementPosition = null
 let elementZIndex = null
 let prevOffset = 0
 let TEMP_VALUE_IS_SCROLL_DOWN = false
-const DiscoverProfile = 
+const Component = 
   (
     {
       user,
@@ -402,7 +403,6 @@ const DiscoverProfile =
 
       }
     }
-
     const animateToCenter = (
       component: SelectedComponent,
       { translateY, zIndex },
@@ -1116,8 +1116,9 @@ const DiscoverProfile =
     const renderEmptyStateForLikes = () => {
       return null
     }
- 
+    
     const animateNextProfile = (value: number, duration: number, callBack: {shouldCallNextRecommendation?: boolean}) => {
+   
       if(callBack?.shouldCallNextRecommendation){
         discoverContentTranslateY.value = withTiming(value, { duration }, () => {
           // runOnJS(nextRecommendation)()
@@ -1126,6 +1127,7 @@ const DiscoverProfile =
         return
       }
       discoverContentTranslateY.value = withTiming(value, { duration })
+      discoverContentTranslateY.value = withDelay(500,  withTiming(0, { duration: 300 })) // 400, 400
     }
 
     const discoverContentTranslateY = useSharedValue(0)
@@ -1739,4 +1741,6 @@ const DiscoverProfile =
     )
   }
 
-export default DiscoverProfile
+export default DiscoverProfile = memo(Component, (preProps, newProps) => {
+  return preProps?.user?.id == newProps?.user?.id
+})
