@@ -95,6 +95,7 @@ import { Box } from '../Box'
 import { ActivityIndicator } from 'react-native-paper'
 import { LikeSkipMatchAnimation } from '../LikeSkipMatchAnimation'
 import DiscoverEmptyState from '../../screens/Discover/components/DiscoverEmptyState'
+import { LikeAnimation } from '../LikeSkipMatchAnimation/LikeAnimation'
 let elementPosition = null
 let elementZIndex = null
 let prevOffset = 0
@@ -160,7 +161,7 @@ const Component =
       useAnimationUtilities({ component: { width: 0, height: 0 } })
     const userQuotes = userQuotesData || []
     const dispatch = useDispatch<AppDispatch>()
-    const [icon, setIcon] = useState<'clap' | 'heart'>()
+    // const [icon, setIcon] = useState<'clap' | 'heart'>()
 
 
 
@@ -184,20 +185,21 @@ const Component =
       isScrolling = useRef(false) as MutableRefObject<boolean>,
       scrolled = useRef(false) as MutableRefObject<boolean>,
       nameViewHeight = useRef(0)as MutableRefObject<number>,
-      likeSkipMatchAnimationRef = useRef()
+      likeSkipMatchAnimationRef = useRef(),
+      likeAnimationRef = useRef()
 
-    useEffect(() => {
-      if (!icon && user && authUser) {
-        const myUserMatchMode = authUser.match_mode
-        if (myUserMatchMode) {
-          if (myUserMatchMode === 'FRIENDS') {
-            setIcon('clap')
-          } else {
-            setIcon('heart')
-          }
-        }
-      }
-    }, [icon])
+    // useEffect(() => {
+    //   if (!icon && user && authUser) {
+    //     const myUserMatchMode = authUser.match_mode
+    //     if (myUserMatchMode) {
+    //       if (myUserMatchMode === 'FRIENDS') {
+    //         setIcon('clap')
+    //       } else {
+    //         setIcon('heart')
+    //       }
+    //     }
+    //   }
+    // }, [icon])
 
     useEffect(() => {
       if (userQuotesData && userQuotesData?.length) {
@@ -330,6 +332,12 @@ const Component =
 
       }
     })
+    const hideComment = () => {
+      commentOpacity.value = withTiming(0, {duration: 1})
+      commentZindex.value = withTiming(-1, {duration: 1})
+      commentMarginTop.value = withTiming(SCREEN_HEIGHT / 2, {duration: 1})
+      commentTranslateY.value = withTiming(0, {duration: 1})
+    }
     const initAnimationVariables = () => {
       // TODO: init those sharedValue variables where first load does not works
     }
@@ -392,7 +400,7 @@ const Component =
             (user?.liked_image_id || user?.liked_quote_id) &&
             hasCommentedElement
             ? (hasLikedElementPressed ? -10 : 10) - (SCREEN_WIDTH * 0.09) / 2
-            : 0)
+            : -5)
         commentMarginTop.value = withDelay(150, withTiming(marginTopForComment, {
           duration: DURATION_C,
         }))
@@ -417,6 +425,7 @@ const Component =
         { duration: DURATION_B * 3 }
       )
       // onAnimateStart && onAnimateStart()
+      animateMatchSkipCircleButton(-1)
       controlHeaderVisibility(0, DURATION_C)
       commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, {
         duration: DURATION_D * 2,
@@ -453,6 +462,9 @@ const Component =
       const value = isEnable ? 1 : 0
       titleViewGroupOpacity.value = withTiming(value, { duration })
     }
+    const shiftDownScrollView = () => {
+      discoverContentTranslateY.value = withTiming(1, {duration: 1})
+    }
 
     const onClose = (isSending = false, callback) => {
       if (!elementPosition || !elementZIndex) {
@@ -475,37 +487,45 @@ const Component =
 
       // setScrollEnabled && setScrollEnabled(true) 
       if (isSending) {
+        
         const duration = 0
-        titleDisplay.value = withTiming(0, { duration })
-        commonStyleScale.value = withTiming(1, { duration: DURATION_D }, () => {
-          advanceToNextRecommendation &&
-            runOnJS(advanceToNextRecommendation)(type)
-          callback && runOnJS(callback)()
-          commonStyleScale.value = withDelay(
-            DURATION_D,
-            withTiming(0, { duration: DURATION_A })
-          )
+        // titleDisplay.value = withTiming(0, { duration })
+        
+        containerScale.value = withTiming(0, {duration: 600})
+        
+        advanceToNextRecommendation(type)
+        setTimeout(() => {
+          callback && callback()
+        }, 3000);
+        // // commonStyleScale.value = withTiming(1, { duration: DURATION_D }, () => {
+        //   advanceToNextRecommendation &&
+        //     runOnJS(advanceToNextRecommendation)(type)
+        //   callback && runOnJS(callback)()
+        //   commonStyleScale.value = withDelay(
+        //     DURATION_D,
+        //     withTiming(0, { duration: DURATION_A })
+        //   )
 
-          rootBlurViewOpacity.value = withTiming(0, { duration })
-          titleZindex.value = withTiming(0, { duration })
-          commentZindex.value = withTiming(-1, { duration })
-          commentOpacity.value = withTiming(0, { duration: DURATION_A })
-          commentMarginTop.value = withTiming(SCREEN_HEIGHT / 2, { duration })
-          // width.value = withTiming(100, {duration: DURATION_B})
-          elementPosition.value = withTiming(
-            0,
-            { duration: DURATION_B },
-            () => {
-              elementZIndex.value = withTiming(0, { duration })
-            }
-          )
-          // runOnJS(setLikesDecisionVisible)(false)
-          runOnJS(setShowTab)(true)
+        //   rootBlurViewOpacity.value = withTiming(0, { duration })
+        //   titleZindex.value = withTiming(0, { duration })
+        //   commentZindex.value = withTiming(-1, { duration })
+        //   commentOpacity.value = withTiming(0, { duration: DURATION_A })
+        //   commentMarginTop.value = withTiming(SCREEN_HEIGHT / 2, { duration })
+        //   // width.value = withTiming(100, {duration: DURATION_B})
+        //   elementPosition.value = withTiming(
+        //     0,
+        //     { duration: DURATION_B },
+        //     () => {
+        //       elementZIndex.value = withTiming(0, { duration })
+        //     }
+        //   )
+        //   // runOnJS(setLikesDecisionVisible)(false)
+        //   runOnJS(setShowTab)(true)
 
-          commentTranslateY.value = withTiming(0, { duration: DURATION_D })
-          runOnJS(closeKeyboard)()
-          runOnJS(showCommentedElement)()
-        })
+        //   commentTranslateY.value = withTiming(0, { duration: DURATION_D })
+        //   runOnJS(closeKeyboard)()
+        //   runOnJS(showCommentedElement)()
+        // })
 
         if (Platform.OS == 'android') {
           // setIntenSity(0)
@@ -1014,15 +1034,32 @@ const Component =
     }))
 
     const advanceToNextRecommendation = (type: 'match' | 'like' | 'dislike') => {
-      if (type == 'like' || type == 'match') {
-        likeSkipMatchAnimationRef?.current?.onLikeAction({
+      if (type == 'like') {
+        likeAnimationRef?.current?.onLikeAction({
           type,
+          callBack: () => resetCenteredElement()
         })
       } else if (type == 'dislike') {
         likeSkipMatchAnimationRef?.current?.onSkipAction({
           type,
         })
       }
+    }
+    const resetCenteredElement = () => {
+      commonStyleScale.value = withTiming(0, { duration: 1 })
+      
+      hideComment()
+      rootBlurViewOpacity.value = withTiming(0, { duration: 1 })
+ 
+      containerScale.value = withTiming(1, { duration: 1 })
+     
+      elementPosition.value = withTiming(0, { duration: 1 }, () => {
+        elementZIndex.value = withTiming(0, { duration: 1 })
+      })
+      titleDisplay.value = withTiming(0, { duration: 1 })
+      shiftDownScrollView()
+      discoverContentTranslateY.value = withDelay(500, withTiming(0, {duration: 400}))
+      
     }
 
     const handleDislike = async () => {
@@ -1090,7 +1127,7 @@ const Component =
          
     }
 
-    const renderLikeMatchSkipAnimation = () => {
+    const renderSkipAnimation = () => {
       return (
         <LikeSkipMatchAnimation
         // rootOpacityChange={rootOpacityChange}
@@ -1098,6 +1135,17 @@ const Component =
         nextRecommendation={nextRecommendation}
         type="LIKE"
         ref={likeSkipMatchAnimationRef}
+      />
+      )
+    }
+    const renderLikeAnimation = () => {
+      return (
+        <LikeAnimation
+
+        animateNextProfile={animateNextProfile}
+        nextRecommendation={nextRecommendation}
+        type="LIKE"
+        ref={likeAnimationRef}
       />
       )
     }
@@ -1127,7 +1175,7 @@ const Component =
         return
       }
       discoverContentTranslateY.value = withTiming(value, { duration })
-      discoverContentTranslateY.value = withDelay(500,  withTiming(0, { duration: 300 })) // 400, 400
+      discoverContentTranslateY.value = withDelay(500,  withTiming(0, { duration: 500 })) // 400, 400
     }
 
     const discoverContentTranslateY = useSharedValue(0)
@@ -1148,11 +1196,24 @@ const Component =
       // alignItems: 'center',
     }))
 
+    // const containerOpacity = useSharedValue(1)
+    const containerScale = useSharedValue(1)
+    const containerStyle = useAnimatedStyle(() => {
 
-
+      return({
+        marginTop: interpolate(containerScale.value, [0,1], [-250, 0]),
+        opacity: interpolate(containerScale.value, [0,1], [.4, 1]),
+        transform: [
+          {
+            scale: interpolate(containerScale.value, [0,1], [0,1])
+          },
+           
+        ]
+      })
+    }, [containerScale.value])
     return (
       <>
-
+      <Animated.View style={containerStyle}>
 
         {
           !isEmpty ? <Animated.ScrollView
@@ -1728,8 +1789,12 @@ const Component =
         {
           !isEmpty && renderComment()
         }
+        </Animated.View>
         {
-          renderLikeMatchSkipAnimation()
+          // renderSkipAnimation()
+        }
+        {
+          renderLikeAnimation()
         }
         
         {
