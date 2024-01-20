@@ -115,6 +115,7 @@ type AnimateAction = {
     const skipImageStyle = useAnimatedStyle(() => ({
       height: 30,
       width: 30,
+      marginTop: -70,
       transform: [
         {
           scale: interpolate(
@@ -150,7 +151,7 @@ type AnimateAction = {
       animateNextProfile(0, 1000)
       // resetValues()
     }
-    const test = useSharedValue(0)
+ 
     useImperativeHandle(ref, () => ({
       onLikeAction: (action: AnimateAction) => {
         // rootOpacityChange(0, 1)

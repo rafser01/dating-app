@@ -19,19 +19,19 @@ import { SCREEN_HEIGHT } from '../../constants'
 type TYPE_OF_ANIMATION = 'match' | 'like' | 'dislike'
 type Props = {
   source?: 'DISCOVER' | 'LIKE'
-  // rootOpacityChange: (v: number, d: number) => void
+  rootOpacityChange: (v: number, d: number) => void
   nextRecommendation: () => void
-  animateNextProfile: (v: number, d: number) => void
+  // animateNextProfile: (v: number, d: number) => void
 }
 type AnimateAction = {
   // rootOpacityChange: (v: number, d: number) => void
   nextRecommendation: () => void
-  animateNextProfile: (v: number, d: number) => void
+  resetCenteredElement: () => void
   type: TYPE_OF_ANIMATION
   callBack: () => void
 }
  const Animation: React.FC<Props> = forwardRef(
-  ({   nextRecommendation, animateNextProfile }, ref) => {
+  ({   nextRecommendation, resetCenteredElement }, ref) => {
     const inputs = [0, 0.5, 0.6, 1]
     const isAnimatingDislike = useSharedValue(0)
     const isAnimatingLike = useSharedValue(0)
@@ -120,23 +120,20 @@ type AnimateAction = {
         [0, 10000, 10000]
       )
     }),[isAnimatingLike.value])
-    const animateRootElement = () => {
-      // rootOpacityChange(1, 50)
-      animateNextProfile(0, 1000)
-      // resetValues()
-    }
+     
      
     useImperativeHandle(ref, () => ({
       onLikeAction: (action: AnimateAction) => {
         // rootOpacityChange(0, 1)
         const runNextProfile = () => {
             nextRecommendation()
-            action?.callBack()
+            
 
             // setTimeout(() => {
             //   resetValues()
             // }, 1000);
             setTimeout(() => {
+              resetCenteredElement()
               isAnimating.value = withTiming(1, { duration: 300 }, () => {
                 // isAnimating.value = 0
                 // runOnJS(animateNextProfile)(0,400)
@@ -171,28 +168,28 @@ type AnimateAction = {
       },
     
       onSkipAction: () => {
-        const runNextProfile = () => {
-          nextRecommendation()
-          setTimeout(() => {
-            isAnimating.value = withTiming(1, { duration: 300 }, () => {
-              // isAnimating.value = 0
-              // runOnJS(animateNextProfile)(0,400)
-            })
-            isAnimatingDislike.value =  withTiming(1, { duration: 300 }, () => {
-              // isAnimatingDislike.value = 0
-              runOnJS(resetValues)()
-            })
-          }, 200);
-        }
+        // const runNextProfile = () => {
+        //   nextRecommendation()
+        //   setTimeout(() => {
+        //     isAnimating.value = withTiming(1, { duration: 300 }, () => {
+        //       // isAnimating.value = 0
+        //       // runOnJS(animateNextProfile)(0,400)
+        //     })
+        //     isAnimatingDislike.value =  withTiming(1, { duration: 300 }, () => {
+        //       // isAnimatingDislike.value = 0
+        //       runOnJS(resetValues)()
+        //     })
+        //   }, 200);
+        // }
        
-        isAnimating.value = withTiming(.6, { duration: 1 })
+        // isAnimating.value = withTiming(.6, { duration: 1 })
 
-        isAnimatingDislike.value = withTiming(.6, { duration: 400 }, () => {
+        // isAnimatingDislike.value = withTiming(.6, { duration: 400 }, () => {
           
-          runOnJS(animateNextProfile)(1,1)
-          runOnJS(runNextProfile)()
+        //   runOnJS(animateNextProfile)(1,1)
+        //   runOnJS(runNextProfile)()
           
-        })
+        // })
  
       },
     }))

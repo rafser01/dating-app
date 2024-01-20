@@ -152,11 +152,45 @@ const Component =
     )
     const navigation = useNavigation()
 
-    const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
-      queryKey: [`UserQuotes${user?.id}`],
-      queryFn: () => getUserQuotes(user?.id),
-    })
-
+    // const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
+    //   queryKey: [`UserQuotes${user?.id}`],
+    //   queryFn: () => getUserQuotes(user?.id),
+    // })
+    const userQuotesData = [
+      {
+          "id": "621eb1c2-2682-4031-8622-aa5bf111e979",
+          "quote": "God first",
+          "order_index": 0,
+          "prompt": {
+              "id": "03a3cfec-05a5-41dd-b7e3-ce56b569838e",
+              "text": "I'm most thankful for",
+              "category": "My faith",
+              "preview": "Christ dying for our sins"
+          }
+      },
+      {
+          "id": "799c38a9-8007-4038-b713-9a0f0c75a001",
+          "quote": "That believe in God",
+          "order_index": 1,
+          "prompt": {
+              "id": "95e18697-f367-4b11-adc5-efd00f65ef06",
+              "text": "I'm the type of Catholic who",
+              "category": "My faith",
+              "preview": "Prays to St. Anthony when I lose something."
+          }
+      },
+      {
+          "id": "d57e541f-1993-4f46-90c4-abb49697873a",
+          "quote": "Ready for a serious and long term relationship",
+          "order_index": 2,
+          "prompt": {
+              "id": "ac06e794-3cbd-4cac-9b2f-f764d7b6684d",
+              "text": "I want someone who",
+              "category": "My type",
+              "preview": "Can call me on my BS."
+          }
+      }
+  ]
     const { calculate, marginTopOfTitle, marginTopOfComment } =
       useAnimationUtilities({ component: { width: 0, height: 0 } })
     const userQuotes = userQuotesData || []
@@ -164,6 +198,7 @@ const Component =
     // const [icon, setIcon] = useState<'clap' | 'heart'>()
 
 
+  
 
     // const tutorialTitleFontSize = SCREEN_WIDTH * 0.0675
     const tutorialOkFontSize = SCREEN_WIDTH * 0.0675 * 0.625
@@ -411,6 +446,13 @@ const Component =
 
       }
     }
+    const showHideHeartIcon = (value:boolean) => {
+      if(value){
+        heartButtonScale.value = withTiming(1, {duration: DURATION_D})
+      } else {
+        heartButtonScale.value = withTiming(0, {duration: DURATION_D})
+      }
+    }
     const animateToCenter = (
       component: SelectedComponent,
       { translateY, zIndex },
@@ -430,6 +472,7 @@ const Component =
       commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, {
         duration: DURATION_D * 2,
       })
+      showHideHeartIcon(false)
       // if (Platform.OS == 'android') {
       //   setIntenSity(ANDROID_INTENSITY_FOR_BLUR_VIEW)
       // }
@@ -551,6 +594,7 @@ const Component =
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
 
       }))
+      showHideHeartIcon(true)
       // setLikesDecisionVisible && setLikesDecisionVisible(false)
       setShowTab(true)
       animateMatchSkipCircleButton(1)
@@ -822,6 +866,7 @@ const Component =
         }, 1000)
       }
     }, !!authUser)
+    const heartButtonScale = useSharedValue(1)
     const heartButtonStyle = useAnimatedStyle(() => ({
       borderWidth: 5,
       borderRadius: 33,
@@ -832,7 +877,7 @@ const Component =
       zIndex: 1000,
       transform: [
         {
-          scale: interpolate(commentZindex.value, [0, 200], [1, 0]),
+          scale: interpolate(heartButtonScale.value, [0, 1], [0,1]),
         },
       ],
     }))
@@ -1031,13 +1076,14 @@ const Component =
         }
       ],
       opacity: interpolate(transformBtn.value, [-1, 0,1], [0,1, 1]),
+      zIndex: 2
     }))
 
     const advanceToNextRecommendation = (type: 'match' | 'like' | 'dislike') => {
       if (type == 'like') {
         likeAnimationRef?.current?.onLikeAction({
-          type,
-          callBack: () => resetCenteredElement()
+          type
+          // callBack: () => resetCenteredElement()
         })
       } else if (type == 'dislike') {
         likeSkipMatchAnimationRef?.current?.onSkipAction({
@@ -1045,21 +1091,40 @@ const Component =
         })
       }
     }
+    console.log('empty ----- ', isEmpty)
     const resetCenteredElement = () => {
-      commonStyleScale.value = withTiming(0, { duration: 1 })
       
-      hideComment()
-      rootBlurViewOpacity.value = withTiming(0, { duration: 1 })
- 
-      containerScale.value = withTiming(1, { duration: 1 })
-     
-      elementPosition.value = withTiming(0, { duration: 1 }, () => {
-        elementZIndex.value = withTiming(0, { duration: 1 })
+      containerScale.value = withTiming(1, { duration: 1 }, () => {
+        commonStyleScale.value = withTiming(0, { duration: 1 }, () => {
+          // runOnJS(shiftDownScrollView)()
+          discoverContentTranslateY.value = withTiming(1, {duration: 1}, () => {
+            discoverContentTranslateY.value = withDelay(100, withTiming(0, {duration: 400}, () => {
+              runOnJS(setShowTab)(true)
+              runOnJS(animateMatchSkipCircleButton)(1)
+            }))
+          })
+
+        titleDisplay.value = withTiming(0, { duration: 1 })
+        runOnJS(hideComment)()
+        rootBlurViewOpacity.value = withTiming(0, { duration: 1 })
+        elementPosition.value = withTiming(0, { duration: 1 }, () => {
+          elementZIndex.value = withTiming(0, { duration: 1 })
+        })
+        })
+        
+
       })
-      titleDisplay.value = withTiming(0, { duration: 1 })
-      shiftDownScrollView()
-      discoverContentTranslateY.value = withDelay(500, withTiming(0, {duration: 400}))
       
+      
+      
+ 
+      
+     
+      
+      
+       
+      
+      showHideHeartIcon(true)
     }
 
     const handleDislike = async () => {
@@ -1142,7 +1207,7 @@ const Component =
       return (
         <LikeAnimation
 
-        animateNextProfile={animateNextProfile}
+        resetCenteredElement={resetCenteredElement}
         nextRecommendation={nextRecommendation}
         type="LIKE"
         ref={likeAnimationRef}
@@ -1179,7 +1244,7 @@ const Component =
     }
 
     const discoverContentTranslateY = useSharedValue(0)
-    const discoverContentOpacity = useSharedValue(1)
+    // const discoverContentOpacity = useSharedValue(1)
     const discoverContentStyle = useAnimatedStyle(() => ({
       transform: [
         {
@@ -1190,7 +1255,7 @@ const Component =
           ),
         },
       ],
-      opacity: interpolate(discoverContentOpacity.value, [1, 0], [1, 0]),
+      // opacity: interpolate(discoverContentOpacity.value, [1, 0], [1, 0]),
       marginTop: SCROLL_VIEW_TOP_DISCOVER
       // justifyContent: 'center',
       // alignItems: 'center',
@@ -1208,9 +1273,17 @@ const Component =
             scale: interpolate(containerScale.value, [0,1], [0,1])
           },
            
-        ]
+        ],
+        zIndex: 1
       })
     }, [containerScale.value])
+    const renderPromptsLoader = () => {
+      return (
+        <Animated.View style={{height: SCREEN_WIDTH * .8, width: SCREEN_WIDTH * 8, justifyContent: 'center', alignItems: 'center'}}>
+                    <ActivityIndicator size={'small'} color={palette.gradientBg} />
+                </Animated.View>
+      )
+    }
     return (
       <>
       <Animated.View style={containerStyle}>
@@ -1341,14 +1414,16 @@ const Component =
           )}
 
           {/* prompt 1 */}
-          {user && userQuotes && userQuotes[0] && (
+          {
             <ChildBlurView style={prompt1Style}>
               <Animated.View ref={quote1ViewRef} collapsable={false}>
-                <ProfileAnswerCard
+                {
+                  userQuotesData && userQuotesData[0] ? <ProfileAnswerCard
                   source={'discover'}
                   question={userQuotes[0].prompt.text}
                   answer={userQuotes[0].quote}
-                />
+                /> : renderPromptsLoader()
+                }
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
@@ -1382,7 +1457,7 @@ const Component =
                 </Animated.View>
               </Animated.View>
             </ChildBlurView>
-          )}
+          }
           {/* general info */}
           {user &&
             (user?.age ||
@@ -1444,14 +1519,17 @@ const Component =
           )}
 
           {/* prompt 2 - Logical*/}
-          {user && userQuotes && userQuotes[1] && totalImage && totalImage < 5 && (
+          {user && totalImage && totalImage < 5 && (
             <ChildBlurView style={prompt2Style}>
               <Animated.View ref={quote2ViewRef} collapsable={false}>
-                <ProfileAnswerCard
+              {
+                  userQuotesData && userQuotesData[1] ? <ProfileAnswerCard
                   source={'discover'}
                   question={userQuotes[1].prompt.text}
                   answer={userQuotes[1].quote}
-                />
+                /> : renderPromptsLoader()
+              }
+                
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
@@ -1532,14 +1610,14 @@ const Component =
           )}
 
           {/* prompt 2 - Logical*/}
-          {user && userQuotes && userQuotes[1] && totalImage && totalImage >= 5 && (
+          {user  && totalImage && totalImage >= 5 && (
             <ChildBlurView style={prompt2Style}>
               <Animated.View ref={quote2ViewRef} collapsable={false}>
-                <ProfileAnswerCard
+               {  userQuotes && userQuotes[1] ? <ProfileAnswerCard
                   source={'discover'}
                   question={userQuotes[1].prompt.text}
                   answer={userQuotes[1].quote}
-                />
+                /> : renderPromptsLoader()}
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
@@ -1576,14 +1654,14 @@ const Component =
           )}
 
           {/* prompt 3 - Logical*/}
-          {user && userQuotes && userQuotes[2] && totalImage && totalImage < 5 && (
+          {user  && totalImage && totalImage < 5 && (
             <ChildBlurView style={prompt3Style}>
               <Animated.View ref={quote3ViewRef} collapsable={false}>
-                <ProfileAnswerCard
+               {userQuotes && userQuotes[2] ? <ProfileAnswerCard
                   source={'discover'}
                   question={userQuotes[2].prompt.text}
                   answer={userQuotes[2].quote}
-                />
+                /> : renderPromptsLoader()}
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
@@ -1659,14 +1737,14 @@ const Component =
           )}
 
           {/* prompt 3 - Logical*/}
-          {user && userQuotes && userQuotes[2] && totalImage && totalImage >= 5 && (
+          {user  && totalImage && totalImage >= 5 && (
             <ChildBlurView style={prompt3Style}>
               <Animated.View ref={quote3ViewRef} collapsable={false}>
-                <ProfileAnswerCard
+                {userQuotes && userQuotes[2] ?<ProfileAnswerCard
                   source={'discover'}
                   question={userQuotes[2].prompt.text}
                   answer={userQuotes[2].quote}
-                />
+                /> : renderPromptsLoader()}
                 <Animated.View style={heartButtonStyle}>
                   <HeartButton
                     hide={hideLikeButton}
@@ -1791,7 +1869,7 @@ const Component =
         }
         </Animated.View>
         {
-          // renderSkipAnimation()
+          renderSkipAnimation()
         }
         {
           renderLikeAnimation()
