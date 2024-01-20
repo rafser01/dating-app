@@ -51,6 +51,7 @@ import Animated, {
   useSharedValue,
   withDelay,
   withTiming,
+  scrollTo
 } from 'react-native-reanimated'
 import { useAnimationUtilities } from '../../hooks/use-animation-utilities/useAnimationUtilities'
 import { BlurView as ExpoBlurView } from 'expo-blur'
@@ -524,9 +525,7 @@ const Component =
 
 
       // onAnimateStop && onAnimateStop() 
-      if (scrolled.current) {
-        controlHeaderVisibility(1, DURATION_C * 1.5)
-      }
+     
 
       // setScrollEnabled && setScrollEnabled(true) 
       if (isSending) {
@@ -534,7 +533,7 @@ const Component =
         const duration = 0
         // titleDisplay.value = withTiming(0, { duration })
         
-        containerScale.value = withTiming(0, {duration: 600})
+        containerScale.value = withTiming(0, {duration: 400})
         
         advanceToNextRecommendation(type)
         setTimeout(() => {
@@ -579,6 +578,9 @@ const Component =
       if (user?.interested) {
         showCommentedElement()
       }
+      if (scrolled.current) {
+        controlHeaderVisibility(1, DURATION_C * 1.5)
+      }
       commonStyleScale.value = withTiming(0, { duration: DURATION_C * 2 })
       commentZindex.value = withTiming(-1, { duration: 1 })
       titleDisplay.value = withTiming(0, { duration: DURATION_C })
@@ -602,6 +604,7 @@ const Component =
         // setIntenSity(0)
       }
     }
+
 
 
     const AnimatedBlurView = Animated.createAnimatedComponent(ExpoBlurView)
@@ -1093,10 +1096,11 @@ const Component =
     }
     console.log('empty ----- ', isEmpty)
     const resetCenteredElement = () => {
-      
+     
       containerScale.value = withTiming(1, { duration: 1 }, () => {
+       
         commonStyleScale.value = withTiming(0, { duration: 1 }, () => {
-          // runOnJS(shiftDownScrollView)()
+          
           discoverContentTranslateY.value = withTiming(1, {duration: 1}, () => {
             discoverContentTranslateY.value = withDelay(100, withTiming(0, {duration: 400}, () => {
               runOnJS(setShowTab)(true)
@@ -1111,6 +1115,8 @@ const Component =
           elementZIndex.value = withTiming(0, { duration: 1 })
         })
         })
+
+        
         
 
       })
@@ -1125,6 +1131,11 @@ const Component =
        
       
       showHideHeartIcon(true)
+      setTimeout(() => {
+        if (scrolled.current) {
+          controlHeaderVisibility(1, DURATION_C * 1.5)
+        }
+      }, 500);
     }
 
     const handleDislike = async () => {
