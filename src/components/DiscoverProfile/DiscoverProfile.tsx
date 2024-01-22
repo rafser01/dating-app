@@ -97,6 +97,7 @@ import { ActivityIndicator } from 'react-native-paper'
 import { LikeSkipMatchAnimation } from '../LikeSkipMatchAnimation'
 import DiscoverEmptyState from '../../screens/Discover/components/DiscoverEmptyState'
 import { LikeAnimation } from '../LikeSkipMatchAnimation/LikeAnimation'
+import { MatchAnimation } from '../LikeSkipMatchAnimation/MatchAnimation'
 let elementPosition = null
 let elementZIndex = null
 let prevOffset = 0
@@ -222,7 +223,8 @@ const Component =
       scrolled = useRef(false) as MutableRefObject<boolean>,
       nameViewHeight = useRef(0)as MutableRefObject<number>,
       likeSkipMatchAnimationRef = useRef(),
-      likeAnimationRef = useRef()
+      likeAnimationRef = useRef(),
+      matchAnimationRef = useRef()
 
     // useEffect(() => {
     //   if (!icon && user && authUser) {
@@ -1088,6 +1090,11 @@ const Component =
           type
           // callBack: () => resetCenteredElement()
         })
+      }  else if(type == 'match'){
+        matchAnimationRef?.current?.onMatchAnimation({
+          type
+          // callBack: () => resetCenteredElement()
+        })
       } else if (type == 'dislike') {
         likeSkipMatchAnimationRef?.current?.onSkipAction({
           type,
@@ -1220,8 +1227,20 @@ const Component =
 
         resetCenteredElement={resetCenteredElement}
         nextRecommendation={nextRecommendation}
-        type="LIKE"
+ 
         ref={likeAnimationRef}
+      />
+      )
+    }
+
+    const renderMatchAnimation = () => {
+      return (
+        <MatchAnimation
+
+        resetCenteredElement={resetCenteredElement}
+        nextRecommendation={nextRecommendation}
+ 
+        ref={matchAnimationRef}
       />
       )
     }
@@ -1884,6 +1903,9 @@ const Component =
         }
         {
           renderLikeAnimation()
+        }
+        {
+          renderMatchAnimation()
         }
         
         {
