@@ -56,35 +56,7 @@ type AnimateAction = {
         [-200, 1000, 1000, 0]
       ),
     }))
-    // const likeImageStyle = useAnimatedStyle(() => ({
-    //   height: 50,
-    //   width: 50,
-    //   marginTop: SCREEN_HEIGHT * 0.4,
-    //   transform: [
-    //     {
-    //       scale: interpolate(
-    //         isAnimatingLike.value,
-    //         [0, 0.2, 0.4, 0.6, 1],
-    //         [1, 1.2, 1.6, 2, 0]
-    //       ),
-    //     },
-    //     {
-    //       translateY: interpolate(
-    //         isAnimatingLike.value,
-    //         inputs,
-    //         [0, -30, -30, 0]
-    //       ),
-    //     },
-    //   ],
-    //   opacity: interpolate(
-    //     isAnimatingLike.value,
-    //     [0, 0.2, 0.4, 0.6, 1],
-    //     [0, 0.8, 1, 1, 0]
-    //   ),
-    //   flex: 1,
-    //   alignSelf: 'center',
-    //   position: 'absolute',
-    // }))
+    
    
     const likeImageStyle = useAnimatedStyle(() => ({
       height: 30,
@@ -149,49 +121,13 @@ type AnimateAction = {
         isAnimatingLike.value = withDelay(200, withTiming(.6, {duration: 400}, () => {
             isAnimatingGB.value = withTiming(.6, {duration: 1})
             
-            // runOnJS(animateNextProfile)(1,1)
+            
             runOnJS(runNextProfile)()
         }))
-        // if (action.type == 'like') {
-        //   isAnimatingLike.value = withTiming(1, { duration: 1000 }, () => {
-        //     isAnimatingLike.value = 0
-        //     isAnimating.value = withTiming(0, { duration: 500 })
-        //     runOnJS(animateRootElement)()
-        //   })
-        // } else {
-        //   isAnimatingMatch.value = withTiming(1, { duration: 1000 }, () => {
-        //     isAnimatingMatch.value = 0
-        //     isAnimating.value = withTiming(0, { duration: 500 })
-        //     runOnJS(animateRootElement)()
-        //   })
-        // }
+    
       },
     
-      onSkipAction: () => {
-        // const runNextProfile = () => {
-        //   nextRecommendation()
-        //   setTimeout(() => {
-        //     isAnimating.value = withTiming(1, { duration: 300 }, () => {
-        //       // isAnimating.value = 0
-        //       // runOnJS(animateNextProfile)(0,400)
-        //     })
-        //     isAnimatingDislike.value =  withTiming(1, { duration: 300 }, () => {
-        //       // isAnimatingDislike.value = 0
-        //       runOnJS(resetValues)()
-        //     })
-        //   }, 200);
-        // }
-       
-        // isAnimating.value = withTiming(.6, { duration: 1 })
-
-        // isAnimatingDislike.value = withTiming(.6, { duration: 400 }, () => {
-          
-        //   runOnJS(animateNextProfile)(1,1)
-        //   runOnJS(runNextProfile)()
-          
-        // })
- 
-      },
+      
     }))
 
     const resetValues = () => {
