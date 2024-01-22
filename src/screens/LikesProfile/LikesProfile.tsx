@@ -412,30 +412,6 @@ const LikesProfileScreen = ({
             <Reanimated.View style={discoverContentStyle}>
               {user && (
                 <Box>
-                  {/* <ElementWithCommentsWrapper
-                    recommended_user={user}
-                    ref={elementWithCommentsWrapperRef}>
-                    {user?.liked_quote_id || user?.liked_image_id ? (
-                      <CommentedElement
-                        mutateUpsertGrade={mutateUpsertGrade}
-                        onMinimize={onCloseCommentedElement}
-                        ref={commentedElementRef}
-                        comment={user?.comment || null}
-                        isShortView={true}
-                        recommend_user={user}
-                        onExtend={onExtend}
-                        onMatch={() => {
-                          advanceToNextRecommendation('match')
-                        }}
-                        onKeyboardOpen={() => {
-                          elementWithCommentsWrapperRef?.current?.onKeyboardOpen()
-                        }}
-                        onKeyboardClose={() => {
-                          elementWithCommentsWrapperRef?.current?.onKeyboardClose()
-                        }}
-                      />
-                    ) : null}
-                  </ElementWithCommentsWrapper>  */}
                   {user?.interested &&
                     (!user.liked_image_id || !user?.liked_quote_id) && (
                       <Box height={25}></Box>

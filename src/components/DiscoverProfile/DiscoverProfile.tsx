@@ -1,11 +1,11 @@
 import React, {
   MutableRefObject,
   ReactElement,
-  forwardRef,
+ 
   memo,
-  useImperativeHandle,
+ 
   useRef,
-  useState,
+ 
 } from 'react'
 import { useEffect } from 'react'
 import {
@@ -18,10 +18,9 @@ import {
   NativeSyntheticEvent,
   NativeScrollEvent,
 } from 'react-native'
-import { useQuery } from 'react-query'
+ 
 
-import { getUserQuotes } from '../../fetchers/user_quotes'
-import { TUserQuote } from '../../fetchers/user_quotes.types'
+ 
 
 import PhotoCard from '../PhotoCard'
 import ProfileAnswerCard from '../ProfileAnswerCard'
@@ -59,11 +58,11 @@ import { SelectedComponent } from '../../hooks/use-animation-utilities/TAnimatio
 import { TitleBar } from '../../screens/LikesDecision/component/TitleBar'
 import {
   ANDROID_INTENSITY_FOR_BLUR_VIEW,
-  DURATION_A,
+ 
   DURATION_B,
   DURATION_C,
   DURATION_D,
-  SCROLL_VIEW_TOP,
+ 
   SCROLL_VIEW_TOP_DISCOVER,
   Z_INDEX_ANIMATED_ELEMENT,
   Z_INDEX_OF_COMMENT,
@@ -92,10 +91,10 @@ import { CommentedElement } from '../CommentedElement/index2'
 import RoundButton from '../RoundButton'
 import DislikeIcon from '../../assets/icons/dislike_2.png'
 import MessageIconRegular from '../../assets/icons/match_icon.png'
-import { Box } from '../Box'
+ 
 import { ActivityIndicator } from 'react-native-paper'
 import { LikeSkipMatchAnimation } from '../LikeSkipMatchAnimation'
-import DiscoverEmptyState from '../../screens/Discover/components/DiscoverEmptyState'
+ 
 import { LikeAnimation } from '../LikeSkipMatchAnimation/LikeAnimation'
 import { MatchAnimation } from '../LikeSkipMatchAnimation/MatchAnimation'
 let elementPosition = null
@@ -107,11 +106,11 @@ const Component =
     {
       user,
       onPressLike,
-      hideUserTitle,
+ 
       isOutOfLikes,
       hideLikeButton,
       showActionSheet,
-      discoveryHeaderRef,
+ 
       setShowTab,
 
       mutateUpsertGrade,
@@ -120,17 +119,16 @@ const Component =
       from,
       id,
       type,
-      hideHeartIcon,
-      setScrollEnabled,
+ 
+ 
       setSendSuperLikeAnimation,
 
 
       isMatchDecision,
       // updateScrollYPosition,
-      onAnimateStart,
-      onAnimateStop,
-      getUpdateData,
-      show,
+ 
+ 
+ 
       mutateUpdateUserProfile,
       // advanceToNextRecommendation,
       hasCommentedElement,
@@ -141,7 +139,8 @@ const Component =
       nextRecommendation,
       setLoading,
       isEmpty,
-      renderComponent
+      renderComponent,
+
     }: DiscoverProfileProps
   ) => {
     const {
@@ -154,10 +153,7 @@ const Component =
     )
     const navigation = useNavigation()
 
-    // const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
-    //   queryKey: [`UserQuotes${user?.id}`],
-    //   queryFn: () => getUserQuotes(user?.id),
-    // })
+ 
     const userQuotesData = [
       {
           "id": "621eb1c2-2682-4031-8622-aa5bf111e979",
@@ -197,7 +193,7 @@ const Component =
       useAnimationUtilities({ component: { width: 0, height: 0 } })
     const userQuotes = userQuotesData || []
     const dispatch = useDispatch<AppDispatch>()
-    // const [icon, setIcon] = useState<'clap' | 'heart'>()
+ 
 
 
   
@@ -226,18 +222,7 @@ const Component =
       likeAnimationRef = useRef(),
       matchAnimationRef = useRef()
 
-    // useEffect(() => {
-    //   if (!icon && user && authUser) {
-    //     const myUserMatchMode = authUser.match_mode
-    //     if (myUserMatchMode) {
-    //       if (myUserMatchMode === 'FRIENDS') {
-    //         setIcon('clap')
-    //       } else {
-    //         setIcon('heart')
-    //       }
-    //     }
-    //   }
-    // }, [icon])
+
 
     useEffect(() => {
       if (userQuotesData && userQuotesData?.length) {
@@ -328,7 +313,7 @@ const Component =
     const titleZindex = useSharedValue(0)
     const titleStyle = useAnimatedStyle(() => {
       return {
-        // display: titleDisplay.value < .1 ? 'none' : 'flex',
+       
         opacity: titleDisplay.value,
         zIndex: titleZindex.value,
         position: 'absolute',
@@ -348,9 +333,9 @@ const Component =
     const commentMarginTop = useSharedValue(SCREEN_HEIGHT / 2)// TODO: incomplete
     const commentZindex = useSharedValue(-1)// TODO: replace after comment
     const commentTranslateY = useSharedValue(0)
-    // const commentScale = useSharedValue(.9)
+ 
     const commentStyle = useAnimatedStyle(() => {
-      // const widthPercent = user?.interested ? '100%' : '90%'
+ 
       return {
         opacity: commentOpacity.value,
         zIndex: commentZindex.value,
@@ -363,9 +348,7 @@ const Component =
           {
             translateY: commentTranslateY.value,
           },
-          // {
-          //   scale: commentScale.value,
-          // },
+       
         ],
 
       }
@@ -526,14 +509,10 @@ const Component =
       }
 
 
-      // onAnimateStop && onAnimateStop() 
-     
-
-      // setScrollEnabled && setScrollEnabled(true) 
+    
       if (isSending) {
         
-        const duration = 0
-        // titleDisplay.value = withTiming(0, { duration })
+  
         
         containerScale.value = withTiming(0, {duration: 400})
         
@@ -927,10 +906,7 @@ const Component =
                 // commentedElementHeight.value = withTiming(WIDTH_HEIGHT_ELEMENT, {duration: 200})
                 // titleViewGroupOpacity.value = withTiming(0, { duration: DURATION_D })
                 showHideNonScrollTitle(false)
-                if (getUpdateData()?.isScrolling) {
-                  onPressOnScrolling()
-                  return
-                }
+                 
                 const makeItCenter = () => {
                   getSelectedComponentMeasurement(
                     likedElementViewRef,
@@ -1101,7 +1077,6 @@ const Component =
         })
       }
     }
-    console.log('empty ----- ', isEmpty)
     const resetCenteredElement = () => {
      
       containerScale.value = withTiming(1, { duration: 1 }, () => {
@@ -1368,7 +1343,7 @@ const Component =
                   }
                   imageUrl={imageUrls[0]}
                 />
-                {!hideHeartIcon && (
+                {(
                   <Animated.View>
                     {/** Tutorial Modal */}
 
@@ -1410,10 +1385,7 @@ const Component =
                         hide={hideLikeButton}
                         userId={user?.id}
                         onPressed={() => {
-                          if (getUpdateData()?.isScrolling) {
-                            onPressOnScrolling()
-                            return
-                          }
+                          
                           getSelectedComponentMeasurement(
                             pic1ViewRef,
                             'image'
@@ -1459,10 +1431,7 @@ const Component =
                     hide={hideLikeButton}
                     userId={user?.id}
                     onPressed={() => {
-                      if (getUpdateData()?.isScrolling) {
-                        onPressOnScrolling()
-                        return
-                      }
+                      
                       getSelectedComponentMeasurement(
                         quote1ViewRef,
                         'quote'
@@ -1516,10 +1485,7 @@ const Component =
                       hide={hideLikeButton}
                       userId={user?.id}
                       onPressed={() => {
-                        if (getUpdateData()?.isScrolling) {
-                          onPressOnScrolling()
-                          return
-                        }
+                        
                         getSelectedComponentMeasurement(
                           pic2ViewRef,
                           'image'
@@ -1565,10 +1531,7 @@ const Component =
                     hide={hideLikeButton}
                     userId={user?.id}
                     onPressed={() => {
-                      if (getUpdateData()?.isScrolling) {
-                        onPressOnScrolling()
-                        return
-                      }
+                       
                       getSelectedComponentMeasurement(
                         quote2ViewRef,
                         'quote'
@@ -1610,10 +1573,7 @@ const Component =
                     hide={hideLikeButton}
                     userId={user?.id}
                     onPressed={() => {
-                      if (getUpdateData()?.isScrolling) {
-                        onPressOnScrolling()
-                        return
-                      }
+                      
                       getSelectedComponentMeasurement(pic3ViewRef, 'image').then(
                         (v) =>
                           animateToCenter(
@@ -1653,10 +1613,7 @@ const Component =
                     hide={hideLikeButton}
                     userId={user?.id}
                     onPressed={() => {
-                      if (getUpdateData()?.isScrolling) {
-                        onPressOnScrolling()
-                        return
-                      }
+                   
                       getSelectedComponentMeasurement(
                         quote2ViewRef,
                         'quote'
@@ -1697,10 +1654,7 @@ const Component =
                     hide={hideLikeButton}
                     userId={user?.id}
                     onPressed={() => {
-                      if (getUpdateData()?.isScrolling) {
-                        onPressOnScrolling()
-                        return
-                      }
+                      
                       getSelectedComponentMeasurement(
                         quote3ViewRef,
                         'quote'
@@ -1737,10 +1691,7 @@ const Component =
                     hide={hideLikeButton}
                     userId={user?.id}
                     onPressed={() => {
-                      if (getUpdateData()?.isScrolling) {
-                        onPressOnScrolling()
-                        return
-                      }
+                     
                       getSelectedComponentMeasurement(pic4ViewRef, 'image').then(
                         (v) =>
                           animateToCenter(
@@ -1780,10 +1731,7 @@ const Component =
                     hide={hideLikeButton}
                     userId={user?.id}
                     onPressed={() => {
-                      if (getUpdateData()?.isScrolling) {
-                        onPressOnScrolling()
-                        return
-                      }
+                      
                       getSelectedComponentMeasurement(
                         quote3ViewRef,
                         'quote'
@@ -1820,10 +1768,7 @@ const Component =
                     hide={hideLikeButton}
                     userId={user?.id}
                     onPressed={() => {
-                      if (getUpdateData()?.isScrolling) {
-                        onPressOnScrolling()
-                        return
-                      }
+                      
                       getSelectedComponentMeasurement(pic5ViewRef, 'image').then(
                         (v) =>
                           animateToCenter(
@@ -1859,10 +1804,7 @@ const Component =
                     hide={hideLikeButton}
                     userId={user?.id}
                     onPressed={() => {
-                      if (getUpdateData()?.isScrolling) {
-                        onPressOnScrolling()
-                        return
-                      }
+                     
                       getSelectedComponentMeasurement(pic6ViewRef, 'image').then(
                         (v) =>
                           animateToCenter(

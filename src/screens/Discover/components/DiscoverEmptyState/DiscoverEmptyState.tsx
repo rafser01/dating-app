@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import { DiscoverEmptyStateProps } from './DiscoverEmptyState.props'
 import {
@@ -16,22 +16,46 @@ import { ampli } from '../../../../ampli'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../../../store'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../../constants'
-import { StyleSheet } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 import { Box } from '../../../../components/Box'
-
+import { PermissionHandler } from '../../../../utils/permission-handler'
+import { FullScreenLoader } from '../../../../components/Loader/FullScreenLoader'
+ 
 const DiscoverEmptyState = ({
-  isLocationEnabled,
+ 
   onPreferencePopup,
 }: DiscoverEmptyStateProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
+  const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
+  const [shouldLoading, setStatusOfLoader] = useState<boolean> (false)
   useEffect(() => {
     ampli.youAreOutOfUsers({
       metro: user?.metro?.name || 'unknown',
       state: user?.metro?.state || 'unknown',
     })
   }, [])
+  useEffect(() => {
+    async function updateLocation() {
+      setStatusOfLoader(true)
+      const permission = await PermissionHandler.requestLocationPermission()
+      setStatusOfLoader(false)
+      setIsLocationEnabled(permission)
+    }
+    if (Platform.OS == 'android') {
+      setTimeout(() => {
+        updateLocation()
+      }, 2000)
+    } else {
+      updateLocation()
+    }
+    
+  }, [])
+
   return (
     <Box style={styles.container}>
+      {
+        shouldLoading ? <FullScreenLoader /> : null
+      }
       <DiscoverEmptyStateIcon source={DiscoverEmptyStateImage} />
       <DiscoverEmptyStateTexts>
         {!isLocationEnabled ? (

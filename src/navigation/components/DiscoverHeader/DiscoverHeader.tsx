@@ -26,7 +26,7 @@ const DiscoverHeader = forwardRef(
       remove,
       name,
 
-      setHeaderComponentHeight,
+      // setHeaderComponentHeight,
     }: DiscoverHeaderProps,
     // eslint-disable-next-line
     ref
@@ -45,11 +45,12 @@ const DiscoverHeader = forwardRef(
         {/* <AnimatedBlurView blurAmount={20} reducedTransparencyFallbackColor={'white'} blurType='material' style={[StyleSheet.absoluteFill,  rootBlurViewStyle, {position: 'absolute',height: headerComponentHeight}, { marginLeft: -20, marginRight: -20 }]} /> */}
         <Animated.View
           style={[style.container, style.scrolledDesign, containerAnimation]}
-          onLayout={(event) => {
-            setHeaderComponentHeight &&
-              event?.nativeEvent?.layout &&
-              setHeaderComponentHeight(event?.nativeEvent?.layout?.height)
-          }}>
+          // onLayout={(event) => {
+          //   setHeaderComponentHeight &&
+          //     event?.nativeEvent?.layout &&
+          //     setHeaderComponentHeight(event?.nativeEvent?.layout?.height)
+          // }}
+          >
           <DiscoverHeaderTitleContainer>
             <Text style={styles.titleScrolled}>{name}</Text>
           </DiscoverHeaderTitleContainer>

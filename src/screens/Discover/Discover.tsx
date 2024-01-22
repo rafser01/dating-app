@@ -7,8 +7,7 @@ import React, {
 } from 'react'
 import {
   Animated,
-  NativeScrollEvent,
-  NativeSyntheticEvent,
+ 
   View,
   StatusBar,
   SafeAreaView,
@@ -23,11 +22,11 @@ import { useMutation, useQuery, useQueryClient } from 'react-query'
 
 import Reanimated, {
   interpolate,
-  useAnimatedRef,
+ 
   useAnimatedStyle,
-  useScrollViewOffset,
+ 
   useSharedValue,
-  withDelay,
+ 
   withTiming,
 } from 'react-native-reanimated'
 import { storage } from '../../utils/storage'
@@ -52,16 +51,14 @@ import {
 
 import PreferenceModal from '../../components/PreferenceModal'
 import {
-  DiscoverEmptyContainer,
+ 
   ReportIcon,
   DiscoverPreferenceContainer,
 } from './Discover.styled'
 
 import DiscoverEmptyState from './components/DiscoverEmptyState'
 
-import RoundButton from '../../components/RoundButton'
-import DislikeIcon from '../../assets/icons/dislike_2.png'
-import MessageIconRegular from '../../assets/icons/match_icon.png'
+ 
 import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
@@ -98,7 +95,7 @@ import { RefreshNotification } from './components/RefreshNotification'
 import { Color } from '../../theme/color'
 
 import { AppEventsLogger } from 'react-native-fbsdk-next'
-import * as Sentry from '@sentry/react-native'
+ 
 
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
@@ -118,29 +115,26 @@ import { useLocations } from '../../hooks/use-locations/useLocations'
 import { GatherAnimationLogo } from '../Splash/GatherAnimationLogo'
 import { MainContainer } from '../Splash/Splash.styled'
 import {
-  contentScrollY,
-  DURATION_C,
-  SCROLL_VIEW_TOP_DISCOVER,
-  // setContentScrollY,
+ 
+
+ 
+ 
   Z_INDEX_DISCOVER_FULL_SCREEN_LOADER,
 } from '../../constants/animation'
 
-import { isIOS } from '../../utils/helper'
 
-import { PermissionHandler } from '../../utils/permission-handler'
 import { setSubscriptionVisibility } from '../../store/common'
 import { Box } from '../../components/Box'
-import { CommentedElement } from '../../components/CommentedElement/index'
-import { ElementWithCommentsWrapper } from './components/ElementWithCommentsWrapper'
+ 
 
-import { LikeSkipMatchAnimation } from '../../components/LikeSkipMatchAnimation'
+ 
 import { UserInPauseMode } from './components/UserInPauseMode'
 import { palette } from '../../theme'
 import LinearGradient from 'react-native-linear-gradient'
-let prevOffset = 0
+ 
 
 
-let TEMP_VALUE_IS_SCROLL_DOWN = false
+ 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const MINIMUM_NUMBER_OF_LIKES_SENT = 5
   const NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN = 240 * 60 * 60 * 1000 // 10 days to MS
@@ -153,8 +147,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     useState<boolean>(false)
   const [isLoading, setLoading] = useState(false)
   const transformBtn = useSharedValue(1)
-  const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
-  // const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
+
+  
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
 
   const [isSurveyVisible, setSurveyVisible] = useState<boolean>(false)
@@ -180,9 +174,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [isSendLikeAnimationVisible, setSendSuperLikeAnimation] =
     useState<boolean>(false)
 
-  const [headerComponentHeight, setHeaderComponentHeight] = useState<
-    number | null
-  >(null)
+  // const [headerComponentHeight, setHeaderComponentHeight] = useState<
+  //   number | null
+  // >(null)
   const {
     isRefreshTokenLoading,
     user,
@@ -202,16 +196,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { isImageLoading, isSubscriptionVisibleFromEmail } = useSelector(
     (state: RootState) => state.commonStore
   )
-  // const { temp_recommendations, temp_currentRecommendationIndex } = useSelector(
-  //   (state: RootState) => state.likes
-  // )
+
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
 
   const [isOutOfLikes, setOutOfLikes] = useState(false)
-  const [isScrollEnabled, setScrollEnabled] = useState<boolean>(true)
-  const isScrolling = useRef(false) as MutableRefObject<boolean>
+ 
+ 
   const scrolled = useRef(false) as MutableRefObject<boolean>
-  const scrollY = useRef(0) as MutableRefObject<number>
+ 
   const headerZIndex = useSharedValue(0)
   const headerStyle = useAnimatedStyle(() => ({
     opacity: interpolate(headerZIndex.value, [0, 1], [0, 1]),
@@ -227,19 +219,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     },
   })
 
-  const likeSkipMatchAnimationRef = useRef()
-  // useEffect(() => {
-  //   if (temp_recommendations?.length && isFocused) {
-  //     if (typeof temp_currentRecommendationIndex == 'number') {
-  //       setCurrentRecommendationIndex(temp_currentRecommendationIndex)
-  //     }
-  //     setRecommendations(temp_recommendations)
-
-  //     setTimeout(() => {
-  //       dispatch(updateRecommendations({ recommendations: [], index: 0 }))
-  //     }, 1000)
-  //   }
-  // }, [isFocused])
+ 
+ 
   const showRatePopup = (sequence: number) => {
     if (sequence == 0) {
       setRatingVisibleType('initial')
@@ -343,9 +324,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
-  //animations
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  // const topRef = useAnimatedRef() //useRef<any>(null)
+
+  
   const firstValue = useRef(new Animated.Value(0)).current
 
   const discoveryHeaderRef = useRef()
@@ -360,16 +340,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     cacheTime: 0,
     onSuccess: async (response: RecommendedUser[]) => {
       if (response && response?.length >= 0) {
-        // const updated = mergeRecommendations(recommendations, response)
-        setRecommendations(response)
+         setRecommendations(response)
       }
-      //  else {
-      //   setRecommendations([])
-      // }
-
-      // if (response?.length == 1) {
-      //   setCurrentRecommendationIndex(0)
-      // }
+  
     },
     onError: (err) => {
       captureException(err as Error, SENTRY_LOG.RECOMMENDATION_API_ERROR, '')
@@ -455,12 +428,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     queryFn: () => getReportReasons(),
   })
 
-  // useEffect(() => {
-  //   if (!recommendedUser) {
-  //     // setContentScrollY(0)
-  //     topRef.current?.scrollTo({ y: 0, animated: true })
-  //   }
-  // }, [recommendedUser])
+
 
   /**
    * Sends analytics to Amplitude and FB
@@ -538,20 +506,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
-  // const animateNextProfile = (value: number, duration: number) => {
-  //   discoverContentTranslateY.value = withTiming(value, { duration })
-  // }
-  // const advanceToNextRecommendation = (type: 'match' | 'like' | 'dislike') => {
-  //   if (type == 'like' || type == 'match') {
-  //     likeSkipMatchAnimationRef?.current?.onLikeAction({
-  //       type,
-  //     })
-  //   } else if (type == 'dislike') {
-  //     likeSkipMatchAnimationRef?.current?.onSkipAction({
-  //       type,
-  //     })
-  //   }
-  // }
+ 
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
@@ -662,23 +617,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       seenRecommendations?.current?.push(data[0].id)
     }
   }
-  // const handleDislike = async () => {
-  //   if (!recommendedUser) {
-  //     Sentry.captureException(new Error('No recommended user to dislike'))
-  //     advanceToNextRecommendation('dislike')
-  //   } else {
-  //     advanceToNextRecommendation('dislike')
-  //     await mutateUpsertGrade({
-  //       recipient_user_id: recommendedUser.id,
-  //       liked: false,
-  //       source: 'discover',
-  //     })
-  //   }
-  // }
+ 
   {/** All Control Functions */ }
-  const animateMatchSkipButton = (v: number) => {
-    transformBtn.value = withTiming(v, { duration: 300 })
-  }
   const controlHeaderVisibility = (value: number, duration = 300) => {
     headerZIndex.value = withTiming(value, { duration })
   }
@@ -697,19 +637,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [scrollPercentRef.current])
 
 
-  useEffect(() => {
-    async function updateLocation() {
-      const permission = await PermissionHandler.requestLocationPermission()
-      setIsLocationEnabled(permission)
-    }
-    if (Platform.OS == 'android') {
-      setTimeout(() => {
-        updateLocation()
-      }, 2000)
-    } else {
-      updateLocation()
-    }
-  }, [])
+ 
 
   useEffect(() => {
     if (recommendedUser) {
@@ -881,71 +809,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     opacity: discoverStyleOpacity.value,
     // position: discoverStyleOpacity.value < 1 ? 'absolute' : 'relative',
   }))
-  // const discoverContentTranslateY = useSharedValue(0)
-  // const discoverContentOpacity = useSharedValue(1)
-  // const discoverContentStyle = useAnimatedStyle(() => ({
-  //   transform: [
-  //     {
-  //       translateY: interpolate(
-  //         discoverContentTranslateY.value,
-  //         [0, 1],
-  //         [0, SCREEN_HEIGHT * 0.25]
-  //       ),
-  //     },
-  //   ],
-  //   opacity: interpolate(discoverContentOpacity.value, [1, 0], [1, 0]),
-  //   // justifyContent: 'center',
-  //   // alignItems: 'center',
-  // }))
-  const commentedElementRef = useRef()
-  const onExtend = () => {
-    const action = () => {
-      const width = Math.round(SCREEN_WIDTH * 0.9)
-      // elementWithCommentsWrapperRef?.current?.animateToCenter({
-      //   width,
-      //   height: width,
-      //   py: SCROLL_VIEW_TOP_DISCOVER,
-      // })
 
-      discoverStyleOpacity.value = withTiming(Platform.OS == 'ios' ? 0.02 : 0, {
-        duration: 500,
-      })
-      if (Platform.OS == 'ios') {
-        hideOnExtendingElements(true)
-      }
-      commentedElementRef?.current?.onExtend(width, 0, 0)
-    }
-    if (Platform.OS == 'android') {
-      hideOnExtendingElements(true)
-      setTimeout(() => {
-        action()
-      }, 100)
-    } else {
-      action()
-    }
-  }
+  const commentedElementRef = useRef()
+ 
   const hideOnExtendingElements = (value: boolean) => {
     // setLikesDecisionVisible(value)
     setShowTab(!value)
   }
-  const onCloseCommentedElement = () => {
-    const action = () => {
-      // elementWithCommentsWrapperRef?.current?.backToTop()
-      commentedElementRef?.current?.onClose()
-      discoverStyleOpacity.value = withTiming(1, { duration: 500 })
-      if (isIOS()) {
-        hideOnExtendingElements(false)
-      }
-    }
-    if (!isIOS()) {
-      hideOnExtendingElements(false)
-      setTimeout(() => {
-        action()
-      }, 100)
-    } else {
-      action()
-    }
-  }
+  
   if (user?.paused) {
     return (
       <UserInPauseMode
@@ -957,11 +828,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       />
     )
   }
-  // const emptyRecommendationOpacity = useSharedValue(0)
-  // const emptyRecommendationsViewStyle = useAnimatedStyle(() => ({
-  //   height: SCREEN_HEIGHT * 0.65,
-  //   opacity: emptyRecommendationOpacity.value,
-  // }))
+ 
 
   return (
     <LinearGradient
@@ -1022,10 +889,10 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       {
         <Reanimated.View style={headerStyle}>
           <DiscoverHeader
-            headerComponentHeight={headerComponentHeight}
+            // headerComponentHeight={headerComponentHeight}
             ref={discoveryHeaderRef}
             title={translate('discover.discover')}
-            setHeaderComponentHeight={setHeaderComponentHeight}
+            // setHeaderComponentHeight={setHeaderComponentHeight}
             remove={!!recommendedUser}
             scrolled={scrolled?.current}
             name={recommendedUser?.first_name}
@@ -1045,15 +912,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
       <>
         <Reanimated.View >
-          {/* {!loadingUserRecommendations &&
-              !recommendedUser && ( //TODO: test and do the same thing for likes you
-                <Animated.View style={{height: SCREEN_HEIGHT * 0.65}}>
-                  <DiscoverEmptyState
-                    isLocationEnabled={isLocationEnabled}
-                    onPreferencePopup={() => setShowPreferenceModal(true)}
-                  />
-                </Animated.View>
-              )} */}
+           
 
           {!loadingUserRecommendations && (
             <Box>
@@ -1074,8 +933,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   isEmpty={!recommendedUser && !loadingUserRecommendations}
                   setLoading={setLoading}
                   nextRecommendation={nextRecommendation}
-                  // rootOpacityChange={rootOpacityChange}
-                  // animateNextProfile={animateNextProfile}
+       
                   hasCommentedElement={
                     recommendedUser?.interested &&
                       (recommendedUser?.liked_image_id ||
@@ -1087,7 +945,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
                     controlHeaderVisibility(v, duration)
                   }}
-                  setScrollEnabled={() => { }}//setScrollEnabled TODO: jerky issue
+    
                   mutateUpsertGrade={mutateUpsertGrade}
                   from={'discover'}
                   id={selectedMedia?.id as string}
@@ -1095,17 +953,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   // setLikesDecisionVisible={setLikesDecisionVisible}
                   setShowTab={(v) => {
                     setShowTab(v)
-                    if (v) {
-                      animateMatchSkipButton(1)
-                    } else if (!v) {
-                      animateMatchSkipButton(-1)
-                    }
+                   
                   }}
-                  discoveryHeaderRef={discoveryHeaderRef}
+              
                   showActionSheet={showActionSheet}
                   sendLike={onPressLikeHandler}
-                  hideHeartIcon={recommendedUser?.interested}
-                  headerHeight={headerComponentHeight}
+      
+                  // headerHeight={headerComponentHeight}
                   // ref={discoverProfileRef}
                   user={recommendedUser}
                   onPressLike={openLikesDecision}
@@ -1116,41 +970,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     setSendSuperLikeAnimation(v)
                   }}
                   // parenScrollViewRef={topRef}
-                  isScrolling={isScrolling?.current}
+                   
                   isMatchDecision={recommendedUser?.interested}
-                  // updateScrollYPosition={() => {
-                  //   setContentScrollY(scrollY.current)
-                  // }}
-                  // onAnimateStart={() => {
-                  //   if (scrolled.current) {
-                  //     // headerZIndex.value = withTiming(0, {
-                  //     //   duration: DURATION_C * 1.5,
-                  //     // })
-                  //     controlHeaderVisibility(0,DURATION_C * 1.5 )
-                  //   }
-                  // }}
-                  onAnimateStop={() => {
-                    if (scrolled.current) {
-                      // headerZIndex.value = withTiming(1, {
-                      //   duration: DURATION_C * 1.5,
-                      // })
-                      controlHeaderVisibility(1, DURATION_C * 1.5)
-                    }
-                  }}
-                  getUpdateData={() => {
-                    return { isScrolling: isScrolling.current }
-                  }}
-                  show={() => {
-                    if (
-                      recommendedUser?.interested &&
-                      (recommendedUser?.liked_image_id ||
-                        recommendedUser?.liked_quote_id)
-                    ) {
-                      // elementWithCommentsWrapperRef?.current?.show()
-                    }
-                  }}
+                
+                 
+                  
                   mutateUpdateUserProfile={mutateUpdateUserProfile}
-                  // advanceToNextRecommendation={advanceToNextRecommendation}
                   isSubscribe={subscription?.is_subscribed}
                 />
               </Reanimated.View>
@@ -1160,56 +985,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       </>
 
 
-      {/* {recommendedUser  && (
-        <Reanimated.View
-          style={
-          roundButtonStyle
-          
-          }
-          >
-          <Reanimated.View
-            style={[
-              styles.roundButtonContainer,
-              recommendedUser?.interested && styles.width100,
-            ]}>
-            <RoundButton
-              image={DislikeIcon}
-              size={25}
-              imageSize={25}
-              shadowBackground
-              onPress={() => {
-                handleDislike()
-              }}
-            />
-            {recommendedUser.interested && (
-              <RoundButton
-                image={MessageIconRegular}
-                size={25}
-                imageSize={30}
-                shadowBackground
-                padding={14}
-                onPress={() => {
-                  // if (recommendedUser.interested) {
-                  //   elementWithCommentsWrapperRef?.current?.hide()
-                  // }
-                  
-                  if (isScrolling?.current) {
-                    topRef.current?.scrollTo({
-                      y: contentScrollY,
-                      animated: true,
-                    })
-                    return
-                  }
-                  // setContentScrollY(scrollY?.current)
-                  recommendedUser?.images?.length &&
-                    discoverProfileRef?.current?.onMessageIconPress()
-                  animateMatchSkipButton(0)
-                }}
-              />
-            )}
-          </Reanimated.View>
-        </Reanimated.View>
-      )} */}
+   
 
       {showPreferenceModal && (
         <PreferenceModal
@@ -1255,14 +1031,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 export default DiscoverScreen
 
 export const styles = StyleSheet.create({
-  roundButtonContainer: {
-    bottom: 80,
-    position: 'absolute',
-    justifyContent: 'space-between',
-    flexDirection: 'row',
-    paddingHorizontal: 20,
-  },
-  width100: { width: '100%' },
+  
+
   reportIcon: { alignSelf: 'center', paddingRight: 15 },
   // eslint-disable-next-line
   marginHorizontal20: { marginHorizontal: 20 },
