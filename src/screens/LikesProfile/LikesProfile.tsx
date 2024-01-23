@@ -1,4 +1,4 @@
-import React, { MutableRefObject, useEffect, useRef, useState } from 'react'
+import React, { MutableRefObject, memo, useEffect, useRef, useState } from 'react'
 import {
   Alert,
   Animated,
@@ -66,8 +66,10 @@ import { Box } from '../../components/Box'
 
 import { isIOS } from '../../utils/helper'
 import { LikeSkipMatchAnimation } from '../../components/LikeSkipMatchAnimation'
+import LinearGradient from 'react-native-linear-gradient'
+import { palette } from '../../theme'
 
-let prevOffset = 0
+ let currentIndex = 0
 
 const LikesProfileScreen = ({
   route,
@@ -76,26 +78,27 @@ const LikesProfileScreen = ({
 }: LikesProfileProps) => {
   const { interestedUsersData } = useSelector((state: RootState) => state.likes)
   const [user, setUser] = useState<RecommendedUser | null>(
-    interestedUsersData && interestedUsersData[route.params?.index || 0]
+    interestedUsersData && interestedUsersData[route?.params?.index]
   ) //
-  useEffect(() => {
-    // setUser(interestedUsersData[route.params?.index || 0])
-    setCurrentIndex(route.params?.index || 0)
-  }, [route.params?.index])
+  const [isLoading, setLoading] = useState(false)
+  // const [currentIndex, setCurrentIndex] = useState<number>(
+  //   route?.params?.index
+  // )
 
-  const [currentIndex, setCurrentIndex] = useState<number>(
-    route.params?.index || 0
-  )
+  useEffect(() => {
+currentIndex = route?.params?.index
+  }, [route?.params?.index])
+ 
+
   const queryClient = useQueryClient()
   const { user: authUser } = useSelector((state: RootState) => state.auth)
   const [isScrollEnabled, setScrollEnabled] = useState<boolean>(true)
   const [headerComponentHeight, setHeaderComponentHeight] = useState<
     number | null
   >(null)
-
+ 
   const isScrolling = useRef(false) as MutableRefObject<boolean>
-  // const [scrolled, setScrolled] = useState<boolean>(false)
-  const scrolled = useRef(false) as MutableRefObject<boolean>
+
 
   const dispatch = useDispatch<AppDispatch>()
 
@@ -107,13 +110,7 @@ const LikesProfileScreen = ({
   const likeSkipMatchAnimationRef = useRef()
   const transformBtn = useRef(new Animated.Value(0)).current
   const scrollDown = useRef(false) as MutableRefObject<boolean>
-  useEffect(() => {
-    Animated.timing(transformBtn, {
-      toValue: !scrollDown.current ? 1 : 0,
-      duration: 1000,
-      useNativeDriver: true,
-    }).start()
-  }, [scrollDown.current])
+ 
 
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
@@ -167,36 +164,21 @@ const LikesProfileScreen = ({
       },
     }
   )
-  const rootOpacityChange = (value: number, duration: number) => {
-    discoverContentOpacity.value = withTiming(value, { duration })
-  }
+
+
+ 
   const nextRecommendation = () => {
     const index = currentIndex + 1
-    setCurrentIndex(index)
+
+    currentIndex = index
     if (index < interestedUsersData?.length) {
       setUser(interestedUsersData[index])
     } else {
       navigation.goBack()
     }
-    setContentScrollY(0)
+
   }
-  const animateNextProfile = (value: number, duration: number) => {
-    scrollViewRef?.current?.scrollTo({
-      y: 0,
-    })
-    discoverContentTranslateY.value = withTiming(value, { duration })
-  }
-  const advanceToNextRecommendation = (type: 'match' | 'like' | 'dislike') => {
-    if (type == 'like' || type == 'match') {
-      likeSkipMatchAnimationRef?.current?.onLikeAction({
-        type,
-      })
-    } else if (type == 'dislike') {
-      likeSkipMatchAnimationRef?.current?.onSkipAction({
-        type,
-      })
-    }
-  }
+ 
 
   // eslint-disable-next-line
   const { mutate: mutateReportOrUnmatchGrade } = useMutation(
@@ -210,9 +192,9 @@ const LikesProfileScreen = ({
         dispatch(getUserInterestedThunk())
       },
       onMutate: async () => {
-        setLikesDecisionVisible(false)
+     
         dispatch(getUserInterestedThunk())
-        advanceToNextRecommendation('dislike')
+        // advanceToNextRecommendation('dislike')
       },
     }
   )
@@ -236,43 +218,10 @@ const LikesProfileScreen = ({
     setLikesDecisionVisible(false)
   }
 
-  const handleAction = async (
-    isLike: boolean,
-    id?: string,
-    type?: LikeType
-  ) => {
-    if (!isLike) {
-      advanceToNextRecommendation('dislike')
-      setTimeout(() => {
-        mutateUpsertGrade({
-          recipient_user_id: user.id,
-          liked: isLike,
-          source: 'likes',
-        })
-      }, 500)
-      return
-    }
-
-    if (!id || !type) return
-    if (type == 'image') {
-      mutateUpsertGrade({
-        recipient_user_id: user.id,
-        liked: true,
-        image_id: id,
-        source: 'likes',
-      })
-    } else {
-      mutateUpsertGrade({
-        recipient_user_id: user.id,
-        liked: true,
-        quote_id: id,
-        source: 'likes',
-      })
-    }
-  }
+  
 
   const openLikesDecision = (id: string, type: LikeType) => {
-    setLikesDecisionVisible(true)
+    // setLikesDecisionVisible(true)
     setLikesMedia({ id, type })
   }
   const [isLikesDecisionVisible, setLikesDecisionVisible] =
@@ -288,128 +237,47 @@ const LikesProfileScreen = ({
     // }
     // actionSheet.current.show()
   }
-  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const scrollSensitivity = 4 / 3
-    const offset = e.nativeEvent.contentOffset.y / scrollSensitivity
-    const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
+ 
 
-    if (scrolledPercent > 4 && !scrolled.current) {
-      scrolled.current = true
-    } else if (scrolledPercent < 4 && scrolled.current) {
-      scrolled.current = false
-    }
-    const isScrollDown = prevOffset && offset > 0 && prevOffset < offset
-
-    prevOffset = offset
-    setShowTab(!isScrollDown)
-    scrollDown.current = !!isScrollDown
-    scrollY.current = e?.nativeEvent?.contentOffset?.y
-  }
-  const scrollViewRef = useRef()
-  const scrollY = useRef(0) as MutableRefObject<number>
-  const discoverContentTranslateY = useSharedValue(0)
-  const discoverContentOpacity = useSharedValue(1)
-  const discoverContentStyle = useAnimatedStyle(() => ({
-    transform: [
-      {
-        translateY: interpolate(
-          discoverContentTranslateY.value,
-          [0, 1],
-          [0, SCREEN_HEIGHT * 0.25]
-        ),
-      },
-    ],
-    opacity: interpolate(discoverContentOpacity.value, [1, 0], [1, 0]),
-    justifyContent: 'center',
-    alignItems: 'center',
+  const headerZIndex = useSharedValue(0)
+  const headerStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(headerZIndex.value, [0, 1], [0, 1]),
+    zIndex: interpolate(headerZIndex.value, [0, 1], [-10, 99999]),
   }))
-  // eslint-disable-next-line
-  const onExtend = () => {
-    const action = () => {
-      const width = Math.round(SCREEN_WIDTH * 0.9)
-      elementWithCommentsWrapperRef?.current?.animateToCenter({
-        width,
-        height: width,
-        py: SCROLL_VIEW_TOP_DISCOVER,
-      })
-
-      discoverStyleOpacity.value = withTiming(Platform.OS == 'ios' ? 0.02 : 0, {
-        duration: 500,
-      })
-      if (Platform.OS == 'ios') {
-        hideOnExtendingElements(true)
-      }
-      commentedElementRef?.current?.onExtend(width, 0, 0)
-    }
-    if (Platform.OS == 'android') {
-      hideOnExtendingElements(true)
-      setTimeout(() => {
-        action()
-      }, 100)
-    } else {
-      action()
-    }
+  const controlHeaderVisibility = (value: number, duration = 300) => {
+ 
+    headerZIndex.value = withTiming(value, { duration })
   }
-  // eslint-disable-next-line
-  const onCloseCommentedElement = () => {
-    const action = () => {
-      elementWithCommentsWrapperRef?.current?.backToTop()
-      commentedElementRef?.current?.onClose()
-      discoverStyleOpacity.value = withTiming(1, { duration: 500 })
-      if (isIOS()) {
-        hideOnExtendingElements(false)
-      }
-    }
-    if (!isIOS()) {
-      hideOnExtendingElements(false)
-      setTimeout(() => {
-        action()
-      }, 100)
-    } else {
-      action()
-    }
-  }
-  const hideOnExtendingElements = (value: boolean) => {
-    setLikesDecisionVisible(value)
-    setShowTab(!value)
-  }
+  
+ 
+  
+ 
   const discoverStyleOpacity = useSharedValue(1)
   const discoverStyleContainerStyle = useAnimatedStyle(() => ({
     opacity: discoverStyleOpacity.value,
   }))
 
+
   return (
     <>
-      <Box backgroundColor="gradientBg">
-        <LikeSkipMatchAnimation
-          rootOpacityChange={rootOpacityChange}
-          animateNextProfile={animateNextProfile}
-          nextRecommendation={nextRecommendation}
-          type="LIKE"
-          ref={likeSkipMatchAnimationRef}
-        />
-        <LikesYouHeader
-          scrolled={scrolled.current}
+      <LinearGradient
+      style={{ height: SCREEN_HEIGHT, padding: 0, margin: 0 }}
+      colors={[palette.white, palette.gradientBg]}
+      locations={[0.50, 0.75]}>
+        
+        
+        { <Reanimated.View style={headerStyle}>  
+          <LikesYouHeader
+
           ref={headerRef}
-          setHeaderComponentHeight={setHeaderComponentHeight}
+          name={user?.first_name}
+          // setHeaderComponentHeight={setHeaderComponentHeight}
           navigation={navigation}
         />
-        <Reanimated.ScrollView
-          style={{ marginTop: STATUSBAR_HEIGHT }}
-          showsVerticalScrollIndicator={false}
-          scrollEventThrottle={20}
-          onScroll={onScroll}
-          scrollEnabled={isScrollEnabled}
-          keyboardDismissMode={'interactive'}
-          ref={scrollViewRef}
-          onMomentumScrollEnd={() => {
-            if (isScrolling?.current) {
-              isScrolling.current = false
-            }
-          }}
-          onMomentumScrollBegin={() => (isScrolling.current = true)}>
+        </Reanimated.View>}
+    
           {
-            <Reanimated.View style={discoverContentStyle}>
+            <Reanimated.View>
               {user && (
                 <Box>
                   {user?.interested &&
@@ -418,104 +286,57 @@ const LikesProfileScreen = ({
                     )}
                   <Reanimated.View style={discoverStyleContainerStyle}>
                     <DiscoverProfile
-                      hasCommentedElement={false}
-                      setScrollEnabled={setScrollEnabled}
+                      controlHeaderVisibility={(v: number, duration = 300) => {
+
+                        controlHeaderVisibility(v, duration)
+                      }}
+                      nextRecommendation={nextRecommendation}
+                      
+                      hasCommentedElement={
+                          (user?.liked_image_id ||
+                            user?.liked_quote_id)
+                          ? true
+                          : false
+                      }
+                 
                       mutateUpsertGrade={mutateUpsertGrade}
                       from={'likes'}
                       id={selectedMedia?.id as string}
                       type={selectedMedia?.type}
-                      setLikesDecisionVisible={setLikesDecisionVisible}
+                  
                       setShowTab={setShowTab}
-                      discoveryHeaderRef={discoveryHeaderRef}
+                     
                       showActionSheet={showActionSheet}
                       sendLike={onPressLikeHandler}
-                      hideHeartIcon={true}
-                      headerHeight={headerComponentHeight}
-                      ref={discoverProfileRef}
+                   
+                    
+                      // ref={discoverProfileRef}
                       user={{ ...user, interested: true }}
                       onPressLike={openLikesDecision}
                       // isOutOfLikes={isOutOfLikes}
                       hideLikeButton={true}
                       // setAnimationStatus={setAnimationStatus}
-                      parenScrollViewRef={scrollViewRef}
-                      isScrolling={isScrolling?.current}
+                      // parenScrollViewRef={scrollViewRef}
+                      // isScrolling={isScrolling?.current}
                       isMatchDecision={user?.interested}
-                      updateScrollYPosition={() => {
-                        setContentScrollY(scrollY.current)
-                      }}
-                      getUpdateData={() => {
-                        return { isScrolling: isScrolling.current }
-                      }}
-                      show={() => {
-                        if (
-                          user?.interested &&
-                          (user?.liked_image_id || user?.liked_quote_id)
-                        ) {
-                          elementWithCommentsWrapperRef?.current?.show()
-                        }
-                      }}
-                      advanceToNextRecommendation={advanceToNextRecommendation}
+                      setLoading={setLoading}
+                      isEmpty={false}
+                      
+                      isSubscribe={authUser?.subscription?.is_subscribed}
                     />
                   </Reanimated.View>
                 </Box>
               )}
             </Reanimated.View>
           }
-        </Reanimated.ScrollView>
-      </Box>
-      {!isLikesDecisionVisible && (
-        <Animated.View
-          style={{
-            transform: [
-              {
-                translateY: transformBtn.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [70, 0],
-                }),
-              },
-            ],
-          }}>
-          <Animated.View style={[styles.roundButtonContainer, styles.width100]}>
-            {
-              <>
-                <RoundButton
-                  image={DislikeIcon}
-                  size={25}
-                  imageSize={25}
-                  shadowBackground
-                  onPress={() => {
-                    handleAction(false)
-                  }}
-                />
-                <RoundButton
-                  image={MessageIconRegular}
-                  size={25}
-                  imageSize={30}
-                  shadowBackground
-                  padding={14}
-                  onPress={() => {
-                    if (isScrolling?.current) {
-                      scrollViewRef.current?.scrollTo({
-                        y: contentScrollY,
-                        animated: true,
-                      })
-                      return
-                    }
-                    setContentScrollY(scrollY?.current)
-                    user?.images?.length &&
-                      discoverProfileRef?.current?.onMessageIconPress()
-                    headerRef?.current?.onOpen()
-                    // user?.images?.length &&
-                    //   openLikesDecision(user.images[0].id, 'image')
-                  }}
-                />
-              </>
-            }
-          </Animated.View>
-        </Animated.View>
-      )}
+        
+      </LinearGradient>
+   
     </>
   )
 }
 
-export default LikesProfileScreen
+export default memo(LikesProfileScreen, (preProps, newProps) => {
+ 
+  return true
+})

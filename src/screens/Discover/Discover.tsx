@@ -201,8 +201,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   const [isOutOfLikes, setOutOfLikes] = useState(false)
  
- 
-  const scrolled = useRef(false) as MutableRefObject<boolean>
+
  
   const headerZIndex = useSharedValue(0)
   const headerStyle = useAnimatedStyle(() => ({
@@ -328,7 +327,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   
   const firstValue = useRef(new Animated.Value(0)).current
 
-  const discoveryHeaderRef = useRef()
+ 
 
   const {
     refetch: refetchUserRecommendations,
@@ -629,7 +628,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // const elementWithCommentsWrapperRef = useRef()
   useEffect(() => {
     if (Platform.OS == 'android') {
-      if (scrollPercentRef?.current > 4 && scrolled?.current) {
+      if (scrollPercentRef?.current > 4) {
         // headerZIndex.value = withTiming(1, { duration: 300 })
         controlHeaderVisibility(1)
       }
@@ -861,13 +860,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           }}
         />
       )}
-      {/* <LikeSkipMatchAnimation
-        rootOpacityChange={rootOpacityChange}
-        animateNextProfile={animateNextProfile}
-        nextRecommendation={nextRecommendation}
-        type="LIKE"
-        ref={likeSkipMatchAnimationRef}
-      /> */}
+     
 
       <HowToReachSurveyModal
         setSurveyVisible={setSurveyVisible}
@@ -890,11 +883,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         <Reanimated.View style={headerStyle}>
           <DiscoverHeader
             // headerComponentHeight={headerComponentHeight}
-            ref={discoveryHeaderRef}
+ 
             title={translate('discover.discover')}
             // setHeaderComponentHeight={setHeaderComponentHeight}
             remove={!!recommendedUser}
-            scrolled={scrolled?.current}
+            // scrolled={scrolled?.current}
             name={recommendedUser?.first_name}
             renderIcon={
               <DiscoverPreferenceContainer>
@@ -951,10 +944,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   id={selectedMedia?.id as string}
                   type={selectedMedia?.type}
                   // setLikesDecisionVisible={setLikesDecisionVisible}
-                  setShowTab={(v) => {
-                    setShowTab(v)
-                   
-                  }}
+                  setShowTab={setShowTab}
               
                   showActionSheet={showActionSheet}
                   sendLike={onPressLikeHandler}

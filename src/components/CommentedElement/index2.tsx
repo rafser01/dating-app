@@ -57,7 +57,7 @@ import React, {
   type Style = {
     shortViewStyle: (comment: string | null) => ViewStyle
   }
-  let inputValue = ''
+ 
   export const CommentedElement: React.FC<Props> = forwardRef(
     (
       {

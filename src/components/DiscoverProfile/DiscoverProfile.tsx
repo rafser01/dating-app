@@ -896,7 +896,7 @@ const Component =
     // End of  Commented Element block --- 
     const renderCommentedElement = () => {
       return (<>
-        {user?.interested ? <>
+        {user?.interested && (user?.liked_image_id || user?.liked_quote_id) ? <>
           <Animated.View style={{ height: ELEMENT_INITIAL_HEIGHT + 40, backgroundColor: 'transparent', flexDirection: 'column', justifyContent: 'center' }} >
            
           </Animated.View>
@@ -965,7 +965,7 @@ const Component =
             id={id}
             mutateUpsertGrade={(v) => {
               onClose(true, () => {
-                // mutateUpsertGrade(v)// TODO: enable once edit done
+                 mutateUpsertGrade(v)// TODO: enable once edit done
               })
 
             }}
@@ -1022,13 +1022,13 @@ const Component =
 
       if (scrolledPercent > SCALE && !scrolled?.current) {
         scrolled.current = true
-        controlHeaderVisibility(1)
+        controlHeaderVisibility(1, 300)
 
       } else if (scrolledPercent < SCALE) {
         scrolled.current = false
 
 
-        controlHeaderVisibility(0)
+        controlHeaderVisibility(0, 300)
       }
 
 
@@ -1124,11 +1124,11 @@ const Component =
      
         advanceToNextRecommendation('dislike')
         //TODO: uncomment next lines
-        // await mutateUpsertGrade({
-        //   recipient_user_id: user?.id,
-        //   liked: false,
-        //   source: 'discover',
-        // })
+        await mutateUpsertGrade({
+          recipient_user_id: user?.id,
+          liked: false,
+          source: 'discover',
+        })
       
     }
 
@@ -1830,7 +1830,7 @@ const Component =
             </ChildBlurView>
           )}
         </Animated.ScrollView> :  
-                  from == 'discover' ? renderComponent() : renderEmptyStateForLikes()
+                  from == 'discover' ? renderComponent() : null
               
         }
 
