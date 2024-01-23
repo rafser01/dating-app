@@ -780,6 +780,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       />
     )
   }
+  
 
   return (
     <LinearGradient
@@ -860,12 +861,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 <DiscoverProfile
                   renderComponent={() => {
                     return (
-                      <Animated.View style={{ height: SCREEN_HEIGHT }}>
-                        <DiscoverEmptyState
-                          isLocationEnabled={true}
-                          onPreferencePopup={() => setShowPreferenceModal(true)}
-                        />
-                      </Animated.View>
+                      null
                     )
                   }}
                   isEmpty={!recommendedUser && !loadingUserRecommendations}
@@ -941,6 +937,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         isVisible={isVisibleRating}
         setVisibleRating={setVisibleRating}
       />
+      {
+        !recommendedUser ? <Animated.View style={{ height: SCREEN_HEIGHT, position: 'absolute' , left: 0, right: 0, top: 0, bottom: 0}}>
+        <DiscoverEmptyState
+          isLocationEnabled={true}
+          onPreferencePopup={() => setShowPreferenceModal(true)}
+        />
+      </Animated.View> : null
+      }
 
       {loadingUserRecommendations ||
       (recommendations?.current?.length && isImageLoading) ||

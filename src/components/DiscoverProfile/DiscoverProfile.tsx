@@ -925,7 +925,7 @@ const Component = ({
             id={id}
             mutateUpsertGrade={(v) => {
               onClose(true, () => {
-                mutateUpsertGrade(v) // TODO: enable once edit done
+              //  mutateUpsertGrade(v) // TODO: enable once edit done
               })
             }}
             remainingSuperLikes={remainingSuperLikes}
@@ -1054,11 +1054,11 @@ const Component = ({
   const handleDislike = async () => {
     advanceToNextRecommendation('dislike')
 
-    await mutateUpsertGrade({
-      recipient_user_id: user?.id,
-      liked: false,
-      source: 'discover',
-    })
+    // await mutateUpsertGrade({
+    //   recipient_user_id: user?.id,
+    //   liked: false,
+    //   source: 'discover',
+    // })
   }
 
   const renderCircleFloatingButtons = () => {
