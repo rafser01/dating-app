@@ -103,7 +103,10 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               />
             </ReStyleButtonContainer>
           )}
-          <Box width={SCREEN_WIDTH * .45} paddingLeft={'ten'} marginVertical={'medium'}>
+          <Box
+            width={SCREEN_WIDTH * 0.45}
+            paddingLeft={'ten'}
+            marginVertical={'medium'}>
             <RestyleText
               style={[
                 dynamicCSS('marginBottom', 3),
@@ -113,7 +116,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               fontFamily="poppins"
               fontSize={IS_BIG_SCREEN ? 26 : 28}
               lineHeight={32}
-              ellipsizeMode='tail'
+              ellipsizeMode="tail"
               numberOfLines={1}
               color="black">
               {user?.first_name}

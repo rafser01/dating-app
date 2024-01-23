@@ -130,7 +130,7 @@ const Component = ({
   )
   const navigation = useNavigation()
 
-  const userQuotesData = [
+  const userQuotesData = user?.quotes || [
     {
       id: '621eb1c2-2682-4031-8622-aa5bf111e979',
       quote: 'God first',

@@ -77,8 +77,11 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
   const onSubmitHandler = async () => {
     try {
       const item = surveyList.filter((item) => item.checked)[0]
-    logAmplitude(surveyList.filter((item) => item.checked)[0].title)
-    mutateUpdateUserProfile({ has_seen_survey: true, heard_about_us: item.key as string })
+      logAmplitude(surveyList.filter((item) => item.checked)[0].title)
+      mutateUpdateUserProfile({
+        has_seen_survey: true,
+        heard_about_us: item.key as string,
+      })
     } catch (error) {
       // capture into sentry
       captureException(error as Error, '', '')

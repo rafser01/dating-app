@@ -31,4 +31,4 @@ export const ANDROID_FEEDBACK_LINK = `https://play.google.com/store/apps/details
 
 export const MAX_RESPONSE_TIME = 12000
 export const ELEMENT_INITIAL_HEIGHT = 110
-export const WIDTH_HEIGHT_ELEMENT =  Math.round(SCREEN_WIDTH * 0.8)
+export const WIDTH_HEIGHT_ELEMENT = Math.round(SCREEN_WIDTH * 0.8)

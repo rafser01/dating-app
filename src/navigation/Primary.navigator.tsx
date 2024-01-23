@@ -260,11 +260,11 @@ export const PrimaryNavigator = () => {
   //   }
   // }
   // useEffect(() => {
-    // Animated.timing(transform, {
-    //   toValue: getValue(),
-    //   duration: 1000,
-    //   useNativeDriver: true,
-    // }).start()
+  // Animated.timing(transform, {
+  //   toValue: getValue(),
+  //   duration: 1000,
+  //   useNativeDriver: true,
+  // }).start()
   // }, [showTab])
   const setShowTab = (value: boolean) => {
     const toValue = value ? 1 : 0

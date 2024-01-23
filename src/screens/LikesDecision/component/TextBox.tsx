@@ -107,7 +107,7 @@ export const TextBox: React.FC<Props> = ({
         inputWidthAnimatedStyled,
         styles.comment,
         keyboardAnimation,
-        {minWidth: SCREEN_WIDTH * .8}
+        { minWidth: SCREEN_WIDTH * 0.8 },
       ]}>
       <ReStyleTextInput
         returnKeyType="next"
@@ -149,18 +149,16 @@ export const TextBox: React.FC<Props> = ({
         <View style={styles.doneGroup}>
           <View style={styles.height}>
             {/* {remainingCharacterLimit < 50 ? ( */}
-              <Animatable.Text
-                easing={'ease-in-out'}
-                useNativeDriver={true}
-                animation="fadeIn"
-                style={{
-                  color:
-                    remainingCharacterLimit < 10
-                      ? palette.error
-                      : palette.grey3,
-                }}>
-                {remainingCharacterLimit}
-              </Animatable.Text>
+            <Animatable.Text
+              easing={'ease-in-out'}
+              useNativeDriver={true}
+              animation="fadeIn"
+              style={{
+                color:
+                  remainingCharacterLimit < 10 ? palette.error : palette.grey3,
+              }}>
+              {remainingCharacterLimit}
+            </Animatable.Text>
             {/* ): null} */}
           </View>
         </View>

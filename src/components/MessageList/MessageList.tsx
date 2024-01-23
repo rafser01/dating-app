@@ -225,7 +225,8 @@ const MessageList = ({ authUser, conversation }: Props) => {
     )
 
     if (messages?.length != formatMsgsWithStartTheChat?.length) {
-      formatMsgsWithStartTheChat && setConversationMessages(formatMsgsWithStartTheChat)
+      formatMsgsWithStartTheChat &&
+        setConversationMessages(formatMsgsWithStartTheChat)
     }
   }, [
     messagesList[conversation?.channel_url],
@@ -614,7 +615,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
           const timeString = format(messageDate, 'hh:mm a')
           if (
             !previousMessageDate ||
-            messageDate - previousMessageDate > ONE_HOUR_IN_MS 
+            messageDate - previousMessageDate > ONE_HOUR_IN_MS
           ) {
             return (
               <Box style={styles.dateView}>

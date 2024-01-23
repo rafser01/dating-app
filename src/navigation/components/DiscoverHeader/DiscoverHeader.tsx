@@ -25,9 +25,8 @@ const DiscoverHeader = forwardRef(
       renderIcon,
       remove,
       name,
-
-      // setHeaderComponentHeight,
-    }: DiscoverHeaderProps,
+    }: // setHeaderComponentHeight,
+    DiscoverHeaderProps,
     // eslint-disable-next-line
     ref
   ) => {
@@ -50,7 +49,7 @@ const DiscoverHeader = forwardRef(
           //     event?.nativeEvent?.layout &&
           //     setHeaderComponentHeight(event?.nativeEvent?.layout?.height)
           // }}
-          >
+        >
           <DiscoverHeaderTitleContainer>
             <Text style={styles.titleScrolled}>{name}</Text>
           </DiscoverHeaderTitleContainer>

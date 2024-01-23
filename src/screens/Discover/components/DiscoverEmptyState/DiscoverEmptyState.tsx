@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 
 import { DiscoverEmptyStateProps } from './DiscoverEmptyState.props'
 import {
-
   DiscoverEmptyStateIcon,
   DiscoverEmptyStateTexts,
   DiscoverEmptyStateText,
@@ -20,14 +19,11 @@ import { Platform, StyleSheet } from 'react-native'
 import { Box } from '../../../../components/Box'
 import { PermissionHandler } from '../../../../utils/permission-handler'
 import { FullScreenLoader } from '../../../../components/Loader/FullScreenLoader'
- 
-const DiscoverEmptyState = ({
- 
-  onPreferencePopup,
-}: DiscoverEmptyStateProps) => {
+
+const DiscoverEmptyState = ({ onPreferencePopup }: DiscoverEmptyStateProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
-  const [shouldLoading, setStatusOfLoader] = useState<boolean> (false)
+  const [shouldLoading, setStatusOfLoader] = useState<boolean>(false)
   useEffect(() => {
     ampli.youAreOutOfUsers({
       metro: user?.metro?.name || 'unknown',
@@ -48,14 +44,11 @@ const DiscoverEmptyState = ({
     } else {
       updateLocation()
     }
-    
   }, [])
 
   return (
     <Box style={styles.container}>
-      {
-        shouldLoading ? <FullScreenLoader /> : null
-      }
+      {shouldLoading ? <FullScreenLoader /> : null}
       <DiscoverEmptyStateIcon source={DiscoverEmptyStateImage} />
       <DiscoverEmptyStateTexts>
         {!isLocationEnabled ? (
@@ -81,12 +74,13 @@ const DiscoverEmptyState = ({
 export default DiscoverEmptyState
 
 const styles = StyleSheet.create({
-  container: {flex: 1, 
-      
+  container: {
+    flex: 1,
+
     alignItems: 'center',
-     justifyContent: 'center',
-     paddingVertical: 20,
-     paddingHorizontal: SCREEN_WIDTH * .05,
-     marginTop: - (SCREEN_HEIGHT * .1)
-     }
+    justifyContent: 'center',
+    paddingVertical: 20,
+    paddingHorizontal: SCREEN_WIDTH * 0.05,
+    marginTop: -(SCREEN_HEIGHT * 0.1),
+  },
 })
