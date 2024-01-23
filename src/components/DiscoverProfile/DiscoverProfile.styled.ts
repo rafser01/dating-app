@@ -6,6 +6,7 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { typography } from '../../theme/typography'
 import { scale } from '../../utils/media'
 import { palette } from '../../theme'
+import { ELEMENT_INITIAL_HEIGHT } from '../../constants'
 
 const ABOUT_FONT_SIZE = SCREEN_WIDTH * 0.0675
 
@@ -90,5 +91,22 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 20,
   },
-  width100: { width: '100%' }
+  width100: { width: '100%' },
+  titleMatchView: {
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    width: SCREEN_WIDTH * 0.9,
+  },
+  likedElementView: {
+    height: ELEMENT_INITIAL_HEIGHT + 40,
+    backgroundColor: palette.transparent,
+    flexDirection: 'column',
+    justifyContent: 'center',
+  },
+  promptsLoader: {
+    height: SCREEN_WIDTH * 0.8,
+    width: SCREEN_WIDTH * 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 })

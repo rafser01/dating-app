@@ -7,7 +7,6 @@ import React, {
 } from 'react'
 import {
   Animated,
- 
   View,
   StatusBar,
   SafeAreaView,
@@ -22,11 +21,8 @@ import { useMutation, useQuery, useQueryClient } from 'react-query'
 
 import Reanimated, {
   interpolate,
- 
   useAnimatedStyle,
- 
   useSharedValue,
- 
   withTiming,
 } from 'react-native-reanimated'
 import { storage } from '../../utils/storage'
@@ -50,15 +46,10 @@ import {
 } from '../../fetchers/grades.types'
 
 import PreferenceModal from '../../components/PreferenceModal'
-import {
- 
-  ReportIcon,
-  DiscoverPreferenceContainer,
-} from './Discover.styled'
+import { ReportIcon, DiscoverPreferenceContainer } from './Discover.styled'
 
 import DiscoverEmptyState from './components/DiscoverEmptyState'
 
- 
 import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
 
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
@@ -86,7 +77,6 @@ import {
   AMPLITUDE_LIKE,
   AMPLITUDE_MATCH,
   SCREEN_HEIGHT,
-  SCREEN_WIDTH,
   IS_OUT_OF_LIKES,
 } from '../../constants'
 import { HowToReachSurveyModal } from './components/DiscoverySurveyModal/SurveyModal'
@@ -95,7 +85,6 @@ import { RefreshNotification } from './components/RefreshNotification'
 import { Color } from '../../theme/color'
 
 import { AppEventsLogger } from 'react-native-fbsdk-next'
- 
 
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
@@ -114,27 +103,15 @@ import { useLocations } from '../../hooks/use-locations/useLocations'
 
 import { GatherAnimationLogo } from '../Splash/GatherAnimationLogo'
 import { MainContainer } from '../Splash/Splash.styled'
-import {
- 
-
- 
- 
-  Z_INDEX_DISCOVER_FULL_SCREEN_LOADER,
-} from '../../constants/animation'
-
+import { Z_INDEX_DISCOVER_FULL_SCREEN_LOADER } from '../../constants/animation'
 
 import { setSubscriptionVisibility } from '../../store/common'
 import { Box } from '../../components/Box'
- 
 
- 
 import { UserInPauseMode } from './components/UserInPauseMode'
 import { palette } from '../../theme'
 import LinearGradient from 'react-native-linear-gradient'
- 
 
-
- 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const MINIMUM_NUMBER_OF_LIKES_SENT = 5
   const NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN = 240 * 60 * 60 * 1000 // 10 days to MS
@@ -146,9 +123,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
   const [isLoading, setLoading] = useState(false)
-  const transformBtn = useSharedValue(1)
 
-  
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
 
   const [isSurveyVisible, setSurveyVisible] = useState<boolean>(false)
@@ -200,9 +175,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
 
   const [isOutOfLikes, setOutOfLikes] = useState(false)
- 
 
- 
   const headerZIndex = useSharedValue(0)
   const headerStyle = useAnimatedStyle(() => ({
     opacity: interpolate(headerZIndex.value, [0, 1], [0, 1]),
@@ -218,8 +191,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     },
   })
 
- 
- 
   const showRatePopup = (sequence: number) => {
     if (sequence == 0) {
       setRatingVisibleType('initial')
@@ -323,11 +294,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
-
-  
   const firstValue = useRef(new Animated.Value(0)).current
-
- 
 
   const {
     refetch: refetchUserRecommendations,
@@ -339,9 +306,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     cacheTime: 0,
     onSuccess: async (response: RecommendedUser[]) => {
       if (response && response?.length >= 0) {
-         setRecommendations(response)
+        setRecommendations(response)
       }
-  
     },
     onError: (err) => {
       captureException(err as Error, SENTRY_LOG.RECOMMENDATION_API_ERROR, '')
@@ -427,8 +393,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     queryFn: () => getReportReasons(),
   })
 
-
-
   /**
    * Sends analytics to Amplitude and FB
    * @param recommendedUser
@@ -505,7 +469,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }
 
- 
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
@@ -616,14 +579,17 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       seenRecommendations?.current?.push(data[0].id)
     }
   }
- 
-  {/** All Control Functions */ }
+
+  {
+    /** All Control Functions */
+  }
   const controlHeaderVisibility = (value: number, duration = 300) => {
     headerZIndex.value = withTiming(value, { duration })
   }
 
-
-  {/** End of control functions */ }
+  {
+    /** End of control functions */
+  }
   const scrollPercentRef = useRef(0)
   // const elementWithCommentsWrapperRef = useRef()
   useEffect(() => {
@@ -634,9 +600,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       }
     }
   }, [scrollPercentRef.current])
-
-
- 
 
   useEffect(() => {
     if (recommendedUser) {
@@ -655,9 +618,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       })
     }
   }, [recommendedUser])
-
-
-
 
   useEffect(() => {
     dispatch(getUserThunk())
@@ -762,7 +722,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     // setLikesDecisionVisible(true)
     setLikesMedia({ id, type })
   }
- 
+
   const isNotificationVisible = (): boolean | 'notify' => {
     if (!user || !user?.subscription) return false
 
@@ -801,21 +761,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const refreshNotificationMessage = isAwardedAsReferee
     ? translate('refer.congrats_as_referee')
     : isAwardedAsReferrer
-      ? translate('refer.congrats_as_referrer')
-      : translate('discover.willNotifyWhenLikeRefresh')
+    ? translate('refer.congrats_as_referrer')
+    : translate('discover.willNotifyWhenLikeRefresh')
   const discoverStyleOpacity = useSharedValue(1)
   const discoverStyleContainerStyle = useAnimatedStyle(() => ({
     opacity: discoverStyleOpacity.value,
     // position: discoverStyleOpacity.value < 1 ? 'absolute' : 'relative',
   }))
 
-  const commentedElementRef = useRef()
- 
-  const hideOnExtendingElements = (value: boolean) => {
-    // setLikesDecisionVisible(value)
-    setShowTab(!value)
-  }
-  
   if (user?.paused) {
     return (
       <UserInPauseMode
@@ -827,26 +780,25 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       />
     )
   }
- 
 
   return (
     <LinearGradient
-      style={{ height: SCREEN_HEIGHT, padding: 0, margin: 0 }}
+      style={styles.container}
       colors={[palette.white, palette.gradientBg]}
-      locations={[0.50, 0.75]}>
+      locations={[0.5, 0.75]}>
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
-            (isNotificationVisible() == true && !shouldRefreshLikesPromptShow) ||
-            isAwardedAsReferee ||
-            isAwardedAsReferrer
+          (isNotificationVisible() == true && !shouldRefreshLikesPromptShow) ||
+          isAwardedAsReferee ||
+          isAwardedAsReferrer
             ? StatusBarManager.HEIGHT
             : 0
         }
         backgroundColor={
           (isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
-            isAwardedAsReferee ||
-            isAwardedAsReferrer
+          isAwardedAsReferee ||
+          isAwardedAsReferrer
             ? Color.PURPLE
             : Color.WHITE
         }></MyStatusBar>
@@ -860,15 +812,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           }}
         />
       )}
-     
 
       <HowToReachSurveyModal
         setSurveyVisible={setSurveyVisible}
         isVisible={isSurveyVisible}
       />
       {(isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
-        isAwardedAsReferee ||
-        isAwardedAsReferrer ? ( // test the congrats design first
+      isAwardedAsReferee ||
+      isAwardedAsReferrer ? ( // test the congrats design first
         <RefreshNotification
           hasIcon={isAwardedAsReferee || isAwardedAsReferrer ? false : true}
           message={refreshNotificationMessage}
@@ -878,12 +829,11 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         <NotifyMe />
       )}
 
-
       {
         <Reanimated.View style={headerStyle}>
           <DiscoverHeader
             // headerComponentHeight={headerComponentHeight}
- 
+
             title={translate('discover.discover')}
             // setHeaderComponentHeight={setHeaderComponentHeight}
             remove={!!recommendedUser}
@@ -902,11 +852,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         </Reanimated.View>
       }
 
-
       <>
-        <Reanimated.View >
-           
-
+        <Reanimated.View>
           {!loadingUserRecommendations && (
             <Box>
               <Reanimated.View style={discoverStyleContainerStyle}>
@@ -914,41 +861,34 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   renderComponent={() => {
                     return (
                       <Animated.View style={{ height: SCREEN_HEIGHT }}>
-                        
                         <DiscoverEmptyState
                           isLocationEnabled={true}
                           onPreferencePopup={() => setShowPreferenceModal(true)}
-                        /> 
-                       
+                        />
                       </Animated.View>
                     )
                   }}
                   isEmpty={!recommendedUser && !loadingUserRecommendations}
                   setLoading={setLoading}
                   nextRecommendation={nextRecommendation}
-       
                   hasCommentedElement={
                     recommendedUser?.interested &&
-                      (recommendedUser?.liked_image_id ||
-                        recommendedUser?.liked_quote_id)
+                    (recommendedUser?.liked_image_id ||
+                      recommendedUser?.liked_quote_id)
                       ? true
                       : false
                   }
                   controlHeaderVisibility={(v: number, duration = 300) => {
-
                     controlHeaderVisibility(v, duration)
                   }}
-    
                   mutateUpsertGrade={mutateUpsertGrade}
                   from={'discover'}
                   id={selectedMedia?.id as string}
                   type={selectedMedia?.type}
                   // setLikesDecisionVisible={setLikesDecisionVisible}
                   setShowTab={setShowTab}
-              
                   showActionSheet={showActionSheet}
                   sendLike={onPressLikeHandler}
-      
                   // headerHeight={headerComponentHeight}
                   // ref={discoverProfileRef}
                   user={recommendedUser}
@@ -960,11 +900,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     setSendSuperLikeAnimation(v)
                   }}
                   // parenScrollViewRef={topRef}
-                   
+
                   isMatchDecision={recommendedUser?.interested}
-                
-                 
-                  
                   mutateUpdateUserProfile={mutateUpdateUserProfile}
                   isSubscribe={subscription?.is_subscribed}
                 />
@@ -973,9 +910,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           )}
         </Reanimated.View>
       </>
-
-
-   
 
       {showPreferenceModal && (
         <PreferenceModal
@@ -1009,7 +943,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       />
 
       {loadingUserRecommendations ||
-        (recommendations?.current?.length && isImageLoading) || isLoading ? (
+      (recommendations?.current?.length && isImageLoading) ||
+      isLoading ? (
         <MainContainer style={styles.loaderAnimationStyle}>
           <GatherAnimationLogo />
         </MainContainer>
@@ -1021,8 +956,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 export default DiscoverScreen
 
 export const styles = StyleSheet.create({
-  
-
   reportIcon: { alignSelf: 'center', paddingRight: 15 },
   // eslint-disable-next-line
   marginHorizontal20: { marginHorizontal: 20 },
@@ -1033,4 +966,5 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     paddingTop: SCREEN_HEIGHT / 3,
   },
+  container: { height: SCREEN_HEIGHT, padding: 0, margin: 0 },
 })

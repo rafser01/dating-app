@@ -1,11 +1,5 @@
-import React, { MutableRefObject, memo, useEffect, useRef, useState } from 'react'
-import {
-  Alert,
-  Animated,
-  NativeScrollEvent,
-  NativeSyntheticEvent,
-  Platform,
-} from 'react-native'
+import React, { memo, useEffect, useRef, useState } from 'react'
+import { Alert, StyleSheet } from 'react-native'
 
 import { useMutation, useQueryClient, useQuery } from 'react-query'
 
@@ -32,8 +26,7 @@ import {
 
 import { LikesProfileProps } from '.'
 import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
-import RoundButton from '../../components/RoundButton'
-import DislikeIcon from '../../assets/icons/dislike_2.png'
+
 import { storage } from '../../utils/storage'
 import { IS_OUT_OF_LIKES } from '../../constants/storage'
 
@@ -49,27 +42,18 @@ import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 
 import { RecommendedUser } from '../../fetchers/users.types'
-import { styles } from '../Discover/Discover'
-import MessageIconRegular from '../../assets/icons/match_icon.png'
+
 import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
 import { LikesYouHeader } from './component/LikesYouHeader'
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
-import {
-  SCROLL_VIEW_TOP_DISCOVER,
-  STATUSBAR_HEIGHT,
-  contentScrollY,
-  setContentScrollY,
-} from '../../constants/animation'
+import { SCREEN_HEIGHT } from '../../constants'
 
 import { Box } from '../../components/Box'
 
-import { isIOS } from '../../utils/helper'
-import { LikeSkipMatchAnimation } from '../../components/LikeSkipMatchAnimation'
 import LinearGradient from 'react-native-linear-gradient'
 import { palette } from '../../theme'
 
- let currentIndex = 0
+let currentIndex = 0
 
 const LikesProfileScreen = ({
   route,
@@ -79,38 +63,22 @@ const LikesProfileScreen = ({
   const { interestedUsersData } = useSelector((state: RootState) => state.likes)
   const [user, setUser] = useState<RecommendedUser | null>(
     interestedUsersData && interestedUsersData[route?.params?.index]
-  ) //
-  const [isLoading, setLoading] = useState(false)
+  )
+
   // const [currentIndex, setCurrentIndex] = useState<number>(
   //   route?.params?.index
   // )
 
   useEffect(() => {
-currentIndex = route?.params?.index
+    currentIndex = route?.params?.index
   }, [route?.params?.index])
- 
 
   const queryClient = useQueryClient()
   const { user: authUser } = useSelector((state: RootState) => state.auth)
-  const [isScrollEnabled, setScrollEnabled] = useState<boolean>(true)
-  const [headerComponentHeight, setHeaderComponentHeight] = useState<
-    number | null
-  >(null)
- 
-  const isScrolling = useRef(false) as MutableRefObject<boolean>
-
 
   const dispatch = useDispatch<AppDispatch>()
 
-  const elementWithCommentsWrapperRef = useRef()
-  const commentedElementRef = useRef()
-  const discoverProfileRef = useRef()
   const headerRef = useRef()
-  const discoveryHeaderRef = useRef()
-  const likeSkipMatchAnimationRef = useRef()
-  const transformBtn = useRef(new Animated.Value(0)).current
-  const scrollDown = useRef(false) as MutableRefObject<boolean>
- 
 
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
@@ -165,8 +133,6 @@ currentIndex = route?.params?.index
     }
   )
 
-
- 
   const nextRecommendation = () => {
     const index = currentIndex + 1
 
@@ -176,9 +142,7 @@ currentIndex = route?.params?.index
     } else {
       navigation.goBack()
     }
-
   }
- 
 
   // eslint-disable-next-line
   const { mutate: mutateReportOrUnmatchGrade } = useMutation(
@@ -192,7 +156,6 @@ currentIndex = route?.params?.index
         dispatch(getUserInterestedThunk())
       },
       onMutate: async () => {
-     
         dispatch(getUserInterestedThunk())
         // advanceToNextRecommendation('dislike')
       },
@@ -215,17 +178,13 @@ currentIndex = route?.params?.index
   }
 
   const onPressLikeHandler = () => {
-    setLikesDecisionVisible(false)
+    // TODO:
   }
-
-  
 
   const openLikesDecision = (id: string, type: LikeType) => {
-    // setLikesDecisionVisible(true)
     setLikesMedia({ id, type })
   }
-  const [isLikesDecisionVisible, setLikesDecisionVisible] =
-    useState<boolean>(false)
+
   const [selectedMedia, setLikesMedia] = useState<{
     id: string
     type: 'image' | 'quote'
@@ -237,7 +196,6 @@ currentIndex = route?.params?.index
     // }
     // actionSheet.current.show()
   }
- 
 
   const headerZIndex = useSharedValue(0)
   const headerStyle = useAnimatedStyle(() => ({
@@ -245,98 +203,86 @@ currentIndex = route?.params?.index
     zIndex: interpolate(headerZIndex.value, [0, 1], [-10, 99999]),
   }))
   const controlHeaderVisibility = (value: number, duration = 300) => {
- 
     headerZIndex.value = withTiming(value, { duration })
   }
-  
- 
-  
- 
+
   const discoverStyleOpacity = useSharedValue(1)
   const discoverStyleContainerStyle = useAnimatedStyle(() => ({
     opacity: discoverStyleOpacity.value,
   }))
 
-
   return (
     <>
       <LinearGradient
-      style={{ height: SCREEN_HEIGHT, padding: 0, margin: 0 }}
-      colors={[palette.white, palette.gradientBg]}
-      locations={[0.50, 0.75]}>
-        
-        
-        { <Reanimated.View style={headerStyle}>  
-          <LikesYouHeader
+        style={styles.container}
+        colors={[palette.white, palette.gradientBg]}
+        locations={[0.5, 0.75]}>
+        {
+          <Reanimated.View style={headerStyle}>
+            <LikesYouHeader
+              ref={headerRef}
+              name={user?.first_name}
+              // setHeaderComponentHeight={setHeaderComponentHeight}
+              navigation={navigation}
+            />
+          </Reanimated.View>
+        }
 
-          ref={headerRef}
-          name={user?.first_name}
-          // setHeaderComponentHeight={setHeaderComponentHeight}
-          navigation={navigation}
-        />
-        </Reanimated.View>}
-    
-          {
-            <Reanimated.View>
-              {user && (
-                <Box>
-                  {user?.interested &&
-                    (!user.liked_image_id || !user?.liked_quote_id) && (
-                      <Box height={25}></Box>
-                    )}
-                  <Reanimated.View style={discoverStyleContainerStyle}>
-                    <DiscoverProfile
-                      controlHeaderVisibility={(v: number, duration = 300) => {
-
-                        controlHeaderVisibility(v, duration)
-                      }}
-                      nextRecommendation={nextRecommendation}
-                      
-                      hasCommentedElement={
-                          (user?.liked_image_id ||
-                            user?.liked_quote_id)
-                          ? true
-                          : false
-                      }
-                 
-                      mutateUpsertGrade={mutateUpsertGrade}
-                      from={'likes'}
-                      id={selectedMedia?.id as string}
-                      type={selectedMedia?.type}
-                  
-                      setShowTab={setShowTab}
-                     
-                      showActionSheet={showActionSheet}
-                      sendLike={onPressLikeHandler}
-                   
-                    
-                      // ref={discoverProfileRef}
-                      user={{ ...user, interested: true }}
-                      onPressLike={openLikesDecision}
-                      // isOutOfLikes={isOutOfLikes}
-                      hideLikeButton={true}
-                      // setAnimationStatus={setAnimationStatus}
-                      // parenScrollViewRef={scrollViewRef}
-                      // isScrolling={isScrolling?.current}
-                      isMatchDecision={user?.interested}
-                      setLoading={setLoading}
-                      isEmpty={false}
-                      
-                      isSubscribe={authUser?.subscription?.is_subscribed}
-                    />
-                  </Reanimated.View>
-                </Box>
-              )}
-            </Reanimated.View>
-          }
-        
+        {
+          <Reanimated.View>
+            {user && (
+              <Box>
+                {user?.interested &&
+                  (!user.liked_image_id || !user?.liked_quote_id) && (
+                    <Box height={25}></Box>
+                  )}
+                <Reanimated.View style={discoverStyleContainerStyle}>
+                  <DiscoverProfile
+                    controlHeaderVisibility={(v: number, duration = 300) => {
+                      controlHeaderVisibility(v, duration)
+                    }}
+                    nextRecommendation={nextRecommendation}
+                    hasCommentedElement={
+                      user?.liked_image_id || user?.liked_quote_id
+                        ? true
+                        : false
+                    }
+                    mutateUpsertGrade={mutateUpsertGrade}
+                    from={'likes'}
+                    id={selectedMedia?.id as string}
+                    type={selectedMedia?.type}
+                    setShowTab={setShowTab}
+                    showActionSheet={showActionSheet}
+                    sendLike={onPressLikeHandler}
+                    // ref={discoverProfileRef}
+                    user={{ ...user, interested: true }}
+                    onPressLike={openLikesDecision}
+                    // isOutOfLikes={isOutOfLikes}
+                    hideLikeButton={true}
+                    // setAnimationStatus={setAnimationStatus}
+                    // parenScrollViewRef={scrollViewRef}
+                    // isScrolling={isScrolling?.current}
+                    isMatchDecision={user?.interested}
+                    setLoading={() => {
+                      // TODO: add loader
+                    }}
+                    isEmpty={false}
+                    isSubscribe={authUser?.subscription?.is_subscribed}
+                  />
+                </Reanimated.View>
+              </Box>
+            )}
+          </Reanimated.View>
+        }
       </LinearGradient>
-   
     </>
   )
 }
 
-export default memo(LikesProfileScreen, (preProps, newProps) => {
- 
+export default memo(LikesProfileScreen, () => {
   return true
+})
+
+const styles = StyleSheet.create({
+  container: { height: SCREEN_HEIGHT, padding: 0, margin: 0 },
 })

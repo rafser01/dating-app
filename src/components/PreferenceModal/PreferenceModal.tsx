@@ -30,14 +30,18 @@ import Modal from 'react-native-modal'
 
 const HIT_SLOP = { bottom: 20, left: 20, right: 10, top: 20 }
 
-const PreferenceModal = ({ visible, onRequestClose: close }: PreferenceModalProps) => {
+const PreferenceModal = ({
+  visible,
+  onRequestClose: close,
+}: PreferenceModalProps) => {
   const queryClient = useQueryClient()
   const theme = useTheme()
   const { top } = useSafeAreaInsets()
   const [shouldLoading, setLoadingState] = useState<boolean>(false)
   const [modalChange, setModalChange] = useState<boolean>(false)
-  const { user, defaultDistancePointer, defaultAgeRange } =
-    useSelector((state: RootState) => state?.auth)
+  const { user, defaultDistancePointer, defaultAgeRange } = useSelector(
+    (state: RootState) => state?.auth
+  )
 
   const dispatch = useDispatch<AppDispatch>()
   const [multiSliderValue, setMultiSliderValue] =
@@ -50,18 +54,12 @@ const PreferenceModal = ({ visible, onRequestClose: close }: PreferenceModalProp
   const [distance_value] = useDebounce(distance, 500)
   const [multipleSliderLazyValue] = useDebounce(multiSliderValue, 500)
   const onRequestClose = () => {
-    if(isLoading){
+    if (isLoading) {
       setLoadingState(true)
       return
     }
     close()
   }
-  /* eslint-disable @typescript-eslint/no-unused-vars */
-  // remove after refactor
-  // const [selectDistance, setSelectDistance] = useState<boolean>(
-  //   preference?.see_people_slightly_further_away || false
-  // )
-  
 
   const { mutate: mutateUpdateUserPreference, isLoading } = useMutation(
     (body: TUserPreference) => updateUserPreference(body),
@@ -75,7 +73,7 @@ const PreferenceModal = ({ visible, onRequestClose: close }: PreferenceModalProp
     }
   )
   useEffect(() => {
-    if(!isLoading && shouldLoading){
+    if (!isLoading && shouldLoading) {
       setLoadingState(false)
       close()
     }
@@ -99,8 +97,6 @@ const PreferenceModal = ({ visible, onRequestClose: close }: PreferenceModalProp
     }
   }, [distance_value, multipleSliderLazyValue[0], multipleSliderLazyValue[1]])
 
-
-
   return (
     <Portal>
       <Modal
@@ -111,11 +107,11 @@ const PreferenceModal = ({ visible, onRequestClose: close }: PreferenceModalProp
         animationType="slide">
         <Margin mt={`${top}px`} />
         {/* =-=-= Modal Header :: text = Settings =-=-= */}
-        {
-          shouldLoading ? <Box style={[StyleSheet.absoluteFill, styles.loader]}>
-          <Indicator color={palette.grey5} size={40} />
-          </Box> : null
-        }
+        {shouldLoading ? (
+          <Box style={[StyleSheet.absoluteFill, styles.loader]}>
+            <Indicator color={palette.grey5} size={40} />
+          </Box>
+        ) : null}
         <Box
           flexDirection="row"
           alignItems="flex-end"
@@ -260,5 +256,5 @@ const styles = StyleSheet.create({
     height: 25,
     width: 25,
   },
-  loader: {justifyContent: 'center', alignItems: 'center'}
+  loader: { justifyContent: 'center', alignItems: 'center' },
 })
