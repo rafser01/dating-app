@@ -169,7 +169,9 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             dynamicCSS('width', '70%'),
             styles.fontWeightForAndroidHeader,
           ]}>
-          {translate('settings.hereWhatCome')}
+          {user?.subscription?.is_subscribed
+            ? translate('settings.hereWhatCome')
+            : translate('settings.getSeenSooner')}
         </RestyleText>
         {connected &&
         (!user?.subscription || user?.subscription?.from_award) ? (

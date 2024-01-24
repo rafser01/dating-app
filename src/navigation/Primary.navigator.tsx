@@ -368,7 +368,7 @@ export const PrimaryNavigator = () => {
         tabBarStyle: {
           backgroundColor: palette.tintBlack,
           paddingTop: isIOS() ? 0 : 5,
-          height: '9%',
+          height: SCREEN_HEIGHT * 0.09,
           paddingBottom: isIOS() ? 15 : 0,
           position: 'absolute',
           transform: [

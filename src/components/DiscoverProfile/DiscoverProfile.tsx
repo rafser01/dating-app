@@ -77,11 +77,11 @@ import RoundButton from '../RoundButton'
 import DislikeIcon from '../../assets/icons/dislike_2.png'
 import MessageIconRegular from '../../assets/icons/match_icon.png'
 
-import { ActivityIndicator } from 'react-native-paper'
 import { LikeSkipMatchAnimation } from '../LikeSkipMatchAnimation'
 
 import { LikeAnimation } from '../LikeSkipMatchAnimation/LikeAnimation'
 import { MatchAnimation } from '../LikeSkipMatchAnimation/MatchAnimation'
+
 let elementPosition = null
 let elementZIndex = null
 let prevOffset = 0
@@ -112,7 +112,7 @@ const Component = ({
   // advanceToNextRecommendation,
   hasCommentedElement,
   isSubscribe,
-  controlHeaderVisibility,
+  controlHeaderVisibility: showHideHeader,
   // rootOpacityChange,
   // animateNextProfile,
   nextRecommendation,
@@ -130,41 +130,45 @@ const Component = ({
   )
   const navigation = useNavigation()
 
-  const userQuotesData = user?.quotes || [
-    {
-      id: '621eb1c2-2682-4031-8622-aa5bf111e979',
-      quote: 'God first',
-      order_index: 0,
-      prompt: {
-        id: '03a3cfec-05a5-41dd-b7e3-ce56b569838e',
-        text: "I'm most thankful for",
-        category: 'My faith',
-        preview: 'Christ dying for our sins',
-      },
-    },
-    {
-      id: '799c38a9-8007-4038-b713-9a0f0c75a001',
-      quote: 'That believe in God',
-      order_index: 1,
-      prompt: {
-        id: '95e18697-f367-4b11-adc5-efd00f65ef06',
-        text: "I'm the type of Catholic who",
-        category: 'My faith',
-        preview: 'Prays to St. Anthony when I lose something.',
-      },
-    },
-    {
-      id: 'd57e541f-1993-4f46-90c4-abb49697873a',
-      quote: 'Ready for a serious and long term relationship',
-      order_index: 2,
-      prompt: {
-        id: 'ac06e794-3cbd-4cac-9b2f-f764d7b6684d',
-        text: 'I want someone who',
-        category: 'My type',
-        preview: 'Can call me on my BS.',
-      },
-    },
-  ]
+  const controlHeaderVisibility = (v: number, duration: number) => {
+    showHideHeader && showHideHeader(v, duration)
+  }
+  const userQuotesData = user?.quotes || []
+  //  || [
+  //   {
+  //     id: '621eb1c2-2682-4031-8622-aa5bf111e979',
+  //     quote: 'God first',
+  //     order_index: 0,
+  //     prompt: {
+  //       id: '03a3cfec-05a5-41dd-b7e3-ce56b569838e',
+  //       text: "I'm most thankful for",
+  //       category: 'My faith',
+  //       preview: 'Christ dying for our sins',
+  //     },
+  //   },
+  //   {
+  //     id: '799c38a9-8007-4038-b713-9a0f0c75a001',
+  //     quote: 'That believe in God',
+  //     order_index: 1,
+  //     prompt: {
+  //       id: '95e18697-f367-4b11-adc5-efd00f65ef06',
+  //       text: "I'm the type of Catholic who",
+  //       category: 'My faith',
+  //       preview: 'Prays to St. Anthony when I lose something.',
+  //     },
+  //   },
+  //   {
+  //     id: 'd57e541f-1993-4f46-90c4-abb49697873a',
+  //     quote: 'Ready for a serious and long term relationship',
+  //     order_index: 2,
+  //     prompt: {
+  //       id: 'ac06e794-3cbd-4cac-9b2f-f764d7b6684d',
+  //       text: 'I want someone who',
+  //       category: 'My type',
+  //       preview: 'Can call me on my BS.',
+  //     },
+  //   },
+  // ]
   const { calculate, marginTopOfTitle, marginTopOfComment } =
     useAnimationUtilities({ component: { width: 0, height: 0 } })
   const userQuotes = userQuotesData || []
@@ -476,9 +480,7 @@ const Component = ({
       containerScale.value = withTiming(0, { duration: 400 })
 
       advanceToNextRecommendation(type)
-      setTimeout(() => {
-        callback && callback()
-      }, 3000)
+      callback && callback()
       // // commonStyleScale.value = withTiming(1, { duration: DURATION_D }, () => {
       //   advanceToNextRecommendation &&
       //     runOnJS(advanceToNextRecommendation)(type)
@@ -732,6 +734,17 @@ const Component = ({
       }
     }
   }, [numberOfProfilesExplored])
+
+  useEffect(() => {
+    if (from != 'discover') return
+    if (isEmpty && isDiscoverEmptyScreenVisible.value == 0) {
+      discoverEmptyScreenZIndex.value = 1
+      isDiscoverEmptyScreenVisible.value = withTiming(1, { duration: 300 })
+    } else if (isEmpty == false && isDiscoverEmptyScreenVisible.value == 1) {
+      isDiscoverEmptyScreenVisible.value = withTiming(0, { duration: 300 })
+      discoverEmptyScreenZIndex.value = -1
+    }
+  }, [isEmpty])
 
   const titleViewGroupOpacity = useSharedValue(1)
 
@@ -1170,21 +1183,22 @@ const Component = ({
 
   const discoverContentTranslateY = useSharedValue(0)
   // const discoverContentOpacity = useSharedValue(1)
-  const discoverContentStyle = useAnimatedStyle(() => ({
-    transform: [
-      {
-        translateY: interpolate(
-          discoverContentTranslateY.value,
-          [0, 1],
-          [0, SCREEN_HEIGHT * 0.25]
-        ),
-      },
-    ],
-    // opacity: interpolate(discoverContentOpacity.value, [1, 0], [1, 0]),
-    marginTop: SCROLL_VIEW_TOP_DISCOVER,
-    // justifyContent: 'center',
-    // alignItems: 'center',
-  }))
+  const discoverContentStyle = useAnimatedStyle(() => {
+    const margin_top = is_from_discover_or_likes ? SCROLL_VIEW_TOP_DISCOVER : 0
+    return {
+      transform: [
+        {
+          translateY: interpolate(
+            discoverContentTranslateY.value,
+            [0, 1],
+            [0, SCREEN_HEIGHT * 0.25]
+          ),
+        },
+      ],
+      // opacity: interpolate(discoverContentOpacity.value, [1, 0], [1, 0]),
+      marginTop: margin_top,
+    }
+  })
 
   // const containerOpacity = useSharedValue(1)
   const containerScale = useSharedValue(1)
@@ -1202,18 +1216,50 @@ const Component = ({
   }, [containerScale.value])
   const renderPromptsLoader = () => {
     return (
-      <Animated.View style={styles.promptsLoader}>
-        <ActivityIndicator size={'small'} color={palette.gradientBg} />
+      // <Animated.View style={styles.promptsLoader}>
+      //   <ActivityIndicator size={'small'} color={palette.gradientBg} />
+      // </Animated.View>
+      null
+    )
+  }
+  const isDiscoverEmptyScreenVisible = useSharedValue(0)
+  const discoverEmptyScreenZIndex = useSharedValue(-1)
+  const discoverEmptyScreenStyle = useAnimatedStyle(() => {
+    return {
+      opacity: isDiscoverEmptyScreenVisible.value,
+      transform: [
+        {
+          scale: interpolate(discoverEmptyScreenZIndex.value, [-1, 1], [0, 1]),
+        },
+      ],
+      zIndex: interpolate(
+        discoverEmptyScreenZIndex.value,
+        [-1, 1],
+        [-100, 100]
+      ),
+      position: 'absolute',
+      width: SCREEN_WIDTH,
+      height: SCREEN_HEIGHT,
+    }
+  }, [discoverEmptyScreenZIndex.value])
+  const renderDiscoverEmptyScreen = () => {
+    return (
+      <Animated.View style={discoverEmptyScreenStyle}>
+        {isEmpty && renderComponent ? renderComponent() : null}
       </Animated.View>
     )
   }
+  const is_from_discover_or_likes = from == 'discover' || from == 'likes'
   return (
     <>
       <Animated.View style={containerStyle}>
-        {!isEmpty ? (
+        {
           <Animated.ScrollView
             style={discoverContentStyle}
-            contentContainerStyle={dynamicCSS('alignItems', 'center')}
+            contentContainerStyle={{
+              ...dynamicCSS('alignItems', 'center'),
+              paddingBottom: SCREEN_HEIGHT * 0.09,
+            }}
             showsVerticalScrollIndicator={false}
             scrollEventThrottle={20}
             onScroll={onScroll}
@@ -1229,7 +1275,7 @@ const Component = ({
             {renderFullScreenBlur()}
 
             {renderCommentedElement()}
-            {user ? ( // Non scrolled title
+            {user && is_from_discover_or_likes ? ( // Non scrolled title
               <Animated.View
                 onLayout={(event) => {
                   if (event?.nativeEvent?.layout?.height) {
@@ -1769,18 +1815,17 @@ const Component = ({
               </ChildBlurView>
             )}
           </Animated.ScrollView>
-        ) : from == 'discover' ? (
-          renderComponent()
-        ) : null}
+        }
 
         {!isEmpty && renderTitleAnimation()}
         {!isEmpty && renderComment()}
+        {renderDiscoverEmptyScreen()}
       </Animated.View>
       {renderSkipAnimation()}
       {renderLikeAnimation()}
       {renderMatchAnimation()}
 
-      {!isEmpty && renderCircleFloatingButtons()}
+      {!isEmpty && is_from_discover_or_likes && renderCircleFloatingButtons()}
 
       {/* <DiscoverProfileBottomView /> */}
     </>

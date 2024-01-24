@@ -45,7 +45,7 @@ const Animation: React.FC<Props> = forwardRef(
       ),
     }))
 
-    const mathImageStyle = useAnimatedStyle(
+    const matchImageStyle = useAnimatedStyle(
       () => ({
         height: 30,
         width: 30,
@@ -125,7 +125,7 @@ const Animation: React.FC<Props> = forwardRef(
     return (
       <Animated.View style={viewGroupStyle}>
         <Animated.Image
-          style={mathImageStyle}
+          style={matchImageStyle}
           source={MatchIcon}
           resizeMode="contain"
         />

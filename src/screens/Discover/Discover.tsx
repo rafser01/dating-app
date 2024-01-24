@@ -476,6 +476,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         if (recommendations?.current?.length <= 2) {
           refetchRecommendations()
         }
+        dispatch(setLoader(false))
         dispatch(setNumberOfLikesSentIncrementThunk(null))
         dispatch(updateMatchedApiResponse(response))
         dispatch(getUserThunk()) // should open survey modal or not based on updated user data
@@ -860,12 +861,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                 <DiscoverProfile
                   renderComponent={() => {
                     return (
-                      <Animated.View style={{ height: SCREEN_HEIGHT }}>
-                        <DiscoverEmptyState
-                          isLocationEnabled={true}
-                          onPreferencePopup={() => setShowPreferenceModal(true)}
-                        />
-                      </Animated.View>
+                      // <Animated.View style={{ height: SCREEN_HEIGHT }}>
+                      <DiscoverEmptyState
+                        isLocationEnabled={true}
+                        onPreferencePopup={() => setShowPreferenceModal(true)}
+                      />
+                      // </Animated.View>
                     )
                   }}
                   isEmpty={!recommendedUser && !loadingUserRecommendations}

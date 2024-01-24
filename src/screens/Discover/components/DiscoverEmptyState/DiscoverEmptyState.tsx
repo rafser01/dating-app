@@ -25,12 +25,14 @@ const DiscoverEmptyState = ({ onPreferencePopup }: DiscoverEmptyStateProps) => {
   const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
   const [shouldLoading, setStatusOfLoader] = useState<boolean>(false)
   useEffect(() => {
+    if (!user) return
     ampli.youAreOutOfUsers({
       metro: user?.metro?.name || 'unknown',
       state: user?.metro?.state || 'unknown',
     })
   }, [])
   useEffect(() => {
+    if (!user) return
     async function updateLocation() {
       setStatusOfLoader(true)
       const permission = await PermissionHandler.requestLocationPermission()
