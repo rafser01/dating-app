@@ -84,11 +84,11 @@ const Animation: React.FC<Props> = forwardRef(
     )
 
     useImperativeHandle(ref, () => ({
-      onMatchAnimation: () => {
+      onMatchAnimation: (callBack: () => void) => {
         // rootOpacityChange(0, 1)
         const runNextProfile = () => {
           nextRecommendation()
-
+          callBack && callBack()
           // setTimeout(() => {
           //   resetValues()
           // }, 1000);

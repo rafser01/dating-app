@@ -140,9 +140,10 @@ const Animation: React.FC<Props> = forwardRef(
     )
 
     useImperativeHandle(ref, () => ({
-      onSkipAction: () => {
+      onSkipAction: (callBack: () => void) => {
         const runNextProfile = () => {
           nextRecommendation()
+          callBack && callBack()
           setTimeout(() => {
             isAnimating.value = withTiming(1, { duration: 300 }, () => {
               // isAnimating.value = 0

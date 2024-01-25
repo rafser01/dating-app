@@ -1024,14 +1024,17 @@ const Component = ({
     opacity: interpolate(transformBtn.value, [-1, 0, 1], [0, 1, 1]),
     zIndex: 2,
   }))
+  const shiftTop = () => {
+    topRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
+  }
 
   const advanceToNextRecommendation = (type: 'match' | 'like' | 'dislike') => {
     if (type == 'like') {
-      likeAnimationRef?.current?.onLikeAction()
+      likeAnimationRef?.current?.onLikeAction(shiftTop)
     } else if (type == 'match') {
-      matchAnimationRef?.current?.onMatchAnimation()
+      matchAnimationRef?.current?.onMatchAnimation(shiftTop)
     } else if (type == 'dislike') {
-      likeSkipMatchAnimationRef?.current?.onSkipAction()
+      likeSkipMatchAnimationRef?.current?.onSkipAction(shiftTop)
     }
   }
   const resetCenteredElement = () => {
@@ -1066,7 +1069,7 @@ const Component = ({
 
   const handleDislike = async () => {
     advanceToNextRecommendation('dislike')
-
+    controlHeaderVisibility(0, DURATION_C)
     await mutateUpsertGrade({
       recipient_user_id: user?.id,
       liked: false,
