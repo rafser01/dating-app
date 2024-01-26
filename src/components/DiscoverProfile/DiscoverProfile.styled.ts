@@ -7,6 +7,7 @@ import { typography } from '../../theme/typography'
 import { scale } from '../../utils/media'
 import { palette } from '../../theme'
 import { ELEMENT_INITIAL_HEIGHT } from '../../constants'
+import { IS_IOS } from '../../constants/breakpoint'
 
 const ABOUT_FONT_SIZE = SCREEN_WIDTH * 0.0675
 
@@ -38,7 +39,7 @@ export const UpgradeModalContainer = styled.View`
 export const DiscoverProfileBottomView = styled(View)`
   margin-bottom: 100px;
 `
-
+export const MARGIN_BOTTOM_OF_BOTTOM_NAV = IS_IOS ? 90 : SCREEN_HEIGHT * .17
 export const styles = StyleSheet.create({
   matchDecisionName: {
     fontSize: 26,
@@ -85,7 +86,7 @@ export const styles = StyleSheet.create({
     zIndex: 1000,
   },
   roundButtonContainer: {
-    bottom: 90,
+    bottom: MARGIN_BOTTOM_OF_BOTTOM_NAV,
     position: 'absolute',
     justifyContent: 'space-between',
     flexDirection: 'row',
