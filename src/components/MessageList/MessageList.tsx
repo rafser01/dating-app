@@ -200,29 +200,27 @@ const MessageList = ({ authUser, conversation }: Props) => {
 
   useEffect(() => {
     const formatMsgs = getFormattedMessages()
-    const formatMsgsWithStartTheChat = formatMsgs?.map(
-      (message, index, arr) => {
-        const otherUser = conversationUserChat?.nickname
-        const firstMessage = arr.length - 1
-        const secondMessage = arr.length - 2
-        const isGenarated = !!(
-          index === firstMessage || index === secondMessage
-        )
-        if (
+
+    const formatMsgsWithStartTheChat = formatMsgs?.map((message, index) => {
+      const otherUser = conversationUserChat?.nickname
+
+      if (
+        (message?.text
+          ?.toLowerCase()
+          ?.includes('to start the chat'.toLowerCase()) ||
           message?.text
             ?.toLowerCase()
-            ?.includes('to start the chat'.toLowerCase()) &&
-          isGenarated
-        ) {
-          return {
-            ...message,
-            text: `Start the chat with ${otherUser}`,
-            genarated: true,
-          }
+            ?.includes('start the chat with'.toLowerCase())) &&
+        index < 3
+      ) {
+        return {
+          ...message,
+          text: `Start the chat with ${otherUser}`,
+          genarated: index < 2 ? true : false,
         }
-        return message
       }
-    )
+      return message
+    })
 
     if (messages?.length != formatMsgsWithStartTheChat?.length) {
       formatMsgsWithStartTheChat &&
