@@ -1061,6 +1061,9 @@ const Component = ({
     })
 
     showHideHeartIcon(true)
+    if (user?.interested) {
+      showCommentedElement()
+    }
     setTimeout(() => {
       if (scrolled.current) {
         controlHeaderVisibility(1, DURATION_C * 1.5)
