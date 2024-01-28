@@ -25,6 +25,7 @@ type Props = {
   setInputText: (v: string) => void
   style?: ViewStyle
 }
+let isUnmounted = false
 export const TextBox: React.FC<Props> = ({
   type,
   setBottomMargin,
@@ -33,12 +34,16 @@ export const TextBox: React.FC<Props> = ({
 }) => {
   const remainingCharacterLimit = 180 - inputText.length
   useEffect(() => {
-    Keyboard.addListener('keyboardWillShow', (evt) => {
+    const willShow = Keyboard.addListener('keyboardWillShow', (evt) => {
       setBottomMargin && setBottomMargin(evt.endCoordinates.height)
     })
-    Keyboard.addListener('keyboardWillHide', () => {
+    const willHide = Keyboard.addListener('keyboardWillHide', () => {
       setBottomMargin && setBottomMargin(0)
     })
+    return () => {
+      willShow.remove()
+      willHide.remove()
+    }
   }, [])
 
   useEffect(() => {
@@ -49,8 +54,12 @@ export const TextBox: React.FC<Props> = ({
   }, [])
 
   useEffect(() => {
+    isUnmounted = false
     upperKeyboard.value = withTiming(height, { duration: 700 })
-  })
+    return () => {
+      isUnmounted = true
+    }
+  }, [])
 
   const animatedBorderRadius = useSharedValue<number>(1)
   const commentInputWidth = useSharedValue<number>(0)
@@ -137,6 +146,7 @@ export const TextBox: React.FC<Props> = ({
           upperKeyboard.value = withTiming(0, { duration: 700 })
         }}
         onContentSizeChange={(event) => {
+          if (isUnmounted == true) return
           setHeight(Math.floor(event.nativeEvent.contentSize.height))
         }}
         style={[

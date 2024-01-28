@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef, useState } from 'react'
+import React, { memo, useEffect, useState } from 'react'
 import { Alert, StyleSheet } from 'react-native'
 
 import { useMutation, useQueryClient, useQuery } from 'react-query'
@@ -77,8 +77,6 @@ const LikesProfileScreen = ({
   const { user: authUser } = useSelector((state: RootState) => state.auth)
 
   const dispatch = useDispatch<AppDispatch>()
-
-  const headerRef = useRef()
 
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
@@ -220,7 +218,6 @@ const LikesProfileScreen = ({
         {
           <Reanimated.View style={headerStyle}>
             <LikesYouHeader
-              ref={headerRef}
               name={user?.first_name}
               // setHeaderComponentHeight={setHeaderComponentHeight}
               navigation={navigation}

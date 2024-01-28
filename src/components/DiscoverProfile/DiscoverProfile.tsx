@@ -81,6 +81,7 @@ import { LikeSkipMatchAnimation } from '../LikeSkipMatchAnimation'
 
 import { LikeAnimation } from '../LikeSkipMatchAnimation/LikeAnimation'
 import { MatchAnimation } from '../LikeSkipMatchAnimation/MatchAnimation'
+import { Box } from '../Box'
 
 let elementPosition = null
 let elementZIndex = null
@@ -1218,12 +1219,7 @@ const Component = ({
     }
   }, [containerScale.value])
   const renderPromptsLoader = () => {
-    return (
-      // <Animated.View style={styles.promptsLoader}>
-      //   <ActivityIndicator size={'small'} color={palette.gradientBg} />
-      // </Animated.View>
-      null
-    )
+    return <Box />
   }
   const isDiscoverEmptyScreenVisible = useSharedValue(0)
   const discoverEmptyScreenZIndex = useSharedValue(-1)

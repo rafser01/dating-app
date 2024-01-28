@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react'
+import React from 'react'
 import { Text, StyleSheet } from 'react-native'
 import Animated, {
   useAnimatedStyle,
@@ -17,56 +17,54 @@ import {
 } from './DiscoverHeader.styled'
 import { theme } from '../../../theme'
 
-const DiscoverHeader = forwardRef(
-  (
-    {
-      title,
-      iconProps,
-      renderIcon,
-      remove,
-      name,
-    }: // setHeaderComponentHeight,
-    DiscoverHeaderProps,
-    // eslint-disable-next-line
-    ref
-  ) => {
-    const { top } = useSafeAreaInsets()
+const DiscoverHeader = (
+  {
+    title,
+    iconProps,
+    renderIcon,
+    remove,
+    name,
+  }: // setHeaderComponentHeight,
+  DiscoverHeaderProps,
+  // eslint-disable-next-line
+  ref
+) => {
+  const { top } = useSafeAreaInsets()
 
-    const rootBlurViewOpacity = useSharedValue(1)
-    const containerAnimation = useAnimatedStyle(() => {
-      return {
-        opacity: rootBlurViewOpacity.value,
-      }
-    })
+  const rootBlurViewOpacity = useSharedValue(1)
+  const containerAnimation = useAnimatedStyle(() => {
+    return {
+      opacity: rootBlurViewOpacity.value,
+    }
+  })
 
-    return (
-      <>
-        {/* <AnimatedBlurView blurAmount={20} reducedTransparencyFallbackColor={'white'} blurType='material' style={[StyleSheet.absoluteFill,  rootBlurViewStyle, {position: 'absolute',height: headerComponentHeight}, { marginLeft: -20, marginRight: -20 }]} /> */}
-        <Animated.View
-          style={[style.container, style.scrolledDesign, containerAnimation]}
-          // onLayout={(event) => {
-          //   setHeaderComponentHeight &&
-          //     event?.nativeEvent?.layout &&
-          //     setHeaderComponentHeight(event?.nativeEvent?.layout?.height)
-          // }}
-        >
-          <DiscoverHeaderTitleContainer>
-            <Text style={styles.titleScrolled}>{name}</Text>
-          </DiscoverHeaderTitleContainer>
+  return (
+    <>
+      {/* <AnimatedBlurView blurAmount={20} reducedTransparencyFallbackColor={'white'} blurType='material' style={[StyleSheet.absoluteFill,  rootBlurViewStyle, {position: 'absolute',height: headerComponentHeight}, { marginLeft: -20, marginRight: -20 }]} /> */}
+      <Animated.View
+        style={[style.container, style.scrolledDesign, containerAnimation]}
+        // onLayout={(event) => {
+        //   setHeaderComponentHeight &&
+        //     event?.nativeEvent?.layout &&
+        //     setHeaderComponentHeight(event?.nativeEvent?.layout?.height)
+        // }}
+      >
+        <DiscoverHeaderTitleContainer>
+          <Text style={styles.titleScrolled}>{name}</Text>
+        </DiscoverHeaderTitleContainer>
 
-          <DiscoverHeaderIconContainer top={top}>
-            {iconProps && <IconButton {...iconProps} />}
-            {renderIcon && remove ? renderIcon : null}
-          </DiscoverHeaderIconContainer>
+        <DiscoverHeaderIconContainer top={top}>
+          {iconProps && <IconButton {...iconProps} />}
+          {renderIcon && remove ? renderIcon : null}
+        </DiscoverHeaderIconContainer>
 
-          <Margin mt={SCREEN_HEIGHT * 0.055} />
-          {!remove && <Text style={styles.title}>{title}</Text>}
-          {/*{!remove && <Divider mt={7.5} style={{ width: SCREEN_WIDTH }} />} */}
-        </Animated.View>
-      </>
-    )
-  }
-)
+        <Margin mt={SCREEN_HEIGHT * 0.055} />
+        {!remove && <Text style={styles.title}>{title}</Text>}
+        {/*{!remove && <Divider mt={7.5} style={{ width: SCREEN_WIDTH }} />} */}
+      </Animated.View>
+    </>
+  )
+}
 
 export default DiscoverHeader
 
