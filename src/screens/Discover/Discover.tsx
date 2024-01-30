@@ -484,12 +484,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           queryKey: [QUERY_USER_REMAINING_LIKES],
         })
         await queryClient.invalidateQueries({ queryKey: ['Counters'] })
-        if (recommendedUser) {
-          if (user) await sendGradeAnalytics(user, recommendedUser, response)
-          if (response.matched_user) {
-            dispatch(getConversationsThunk())
-            await queryClient.invalidateQueries({ queryKey: ['Matches'] })
-          }
+        if (response.matched_user) {
+          dispatch(getConversationsThunk())
+          await queryClient.invalidateQueries({ queryKey: ['Matches'] })
+        }
+        if (most_recent_viewed_user.current) {
+          if (user)
+            await sendGradeAnalytics(
+              user,
+              most_recent_viewed_user.current,
+              response
+            )
+        }
+        if (most_recent_viewed_user?.current?.interested) {
+          dispatch(getUserInterestedThunk())
         }
       },
       // eslint-disable-next-line
@@ -513,6 +521,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       },
       onMutate: () => {
         dispatch(setLoader(true))
+        most_recent_viewed_user.current = recommendedUser
       },
       onSettled: () => {
         dispatch(setLoader(false))
@@ -592,7 +601,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     /** End of control functions */
   }
   const scrollPercentRef = useRef(0)
-  // const elementWithCommentsWrapperRef = useRef()
+  const most_recent_viewed_user = useRef(null)
   useEffect(() => {
     if (Platform.OS == 'android') {
       if (scrollPercentRef?.current > 4) {

@@ -1077,7 +1077,7 @@ const Component = ({
     await mutateUpsertGrade({
       recipient_user_id: user?.id,
       liked: false,
-      source: 'discover',
+      source: from,
     })
   }
 
@@ -1252,6 +1252,9 @@ const Component = ({
     )
   }
   const is_from_discover_or_likes = from == 'discover' || from == 'likes'
+  const padding_bottom = is_from_discover_or_likes
+    ? SCREEN_HEIGHT * 0.09
+    : SCREEN_HEIGHT * 0.12
   return (
     <>
       <Animated.View style={containerStyle}>
@@ -1260,7 +1263,7 @@ const Component = ({
             style={discoverContentStyle}
             contentContainerStyle={{
               ...dynamicCSS('alignItems', 'center'),
-              paddingBottom: SCREEN_HEIGHT * 0.09,
+              paddingBottom: padding_bottom,
             }}
             showsVerticalScrollIndicator={false}
             scrollEventThrottle={20}
