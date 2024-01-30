@@ -1,4 +1,5 @@
 import Config from 'react-native-config'
+import { SCREEN_WIDTH } from './layout'
 
 export const SIGN_UP_SCREENS = {
   SIGN_UP_WELCOME_SCREEN: 'SIGN_UP_WELCOME_SCREEN',
@@ -29,3 +30,5 @@ export const IOS_FEEDBACK_LINK = `https://itunes.apple.com/us/app/appName/${APPL
 export const ANDROID_FEEDBACK_LINK = `https://play.google.com/store/apps/details?id=com.bauhauslabs.koin`
 
 export const MAX_RESPONSE_TIME = 12000
+export const ELEMENT_INITIAL_HEIGHT = 110
+export const WIDTH_HEIGHT_ELEMENT = Math.round(SCREEN_WIDTH * 0.8)

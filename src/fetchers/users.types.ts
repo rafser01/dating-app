@@ -113,6 +113,13 @@ export type TUser = {
   email_enabled_marketing?: boolean
   matches_tutorial_watched?: boolean
   paused?: boolean
+  heard_about_us?:
+    | 'word_of_mouth'
+    | 'advertisement'
+    | 'search_result'
+    | 'organization'
+    | 'gather_contacted'
+    | 'other'
 }
 export type PENDING_STEP =
   | 'SIGN_IN_SCREEN'
@@ -145,6 +152,7 @@ export type RecommendedUser = TUser & {
   liked_image_id: string | null
   liked_quote_id: string | null
   super_like: boolean
+  quotes: TUserQuote[]
 }
 
 export interface Metro {

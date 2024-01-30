@@ -43,20 +43,21 @@ const EmailNotificationsModal: React.FC<EmailNotificationsProps> = ({
     } else {
       setIsEnableAllEmail(true)
     }
-    setIsEnableALikes(email_enabled_new_likes)
-    setIsEnableMatches(email_enabled_new_matches)
-    setIsEnableAlMessage(email_enabled_new_messages)
-    setIsEnableForAnnouncements(email_enabled_marketing)
-    setIsEnableForLikesRefresh(email_enabled_likes_refresh)
   }, [])
-  const [isEnableALikes, setIsEnableALikes] = useState(false)
-  const [isEnableMatches, setIsEnableMatches] = useState(false)
-  const [isEnableAMessages, setIsEnableAlMessage] = useState(false)
+  const [isEnableALikes, setIsEnableALikes] = useState(email_enabled_new_likes)
+  const [isEnableMatches, setIsEnableMatches] = useState(
+    email_enabled_new_matches
+  )
+  const [isEnableAMessages, setIsEnableAlMessage] = useState(
+    email_enabled_new_messages
+  )
   const [isEnableForAnnouncements, setIsEnableForAnnouncements] =
     useState(false)
   const [isEnableForLikesRefresh, setIsEnableForLikesRefresh] = useState(false)
 
   const [isEnableAllEmail, setIsEnableAllEmail] = useState(false)
+
+  const [hasUpdated, setUpdateFlag] = useState(false)
 
   useEffect(() => {
     if (
@@ -70,21 +71,17 @@ const EmailNotificationsModal: React.FC<EmailNotificationsProps> = ({
     } else {
       setIsEnableAllEmail(false)
     }
-
-    mutateUpdateUserProfile({
-      email_enabled_likes_refresh: isEnableForLikesRefresh,
-      email_enabled_marketing: isEnableForAnnouncements,
-      email_enabled_new_likes: isEnableALikes,
-      email_enabled_new_matches: isEnableMatches,
-      email_enabled_new_messages: isEnableAMessages,
-    })
-  }, [
-    isEnableALikes,
-    isEnableAMessages,
-    isEnableForLikesRefresh,
-    isEnableMatches,
-    isEnableForAnnouncements,
-  ])
+    if (hasUpdated) {
+      mutateUpdateUserProfile({
+        email_enabled_likes_refresh: isEnableForLikesRefresh,
+        email_enabled_marketing: isEnableForAnnouncements,
+        email_enabled_new_likes: isEnableALikes,
+        email_enabled_new_matches: isEnableMatches,
+        email_enabled_new_messages: isEnableAMessages,
+      })
+      setUpdateFlag(false)
+    }
+  }, [hasUpdated])
 
   const updateAll = (v: boolean) => {
     setIsEnableALikes(v)
@@ -145,13 +142,17 @@ const EmailNotificationsModal: React.FC<EmailNotificationsProps> = ({
         <NewOption
           title={translate('accountModal.newLikes')}
           isActive={isEnableALikes}
-          onChangeAction={(v) => setIsEnableALikes(v)}
+          onChangeAction={(v) => {
+            setIsEnableALikes(v)
+            setUpdateFlag(true)
+          }}
         />
         <NewOption
           title={translate('accountModal.newMatches')}
           isActive={isEnableMatches}
           onChangeAction={(v) => {
             setIsEnableMatches(v)
+            setUpdateFlag(true)
           }}
         />
         <NewOption
@@ -159,6 +160,7 @@ const EmailNotificationsModal: React.FC<EmailNotificationsProps> = ({
           isActive={isEnableAMessages}
           onChangeAction={(v) => {
             setIsEnableAlMessage(v)
+            setUpdateFlag(true)
           }}
         />
         <NewOption
@@ -166,6 +168,7 @@ const EmailNotificationsModal: React.FC<EmailNotificationsProps> = ({
           isActive={isEnableForLikesRefresh}
           onChangeAction={(v) => {
             setIsEnableForLikesRefresh(v)
+            setUpdateFlag(true)
           }}
           // desc={translate('accountModal.ExclusiverOffers')}
         />
@@ -174,6 +177,7 @@ const EmailNotificationsModal: React.FC<EmailNotificationsProps> = ({
           isActive={isEnableForAnnouncements}
           onChangeAction={(v) => {
             setIsEnableForAnnouncements(v)
+            setUpdateFlag(true)
           }}
           desc={translate('accountModal.WhatsNewOnGather')}
         />

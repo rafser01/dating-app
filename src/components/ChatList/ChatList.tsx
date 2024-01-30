@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import { StyleSheet, TouchableOpacity, ScrollView } from 'react-native'
 
 import ChatItem from '../ChatItem'
@@ -125,7 +125,20 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
     ),
     opacity: interpolate(isExpandingTheirTern.value, [0, 1], [0, 1]),
   }))
-
+  const theirTurnViewGroupMarginTop = useSharedValue(0)
+  const theirTurnViewGroup = useAnimatedStyle(() => {
+    return {
+      marginTop: theirTurnViewGroupMarginTop.value,
+      paddingTop: 10,
+    }
+  }, [yourTernConversations?.length])
+  useEffect(() => {
+    if (yourTernConversations?.length == 0) {
+      theirTurnViewGroupMarginTop.value = -70
+    } else {
+      theirTurnViewGroupMarginTop.value = 0
+    }
+  }, [yourTernConversations?.length])
   return (
     <>
       {isConversationsLoading && <FullScreenLoader />}
@@ -188,7 +201,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
           </Animated.View>
         </Box>
 
-        <Box style={dynamicCSS('paddingTop', 10)}>
+        <Animated.View style={theirTurnViewGroup}>
           {/** Their Tern */}
           {
             <>
@@ -240,7 +253,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
               />
             ))}
           </Animated.View>
-        </Box>
+        </Animated.View>
       </AnimatedScrollView>
     </>
   )

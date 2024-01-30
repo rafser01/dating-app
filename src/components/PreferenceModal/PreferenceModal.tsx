@@ -5,7 +5,7 @@ import { StyleSheet, TouchableOpacity } from 'react-native'
 import Slider from '@react-native-community/slider'
 import { useTheme } from 'styled-components'
 import MultiSlider from '@ptomasroos/react-native-multi-slider'
-
+import { MaterialIndicator as Indicator } from 'react-native-indicators'
 import { useSelector } from 'react-redux'
 
 import { updateUserPreference } from '../../fetchers/users'
@@ -30,14 +30,18 @@ import Modal from 'react-native-modal'
 
 const HIT_SLOP = { bottom: 20, left: 20, right: 10, top: 20 }
 
-const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
+const PreferenceModal = ({
+  visible,
+  onRequestClose: close,
+}: PreferenceModalProps) => {
   const queryClient = useQueryClient()
   const theme = useTheme()
   const { top } = useSafeAreaInsets()
-
+  const [shouldLoading, setLoadingState] = useState<boolean>(false)
   const [modalChange, setModalChange] = useState<boolean>(false)
-  const { user, defaultDistancePointer, defaultAgeRange, preference } =
-    useSelector((state: RootState) => state?.auth)
+  const { user, defaultDistancePointer, defaultAgeRange } = useSelector(
+    (state: RootState) => state?.auth
+  )
 
   const dispatch = useDispatch<AppDispatch>()
   const [multiSliderValue, setMultiSliderValue] =
@@ -49,14 +53,15 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
 
   const [distance_value] = useDebounce(distance, 500)
   const [multipleSliderLazyValue] = useDebounce(multiSliderValue, 500)
+  const onRequestClose = () => {
+    if (isLoading) {
+      setLoadingState(true)
+      return
+    }
+    close()
+  }
 
-  /* eslint-disable @typescript-eslint/no-unused-vars */
-  // remove after refactor
-  const [selectDistance, setSelectDistance] = useState<boolean>(
-    preference?.see_people_slightly_further_away || false
-  )
-
-  const { mutate: mutateUpdateUserPreference } = useMutation(
+  const { mutate: mutateUpdateUserPreference, isLoading } = useMutation(
     (body: TUserPreference) => updateUserPreference(body),
     {
       onSuccess: () => {
@@ -67,6 +72,12 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
       },
     }
   )
+  useEffect(() => {
+    if (!isLoading && shouldLoading) {
+      setLoadingState(false)
+      close()
+    }
+  }, [isLoading])
 
   const handleMultiSliderValuesChange = (values: number[]) =>
     setMultiSliderValue(values)
@@ -96,6 +107,11 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
         animationType="slide">
         <Margin mt={`${top}px`} />
         {/* =-=-= Modal Header :: text = Settings =-=-= */}
+        {shouldLoading ? (
+          <Box style={[StyleSheet.absoluteFill, styles.loader]}>
+            <Indicator color={palette.grey5} size={40} />
+          </Box>
+        ) : null}
         <Box
           flexDirection="row"
           alignItems="flex-end"
@@ -240,4 +256,5 @@ const styles = StyleSheet.create({
     height: 25,
     width: 25,
   },
+  loader: { justifyContent: 'center', alignItems: 'center' },
 })

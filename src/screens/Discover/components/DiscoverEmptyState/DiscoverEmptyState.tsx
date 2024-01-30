@@ -1,8 +1,7 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import { DiscoverEmptyStateProps } from './DiscoverEmptyState.props'
 import {
-  DiscoverEmptyStateConatainer,
   DiscoverEmptyStateIcon,
   DiscoverEmptyStateTexts,
   DiscoverEmptyStateText,
@@ -15,20 +14,43 @@ import { translate } from '../../../../i18n'
 import { ampli } from '../../../../ampli'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../../../store'
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../../constants'
+import { Platform, StyleSheet } from 'react-native'
+import { Box } from '../../../../components/Box'
+import { PermissionHandler } from '../../../../utils/permission-handler'
+import { FullScreenLoader } from '../../../../components/Loader/FullScreenLoader'
 
-const DiscoverEmptyState = ({
-  isLocationEnabled,
-  onPreferencePopup,
-}: DiscoverEmptyStateProps) => {
+const DiscoverEmptyState = ({ onPreferencePopup }: DiscoverEmptyStateProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
+  const [isLocationEnabled, setIsLocationEnabled] = useState<boolean>(true)
+  const [shouldLoading, setStatusOfLoader] = useState<boolean>(false)
   useEffect(() => {
+    if (!user) return
     ampli.youAreOutOfUsers({
       metro: user?.metro?.name || 'unknown',
       state: user?.metro?.state || 'unknown',
     })
   }, [])
+  useEffect(() => {
+    if (!user) return
+    async function updateLocation() {
+      setStatusOfLoader(true)
+      const permission = await PermissionHandler.requestLocationPermission()
+      setStatusOfLoader(false)
+      setIsLocationEnabled(permission)
+    }
+    if (Platform.OS == 'android') {
+      setTimeout(() => {
+        updateLocation()
+      }, 2000)
+    } else {
+      updateLocation()
+    }
+  }, [])
+
   return (
-    <DiscoverEmptyStateConatainer>
+    <Box style={styles.container}>
+      {shouldLoading ? <FullScreenLoader /> : null}
       <DiscoverEmptyStateIcon source={DiscoverEmptyStateImage} />
       <DiscoverEmptyStateTexts>
         {!isLocationEnabled ? (
@@ -47,8 +69,20 @@ const DiscoverEmptyState = ({
           {translate('discover.widenPreferences')}
         </DiscoverEmptyStateButtonText>
       </DiscoverEmptyStateButton>
-    </DiscoverEmptyStateConatainer>
+    </Box>
   )
 }
 
 export default DiscoverEmptyState
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 20,
+    paddingHorizontal: SCREEN_WIDTH * 0.05,
+    marginTop: -(SCREEN_HEIGHT * 0.1),
+  },
+})

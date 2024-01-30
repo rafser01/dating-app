@@ -75,8 +75,17 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
   }
 
   const onSubmitHandler = async () => {
-    await logAmplitude(surveyList.filter((item) => item.checked)[0].title)
-    mutateUpdateUserProfile({ has_seen_survey: true })
+    try {
+      const item = surveyList.filter((item) => item.checked)[0]
+      logAmplitude(surveyList.filter((item) => item.checked)[0].title)
+      mutateUpdateUserProfile({
+        has_seen_survey: true,
+        heard_about_us: item.key as string,
+      })
+    } catch (error) {
+      // capture into sentry
+      captureException(error as Error, '', '')
+    }
   }
 
   const logAmplitude = async () => {
@@ -124,6 +133,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
                   <ReStyleButtonContainer
                     backgroundColor={isDisabled() ? 'grey6' : 'primary'}
                     style={styles.submitButtonContainer}
+                    disabled={isDisabled()}
                     onPress={onSubmitHandler}>
                     <RestyleText
                       fontFamily={typography['poppins-semibold']}

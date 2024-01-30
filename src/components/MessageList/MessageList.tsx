@@ -200,8 +200,31 @@ const MessageList = ({ authUser, conversation }: Props) => {
 
   useEffect(() => {
     const formatMsgs = getFormattedMessages()
-    if (messages?.length != formatMsgs?.length) {
-      formatMsgs && setConversationMessages(formatMsgs)
+    let generatedMessageOccupied = false
+    const formatMsgsWithStartTheChat = formatMsgs?.map((message) => {
+      const otherUser = conversationUserChat?.nickname
+      if (
+        (message?.text
+          ?.toLowerCase()
+          ?.includes('to start the chat'.toLowerCase()) ||
+          message?.text
+            ?.toLowerCase()
+            ?.includes('start the chat with'.toLowerCase())) &&
+        generatedMessageOccupied == false
+      ) {
+        generatedMessageOccupied = true
+        return {
+          ...message,
+          text: `Start the chat with ${otherUser}`,
+          genarated: true,
+        }
+      }
+      return message
+    })
+
+    if (messages?.length != formatMsgsWithStartTheChat?.length) {
+      formatMsgsWithStartTheChat &&
+        setConversationMessages(formatMsgsWithStartTheChat)
     }
   }, [
     messagesList[conversation?.channel_url],
@@ -225,6 +248,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
         const isInitialMessage = formatMsgs?.filter((item) =>
           item?.text?.toLowerCase().includes('start the chat'.toLowerCase())
         )
+
         if (isInitialMessage?.length > 0) {
           const first_acted_user =
             first_like_or_prompt?.user_id == authUser?.id
@@ -261,7 +285,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
             payload.createdAt = new Date(
               first_like_or_prompt?.created_at
             ).getTime()
+
             payload.text = conversationUserGrades?.comment || `Liked your photo`
+
             formatMsgs?.splice(formatMsgs?.length, 0, payload)
           } else if (first_like_or_prompt?.quote_id) {
             if (!userQuotesData || !conversationUserQuotesData) return
@@ -579,7 +605,6 @@ const MessageList = ({ authUser, conversation }: Props) => {
         ) => {
           const previousMessageDate = props.previousMessage?.createdAt as number
           const messageDate = props.currentMessage?.createdAt as number
-
           const dayString = isToday(messageDate)
             ? 'Today, '
             : isYesterday(messageDate)

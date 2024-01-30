@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { memo, useEffect } from 'react'
 import { StyleSheet, TouchableOpacity } from 'react-native'
 import Divider from '../Divider'
 import { useSendbirdContext } from '../../contexts/senbird'
@@ -80,7 +80,10 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
   )
 }
 
-export default ChatItem
+export default memo(
+  ChatItem,
+  (preProps, newProps) => preProps.authUser.id === newProps.authUser.id
+)
 
 const styles = StyleSheet.create({
   nickNameStyle: {

@@ -1,0 +1,136 @@
+import React, { forwardRef, memo, useImperativeHandle } from 'react'
+
+import Animated, {
+  interpolate,
+  interpolateColor,
+  runOnJS,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from 'react-native-reanimated'
+
+import { palette } from '../../theme'
+
+import MatchIcon from '../../assets/icons/match_icon.png'
+
+type Props = {
+  source?: 'DISCOVER' | 'LIKE'
+  rootOpacityChange: (v: number, d: number) => void
+  nextRecommendation: () => void
+  // animateNextProfile: (v: number, d: number) => void
+}
+
+const Animation: React.FC<Props> = forwardRef(
+  ({ nextRecommendation, resetCenteredElement }, ref) => {
+    const isAnimatingMatch = useSharedValue(0)
+    const isAnimating = useSharedValue(0)
+    const isAnimatingGB = useSharedValue(0)
+    const viewGroupStyle = useAnimatedStyle(() => ({
+      position: 'absolute',
+      backgroundColor: interpolateColor(
+        isAnimatingGB.value,
+        [0, 0.01, 0.99, 1],
+        [palette.transparent, palette.white, palette.white, palette.transparent]
+      ),
+      left: 0,
+      right: 0,
+      bottom: 0,
+      top: 0,
+      opacity: interpolate(isAnimating.value, [0, 0.5, 0.8, 1], [0, 1, 1, 0]),
+      zIndex: interpolate(
+        isAnimating.value,
+        [0, 0.01, 0.6, 1],
+        [-200, 1000, 1000, 0]
+      ),
+    }))
+
+    const matchImageStyle = useAnimatedStyle(
+      () => ({
+        height: 30,
+        width: 30,
+        marginTop: -250,
+        transform: [
+          {
+            scale: interpolate(
+              isAnimatingMatch.value,
+              [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1],
+              [1.2, 1.3, 1.4, 1.5, 1.6, 1.75, 2.5, 1.8, 1.4, 0]
+            ),
+          },
+          // {
+          //   translateY: interpolate(
+          //     isAnimatingMatch.value,
+          //     inputs,
+          //     [0, -50, -60, -60]
+          //   ),
+          // },
+        ],
+        opacity: interpolate(
+          isAnimatingMatch.value,
+          [0, 0.2, 0.4, 0.6, 1],
+          [0, 0.5, 0.5, 0.5, 0.2]
+        ),
+        flex: 1,
+        alignSelf: 'center',
+        // marginTop: -(SCREEN_HEIGHT * 0.1),
+        zIndex: interpolate(
+          isAnimatingMatch.value,
+          [0, 0.6, 1],
+          [0, 10000, 10000]
+        ),
+      }),
+      [isAnimatingMatch.value]
+    )
+
+    useImperativeHandle(ref, () => ({
+      onMatchAnimation: (callBack: () => void) => {
+        // rootOpacityChange(0, 1)
+        const runNextProfile = () => {
+          nextRecommendation()
+          callBack && callBack()
+          // setTimeout(() => {
+          //   resetValues()
+          // }, 1000);
+          setTimeout(() => {
+            resetCenteredElement()
+            isAnimating.value = withTiming(1, { duration: 300 }, () => {
+              // isAnimating.value = 0
+              // runOnJS(animateNextProfile)(0,400)
+            })
+            isAnimatingMatch.value = withTiming(1, { duration: 300 }, () => {
+              // isAnimatingDislike.value = 0
+              runOnJS(resetValues)()
+            })
+          }, 200)
+        }
+
+        isAnimating.value = withDelay(200, withTiming(0.6, { duration: 1 }))
+        isAnimatingMatch.value = withDelay(
+          200,
+          withTiming(0.6, { duration: 400 }, () => {
+            isAnimatingGB.value = withTiming(0.6, { duration: 1 })
+
+            runOnJS(runNextProfile)()
+          })
+        )
+      },
+    }))
+
+    const resetValues = () => {
+      isAnimatingMatch.value = 0
+      isAnimating.value = 0
+      isAnimatingGB.value = 0
+    }
+    return (
+      <Animated.View style={viewGroupStyle}>
+        <Animated.Image
+          style={matchImageStyle}
+          source={MatchIcon}
+          resizeMode="contain"
+        />
+      </Animated.View>
+    )
+  }
+)
+export const MatchAnimation = memo(Animation, () => true)

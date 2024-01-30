@@ -90,7 +90,7 @@ const Tab = createBottomTabNavigator()
 export const PrimaryNavigator = () => {
   const dispatch = useDispatch<AppDispatch>()
   const { currentRoute } = useRouteContext()
-  const [showTab, setShowTab] = useState<boolean>(true)
+  // const [showTab, ] = useState<boolean>(true)
   const [transform] = useState(new Animated.Value(0))
   const { updateBadge } = useNotificationBadge()
   const queryClient = useQueryClient()
@@ -250,22 +250,30 @@ export const PrimaryNavigator = () => {
     }
   }, [isSendBirdConnected])
 
-  const getValue = () => {
-    switch (currentRoute) {
-      case 'CHATS_SCREEN':
-        setShowTab(false)
-        return 0
-      default:
-        return showTab ? 1 : 0
-    }
-  }
-  useEffect(() => {
+  // const getValue = () => {
+  //   switch (currentRoute) {
+  //     case 'CHATS_SCREEN':
+  //       setShowTab(false)
+  //       return 0
+  //     default:
+  //       return showTab ? 1 : 0
+  //   }
+  // }
+  // useEffect(() => {
+  // Animated.timing(transform, {
+  //   toValue: getValue(),
+  //   duration: 1000,
+  //   useNativeDriver: true,
+  // }).start()
+  // }, [showTab])
+  const setShowTab = (value: boolean) => {
+    const toValue = value ? 1 : 0
     Animated.timing(transform, {
-      toValue: getValue(),
-      duration: 1000,
+      toValue,
+      duration: 400,
       useNativeDriver: true,
     }).start()
-  }, [showTab])
+  }
 
   const isRequireToken = () => {
     if (
@@ -360,7 +368,7 @@ export const PrimaryNavigator = () => {
         tabBarStyle: {
           backgroundColor: palette.tintBlack,
           paddingTop: isIOS() ? 0 : 5,
-          height: '9%',
+          height: SCREEN_HEIGHT * 0.09,
           paddingBottom: isIOS() ? 15 : 0,
           position: 'absolute',
           transform: [
