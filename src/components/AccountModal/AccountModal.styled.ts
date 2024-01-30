@@ -3,7 +3,7 @@ import { Modal, StyleSheet, View } from 'react-native'
 import { IconButton } from 'react-native-paper'
 
 import Text from '../../components/Text'
-import { theme } from '../../theme'
+import { palette, theme, typography } from '../../theme'
 
 export const AccountModalContent = styled(Modal)`
   justify-content: flex-start;
@@ -111,7 +111,9 @@ export const styles = StyleSheet.create({
   },
   accordianContainer: {
     paddingHorizontal: 0,
-    backgroundColor: theme.colors.white,
+    backgroundColor: palette.white,
+    fontFamily: typography['poppins-semibold'],
+    fontSize: 25,
   },
   marginRight: {
     marginRight: 20,
@@ -120,6 +122,43 @@ export const styles = StyleSheet.create({
     marginTop: 10,
   },
   marginLeft: { marginLeft: -5 },
+  modalHeader: {
+    position: 'relative',
+    borderBottomWidth: 1,
+    borderBottomColor: palette.divider,
+  },
+  listItemTextStyle: {
+    fontFamily: typography['poppins-medium'],
+    fontSize: 14,
+    color: palette.black,
+  },
+  listItemHeaderStyle: {
+    fontFamily: typography['poppins-medium'],
+    fontSize: 14,
+    color: palette.black,
+  },
+  closeIcon: {
+    position: 'absolute',
+    alignSelf: 'flex-end',
+    right: 20,
+    top: 30,
+  },
+  closeImage: { width: 12, height: 12 },
+  loader: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: palette.gradientBgLight,
+    opacity: 0.9,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  buttonStyle: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
 })
 
 export const LegalItem = styled.TouchableOpacity`

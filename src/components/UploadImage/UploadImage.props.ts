@@ -12,4 +12,5 @@ export interface UploadImageProps {
   showMessage?: (show: boolean) => void
   setAlertImagesRequirement?: Dispatch<SetStateAction<boolean>>
   loading?: boolean
+  isPostEdit?: boolean
 }

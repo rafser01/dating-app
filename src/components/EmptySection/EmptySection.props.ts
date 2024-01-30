@@ -5,4 +5,5 @@ export type EmptySectionProps = {
   Svg?: React.Component
   Image?: React.Component
   description?: string
+  loading?: boolean
 }

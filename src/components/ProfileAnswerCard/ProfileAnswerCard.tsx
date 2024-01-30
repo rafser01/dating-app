@@ -1,14 +1,11 @@
 import React from 'react'
-import { Platform, Text } from 'react-native'
+import { Text } from 'react-native'
 import Loader from '../Loader'
 import { ProfileAnswerCardProps } from './ProfileAnswerCard.props'
-import {
-  ProfileAnswerCardContainer,
-  ProfileAnswerCardLoader,
-  styles,
-} from './ProfileAnswerCard.styles'
+import { ProfileAnswerCardLoader, styles } from './ProfileAnswerCard.styles'
 import { Box } from '../Box'
 import { SCREEN_WIDTH } from '../../constants'
+import { RestyleText } from '../ReStyleText'
 
 function ProfileAnswerCard({
   question,
@@ -16,7 +13,6 @@ function ProfileAnswerCard({
   loading,
   isAnimate,
 }: ProfileAnswerCardProps) {
-  const dynamicStyles = Platform.OS === 'ios' ? styles.shadow : styles.elevation
   const animateStyle = isAnimate
     ? {
         width: '95%',
@@ -26,10 +22,23 @@ function ProfileAnswerCard({
         height: '95%',
       }
     : {}
+
+  const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
+  const TEXT_CONTAINER_WIDTH = SCREEN_WIDTH * 0.8
+
   return (
-    <ProfileAnswerCardContainer style={[dynamicStyles, animateStyle]}>
-      <Box width={SCREEN_WIDTH * 0.7}>
-        <Text style={styles.question}>{question}</Text>
+    <Box
+      borderRadius={8}
+      backgroundColor="white"
+      width={CONTAINER_WIDTH}
+      style={[animateStyle, styles.paddingContainer]}>
+      <Box width={TEXT_CONTAINER_WIDTH}>
+        <RestyleText
+          numberOfLines={1}
+          ellipsizeMode="tail"
+          style={styles.question}>
+          {question}
+        </RestyleText>
         <Text numberOfLines={8} ellipsizeMode="tail" style={styles.answer}>
           {answer}
         </Text>
@@ -39,7 +48,7 @@ function ProfileAnswerCard({
           <Loader />
         </ProfileAnswerCardLoader>
       )}
-    </ProfileAnswerCardContainer>
+    </Box>
   )
 }
 

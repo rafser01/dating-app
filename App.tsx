@@ -183,10 +183,10 @@ const App = () => {
           ampli.appForeground()
           addAppStateBreadCrumbs('foreground')
           // TODO: For iOS, Background service (remote notification) not trigged in task-manager, so once app is foregrounded, fetch counters, likes and messages
-          if (Platform.OS == 'ios') {
-            store?.dispatch(getConversationsThunk())
-            await updateBadge(queryClient)
-          }
+          // if (Platform.OS == 'ios') {
+          //   store?.dispatch(getConversationsThunk())
+          //   await updateBadge(queryClient)
+          // }
         } else if (nextAppState === 'background') {
           const currentTime = new Date().getTime()
           const diff = Math.abs(currentTime - foreGroundStart.current) / 1000

@@ -1,12 +1,12 @@
 import React, { forwardRef, useImperativeHandle, useState } from 'react'
-import { StyleSheet, ViewStyle } from 'react-native'
-import Animated, { useAnimatedStyle } from 'react-native-reanimated'
+import { ViewStyle } from 'react-native'
 import { ampli } from '../../../ampli'
 import { translate } from '../../../i18n'
 import { Action } from '../../../screens/LikesDecision/component/Action'
 import { TextBox } from '../../../screens/LikesDecision/component/TextBox'
 import { TUpsertGradeRequest } from '../../../fetchers/grades.types'
 import { TUser } from '../../../fetchers/users.types'
+import { Box } from '../../Box'
 
 type Props = {
   remainingSuperLikes: number
@@ -19,6 +19,8 @@ type Props = {
   type: 'comment' | 'message'
   isMatch: boolean
   hasSuperLikeFunc: boolean
+  isSubscribe?: boolean
+  isOutOfLikes?: boolean
 }
 
 export const Comment: React.FC<Props> = forwardRef(
@@ -34,6 +36,8 @@ export const Comment: React.FC<Props> = forwardRef(
       type,
       isMatch,
       hasSuperLikeFunc,
+      isSubscribe,
+      isOutOfLikes,
     },
     ref
   ) => {
@@ -47,7 +51,6 @@ export const Comment: React.FC<Props> = forwardRef(
     }))
     const [inputText, setInputText] = useState<string>('')
     const [textBoxStyle, setTextBoxStyle] = useState<ViewStyle>({})
-    const animatedStyled = useAnimatedStyle(() => ({}))
     const sendSuperLike = () => {
       if (remainingSuperLikes <= 0) {
         return
@@ -74,55 +77,59 @@ export const Comment: React.FC<Props> = forwardRef(
       }
       close(true, 'match')
     }
+
     return (
-      <Animated.View
-        // ref={commentViewRef}
-        style={[animatedStyled, styles.container]}>
+      <>
         <TextBox
           inputText={inputText}
           setInputText={setInputText}
           type={isMatch ? 'message' : 'comment'}
           style={textBoxStyle}
         />
-        <Action
-          sendSuperLike={sendSuperLike}
-          remainingSuperLikes={remainingSuperLikes}
-          close={() => close(false)}
-          cancelText={translate('common.cancel')}
-          hasSuperLikeFunc={hasSuperLikeFunc}
-          likesText={
-            isMatch
-              ? `${translate('likesDecision.matchWith')} ${friend?.first_name}`
-              : translate('likesDecision.send_like')
-          }
-          sendLike={() => {
-            sendLike()
-            ampli.clickSendLike()
-            const payload: TUpsertGradeRequest = {
-              recipient_user_id: friend.id,
-              liked: true,
-              source: from,
+        <Box width="92%" alignSelf="center">
+          <Action
+            sendSuperLike={sendSuperLike}
+            remainingSuperLikes={remainingSuperLikes}
+            close={() => close(false)}
+            cancelText={translate('common.cancel')}
+            hasSuperLikeFunc={hasSuperLikeFunc}
+            likesText={
+              isMatch
+                ? `${translate('likesDecision.matchWith')} ${
+                    friend?.first_name
+                  }`
+                : translate('likesDecision.send_like')
             }
-            if (type == 'image') {
-              payload.image_id = id
-            } else {
-              payload.quote_id = id
-            }
-            if (inputText?.length) {
-              if (isMatch) {
-                payload.message = inputText
-              } else {
-                payload.comment = inputText
+            sendLike={() => {
+              sendLike()
+              ampli.clickSendLike()
+              const payload: TUpsertGradeRequest = {
+                recipient_user_id: friend.id,
+                liked: true,
+                source: from,
               }
-            }
-
-            mutateUpsertGrade(payload)
-          }}
-        />
-      </Animated.View>
+              if (isMatch) {
+                payload.isMatch = true
+              }
+              if (type == 'image') {
+                payload.image_id = id
+              } else {
+                payload.quote_id = id
+              }
+              if (inputText?.length) {
+                if (isMatch) {
+                  payload.message = inputText
+                } else {
+                  payload.comment = inputText
+                }
+              }
+              mutateUpsertGrade(payload)
+            }}
+            isSubscribe={isSubscribe}
+            isOutOfLikes={isOutOfLikes}
+          />
+        </Box>
+      </>
     )
   }
 )
-const styles = StyleSheet.create({
-  container: { width: '92%', alignSelf: 'center' },
-})

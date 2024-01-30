@@ -1,63 +1,42 @@
-import React from 'react'
-import { FlatList, View, StyleSheet } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import { IconButton } from 'react-native-paper'
-import { useQuery } from 'react-query'
+import React, { useRef } from 'react'
 
-import { getPrompts } from '../../fetchers/prompts'
+import { SafeAreaView } from 'react-native-safe-area-context'
+
 import { TPrompt } from '../../fetchers/prompts.types'
-import Divider from '../Divider'
-import Text from '../Text'
-import {
-  ProfileAnswersModalHeaderButton,
-  ProfileAnswersModalHeaderRow,
-} from './ProfileAnswers.styled'
-import { translate } from '../../i18n'
-import { theme } from '../../theme'
-import { testAutomationIds } from '../../constants/testConfig'
+
+import { TUserQuote } from '../../fetchers/user_quotes.types'
+
+import { CategoryButtonGroup } from './CategoryButtonGroup'
+import { PromptsHeader } from './PromptsHeader'
+import { PromptsList } from './PromptsList'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 type Props = {
   onClose: () => void
   onSuccess: (prompt: TPrompt) => void
+  answers: TUserQuote[]
 }
 
-export const ListOfTitle: React.FC<Props> = ({ onClose, onSuccess }) => {
-  const { data: promptsData } = useQuery<TPrompt[], Error>({
-    queryKey: ['Prompts'],
-    queryFn: () => getPrompts(),
-  })
-  const prompts = promptsData || []
+export const ListOfTitle: React.FC<Props> = ({
+  onClose,
+  onSuccess,
+  answers,
+}) => {
+  const categoryButtonGroupRef = useRef()
+
+  const showHideCategory = (isEnabledAllView: boolean) => {
+    if (isEnabledAllView) {
+      categoryButtonGroupRef?.current?.hide()
+    } else {
+      categoryButtonGroupRef?.current?.show()
+    }
+  }
+
   return (
-    <SafeAreaView>
-      <FlatList
-        testID={testAutomationIds.testProfilePromtModalFlatList}
-        style={styles.container}
-        stickyHeaderIndices={[0]}
-        ListHeaderComponent={
-          <View style={styles.headerContainer}>
-            <Text align="center" size={20} weight="bold">
-              {translate('profileAnswers.selectAPrompt')}
-            </Text>
-            <ProfileAnswersModalHeaderButton style={styles.closeIconStyle}>
-              <IconButton icon="close-thick" size={18} onPress={onClose} />
-            </ProfileAnswersModalHeaderButton>
-            <Divider mt="15px" />
-          </View>
-        }
-        data={prompts}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <ProfileAnswersModalHeaderRow onPress={() => onSuccess(item)}>
-            <Text color="font">{item.text}</Text>
-          </ProfileAnswersModalHeaderRow>
-        )}
-      />
+    <SafeAreaView style={dynamicCSS('flex', 1)}>
+      <PromptsHeader showHideCategory={showHideCategory} onClose={onClose} />
+      <CategoryButtonGroup ref={categoryButtonGroupRef} answers={answers} />
+      <PromptsList onSuccess={onSuccess} />
     </SafeAreaView>
   )
 }
-
-const styles = StyleSheet.create({
-  closeIconStyle: { right: 10, top: 0 },
-  container: { marginTop: 60 },
-  headerContainer: { backgroundColor: theme.colors.white },
-})

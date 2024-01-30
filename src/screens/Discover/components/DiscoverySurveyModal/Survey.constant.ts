@@ -1,33 +1,39 @@
 export const HOW_TO_REACH_SURVEY_LIST = [
   {
     id: '1',
-    title: 'Ad on social media',
+    title: 'Word of mouth (family, friend, etc.)',
     checked: false,
+    key: 'word_of_mouth',
   },
   {
     id: '2',
-    title: `Banner in my parish`,
+    title: `An ad online (Google, Facebook, Instagram)`,
     checked: false,
+    key: 'advertisement',
   },
   {
     id: '3',
-    title: `Direct message on social media`,
+    title: `It was a search result (online, app store)`,
     checked: false,
+    key: 'search_result',
   },
   {
     id: '4',
-    title: 'Email from Gather',
+    title: "From an org I'm part of or follow",
     checked: false,
+    key: 'organization',
   },
   {
     id: '5',
-    title: 'Word of mouth, e.g. a friend',
+    title: 'Gather contacted me (email, DM, etc.)',
     checked: false,
+    key: 'gather_contacted',
   },
   {
     id: '6',
     title: 'Other',
     checked: false,
+    key: 'other',
   },
 ]
 

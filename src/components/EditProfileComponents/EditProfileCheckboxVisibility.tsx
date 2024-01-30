@@ -4,6 +4,7 @@ import { Box } from '../Box'
 import { palette } from '../../theme'
 import { RestyleText } from '../ReStyleText'
 import { translate } from '../../i18n'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 type Props = {
   checked: boolean
@@ -15,7 +16,7 @@ export const EditProfileCheckboxVisibility: React.FC<Props> = ({
 }) => {
   return (
     <Box flexDirection="row" alignItems="center">
-      <Box>
+      <Box style={dynamicCSS('marginLeft', -15)}>
         <IconButton
           icon={checked ? 'checkbox-marked' : 'checkbox-blank-outline'}
           color={palette.primary}

@@ -85,16 +85,7 @@ export const uploadImage = async (
         .then((r) => resolve(r))
         .catch((e) => reject(e))
     })
-    const s3Upload = new Promise((resolve, reject) => {
-      s3PresignedUpload({
-        contentType,
-        presignedURL: data.presigned_upload_url,
-        file: image,
-      })
-        .then((r) => resolve(r))
-        .catch((e) => reject(e))
-    })
-    await Promise.all([cloudinaryUpload, s3Upload])
+    await Promise.all([cloudinaryUpload])
     const imageReturned: TUserImage = await updateUserImage({
       ...body,
       visible: true,

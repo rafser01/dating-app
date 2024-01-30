@@ -1,37 +1,58 @@
-import React, { useState } from 'react'
-import { StyleSheet } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { ImageBackground, StyleSheet } from 'react-native'
 
 import {
-  LandingContainer,
   LandingSafeArea,
   LandingActions,
   LandingPolicy,
   LandingLogoContainer,
 } from './Loading.styled'
+import LandingBG from '../../assets/images/landing.png'
 import LandingLogo from '../../assets/icons/gather_logo_v2.png'
 import { LandingProps } from './Landing.props'
 import Button from '../../components/Button'
 import WebViewModal from '../../components/WebViewModal'
-import { Color } from '../../theme/color'
 import { testAutomationIds, Url } from '../../constants'
-import { theme } from '../../theme'
+import { palette, theme, typography } from '../../theme'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import FastImage from 'react-native-fast-image'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { Box } from '../../components/Box'
+import { RestyleText } from '../../components/ReStyleText'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+import { storage } from '../../utils'
+import { DeleteSuccess } from '../../components/PauseAccountModal/DeleteSuccessFull'
 
 const LandingScreen = ({ navigation }: LandingProps) => {
   const [termsOfServiceVisible, setTermsOfServiceVisible] = useState(false)
   const [cookiePolicyVisible, setCookiePolicyVisible] = useState(false)
   const [privacyPolicyVisible, setPrivacyPolicyVisible] = useState(false)
+  const [isDeletedModal, setDeletedConfirmModalVisibility] =
+    useState<boolean>(false)
+  useEffect(() => {
+    storage.getString('isDeleted').then((r) => {
+      if (r) {
+        setDeletedConfirmModalVisibility(true)
+        storage.remove('isDeleted')
+      }
+    })
+  }, [])
 
   return (
-    <LandingContainer>
+    <ImageBackground style={dynamicCSS('flex', 1)} source={LandingBG}>
       <WebViewModal
         uri={Url.TERMS_OF_SERVICE}
         visible={termsOfServiceVisible}
         onRequestClose={() => {
           setTermsOfServiceVisible(false)
+        }}
+      />
+      <DeleteSuccess
+        visible={isDeletedModal}
+        onCloseModal={() => {
+          setDeletedConfirmModalVisibility(false)
         }}
       />
       <WebViewModal
@@ -55,6 +76,14 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             resizeMode="contain"
             source={LandingLogo}
           />
+          <Box justifyContent="center" alignItems="center">
+            <RestyleText
+              fontFamily={typography['poppins-semibold']}
+              color="white"
+              fontSize={18}>
+              {translate('landing.funInternationalCatholic')}
+            </RestyleText>
+          </Box>
         </LandingLogoContainer>
         <LandingActions>
           <LandingPolicy style={styles.landingPolicyTextContainer}>
@@ -79,10 +108,12 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             .
           </LandingPolicy>
           <Button
-            color="white"
+            color={palette.primary}
             testID={testAutomationIds.testCreateAccount}
             textProps={{
-              color: Color.PURPLE,
+              color: palette.white,
+              font: 'poppins-semibold',
+              size: IS_BIG_SCREEN ? 15 : 14,
             }}
             onPress={() => {
               addAuthBreadCrumbs(
@@ -95,6 +126,7 @@ const LandingScreen = ({ navigation }: LandingProps) => {
             }}
             mt={20}
             tx="landing.createAccount"
+            style={styles.createAccountButton}
           />
 
           <Button
@@ -105,13 +137,20 @@ const LandingScreen = ({ navigation }: LandingProps) => {
               ampli.clickSignIn()
               navigation.push('SIGN_UP_PHONE_NUMBER_SCREEN', { login: true })
             }}
+            textProps={{
+              color: palette.white,
+              font: 'poppins-semibold',
+              size: IS_BIG_SCREEN ? 15 : 14,
+              weight: '700',
+            }}
             style={styles.buttonStyle}
             mt={10}
             tx="landing.signIn"
           />
         </LandingActions>
       </LandingSafeArea>
-    </LandingContainer>
+    </ImageBackground>
+    // </LandingContainer>
   )
 }
 
@@ -121,7 +160,10 @@ const styles = StyleSheet.create({
   landingPolicyTextContainer: {
     color: theme.colors.white,
     textAlign: 'center',
+    fontSize: 13,
+    fontFamily: typography.poppins,
   },
-  buttonStyle: { borderWidth: 2, borderColor: theme.colors.white },
+  buttonStyle: {},
   logoImage: { alignSelf: 'center', height: 100, width: 500 },
+  createAccountButton: { height: 50, marginHorizontal: 20 },
 })

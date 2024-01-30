@@ -1,22 +1,20 @@
 import React, { useMemo } from 'react'
-import { Text } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { IconButton } from 'react-native-paper'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Divider, Margin } from '../../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../../constants/layout'
 import { TabHeaderProps } from './TabHeader.props'
-import {
-  styles,
-  TabHeaderContainer,
-  TabHeaderIconContainer,
-} from './TabHeader.styled'
+import { Box } from '../../../components/Box'
+import { palette, typography } from '../../../theme'
+import { RestyleText } from '../../../components/ReStyleText'
+import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
 
-const TabHeader = ({
-  title,
-  iconProps,
-  renderIcon,
-  divider,
-}: TabHeaderProps) => {
+/* Font Size - iPhone 15
+ * title: 27
+ */
+const FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.835 : 1.075)
+
+const TabHeader = ({ title, iconProps, renderIcon }: TabHeaderProps) => {
   const { top } = useSafeAreaInsets()
 
   const shouldRenderIcon = useMemo(
@@ -25,20 +23,34 @@ const TabHeader = ({
   )
 
   return (
-    <TabHeaderContainer>
+    <Box style={styles.tabHeaderContainer}>
       {shouldRenderIcon && (
-        <TabHeaderIconContainer top={top}>
+        <Box top={top} style={styles.tabHeaderIconContainer}>
           {iconProps && <IconButton {...iconProps} />}
           {renderIcon ? renderIcon : null}
-        </TabHeaderIconContainer>
+        </Box>
       )}
-      <Margin mt={SCREEN_HEIGHT * 0.055} />
 
-      <Text style={styles.title}>{title}</Text>
-
-      {divider && <Divider mt={7.5} style={{ width: SCREEN_WIDTH }} />}
-    </TabHeaderContainer>
+      <RestyleText style={styles.title}>{title}</RestyleText>
+    </Box>
   )
 }
 
 export default TabHeader
+
+export const styles = StyleSheet.create({
+  title: {
+    fontSize: FONT_SIZE,
+    fontFamily: typography['poppins-semibold'],
+    marginLeft: 20,
+  },
+  tabHeaderIconContainer: {
+    alignSelf: 'flex-end',
+    position: 'absolute',
+    right: 10,
+  },
+  tabHeaderContainer: {
+    backgroundColor: palette.white,
+    paddingTop: SCREEN_HEIGHT * 0.125,
+  },
+})

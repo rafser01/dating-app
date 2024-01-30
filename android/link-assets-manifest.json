@@ -26,6 +26,346 @@
       "sha1": "095391a4b15e141773963345dadea270460c00df"
     },
     {
+      "path": "src/assets/fonts/OFL.txt",
+      "sha1": "8d6c34b70e3d638c82d7b5aba3f847f7d6d2c831"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-Black.ttf",
+      "sha1": "4e91803235bc44c8db587b8e3d98105ecb611c9d"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-BlackItalic.ttf",
+      "sha1": "08cf7acceaad656fce2639802e492c0b2747fe41"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-Bold.ttf",
+      "sha1": "3bc8164396c3e6c1e4fae0cf2a51ea66381c1c2d"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-BoldItalic.ttf",
+      "sha1": "352b886f06803d5c77722dc91c0313b7d2338c82"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-ExtraBold.ttf",
+      "sha1": "6f007dac8dacf714ddcfaa3132a887e6a71cf792"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-ExtraBoldItalic.ttf",
+      "sha1": "cb7ca77911e100755dec21fcebd123d3914f0af7"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-ExtraLight.ttf",
+      "sha1": "13c6360196875d19f488e709809701cb367296d6"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-ExtraLightItalic.ttf",
+      "sha1": "06556ef3605138c71d24f1fe9d4e391fe751f5e7"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-Italic.ttf",
+      "sha1": "8853c7193c21b71acb6054a2d8243147fb283360"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-Light.ttf",
+      "sha1": "0eba831cb91221e799ba55fc1b7c1805a0799623"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-LightItalic.ttf",
+      "sha1": "a08a7780fe9593c031bdbb90772ab05b1444127c"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-Medium.ttf",
+      "sha1": "cf83e7582e60ed83f67c7d68b4f7482ac9fc6958"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-MediumItalic.ttf",
+      "sha1": "86f262a5dc3116a1f53ef76974802df2b6a8afc7"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-Regular.ttf",
+      "sha1": "52f9413b264e8ecefbbf12830e3dfadebbf72986"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-SemiBold.ttf",
+      "sha1": "bb68fa19e20495d26a20308b90712bd2c6150642"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-SemiBoldItalic.ttf",
+      "sha1": "4fe585c2f76c0638df95d9b26e753525d3912172"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-Thin.ttf",
+      "sha1": "9bebfeda7e983ad8d9d78059e44f937622c42dd7"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-ThinItalic.ttf",
+      "sha1": "193eb4a66d90b17d1c2c1d96e5f218aa018e59b6"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-Black.ttf",
+      "sha1": "a52d64a33732656830aaf5d73df7623795c33057"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-BlackItalic.ttf",
+      "sha1": "1d43ff5e90f21d69cb3f6c438faf739b6d76418b"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-Bold.ttf",
+      "sha1": "33e8c476d3ec18bef4995f587f2479ac37e5c3b3"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-BoldItalic.ttf",
+      "sha1": "63d2762fc8807d837b7a3bb9c7908904474b0a0f"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-ExtraBold.ttf",
+      "sha1": "b9939134d7568450818e59c19a0901bacd7144cc"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-ExtraBoldItalic.ttf",
+      "sha1": "00ae35c57f6d8f9c5dbcddb31f017d2354aeaff6"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-ExtraLight.ttf",
+      "sha1": "4da533d4307408e81b9285b6e15bccf7ee703f67"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-ExtraLightItalic.ttf",
+      "sha1": "9de6b684cddf009a915ef093bdd9e1af92ec8274"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-Italic-VariableFont_opsz,wght.ttf",
+      "sha1": "c25dd5b75f88decc5b4a16d786e8d6afff327604"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-Italic.ttf",
+      "sha1": "cf5c5f75e0c548080eecdfd57898bbf409088ef3"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-Light.ttf",
+      "sha1": "1fc4d0a948bcfba9a7a5bd1dbde0ac3b68eef2f0"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-LightItalic.ttf",
+      "sha1": "cc14c244f1d9c9a1232e665d23026cf1e9331e0e"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-Medium.ttf",
+      "sha1": "2cb6a01c7e62841eaf8892510e48f068060df74c"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-MediumItalic.ttf",
+      "sha1": "ba29a5bdea50e1f0fe0b94537ebeb3ad0033fc9b"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-Regular.ttf",
+      "sha1": "876b9f67aec9ce94170400325a757af27d374f3d"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-SemiBold.ttf",
+      "sha1": "59193fb908608a55d4c31141ec6e8924552baf06"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-SemiBoldItalic.ttf",
+      "sha1": "72cfa655b5bf5b807fc5a0ec8b5ecf19060caca7"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4-VariableFont_opsz,wght.ttf",
+      "sha1": "7105bf3887329b7fbc3202e0f98e5cf4680e22df"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-Black.ttf",
+      "sha1": "4b086b3c3c82f218ffa6ceb2c5e7fdb2a6c63ecf"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-BlackItalic.ttf",
+      "sha1": "01c8f8fd8b8a389b1951f14add9bb60794f3a6ef"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-Bold.ttf",
+      "sha1": "2a086e120b423a11d4daea83b44961e9d23b3175"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-BoldItalic.ttf",
+      "sha1": "c600295d23d3ef4a48d631c55a441f140a2e011b"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-ExtraBold.ttf",
+      "sha1": "41a245f777dfe63075302da5cd20e873ed58fba6"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-ExtraBoldItalic.ttf",
+      "sha1": "16403e4c174c6490bbe146ccd83522803da13724"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-ExtraLight.ttf",
+      "sha1": "f8fa05c9a801bc4d2a48d5f495306d4f8f7722c9"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-ExtraLightItalic.ttf",
+      "sha1": "4cc1b1d49ebf73b365dcec1587b74eb7ff925409"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-Italic.ttf",
+      "sha1": "2dce8efb0e3e4645e701915e980920688a7ade74"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-Light.ttf",
+      "sha1": "1e3909623d31eb8e2e3f5779bd422867a929b979"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-LightItalic.ttf",
+      "sha1": "c92c693ee9da417ea360e79234b42d739b05563e"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-Medium.ttf",
+      "sha1": "7103b26f23d711fad94e83f27c3f0f7da79d87f6"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-MediumItalic.ttf",
+      "sha1": "0bb32b76e98b71509cb66b7bb99b621da78647a4"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-Regular.ttf",
+      "sha1": "6806553b85c0f677389653586d5cdc3ac54ba5a9"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-SemiBold.ttf",
+      "sha1": "2c63683b600d635d6ce7a6d4a954bde7ae5c24cc"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_18pt-SemiBoldItalic.ttf",
+      "sha1": "6822ca969ea0a7bd278f397fbbd2c9532c130dde"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-Black.ttf",
+      "sha1": "64b3b98094397bac3b106ed4786d40d1e74a3c29"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-BlackItalic.ttf",
+      "sha1": "ec734f7fcf5c9394e9c6b30f93838926d76d7a79"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-Bold.ttf",
+      "sha1": "9e6bbb1988a95f33e9a3b6d2f87e65c1c89a158e"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-BoldItalic.ttf",
+      "sha1": "d244b6daeb0eccba9e896a800367d879127d94a2"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-ExtraBold.ttf",
+      "sha1": "594b32058a4873b87d70df4d2e3704a3d869df43"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-ExtraBoldItalic.ttf",
+      "sha1": "8cda0021ad872d439573240559e63c8e400df481"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-ExtraLight.ttf",
+      "sha1": "75f1789bd8aaa17e410b4b49180f27cfc506e959"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-ExtraLightItalic.ttf",
+      "sha1": "1928d79d9b471b2b0e29a0ec9f79f0a176854590"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-Italic.ttf",
+      "sha1": "a8b5882d92d7f7d45361878f7145b3e5c2f48210"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-Light.ttf",
+      "sha1": "20ee8759cc9b4a34bac9df423fbb45855cd513b5"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-LightItalic.ttf",
+      "sha1": "75281ee9ea6cb3c393873f1906c9521f755a1ee6"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-Medium.ttf",
+      "sha1": "eae8594cb69667da34741506b2477fe84f05f92d"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-MediumItalic.ttf",
+      "sha1": "376baf6b369a35f0eeb0ad237595f4c52c110a83"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-Regular.ttf",
+      "sha1": "64229a482c5aebcacfbc3bc6dd19c6c371c31bd6"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-SemiBold.ttf",
+      "sha1": "df3287ab6b02d917edd538b38c3c92fca8a121b0"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_36pt-SemiBoldItalic.ttf",
+      "sha1": "636638077ff5e788b81ee909d14e4ecdabccc736"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-Black.ttf",
+      "sha1": "c859d5cc203c18bfbac391508515aa73dfbd1004"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-BlackItalic.ttf",
+      "sha1": "b1b13bb97798c6c195cbb82755d37893447828f8"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-Bold.ttf",
+      "sha1": "015277471bc71b6f321f150e2db3c817e607ba80"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-BoldItalic.ttf",
+      "sha1": "5a4c5b634b805187313e1f689bce84a09d392629"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-ExtraBold.ttf",
+      "sha1": "f9389fcbea91b338dcd972c91c5c7227f84abf09"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-ExtraBoldItalic.ttf",
+      "sha1": "caf26ef966637ea4a3d35d385e8d3dfebf4c664f"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-ExtraLight.ttf",
+      "sha1": "0378a5224dd070a543572da51cb83a5797d87742"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-ExtraLightItalic.ttf",
+      "sha1": "fa38c175d74e4ec5062f4a816cc6e697741388f2"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-Italic.ttf",
+      "sha1": "233666bdf0d831723114634c3015be0d623f3c90"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-Light.ttf",
+      "sha1": "cf4e6f74fa3caeda777b8a508cd55557201382b9"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-LightItalic.ttf",
+      "sha1": "ab69d261b4670b51970defa04e6ea10b0cb27d57"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-Medium.ttf",
+      "sha1": "0fcdc5e7506b531e724309e4501952e4f438ff8f"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-MediumItalic.ttf",
+      "sha1": "2b82588fa2d32992225f8d7cdce39ea45d9e4d8a"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-Regular.ttf",
+      "sha1": "2de68b6d05906adc02228965b4a13852803cea8b"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-SemiBold.ttf",
+      "sha1": "8b27391da77aa028aa4e67c000f476f38432ce3b"
+    },
+    {
+      "path": "src/assets/fonts/SourceSerif4_48pt-SemiBoldItalic.ttf",
+      "sha1": "e1aa799f8f4b28732b28e32a4f1f129fd3097973"
+    },
+    {
       "path": "src/assets/fonts/Times-Bold.ttf",
       "sha1": "c7b20d7aa2cf3235a596211acb6294999d81f36b"
     },

@@ -1,42 +1,56 @@
-import { useNavigation } from '@react-navigation/native'
-import React, { useEffect } from 'react'
+import React, { ReactNode, useEffect } from 'react'
 import { useState } from 'react'
 import { setAdjustResize, setAdjustPan } from 'rn-android-keyboard-adjust'
 
-import { KeyboardEvent, Platform, StyleSheet } from 'react-native'
+import {
+  KeyboardEvent,
+  Platform,
+  StyleSheet,
+  TextStyle,
+  ViewStyle,
+} from 'react-native'
 import { ActivityIndicator, IconButton } from 'react-native-paper'
-import { testAutomationIds } from '../../constants'
+import { SCREEN_HEIGHT, testAutomationIds } from '../../constants'
 
 import { palette } from '../../theme/palette'
 
-import { SignUpTemplateProps } from './SignUpTemplate.props'
 import {
   SignUpTemplateContainer,
   SignUpTemplateKeyboard,
-  SignUpTemplateContent,
-  SignUpTemplateView,
-  SignUpTemplateImage,
   SignUpTemplateIcon,
-  SignUpTemplateTitle,
   SignUpTemplateSubText,
-  SignUpTemplateCloseIcon,
-  SignUpTemplateDuIcon,
 } from './SignUpTemplate.styled'
 import { useKeyboardEvent } from '../../hooks/use-keyboard-event/useKeyboardEvent'
+import { RestyleText } from '../../components/ReStyleText'
+import { typography } from '../../theme'
+import { Box } from '../../components/Box'
+import { dynamicCSS } from '../../utils/styleUtils'
+
+type Props = {
+  children: ReactNode
+  disabled?: boolean
+  onNextPress?: () => void
+  title?: string
+  subtext?: string
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  icon?: any
+  loading?: boolean
+  closeIcon?: boolean
+  titleStyle?: TextStyle
+  contentStyle?: ViewStyle
+}
 
 const SignUpTemplate = ({
   children,
   onNextPress,
   disabled = true,
   loading = false,
-  closeIcon = true,
   title,
   subtext,
-  icon,
-}: SignUpTemplateProps) => {
+  titleStyle,
+  contentStyle,
+}: Props) => {
   const [inputPadding, setInputPadding] = useState(0)
-  const navigation = useNavigation()
-
   useKeyboardEvent({
     onKeyBoardWillShow: (e: KeyboardEvent) => {
       if (Platform.OS == 'ios') {
@@ -59,25 +73,16 @@ const SignUpTemplate = ({
       }
     }
   }, [])
-
   return (
-    <SignUpTemplateContainer>
+    <SignUpTemplateContainer
+      style={dynamicCSS('marginTop', SCREEN_HEIGHT * 0.17)}>
       <SignUpTemplateKeyboard behavior="height">
-        <SignUpTemplateContent>
-          {closeIcon ? (
-            <SignUpTemplateCloseIcon onPress={navigation.goBack} />
-          ) : (
-            <SignUpTemplateDuIcon />
-          )}
-          <SignUpTemplateView>
-            <SignUpTemplateImage source={icon} resizeMode="contain" />
-          </SignUpTemplateView>
-          <SignUpTemplateTitle style={styles.title}>
-            {title}
-          </SignUpTemplateTitle>
+        {/** Content */}
+        <Box style={[dynamicCSS('paddingHorizontal', 25), contentStyle]}>
+          <RestyleText style={[styles.title, titleStyle]}>{title}</RestyleText>
           {children}
           <SignUpTemplateSubText>{subtext}</SignUpTemplateSubText>
-        </SignUpTemplateContent>
+        </Box>
         {onNextPress && (
           <SignUpTemplateIcon
             isLoaction={title}
@@ -92,7 +97,7 @@ const SignUpTemplate = ({
               <IconButton
                 testID={testAutomationIds.testBtnNext}
                 icon="chevron-right"
-                color="white"
+                color={disabled ? palette.grey10 : palette.white}
                 size={38}
               />
             )}
@@ -107,7 +112,12 @@ export default SignUpTemplate
 
 const styles = StyleSheet.create({
   title: {
-    fontWeight: Platform.OS == 'ios' ? 'bold' : '500',
+    fontWeight: Platform.OS == 'ios' ? '700' : '100',
     fontSize: Platform.OS == 'ios' ? 32 : 30,
+    fontFamily:
+      Platform.OS == 'ios'
+        ? typography['sourceSerif4']
+        : typography['SourceSerif4_18pt-Bold'],
+    lineHeight: 39,
   },
 })

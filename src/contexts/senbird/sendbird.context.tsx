@@ -215,8 +215,13 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
           .matches.conversations?.data.filter(
             (conversation) => conversation?.channel_url == channelUrl
           )[0]
+        const sourceUser = store?.getState()?.auth?.user
         store.dispatch(
-          updateConversation({ ...conversation, unread_message_count: 0 })
+          updateConversation({
+            ...conversation,
+            unread_message_count: 0,
+            sourceUser,
+          })
         )
         await updateBadge(queryClient)
       })
@@ -237,7 +242,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
         async (openChannel, error) => {
           if (error) {
             captureException(
-              error as Error,
+              new Error(`getChannel error ${error}`),
               SENTRY_LOG_SENDBIRD.OPEN_CHANNEL_ISSUE,
               'Open channel issue'
             )
@@ -250,7 +255,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
             async (message: UserMessage, error) => {
               if (error) {
                 captureException(
-                  error as Error,
+                  new Error(`Sending message error ${error}`),
                   SENTRY_LOG.SENDBIRD,
                   'Sending message error'
                 )

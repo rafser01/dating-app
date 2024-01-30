@@ -9,10 +9,6 @@ import { TUserImage } from '../../fetchers/user_images.types'
 import ProgressBar from '../../components/ProgressBar'
 import { REQUIRED_PHOTOS_QUANTITY } from '../../constants/photo'
 import SignUpTemplate from '../../templates/SignUpTemplate'
-import {
-  SignUpPhotosContainer,
-  SignUpPhotosTemplateSubtitle,
-} from './SignUpPhotos.styled'
 
 import UploadImage from '../../components/UploadImage/UploadImage'
 import { translate } from '../../i18n'
@@ -22,6 +18,9 @@ import { useDispatch } from 'react-redux'
 import { useSelector } from 'react-redux'
 import { ampli } from '../../ampli'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { Box } from '../../components/Box'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { FILL_OUT_PROFILE } from '../../components/ProgressBar/ProgressBar.type'
 
 const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
   const queryClient = useQueryClient()
@@ -97,14 +96,10 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
         closeIcon={false}
         loading={loadingUpdateUserProfile}
         onNextPress={handleImagesUpload}>
-        <SignUpPhotosTemplateSubtitle>
-          {translate('signupPhotos.justBeYourself')}
-        </SignUpPhotosTemplateSubtitle>
-        <SignUpPhotosContainer>
+        <Box style={dynamicCSS('marginTop', '.1%')}>
           <UploadImage
             showPrompt={false}
             showRequired={true}
-            required={REQUIRED_PHOTOS_QUANTITY}
             onLoaded={async () => {
               await queryClient.invalidateQueries({
                 queryKey: ['UserImages', user?.id],
@@ -131,10 +126,13 @@ const SignUpPhotosScreen = ({ navigation }: SignUpPhotosProps) => {
             userImages={userImages}
             loadingCompleted={loadingCompleted}
           />
-        </SignUpPhotosContainer>
+        </Box>
       </SignUpTemplate>
 
-      <ProgressBar progress={progress} />
+      <ProgressBar
+        step={FILL_OUT_PROFILE.PHOTOS}
+        type="FILL_OUT_YOUR_PROFILE"
+      />
     </>
   )
 }

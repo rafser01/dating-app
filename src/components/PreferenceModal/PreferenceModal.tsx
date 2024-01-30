@@ -1,88 +1,67 @@
 import React, { useEffect, useState } from 'react'
 import { Divider, Portal } from 'react-native-paper'
 import { useMutation, useQueryClient } from 'react-query'
-import { View, StyleSheet } from 'react-native'
+import { StyleSheet, TouchableOpacity } from 'react-native'
 import Slider from '@react-native-community/slider'
 import { useTheme } from 'styled-components'
-import MultiSlider, { LabelProps } from '@ptomasroos/react-native-multi-slider'
-
-import { Switch } from 'react-native'
+import MultiSlider from '@ptomasroos/react-native-multi-slider'
+import { MaterialIndicator as Indicator } from 'react-native-indicators'
 import { useSelector } from 'react-redux'
 
 import { updateUserPreference } from '../../fetchers/users'
 import { TUserPreference } from '../../fetchers/users.types'
 import { PreferenceModalProps } from './PreferenceModal.props'
-import {
-  ModalPreference,
-  ModalPreferenceCloseIcon,
-  ModalPreferenceHeader,
-  ModalPreferenceLabel,
-  ModalPreferenceContainerSubtitle,
-  SliderSectionGroup,
-} from './PreferenceModal.styled'
-
 import { SCREEN_WIDTH } from '../../constants/layout'
-
-import Text from '../Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Margin from '../Margin'
 import { AppDispatch, getUserPreferenceThunk, RootState } from '../../store'
 import { IS_IOS } from '../../constants/breakpoint'
-
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
 import { useDebounce } from 'use-debounce'
 import { STEPS } from '../../constants/staticValue'
-
 import { useDispatch } from 'react-redux'
+import { Box } from '../Box'
+import { RestyleText } from '../ReStyleText'
+import FastImage from 'react-native-fast-image'
+import XIcon from '../../assets/icons/CloseOrX.png'
+import { palette, typography } from '../../theme'
+import Modal from 'react-native-modal'
 
-const CustomLabelModal = ({
-  oneMarkerLeftPosition,
-  oneMarkerValue,
-  twoMarkerLeftPosition,
-  twoMarkerValue,
-}: LabelProps) => {
-  return (
-    <View>
-      <ModalPreferenceLabel left={oneMarkerLeftPosition - 40}>
-        {oneMarkerValue}
-      </ModalPreferenceLabel>
-      <ModalPreferenceLabel left={twoMarkerLeftPosition - 40}>
-        {twoMarkerValue}
-      </ModalPreferenceLabel>
-    </View>
-  )
-}
+const HIT_SLOP = { bottom: 20, left: 20, right: 10, top: 20 }
 
-const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
+const PreferenceModal = ({
+  visible,
+  onRequestClose: close,
+}: PreferenceModalProps) => {
   const queryClient = useQueryClient()
   const theme = useTheme()
   const { top } = useSafeAreaInsets()
-
+  const [shouldLoading, setLoadingState] = useState<boolean>(false)
   const [modalChange, setModalChange] = useState<boolean>(false)
-  const { user, defaultDistancePointer, defaultAgeRange, preference } =
-    useSelector((state: RootState) => state?.auth)
+  const { user, defaultDistancePointer, defaultAgeRange } = useSelector(
+    (state: RootState) => state?.auth
+  )
 
   const dispatch = useDispatch<AppDispatch>()
   const [multiSliderValue, setMultiSliderValue] =
     useState<number[]>(defaultAgeRange)
-  const minAge = 18
-  const maxAge = 100
+  const MIN_AGE = 18
+  const MAX_AGE = 100
   const [distance, setDistance] = useState(STEPS[defaultDistancePointer])
   const [distancePointer] = useState(defaultDistancePointer)
 
   const [distance_value] = useDebounce(distance, 500)
   const [multipleSliderLazyValue] = useDebounce(multiSliderValue, 500)
+  const onRequestClose = () => {
+    if (isLoading) {
+      setLoadingState(true)
+      return
+    }
+    close()
+  }
 
-  const [selectDistance, setSelectDistance] = useState<boolean>(
-    preference?.see_people_slightly_further_away || false
-  )
-
-  const [selectAge, setSelectAge] = useState<boolean>(
-    preference?.see_people_two_years_side || false
-  )
-
-  const { mutate: mutateUpdateUserPreference } = useMutation(
+  const { mutate: mutateUpdateUserPreference, isLoading } = useMutation(
     (body: TUserPreference) => updateUserPreference(body),
     {
       onSuccess: () => {
@@ -93,14 +72,20 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
       },
     }
   )
+  useEffect(() => {
+    if (!isLoading && shouldLoading) {
+      setLoadingState(false)
+      close()
+    }
+  }, [isLoading])
 
   const handleMultiSliderValuesChange = (values: number[]) =>
     setMultiSliderValue(values)
 
-  const handleCloseModal = async () => {
-    setModalChange(false)
-    onRequestClose()
-  }
+  // const handleCloseModal = async () => {
+  //   setModalChange(false)
+  //   onRequestClose()
+  // }
 
   useEffect(() => {
     if (modalChange) {
@@ -114,43 +99,69 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
 
   return (
     <Portal>
-      <ModalPreference
+      <Modal
         style={styles.modalPreferenceStyle}
         visible={visible}
         animated={true}
         onRequestClose={onRequestClose}
         animationType="slide">
         <Margin mt={`${top}px`} />
-        <ModalPreferenceHeader>
-          <ModalPreferenceCloseIcon onPress={handleCloseModal} />
-          <Text size={20} style={styles.preferenceText}>
-            {translate('preferenceModal.preferences')}
-          </Text>
-        </ModalPreferenceHeader>
+        {/* =-=-= Modal Header :: text = Settings =-=-= */}
+        {shouldLoading ? (
+          <Box style={[StyleSheet.absoluteFill, styles.loader]}>
+            <Indicator color={palette.grey5} size={40} />
+          </Box>
+        ) : null}
+        <Box
+          flexDirection="row"
+          alignItems="flex-end"
+          justifyContent="center"
+          style={styles.modalHeader}>
+          <RestyleText
+            fontFamily={typography['poppins-semibold']}
+            fontSize={21}
+            paddingVertical={'small'}>
+            {translate('preferenceModal.datingPreferences')}
+          </RestyleText>
+          {/* <AccountModalCloseIcon onPress={onRequestClose} />
+           */}
+          <TouchableOpacity
+            onPress={onRequestClose}
+            hitSlop={HIT_SLOP}
+            style={styles.closeIcon}>
+            <FastImage source={XIcon} style={styles.closeImage} />
+          </TouchableOpacity>
+        </Box>
         <Divider />
-
-        <ModalPreferenceContainerSubtitle
-          style={{ backgroundColor: theme.colors.white }}>
-          <Text size={16} color="gray" style={styles.ageStyle}>
-            {translate('preferenceModal.age')}
-          </Text>
-          <SliderSectionGroup>
-            <Text size={16} style={styles.betweenText}>
+        {/* =-=-= slider Saction =-=-= */}
+        <Box marginTop={'thirty'} marginHorizontal={'xl'}>
+          <RestyleText
+            fontFamily={typography['poppins-semibold']}
+            style={styles.ageTextStyle}>
+            {translate('preferenceModal.ageRange')}
+          </RestyleText>
+          <Divider style={{ width: SCREEN_WIDTH }} />
+          <Box style={styles.sliderSactionGrp}>
+            <RestyleText style={styles.betweenText}>
               Between {multiSliderValue[0]} and {multiSliderValue[1]}
-            </Text>
+            </RestyleText>
             <MultiSlider
               values={[multiSliderValue[0], multiSliderValue[1]]}
-              markerStyle={{
-                backgroundColor: theme.colors.primary,
-                borderColor: theme.colors.transparent,
-              }}
+              markerStyle={styles.markerStyle}
               onValuesChange={(values: number[]) => {
+                const [minValue, maxValue] = values
+                if (maxValue - minValue < 3) {
+                  if (minValue === multiSliderValue[0]) {
+                    values[1] = minValue + 3
+                  } else {
+                    values[0] = maxValue - 3
+                  }
+                }
                 setModalChange(true)
                 handleMultiSliderValuesChange(values)
               }}
-              min={minAge}
-              max={maxAge}
-              customLabel={CustomLabelModal}
+              min={MIN_AGE}
+              max={MAX_AGE}
               unselectedStyle={{
                 ...styles.unselectedStyle,
                 borderColor: theme.colors.disabled,
@@ -159,45 +170,24 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
                 ...styles.selectedStyle,
                 borderColor: theme.colors.primary,
               }}
-              sliderLength={SCREEN_WIDTH * 0.73}
+              sliderLength={SCREEN_WIDTH * 0.825}
+              // style={{width:'100%'}}
             />
-            <View
-              style={{
-                backgroundColor: theme.colors.white,
-                ...styles.switchContainerStyle,
-              }}>
-              <View style={styles.textGroup}>
-                <Text size={13} style={styles.textAlign}>
-                  {translate('preferenceModal.twoYearsEitherSide')}
-                </Text>
-              </View>
-              <View style={styles.toggleGroup}>
-                <Switch
-                  thumbColor={selectAge ? 'white' : '#B4B4B4'}
-                  trackColor={{ true: theme.colors.primary, false: '#D3D3D3' }}
-                  onValueChange={async (value: boolean) => {
-                    mutateUpdateUserPreference({
-                      see_people_two_years_side: value,
-                    })
-                    setSelectAge(value)
-                  }}
-                  value={selectAge}
-                />
-              </View>
-            </View>
-          </SliderSectionGroup>
-        </ModalPreferenceContainerSubtitle>
-
-        <ModalPreferenceContainerSubtitle>
-          <Text size={16} color="gray" style={styles.distanceText}>
-            {translate('preferenceModal.distance')}
-          </Text>
-          <SliderSectionGroup>
-            <Text size={16} style={styles.milesText}>
+          </Box>
+        </Box>
+        <Box marginTop={'thirty'} marginHorizontal={'xl'}>
+          <RestyleText
+            fontFamily={typography['poppins-semibold']}
+            style={styles.ageTextStyle}>
+            {translate('preferenceModal.maximumDistance')}
+          </RestyleText>
+          <Divider style={{ width: SCREEN_WIDTH }} />
+          <Box style={styles.sliderSactionGrp}>
+            <RestyleText style={styles.betweenText}>
               {translate('preferenceModal.upToMilesAway', {
                 distance: Math.floor(distance),
               })}
-            </Text>
+            </RestyleText>
             <Slider
               thumbTintColor={theme.colors.primary}
               onValueChange={(value: number) => {
@@ -212,33 +202,9 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
               maximumTrackTintColor={theme.colors.disabled}
               style={styles.sliderStyle}
             />
-            <View
-              style={{
-                ...styles.peopleAwayContainer,
-                backgroundColor: theme.colors.white,
-              }}>
-              <View style={styles.textGroup}>
-                <Text size={13} style={styles.textAlignLeft}>
-                  {translate('preferenceModal.seePeopleAway')}
-                </Text>
-              </View>
-              <View style={styles.toggleGroup}>
-                <Switch
-                  thumbColor={selectDistance ? 'white' : '#B4B4B4'}
-                  trackColor={{ true: theme.colors.primary, false: '#D3D3D3' }}
-                  onValueChange={async (value: boolean) => {
-                    mutateUpdateUserPreference({
-                      see_people_slightly_further_away: value,
-                    })
-                    setSelectDistance(value)
-                  }}
-                  value={selectDistance}
-                />
-              </View>
-            </View>
-          </SliderSectionGroup>
-        </ModalPreferenceContainerSubtitle>
-      </ModalPreference>
+          </Box>
+        </Box>
+      </Modal>
     </Portal>
   )
 }
@@ -246,33 +212,49 @@ const PreferenceModal = ({ visible, onRequestClose }: PreferenceModalProps) => {
 export default PreferenceModal
 
 const styles = StyleSheet.create({
-  modalPreferenceStyle: { height: '100%' },
-  preferenceText: { paddingVertical: 15 },
-  ageStyle: { paddingVertical: 15, marginLeft: 25 },
-  betweenText: { textAlign: 'left', width: '100%', paddingBottom: 10 },
+  modalPreferenceStyle: {
+    height: '100%',
+    justifyContent: 'flex-start',
+    backgroundColor: palette.white,
+    margin: 0,
+  },
+  ageTextStyle: {
+    paddingVertical: 10,
+    fontSize: 15,
+    color: palette.grey4,
+  },
+  betweenText: {
+    alignSelf: 'flex-start',
+    paddingVertical: 5,
+    fontFamily: typography['poppins-medium'],
+    fontSize: 14,
+  },
   unselectedStyle: {
     borderWidth: IS_IOS ? 1.85 : 1,
   },
   selectedStyle: {
     borderWidth: IS_IOS ? 1.85 : 1,
   },
-  switchContainerStyle: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '100%',
-    alignItems: 'center',
-  },
-  textAlign: { textAlign: 'left' },
-  distanceText: { paddingVertical: 15, marginLeft: 25 },
-  milesText: { textAlign: 'left', width: '100%', paddingBottom: 10 },
   sliderStyle: { width: '100%' },
-  peopleAwayContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '100%',
+  closeIcon: {
+    position: 'absolute',
+    right: 20,
+    top: 22,
+  },
+  closeImage: { width: 12, height: 12 },
+  modalHeader: {
+    borderBottomWidth: 1,
+    borderBottomColor: palette.divider,
+  },
+  sliderSactionGrp: {
+    paddingVertical: 10,
     alignItems: 'center',
   },
-  textAlignLeft: { textAlign: 'left' },
-  textGroup: { flex: 0.9 },
-  toggleGroup: { flex: 0.1, paddingHorizontal: 10 },
+  markerStyle: {
+    backgroundColor: palette.primary,
+    borderColor: palette.transparent,
+    height: 25,
+    width: 25,
+  },
+  loader: { justifyContent: 'center', alignItems: 'center' },
 })

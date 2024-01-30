@@ -11,6 +11,11 @@ import {
   SignUpBirthdayCantChangeText,
 } from '../../screens/SignUpBirthday/SignUpBirthday.styled'
 import { translate } from '../../i18n'
+import Divider from '../Divider'
+import { Box } from '../Box'
+import { RestyleText } from '../ReStyleText'
+import { typography } from '../../theme'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 type Props = {
   birthdate: string | Date
@@ -35,7 +40,7 @@ export const AgeComponent: React.FC<Props> = ({
   source,
 }) => {
   return (
-    <>
+    <Box style={dynamicCSS('marginTop', '3%')}>
       {Platform.OS === 'ios' && (
         <>
           <DateTimePicker
@@ -46,8 +51,18 @@ export const AgeComponent: React.FC<Props> = ({
             maximumDate={new Date()}
           />
           <View>
-            <SignUpBirthdayAgeContainer />
-            <SignUpBirthdayAgeText>Age {age}</SignUpBirthdayAgeText>
+            <Box
+              style={dynamicCSS('paddingVertical', '12%')}
+              paddingHorizontal={'ten'}>
+              <Divider size={1} />
+            </Box>
+            <Box alignItems="center">
+              <RestyleText
+                fontFamily={typography['poppins-semibold']}
+                fontSize={30}>
+                Age {age}
+              </RestyleText>
+            </Box>
             <SignUpBirthdayCantChangeText>
               {source == 'signup'
                 ? translate('signupBirthday.thisCantBeChangedLater')
@@ -72,12 +87,19 @@ export const AgeComponent: React.FC<Props> = ({
           {/* <Text>Birth: {birthdate.toDateString()}</Text> */}
           <SignUpBirthdayButton
             onPress={() => setShowDatePicker && setShowDatePicker(true)}>
-            {age > 0 ? 'Update' : 'Set'} birthday date
+            <RestyleText
+              fontSize={16}
+              style={dynamicCSS('fontFamily', typography['poppins-medium'])}>
+              {age > 0 ? 'Update' : 'Set'} birthday date
+            </RestyleText>
           </SignUpBirthdayButton>
 
           <View>
             <SignUpBirthdayAgeContainer />
-            <SignUpBirthdayAgeText>Age {age}</SignUpBirthdayAgeText>
+            <SignUpBirthdayAgeText
+              style={dynamicCSS('fontFamily', typography['poppins-semibold'])}>
+              Age {age}
+            </SignUpBirthdayAgeText>
             <SignUpBirthdayCantChangeText>
               {source == 'signup'
                 ? translate('signupBirthday.thisCantBeChangedLater')
@@ -86,6 +108,6 @@ export const AgeComponent: React.FC<Props> = ({
           </View>
         </View>
       )}
-    </>
+    </Box>
   )
 }

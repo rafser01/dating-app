@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Modal, TextInput, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
-
-import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
+import { Modal, TextInput, SafeAreaView } from 'react-native'
+import {
+  TProfileAnswersQuote,
+  TUserQuote,
+} from '../../fetchers/user_quotes.types'
 import { ANSWER_MAX_LENGTH } from '../../constants/answer'
 import Divider from '../Divider'
 import Text from '../Text'
@@ -24,7 +25,9 @@ import { IS_IOS } from '../../constants/breakpoint'
 import { translate } from '../../i18n'
 import { testAutomationIds } from '../../constants'
 import { ListOfTitle } from './ListOfTitles'
-import { palette } from '../../theme'
+import { RestyleText } from '../ReStyleText'
+import { typography } from '../../theme'
+import { Box } from '../Box'
 
 type Props = {
   visible: boolean
@@ -32,6 +35,7 @@ type Props = {
   onSuccess: (quote: TProfileAnswersQuote) => void
   answer: TProfileAnswersQuote
   isSignUp?: boolean
+  answers: TUserQuote[]
 }
 
 const ProfileAnswersModal = ({
@@ -40,6 +44,7 @@ const ProfileAnswersModal = ({
   onSuccess,
   answer,
   isSignUp,
+  answers,
 }: Props) => {
   const [showModal, setShowModal] = useState<boolean>(false)
   const [updatedAnswer, setUpdatedAnswer] =
@@ -59,6 +64,7 @@ const ProfileAnswersModal = ({
       textInput?.current?.focus()
     }
   }, [showModal])
+
   return (
     <Modal animationType="slide" transparent={false} visible={visible}>
       {!updatedAnswer?.prompt?.text ? (
@@ -67,23 +73,31 @@ const ProfileAnswersModal = ({
           onSuccess={(prompt) => {
             setUpdatedAnswer({ ...updatedAnswer, prompt })
           }}
+          answers={answers}
         />
       ) : (
         <SafeAreaView style={styles.safeView}>
-          <View style={styles.innerContainer}>
+          <Box>
             <ProfileAnswersModalHeader>
-              <Text align="center" size={20} weight="bold">
+              <RestyleText
+                fontFamily="poppins-semibold"
+                textAlign="center"
+                fontSize={20}
+                fontWeight={'700'}>
                 {translate('profileAnswers.writeAnswer')}
-              </Text>
+              </RestyleText>
               <ProfileAnswersModalHeaderButton
                 style={styles.headerButton}
                 onPress={() => {
                   setUpdatedAnswer(answer)
                   onClose()
                 }}>
-                <Text size={15} weight="bold">
+                <RestyleText
+                  color="primary"
+                  fontFamily="poppins-medium"
+                  fontSize={15}>
                   {translate('common.cancel')}
-                </Text>
+                </RestyleText>
               </ProfileAnswersModalHeaderButton>
               <ProfileAnswersModalHeaderButton
                 ref={textInput}
@@ -91,25 +105,20 @@ const ProfileAnswersModal = ({
                 disabled={!updatedAnswer.quote}
                 style={styles.doneButtonStyle}
                 onPress={() => onSuccess(updatedAnswer)}>
-                <Text
-                  size={15}
-                  weight="bold"
-                  color={updatedAnswer.quote ? palette.primary : palette.grey}>
+                <RestyleText
+                  fontSize={15}
+                  fontFamily="poppins-medium"
+                  color={updatedAnswer.quote ? 'primary' : 'grey'}>
                   {translate('profileAnswers.done')}
-                </Text>
+                </RestyleText>
               </ProfileAnswersModalHeaderButton>
             </ProfileAnswersModalHeader>
             <Divider />
 
-            {!IS_IOS && (
-              <Text style={styles.promptTextStyle}>
-                {translate('profileAnswers.pressPenIcon')}
-              </Text>
-            )}
-
             <ProfileAnswersModalBody>
               <ProfileAnswersModalBodyGroupInput>
                 <ProfileAnswersModalBodyTextInput
+                  style={{ fontFamily: typography['poppins'] }}
                   onTouchEnd={() =>
                     updatedAnswer?.prompt?.text && setShowModal(true)
                   }
@@ -127,6 +136,7 @@ const ProfileAnswersModal = ({
                 </ProfileAnswersModalButtonEdit>
               </ProfileAnswersModalBodyGroupInput>
               <ProfileAnswersModalBodyTextArea
+                placeholder={updatedAnswer?.prompt?.preview || ''}
                 testID={testAutomationIds.testProfileAnswerModalTextArea}
                 style={styles.bodyTextArea}
                 autoFocus
@@ -150,7 +160,7 @@ const ProfileAnswersModal = ({
                 {numCharsRemaining}
               </Text>
             </ProfileAnswersModalBody>
-          </View>
+          </Box>
         </SafeAreaView>
       )}
 
@@ -162,6 +172,7 @@ const ProfileAnswersModal = ({
           setShowModal(false)
         }}
         selectedPrompt={updatedAnswer?.prompt || null}
+        answers={answers}
       />
     </Modal>
   )

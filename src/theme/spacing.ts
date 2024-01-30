@@ -40,4 +40,7 @@ export const spacing = {
   xxxl: 48,
   96: 96,
   ten: 10,
+  twenty: 20,
+  thirty: 30,
+  forty: 40,
 }

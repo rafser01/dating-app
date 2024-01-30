@@ -16,7 +16,7 @@ export const EditProfileContainer: React.FC<Props> = ({
 }) => {
   return (
     <SafeAreaView style={styles.container}>
-      <Box height={50} marginBottom={'xxxl'}>
+      <Box height={50}>
         <EditProfileHeader
           leftIconAction={leftIconAction}
           leftIconName="chevron-left"

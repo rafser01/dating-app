@@ -22,9 +22,9 @@ export const extractChurchTeachingsKey = (
   user: TUser,
   label: string
 ): { key: string; unSelectedItems: string[] } => {
-  const keys: string[] = Object.keys(user).filter((element) =>
-    element.includes('church_teaching')
-  )
+  const keys: string[] = user
+    ? Object.keys(user).filter((element) => element.includes('church_teaching'))
+    : []
   const selectedValue = { key: '', unSelectedItems: [] }
   const unSelectedItems: string[] = []
   keys.forEach((item) => {
@@ -48,9 +48,13 @@ export const getDatingIntention = (
 
 export const getChurchTeachingLabel = (
   user: TUser
-): 'None' | 'Some' | 'Most' | 'All' => {
+):
+  | 'No Church teachings'
+  | 'Some Church teachings'
+  | 'Most Church teachings'
+  | 'All Church teachings' => {
   if (user?.church_teaching_none) {
-    return 'None'
+    return 'No Church teachings'
   }
 
   const keys: string[] = Object.keys(user).filter(
@@ -61,10 +65,10 @@ export const getChurchTeachingLabel = (
   )
 
   if (keys.length == 6) {
-    return 'All'
+    return 'All Church teachings'
   } else if (keys.length > 3 && keys.length < 6) {
-    return 'Most'
+    return 'Most Church teachings'
   } else {
-    return 'Some'
+    return 'Some Church teachings'
   }
 }

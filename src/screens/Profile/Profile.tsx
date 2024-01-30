@@ -1,5 +1,5 @@
-import React, { useRef } from 'react'
-import { Alert, Keyboard, ScrollView } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { Alert, Keyboard } from 'react-native'
 import { KeyboardAvoidingView, Platform, StyleSheet } from 'react-native'
 import { useQuery } from 'react-query'
 import { Text } from 'react-native-paper'
@@ -11,14 +11,17 @@ import { useSendbirdContext } from '../../contexts/senbird'
 import { ProfileProps } from './Profile.props'
 import { ProfileContainer, ProfileCenteredText } from './Profile.styled'
 
-import { TUser } from '../../fetchers/users.types'
+import { RecommendedUser, TUser } from '../../fetchers/users.types'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { translate } from '../../i18n'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
 import { getUserProfile } from '../../fetchers/users'
-import { SCREEN_HEIGHT } from '../../constants'
+
+import { TUserQuote } from '../../fetchers/user_quotes.types'
+import { getUserQuotes } from '../../fetchers/user_quotes'
+import { FullScreenLoader } from '../../components/Loader/FullScreenLoader'
 
 const ProfileScreen = ({ navigation }: ProfileProps) => {
   const { user: authUser } = useSelector((state: RootState) => state.auth)
@@ -27,12 +30,26 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
   const conversationUserChat = conversation?.members?.find(
     (member) => member?.user_id !== authUser?.id
   )
+  const [user, setUser] = useState<RecommendedUser>()
 
   const { data: conversationUser } = useQuery<TUser, Error>({
     queryKey: ['UserProfile', conversationUserChat?.user_id],
     queryFn: () => getUserProfile(conversationUserChat?.user_id || ''),
     enabled: !!conversationUserChat,
   })
+  const { data: userQuotesData, isLoading } = useQuery<TUserQuote[], Error>({
+    queryKey: [`UserQuotes${conversationUser?.id}`],
+    queryFn: () => getUserQuotes(conversationUser?.id),
+    enabled: !conversationUser,
+  })
+
+  useEffect(() => {
+    if (conversationUser) {
+      if (userQuotesData) {
+        setUser({ ...conversationUser, quotes: userQuotesData })
+      }
+    }
+  }, [conversationUser, userQuotesData, isLoading])
 
   const isDeleted =
     !conversationUserChat || (conversationUser && conversationUser.deleted)
@@ -72,6 +89,9 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
     // TODO: loading
     return null
   }
+  if (isLoading) {
+    return <FullScreenLoader />
+  }
 
   return (
     <KeyboardAvoidingView
@@ -89,21 +109,13 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
         </ProfileContainer>
       ) : (
         <>
-          <ProfileContainer style={styles.profileContainer}>
-            <ScrollView
-              onMomentumScrollBegin={() => {
-                inputChatRef?.current?.animateOut()
-              }}
-              onMomentumScrollEnd={() => {
-                inputChatRef?.current?.animateIn()
-              }}
-              showsVerticalScrollIndicator={false}>
-              <DiscoverProfile
-                user={conversationUser}
-                hideUserTitle
-                hideHeartIcon
-              />
-            </ScrollView>
+          <ProfileContainer>
+            <DiscoverProfile
+              user={user}
+              hideUserTitle
+              hideHeartIcon
+              hideLikeButton
+            />
           </ProfileContainer>
           {/* <ProfileInputContainer> */}
 
@@ -129,8 +141,5 @@ export default ProfileScreen
 const styles = StyleSheet.create({
   flex: {
     flex: 1,
-  },
-  profileContainer: {
-    marginTop: -(SCREEN_HEIGHT * 0.09),
   },
 })

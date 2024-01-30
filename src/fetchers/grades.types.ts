@@ -10,6 +10,7 @@ export type TUpsertGradeRequest = {
   comment?: string
   super_like?: boolean
   message?: string
+  isMatch?: boolean
 }
 
 export type TUpsertGradeResponse = {

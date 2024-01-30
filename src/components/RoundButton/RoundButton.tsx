@@ -29,7 +29,7 @@ const RoundButton = ({
         },
         shadowOpacity: 0.125,
         shadowRadius: 2.5,
-        elevation: 2,
+        elevation: 1,
       }
     : undefined
 

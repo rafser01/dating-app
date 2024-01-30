@@ -1,20 +1,21 @@
 import React from 'react'
 import { DisableNotificationsModalProps } from './DisableNotificationsModal.props'
-import {
-  ButtonCancelWrapper,
-  ButtonWrapper,
-  DisableNotificationsImage,
-  DisableNotificationsImageContainer,
-  DisableNotificationsModalButtonContainer,
-  DisableNotificationsModalContent,
-  DisableNotificationsModalContentContainer,
-  DisableNotificationsParagraph,
-  DisableNotificationsTitle,
-} from './DisableNotificationsModal.styled'
-import DisableNotifications from '../../assets/images/disable-notifications-image.png'
-import { theme } from '../../theme'
+import { palette, typography } from '../../theme'
 import { translate } from '../../i18n'
 import { ampli } from '../../ampli'
+import { SCREEN_WIDTH } from '../../constants'
+import Modal from 'react-native-modal'
+import { Box } from '../Box'
+import { RestyleText } from '../ReStyleText'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { Platform, StyleSheet } from 'react-native'
+import { IS_IOS } from '../../constants/breakpoint'
+import DisableNotifImageSrc from '../../assets/images/WelcomeSignUp/DisabledNotifImage.png'
+import FastImage from 'react-native-fast-image'
+import { ReStyleButtonContainer } from '../ButtonContainer/ButtonContainer'
+
+const IMAGE_SIZE = SCREEN_WIDTH * 0.55
+const FONT_SIZE = SCREEN_WIDTH * 0.0675 * 1.4
 
 const DisableNotificationsModal = ({
   visible,
@@ -29,37 +30,94 @@ const DisableNotificationsModal = ({
   }
 
   return (
-    <DisableNotificationsModalContent
-      visible={visible}
-      onDismiss={() => onClose(false)}
-      contentContainerStyle={{
-        shadowColor: theme.colors.transparent,
-      }}>
-      <DisableNotificationsImageContainer>
-        <DisableNotificationsImage source={DisableNotifications} />
-      </DisableNotificationsImageContainer>
-      <DisableNotificationsModalContentContainer>
-        <DisableNotificationsTitle>
-          {translate('disableNotificationsModal.areYouSure')}
-        </DisableNotificationsTitle>
-        <DisableNotificationsParagraph>
-          {translate('disableNotificationsModal.description')}
-        </DisableNotificationsParagraph>
-      </DisableNotificationsModalContentContainer>
-      <DisableNotificationsModalButtonContainer>
-        <ButtonWrapper
-          onPress={() => {
-            onOk()
-            ampli.clickEnableNotifications()
-          }}>
-          {translate('disableNotificationsModal.enableNotifications')}
-        </ButtonWrapper>
-        <ButtonCancelWrapper onPress={onNotNowPressHandle}>
-          {translate('disableNotificationsModal.notNow')}
-        </ButtonCancelWrapper>
-      </DisableNotificationsModalButtonContainer>
-    </DisableNotificationsModalContent>
+    <Modal
+      backdropColor={palette.grey8}
+      backdropOpacity={1}
+      coverScreen={true}
+      isVisible={visible}
+      onBackdropPress={() => onClose(false)}
+      style={styles.modal}>
+      <Box style={dynamicCSS('paddingVertical', 24)}>
+        <Box marginTop={'xl'} style={styles.imgContainer}>
+          <FastImage style={styles.imgStyle} source={DisableNotifImageSrc} />
+        </Box>
+        <Box style={dynamicCSS('marginHorizontal', 30)}>
+          <RestyleText
+            marginTop={'medium'}
+            fontSize={FONT_SIZE}
+            fontWeight={Platform.OS == 'ios' ? '800' : '100'}
+            letterSpacing={0.5}
+            fontFamily={
+              IS_IOS
+                ? typography.sourceSerif4
+                : typography['SourceSerif4_18pt-Bold']
+            }
+            color="primary">
+            {translate('disableNotificationsModal.areYouSure')}
+          </RestyleText>
+          <RestyleText
+            fontFamily={typography['poppins-medium']}
+            marginTop={'medium'}
+            fontSize={15}
+            fontWeight="400"
+            lineHeight={26}
+            color="black">
+            {translate('disableNotificationsModal.description')}
+          </RestyleText>
+        </Box>
+        <Box style={styles.enableButton}>
+          <ReStyleButtonContainer
+            style={styles.buttonContainer}
+            onPress={() => {
+              onOk()
+              ampli.clickEnableNotifications()
+            }}>
+            <RestyleText
+              fontSize={15}
+              fontFamily={typography['poppins-medium']}
+              color="white">
+              {translate('disableNotificationsModal.enableNotifications')}
+            </RestyleText>
+          </ReStyleButtonContainer>
+        </Box>
+      </Box>
+      <RestyleText
+        textAlign="center"
+        fontSize={14}
+        fontFamily={typography['poppins-medium']}
+        style={dynamicCSS('bottom', -40)}
+        onPress={onNotNowPressHandle}>
+        {translate('disableNotificationsModal.notNow')}
+      </RestyleText>
+    </Modal>
   )
 }
-
 export default DisableNotificationsModal
+const styles = StyleSheet.create({
+  modal: {
+    marginHorizontal: SCREEN_WIDTH * 0.03,
+    marginVertical: Platform.OS == 'ios' ? '35%' : '32%',
+    paddingVertical: 20,
+    backgroundColor: palette.white,
+    borderRadius: 20,
+  },
+  buttonContainer: {
+    paddingHorizontal: 22,
+    paddingVertical: 13,
+    borderRadius: 35,
+    backgroundColor: palette.primary,
+  },
+  imgStyle: {
+    width: IMAGE_SIZE + 100,
+    height: IMAGE_SIZE,
+  },
+  imgContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  enableButton: {
+    marginHorizontal: 30,
+    flexDirection: 'row',
+    marginTop: 48,
+  },
+})

@@ -3,8 +3,11 @@ import { useState } from 'react'
 
 import { ProfileAnswersProps } from './ProfileAnswers.props'
 import { TProfileAnswersQuote } from '../../fetchers/user_quotes.types'
-import ProfileAnswer from './ProfileAnswer'
-import { ProfileAnswersQuote } from './ProfileAnswers.styled'
+import ProfileAnswer from './ProfileAnswerItem'
+import { Box } from '../Box'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { RestyleText } from '../ReStyleText'
+import { typography } from '../../theme'
 
 const emptyUserQuote = (orderIndex: number): TProfileAnswersQuote => ({
   order_index: orderIndex,
@@ -56,13 +59,13 @@ const ProfileAnswers = ({
   for (let i = 0; i < quotesQuantity; i++) {
     const answer =
       answers.find((answer) => answer.order_index === i) || emptyUserQuote(i)
-
     answersToDisplay.push(
       <ProfileAnswer
         key={i}
         onAddOrUpdateAnswer={handleAddOrUpdateAnswer}
         answer={answer}
         answersCount={answers.length}
+        answers={answers}
       />
     )
   }
@@ -71,7 +74,13 @@ const ProfileAnswers = ({
     <>
       {answersToDisplay}
       {showRequired && (
-        <ProfileAnswersQuote color="paragraph">{`${quotesQuantity} required`}</ProfileAnswersQuote>
+        <Box style={dynamicCSS('marginTop', 5)}>
+          <RestyleText
+            color="grey8"
+            fontFamily={
+              typography['poppins-medium']
+            }>{`${quotesQuantity} answers required`}</RestyleText>
+        </Box>
       )}
     </>
   )

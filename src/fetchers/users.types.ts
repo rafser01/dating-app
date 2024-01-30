@@ -100,10 +100,9 @@ export type TUser = {
   church_teaching_visible?: boolean
   church_teaching_gods_one_church?: boolean
   church_teaching_christ_in_eucharist?: boolean
-  church_teaching_contraception_wrong?: boolean
-  church_teaching_sex_before_marriage_wrong?: boolean
-  church_teaching_help_the_poor?: boolean
-  church_teaching_workers_rights_respected?: boolean
+  church_teaching_sex_within_marriage?: boolean
+  church_teaching_life_is_sacred?: boolean
+  church_teaching_respect_workers?: boolean
   church_teaching_none?: boolean
   dating_intentions?: typeof DATING_INTENTIONS[number]
   dating_intentions_visible?: boolean
@@ -111,6 +110,16 @@ export type TUser = {
   has_seen_referral_premium1_expired?: boolean
   referral_link_10_super_likes?: string
   referral_link_premium1?: string
+  email_enabled_marketing?: boolean
+  matches_tutorial_watched?: boolean
+  paused?: boolean
+  heard_about_us?:
+    | 'word_of_mouth'
+    | 'advertisement'
+    | 'search_result'
+    | 'organization'
+    | 'gather_contacted'
+    | 'other'
 }
 export type PENDING_STEP =
   | 'SIGN_IN_SCREEN'
@@ -123,7 +132,6 @@ export type PENDING_STEP =
   | 'SIGN_UP_NAME_SCREEN'
   | 'SIGN_UP_BIRTHDAY_SCREEN'
   | 'SIGN_UP_GENDER_SCREEN'
-  | 'SIGN_UP_GO_TO_MASS_SCREEN'
   | 'SIGN_UP_PHOTOS_SCREEN'
   | 'SIGN_UP_PROFILE_ANSWERS_SCREEN'
   | 'SIGN_UP_WELCOME_SCREEN'
@@ -134,12 +142,17 @@ export type PENDING_STEP =
   | 'SIGN_UP_CHURCH_TEACHINGS_SCREEN'
   | 'SIGN_UP_DATING_INTENTIONS_SCREEN'
   | 'SIGN_UP_NEW_WELCOME_SCREEN'
+  | 'SIGN_UP_OPTIONS_LIST_SCREEN_MASS'
+  | 'SIGN_UP_OPTIONS_LIST_SCREEN_DATING_INTENTION'
+  | 'SIGN_UP_OPTIONS_LIST_SCREEN_CHURCH_TEACHING'
+  | 'SIGN_UP_OPTIONS_LIST_SCREEN'
 export type RecommendedUser = TUser & {
   interested: boolean // for recommendations api
   comment: string | null
   liked_image_id: string | null
   liked_quote_id: string | null
   super_like: boolean
+  quotes: TUserQuote[]
 }
 
 export interface Metro {

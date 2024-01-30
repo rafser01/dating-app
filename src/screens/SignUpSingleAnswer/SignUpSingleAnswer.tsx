@@ -16,13 +16,14 @@ import { AppDispatch, setUser } from '../../store'
 
 import { TxKeyPath } from '../../i18n/i18n'
 
-import { onboardingProgress } from '../../service/helper'
+// import { onboardingProgress } from '../../service/helper'
 import { Box } from '../../components/Box'
-import { Divider } from '../../components'
 import { EditProfileCheckboxVisibility } from '../../components/EditProfileComponents/EditProfileCheckboxVisibility'
 import { EditProfileTextInput } from '../../components/EditProfileComponents/EditProfileTextInput'
 import { ampli } from '../../ampli'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { dynamicCSS } from '../../utils/styleUtils'
+import { MORE_INFO } from '../../components/ProgressBar/ProgressBar.type'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
@@ -39,9 +40,9 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
 
   const [disabled] = useState(false)
   const [value, setValue] = useState('')
-  const [progress, setProgress] = useState(
-    onboardingProgress('SIGN_UP_SINGLE_ANSWER', false)
-  )
+  // const [progress, setProgress] = useState(
+  //   onboardingProgress('SIGN_UP_SINGLE_ANSWER', false)
+  // )
   const getDefaultVisibility = () => {
     if (type == 'sign_up') {
       return true
@@ -80,7 +81,7 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
   )
 
   useEffect(() => {
-    setProgress(onboardingProgress('SIGN_UP_SINGLE_ANSWER', true, version))
+    // setProgress(onboardingProgress('SIGN_UP_SINGLE_ANSWER', true, version))
     setValue('')
     // setVisibleOnProfile(false)
   }, [version])
@@ -148,14 +149,15 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
         loading={loadingUpdateUserProfile}
         onNextPress={handleNext}
         closeIcon={false}>
-        <EditProfileTextInput
-          inputValue={value}
-          setInputValue={setValue}
-          placeHolder={translate(hint)}
-        />
+        <Box style={dynamicCSS('marginTop', '8%')}>
+          <EditProfileTextInput
+            inputValue={value}
+            setInputValue={setValue}
+            placeHolder={translate(hint)}
+          />
+        </Box>
 
-        <Box marginTop="96">
-          <Divider />
+        <Box style={dynamicCSS('marginTop', '20%')}>
           <EditProfileCheckboxVisibility
             onPress={() => setVisibleOnProfile(!visibleOnProfile)}
             checked={visibleOnProfile}
@@ -163,7 +165,7 @@ const SignUpSingleAnswerScreen = ({ navigation, route }: any) => {
         </Box>
       </SignUpTemplate>
 
-      <ProgressBar progress={progress} />
+      <ProgressBar step={version + MORE_INFO.WORK} type="MORE_DETAILS" />
     </>
   )
 }

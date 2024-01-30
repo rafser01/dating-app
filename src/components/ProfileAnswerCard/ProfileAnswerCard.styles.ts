@@ -1,39 +1,41 @@
 import styled from 'styled-components/native'
 import { typography } from '../../theme/typography'
-import { SCREEN_WIDTH } from '../../constants/layout'
-import { theme } from '../../theme'
+import { SCREEN_WIDTH, SCREEN_HEIGHT } from '../../constants/layout'
+import { palette } from '../../theme'
 import { StyleSheet } from 'react-native'
+import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
 
 const PADDING_CONTAINER = SCREEN_WIDTH * 0.0625
-const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0675 * 1.25
-const CONTAINER_WIDTH = SCREEN_WIDTH * 0.9
-
-export const ProfileAnswerCardContainer = styled.View`
-  border-radius: 8px;
-  background-color: ${({ theme }) => theme.colors.background};
-  width: ${CONTAINER_WIDTH}px;
-  margin-top: 8px;
-  margin-bottom: 8px;
-  padding-horizontal: ${PADDING_CONTAINER}px;
-  padding-vertical: ${PADDING_CONTAINER}px;
-`
+const PADDING_VERTICLE_CONTAINER = SCREEN_HEIGHT * 0.06
+const ANSWER_FONT_SIZE = SCREEN_WIDTH * 0.0768
 
 export const ProfileAnswerCardLoader = styled.View`
   position: absolute;
 `
 
 export const styles = StyleSheet.create({
+  paddingContainer: {
+    paddingHorizontal: PADDING_CONTAINER,
+    paddingVertical: PADDING_VERTICLE_CONTAINER,
+  },
   answer: {
-    fontFamily: typography.timesBold,
+    paddingTop: SCREEN_HEIGHT * 0.025,
+    paddingBottom: SCREEN_HEIGHT * 0.015,
+    fontFamily: typography['TiemposHeadline-Medium'],
     fontSize: ANSWER_FONT_SIZE,
-    lineHeight: ANSWER_FONT_SIZE * 1.3,
+    color: palette.dark,
+    lineHeight: ANSWER_FONT_SIZE * 1.25,
+    letterSpacing: 0.1,
   },
   question: {
-    fontFamily: typography.nats,
-    fontSize: 18,
+    paddingTop: SCREEN_HEIGHT * 0.006,
+    fontFamily: IS_IOS ? typography['poppins-semibold'] : typography['poppins'],
+    fontWeight: IS_IOS ? 'normal' : '700',
+    fontSize: IS_BIG_SCREEN ? 15 : 14,
+    color: palette.dark,
   },
   shadow: {
-    shadowColor: theme.colors.black,
+    shadowColor: palette.black,
     shadowRadius: 2,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.16,

@@ -14,7 +14,11 @@ const WebViewModal = ({ uri, onRequestClose, ...props }: WebViewModalPROPS) => {
   const { top } = useSafeAreaInsets()
 
   return (
-    <Modal {...props} onRequestClose={onRequestClose} animationType="slide">
+    <Modal
+      {...props}
+      onRequestClose={onRequestClose}
+      animationType="slide"
+      animated={true}>
       <Margin mt={`${top}px`} />
       <TouchableOpacity onPress={onRequestClose}>
         <IconButton

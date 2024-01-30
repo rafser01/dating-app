@@ -16,7 +16,7 @@ import { AppDispatch, RootState, setUser } from '../../store'
 
 import { TxKeyPath } from '../../i18n/i18n'
 
-import { onboardingProgress } from '../../service/helper'
+// import { onboardingProgress } from '../../service/helper'
 import { SignUpWelcomeVersion } from '../SignUpWelcomeScreen'
 import { EditProfileSelectionType } from '../Settings/components/EditProfileSelectionType/EditProfileSelectionType'
 import {
@@ -30,22 +30,15 @@ import { getDatingIntention } from '../../utils/SettingsUtils'
 import { normalizePhone } from '../../utils/normalize-phone'
 import { useSelector } from 'react-redux'
 import { addAuthBreadCrumbs } from '../../utils/sentry'
+import { MORE_INFO } from '../../components/ProgressBar/ProgressBar.type'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SignUpOptionsListScreen = ({ navigation, route }: any) => {
   const source: SignUpOptionsListVersion = route.params?.source
   const { user } = useSelector((state: RootState) => state.auth)
 
-  // const [typeOfComponent, setTypeOfComponent] = useState<
-  // SignUpOptionsListVersion.HIGHEST_EDUCATION_LEVEL | SignUpOptionsListVersion.MASS_ATTENDANCE |
-  // SignUpOptionsListVersion.CHURCH_TEACHINGS | SignUpOptionsListVersion.DATING_INTENTIONS
-  // >(source)
-
   const [disabled] = useState(false)
 
-  const [progress] = useState(
-    onboardingProgress('SIGN_UP_OPTIONS_LIST_SCREEN', false, source)
-  )
   const [question, setQuestion] = useState<TxKeyPath>('')
   useEffect(() => {
     if (source == SignUpOptionsListVersion.MASS_ATTENDANCE) {
@@ -218,6 +211,15 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
                 { click: value }
               )
             }}
+            parse={(value: string) => {
+              let ENUM_KEY = ''
+              DATING_INTENTIONS.map((i) => {
+                if (translate(`signupGoToMass.${i}`) == value) {
+                  ENUM_KEY = i
+                }
+              })
+              return ENUM_KEY
+            }}
             defaultVisibility={true}
           />
         )
@@ -235,7 +237,10 @@ const SignUpOptionsListScreen = ({ navigation, route }: any) => {
         {renderComponent()}
       </SignUpTemplate>
 
-      <ProgressBar progress={progress} />
+      <ProgressBar
+        step={source + MORE_INFO.LEVEL_OF_ATTAINED}
+        type="MORE_DETAILS"
+      />
     </>
   )
 }

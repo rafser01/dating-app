@@ -37,6 +37,7 @@ import { DefaultScreen } from '../screens/DefaultScreen'
 import { getInitialAttributeFromBranch } from '../utils/branch-sdk'
 import { PENDING_STEP } from '../fetchers/users.types'
 import { useDispatch } from 'react-redux'
+import SubscriptionScreen from '../screens/SubscriptionScreen/SubscriptionScreen'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: { screen: PENDING_STEP }
@@ -45,6 +46,7 @@ export type RootParamList = {
   Splash: undefined
   REFER: undefined
   DEFAULT_SCREEN: undefined
+  SUBSCRIPTION_SCREEN: undefined
 }
 
 const Stack = createStackNavigator<RootParamList>()
@@ -141,6 +143,11 @@ const RootStack = ({ isReady }: Props) => {
             component={DeleteAccountLandingScreen}
           />
           <Stack.Screen name="REFER" component={ReferNavigation} />
+          <Stack.Screen
+            name="SUBSCRIPTION_SCREEN"
+            component={SubscriptionScreen}
+            options={{ animation: 'slide_from_bottom' }}
+          />
         </>
       }
     </Stack.Navigator>
@@ -152,7 +159,9 @@ export const RootNavigator = () => {
   const { user } = useSelector((state: RootState) => state.auth)
   const [isReady, setReady] = useState<boolean>(false)
   const { initSendBird } = useSendbirdContext()
-  const { isLowerThanMinimumVersion } = useInitApp()
+  const { isLowerThanMinimumVersion, setIsLowerThanMinimumVersion } =
+    useInitApp()
+  const [isForceUpdateVisible, setForceUpdateVisible] = useState<boolean>(false)
   const [hasPendingDeepLinkAction, setPendingDeeplinkAction] =
     useState<boolean>(false)
 
@@ -167,6 +176,16 @@ export const RootNavigator = () => {
       initialize()
     }
   }, [conversations?.sb_user_access_token])
+
+  useEffect(() => {
+    if (isLowerThanMinimumVersion && !isForceUpdateVisible) {
+      setForceUpdateVisible(true)
+    } else if (!isLowerThanMinimumVersion && isForceUpdateVisible) {
+      setTimeout(() => {
+        setIsLowerThanMinimumVersion(false)
+      }, 1000)
+    }
+  }, [isLowerThanMinimumVersion])
 
   useEffect(() => {
     if (isReady) {
@@ -206,7 +225,12 @@ export const RootNavigator = () => {
       })}
       ref={navigationRef}>
       <RootStack isReady={isReady} />
-      <ForceUpdate isVisible={isLowerThanMinimumVersion} />
+      {isLowerThanMinimumVersion ? (
+        <ForceUpdate
+          setIsLowerThanMinimumVersion={setForceUpdateVisible}
+          isVisible={isForceUpdateVisible}
+        />
+      ) : null}
     </NavigationContainer>
   )
 }
