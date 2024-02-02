@@ -258,28 +258,45 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [conversations?.data?.length])
 
   useEffect(() => {
+    let isMounted = true
     if (!remainingLikesData) {
       return
     }
     const { regular } = remainingLikesData
     if (regular == -1) return
     if (regular <= 0) {
-      setOutOfLikes(true)
+      if (isMounted) setOutOfLikes(true)
     } else {
-      setOutOfLikes(false)
+      if (isMounted) setOutOfLikes(false)
+    }
+    return () => {
+      isMounted = false
     }
   }, [remainingLikesData?.regular, remainingLikesData?.super])
 
   useEffect(() => {
+    let isMounted = true
     if (!user) return
-    setUserInSendBird(user)
-    dispatch(setUser(user))
-    ampli.identify(undefined, { metro: user?.metro?.name })
+    if (isMounted) {
+      setUserInSendBird(user)
+      dispatch(setUser(user))
+      ampli.identify(undefined, { metro: user?.metro?.name })
+    }
+
+    return () => {
+      isMounted = false
+    }
   }, [user])
 
   useEffect(() => {
+    let isMounted = true
     if (conversations) {
-      setConversations(conversations)
+      if (isMounted) {
+        setConversations(conversations)
+      }
+    }
+    return () => {
+      isMounted = false
     }
   }, [conversations?.data])
 
@@ -321,12 +338,16 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   useEffect(() => {
+    let isMounted = true
     if (!loadingUserRecommendations) {
       if (recommendations?.current?.length && !isImageLoading) {
-        isInitializationCompleted.current = true
+        if (isMounted) isInitializationCompleted.current = true
       } else if (recommendations?.current.length == 0) {
-        isInitializationCompleted.current = true
+        if (isMounted) isInitializationCompleted.current = true
       }
+    }
+    return () => {
+      isMounted = false
     }
   }, [loadingUserRecommendations, isImageLoading, recommendations?.current])
 
@@ -378,13 +399,17 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   useEffect(() => {
+    let isMounted = true
     if (isInitializationCompleted?.current) {
       const pending_tasks = tasks.current
         .filter((item) => item.status == 'pending')
         .map((_, index) => {
           return () => runTask(index)
         })
-      runPromisesSequentially(pending_tasks)
+      if (isMounted) runPromisesSequentially(pending_tasks)
+    }
+    return () => {
+      isMounted = false
     }
   }, [isInitializationCompleted?.current])
 
@@ -570,15 +595,19 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   )
 
   useEffect(() => {
+    let isMounted = true
     if (!isRefreshTokenLoading) {
-      dispatch(getUserThunk())
+      if (isMounted) dispatch(getUserThunk())
       if (!user?.paused) {
         refetchUserRecommendations().then((response) => {
           if (response?.data) {
-            setRecommendations(response?.data)
+            if (isMounted) setRecommendations(response?.data)
           }
         })
       }
+    }
+    return () => {
+      isMounted = false
     }
   }, [isRefreshTokenLoading])
   const setRecommendations = (data: [RecommendedUser]) => {
@@ -603,29 +632,38 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const scrollPercentRef = useRef(0)
   const most_recent_viewed_user = useRef(null)
   useEffect(() => {
+    let isMounted = true
     if (Platform.OS == 'android') {
       if (scrollPercentRef?.current > 4) {
         // headerZIndex.value = withTiming(1, { duration: 300 })
-        controlHeaderVisibility(1)
+        if (isMounted) controlHeaderVisibility(1)
       }
+    }
+    return () => {
+      isMounted = false
     }
   }, [scrollPercentRef.current])
 
   useEffect(() => {
+    let isMounted = true
     if (recommendedUser) {
       const milesAway = user
         ? calculateMilesAway(user, recommendedUser)
         : undefined
-      ampli.profileShown({
-        location: recommendedUser.location,
-        mode: recommendedUser.match_mode,
-        profile_age: recommendedUser.age,
-        preference_age_range_low: recommendedUser.preferences?.min_age,
-        preference_age_range_high: recommendedUser.preferences?.max_age,
-        preference_distance: recommendedUser.preferences?.max_distance,
-        profile_miles_away: milesAway,
-        remaining_recommendations: recommendations?.current?.length || 0,
-      })
+      if (isMounted)
+        ampli.profileShown({
+          location: recommendedUser.location,
+          mode: recommendedUser.match_mode,
+          profile_age: recommendedUser.age,
+          preference_age_range_low: recommendedUser.preferences?.min_age,
+          preference_age_range_high: recommendedUser.preferences?.max_age,
+          preference_distance: recommendedUser.preferences?.max_distance,
+          profile_miles_away: milesAway,
+          remaining_recommendations: recommendations?.current?.length || 0,
+        })
+    }
+    return () => {
+      isMounted = false
     }
   }, [recommendedUser])
 
@@ -635,6 +673,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }, [])
 
   useEffect(() => {
+    let isMounted = true
+    const surveyProcessing = async () => {
+      setTimeout(() => {
+        if (isMounted) {
+          setSurveyVisible(true)
+        }
+      }, 1500)
+    }
     if (!user?.has_seen_survey) {
       if (
         numberOfLikesSent &&
@@ -656,29 +702,36 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         }
       }
     }
+    return () => {
+      isMounted = false
+    }
   }, [user?.has_seen_survey, numberOfLikesSent])
 
   useEffect(() => {
+    let isMounted = true
     if (isAwardedAsReferee || isAwardedAsReferrer) {
       setTimeout(() => {
-        dispatch(updateReferAward('reset'))
+        if (isMounted) dispatch(updateReferAward('reset'))
       }, 7000)
+    }
+    return () => {
+      isMounted = false
     }
   }, [isAwardedAsReferee, isAwardedAsReferrer])
 
-  const surveyProcessing = async () => {
-    setTimeout(() => {
-      setSurveyVisible(true)
-    }, 1500)
-  }
   useEffect(() => {
+    let isMounted = true
     if (isOutOfLikes && !shouldRefreshLikesPromptShow) {
-      dispatch(updateRefreshNotificationVisibility(true))
+      if (isMounted) dispatch(updateRefreshNotificationVisibility(true))
+    }
+    return () => {
+      isMounted = false
     }
   }, [isOutOfLikes])
 
   useEffect(() => {
-    if (isSubscriptionVisibleFromEmail && user?.subscription) {
+    let isMounted = true
+    if (isSubscriptionVisibleFromEmail && user?.subscription && isMounted) {
       Alert.alert(
         'Subscription',
         'You are already enrolled as a premium user.',
@@ -692,11 +745,18 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       return
     }
     if (isSubscriptionVisibleFromEmail && !user?.subscription) {
-      setIsSubscriptionVisible(true)
+      if (isMounted) setIsSubscriptionVisible(true)
+    }
+    return () => {
+      isMounted = false
     }
   }, [isSubscriptionVisibleFromEmail])
   useEffect(() => {
-    refetchRecommendations()
+    let isMounted = true
+    if (isMounted) refetchRecommendations()
+    return () => {
+      isMounted = false
+    }
   }, [user?.paused])
 
   useMemo(() => {
