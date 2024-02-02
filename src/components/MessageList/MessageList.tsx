@@ -116,9 +116,11 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
   }, [])
   useEffect(() => {
+    let isMounted = true
     if (readConversationUserData) {
-      compareAndUpdate(conversationUser || {}, readConversationUserData)
-      dispatch(setUsers(readConversationUserData))
+      if (isMounted)
+        compareAndUpdate(conversationUser || {}, readConversationUserData)
+      if (isMounted) dispatch(setUsers(readConversationUserData))
     }
     if (
       conversationUserChat &&
@@ -130,6 +132,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
         conversationUser || {},
         users[conversationUserChat?.user_id]
       )
+    }
+    return () => {
+      isMounted = false
     }
   }, [readConversationUserData, isLoading])
 
@@ -178,6 +183,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   >([])
 
   useEffect(() => {
+    let isMounted = true
     if (conversation?.channel_url) {
       const channelHandler = new sendbird.ChannelHandler()
       /**
@@ -189,9 +195,12 @@ const MessageList = ({ authUser, conversation }: Props) => {
         const listMessages = await fetchMessagesByChannelUrl(
           conversation?.channel_url
         )
-        saveMessages(conversation?.channel_url, listMessages)
+        if (isMounted) saveMessages(conversation?.channel_url, listMessages)
       }
       sendbird.addChannelHandler(conversation?.channel_url, channelHandler)
+    }
+    return () => {
+      isMounted = false
     }
   }, [conversation?.channel_url])
 
@@ -199,6 +208,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
     !conversationUserChat || (conversationUser && conversationUser.deleted)
 
   useEffect(() => {
+    let isMounted = true
     const formatMsgs = getFormattedMessages()
     let generatedMessageOccupied = false
     const formatMsgsWithStartTheChat = formatMsgs?.map((message) => {
@@ -223,8 +233,11 @@ const MessageList = ({ authUser, conversation }: Props) => {
     })
 
     if (messages?.length != formatMsgsWithStartTheChat?.length) {
-      formatMsgsWithStartTheChat &&
+      if (formatMsgsWithStartTheChat && isMounted)
         setConversationMessages(formatMsgsWithStartTheChat)
+    }
+    return () => {
+      isMounted = false
     }
   }, [
     messagesList[conversation?.channel_url],
@@ -328,6 +341,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
   }
   // whole screen up when text box increase
   useEffect(() => {
+    let isMounted = true
     let offset
     if (Platform.OS === 'ios') {
       switch (numberOfLine) {
@@ -344,30 +358,13 @@ const MessageList = ({ authUser, conversation }: Props) => {
           offset = numberOfLine >= 4 ? 7 : undefined
       }
     }
-    setBottomOffset(offset)
+    if (isMounted) setBottomOffset(offset)
+    return () => {
+      isMounted = false
+    }
   }, [numberOfLine, bottomOffset])
 
   // dynamic padding style
-
-  useEffect(() => {
-    let offset
-    if (Platform.OS === 'ios') {
-      switch (numberOfLine) {
-        case 1:
-          offset = 0
-          break
-        case 2:
-          offset = 3
-          break
-        case 3:
-          offset = 6
-          break
-        default:
-          offset = numberOfLine >= 4 ? 7 : undefined
-      }
-    }
-    setBottomOffset(offset)
-  }, [numberOfLine, bottomOffset])
 
   const handleSend = async (message: string) => {
     if (!conversation) {
@@ -454,15 +451,21 @@ const MessageList = ({ authUser, conversation }: Props) => {
   }
 
   useEffect(() => {
+    let isMounted = true
     if (authUser) {
-      setShowNotification(!authUser.push_enabled_new_messages)
-      setUser(authUser)
+      if (isMounted) setShowNotification(!authUser.push_enabled_new_messages)
+      if (isMounted) setUser(authUser)
+    }
+    return () => {
+      isMounted = false
     }
   }, [authUser])
 
   useEffect(() => {
+    let isMounted = true
     if (conversation?.channel_url && isSendBirdConnected) {
       isMessageLoading.value = withTiming(1, { duration: 100 })
+      if (!isMounted) return
       fetchMessagesByChannelUrl(conversation?.channel_url)
         .then(() => {
           isMessageLoading.value = withTiming(0, { duration: 100 })
@@ -471,6 +474,9 @@ const MessageList = ({ authUser, conversation }: Props) => {
         .catch(() => {
           isMessageLoading.value = withTiming(0, { duration: 100 })
         })
+    }
+    return () => {
+      isMounted = false
     }
   }, [
     conversation?.channel_url,

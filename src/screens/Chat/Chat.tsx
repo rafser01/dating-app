@@ -15,11 +15,15 @@ const ChatScreen = () => {
   const { setUser, setConversations } = useSendbirdContext()
 
   useEffect(() => {
+    let isMounted = true
     if (user) {
-      setUser(user)
+      if (isMounted) setUser(user)
     }
     if (conversations) {
-      setConversations(conversations)
+      if (isMounted) setConversations(conversations)
+    }
+    return () => {
+      isMounted = false
     }
   }, [user?.id, conversations?.data?.length])
 

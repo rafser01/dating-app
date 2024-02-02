@@ -59,8 +59,12 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const [subscription, setSubscription] = useState(user?.subscription)
 
   useEffect(() => {
+    let isMounted = true
     if (user?.subscription) {
-      setSubscription(user?.subscription)
+      if (isMounted) setSubscription(user?.subscription)
+    }
+    return () => {
+      isMounted = false
     }
   }, [user?.subscription])
   const { connected } = useIAP()
@@ -82,7 +86,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   }, [interestedUsersData?.length])
   useEffect(() => {
     dispatch(getUserInterestedThunk())
-    dispatch(getUserThunk())
+    // dispatch(getUserThunk())
   }, [navigation.isFocused])
 
   const refetchCounters = async () => {
