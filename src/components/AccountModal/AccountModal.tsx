@@ -125,19 +125,33 @@ const AccountModal = ({
   )
 
   useEffect(() => {
+    let isMounted = true
     if (user?.paused != isPaused) {
-      togglePause(user?.paused)
+      if (isMounted) togglePause(user?.paused)
+    }
+    return () => {
+      isMounted = false
     }
   }, [user?.paused])
 
   useEffect(() => {
+    let isMounted = true
     if (!conversations) return
-    setConversations(conversations)
+    if (isMounted) setConversations(conversations)
+
+    return () => {
+      isMounted = false
+    }
   }, [conversations])
 
   useEffect(() => {
+    let isMounted = true
     if (user) {
-      setUser(user)
+      if (isMounted) setUser(user)
+    }
+
+    return () => {
+      isMounted = false
     }
   }, [
     user,
@@ -148,22 +162,29 @@ const AccountModal = ({
   ])
 
   useEffect(() => {
+    let isMounted = true
     if (user?.subscription?.is_subscribed && !user?.subscription?.from_award) {
       getSubscriptionPackages(user?.subscription?.platform).then((packages) => {
         if (packages?.length > 0) {
-          setProduct(
-            packages?.find(
-              (item) =>
-                item.product_id?.toLowerCase() ==
-                user?.subscription?.product_id?.toLowerCase()
+          if (isMounted)
+            setProduct(
+              packages?.find(
+                (item) =>
+                  item.product_id?.toLowerCase() ==
+                  user?.subscription?.product_id?.toLowerCase()
+              )
             )
-          )
         } else {
-          captureException(new Error('Package data not found'), '', '')
+          if (isMounted)
+            captureException(new Error('Package data not found'), '', '')
         }
       })
     } else if (user?.subscription?.from_award && user?.subscription) {
-      setProduct(user.subscription)
+      if (isMounted) setProduct(user.subscription)
+    }
+
+    return () => {
+      isMounted = false
     }
   }, [user?.subscription])
 

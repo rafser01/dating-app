@@ -58,14 +58,19 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   )
 
   useEffect(() => {
+    let isMounted = true
     if (user?.matches_tutorial_watched === false) {
       setTimeout(() => {
-        setMatchesTutorialOpen(true)
+        if (isMounted) setMatchesTutorialOpen(true)
       }, 1500)
+    }
+    return () => {
+      isMounted = false
     }
   }, [user])
 
   useEffect(() => {
+    let isMounted = true
     setTimeout(() => {
       if (!user?.push_enabled_new_matches || !user?.push_enabled_new_messages) {
         if (seenEnablePushNotificationPreferences?.length) {
@@ -77,13 +82,17 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
 
           if (difference > REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT) {
             // 10 days to MS
-            processVisibilityOfEnablePreferencePrompt()
+            if (isMounted) processVisibilityOfEnablePreferencePrompt()
           }
         } else {
-          processVisibilityOfEnablePreferencePrompt()
+          if (isMounted) processVisibilityOfEnablePreferencePrompt()
         }
       }
     }, 1000)
+
+    return () => {
+      isMounted = false
+    }
   }, [])
 
   const processVisibilityOfEnablePreferencePrompt = () => {
