@@ -97,18 +97,22 @@ const SubscriptionScreen = () => {
     subscriptionProducts,
   })
   useEffect(() => {
+    let isMounted = true
     if (isPullUser && !user?.subscription) {
-      dispatch(getUserThunk())
-      setPullUser(false)
+      if (isMounted) dispatch(getUserThunk())
+      if (isMounted) setPullUser(false)
     }
 
     if (user?.subscription && timer && timer !== -1) {
-      logAnalytics()
-      setLoading(false)
-      clearInterval(timer)
-      Alert.alert('Thank you for subscribing')
+      if (isMounted) logAnalytics()
+      if (isMounted) setLoading(false)
+      if (isMounted) clearInterval(timer)
+      if (isMounted) Alert.alert('Thank you for subscribing')
       timer = -1
-      goBack()
+      if (isMounted) goBack()
+    }
+    return () => {
+      isMounted = false
     }
   }, [isPullUser])
 

@@ -1,7 +1,8 @@
 import styled from 'styled-components/native'
 import { scale } from '../../utils/media'
+import { View } from 'react-native'
 
-export const UpgradeModalContainer = styled.View`
+export const UpgradeModalContainer = styled(View)`
   background-color: #cecece90;
   height: ${scale(80)}px;
   width: 100%;

@@ -1,6 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useQueryClient, useMutation } from 'react-query'
-import { Linking, Platform, Switch, TouchableOpacity, View } from 'react-native'
+import {
+  ActivityIndicator,
+  Linking,
+  Platform,
+  Switch,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { useTheme } from 'styled-components'
 import FastImage from 'react-native-fast-image'
@@ -20,7 +27,6 @@ import { setConversations as setConversationsAtStore } from '../../store/matches
 import {
   AccountModalContent,
   AccountModalAction,
-  ActivityIndicator,
   MembershipText,
   MembershipDetailText,
   styles,
@@ -284,7 +290,11 @@ AccountModalProps) => {
         onDismiss={onRequestClose}
         transparent={false}>
         {showLoader ? (
-          <ActivityIndicator size="large" color={theme.colors.primary} />
+          <ActivityIndicator
+            style={styles.loader}
+            size="large"
+            color={theme.colors.primary}
+          />
         ) : null}
         <ScrollView
           testID={testAutomationIds.testAccountModalScrollBarID}

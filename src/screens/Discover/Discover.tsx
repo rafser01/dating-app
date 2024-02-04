@@ -448,7 +448,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
       AppEventsLogger.logEvent(AMPLITUDE_DISLIKE, eventParams)
     }
-
     if (response.matched_user) {
       ampli.match(eventParams)
       const eventProperties = {
