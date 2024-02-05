@@ -4,6 +4,7 @@ import React, {
   useRef,
   MutableRefObject,
   useMemo,
+  memo,
 } from 'react'
 import {
   Animated,
@@ -105,12 +106,13 @@ import { GatherAnimationLogo } from '../Splash/GatherAnimationLogo'
 import { MainContainer } from '../Splash/Splash.styled'
 import { Z_INDEX_DISCOVER_FULL_SCREEN_LOADER } from '../../constants/animation'
 
-import { setSubscriptionVisibility } from '../../store/common'
+import { setSubscriptionVisibility, updateInitialLoader } from '../../store/common'
 import { Box } from '../../components/Box'
 
 import { UserInPauseMode } from './components/UserInPauseMode'
 import { palette } from '../../theme'
 import LinearGradient from 'react-native-linear-gradient'
+import { UpdateLocation } from './components/UpdateLocation'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const MINIMUM_NUMBER_OF_LIKES_SENT = 5
@@ -122,7 +124,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const queryClient = useQueryClient()
   const [isSubscriptionVisible, setIsSubscriptionVisible] =
     useState<boolean>(false)
-  const [isLoading, setLoading] = useState(false)
+  // const [isLoading, setLoading] = useState(false)
 
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
 
@@ -137,9 +139,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     useState<RecommendedUser | null>(null)
   const dispatch = useDispatch<AppDispatch>()
   const [isVisibleRating, setVisibleRating] = useState<boolean>(false)
-  const [ratingVisibleType, setRatingVisibleType] = useState<
-    'initial' | 'twoWeeks' | 'fourWeeks' | null
-  >(null)
+  // const [ratingVisibleType, setRatingVisibleType] = useState<
+  //   'initial' | 'twoWeeks' | 'fourWeeks' | null
+  // >(null)
   // const [isLikesDecisionVisible, setLikesDecisionVisible] =
   //   useState<boolean>(false)
   const [selectedMedia, setLikesMedia] = useState<{
@@ -167,12 +169,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const tasks = useRef([]) as MutableRefObject<TTasks>
   const isInitializationCompleted = useRef(false) as MutableRefObject<boolean>
   const { subscription = null } = user || {}
-  const { conversations } = useSelector((state: RootState) => state.matches)
-  const { isImageLoading, isSubscriptionVisibleFromEmail } = useSelector(
+  // const { conversations } = useSelector((state: RootState) => state.matches)
+  const { 
+    isImageLoading, 
+    isSubscriptionVisibleFromEmail } = useSelector(
     (state: RootState) => state.commonStore
   )
 
-  const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
+  // const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
 
   const [isOutOfLikes, setOutOfLikes] = useState(false)
 
@@ -181,8 +185,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     opacity: interpolate(headerZIndex.value, [0, 1], [0, 1]),
     zIndex: interpolate(headerZIndex.value, [0, 1], [-10, 99999]),
   }))
-  useLocations()
-
+  console.log('render - discover')
   const { data: remainingLikesData } = useQuery({
     queryKey: [QUERY_USER_REMAINING_LIKES, user?.id],
     queryFn: () => getUserRemainingLikes(),
@@ -191,24 +194,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     },
   })
 
-  const showRatePopup = (sequence: number) => {
-    if (sequence == 0) {
-      setRatingVisibleType('initial')
-    } else {
-      setRatingVisibleType('fourWeeks') // update the variable to 50th match
-    }
-    setTimeout(() => {
-      setVisibleRating(true)
-      tasks.current = tasks.current.map((item) => {
-        return item
-      })
-    }, 3000)
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        resolve('Done')
-      }, 4000) //we can dynamically set timeout
-    })
-  }
+
 
   useEffect(() => {
     if (
@@ -226,36 +212,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [check_screens])
 
-  useEffect(() => {
-    if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
-      const numberOfConversations = conversations?.data?.length
-
-      switch (numberOfConversations) {
-        case 1:
-          if (!user?.has_seen_rating_prompt_initial) {
-            tasks.current.push({
-              type: 'RATING_PUP_UP',
-              status: 'pending',
-              payload: {
-                sequence: 0,
-              },
-            })
-          }
-          break
-        case 50:
-          if (!user?.has_seen_rating_prompt_4_weeks) {
-            tasks.current.push({
-              type: 'RATING_PUP_UP',
-              status: 'pending',
-              payload: {
-                sequence: 1,
-              },
-            })
-          }
-          break
-      }
-    }
-  }, [conversations?.data?.length])
+ 
 
   useEffect(() => {
     let isMounted = true
@@ -274,31 +231,31 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [remainingLikesData?.regular, remainingLikesData?.super])
 
-  useEffect(() => {
-    let isMounted = true
-    if (!user) return
-    if (isMounted) {
-      setUserInSendBird(user)
-      dispatch(setUser(user))
-      ampli.identify(undefined, { metro: user?.metro?.name })
-    }
+  // useEffect(() => {
+  //   let isMounted = true
+  //   if (!user) return
+  //   if (isMounted) {
+  //     setUserInSendBird(user)
+  //     dispatch(setUser(user))
+  //     ampli.identify(undefined, { metro: user?.metro?.name })
+  //   }
 
-    return () => {
-      isMounted = false
-    }
-  }, [user])
+  //   return () => {
+  //     isMounted = false
+  //   }
+  // }, [user])
 
-  useEffect(() => {
-    let isMounted = true
-    if (conversations) {
-      if (isMounted) {
-        setConversations(conversations)
-      }
-    }
-    return () => {
-      isMounted = false
-    }
-  }, [conversations?.data])
+  // useEffect(() => {
+  //   let isMounted = true
+  //   if (conversations) {
+  //     if (isMounted) {
+  //       setConversations(conversations)
+  //     }
+  //   }
+  //   return () => {
+  //     isMounted = false
+  //   }
+  // }, [conversations?.data])
 
   const init = async () => {
     if (user?.mobile_number) {
@@ -322,6 +279,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     enabled: !!token && !user?.paused,
     cacheTime: 0,
     onSuccess: async (response: RecommendedUser[]) => {
+      dispatch(updateInitialLoader(1))
       if (response && response?.length >= 0) {
         setRecommendations(response)
       }
@@ -355,10 +313,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     return new Promise((resolve) => {
       const task: TTaskItem = tasks.current[index || 0]
       switch (task.type) {
-        case 'RATING_PUP_UP':
-          showRatePopup(task?.payload?.sequence || 0).then(() => resolve(true))
-          tasks.current[index || 0].status = 'done'
-          break
         case 'referral_premium1_expired':
           navigation.navigate('REFER', { screen: 'Expire30DayTrial' })
           setTimeout(() => {
@@ -938,7 +892,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                     )
                   }}
                   isEmpty={!recommendedUser && !loadingUserRecommendations}
-                  setLoading={setLoading}
+                  // setLoading={setLoading}
                   nextRecommendation={nextRecommendation}
                   hasCommentedElement={
                     recommendedUser?.interested &&
@@ -1005,35 +959,30 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         />
       )}
 
-      <Feedback
-        ratingVisibleType={ratingVisibleType}
-        isVisible={isVisibleRating}
-        setVisibleRating={setVisibleRating}
-      />
+      {/* <Feedback
+        // ratingVisibleType={ratingVisibleType}
+        // isVisible={isVisibleRating}
+        // setVisibleRating={setVisibleRating}
+      /> */}
+      <UpdateLocation />
 
-      {loadingUserRecommendations ||
+      {/* {loadingUserRecommendations ||
       (recommendations?.current?.length && isImageLoading) ||
       isLoading ? (
         <MainContainer style={styles.loaderAnimationStyle}>
           <GatherAnimationLogo />
         </MainContainer>
-      ) : null}
+      ) : null} */}
     </LinearGradient>
   )
 }
 
-export default DiscoverScreen
+export default Home = memo(DiscoverScreen, () => true)  
 
 export const styles = StyleSheet.create({
   reportIcon: { alignSelf: 'center', paddingRight: 15 },
   // eslint-disable-next-line
   marginHorizontal20: { marginHorizontal: 20 },
-  loaderAnimationStyle: {
-    zIndex: Z_INDEX_DISCOVER_FULL_SCREEN_LOADER,
-    width: '100%',
-    height: '100%',
-    position: 'absolute',
-    paddingTop: SCREEN_HEIGHT / 3,
-  },
+  
   container: { height: SCREEN_HEIGHT, padding: 0, margin: 0 },
 })

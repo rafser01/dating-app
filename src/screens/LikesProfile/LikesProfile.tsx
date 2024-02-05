@@ -260,9 +260,9 @@ const LikesProfileScreen = ({
                     // parenScrollViewRef={scrollViewRef}
                     // isScrolling={isScrolling?.current}
                     isMatchDecision={user?.interested}
-                    setLoading={() => {
-                      // TODO: add loader
-                    }}
+                    // setLoading={() => {
+                  
+                    // }}
                     isEmpty={false}
                     isSubscribe={authUser?.subscription?.is_subscribed}
                   />

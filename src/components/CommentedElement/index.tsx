@@ -40,7 +40,7 @@ type Props = {
   comment: string | null
   recommend_user: RecommendedUser
   onExtend: (callback: () => void) => void
-  setLoading: (v: boolean) => void
+  // setLoading: (v: boolean) => void
 }
 type Style = {
   shortViewStyle: (comment: string | null) => ViewStyle
@@ -52,7 +52,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       comment,
       recommend_user,
       onExtend,
-      setLoading,
+      // setLoading,
       // onKeyboardOpen,
       // onKeyboardClose,
     },
@@ -62,24 +62,24 @@ export const CommentedElement: React.FC<Props> = forwardRef(
     const type = recommend_user?.liked_image_id ? 'image' : 'quote'
     const isExpandedRef = useRef(0)
 
-    const { user } = useSelector((state: RootState) => state.auth)
-    const queryClient = useQueryClient()
-    const prompts: TUserQuote = queryClient
-      .getQueryData([`UserQuotes${user?.id}`])
-      ?.find((prompt: TUserQuote) => prompt.id == recommend_user.liked_quote_id)
-    const { data: userQuotesData, isLoading } = useQuery<TUserQuote[], Error>({
-      queryKey: [`UserQuotes${user?.id}`],
-      queryFn: () => getUserQuotes(user?.id),
-      enabled: !prompts,
-    })
+    const { user, userQuotes: userQuotesData } = useSelector((state: RootState) => state.auth)
+    // const queryClient = useQueryClient()
+    // const prompts: TUserQuote = queryClient
+    //   .getQueryData([`UserQuotes${user?.id}`])
+    //   ?.find((prompt: TUserQuote) => prompt.id == recommend_user.liked_quote_id)
+    // const { data: userQuotesData, isLoading } = useQuery<TUserQuote[], Error>({
+    //   queryKey: [`UserQuotes${user?.id}`],
+    //   queryFn: () => getUserQuotes(user?.id),
+    //   enabled: !prompts,
+    // })
 
-    useEffect(() => {
-      if (isLoading) {
-        setLoading(true)
-      } else {
-        setLoading(false)
-      }
-    }, [isLoading])
+    // useEffect(() => {
+    //   if (isLoading) {
+    //     setLoading(true)
+    //   } else {
+    //     setLoading(false)
+    //   }
+    // }, [isLoading])
     const containerShortViewOpacity = useSharedValue(1)
     const commentShortViewOpacity = useSharedValue(1)
     const commentShortViewStyle = useAnimatedStyle(() => ({
@@ -121,9 +121,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       alignItems: 'flex-start',
     }))
 
-    const prompt =
-      prompts ||
-      userQuotesData?.find(
+    const prompt = userQuotesData?.find(
         (prompt: TUserQuote) => prompt.id == recommend_user.liked_quote_id
       )
 
@@ -211,7 +209,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       borderRadius: interpolate(isExpanding.value, [0, 1], [10, 20]),
     }))
 
-    if (type == 'quote' && (!prompts || !userQuotesData)) {
+    if (type == 'quote' && ( !userQuotesData)) {
       return null
     }
 

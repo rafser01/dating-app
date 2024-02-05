@@ -11,6 +11,7 @@ import { isNewWeek } from './authStore.helper'
 import { startOfWeek, getWeek } from 'date-fns'
 import { ampli } from '../../ampli'
 import { TAwards } from './User.type'
+import { TUserQuote } from '../../fetchers/user_quotes.types'
 
 const initialState = {
   user: {} as TUser | null,
@@ -40,6 +41,7 @@ const initialState = {
   forUpdateSequences: [] as { time: number }[], // 1. if app version and cloud version is same, reset 2. if app version is lower, save the current time in this array. So next time it will check if two time difference is 96 hours or more
   howToReachSurveySeenSequence: [] as { time: number }[],
   seenEnablePushNotificationPreferences: [] as { time: number }[],
+  userQuotes: [] as TUserQuote[]
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -119,6 +121,7 @@ const UserSlice = createSlice({
       state.numberOfSessionsOfTheCurrentWeek = 0
       state.numberOfProfilesExplored = []
       state.seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile = 0
+      state.userQuotes = []
     },
     updateRefreshNotificationVisibility: (
       state,
@@ -232,6 +235,9 @@ const UserSlice = createSlice({
       ]
       state.seenEnablePushNotificationPreferences = all
     },
+    updateUserQuotes: (state, {payload}: PayloadAction<TUserQuote[]>) => {
+      state.userQuotes = payload
+    }
   },
   name: 'authSlice',
   extraReducers: (builder) => {
@@ -292,5 +298,6 @@ export const {
   updateForceUpdateSequences,
   updateHowToReachSurveySeenSequence,
   updateSeenEnablePushNotificationPreferences,
+  updateUserQuotes
 } = UserSlice.actions
 export default UserSlice.reducer

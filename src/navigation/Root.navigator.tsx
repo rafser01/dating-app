@@ -38,6 +38,7 @@ import { getInitialAttributeFromBranch } from '../utils/branch-sdk'
 import { PENDING_STEP } from '../fetchers/users.types'
 import { useDispatch } from 'react-redux'
 import SubscriptionScreen from '../screens/SubscriptionScreen/SubscriptionScreen'
+import { LoaderScreen } from './components/init/LoaderScreen'
 
 export type RootParamList = {
   AUTH_NAVIGATOR: { screen: PENDING_STEP }
@@ -146,6 +147,11 @@ const RootStack = ({ isReady }: Props) => {
           <Stack.Screen
             name="SUBSCRIPTION_SCREEN"
             component={SubscriptionScreen}
+            options={{ animation: 'slide_from_bottom' }}
+          />
+          <Stack.Screen
+            name="INITIAL_LOADER"
+            component={LoaderScreen}
             options={{ animation: 'slide_from_bottom' }}
           />
         </>

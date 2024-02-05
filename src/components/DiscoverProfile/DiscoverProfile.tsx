@@ -117,7 +117,7 @@ const Component = ({
   // rootOpacityChange,
   // animateNextProfile,
   nextRecommendation,
-  setLoading,
+  // setLoading,
   isEmpty,
   renderComponent,
 }: DiscoverProfileProps) => {
@@ -873,7 +873,7 @@ const Component = ({
             <ChildBlurView style={commentedElementStyle}>
               <Animated.View ref={likedElementViewRef}>
                 <CommentedElement
-                  setLoading={setLoading}
+                  // setLoading={setLoading}
                   ref={likedElementRef}
                   comment={user?.comment || null}
                   onExtend={(callback) => {

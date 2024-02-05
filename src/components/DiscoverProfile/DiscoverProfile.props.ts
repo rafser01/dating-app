@@ -35,7 +35,7 @@ export interface DiscoverProfileProps {
 
   controlHeaderVisibility?: (value: number, duration: number) => void
   nextRecommendation?: () => void
-  setLoading: (v: boolean) => void
+  // setLoading: (v: boolean) => void
   isEmpty: boolean
   renderComponent: () => ReactElement
   // showTutorialModal: boolean

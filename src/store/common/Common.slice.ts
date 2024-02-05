@@ -17,6 +17,7 @@ const initialState = {
   log: {},
   isSubscriptionVisibleFromEmail: false as boolean,
   feature_dc_chicago_campaign: false as boolean,
+  initial_data_status: [] as number[] // 0 => user quotes, 1 -> recommendations
 }
 export const getSubsCriptionProductThunk = createAsyncThunk(
   'common/getSubscriptionPackages',
@@ -57,6 +58,11 @@ const CommonSlice = createSlice({
     ) => {
       state.feature_dc_chicago_campaign = payload.feature_dc_chicago_campaign
     },
+    updateInitialLoader: (state, {payload}: PayloadAction<number>) => {
+      if(!state.initial_data_status.includes(payload)){
+        state.initial_data_status = [...state.initial_data_status, payload]
+      }
+    }
   },
   extraReducers: (builder) => {
     builder.addCase(getSubsCriptionProductThunk.pending, (state) => {
@@ -83,5 +89,6 @@ export const {
   addLog,
   setSubscriptionVisibility,
   updateFeatureFlags,
+  updateInitialLoader
 } = CommonSlice.actions
 export default CommonSlice.reducer
