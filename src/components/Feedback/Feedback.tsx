@@ -25,12 +25,9 @@ import { AppDispatch, RootState, getUserThunk } from '../../store'
 import { useDispatch } from 'react-redux'
 import { useSelector } from 'react-redux'
 
-export const Feedback: FC<TFeedback> = ({
-  isVisible,
-  setVisibleRating,
-  // ratingVisibleType,
-}) => {
+export const Feedback: FC<TFeedback> = () => {
   const [rating, setRating] = useState<number>(0)
+  const [isVisibleRating, setVisibleRating] = useState<boolean>(false)
   const [isVisibleFeedback, setFeedbackVisibility] = useState<boolean>(false)
   const [ratingVisibleType, setRatingVisibleType] = useState<
     'initial' | 'twoWeeks' | 'fourWeeks' | null
@@ -200,7 +197,7 @@ export const Feedback: FC<TFeedback> = ({
     )
   }
   return (
-    <Modal style={styles.modal} visible={isVisible}>
+    <Modal style={styles.modal} visible={isVisibleRating}>
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.header_text}>{translate('common.feedback')}</Text>

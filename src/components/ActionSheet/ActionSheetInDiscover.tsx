@@ -10,10 +10,12 @@ import { translate } from '../../i18n'
 import { RootState } from '../../store'
 import { captureException } from '../../utils/sentry'
 import { OtherOptionModal } from '../../navigation/components/MessageHeader/components/OtherOptionModal'
+import { useQuery } from 'react-query'
+import { getReportReasons } from '../../fetchers/grades'
 
 type Props = {
   recommendedUser: TUser
-  reportReasonData: TReportReasons
+ 
   mutateReportOrUnmatchGrade: (body: TReportOrUnmatchUserRequest) => void
   actionSheet: typeof useRef
   closeModal?: () => void
@@ -23,7 +25,7 @@ type Props = {
 
 export const ActionSheetInDiscover: React.FC<Props> = ({
   recommendedUser,
-  reportReasonData,
+
   mutateReportOrUnmatchGrade,
   actionSheet,
   closeModal,
@@ -39,6 +41,10 @@ export const ActionSheetInDiscover: React.FC<Props> = ({
   const [isOptionModalVisible, setOptionModalVisible] = useState<boolean>(false)
   const [otherReason, setOtherReason] = useState<string>('')
   const { user } = useSelector((state: RootState) => state.auth)
+  const { data: reportReasonData } = useQuery<TReportReasons>({
+    queryKey: [`ReportReasons`],
+    queryFn: () => getReportReasons(),
+  })
   const showReasons = async () => {
     if (!recommendedUser) {
       return

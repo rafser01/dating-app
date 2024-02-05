@@ -32,8 +32,12 @@ const CommonSlice = createSlice({
   reducers: {
     updateImageLoader: (
       state,
-      { payload }: { payload: { key: '0' | '1' | '2'; value: boolean } }
+      { payload }: { payload: { key: '0' | '1' | '2' | null; value: boolean } }
     ) => {
+      if(payload.key == null ){
+        state.isImageLoading = payload.value
+        return
+      }
       state.numberOfImagesLoading[payload.key] = payload.value
       if (
         !state.numberOfImagesLoading[0] &&
@@ -49,9 +53,7 @@ const CommonSlice = createSlice({
     ) => {
       state.log[payload.key] = payload.value
     },
-    setSubscriptionVisibility: (state, { payload }: PayloadAction<boolean>) => {
-      state.isSubscriptionVisibleFromEmail = payload
-    },
+ 
     updateFeatureFlags: (
       state,
       { payload }: PayloadAction<TFeatureFlagsResponse>
@@ -87,7 +89,7 @@ const CommonSlice = createSlice({
 export const {
   updateImageLoader,
   addLog,
-  setSubscriptionVisibility,
+
   updateFeatureFlags,
   updateInitialLoader
 } = CommonSlice.actions

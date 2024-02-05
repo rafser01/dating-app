@@ -8,8 +8,9 @@ export const InItMessaging = () => {
     const { isSendBirdConnected } = useSelector(
     (state: RootState) => state.matches
   )
+  const { user } = useSelector((state: RootState) => state.auth)
 
-  const { initSendBird } = useSendbirdContext()
+  const { initSendBird, setUser: setUserInSendBird } = useSendbirdContext()
 
   useEffect(() => {
     let isMounted = true
@@ -21,6 +22,11 @@ export const InItMessaging = () => {
       sendbird.removeChannelHandler('channel')
     }
   }, [isSendBirdConnected])
+  useEffect(() => {
+    if(user?.id && sendbird.currentUser){
+      setUserInSendBird(user)
+    }
+  }, [user])
 
   return <></>
 

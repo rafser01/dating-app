@@ -106,29 +106,29 @@ import { GatherAnimationLogo } from '../Splash/GatherAnimationLogo'
 import { MainContainer } from '../Splash/Splash.styled'
 import { Z_INDEX_DISCOVER_FULL_SCREEN_LOADER } from '../../constants/animation'
 
-import { setSubscriptionVisibility, updateInitialLoader } from '../../store/common'
+import { updateImageLoader, updateInitialLoader } from '../../store/common'
 import { Box } from '../../components/Box'
 
 import { UserInPauseMode } from './components/UserInPauseMode'
 import { palette } from '../../theme'
 import LinearGradient from 'react-native-linear-gradient'
 import { UpdateLocation } from './components/UpdateLocation'
+import { SubscribingFromEmail } from './components/SubscribingFromEmail'
+import { ControlAwardsAndScreens } from './components/ControlAwardsAndScreens'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
-  const MINIMUM_NUMBER_OF_LIKES_SENT = 5
-  const NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN = 240 * 60 * 60 * 1000 // 10 days to MS
+  
   const { StatusBarManager } = NativeModules
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   // const discoverProfileRef = useRef()
   const queryClient = useQueryClient()
-  const [isSubscriptionVisible, setIsSubscriptionVisible] =
-    useState<boolean>(false)
-  // const [isLoading, setLoading] = useState(false)
+
+ 
 
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
 
-  const [isSurveyVisible, setSurveyVisible] = useState<boolean>(false)
+ 
   // const [isThankYou, setIsThankYou] = useState<boolean>(false)
   // const [recommendations, ] = useState<RecommendedUser[]>([])
   const recommendations = useRef([])
@@ -138,7 +138,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const [recommendedUser, setRecommendedUser] =
     useState<RecommendedUser | null>(null)
   const dispatch = useDispatch<AppDispatch>()
-  const [isVisibleRating, setVisibleRating] = useState<boolean>(false)
+
   // const [ratingVisibleType, setRatingVisibleType] = useState<
   //   'initial' | 'twoWeeks' | 'fourWeeks' | null
   // >(null)
@@ -155,26 +155,19 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   //   number | null
   // >(null)
   const {
-    isRefreshTokenLoading,
+    // isRefreshTokenLoading,
     user,
-    numberOfLikesSent,
+ 
     token,
     shouldRefreshLikesPromptShow,
     isAwardedAsReferee,
     isAwardedAsReferrer,
-    check_screens,
-    awards,
-    howToReachSurveySeenSequence,
   } = useSelector((state: RootState) => state.auth)
+
   const tasks = useRef([]) as MutableRefObject<TTasks>
   const isInitializationCompleted = useRef(false) as MutableRefObject<boolean>
   const { subscription = null } = user || {}
-  // const { conversations } = useSelector((state: RootState) => state.matches)
-  const { 
-    isImageLoading, 
-    isSubscriptionVisibleFromEmail } = useSelector(
-    (state: RootState) => state.commonStore
-  )
+ 
 
   // const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
 
@@ -196,21 +189,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
 
 
-  useEffect(() => {
-    if (
-      check_screens?.length &&
-      check_screens.includes('referral_premium1_expired') &&
-      !user?.has_seen_referral_premium1_expired
-    ) {
-      tasks.current.push({
-        type: 'referral_premium1_expired',
-        status: 'pending',
-        payload: {
-          sequence: tasks.current.length,
-        },
-      })
-    }
-  }, [check_screens])
 
  
 
@@ -231,31 +209,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [remainingLikesData?.regular, remainingLikesData?.super])
 
-  // useEffect(() => {
-  //   let isMounted = true
-  //   if (!user) return
-  //   if (isMounted) {
-  //     setUserInSendBird(user)
-  //     dispatch(setUser(user))
-  //     ampli.identify(undefined, { metro: user?.metro?.name })
-  //   }
-
-  //   return () => {
-  //     isMounted = false
-  //   }
-  // }, [user])
-
-  // useEffect(() => {
-  //   let isMounted = true
-  //   if (conversations) {
-  //     if (isMounted) {
-  //       setConversations(conversations)
-  //     }
-  //   }
-  //   return () => {
-  //     isMounted = false
-  //   }
-  // }, [conversations?.data])
 
   const init = async () => {
     if (user?.mobile_number) {
@@ -283,6 +236,9 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       if (response && response?.length >= 0) {
         setRecommendations(response)
       }
+      if(response?.length == 0){
+        dispatch(updateImageLoader({key: null, value: false}))
+      }
     },
     onError: (err) => {
       captureException(err as Error, SENTRY_LOG.RECOMMENDATION_API_ERROR, '')
@@ -298,7 +254,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   useEffect(() => {
     let isMounted = true
     if (!loadingUserRecommendations) {
-      if (recommendations?.current?.length && !isImageLoading) {
+      if (recommendations?.current?.length) {
         if (isMounted) isInitializationCompleted.current = true
       } else if (recommendations?.current.length == 0) {
         if (isMounted) isInitializationCompleted.current = true
@@ -307,18 +263,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     return () => {
       isMounted = false
     }
-  }, [loadingUserRecommendations, isImageLoading, recommendations?.current])
+  }, [loadingUserRecommendations, recommendations?.current])
 
   const runTask = (index?: number): Promise<boolean> => {
     return new Promise((resolve) => {
       const task: TTaskItem = tasks.current[index || 0]
       switch (task.type) {
-        case 'referral_premium1_expired':
-          navigation.navigate('REFER', { screen: 'Expire30DayTrial' })
-          setTimeout(() => {
-            resolve(true)
-          }, 3000)
-          break
         case 'premium1':
           navigation.navigate('REFER', {
             screen: 'REFERRAL_RESPONSE',
@@ -367,10 +317,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [isInitializationCompleted?.current])
 
-  const { data: reportReasonData } = useQuery<TReportReasons>({
-    queryKey: [`ReportReasons`],
-    queryFn: () => getReportReasons(),
-  })
+
 
   /**
    * Sends analytics to Amplitude and FB
@@ -547,22 +494,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   )
 
-  useEffect(() => {
-    let isMounted = true
-    if (!isRefreshTokenLoading) {
-      if (isMounted) dispatch(getUserThunk())
-      if (!user?.paused) {
-        refetchUserRecommendations().then((response) => {
-          if (response?.data) {
-            if (isMounted) setRecommendations(response?.data)
-          }
-        })
-      }
-    }
-    return () => {
-      isMounted = false
-    }
-  }, [isRefreshTokenLoading])
   const setRecommendations = (data: [RecommendedUser]) => {
     recommendations.current = data
     if (!recommendedUser && data?.length) {
@@ -625,40 +556,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     init()
   }, [])
 
-  useEffect(() => {
-    let isMounted = true
-    const surveyProcessing = async () => {
-      setTimeout(() => {
-        if (isMounted) {
-          setSurveyVisible(true)
-        }
-      }, 1500)
-    }
-    if (!user?.has_seen_survey) {
-      if (
-        numberOfLikesSent &&
-        numberOfLikesSent >= MINIMUM_NUMBER_OF_LIKES_SENT
-      ) {
-        if (howToReachSurveySeenSequence?.length) {
-          const recentSeenTime =
-            howToReachSurveySeenSequence[
-              howToReachSurveySeenSequence.length - 1
-            ].time
-          const difference = new Date().getTime() - recentSeenTime
-
-          if (difference > NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN) {
-            // 10 days to MS
-            surveyProcessing()
-          }
-        } else {
-          surveyProcessing()
-        }
-      }
-    }
-    return () => {
-      isMounted = false
-    }
-  }, [user?.has_seen_survey, numberOfLikesSent])
 
   useEffect(() => {
     let isMounted = true
@@ -684,51 +581,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
   useEffect(() => {
     let isMounted = true
-    if (isSubscriptionVisibleFromEmail && user?.subscription && isMounted) {
-      Alert.alert(
-        'Subscription',
-        'You are already enrolled as a premium user.',
-        [
-          {
-            text: 'OK',
-            onPress: () => dispatch(setSubscriptionVisibility(false)),
-          },
-        ]
-      )
-      return
-    }
-    if (isSubscriptionVisibleFromEmail && !user?.subscription) {
-      if (isMounted) setIsSubscriptionVisible(true)
-    }
-    return () => {
-      isMounted = false
-    }
-  }, [isSubscriptionVisibleFromEmail])
-  useEffect(() => {
-    let isMounted = true
     if (isMounted) refetchRecommendations()
     return () => {
       isMounted = false
     }
   }, [user?.paused])
 
-  useMemo(() => {
-    if (awards == 'premium1') {
-      navigation.navigate('REFER', {
-        screen: 'REFERRAL_RESPONSE',
-        params: {
-          type: 'success',
-        },
-      })
-    } else if (awards == 'premium1_failed') {
-      navigation.navigate('REFER', {
-        screen: 'REFERRAL_RESPONSE',
-        params: {
-          type: 'fail',
-        },
-      })
-    }
-  }, [awards])
+ 
 
   const showActionSheet = async () => {
     if (!recommendedUser) {
@@ -751,7 +610,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
     const { push_enabled_likes_refresh, email_enabled_likes_refresh } =
       user as TUser
-    if (
+    if ( // TODO: confirm from BE, are we still sending these PN. If not, clear these codes
       push_enabled_likes_refresh &&
       email_enabled_likes_refresh &&
       isOutOfLikes
@@ -836,10 +695,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         />
       )}
 
-      <HowToReachSurveyModal
-        setSurveyVisible={setSurveyVisible}
-        isVisible={isSurveyVisible}
-      />
+     
       {(isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
       isAwardedAsReferee ||
       isAwardedAsReferrer ? ( // test the congrats design first
@@ -946,33 +802,20 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         actionSheet={actionSheet}
         mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
         recommendedUser={recommendedUser}
-        reportReasonData={reportReasonData}
+
         user={user}
       />
-      {isSubscriptionVisible && (
-        <Subscription
-          close={() => {
-            setIsSubscriptionVisible(false)
-            dispatch(setSubscriptionVisibility(false))
-          }}
-          isSubscriptionVisible={isSubscriptionVisible}
-        />
-      )}
+      
 
-      {/* <Feedback
-        // ratingVisibleType={ratingVisibleType}
-        // isVisible={isVisibleRating}
-        // setVisibleRating={setVisibleRating}
-      /> */}
+      <Feedback
+      />
+       <HowToReachSurveyModal
+         
+      />
       <UpdateLocation />
-
-      {/* {loadingUserRecommendations ||
-      (recommendations?.current?.length && isImageLoading) ||
-      isLoading ? (
-        <MainContainer style={styles.loaderAnimationStyle}>
-          <GatherAnimationLogo />
-        </MainContainer>
-      ) : null} */}
+      <SubscribingFromEmail />
+      <ControlAwardsAndScreens />
+ 
     </LinearGradient>
   )
 }
