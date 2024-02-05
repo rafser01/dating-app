@@ -179,16 +179,6 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       }
     }, [isExpanding.value])
 
-    // const titleStyle = useAnimatedStyle(() => ({
-    //   opacity: interpolate(isExpanding.value, [0, 1], [0, 1]),
-    //   height: interpolate(isExpanding.value, [0, 1], [0, 40]),
-    //   transform: [
-    //     {
-    //       translateY: interpolate(isExpanding.value, [0, 1], [0, -10]),
-    //     },
-    //   ],
-    // }))
-
     const imageCardStyle = useAnimatedStyle(() => {
       return {
         height: interpolate(
