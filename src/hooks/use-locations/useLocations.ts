@@ -19,12 +19,7 @@ export const useLocations = () => {
   const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
-    {
-      onSuccess: (response: TUser) => {
-        dispatch(setUser(response))
-        // setUpdated(true)
-      },
-    }
+    
   )
   const { mutate: mutateGetLocationName } = useMutation(
     (location: TGetUserLocationRequest) => getLocationName(location),
