@@ -37,7 +37,7 @@ import { setOpenEmailSettings } from '../../store/navigation'
 import { RestyleText } from '../../components/ReStyleText'
 import { Box } from '../../components/Box'
 import { dynamicCSS, dynamicSpace } from '../../utils/styleUtils'
-import { useIAP, withIAPContext } from 'react-native-iap'
+import { withIAPContext } from 'react-native-iap'
 import { ReStyleButtonContainer } from '../../components/ButtonContainer/ButtonContainer'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
@@ -49,7 +49,7 @@ import { palette, typography } from '../../theme'
 const BTN_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.535)
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
-  const { connected } = useIAP()
+  
   const { to } = props.params
   const { user } = useSelector((state: RootState) => state.auth)
   const { openEmailSettings } = useSelector(
@@ -126,7 +126,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               fontSize={IS_BIG_SCREEN ? 14 : 13}
               lineHeight={15}
               color="black">
-              {connected &&
+              {
               (!user?.subscription || user?.subscription?.from_award)
                 ? translate('common.gatherMember')
                 : translate('settings.getherSubscriber')}
@@ -173,7 +173,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             ? translate('settings.hereWhatCome')
             : translate('settings.getSeenSooner')}
         </RestyleText>
-        {connected &&
+        {
         (!user?.subscription || user?.subscription?.from_award) ? (
           <ReStyleButtonContainer
             style={RNstyles.checkItButtonStyle}
