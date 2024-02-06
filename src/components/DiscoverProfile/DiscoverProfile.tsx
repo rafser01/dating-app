@@ -95,6 +95,14 @@ let elementPosition = null
 let elementZIndex = null
 let prevOffset = 0
 let TEMP_VALUE_IS_SCROLL_DOWN = false
+
+const DynamicGradientView = ({children, from}) => {
+  return from == 'message' ? <Fragment>{children}</Fragment> : <LinearGradient  colors={[palette.white,palette.gradientBg]}
+  style={styles.container}
+  start={{ x: 1, y: 0 }}
+  end={{ x: 1, y: 1 }}
+  locations={[0, 0.20]}>{children}</LinearGradient>
+}
 const Component = ({
   user,
   onPressLike,
@@ -1264,17 +1272,13 @@ const Component = ({
     ? SCREEN_HEIGHT * 0.10
     : from == 'message' ? SCREEN_HEIGHT * 0.09 : SCREEN_HEIGHT * 0.19
 
-  const DynamicGradientView = from == 'message' ? Fragment : LinearGradient
+  
   return (
     <>
       <Animated.View style={containerStyle}>
         {
-          <DynamicGradientView
-          colors={[palette.white,palette.gradientBg]}
-          style={styles.container}
-          start={{ x: 1, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          locations={[0, 0.20]}>
+          <DynamicGradientView from={from}
+         >
           <Animated.ScrollView
             style={discoverContentStyle}
             contentContainerStyle={{
