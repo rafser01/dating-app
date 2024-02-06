@@ -8,7 +8,7 @@ import { TFeatureFlagsResponse } from '../../fetchers/types/THelperApi'
 const initialState = {
   subscriptionProducts: [] as SubscriptionProduct[],
   isSubscriptionListLoading: false as boolean,
-  isImageLoading: true as boolean,
+  isImageLoading: Platform.OS == 'ios'?  true : false as boolean,
   numberOfImagesLoading: { '0': true, '1': true, '2': true } as {
     '0': boolean
     '1': boolean
