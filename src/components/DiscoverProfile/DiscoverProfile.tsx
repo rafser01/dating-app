@@ -90,6 +90,7 @@ import { LikeSkipMatchAnimation } from '../LikeSkipMatchAnimation'
 import { LikeAnimation } from '../LikeSkipMatchAnimation/LikeAnimation'
 import { MatchAnimation } from '../LikeSkipMatchAnimation/MatchAnimation'
 import { Box } from '../Box'
+import { captureException } from '@sentry/react-native'
 
 let elementPosition = null
 let elementZIndex = null
@@ -955,7 +956,7 @@ const Component = ({
             id={id}
             mutateUpsertGrade={(v) => {
               onClose(true, () => {
-                mutateUpsertGrade(v) // TODO: enable once edit done
+               mutateUpsertGrade(v) // TODO: enable once edit done
               })
             }}
             remainingSuperLikes={remainingSuperLikes}
@@ -1367,25 +1368,29 @@ const Component = ({
                           hide={hideLikeButton}
                           userId={user?.id}
                           onPressed={() => {
-                            getSelectedComponentMeasurement(
-                              pic1ViewRef,
-                              'image'
-                            ).then((v) =>
-                              animateToCenter(
-                                v as SelectedComponent,
-                                {
-                                  translateY: animateView1ImagePosition,
-                                  zIndex: zIndexOfImage1,
-                                },
-                                () => {
-                                  zIndexOfImage1.value = withTiming(
-                                    Z_INDEX_OF_IMAGE,
-                                    { duration: DURATION_D }
-                                  )
-                                }
+                            try {
+                              getSelectedComponentMeasurement(
+                                pic1ViewRef,
+                                'image'
+                              ).then((v) =>
+                                animateToCenter(
+                                  v as SelectedComponent,
+                                  {
+                                    translateY: animateView1ImagePosition,
+                                    zIndex: zIndexOfImage1,
+                                  },
+                                  () => {
+                                    zIndexOfImage1.value = withTiming(
+                                      Z_INDEX_OF_IMAGE,
+                                      { duration: DURATION_D }
+                                    )
+                                  }
+                                )
                               )
-                            )
-                            onImageLikePress(0)
+                              onImageLikePress(0)
+                            } catch (error) {
+                              captureException('Error in like ', error)
+                            }
                           }}
                           // disabled={isOutOfLikes}
                         />
@@ -1864,7 +1869,7 @@ export default DiscoverProfile = memo(Component, (preProps, newProps) => {
 
 export const styles = StyleSheet.create({
   container: {
-    height: SCREEN_HEIGHT,
+
     padding: 0,
     margin: 0,
   },

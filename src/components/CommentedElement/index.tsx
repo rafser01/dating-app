@@ -221,12 +221,12 @@ export const CommentedElement: React.FC<Props> = forwardRef(
           <Animated.View style={promptContainerStyle}>
             <Animated.Text
               style={[questionTextStyle, styles.questionTextStyleRN]}>
-              {prompt.prompt.text}
+              {prompt?.prompt?.text || ""}
             </Animated.Text>
             <Animated.Text
               ellipsizeMode={'tail'}
               style={[questionAnswer, styles.questionAnswareTextStyle]}>
-              {prompt.quote}
+              {prompt?.quote || ""}
             </Animated.Text>
           </Animated.View>
         ) : (

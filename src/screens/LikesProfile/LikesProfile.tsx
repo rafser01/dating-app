@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useState } from 'react'
-import { Alert, StyleSheet } from 'react-native'
+import { Alert } from 'react-native'
 
 import { useMutation, useQueryClient, useQuery } from 'react-query'
 
@@ -44,14 +44,14 @@ import { SENTRY_LOG } from '../../constants/sentryLog'
 import { RecommendedUser } from '../../fetchers/users.types'
 
 import { ampli } from '../../ampli'
-import { getUserInterestedThunk } from '../../store/likes'
+import { getUserInterestedThunk, updateProfileViewed } from '../../store/likes'
 import { LikesYouHeader } from './component/LikesYouHeader'
-import { SCREEN_HEIGHT } from '../../constants'
+ 
 
 import { Box } from '../../components/Box'
 
-import LinearGradient from 'react-native-linear-gradient'
-import { palette } from '../../theme'
+
+
 
 let currentIndex = 0
 
@@ -77,7 +77,6 @@ const LikesProfileScreen = ({
   const { user: authUser } = useSelector((state: RootState) => state.auth)
 
   const dispatch = useDispatch<AppDispatch>()
-
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
@@ -211,10 +210,7 @@ const LikesProfileScreen = ({
 
   return (
     <>
-      <LinearGradient
-        style={styles.container}
-        colors={[palette.white, palette.gradientBg]}
-        locations={[0.5, 0.75]}>
+      <>
         {
           <Reanimated.View style={headerStyle}>
             <LikesYouHeader
@@ -244,7 +240,10 @@ const LikesProfileScreen = ({
                         ? true
                         : false
                     }
-                    mutateUpsertGrade={mutateUpsertGrade}
+                    mutateUpsertGrade={(v) => {
+                      mutateUpsertGrade(v)
+                      dispatch(updateProfileViewed(v.recipient_user_id))
+                    }}
                     from={'likes'}
                     id={selectedMedia?.id as string}
                     type={selectedMedia?.type}
@@ -271,7 +270,7 @@ const LikesProfileScreen = ({
             )}
           </Reanimated.View>
         }
-      </LinearGradient>
+      </>
     </>
   )
 }
@@ -280,6 +279,4 @@ export default memo(LikesProfileScreen, () => {
   return true
 })
 
-const styles = StyleSheet.create({
-  container: { height: SCREEN_HEIGHT, padding: 0, margin: 0 },
-})
+

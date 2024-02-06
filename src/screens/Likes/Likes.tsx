@@ -52,9 +52,10 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const queryClient = useQueryClient()
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const { user } = useSelector((state: RootState) => state.auth)
-  const { interestedUsersData, isLoadingUserInterested } = useSelector(
+  const { interestedUsersData: interestedUsers, isLoadingUserInterested, profile_viewed = [] } = useSelector(
     (state: RootState) => state.likes
   )
+  const interestedUsersData = interestedUsers.filter(item => !profile_viewed.includes(item.id))
   const [subscription, setSubscription] = useState(user?.subscription)
 
   useEffect(() => {
@@ -113,7 +114,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           } else {
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
-              index: 0,
+              index: interestedUsers.map(item => item.id).findIndex((item)=> item ==interestedUsersData[0].id),
             })
           }
         }}>
@@ -206,7 +207,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 onPressed={() => {
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
                     user: item,
-                    index: index + 1,
+                    index: interestedUsers.map(item => item.id).findIndex((index) => index == item.id),
                   })
                 }}
                 subscription={subscription}
