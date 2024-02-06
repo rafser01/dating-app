@@ -664,10 +664,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   return (
-    <LinearGradient
-      style={styles.container}
-      colors={[palette.white, palette.gradientBg]}
-      locations={[0.5, 0.75]}>
+    <>
       <MyStatusBar
         height={
           (isNotificationVisible() && shouldRefreshLikesPromptShow) ||
@@ -816,7 +813,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       <SubscribingFromEmail />
       <ControlAwardsAndScreens />
  
-    </LinearGradient>
+    </>
   )
 }
 
@@ -827,5 +824,5 @@ export const styles = StyleSheet.create({
   // eslint-disable-next-line
   marginHorizontal20: { marginHorizontal: 20 },
   
-  container: { height: SCREEN_HEIGHT, padding: 0, margin: 0 },
+  // container: { height: SCREEN_HEIGHT, padding: 0, margin: 0 },
 })

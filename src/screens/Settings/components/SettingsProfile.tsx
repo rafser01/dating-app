@@ -34,24 +34,16 @@ const SettingsProfile = () => {
     return <FullScreenLoader />
   }
   return (
-    <LinearGradient
-      style={dynamicCSS('flex', 1)}
-      colors={[palette.white, palette.gradientBgLight, palette.gradientBg]}
-      locations={[0, 0.06, 0.1]}>
-      {/* <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        style={styles.container}
-        showsVerticalScrollIndicator={false}>
-        {user && ( */}
+    
+    
       <DiscoverProfile
         hideHeartIcon={true}
         hideLikeButton={true}
         user={user}
         hideUserTitle
       />
-      {/* )}
-      </ScrollView> */}
-    </LinearGradient>
+      
+ 
   )
 }
 

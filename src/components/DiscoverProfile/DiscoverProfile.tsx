@@ -1,4 +1,4 @@
-import React, { MutableRefObject, ReactElement, memo, useRef } from 'react'
+import React, { Fragment, MutableRefObject, ReactElement, memo, useRef } from 'react'
 import { useEffect } from 'react'
 import {
   View,
@@ -11,13 +11,21 @@ import {
   NativeScrollEvent,
 } from 'react-native'
 
+import LinearGradient from 'react-native-linear-gradient'
+
+import {
+  ELEMENT_INITIAL_HEIGHT,
+  SCREEN_WIDTH,
+  WIDTH_HEIGHT_ELEMENT,
+} from '../../constants'
+
 import PhotoCard from '../PhotoCard'
 import ProfileAnswerCard from '../ProfileAnswerCard'
 import ProfileDetailsCard from '../ProfileDetailsCard'
 import HeartButton from '../HeartButton'
 
 import { DiscoverProfileProps } from './DiscoverProfile.props'
-import { styles } from './DiscoverProfile.styled'
+import { MARGIN_BOTTOM_OF_BOTTOM_NAV } from './DiscoverProfile.styled'
 import { TUserImage } from '../../fetchers/user_images.types'
 import { getImageUrl } from '../../utils/media'
 import { useSelector } from 'react-redux'
@@ -63,7 +71,7 @@ import { SHOW_REFERRAL_SHARE_SCREEN_AT_PROFILE_EXPLORED_OF } from '../../constan
 import { useNavigation } from '@react-navigation/native'
 import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { palette, typography } from '../../theme'
-import { SCREEN_WIDTH, WIDTH_HEIGHT_ELEMENT } from '../../constants'
+// import { SCREEN_WIDTH, WIDTH_HEIGHT_ELEMENT } from '../../constants'
 import { SCREEN_HEIGHT } from '../../constants'
 import { dynamicCSS } from '../../utils/styleUtils'
 import { translate } from '../../i18n'
@@ -1253,12 +1261,20 @@ const Component = ({
   }
   const is_from_discover_or_likes = from == 'discover' || from == 'likes'
   const padding_bottom = is_from_discover_or_likes
-    ? SCREEN_HEIGHT * 0.09
-    : SCREEN_HEIGHT * 0.12
+    ? SCREEN_HEIGHT * 0.10
+    : from == 'message' ? SCREEN_HEIGHT * 0.09 : SCREEN_HEIGHT * 0.19
+
+  const DynamicGradientView = from == 'message' ? Fragment : LinearGradient
   return (
     <>
       <Animated.View style={containerStyle}>
         {
+          <DynamicGradientView
+          colors={[palette.white,palette.gradientBg]}
+          style={styles.container}
+          start={{ x: 1, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          locations={[0, 0.20]}>
           <Animated.ScrollView
             style={discoverContentStyle}
             contentContainerStyle={{
@@ -1820,6 +1836,7 @@ const Component = ({
               </ChildBlurView>
             )}
           </Animated.ScrollView>
+          </DynamicGradientView>
         }
 
         {!isEmpty && renderTitleAnimation()}
@@ -1839,4 +1856,49 @@ const Component = ({
 
 export default DiscoverProfile = memo(Component, (preProps, newProps) => {
   return preProps?.user?.id == newProps?.user?.id
+})
+
+export const styles = StyleSheet.create({
+  container: {
+    height: SCREEN_HEIGHT,
+    padding: 0,
+    margin: 0,
+  },
+  matchDecisionName: {
+    fontSize: 26,
+    fontFamily: typography['poppins-semibold'],
+  },
+  name: {
+    fontSize: 28,
+    fontFamily: typography['poppins-semibold'],
+    marginTop: SCREEN_HEIGHT * 0.005,
+  },
+  marginHorizontal20: { marginLeft: -20, marginRight: -20 },
+  flexEnd: { alignSelf: 'flex-end' },
+  dividerStyle: {
+    height: 0.6,
+    width: '100%',
+    backgroundColor: palette.gradientGray3,
+    marginVertical: 20,
+    alignSelf: 'center',
+  },
+  roundButtonContainer: {
+    bottom: MARGIN_BOTTOM_OF_BOTTOM_NAV,
+    position: 'absolute',
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    paddingHorizontal: 20,
+  },
+  width100: { width: '100%' },
+  titleMatchView: {
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    width: SCREEN_WIDTH * 0.9,
+  },
+  likedElementView: {
+    height: ELEMENT_INITIAL_HEIGHT + 40,
+    backgroundColor: palette.transparent,
+    flexDirection: 'column',
+    justifyContent: 'center',
+  },
 })
