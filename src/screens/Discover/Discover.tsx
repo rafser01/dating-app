@@ -342,7 +342,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
 
     if (response.liked) {
       ampli.like(eventParams)
-
       AppEventsLogger.logEvent(AMPLITUDE_LIKE, eventParams)
     } else {
       ampli.dislike(eventParams)
@@ -362,27 +361,22 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       AppEventsLogger.logEvent(AMPLITUDE_MATCH, eventParams)
     }
   }
-  // const rootOpacityChange = (value: number, duration: number, delay?: number) => {
-  //   if (delay) {
-  //     discoverContentOpacity.value = withDelay(delay, withTiming(value, { duration }))
-  //     return
-  //   }
-  //   discoverContentOpacity.value = withTiming(value, { duration })
-  // }
+
   const nextRecommendation = () => {
-    // setContentScrollY(0)
-    // topRef?.current?.scrollTo({
-    //   y: 0,
-    // })
-    // setCurrentRecommendationIndex(currentRecommendationIndex + 1)
+
 
     const data = [...recommendations.current]
 
     data.shift()
-    data.forEach((item) => {
+    const list_of_duplicates = []
+    data.forEach((item, index) => {
       if (seenRecommendations?.current.includes(item.id)) {
-        data.shift()
+        list_of_duplicates.push(index)
       }
+    })
+ 
+    list_of_duplicates.forEach((index) => {
+      data.splice(index, 1)
     })
 
     setRecommendations(data)

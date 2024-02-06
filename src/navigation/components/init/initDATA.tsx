@@ -18,7 +18,7 @@ import { useDispatch } from 'react-redux'
 import { registerForPushNotificationsAsync } from '../../../utils'
 import { registerFCMToken, requestUserPermissionForFCMNotification } from '../../../utils/register-fcm-token'
 import { getFeatureFlags } from '../../../fetchers/helper-api'
-import { updateFeatureFlags, updateInitialLoader } from '../../../store/common'
+import { getSubsCriptionProductThunk, updateFeatureFlags, updateInitialLoader } from '../../../store/common'
 
 import { getUserQuotes } from '../../../fetchers/user_quotes'
 let deeplinkEvent
@@ -119,7 +119,7 @@ export const Init_Data = () => {
   )
   useEffect(() => {
     // dispatch(getConversationsThunk())
-    // dispatch(getSubsCriptionProductThunk())
+    dispatch(getSubsCriptionProductThunk())
     if (isRequireToken()) {
       const initializeExpoToken = async () => {
         const token = await registerForPushNotificationsAsync()
