@@ -33,12 +33,18 @@ export const PushNotificationPreferencePrompt: React.FC<Props> = ({
   const dispatch = useDispatch<AppDispatch>()
 
   const isExpanding = useSharedValue(0)
+  const scaling = useSharedValue(0)
 
   useEffect(() => {
     if (isVisible) {
-      isExpanding.value = withTiming(1, { duration: 300 })
+      scaling.value = withTiming(1, {duration: 1}, ()=> {
+        isExpanding.value = withTiming(1, { duration: 300 })
+      })
+      
     } else {
-      isExpanding.value = withTiming(0, { duration: 300 })
+      isExpanding.value = withTiming(0, { duration: 300 }, () => {
+        scaling.value = withTiming(0, {duration: 1})
+      })
     }
   }, [isVisible])
 
@@ -51,6 +57,9 @@ export const PushNotificationPreferencePrompt: React.FC<Props> = ({
       {
         translateY: interpolate(isExpanding.value, [0, 1], [0, -20]),
       },
+      {
+        scale: interpolate(scaling.value, [0, 1], [-0, 1]),
+      }
     ],
   }))
 

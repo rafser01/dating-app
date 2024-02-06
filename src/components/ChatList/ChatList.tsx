@@ -144,7 +144,8 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
       {isConversationsLoading && <FullScreenLoader />}
       <AnimatedScrollView
         showsVerticalScrollIndicator={false}
-        style={{ marginBottom: SCREEN_HEIGHT * 0.1 }}>
+        style={{ marginBottom: SCREEN_HEIGHT * 0.1 }}
+        >
         <Box style={dynamicCSS('marginBottom', '5%')}>
           <TabHeader title="Matches"></TabHeader>
         </Box>
@@ -161,7 +162,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
                 }}
                 disabled={!yourTernConversations.length ? true : false}
                 style={[
-                  styles.sactionHeaderContainer,
+                  styles.sectionHeaderContainer,
                   dynamicCSS('opacity', yourTernConversations.length ? 1 : 0),
                 ]}>
                 <RestyleText style={styles.headerTextStyle}>
@@ -214,7 +215,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
                 }}
                 disabled={!theirTernConversation.length ? true : false}
                 style={[
-                  styles.sactionHeaderContainer,
+                  styles.sectionHeaderContainer,
                   dynamicCSS('opacity', theirTernConversation.length ? 1 : 0),
                 ]}>
                 <RestyleText style={styles.headerTextStyle}>
@@ -262,7 +263,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
 export default ChatList
 
 const styles = StyleSheet.create({
-  sactionHeaderContainer: {
+  sectionHeaderContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
