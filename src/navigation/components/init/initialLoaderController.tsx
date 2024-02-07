@@ -14,7 +14,7 @@ export const InitialLoader = () => {
     const {initial_data_status, isImageLoading} = useSelector((state: RootState) => state.commonStore)
     const navigation = useNavigation()
     useEffect(() => {
-        if(!initial_data_status.includes(0) || initial_data_status.includes(1) || !isImageLoading){
+        if(!initial_data_status.includes(0) || !initial_data_status.includes(1) || !isImageLoading){
             navigation.navigate('INITIAL_LOADER')
         }
     }, [initial_data_status?.length, isImageLoading])

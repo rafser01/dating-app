@@ -60,7 +60,11 @@ const CommonSlice = createSlice({
     ) => {
       state.feature_dc_chicago_campaign = payload.feature_dc_chicago_campaign
     },
-    updateInitialLoader: (state, {payload}: PayloadAction<number>) => {
+    updateInitialLoader: (state, {payload}: PayloadAction<number | null>) => {
+      if(payload == null){
+        state.initial_data_status = []
+        return
+      }
       if(!state.initial_data_status.includes(payload)){
         state.initial_data_status = [...state.initial_data_status, payload]
       }

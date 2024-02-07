@@ -39,5 +39,5 @@ export const UpgradeModalContainer = styled.View`
 export const DiscoverProfileBottomView = styled(View)`
   margin-bottom: 100px;
 `
-export const MARGIN_BOTTOM_OF_BOTTOM_NAV = IS_IOS ? 92 : SCREEN_HEIGHT * 0.17
+export const MARGIN_BOTTOM_OF_BOTTOM_NAV = IS_IOS ? 92 : SCREEN_HEIGHT * 0.11
 

@@ -78,6 +78,7 @@ import {
   EmailNotificationsModal,
 } from '../NotificationsModal'
 import { HIT_SLOP } from '../../constants/staticValue'
+import { updateInitialLoader } from '../../store/common'
 
 const AccountModal = ({
   visible,
@@ -208,6 +209,7 @@ AccountModalProps) => {
     sendbird.disconnect()
     dispatch(updateLikes([]))
     await storage.clear()
+    // dispatch(updateInitialLoader(null))
   }
 
   // useOnceCall(async () => {

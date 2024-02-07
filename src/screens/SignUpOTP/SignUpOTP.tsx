@@ -39,6 +39,7 @@ import {
 import { useDispatch } from 'react-redux'
 import {
   AppDispatch,
+  RootState,
   updateAwards,
   updateNumberOfSessionsOnCurrentWeek,
   updateReferAward,
@@ -54,12 +55,14 @@ import { RestyleText } from '../../components/ReStyleText'
 import { dynamicCSS } from '../../utils/styleUtils'
 import ProgressBar from '../../components/ProgressBar'
 import { PRIMARY } from '../../components/ProgressBar/ProgressBar.type'
+import { useSelector } from 'react-redux'
+import { updateInitialLoader } from '../../store/common'
 
 const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const queryClient = useQueryClient()
-
+  const {initial_data_status} = useSelector((state: RootState) => state.commonStore)
   const { showActionSheetWithOptions } = useActionSheet()
   const { updateBadge } = useNotificationBadge()
   const { phone, requestId } = route.params
@@ -132,6 +135,9 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             'Verify Phone Number'
           )
           if (response.profile_completed) {
+            if(initial_data_status.includes(0) && initial_data_status.includes(1)){
+              dispatch(updateInitialLoader(null))
+            }
             // TODO: Ali - What is the difference between having state profile_completed=true & pending_signup_step:SIGN_UP_WELCOME_SCREEN ?
             const userData: TUser = response
             const milesAway = calculateMilesAwayToDC(userData)
