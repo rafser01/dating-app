@@ -32,7 +32,7 @@ import { Box } from '../../components/Box'
 import { RestyleText } from '../../components/ReStyleText'
 import { palette, typography } from '../../theme'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
-import { BlurView as BlurViewCommunityBlur } from '@react-native-community/blur'
+// import { BlurView as BlurViewCommunityBlur } from '@react-native-community/blur'
 import { BlurView as ExpoBlurView } from 'expo-blur'
 
 /* font size - iPhone11
@@ -100,8 +100,8 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       }, 1500)
     }
   }, !!user)
-  const DynamicView =
-    Platform.OS == 'android' ? BlurViewCommunityBlur : ExpoBlurView
+  // const DynamicView =
+  //   Platform.OS == 'android' ? BlurViewCommunityBlur : ExpoBlurView
 
   const renderHeader = () => (
     <>
@@ -126,9 +126,12 @@ const LikesScreen = ({ navigation }: LikesProps) => {
             url={interestedUsersData && interestedUsersData[0]?.avatar_url}
             style={styles.imageStyle}
           />
-          {!subscription && (
+          {!subscription && 
+            (Platform.OS == 'android' ? (
+              <ExpoBlurView tint={'light'} intensity={110} style={StyleSheet.absoluteFill} />
+            ) :
             <View style={styles.blurViewContainer}>
-              <DynamicView
+              <ExpoBlurView
                 blurType={'light'}
                 blurAmount={25}
                 overlayColor={'rgba(255,255,255,0.25)'}

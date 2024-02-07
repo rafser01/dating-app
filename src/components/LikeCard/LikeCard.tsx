@@ -9,7 +9,7 @@ import {
 } from './LikeCard.styled'
 import { useNavigation } from '@react-navigation/native'
 import { palette } from '../../theme'
-import { BlurView as BlurViewCommunityBlur } from '@react-native-community/blur'
+
 import { BlurView as ExpoBlurView } from 'expo-blur'
 
 const LikeCard = ({
@@ -19,8 +19,7 @@ const LikeCard = ({
   subscription,
 }: LikeCardProps) => {
   const navigation = useNavigation()
-  const DynamicView =
-    Platform.OS == 'ios' ? ExpoBlurView : BlurViewCommunityBlur
+
 
   return (
     <TouchableOpacity
@@ -43,8 +42,9 @@ const LikeCard = ({
             <Image url={user?.avatar_url} style={styles.imageStyle} />
             {disabled && (
               <View style={styles.blurViewContainer}>
-                <DynamicView
-                  blurType={'light'}
+                {
+                  Platform.OS == 'android' ? <ExpoBlurView   tint={'light'} intensity={110} style={StyleSheet.absoluteFill} ></ExpoBlurView>: <ExpoBlurView
+                  // blurType={'light'}
                   blurAmount={80}
                   overlayColor={'rgba(0,0,0,0.25)'}
                   blurRadius={25}
@@ -54,6 +54,8 @@ const LikeCard = ({
                   intensity={60}
                   style={styles.blurView}
                 />
+                }
+                
               </View>
             )}
           </>
