@@ -64,6 +64,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 0,
     borderBottomLeftRadius: 10,
     borderBottomRightRadius: 10,
+    backgroundColor: palette.dark,
   },
   likeCardCotainer: {
     width: '48%',

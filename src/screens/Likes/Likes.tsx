@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import Image from '../../components/Image'
 import { useMutation, useQueryClient } from 'react-query'
 import { BlurView } from '@react-native-community/blur'
+import { BlurView as ExpoBlurView } from 'expo-blur'
 import {
   Platform,
   View,
@@ -119,14 +120,17 @@ const LikesScreen = ({ navigation }: LikesProps) => {
             url={interestedUsersData && interestedUsersData[0]?.avatar_url}
             style={styles.imageStyle}
           />
-          {!subscription && (
-            <BlurView
-              blurType={Platform.OS == 'android' ? 'dark' : 'light'}
-              blurAmount={15}
-              overlayColor={'dark'}
-              style={styles.blurView}
-            />
-          )}
+          {!subscription &&
+            (Platform.OS == 'android' ? (
+              <ExpoBlurView intensity={250} style={StyleSheet.absoluteFill} />
+            ) : (
+              <BlurView
+                blurType={'light'}
+                blurAmount={15}
+                overlayColor={'dark'}
+                style={styles.blurView}
+              />
+            ))}
         </Box>
       </TouchableOpacity>
       {!subscription &&

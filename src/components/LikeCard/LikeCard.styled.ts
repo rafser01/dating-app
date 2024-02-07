@@ -49,7 +49,7 @@ export const LikeCardLoader = styled(View)`
 `
 
 export const PhotoBlurContainer = styled(BlurView).attrs(() => ({
-  intensity: 90,
+  intensity: 290,
   BlurTint: 'dark',
   borderRadius: 8,
   overflow: 'hidden',
