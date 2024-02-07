@@ -499,36 +499,6 @@ const Component = ({
 
       advanceToNextRecommendation(type)
       callback && callback()
-      // // commonStyleScale.value = withTiming(1, { duration: DURATION_D }, () => {
-      //   advanceToNextRecommendation &&
-      //     runOnJS(advanceToNextRecommendation)(type)
-      //   callback && runOnJS(callback)()
-      //   commonStyleScale.value = withDelay(
-      //     DURATION_D,
-      //     withTiming(0, { duration: DURATION_A })
-      //   )
-
-      //   rootBlurViewOpacity.value = withTiming(0, { duration })
-      //   titleZindex.value = withTiming(0, { duration })
-      //   commentZindex.value = withTiming(-1, { duration })
-      //   commentOpacity.value = withTiming(0, { duration: DURATION_A })
-      //   commentMarginTop.value = withTiming(SCREEN_HEIGHT / 2, { duration })
-      //   // width.value = withTiming(100, {duration: DURATION_B})
-      //   elementPosition.value = withTiming(
-      //     0,
-      //     { duration: DURATION_B },
-      //     () => {
-      //       elementZIndex.value = withTiming(0, { duration })
-      //     }
-      //   )
-      //   // runOnJS(setLikesDecisionVisible)(false)
-      //   runOnJS(setShowTab)(true)
-
-      //   commentTranslateY.value = withTiming(0, { duration: DURATION_D })
-      //   runOnJS(closeKeyboard)()
-      //   runOnJS(showCommentedElement)()
-      // })
-
       if (Platform.OS == 'android') {
         // setIntenSity(0)
       }
