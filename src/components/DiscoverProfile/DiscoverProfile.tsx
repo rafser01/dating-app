@@ -757,7 +757,7 @@ const Component = ({
       return (
         <Animated.View style={styles.titleMatchView}>
           <Text style={styles.matchDecisionName}>{user?.first_name}</Text>
-          <TouchableOpacity onPress={showActionSheet}>
+          <TouchableOpacity style={Platform.OS == 'android' ? dynamicCSS('marginTop', -5) : {}} onPress={showActionSheet}>
             <ReportIcon source={DotIcon} />
           </TouchableOpacity>
         </Animated.View>
@@ -1879,7 +1879,9 @@ export const styles = StyleSheet.create({
   titleMatchView: {
     justifyContent: 'space-between',
     flexDirection: 'row',
-    width: SCREEN_WIDTH * 0.9,
+    width: SCREEN_WIDTH * .885,
+    alignItems: 'center'
+    // width: SCREEN_WIDTH * 0.9,
   },
   likedElementView: {
     height: ELEMENT_INITIAL_HEIGHT + 40,
