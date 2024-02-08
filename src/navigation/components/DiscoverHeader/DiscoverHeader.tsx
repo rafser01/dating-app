@@ -1,5 +1,5 @@
 import React from 'react'
-import { Text, StyleSheet } from 'react-native'
+import { Text, StyleSheet, Platform } from 'react-native'
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -25,9 +25,7 @@ const DiscoverHeader = (
     remove,
     name,
   }: // setHeaderComponentHeight,
-  DiscoverHeaderProps,
-  // eslint-disable-next-line
-  ref
+  DiscoverHeaderProps
 ) => {
   const { top } = useSafeAreaInsets()
 
@@ -53,7 +51,7 @@ const DiscoverHeader = (
           <Text style={styles.titleScrolled}>{name}</Text>
         </DiscoverHeaderTitleContainer>
 
-        <DiscoverHeaderIconContainer top={top}>
+        <DiscoverHeaderIconContainer top={Math.round(top) + (Platform.OS == 'android' ? 20 : -10)}>
           {iconProps && <IconButton {...iconProps} />}
           {renderIcon && remove ? renderIcon : null}
         </DiscoverHeaderIconContainer>

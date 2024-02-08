@@ -447,6 +447,7 @@ const Component = ({
       duration: DURATION_B * 3,
     })
     // onAnimateStart && onAnimateStart()
+    titleViewGroupOpacity.value = withTiming(0, {duration: 50})
     animateMatchSkipCircleButton(-1)
     controlHeaderVisibility(0, DURATION_C)
     commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, {
@@ -511,6 +512,7 @@ const Component = ({
     if (scrolled.current) {
       controlHeaderVisibility(1, DURATION_C * 1.5)
     }
+    
     commonStyleScale.value = withTiming(0, { duration: DURATION_C * 2 })
     commentZindex.value = withTiming(-1, { duration: 1 })
     titleDisplay.value = withTiming(0, { duration: DURATION_C })
@@ -528,6 +530,7 @@ const Component = ({
       50,
       withTiming(0, { duration: DURATION_B * 2 }, () => {
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
+        titleViewGroupOpacity.value = withTiming(1, {duration: 300})
       })
     )
     showHideHeartIcon(true)
@@ -744,8 +747,9 @@ const Component = ({
     opacity: interpolate(titleViewGroupOpacity.value, [0, 1], [0, 1]),
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 3,
-    width: SCREEN_WIDTH * 0.9,
+    paddingHorizontal: 22,
+    zIndex: interpolate(titleViewGroupOpacity.value, [0,1], [-1,1]),
+    width: SCREEN_WIDTH
   }))
 
   const renderNonScrolledTitle = () => {
@@ -762,8 +766,9 @@ const Component = ({
       return (
         <>
           <Text style={styles.name}>{user?.first_name}</Text>
-          <TouchableOpacity style={styles.flexEnd} onPress={showActionSheet}>
-            <ReportIcon source={DotIcon} />
+          <TouchableOpacity hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }} style={ dynamicCSS('alignSelf', 'center')} onPress={showActionSheet}>
+          <ReportIcon source={DotIcon} />
+
           </TouchableOpacity>
         </>
       )
@@ -1043,6 +1048,7 @@ const Component = ({
         rootBlurViewOpacity.value = withTiming(0, { duration: 1 })
         elementPosition.value = withTiming(0, { duration: 1 }, () => {
           elementZIndex.value = withTiming(0, { duration: 1 })
+          titleViewGroupOpacity.value = withTiming(1, {duration: 300})
         })
       })
     })
@@ -1279,7 +1285,8 @@ const Component = ({
                     nameViewHeight.current = event?.nativeEvent?.layout?.height
                   }
                 }}
-                style={titleViewGroup}>
+                style={titleViewGroup}
+                >
                 {renderNonScrolledTitle()}
               </Animated.View>
             ) : null}
