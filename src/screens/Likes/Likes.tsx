@@ -82,10 +82,19 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   )
 
   useEffect(() => {
-    refetchCounters()
+    let isMounted = true
+    if (isMounted) refetchCounters()
+
+    return () => {
+      isMounted = false
+    }
   }, [interestedUsersData?.length])
   useEffect(() => {
-    dispatch(getUserInterestedThunk())
+    let isMounted = true
+    if (isMounted)  dispatch(getUserInterestedThunk())
+    return () => {
+      isMounted = false
+    }
     // dispatch(getUserThunk())
   }, [navigation.isFocused])
 

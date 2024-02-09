@@ -144,10 +144,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   // >(null)
   // const [isLikesDecisionVisible, setLikesDecisionVisible] =
   //   useState<boolean>(false)
-  const [selectedMedia, setLikesMedia] = useState<{
-    id: string
-    type: 'image' | 'quote'
-  } | null>(null)
+
   const [isSendLikeAnimationVisible, setSendSuperLikeAnimation] =
     useState<boolean>(false)
 
@@ -594,10 +591,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     // setLikesDecisionVisible(false)
   }
 
-  const openLikesDecision = (id: string, type: LikeType) => {
-    // setLikesDecisionVisible(true)
-    setLikesMedia({ id, type })
-  }
+
 
   const isNotificationVisible = (): boolean | 'notify' => {
     if (!user || !user?.subscription) return false
@@ -753,16 +747,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   }}
                   mutateUpsertGrade={mutateUpsertGrade}
                   from={'discover'}
-                  id={selectedMedia?.id as string}
-                  type={selectedMedia?.type}
-                  // setLikesDecisionVisible={setLikesDecisionVisible}
                   setShowTab={setShowTab}
                   showActionSheet={showActionSheet}
                   sendLike={onPressLikeHandler}
                   // headerHeight={headerComponentHeight}
                   // ref={discoverProfileRef}
                   user={recommendedUser}
-                  onPressLike={openLikesDecision}
+                  // onPressLike={openLikesDecision}
                   isOutOfLikes={isOutOfLikes}
                   hideLikeButton={recommendedUser?.interested}
                   remainingSuperLikes={remainingLikesData?.super as number}

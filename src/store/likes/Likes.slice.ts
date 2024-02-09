@@ -16,7 +16,7 @@ const initialState = {
   interestedUsersData: [] as TUser[],
   isLoadingUserInterested: false,
   profileMeasurement: {} as { [key: KeyType]; [value: TProfileMeasurement] },
-  selectedElement: null as null | TSelectedElement,
+  selectedElement: {id: null, elementType: null} as null | TSelectedElement,
   friendQuotes: [] as TUserQuote[],
   recommendedUsers: [] as RecommendedUser[],
   recommendedUserOnScreen: null as RecommendedUser | null,
@@ -71,6 +71,7 @@ const LikesSlice = createSlice({
       state.selectedElement = {
         elementType: payload.elementType,
         index: payload.index,
+        id: payload.id
       }
     },
     updateFriendQuotes: (state, { payload }) => {

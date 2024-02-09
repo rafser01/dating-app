@@ -178,19 +178,14 @@ const LikesProfileScreen = ({
     // TODO:
   }
 
-  const openLikesDecision = (id: string, type: LikeType) => {
-    setLikesMedia({ id, type })
-  }
 
-  const [selectedMedia, setLikesMedia] = useState<{
-    id: string
-    type: 'image' | 'quote'
-  } | null>(null)
+
+
 
   const showActionSheet = async () => {
-    // if (!user) {
-    //   return
-    // }
+    if (!user) {
+      return
+    }
     // actionSheet.current.show()
   }
 
@@ -245,14 +240,14 @@ const LikesProfileScreen = ({
                       dispatch(updateProfileViewed(v.recipient_user_id))
                     }}
                     from={'likes'}
-                    id={selectedMedia?.id as string}
-                    type={selectedMedia?.type}
+                    
+                   
                     setShowTab={setShowTab}
                     showActionSheet={showActionSheet}
                     sendLike={onPressLikeHandler}
                     // ref={discoverProfileRef}
                     user={{ ...user, interested: true }}
-                    onPressLike={openLikesDecision}
+                    
                     // isOutOfLikes={isOutOfLikes}
                     hideLikeButton={true}
                     // setAnimationStatus={setAnimationStatus}

@@ -106,7 +106,7 @@ const DynamicGradientView = ({children, from}) => {
 }
 const Component = ({
   user,
-  onPressLike,
+ 
 
   isOutOfLikes,
   hideLikeButton,
@@ -118,8 +118,7 @@ const Component = ({
   remainingSuperLikes,
   sendLike,
   from,
-  id,
-  type,
+ 
 
   setSendSuperLikeAnimation,
 
@@ -266,17 +265,20 @@ const Component = ({
   }
 
   const onImageLikePress = (index: number) => {
-    if (user?.images && user?.images[index]) {
-      const images = user?.images?.filter((image) => !image.deleted)
-      dispatch(updateSelectedElement({ elementType: 'image', index }))
-      onPressLike(images[index].id, 'image')
+    const images = user?.images?.filter((image) => !image.deleted)
+    if (images && images[index]) {
+      console.log(images[index])
+      dispatch(updateSelectedElement({ elementType: 'image', index , id: images[index].id}))
+      // onPressLike(images[index].id, 'image')
     }
   }
 
   const onQuoteLike = (index: number) => {
-    if (userQuotes && userQuotes[index]) {
-      dispatch(updateSelectedElement({ elementType: 'quote', index }))
-      onPressLike(userQuotes[index].id, 'quote')
+    
+    if (userQuotesData && userQuotesData[index]) {
+      console.log(userQuotesData[index])
+      dispatch(updateSelectedElement({ elementType: 'quote', index, id:userQuotesData[index].id  }))
+      // onPressLike(userQuotesData[index].id, 'quote')
     }
   }
 
@@ -928,16 +930,16 @@ const Component = ({
             close={onClose}
             friend={user}
             from={from}
-            id={id}
+    
             mutateUpsertGrade={(v) => {
               onClose(true, () => {
-               mutateUpsertGrade(v) // TODO: enable once edit done
+              mutateUpsertGrade(v) // TODO: enable once edit done
               })
             }}
             remainingSuperLikes={remainingSuperLikes}
             isMatch={user?.interested}
             sendLike={sendLike}
-            type={type}
+   
             setSendSuperLikeAnimation={setSendSuperLikeAnimation}
             isOutOfLikes={isOutOfLikes}
             isSubscribe={isSubscribe}
@@ -1235,6 +1237,7 @@ const Component = ({
       position: 'absolute',
       width: SCREEN_WIDTH,
       height: SCREEN_HEIGHT,
+      backgroundColor: 'white'
     }
   }, [discoverEmptyScreenZIndex.value])
   const renderDiscoverEmptyScreen = () => {

@@ -5,7 +5,7 @@ import { RecommendedUser, TUserUpdateRequest } from '../../fetchers/users.types'
 
 export interface DiscoverProfileProps {
   user: RecommendedUser
-  onPressLike: (id: string, type: LikeType) => void
+
 
   isOutOfLikes: boolean
   hideLikeButton: boolean
@@ -17,8 +17,7 @@ export interface DiscoverProfileProps {
 
   sendLike: () => void
   from: 'discover' | 'likes' | 'message' | 'settings'
-  type: 'image' | 'quote'
-  id: string
+ 
   remainingSuperLikes?: number
   hideHeartIcon?: boolean
   setScrollEnabled?: (v: boolean) => void
