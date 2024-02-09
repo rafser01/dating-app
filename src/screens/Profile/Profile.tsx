@@ -24,6 +24,7 @@ import { getUserQuotes } from '../../fetchers/user_quotes'
 import { FullScreenLoader } from '../../components/Loader/FullScreenLoader'
 import { Box } from '../../components/Box'
 import { SCREEN_HEIGHT } from '../../constants'
+import { dynamicCSS } from '../../utils/styleUtils'
 
 const ProfileScreen = ({ navigation }: ProfileProps) => {
   const { user: authUser } = useSelector((state: RootState) => state.auth)
@@ -122,7 +123,7 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
           </Box>
           {/* <ProfileInputContainer> */}
 
-          <Animated.View>
+          <Animated.View style={dynamicCSS('zIndex', 1)}>
             <InputChat
               ref={inputChatRef}
               isSendVisible={conversationUser ? true : false}
