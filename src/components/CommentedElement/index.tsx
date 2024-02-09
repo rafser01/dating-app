@@ -50,7 +50,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
   (
     {
       comment,
-      recommend_user,
+      recommend_user: recommendedUser,
       onExtend,
       // setLoading,
       // onKeyboardOpen,
@@ -58,11 +58,17 @@ export const CommentedElement: React.FC<Props> = forwardRef(
     },
     ref
   ) => {
-    const isExpanding = useSharedValue(0)
-    const type = recommend_user?.liked_image_id ? 'image' : 'quote'
-    const isExpandedRef = useRef(0)
 
     const { user, userQuotes: userQuotesData } = useSelector((state: RootState) => state.auth)
+ 
+    let recommend_user = (!recommendedUser?.liked_image_id && !recommendedUser?.liked_quote_id) ? {...recommendedUser, liked_image_id: user?.images[0].id} : recommendedUser
+    const isExpanding = useSharedValue(0)
+    // If liked image id is wrong
+    if(recommend_user?.liked_image_id && user?.images?.filter(item => item.id ==recommend_user.liked_image_id).length ==0){
+      recommend_user.liked_image_id = user.images[0].id
+    }
+    const type = (!recommend_user?.liked_image_id && !recommend_user?.liked_quote_id) ? 'image' :   recommend_user?.liked_image_id ? 'image' : 'quote'
+    const isExpandedRef = useRef(0)
     // const queryClient = useQueryClient()
     // const prompts: TUserQuote = queryClient
     //   .getQueryData([`UserQuotes${user?.id}`])
@@ -123,8 +129,8 @@ export const CommentedElement: React.FC<Props> = forwardRef(
 
     const prompt = userQuotesData?.find(
         (prompt: TUserQuote) => prompt.id == recommend_user.liked_quote_id
-      )
-
+      ) || userQuotesData?.length ? userQuotesData[0] : null
+       
     useEffect(() => {
       KeyboardManager && KeyboardManager.setEnableAutoToolbar(false)
       return () => {

@@ -650,6 +650,17 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       />
     )
   }
+  // const getRecommendedUser = () => {
+    
+  //     if(recommendedUser?.liked_image_id){
+  //       const is_valid_image_id = user?.images?.filter(item => item.id == recommendedUser.liked_image_id).length > 0 ? true : false
+  //       if(is_valid_image_id){
+  //         return recommendedUser
+  //       }
+  //     }
+    
+  //   return recommendedUser?.interested && (!recommendedUser?.liked_image_id && !recommendedUser?.liked_quote_id) ? {...recommendedUser, liked_image_id: user?.images[0].id} : recommendedUser
+  // }
 
   return (
     <>
@@ -736,9 +747,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   // setLoading={setLoading}
                   nextRecommendation={nextRecommendation}
                   hasCommentedElement={
-                    recommendedUser?.interested &&
-                    (recommendedUser?.liked_image_id ||
-                      recommendedUser?.liked_quote_id)
+                    recommendedUser?.interested 
                       ? true
                       : false
                   }

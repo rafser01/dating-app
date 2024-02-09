@@ -391,7 +391,7 @@ const Component = ({
           component,
           0 - nameViewHeight.current //- SCROLL_VIEW_TOP
         ) -
-        (user?.interested && (user?.liked_image_id || user?.liked_quote_id)
+        (user?.interested //&& (user?.liked_image_id || user?.liked_quote_id)
           ? +(hasCommentedElement ? SCREEN_WIDTH * 0.04 : 0)
           : 0)
       titleZindex.value = withTiming(Z_INDEX_OF_TITLE, {
@@ -409,9 +409,7 @@ const Component = ({
     if (isOpen) {
       const marginTopForComment =
         marginTopOfComment(component, 0) -
-        (user?.interested &&
-        (user?.liked_image_id || user?.liked_quote_id) &&
-        hasCommentedElement
+        (user?.interested 
           ? (hasLikedElementPressed ? -10 : 10) - (SCREEN_WIDTH * 0.09) / 2
           : -5)
       commentMarginTop.value = withDelay(
@@ -492,7 +490,7 @@ const Component = ({
 
     const type = user?.interested ? 'match' : 'like'
 
-    if (user?.liked_image_id || user?.liked_quote_id) {
+    if (user?.interested) {
       showHideNonScrollTitle(true)
       likedElementRef?.current?.onClose()
     }
@@ -745,14 +743,18 @@ const Component = ({
   // paddingHorizontal: 3,
   // marginTop: SCREEN_HEIGHT * 0.05,
   // justifyContent: 'space-between',
-  const titleViewGroup = useAnimatedStyle(() => ({
-    opacity: interpolate(titleViewGroupOpacity.value, [0, 1], [0, 1]),
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 22,
-    zIndex: interpolate(titleViewGroupOpacity.value, [0,1], [-1,1]),
-    width: SCREEN_WIDTH
-  }))
+  const titleViewGroup = useAnimatedStyle(() => {
+    const marginTop = user?.interested && user?.comment && user?.comment?.length > 15 ? 20 : 0
+    return ({
+      opacity: interpolate(titleViewGroupOpacity.value, [0, 1], [0, 1]),
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingHorizontal: 22,
+      zIndex: interpolate(titleViewGroupOpacity.value, [0,1], [-1,1]),
+      width: SCREEN_WIDTH,
+      marginTop
+    })
+  })
 
   const renderNonScrolledTitle = () => {
     if (isMatchDecision) {
@@ -861,7 +863,7 @@ const Component = ({
   const renderCommentedElement = () => {
     return (
       <>
-        {user?.interested && (user?.liked_image_id || user?.liked_quote_id) ? (
+        {user?.interested ? ( //(user?.liked_image_id || user?.liked_quote_id)
           <>
             <Animated.View style={styles.likedElementView}></Animated.View>
             <ChildBlurView style={commentedElementStyle}>
@@ -878,7 +880,7 @@ const Component = ({
                     const makeItCenter = () => {
                       getSelectedComponentMeasurement(
                         likedElementViewRef,
-                        user?.liked_image_id ? 'image' : 'quote'
+                        (!user?.liked_image_id && !user?.liked_quote_id) ? 'image' :  user?.liked_image_id ? 'image' : 'quote'
                       ).then((v) => {
                         const adjustedElement = {
                           ...v,
@@ -933,7 +935,7 @@ const Component = ({
     
             mutateUpsertGrade={(v) => {
               onClose(true, () => {
-              mutateUpsertGrade(v) // TODO: enable once edit done
+              //mutateUpsertGrade(v) // TODO: enable once edit done
               })
             }}
             remainingSuperLikes={remainingSuperLikes}
@@ -983,7 +985,7 @@ const Component = ({
     const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
 
     const SCALE =
-      user?.interested && (user?.liked_image_id || user?.liked_quote_id)
+      user?.interested //&& (user?.liked_image_id || user?.liked_quote_id)
         ? 10
         : 4
 
