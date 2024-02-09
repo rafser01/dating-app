@@ -744,15 +744,13 @@ const Component = ({
   // marginTop: SCREEN_HEIGHT * 0.05,
   // justifyContent: 'space-between',
   const titleViewGroup = useAnimatedStyle(() => {
-    const marginTop = user?.interested && user?.comment && user?.comment?.length > 15 ? 20 : 0
     return ({
       opacity: interpolate(titleViewGroupOpacity.value, [0, 1], [0, 1]),
       flexDirection: 'row',
       justifyContent: 'space-between',
       paddingHorizontal: 22,
       zIndex: interpolate(titleViewGroupOpacity.value, [0,1], [-1,1]),
-      width: SCREEN_WIDTH,
-      marginTop
+      width: SCREEN_WIDTH
     })
   })
 
@@ -1290,7 +1288,7 @@ const Component = ({
                     nameViewHeight.current = event?.nativeEvent?.layout?.height
                   }
                 }}
-                style={titleViewGroup}
+                style={[titleViewGroup, {marginTop: user?.interested && user?.comment && user?.comment?.length > 15 ? 20: 0}]}
                 >
                 {renderNonScrolledTitle()}
               </Animated.View>
