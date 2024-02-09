@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useState } from 'react'
+import React, { memo, useEffect, useRef, useState } from 'react'
 import { Alert } from 'react-native'
 
 import { useMutation, useQueryClient, useQuery } from 'react-query'
@@ -49,6 +49,7 @@ import { LikesYouHeader } from './component/LikesYouHeader'
  
 
 import { Box } from '../../components/Box'
+import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
 
 
 
@@ -152,9 +153,10 @@ const LikesProfileScreen = ({
         })
         dispatch(getUserInterestedThunk())
       },
-      onMutate: async () => {
-        dispatch(getUserInterestedThunk())
-        // advanceToNextRecommendation('dislike')
+      onMutate: async (v) => {
+        if(v.blocked){
+          nextRecommendation()
+        }
       },
     }
   )
@@ -186,9 +188,10 @@ const LikesProfileScreen = ({
     if (!user) {
       return
     }
-    // actionSheet.current.show()
+    actionSheet.current.show()
   }
-
+  
+  const actionSheet = useRef()
   const headerZIndex = useSharedValue(0)
   const headerStyle = useAnimatedStyle(() => ({
     opacity: interpolate(headerZIndex.value, [0, 1], [0, 1]),
@@ -266,6 +269,13 @@ const LikesProfileScreen = ({
           </Reanimated.View>
         }
       </>
+      <ActionSheetInDiscover
+        actionSheet={actionSheet}
+        mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+        recommendedUser={user}
+
+        user={authUser}
+      />
     </>
   )
 }
