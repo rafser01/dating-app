@@ -496,7 +496,7 @@ const Component = ({
     }
 
     if (isSending) {
-      containerScale.value = withTiming(0, { duration: 400 })
+      containerScale.value = withTiming(0, { duration: 250 })
 
       advanceToNextRecommendation(type)
       callback && callback()
