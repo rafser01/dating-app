@@ -933,7 +933,7 @@ const Component = ({
     
             mutateUpsertGrade={(v) => {
               onClose(true, () => {
-              //mutateUpsertGrade(v) // TODO: enable once edit done
+              mutateUpsertGrade(v) // TODO: enable once edit done
               })
             }}
             remainingSuperLikes={remainingSuperLikes}
