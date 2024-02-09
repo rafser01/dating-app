@@ -44,8 +44,7 @@ export const Comment: React.FC<Props> = forwardRef(
   ) => {
 
     const {selectedElement} = useSelector((state: RootState) => state.likes)
-    const {id, elementType: type} = selectedElement
-
+    const {id, elementType: type} = selectedElement ?? {id: '', elementType: ''};
     useImperativeHandle(ref, () => ({
       keyboardOpen() {
         setTextBoxStyle({ backgroundColor: 'white' })

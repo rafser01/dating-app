@@ -61,7 +61,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
 
     const { user, userQuotes: userQuotesData } = useSelector((state: RootState) => state.auth)
  
-    let recommend_user = (!recommendedUser?.liked_image_id && !recommendedUser?.liked_quote_id) ? {...recommendedUser, liked_image_id: user?.images[0].id} : recommendedUser
+    const recommend_user = (!recommendedUser?.liked_image_id && !recommendedUser?.liked_quote_id) ? {...recommendedUser, liked_image_id: user?.images[0].id} : recommendedUser
     const isExpanding = useSharedValue(0)
     // If liked image id is wrong
     if(recommend_user?.liked_image_id && user?.images?.filter(item => item.id ==recommend_user.liked_image_id).length ==0){
