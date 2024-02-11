@@ -220,7 +220,6 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       ),
       borderRadius: interpolate(isExpanding.value, [0, 1], [10, 20]),
     }))
-
     if (type == 'quote' && !userQuotesData) {
       return null
     }
@@ -276,7 +275,7 @@ export const CommentedElement: React.FC<Props> = forwardRef(
               ellipsizeMode="tail"
               style={comment ? styles.commentedStyle : styles.unCommentedStyle}>
               {comment
-                ? comment
+                ? comment?.trim()
                 : recommend_user?.liked_quote_id
                 ? translate('likesDecision.liked_your_prompt', {
                     name: recommend_user.first_name,
