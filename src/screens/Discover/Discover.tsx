@@ -175,7 +175,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     opacity: interpolate(headerZIndex.value, [0, 1], [0, 1]),
     zIndex: interpolate(headerZIndex.value, [0, 1], [-10, 99999]),
   }))
-  console.log('render - discover')
+   
   const { data: remainingLikesData } = useQuery({
     queryKey: [QUERY_USER_REMAINING_LIKES, user?.id],
     queryFn: () => getUserRemainingLikes(),

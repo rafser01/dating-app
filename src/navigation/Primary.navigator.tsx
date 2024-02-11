@@ -112,7 +112,7 @@ const NavigagtorOfHome = () => {
  
 
 
-    console.log('render primary')
+   
 
 
   

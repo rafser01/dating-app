@@ -267,7 +267,7 @@ const Component = ({
   const onImageLikePress = (index: number) => {
     const images = user?.images?.filter((image) => !image.deleted)
     if (images && images[index]) {
-      console.log(images[index])
+  
       dispatch(updateSelectedElement({ elementType: 'image', index , id: images[index].id}))
       // onPressLike(images[index].id, 'image')
     }
@@ -276,7 +276,7 @@ const Component = ({
   const onQuoteLike = (index: number) => {
     
     if (userQuotesData && userQuotesData[index]) {
-      console.log(userQuotesData[index])
+      
       dispatch(updateSelectedElement({ elementType: 'quote', index, id:userQuotesData[index].id  }))
       // onPressLike(userQuotesData[index].id, 'quote')
     }
