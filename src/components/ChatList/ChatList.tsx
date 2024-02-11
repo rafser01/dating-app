@@ -144,8 +144,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
       {isConversationsLoading && <FullScreenLoader />}
       <AnimatedScrollView
         showsVerticalScrollIndicator={false}
-        style={{ marginBottom: SCREEN_HEIGHT * 0.1 }}
-        >
+        style={{ marginBottom: SCREEN_HEIGHT * 0.1 }}>
         <Box style={dynamicCSS('marginBottom', '5%')}>
           <TabHeader title="Matches"></TabHeader>
         </Box>

@@ -8,7 +8,7 @@ import { TFeatureFlagsResponse } from '../../fetchers/types/THelperApi'
 const initialState = {
   subscriptionProducts: [] as SubscriptionProduct[],
   isSubscriptionListLoading: false as boolean,
-  isImageLoading: Platform.OS == 'ios'?  true : false as boolean,
+  isImageLoading: Platform.OS == 'ios' ? true : (false as boolean),
   numberOfImagesLoading: { '0': true, '1': true, '2': true } as {
     '0': boolean
     '1': boolean
@@ -17,7 +17,7 @@ const initialState = {
   log: {},
   isSubscriptionVisibleFromEmail: false as boolean,
   feature_dc_chicago_campaign: false as boolean,
-  initial_data_status: [] as number[] // 0 => user quotes, 1 -> recommendations
+  initial_data_status: [] as number[], // 0 => user quotes, 1 -> recommendations
 }
 export const getSubsCriptionProductThunk = createAsyncThunk(
   'common/getSubscriptionPackages',
@@ -34,7 +34,7 @@ const CommonSlice = createSlice({
       state,
       { payload }: { payload: { key: '0' | '1' | '2' | null; value: boolean } }
     ) => {
-      if(payload.key == null ){
+      if (payload.key == null) {
         state.isImageLoading = payload.value
         return
       }
@@ -53,22 +53,22 @@ const CommonSlice = createSlice({
     ) => {
       state.log[payload.key] = payload.value
     },
- 
+
     updateFeatureFlags: (
       state,
       { payload }: PayloadAction<TFeatureFlagsResponse>
     ) => {
       state.feature_dc_chicago_campaign = payload.feature_dc_chicago_campaign
     },
-    updateInitialLoader: (state, {payload}: PayloadAction<number | null>) => {
-      if(payload == null){
+    updateInitialLoader: (state, { payload }: PayloadAction<number | null>) => {
+      if (payload == null) {
         state.initial_data_status = []
         return
       }
-      if(!state.initial_data_status.includes(payload)){
+      if (!state.initial_data_status.includes(payload)) {
         state.initial_data_status = [...state.initial_data_status, payload]
       }
-    }
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(getSubsCriptionProductThunk.pending, (state) => {
@@ -95,6 +95,6 @@ export const {
   addLog,
 
   updateFeatureFlags,
-  updateInitialLoader
+  updateInitialLoader,
 } = CommonSlice.actions
 export default CommonSlice.reducer

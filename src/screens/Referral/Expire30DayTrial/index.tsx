@@ -14,7 +14,7 @@ import { TUserUpdateRequest } from '../../../fetchers/users.types'
 import { updateUserProfile } from '../../../fetchers/users'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, RootState, getUserThunk } from '../../../store'
- 
+
 import { ampli } from '../../../ampli'
 import { useSelector } from 'react-redux'
 

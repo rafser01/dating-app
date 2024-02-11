@@ -15,7 +15,7 @@ import { getReportReasons } from '../../fetchers/grades'
 
 type Props = {
   recommendedUser: TUser
- 
+
   mutateReportOrUnmatchGrade: (body: TReportOrUnmatchUserRequest) => void
   actionSheet: typeof useRef
   closeModal?: () => void

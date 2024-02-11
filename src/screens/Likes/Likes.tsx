@@ -52,10 +52,14 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const queryClient = useQueryClient()
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const { user } = useSelector((state: RootState) => state.auth)
-  const { interestedUsersData: interestedUsers, isLoadingUserInterested, profile_viewed = [] } = useSelector(
-    (state: RootState) => state.likes
+  const {
+    interestedUsersData: interestedUsers,
+    isLoadingUserInterested,
+    profile_viewed = [],
+  } = useSelector((state: RootState) => state.likes)
+  const interestedUsersData = interestedUsers.filter(
+    (item) => !profile_viewed.includes(item.id)
   )
-  const interestedUsersData = interestedUsers.filter(item => !profile_viewed.includes(item.id))
   const [subscription, setSubscription] = useState(user?.subscription)
 
   useEffect(() => {
@@ -91,7 +95,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   }, [interestedUsersData?.length])
   useEffect(() => {
     let isMounted = true
-    if (isMounted)  dispatch(getUserInterestedThunk())
+    if (isMounted) dispatch(getUserInterestedThunk())
     return () => {
       isMounted = false
     }
@@ -123,7 +127,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           } else {
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
-              index: interestedUsers.map(item => item.id).findIndex((item)=> item ==interestedUsersData[0].id),
+              index: interestedUsers
+                .map((item) => item.id)
+                .findIndex((item) => item == interestedUsersData[0].id),
             })
           }
         }}>
@@ -135,23 +141,27 @@ const LikesScreen = ({ navigation }: LikesProps) => {
             url={interestedUsersData && interestedUsersData[0]?.avatar_url}
             style={styles.imageStyle}
           />
-          {!subscription && 
+          {!subscription &&
             (Platform.OS == 'android' ? (
-              <ExpoBlurView tint={'light'} intensity={110} style={StyleSheet.absoluteFill} />
-            ) :
-            <View style={styles.blurViewContainer}>
               <ExpoBlurView
-                blurType={'light'}
-                blurAmount={25}
-                overlayColor={'rgba(255,255,255,0.25)'}
-                blurRadius={25}
-                downsampleFactor={10}
-                style={styles.blurView}
-                intensity={60}
-                tint={'dark'}
+                tint={'light'}
+                intensity={110}
+                style={StyleSheet.absoluteFill}
               />
-            </View>
-          )}
+            ) : (
+              <View style={styles.blurViewContainer}>
+                <ExpoBlurView
+                  blurType={'light'}
+                  blurAmount={25}
+                  overlayColor={'rgba(255,255,255,0.25)'}
+                  blurRadius={25}
+                  downsampleFactor={10}
+                  style={styles.blurView}
+                  intensity={60}
+                  tint={'dark'}
+                />
+              </View>
+            ))}
         </Box>
       </TouchableOpacity>
       {!subscription &&
@@ -219,7 +229,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 onPressed={() => {
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
                     user: item,
-                    index: interestedUsers.map(item => item.id).findIndex((index) => index == item.id),
+                    index: interestedUsers
+                      .map((item) => item.id)
+                      .findIndex((index) => index == item.id),
                   })
                 }}
                 subscription={subscription}

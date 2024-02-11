@@ -35,14 +35,14 @@ const DiscoverEmptyState = ({ onPreferencePopup }: DiscoverEmptyStateProps) => {
     let isMounted = true
     if (!user) return
     async function updateLocation() {
-      if(isMounted) setStatusOfLoader(true)
+      if (isMounted) setStatusOfLoader(true)
       const permission = await PermissionHandler.requestLocationPermission()
-      if(isMounted) setStatusOfLoader(false)
-      if(isMounted) setIsLocationEnabled(permission)
+      if (isMounted) setStatusOfLoader(false)
+      if (isMounted) setIsLocationEnabled(permission)
     }
     if (Platform.OS == 'android') {
       setTimeout(() => {
-        if(isMounted) updateLocation()
+        if (isMounted) updateLocation()
       }, 2000)
     } else {
       updateLocation()

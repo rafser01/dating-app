@@ -33,7 +33,9 @@ import { useSelector } from 'react-redux'
 const FONT_SIZE = SCREEN_WIDTH * 0.067 * 0.58
 const MINIMUM_NUMBER_OF_LIKES_SENT = 5
 const NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN = 240 * 60 * 60 * 1000 // 10 days to MS
-export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ( ) => {
+export const HowToReachSurveyModal: React.FC<
+  HowToReachSurveyModalProps
+> = () => {
   const [surveyList, setSurveyList] = useState(HOW_TO_REACH_SURVEY_LIST)
   const dispatch = useDispatch<AppDispatch>()
   const [isVisible, setSurveyVisible] = useState<boolean>(false)
@@ -41,7 +43,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ( ) =
     // isRefreshTokenLoading,
     user,
     numberOfLikesSent,
-   
+
     howToReachSurveySeenSequence,
   } = useSelector((state: RootState) => state.auth)
 
@@ -79,7 +81,7 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ( ) =
     })
     setSurveyList(list)
   }
-   useEffect(() => {
+  useEffect(() => {
     let isMounted = true
     const surveyProcessing = async () => {
       setTimeout(() => {
@@ -127,8 +129,6 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ( ) =
       captureException(error as Error, '', '')
     }
   }
-
-
 
   const logAmplitude = async () => {
     ampli.surveyResponse({

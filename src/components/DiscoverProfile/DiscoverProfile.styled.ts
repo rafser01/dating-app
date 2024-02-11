@@ -1,12 +1,11 @@
 import { View } from 'react-native'
 import styled from 'styled-components/native'
-import { StyleSheet } from 'react-native'
+
 import { Text } from '../../components'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/layout'
 import { typography } from '../../theme/typography'
 import { scale } from '../../utils/media'
-import { palette } from '../../theme'
-import { ELEMENT_INITIAL_HEIGHT } from '../../constants'
+
 import { IS_IOS } from '../../constants/breakpoint'
 
 const ABOUT_FONT_SIZE = SCREEN_WIDTH * 0.0675
@@ -40,4 +39,3 @@ export const DiscoverProfileBottomView = styled(View)`
   margin-bottom: 100px;
 `
 export const MARGIN_BOTTOM_OF_BOTTOM_NAV = IS_IOS ? 92 : SCREEN_HEIGHT * 0.11
-

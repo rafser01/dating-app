@@ -34,13 +34,9 @@ export const Feedback: FC<TFeedback> = () => {
   >(null)
 
   const { conversations } = useSelector((state: RootState) => state.matches)
-  const {
- 
-    user,
-    
-  } = useSelector((state: RootState) => state.auth)
+  const { user } = useSelector((state: RootState) => state.auth)
 
-   useEffect(() => {
+  useEffect(() => {
     if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
       const numberOfConversations = conversations?.data?.length
 
@@ -72,7 +68,7 @@ export const Feedback: FC<TFeedback> = () => {
       }
     }
   }, [conversations?.data?.length])
-    const showRatePopup = (sequence: number) => {
+  const showRatePopup = (sequence: number) => {
     if (sequence == 0) {
       setRatingVisibleType('initial')
     } else {
@@ -84,7 +80,6 @@ export const Feedback: FC<TFeedback> = () => {
       //   return item
       // })
     }, 3000)
-    
   }
 
   const dispatch = useDispatch<AppDispatch>()

@@ -78,7 +78,6 @@ import {
   EmailNotificationsModal,
 } from '../NotificationsModal'
 import { HIT_SLOP } from '../../constants/staticValue'
-import { updateInitialLoader } from '../../store/common'
 
 const AccountModal = ({
   visible,

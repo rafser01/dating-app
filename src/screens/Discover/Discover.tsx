@@ -3,7 +3,6 @@ import React, {
   useEffect,
   useRef,
   MutableRefObject,
-  useMemo,
   memo,
 } from 'react'
 import {
@@ -29,11 +28,7 @@ import Reanimated, {
 import { storage } from '../../utils/storage'
 import { calculateMilesAway } from '../../utils/miles-away'
 import { getUserRecommendations, updateUserProfile } from '../../fetchers/users'
-import {
-  upsertGrade,
-  reportOrUnmatchUser,
-  getReportReasons,
-} from '../../fetchers/grades'
+import { upsertGrade, reportOrUnmatchUser } from '../../fetchers/grades'
 import {
   RecommendedUser,
   TUser,
@@ -43,7 +38,6 @@ import {
   TUpsertGradeRequest,
   TUpsertGradeResponse,
   TReportOrUnmatchUserRequest,
-  TReportReasons,
 } from '../../fetchers/grades.types'
 
 import PreferenceModal from '../../components/PreferenceModal'
@@ -51,19 +45,18 @@ import { ReportIcon, DiscoverPreferenceContainer } from './Discover.styled'
 
 import DiscoverEmptyState from './components/DiscoverEmptyState'
 
-import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
+import DiscoverProfile from '../../components/DiscoverProfile'
 
 import DiscoverHeader from '../../navigation/components/DiscoverHeader'
 import DotIcon from '../../assets/icons/elipses.png'
 import { DiscoverProps, TTaskItem, TTasks } from '.'
-import { Subscription } from '../Settings/SubscriptionModal'
+
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '../../store'
 import { useDispatch } from 'react-redux'
 import {
   getUserThunk,
   setNumberOfLikesSentIncrementThunk,
-  setUser,
   updateReferAward,
   updateRefreshNotificationVisibility,
 } from '../../store/user'
@@ -72,12 +65,11 @@ import {
   setLoader,
   updateMatchedApiResponse,
 } from '../../store/matches'
-import { useSendbirdContext } from '../../contexts/senbird'
+
 import {
   AMPLITUDE_DISLIKE,
   AMPLITUDE_LIKE,
   AMPLITUDE_MATCH,
-  SCREEN_HEIGHT,
   IS_OUT_OF_LIKES,
 } from '../../constants'
 import { HowToReachSurveyModal } from './components/DiscoverySurveyModal/SurveyModal'
@@ -100,61 +92,37 @@ import { ampli } from '../../ampli'
 import { getUserInterestedThunk } from '../../store/likes'
 import { SendSuperLikesAnimation } from '../LikesDecision/SendSuperLikesAnimation'
 
-import { useLocations } from '../../hooks/use-locations/useLocations'
-
-import { GatherAnimationLogo } from '../Splash/GatherAnimationLogo'
-import { MainContainer } from '../Splash/Splash.styled'
-import { Z_INDEX_DISCOVER_FULL_SCREEN_LOADER } from '../../constants/animation'
-
 import { updateImageLoader, updateInitialLoader } from '../../store/common'
 import { Box } from '../../components/Box'
 
 import { UserInPauseMode } from './components/UserInPauseMode'
-import { palette } from '../../theme'
-import LinearGradient from 'react-native-linear-gradient'
+
 import { UpdateLocation } from './components/UpdateLocation'
 import { SubscribingFromEmail } from './components/SubscribingFromEmail'
 import { ControlAwardsAndScreens } from './components/ControlAwardsAndScreens'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
-  
   const { StatusBarManager } = NativeModules
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const actionSheet: any = useRef()
   // const discoverProfileRef = useRef()
   const queryClient = useQueryClient()
 
- 
-
   const [showPreferenceModal, setShowPreferenceModal] = useState<boolean>(false)
 
- 
-  // const [isThankYou, setIsThankYou] = useState<boolean>(false)
-  // const [recommendations, ] = useState<RecommendedUser[]>([])
   const recommendations = useRef([])
   const seenRecommendations = useRef([])
-  // const [currentRecommendationIndex, setCurrentRecommendationIndex] =
-  //   useState<number>(0)
+
   const [recommendedUser, setRecommendedUser] =
     useState<RecommendedUser | null>(null)
   const dispatch = useDispatch<AppDispatch>()
 
-  // const [ratingVisibleType, setRatingVisibleType] = useState<
-  //   'initial' | 'twoWeeks' | 'fourWeeks' | null
-  // >(null)
-  // const [isLikesDecisionVisible, setLikesDecisionVisible] =
-  //   useState<boolean>(false)
-
   const [isSendLikeAnimationVisible, setSendSuperLikeAnimation] =
     useState<boolean>(false)
 
-  // const [headerComponentHeight, setHeaderComponentHeight] = useState<
-  //   number | null
-  // >(null)
   const {
-    // isRefreshTokenLoading,
     user,
- 
+
     token,
     shouldRefreshLikesPromptShow,
     isAwardedAsReferee,
@@ -164,9 +132,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const tasks = useRef([]) as MutableRefObject<TTasks>
   const isInitializationCompleted = useRef(false) as MutableRefObject<boolean>
   const { subscription = null } = user || {}
- 
-
-  // const { setUser: setUserInSendBird, setConversations } = useSendbirdContext()
 
   const [isOutOfLikes, setOutOfLikes] = useState(false)
 
@@ -175,7 +140,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     opacity: interpolate(headerZIndex.value, [0, 1], [0, 1]),
     zIndex: interpolate(headerZIndex.value, [0, 1], [-10, 99999]),
   }))
-   
+
   const { data: remainingLikesData } = useQuery({
     queryKey: [QUERY_USER_REMAINING_LIKES, user?.id],
     queryFn: () => getUserRemainingLikes(),
@@ -183,11 +148,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       captureException(error as Error, '', '')
     },
   })
-
-
-
-
- 
 
   useEffect(() => {
     let isMounted = true
@@ -205,7 +165,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       isMounted = false
     }
   }, [remainingLikesData?.regular, remainingLikesData?.super])
-
 
   const init = async () => {
     if (user?.mobile_number) {
@@ -233,8 +192,8 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       if (response && response?.length >= 0) {
         setRecommendations(response)
       }
-      if(response?.length == 0){
-        dispatch(updateImageLoader({key: null, value: false}))
+      if (response?.length == 0) {
+        dispatch(updateImageLoader({ key: null, value: false }))
       }
     },
     onError: (err) => {
@@ -314,8 +273,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [isInitializationCompleted?.current])
 
-
-
   /**
    * Sends analytics to Amplitude and FB
    * @param recommendedUser
@@ -360,8 +317,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   }
 
   const nextRecommendation = () => {
-
-
     const data = [...recommendations.current]
 
     data.shift()
@@ -371,7 +326,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         list_of_duplicates.push(index)
       }
     })
- 
+
     list_of_duplicates.forEach((index) => {
       data.splice(index, 1)
     })
@@ -547,7 +502,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     init()
   }, [])
 
-
   useEffect(() => {
     let isMounted = true
     if (isAwardedAsReferee || isAwardedAsReferrer) {
@@ -578,8 +532,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     }
   }, [user?.paused])
 
- 
-
   const showActionSheet = async () => {
     if (!recommendedUser) {
       return
@@ -591,14 +543,13 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     // setLikesDecisionVisible(false)
   }
 
-
-
   const isNotificationVisible = (): boolean | 'notify' => {
     if (!user || !user?.subscription) return false
 
     const { push_enabled_likes_refresh, email_enabled_likes_refresh } =
       user as TUser
-    if ( // TODO: confirm from BE, are we still sending these PN. If not, clear these codes
+    if (
+      // TODO: confirm from BE, are we still sending these PN. If not, clear these codes
       push_enabled_likes_refresh &&
       email_enabled_likes_refresh &&
       isOutOfLikes
@@ -651,14 +602,14 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
     )
   }
   // const getRecommendedUser = () => {
-    
+
   //     if(recommendedUser?.liked_image_id){
   //       const is_valid_image_id = user?.images?.filter(item => item.id == recommendedUser.liked_image_id).length > 0 ? true : false
   //       if(is_valid_image_id){
   //         return recommendedUser
   //       }
   //     }
-    
+
   //   return recommendedUser?.interested && (!recommendedUser?.liked_image_id && !recommendedUser?.liked_quote_id) ? {...recommendedUser, liked_image_id: user?.images[0].id} : recommendedUser
   // }
 
@@ -691,7 +642,6 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         />
       )}
 
-     
       {(isNotificationVisible() === true && shouldRefreshLikesPromptShow) ||
       isAwardedAsReferee ||
       isAwardedAsReferrer ? ( // test the congrats design first
@@ -747,9 +697,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
                   // setLoading={setLoading}
                   nextRecommendation={nextRecommendation}
                   hasCommentedElement={
-                    recommendedUser?.interested 
-                      ? true
-                      : false
+                    recommendedUser?.interested ? true : false
                   }
                   controlHeaderVisibility={(v: number, duration = 300) => {
                     controlHeaderVisibility(v, duration)
@@ -793,30 +741,24 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
         actionSheet={actionSheet}
         mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
         recommendedUser={recommendedUser}
-
         user={user}
       />
-      
 
-      <Feedback
-      />
-       <HowToReachSurveyModal
-         
-      />
+      <Feedback />
+      <HowToReachSurveyModal />
       <UpdateLocation />
       <SubscribingFromEmail />
       <ControlAwardsAndScreens />
- 
     </>
   )
 }
 
-export default Home = memo(DiscoverScreen, () => true)  
+export default Home = memo(DiscoverScreen, () => true)
 
 export const styles = StyleSheet.create({
   reportIcon: { alignSelf: 'center', paddingRight: 15 },
   // eslint-disable-next-line
   marginHorizontal20: { marginHorizontal: 20 },
-  
+
   // container: { height: SCREEN_HEIGHT, padding: 0, margin: 0 },
 })

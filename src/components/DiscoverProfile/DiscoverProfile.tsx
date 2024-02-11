@@ -1,4 +1,10 @@
-import React, { Fragment, MutableRefObject, ReactElement, memo, useRef } from 'react'
+import React, {
+  Fragment,
+  MutableRefObject,
+  ReactElement,
+  memo,
+  useRef,
+} from 'react'
 import { useEffect } from 'react'
 import {
   View,
@@ -97,16 +103,22 @@ let elementZIndex = null
 let prevOffset = 0
 let TEMP_VALUE_IS_SCROLL_DOWN = false
 
-const DynamicGradientView = ({children, from}) => {
-  return from == 'message' ? <Fragment>{children}</Fragment> : <LinearGradient  colors={[palette.white,palette.gradientBg]}
-  style={styles.container}
-  start={{ x: 1, y: 0 }}
-  end={{ x: 1, y: 1 }}
-  locations={[0, 0.20]}>{children}</LinearGradient>
+const DynamicGradientView = ({ children, from }) => {
+  return from == 'message' ? (
+    <Fragment>{children}</Fragment>
+  ) : (
+    <LinearGradient
+      colors={[palette.white, palette.gradientBg]}
+      style={styles.container}
+      start={{ x: 1, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      locations={[0, 0.2]}>
+      {children}
+    </LinearGradient>
+  )
 }
 const Component = ({
   user,
- 
 
   isOutOfLikes,
   hideLikeButton,
@@ -118,7 +130,6 @@ const Component = ({
   remainingSuperLikes,
   sendLike,
   from,
- 
 
   setSendSuperLikeAnimation,
 
@@ -267,17 +278,26 @@ const Component = ({
   const onImageLikePress = (index: number) => {
     const images = user?.images?.filter((image) => !image.deleted)
     if (images && images[index]) {
-  
-      dispatch(updateSelectedElement({ elementType: 'image', index , id: images[index].id}))
+      dispatch(
+        updateSelectedElement({
+          elementType: 'image',
+          index,
+          id: images[index].id,
+        })
+      )
       // onPressLike(images[index].id, 'image')
     }
   }
 
   const onQuoteLike = (index: number) => {
-    
     if (userQuotesData && userQuotesData[index]) {
-      
-      dispatch(updateSelectedElement({ elementType: 'quote', index, id:userQuotesData[index].id  }))
+      dispatch(
+        updateSelectedElement({
+          elementType: 'quote',
+          index,
+          id: userQuotesData[index].id,
+        })
+      )
       // onPressLike(userQuotesData[index].id, 'quote')
     }
   }
@@ -409,7 +429,7 @@ const Component = ({
     if (isOpen) {
       const marginTopForComment =
         marginTopOfComment(component, 0) -
-        (user?.interested 
+        (user?.interested
           ? (hasLikedElementPressed ? -10 : 10) - (SCREEN_WIDTH * 0.09) / 2
           : -5)
       commentMarginTop.value = withDelay(
@@ -447,7 +467,7 @@ const Component = ({
       duration: DURATION_B * 3,
     })
     // onAnimateStart && onAnimateStart()
-    titleViewGroupOpacity.value = withTiming(0, {duration: 50})
+    titleViewGroupOpacity.value = withTiming(0, { duration: 50 })
     animateMatchSkipCircleButton(-1)
     controlHeaderVisibility(0, DURATION_C)
     commentZindex.value = withTiming(Z_INDEX_OF_COMMENT, {
@@ -512,7 +532,7 @@ const Component = ({
     if (scrolled.current) {
       controlHeaderVisibility(1, DURATION_C * 1.5)
     }
-    
+
     commonStyleScale.value = withTiming(0, { duration: DURATION_C * 2 })
     commentZindex.value = withTiming(-1, { duration: 1 })
     titleDisplay.value = withTiming(0, { duration: DURATION_C })
@@ -530,7 +550,7 @@ const Component = ({
       50,
       withTiming(0, { duration: DURATION_B * 2 }, () => {
         elementZIndex.value = withTiming(0, { duration: DURATION_D })
-        titleViewGroupOpacity.value = withTiming(1, {duration: 300})
+        titleViewGroupOpacity.value = withTiming(1, { duration: 300 })
       })
     )
     showHideHeartIcon(true)
@@ -744,14 +764,14 @@ const Component = ({
   // marginTop: SCREEN_HEIGHT * 0.05,
   // justifyContent: 'space-between',
   const titleViewGroup = useAnimatedStyle(() => {
-    return ({
+    return {
       opacity: interpolate(titleViewGroupOpacity.value, [0, 1], [0, 1]),
       flexDirection: 'row',
       justifyContent: 'space-between',
       paddingHorizontal: 22,
-      zIndex: interpolate(titleViewGroupOpacity.value, [0,1], [-1,1]),
-      width: SCREEN_WIDTH
-    })
+      zIndex: interpolate(titleViewGroupOpacity.value, [0, 1], [-1, 1]),
+      width: SCREEN_WIDTH,
+    }
   })
 
   const renderNonScrolledTitle = () => {
@@ -759,7 +779,9 @@ const Component = ({
       return (
         <Animated.View style={styles.titleMatchView}>
           <Text style={styles.matchDecisionName}>{user?.first_name}</Text>
-          <TouchableOpacity style={Platform.OS == 'android' ? dynamicCSS('marginTop', -5) : {}} onPress={showActionSheet}>
+          <TouchableOpacity
+            style={Platform.OS == 'android' ? dynamicCSS('marginTop', -5) : {}}
+            onPress={showActionSheet}>
             <ReportIcon source={DotIcon} />
           </TouchableOpacity>
         </Animated.View>
@@ -768,9 +790,11 @@ const Component = ({
       return (
         <>
           <Text style={styles.name}>{user?.first_name}</Text>
-          <TouchableOpacity hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }} style={ dynamicCSS('alignSelf', 'center')} onPress={showActionSheet}>
-          <ReportIcon source={DotIcon} />
-
+          <TouchableOpacity
+            hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
+            style={dynamicCSS('alignSelf', 'center')}
+            onPress={showActionSheet}>
+            <ReportIcon source={DotIcon} />
           </TouchableOpacity>
         </>
       )
@@ -878,7 +902,11 @@ const Component = ({
                     const makeItCenter = () => {
                       getSelectedComponentMeasurement(
                         likedElementViewRef,
-                        (!user?.liked_image_id && !user?.liked_quote_id) ? 'image' :  user?.liked_image_id ? 'image' : 'quote'
+                        !user?.liked_image_id && !user?.liked_quote_id
+                          ? 'image'
+                          : user?.liked_image_id
+                          ? 'image'
+                          : 'quote'
                       ).then((v) => {
                         const adjustedElement = {
                           ...v,
@@ -930,16 +958,14 @@ const Component = ({
             close={onClose}
             friend={user}
             from={from}
-    
             mutateUpsertGrade={(v) => {
               onClose(true, () => {
-              mutateUpsertGrade(v) // TODO: enable once edit done
+                mutateUpsertGrade(v) // TODO: enable once edit done
               })
             }}
             remainingSuperLikes={remainingSuperLikes}
             isMatch={user?.interested}
             sendLike={sendLike}
-   
             setSendSuperLikeAnimation={setSendSuperLikeAnimation}
             isOutOfLikes={isOutOfLikes}
             isSubscribe={isSubscribe}
@@ -982,10 +1008,9 @@ const Component = ({
     const offset = e?.nativeEvent?.contentOffset?.y / scrollSensitivity
     const scrolledPercent = (offset * 100) / SCREEN_HEIGHT
 
-    const SCALE =
-      user?.interested //&& (user?.liked_image_id || user?.liked_quote_id)
-        ? 10
-        : 4
+    const SCALE = user?.interested //&& (user?.liked_image_id || user?.liked_quote_id)
+      ? 10
+      : 4
 
     if (scrolledPercent > SCALE && !scrolled?.current) {
       scrolled.current = true
@@ -1050,7 +1075,7 @@ const Component = ({
         rootBlurViewOpacity.value = withTiming(0, { duration: 1 })
         elementPosition.value = withTiming(0, { duration: 1 }, () => {
           elementZIndex.value = withTiming(0, { duration: 1 })
-          titleViewGroupOpacity.value = withTiming(1, {duration: 300})
+          titleViewGroupOpacity.value = withTiming(1, { duration: 300 })
         })
       })
     })
@@ -1237,7 +1262,7 @@ const Component = ({
       position: 'absolute',
       width: SCREEN_WIDTH,
       height: SCREEN_HEIGHT,
-      backgroundColor: 'white'
+      backgroundColor: 'white',
     }
   }, [discoverEmptyScreenZIndex.value])
   const renderDiscoverEmptyScreen = () => {
@@ -1249,206 +1274,309 @@ const Component = ({
   }
   const is_from_discover_or_likes = from == 'discover' || from == 'likes'
   const padding_bottom = is_from_discover_or_likes
-    ? SCREEN_HEIGHT * 0.10
-    : from == 'message' ? SCREEN_HEIGHT * 0.09 : SCREEN_HEIGHT * 0.19
+    ? SCREEN_HEIGHT * 0.1
+    : from == 'message'
+    ? SCREEN_HEIGHT * 0.09
+    : SCREEN_HEIGHT * 0.19
 
-  
   return (
     <>
       <Animated.View style={containerStyle}>
         {
-          <DynamicGradientView from={from}
-         >
-          <Animated.ScrollView
-            style={discoverContentStyle}
-            contentContainerStyle={{
-              ...dynamicCSS('alignItems', 'center'),
-              paddingBottom: padding_bottom,
-            }}
-            showsVerticalScrollIndicator={false}
-            scrollEventThrottle={20}
-            onScroll={onScroll}
-            onMomentumScrollEnd={() => {
-              if (isScrolling?.current) {
-                isScrolling.current = false
-              }
-            }}
-            onMomentumScrollBegin={() => (isScrolling.current = true)}
-            // scrollEnabled={isScrollEnabled}
-            keyboardDismissMode={'interactive'}
-            ref={topRef}>
-            {renderFullScreenBlur()}
+          <DynamicGradientView from={from}>
+            <Animated.ScrollView
+              style={discoverContentStyle}
+              contentContainerStyle={{
+                ...dynamicCSS('alignItems', 'center'),
+                paddingBottom: padding_bottom,
+              }}
+              showsVerticalScrollIndicator={false}
+              scrollEventThrottle={20}
+              onScroll={onScroll}
+              onMomentumScrollEnd={() => {
+                if (isScrolling?.current) {
+                  isScrolling.current = false
+                }
+              }}
+              onMomentumScrollBegin={() => (isScrolling.current = true)}
+              // scrollEnabled={isScrollEnabled}
+              keyboardDismissMode={'interactive'}
+              ref={topRef}>
+              {renderFullScreenBlur()}
 
-            {renderCommentedElement()}
-            {user && is_from_discover_or_likes ? ( // Non scrolled title
-              <Animated.View
-                onLayout={(event) => {
-                  if (event?.nativeEvent?.layout?.height) {
-                    // setNameViewHeight(event?.nativeEvent?.layout?.height)
-                    nameViewHeight.current = event?.nativeEvent?.layout?.height
-                  }
-                }}
-                style={[titleViewGroup, {marginTop: user?.interested && user?.comment && user?.comment?.length > 15 ? 20: 0}]}
-                >
-                {renderNonScrolledTitle()}
-              </Animated.View>
-            ) : null}
-            {/* {renderTitleAnimation()} */}
-
-            {/* pic 1 */}
-            {imageUrls[0] && (
-              <ChildBlurView style={image1Style}>
-                <Animated.View ref={pic1ViewRef} collapsable={false}>
-                  <PhotoCard
-                    hasImageLoader={true}
-                    onLoadEnd={() =>
-                      dispatch(updateImageLoader({ key: '0', value: false }))
+              {renderCommentedElement()}
+              {user && is_from_discover_or_likes ? ( // Non scrolled title
+                <Animated.View
+                  onLayout={(event) => {
+                    if (event?.nativeEvent?.layout?.height) {
+                      // setNameViewHeight(event?.nativeEvent?.layout?.height)
+                      nameViewHeight.current =
+                        event?.nativeEvent?.layout?.height
                     }
-                    imageUrl={imageUrls[0]}
-                  />
-                  {
-                    <Animated.View>
-                      {/** Tutorial Modal */}
+                  }}
+                  style={[
+                    titleViewGroup,
+                    dynamicCSS(
+                      'marginTop',
+                      user?.interested &&
+                        user?.comment &&
+                        user?.comment?.length > 15
+                        ? 20
+                        : 0
+                    ),
+                  ]}>
+                  {renderNonScrolledTitle()}
+                </Animated.View>
+              ) : null}
+              {/* {renderTitleAnimation()} */}
 
-                      <Animated.View style={tutorialStyle}>
-                        <RestyleText
-                          style={dynamicCSS('marginTop', '5%')}
-                          fontFamily={
-                            IS_IOS
-                              ? typography.sourceSerif4
-                              : typography['SourceSerif4_18pt-SemiBold']
-                          }
-                          fontSize={IS_TINY_SCREEN ? 24 : 26}
-                          letterSpacing={-0.7}
-                          fontWeight={IS_IOS ? '600' : '600'}>
-                          {translate('discover.seeSomeYouAre')}
-                        </RestyleText>
-                        <View style={styles.dividerStyle} />
-                        <ReStyleButtonContainer
-                          onPress={() => {
-                            mutateUpdateUserProfile &&
-                              mutateUpdateUserProfile({
-                                tutorial_watched: true,
-                              })
-                            isExpandingTutorial.value = withTiming(0, {
-                              duration: 500,
-                            })
-                          }}>
+              {/* pic 1 */}
+              {imageUrls[0] && (
+                <ChildBlurView style={image1Style}>
+                  <Animated.View ref={pic1ViewRef} collapsable={false}>
+                    <PhotoCard
+                      hasImageLoader={true}
+                      onLoadEnd={() =>
+                        dispatch(updateImageLoader({ key: '0', value: false }))
+                      }
+                      imageUrl={imageUrls[0]}
+                    />
+                    {
+                      <Animated.View>
+                        {/** Tutorial Modal */}
+
+                        <Animated.View style={tutorialStyle}>
                           <RestyleText
-                            fontFamily={typography['poppins-semibold']}
-                            fontSize={tutorialOkFontSize}
-                            color="primary"
-                            paddingHorizontal={'ten'}>
-                            {translate('discover.okGotIt')}
+                            style={dynamicCSS('marginTop', '5%')}
+                            fontFamily={
+                              IS_IOS
+                                ? typography.sourceSerif4
+                                : typography['SourceSerif4_18pt-SemiBold']
+                            }
+                            fontSize={IS_TINY_SCREEN ? 24 : 26}
+                            letterSpacing={-0.7}
+                            fontWeight={IS_IOS ? '600' : '600'}>
+                            {translate('discover.seeSomeYouAre')}
                           </RestyleText>
-                        </ReStyleButtonContainer>
+                          <View style={styles.dividerStyle} />
+                          <ReStyleButtonContainer
+                            onPress={() => {
+                              mutateUpdateUserProfile &&
+                                mutateUpdateUserProfile({
+                                  tutorial_watched: true,
+                                })
+                              isExpandingTutorial.value = withTiming(0, {
+                                duration: 500,
+                              })
+                            }}>
+                            <RestyleText
+                              fontFamily={typography['poppins-semibold']}
+                              fontSize={tutorialOkFontSize}
+                              color="primary"
+                              paddingHorizontal={'ten'}>
+                              {translate('discover.okGotIt')}
+                            </RestyleText>
+                          </ReStyleButtonContainer>
+                        </Animated.View>
+                        <Animated.View style={heartButtonStyle}>
+                          <HeartButton
+                            hide={hideLikeButton}
+                            userId={user?.id}
+                            onPressed={() => {
+                              try {
+                                getSelectedComponentMeasurement(
+                                  pic1ViewRef,
+                                  'image'
+                                ).then((v) =>
+                                  animateToCenter(
+                                    v as SelectedComponent,
+                                    {
+                                      translateY: animateView1ImagePosition,
+                                      zIndex: zIndexOfImage1,
+                                    },
+                                    () => {
+                                      zIndexOfImage1.value = withTiming(
+                                        Z_INDEX_OF_IMAGE,
+                                        { duration: DURATION_D }
+                                      )
+                                    }
+                                  )
+                                )
+                                onImageLikePress(0)
+                              } catch (error) {
+                                captureException('Error in like ', error)
+                              }
+                            }}
+                            // disabled={isOutOfLikes}
+                          />
+                        </Animated.View>
                       </Animated.View>
+                    }
+                  </Animated.View>
+                </ChildBlurView>
+              )}
+
+              {/* prompt 1 */}
+              {
+                <ChildBlurView style={prompt1Style}>
+                  <Animated.View ref={quote1ViewRef} collapsable={false}>
+                    {userQuotesData && userQuotesData[0] ? (
+                      <ProfileAnswerCard
+                        source={'discover'}
+                        question={userQuotes[0].prompt.text}
+                        answer={userQuotes[0].quote}
+                      />
+                    ) : (
+                      renderPromptsLoader()
+                    )}
+                    <Animated.View style={heartButtonStyle}>
+                      <HeartButton
+                        hide={hideLikeButton}
+                        userId={user?.id}
+                        onPressed={() => {
+                          getSelectedComponentMeasurement(
+                            quote1ViewRef,
+                            'quote'
+                          ).then((v) =>
+                            animateToCenter(
+                              v as SelectedComponent,
+                              {
+                                translateY: prompt1Position,
+                                zIndex: zIndexOfPrompt1,
+                              },
+                              () => {
+                                zIndexOfPrompt1.value = withTiming(
+                                  Z_INDEX_OF_IMAGE,
+                                  {
+                                    duration: DURATION_D,
+                                  }
+                                )
+                              }
+                            )
+                          )
+                          onQuoteLike(0)
+                        }}
+                        // disabled={isOutOfLikes}
+                      />
+                    </Animated.View>
+                  </Animated.View>
+                </ChildBlurView>
+              }
+              {/* general info */}
+              {user &&
+                (user?.age ||
+                  user?.location ||
+                  user?.company ||
+                  user?.occupation ||
+                  user?.education) && (
+                  <View>
+                    <ProfileDetailsCard user={user} />
+                  </View>
+                )}
+
+              {/* pic 2 */}
+              {imageUrls[1] && (
+                <>
+                  <ChildBlurView style={image2Style}>
+                    <Animated.View ref={pic2ViewRef} collapsable={false}>
+                      <PhotoCard
+                        onLoadEnd={() =>
+                          dispatch(
+                            updateImageLoader({ key: '1', value: false })
+                          )
+                        }
+                        imageUrl={imageUrls[1]}
+                      />
                       <Animated.View style={heartButtonStyle}>
                         <HeartButton
                           hide={hideLikeButton}
                           userId={user?.id}
                           onPressed={() => {
-                            try {
-                              getSelectedComponentMeasurement(
-                                pic1ViewRef,
-                                'image'
-                              ).then((v) =>
-                                animateToCenter(
-                                  v as SelectedComponent,
-                                  {
-                                    translateY: animateView1ImagePosition,
-                                    zIndex: zIndexOfImage1,
-                                  },
-                                  () => {
-                                    zIndexOfImage1.value = withTiming(
-                                      Z_INDEX_OF_IMAGE,
-                                      { duration: DURATION_D }
-                                    )
-                                  }
-                                )
+                            getSelectedComponentMeasurement(
+                              pic2ViewRef,
+                              'image'
+                            ).then((v) =>
+                              animateToCenter(
+                                v as SelectedComponent,
+                                {
+                                  translateY: animateView2ImagePosition,
+                                  zIndex: zIndexOfImage2,
+                                },
+                                () => {
+                                  zIndexOfImage2.value = withTiming(
+                                    Z_INDEX_OF_IMAGE,
+                                    { duration: DURATION_D }
+                                  )
+                                }
                               )
-                              onImageLikePress(0)
-                            } catch (error) {
-                              captureException('Error in like ', error)
-                            }
+                            )
+                            onImageLikePress(1)
                           }}
                           // disabled={isOutOfLikes}
                         />
                       </Animated.View>
                     </Animated.View>
-                  }
-                </Animated.View>
-              </ChildBlurView>
-            )}
-
-            {/* prompt 1 */}
-            {
-              <ChildBlurView style={prompt1Style}>
-                <Animated.View ref={quote1ViewRef} collapsable={false}>
-                  {userQuotesData && userQuotesData[0] ? (
-                    <ProfileAnswerCard
-                      source={'discover'}
-                      question={userQuotes[0].prompt.text}
-                      answer={userQuotes[0].quote}
-                    />
-                  ) : (
-                    renderPromptsLoader()
-                  )}
-                  <Animated.View style={heartButtonStyle}>
-                    <HeartButton
-                      hide={hideLikeButton}
-                      userId={user?.id}
-                      onPressed={() => {
-                        getSelectedComponentMeasurement(
-                          quote1ViewRef,
-                          'quote'
-                        ).then((v) =>
-                          animateToCenter(
-                            v as SelectedComponent,
-                            {
-                              translateY: prompt1Position,
-                              zIndex: zIndexOfPrompt1,
-                            },
-                            () => {
-                              zIndexOfPrompt1.value = withTiming(
-                                Z_INDEX_OF_IMAGE,
-                                {
-                                  duration: DURATION_D,
-                                }
-                              )
-                            }
-                          )
-                        )
-                        onQuoteLike(0)
-                      }}
-                      // disabled={isOutOfLikes}
-                    />
-                  </Animated.View>
-                </Animated.View>
-              </ChildBlurView>
-            }
-            {/* general info */}
-            {user &&
-              (user?.age ||
-                user?.location ||
-                user?.company ||
-                user?.occupation ||
-                user?.education) && (
-                <View>
-                  <ProfileDetailsCard user={user} />
-                </View>
+                  </ChildBlurView>
+                </>
               )}
 
-            {/* pic 2 */}
-            {imageUrls[1] && (
-              <>
-                <ChildBlurView style={image2Style}>
-                  <Animated.View ref={pic2ViewRef} collapsable={false}>
+              {/* prompt 2 - Logical*/}
+              {user && totalImage && totalImage < 5 && (
+                <ChildBlurView style={prompt2Style}>
+                  <Animated.View ref={quote2ViewRef} collapsable={false}>
+                    {userQuotesData && userQuotesData[1] ? (
+                      <ProfileAnswerCard
+                        source={'discover'}
+                        question={userQuotes[1].prompt.text}
+                        answer={userQuotes[1].quote}
+                      />
+                    ) : (
+                      renderPromptsLoader()
+                    )}
+
+                    <Animated.View style={heartButtonStyle}>
+                      <HeartButton
+                        hide={hideLikeButton}
+                        userId={user?.id}
+                        onPressed={() => {
+                          getSelectedComponentMeasurement(
+                            quote2ViewRef,
+                            'quote'
+                          ).then((v) =>
+                            animateToCenter(
+                              v as SelectedComponent,
+                              {
+                                translateY: prompt2Position,
+                                zIndex: zIndexOfPrompt2,
+                              },
+                              () => {
+                                zIndexOfPrompt2.value = withTiming(
+                                  Z_INDEX_OF_IMAGE,
+                                  {
+                                    duration: DURATION_D,
+                                  }
+                                )
+                              }
+                            )
+                          )
+                          onQuoteLike(1)
+                        }}
+                        // disabled={isOutOfLikes}
+                      />
+                    </Animated.View>
+                  </Animated.View>
+                </ChildBlurView>
+              )}
+
+              {/* pic 3 */}
+              {imageUrls[2] && (
+                <ChildBlurView style={image3Style}>
+                  <Animated.View ref={pic3ViewRef} collapsable={false}>
                     <PhotoCard
                       onLoadEnd={() =>
-                        dispatch(updateImageLoader({ key: '1', value: false }))
+                        dispatch(updateImageLoader({ key: '2', value: false }))
                       }
-                      imageUrl={imageUrls[1]}
+                      imageUrl={imageUrls[2]}
                     />
                     <Animated.View style={heartButtonStyle}>
                       <HeartButton
@@ -1456,375 +1584,284 @@ const Component = ({
                         userId={user?.id}
                         onPressed={() => {
                           getSelectedComponentMeasurement(
-                            pic2ViewRef,
+                            pic3ViewRef,
                             'image'
                           ).then((v) =>
                             animateToCenter(
                               v as SelectedComponent,
                               {
-                                translateY: animateView2ImagePosition,
-                                zIndex: zIndexOfImage2,
+                                translateY: animateView3ImagePosition,
+                                zIndex: zIndexOfImage3,
                               },
                               () => {
-                                zIndexOfImage2.value = withTiming(
+                                zIndexOfImage3.value = withTiming(
                                   Z_INDEX_OF_IMAGE,
                                   { duration: DURATION_D }
                                 )
                               }
                             )
                           )
-                          onImageLikePress(1)
+                          onImageLikePress(2)
                         }}
                         // disabled={isOutOfLikes}
                       />
                     </Animated.View>
                   </Animated.View>
                 </ChildBlurView>
-              </>
-            )}
+              )}
 
-            {/* prompt 2 - Logical*/}
-            {user && totalImage && totalImage < 5 && (
-              <ChildBlurView style={prompt2Style}>
-                <Animated.View ref={quote2ViewRef} collapsable={false}>
-                  {userQuotesData && userQuotesData[1] ? (
-                    <ProfileAnswerCard
-                      source={'discover'}
-                      question={userQuotes[1].prompt.text}
-                      answer={userQuotes[1].quote}
-                    />
-                  ) : (
-                    renderPromptsLoader()
-                  )}
-
-                  <Animated.View style={heartButtonStyle}>
-                    <HeartButton
-                      hide={hideLikeButton}
-                      userId={user?.id}
-                      onPressed={() => {
-                        getSelectedComponentMeasurement(
-                          quote2ViewRef,
-                          'quote'
-                        ).then((v) =>
-                          animateToCenter(
-                            v as SelectedComponent,
-                            {
-                              translateY: prompt2Position,
-                              zIndex: zIndexOfPrompt2,
-                            },
-                            () => {
-                              zIndexOfPrompt2.value = withTiming(
-                                Z_INDEX_OF_IMAGE,
-                                {
-                                  duration: DURATION_D,
-                                }
-                              )
-                            }
+              {/* prompt 2 - Logical*/}
+              {user && totalImage && totalImage >= 5 && (
+                <ChildBlurView style={prompt2Style}>
+                  <Animated.View ref={quote2ViewRef} collapsable={false}>
+                    {userQuotes && userQuotes[1] ? (
+                      <ProfileAnswerCard
+                        source={'discover'}
+                        question={userQuotes[1].prompt.text}
+                        answer={userQuotes[1].quote}
+                      />
+                    ) : (
+                      renderPromptsLoader()
+                    )}
+                    <Animated.View style={heartButtonStyle}>
+                      <HeartButton
+                        hide={hideLikeButton}
+                        userId={user?.id}
+                        onPressed={() => {
+                          getSelectedComponentMeasurement(
+                            quote2ViewRef,
+                            'quote'
+                          ).then((v) =>
+                            animateToCenter(
+                              v as SelectedComponent,
+                              {
+                                translateY: prompt2Position,
+                                zIndex: zIndexOfPrompt2,
+                              },
+                              () => {
+                                zIndexOfPrompt2.value = withTiming(
+                                  Z_INDEX_OF_IMAGE,
+                                  {
+                                    duration: DURATION_D,
+                                  }
+                                )
+                              }
+                            )
                           )
-                        )
-                        onQuoteLike(1)
-                      }}
-                      // disabled={isOutOfLikes}
-                    />
+                          onQuoteLike(1)
+                        }}
+                        // disabled={isOutOfLikes}
+                      />
+                    </Animated.View>
                   </Animated.View>
-                </Animated.View>
-              </ChildBlurView>
-            )}
+                </ChildBlurView>
+              )}
 
-            {/* pic 3 */}
-            {imageUrls[2] && (
-              <ChildBlurView style={image3Style}>
-                <Animated.View ref={pic3ViewRef} collapsable={false}>
-                  <PhotoCard
-                    onLoadEnd={() =>
-                      dispatch(updateImageLoader({ key: '2', value: false }))
-                    }
-                    imageUrl={imageUrls[2]}
-                  />
-                  <Animated.View style={heartButtonStyle}>
-                    <HeartButton
-                      hide={hideLikeButton}
-                      userId={user?.id}
-                      onPressed={() => {
-                        getSelectedComponentMeasurement(
-                          pic3ViewRef,
-                          'image'
-                        ).then((v) =>
-                          animateToCenter(
-                            v as SelectedComponent,
-                            {
-                              translateY: animateView3ImagePosition,
-                              zIndex: zIndexOfImage3,
-                            },
-                            () => {
-                              zIndexOfImage3.value = withTiming(
-                                Z_INDEX_OF_IMAGE,
-                                { duration: DURATION_D }
-                              )
-                            }
+              {/* prompt 3 - Logical*/}
+              {user && totalImage && totalImage < 5 && (
+                <ChildBlurView style={prompt3Style}>
+                  <Animated.View ref={quote3ViewRef} collapsable={false}>
+                    {userQuotes && userQuotes[2] ? (
+                      <ProfileAnswerCard
+                        source={'discover'}
+                        question={userQuotes[2].prompt.text}
+                        answer={userQuotes[2].quote}
+                      />
+                    ) : (
+                      renderPromptsLoader()
+                    )}
+                    <Animated.View style={heartButtonStyle}>
+                      <HeartButton
+                        hide={hideLikeButton}
+                        userId={user?.id}
+                        onPressed={() => {
+                          getSelectedComponentMeasurement(
+                            quote3ViewRef,
+                            'quote'
+                          ).then((v) =>
+                            animateToCenter(
+                              v as SelectedComponent,
+                              {
+                                translateY: prompt3Position,
+                                zIndex: zIndexOfPrompt3,
+                              },
+                              () => {
+                                zIndexOfPrompt3.value = withTiming(
+                                  Z_INDEX_OF_IMAGE,
+                                  {
+                                    duration: DURATION_D,
+                                  }
+                                )
+                              }
+                            )
                           )
-                        )
-                        onImageLikePress(2)
-                      }}
-                      // disabled={isOutOfLikes}
-                    />
+                          onQuoteLike(2)
+                        }}
+                        // disabled={isOutOfLikes}
+                      />
+                    </Animated.View>
                   </Animated.View>
-                </Animated.View>
-              </ChildBlurView>
-            )}
+                </ChildBlurView>
+              )}
 
-            {/* prompt 2 - Logical*/}
-            {user && totalImage && totalImage >= 5 && (
-              <ChildBlurView style={prompt2Style}>
-                <Animated.View ref={quote2ViewRef} collapsable={false}>
-                  {userQuotes && userQuotes[1] ? (
-                    <ProfileAnswerCard
-                      source={'discover'}
-                      question={userQuotes[1].prompt.text}
-                      answer={userQuotes[1].quote}
-                    />
-                  ) : (
-                    renderPromptsLoader()
-                  )}
-                  <Animated.View style={heartButtonStyle}>
-                    <HeartButton
-                      hide={hideLikeButton}
-                      userId={user?.id}
-                      onPressed={() => {
-                        getSelectedComponentMeasurement(
-                          quote2ViewRef,
-                          'quote'
-                        ).then((v) =>
-                          animateToCenter(
-                            v as SelectedComponent,
-                            {
-                              translateY: prompt2Position,
-                              zIndex: zIndexOfPrompt2,
-                            },
-                            () => {
-                              zIndexOfPrompt2.value = withTiming(
-                                Z_INDEX_OF_IMAGE,
-                                {
-                                  duration: DURATION_D,
-                                }
-                              )
-                            }
+              {/* pic 4 */}
+              {imageUrls[3] && (
+                <ChildBlurView style={image4Style}>
+                  <Animated.View ref={pic4ViewRef} collapsable={false}>
+                    <PhotoCard imageUrl={imageUrls[3]} />
+                    <Animated.View style={heartButtonStyle}>
+                      <HeartButton
+                        hide={hideLikeButton}
+                        userId={user?.id}
+                        onPressed={() => {
+                          getSelectedComponentMeasurement(
+                            pic4ViewRef,
+                            'image'
+                          ).then((v) =>
+                            animateToCenter(
+                              v as SelectedComponent,
+                              {
+                                translateY: animateView4ImagePosition,
+                                zIndex: zIndexOfImage4,
+                              },
+                              () => {
+                                zIndexOfImage4.value = withTiming(
+                                  Z_INDEX_OF_IMAGE,
+                                  { duration: DURATION_D }
+                                )
+                              }
+                            )
                           )
-                        )
-                        onQuoteLike(1)
-                      }}
-                      // disabled={isOutOfLikes}
-                    />
+                          onImageLikePress(3)
+                        }}
+                        // disabled={isOutOfLikes}
+                      />
+                    </Animated.View>
                   </Animated.View>
-                </Animated.View>
-              </ChildBlurView>
-            )}
+                </ChildBlurView>
+              )}
 
-            {/* prompt 3 - Logical*/}
-            {user && totalImage && totalImage < 5 && (
-              <ChildBlurView style={prompt3Style}>
-                <Animated.View ref={quote3ViewRef} collapsable={false}>
-                  {userQuotes && userQuotes[2] ? (
-                    <ProfileAnswerCard
-                      source={'discover'}
-                      question={userQuotes[2].prompt.text}
-                      answer={userQuotes[2].quote}
-                    />
-                  ) : (
-                    renderPromptsLoader()
-                  )}
-                  <Animated.View style={heartButtonStyle}>
-                    <HeartButton
-                      hide={hideLikeButton}
-                      userId={user?.id}
-                      onPressed={() => {
-                        getSelectedComponentMeasurement(
-                          quote3ViewRef,
-                          'quote'
-                        ).then((v) =>
-                          animateToCenter(
-                            v as SelectedComponent,
-                            {
-                              translateY: prompt3Position,
-                              zIndex: zIndexOfPrompt3,
-                            },
-                            () => {
-                              zIndexOfPrompt3.value = withTiming(
-                                Z_INDEX_OF_IMAGE,
-                                {
-                                  duration: DURATION_D,
-                                }
-                              )
-                            }
+              {/* prompt 3 - Logical*/}
+              {user && totalImage && totalImage >= 5 && (
+                <ChildBlurView style={prompt3Style}>
+                  <Animated.View ref={quote3ViewRef} collapsable={false}>
+                    {userQuotes && userQuotes[2] ? (
+                      <ProfileAnswerCard
+                        source={'discover'}
+                        question={userQuotes[2].prompt.text}
+                        answer={userQuotes[2].quote}
+                      />
+                    ) : (
+                      renderPromptsLoader()
+                    )}
+                    <Animated.View style={heartButtonStyle}>
+                      <HeartButton
+                        hide={hideLikeButton}
+                        userId={user?.id}
+                        onPressed={() => {
+                          getSelectedComponentMeasurement(
+                            quote3ViewRef,
+                            'quote'
+                          ).then((v) =>
+                            animateToCenter(
+                              v as SelectedComponent,
+                              {
+                                translateY: prompt3Position,
+                                zIndex: zIndexOfPrompt3,
+                              },
+                              () => {
+                                zIndexOfPrompt3.value = withTiming(
+                                  Z_INDEX_OF_IMAGE,
+                                  {
+                                    duration: DURATION_D,
+                                  }
+                                )
+                              }
+                            )
                           )
-                        )
-                        onQuoteLike(2)
-                      }}
-                      // disabled={isOutOfLikes}
-                    />
+                          onQuoteLike(2)
+                        }}
+                        // disabled={isOutOfLikes}s
+                      />
+                    </Animated.View>
                   </Animated.View>
-                </Animated.View>
-              </ChildBlurView>
-            )}
+                </ChildBlurView>
+              )}
 
-            {/* pic 4 */}
-            {imageUrls[3] && (
-              <ChildBlurView style={image4Style}>
-                <Animated.View ref={pic4ViewRef} collapsable={false}>
-                  <PhotoCard imageUrl={imageUrls[3]} />
-                  <Animated.View style={heartButtonStyle}>
-                    <HeartButton
-                      hide={hideLikeButton}
-                      userId={user?.id}
-                      onPressed={() => {
-                        getSelectedComponentMeasurement(
-                          pic4ViewRef,
-                          'image'
-                        ).then((v) =>
-                          animateToCenter(
-                            v as SelectedComponent,
-                            {
-                              translateY: animateView4ImagePosition,
-                              zIndex: zIndexOfImage4,
-                            },
-                            () => {
-                              zIndexOfImage4.value = withTiming(
-                                Z_INDEX_OF_IMAGE,
-                                { duration: DURATION_D }
-                              )
-                            }
+              {/* pic 5 */}
+              {imageUrls[4] && (
+                <ChildBlurView style={image5Style}>
+                  <Animated.View ref={pic5ViewRef} collapsable={false}>
+                    <PhotoCard imageUrl={imageUrls[4]} />
+                    <Animated.View style={heartButtonStyle}>
+                      <HeartButton
+                        hide={hideLikeButton}
+                        userId={user?.id}
+                        onPressed={() => {
+                          getSelectedComponentMeasurement(
+                            pic5ViewRef,
+                            'image'
+                          ).then((v) =>
+                            animateToCenter(
+                              v as SelectedComponent,
+                              {
+                                translateY: animateView5ImagePosition,
+                                zIndex: zIndexOfImage5,
+                              },
+                              () => {
+                                zIndexOfImage5.value = withTiming(
+                                  Z_INDEX_OF_IMAGE,
+                                  { duration: DURATION_D }
+                                )
+                              }
+                            )
                           )
-                        )
-                        onImageLikePress(3)
-                      }}
-                      // disabled={isOutOfLikes}
-                    />
+                          onImageLikePress(4)
+                        }}
+                        disabled={isOutOfLikes}
+                      />
+                    </Animated.View>
                   </Animated.View>
-                </Animated.View>
-              </ChildBlurView>
-            )}
+                </ChildBlurView>
+              )}
 
-            {/* prompt 3 - Logical*/}
-            {user && totalImage && totalImage >= 5 && (
-              <ChildBlurView style={prompt3Style}>
-                <Animated.View ref={quote3ViewRef} collapsable={false}>
-                  {userQuotes && userQuotes[2] ? (
-                    <ProfileAnswerCard
-                      source={'discover'}
-                      question={userQuotes[2].prompt.text}
-                      answer={userQuotes[2].quote}
-                    />
-                  ) : (
-                    renderPromptsLoader()
-                  )}
-                  <Animated.View style={heartButtonStyle}>
-                    <HeartButton
-                      hide={hideLikeButton}
-                      userId={user?.id}
-                      onPressed={() => {
-                        getSelectedComponentMeasurement(
-                          quote3ViewRef,
-                          'quote'
-                        ).then((v) =>
-                          animateToCenter(
-                            v as SelectedComponent,
-                            {
-                              translateY: prompt3Position,
-                              zIndex: zIndexOfPrompt3,
-                            },
-                            () => {
-                              zIndexOfPrompt3.value = withTiming(
-                                Z_INDEX_OF_IMAGE,
-                                {
-                                  duration: DURATION_D,
-                                }
-                              )
-                            }
+              {/* pic 6 */}
+              {imageUrls[5] && (
+                <ChildBlurView style={image6Style}>
+                  <Animated.View ref={pic6ViewRef} collapsable={false}>
+                    <PhotoCard imageUrl={imageUrls[5]} />
+                    <Animated.View style={heartButtonStyle}>
+                      <HeartButton
+                        hide={hideLikeButton}
+                        userId={user?.id}
+                        onPressed={() => {
+                          getSelectedComponentMeasurement(
+                            pic6ViewRef,
+                            'image'
+                          ).then((v) =>
+                            animateToCenter(
+                              v as SelectedComponent,
+                              {
+                                translateY: animateView6ImagePosition,
+                                zIndex: zIndexOfImage6,
+                              },
+                              () => {
+                                zIndexOfImage6.value = withTiming(
+                                  Z_INDEX_OF_IMAGE,
+                                  { duration: DURATION_D }
+                                )
+                              }
+                            )
                           )
-                        )
-                        onQuoteLike(2)
-                      }}
-                      // disabled={isOutOfLikes}s
-                    />
+                          onImageLikePress(5)
+                        }}
+                        // disabled={isOutOfLikes}
+                      />
+                    </Animated.View>
                   </Animated.View>
-                </Animated.View>
-              </ChildBlurView>
-            )}
-
-            {/* pic 5 */}
-            {imageUrls[4] && (
-              <ChildBlurView style={image5Style}>
-                <Animated.View ref={pic5ViewRef} collapsable={false}>
-                  <PhotoCard imageUrl={imageUrls[4]} />
-                  <Animated.View style={heartButtonStyle}>
-                    <HeartButton
-                      hide={hideLikeButton}
-                      userId={user?.id}
-                      onPressed={() => {
-                        getSelectedComponentMeasurement(
-                          pic5ViewRef,
-                          'image'
-                        ).then((v) =>
-                          animateToCenter(
-                            v as SelectedComponent,
-                            {
-                              translateY: animateView5ImagePosition,
-                              zIndex: zIndexOfImage5,
-                            },
-                            () => {
-                              zIndexOfImage5.value = withTiming(
-                                Z_INDEX_OF_IMAGE,
-                                { duration: DURATION_D }
-                              )
-                            }
-                          )
-                        )
-                        onImageLikePress(4)
-                      }}
-                      disabled={isOutOfLikes}
-                    />
-                  </Animated.View>
-                </Animated.View>
-              </ChildBlurView>
-            )}
-
-            {/* pic 6 */}
-            {imageUrls[5] && (
-              <ChildBlurView style={image6Style}>
-                <Animated.View ref={pic6ViewRef} collapsable={false}>
-                  <PhotoCard imageUrl={imageUrls[5]} />
-                  <Animated.View style={heartButtonStyle}>
-                    <HeartButton
-                      hide={hideLikeButton}
-                      userId={user?.id}
-                      onPressed={() => {
-                        getSelectedComponentMeasurement(
-                          pic6ViewRef,
-                          'image'
-                        ).then((v) =>
-                          animateToCenter(
-                            v as SelectedComponent,
-                            {
-                              translateY: animateView6ImagePosition,
-                              zIndex: zIndexOfImage6,
-                            },
-                            () => {
-                              zIndexOfImage6.value = withTiming(
-                                Z_INDEX_OF_IMAGE,
-                                { duration: DURATION_D }
-                              )
-                            }
-                          )
-                        )
-                        onImageLikePress(5)
-                      }}
-                      // disabled={isOutOfLikes}
-                    />
-                  </Animated.View>
-                </Animated.View>
-              </ChildBlurView>
-            )}
-          </Animated.ScrollView>
+                </ChildBlurView>
+              )}
+            </Animated.ScrollView>
           </DynamicGradientView>
         }
 
@@ -1849,7 +1886,6 @@ export default DiscoverProfile = memo(Component, (preProps, newProps) => {
 
 export const styles = StyleSheet.create({
   container: {
-
     padding: 0,
     margin: 0,
   },
@@ -1863,7 +1899,6 @@ export const styles = StyleSheet.create({
     marginTop: SCREEN_HEIGHT * 0.005,
   },
   marginHorizontal20: { marginLeft: -20, marginRight: -20 },
-  flexEnd: { alignSelf: 'flex-end' },
   dividerStyle: {
     height: 0.6,
     width: '100%',
@@ -1882,8 +1917,8 @@ export const styles = StyleSheet.create({
   titleMatchView: {
     justifyContent: 'space-between',
     flexDirection: 'row',
-    width: SCREEN_WIDTH * .885,
-    alignItems: 'center'
+    width: SCREEN_WIDTH * 0.885,
+    alignItems: 'center',
     // width: SCREEN_WIDTH * 0.9,
   },
   likedElementView: {

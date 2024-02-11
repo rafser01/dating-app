@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 
 import ChatList from '../../components/ChatList'
-import { MessageListShimmer } from '../../components/MessageList/Shimmer'
+
 import EmptySection from '../../components/EmptySection'
 
 import { MatchesProps } from './Matches.props'

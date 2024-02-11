@@ -25,7 +25,7 @@ import {
 } from '../../fetchers/grades.types'
 
 import { LikesProfileProps } from '.'
-import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
+import DiscoverProfile from '../../components/DiscoverProfile'
 
 import { storage } from '../../utils/storage'
 import { IS_OUT_OF_LIKES } from '../../constants/storage'
@@ -46,13 +46,9 @@ import { RecommendedUser } from '../../fetchers/users.types'
 import { ampli } from '../../ampli'
 import { getUserInterestedThunk, updateProfileViewed } from '../../store/likes'
 import { LikesYouHeader } from './component/LikesYouHeader'
- 
 
 import { Box } from '../../components/Box'
 import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
-
-
-
 
 let currentIndex = 0
 
@@ -136,13 +132,12 @@ const LikesProfileScreen = ({
 
     currentIndex = index
     if (index < interestedUsersData?.length) {
-      setUser(interestedUsersData[index])
+      setUser(interestedUsersData[index] as RecommendedUser)
     } else {
       navigation.goBack()
     }
   }
 
-  // eslint-disable-next-line
   const { mutate: mutateReportOrUnmatchGrade } = useMutation(
     (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
     {
@@ -154,7 +149,7 @@ const LikesProfileScreen = ({
         dispatch(getUserInterestedThunk())
       },
       onMutate: async (v) => {
-        if(v.blocked){
+        if (v.blocked) {
           nextRecommendation()
         }
       },
@@ -180,17 +175,13 @@ const LikesProfileScreen = ({
     // TODO:
   }
 
-
-
-
-
   const showActionSheet = async () => {
     if (!user) {
       return
     }
     actionSheet.current.show()
   }
-  
+
   const actionSheet = useRef()
   const headerZIndex = useSharedValue(0)
   const headerStyle = useAnimatedStyle(() => ({
@@ -243,14 +234,11 @@ const LikesProfileScreen = ({
                       dispatch(updateProfileViewed(v.recipient_user_id))
                     }}
                     from={'likes'}
-                    
-                   
                     setShowTab={setShowTab}
                     showActionSheet={showActionSheet}
                     sendLike={onPressLikeHandler}
                     // ref={discoverProfileRef}
                     user={{ ...user, interested: true }}
-                    
                     // isOutOfLikes={isOutOfLikes}
                     hideLikeButton={true}
                     // setAnimationStatus={setAnimationStatus}
@@ -258,7 +246,7 @@ const LikesProfileScreen = ({
                     // isScrolling={isScrolling?.current}
                     isMatchDecision={user?.interested}
                     // setLoading={() => {
-                  
+
                     // }}
                     isEmpty={false}
                     isSubscribe={authUser?.subscription?.is_subscribed}
@@ -273,7 +261,6 @@ const LikesProfileScreen = ({
         actionSheet={actionSheet}
         mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
         recommendedUser={user}
-
         user={authUser}
       />
     </>
@@ -283,5 +270,3 @@ const LikesProfileScreen = ({
 export default memo(LikesProfileScreen, () => {
   return true
 })
-
-

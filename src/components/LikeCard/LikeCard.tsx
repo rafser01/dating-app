@@ -20,7 +20,6 @@ const LikeCard = ({
 }: LikeCardProps) => {
   const navigation = useNavigation()
 
-
   return (
     <TouchableOpacity
       activeOpacity={0.99}
@@ -42,20 +41,24 @@ const LikeCard = ({
             <Image url={user?.avatar_url} style={styles.imageStyle} />
             {disabled && (
               <View style={styles.blurViewContainer}>
-                {
-                  Platform.OS == 'android' ? <ExpoBlurView   tint={'light'} intensity={110} style={StyleSheet.absoluteFill} ></ExpoBlurView>: <ExpoBlurView
-                  // blurType={'light'}
-                  blurAmount={80}
-                  overlayColor={'rgba(0,0,0,0.25)'}
-                  blurRadius={25}
-                  downsampleFactor={15}
-                  //ios
-                  tint={'dark'}
-                  intensity={60}
-                  style={styles.blurView}
-                />
-                }
-                
+                {Platform.OS == 'android' ? (
+                  <ExpoBlurView
+                    tint={'light'}
+                    intensity={110}
+                    style={StyleSheet.absoluteFill}></ExpoBlurView>
+                ) : (
+                  <ExpoBlurView
+                    // blurType={'light'}
+                    blurAmount={80}
+                    overlayColor={'rgba(0,0,0,0.25)'}
+                    blurRadius={25}
+                    downsampleFactor={15}
+                    //ios
+                    tint={'dark'}
+                    intensity={60}
+                    style={styles.blurView}
+                  />
+                )}
               </View>
             )}
           </>

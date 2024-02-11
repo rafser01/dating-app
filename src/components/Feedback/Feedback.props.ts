@@ -1,3 +1,1 @@
-export interface TFeedback {
-
-}
+export interface TFeedback {}

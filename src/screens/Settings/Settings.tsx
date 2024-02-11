@@ -49,7 +49,6 @@ import { palette, typography } from '../../theme'
 const BTN_FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.535)
 
 const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
-  
   const { to } = props.params
   const { user } = useSelector((state: RootState) => state.auth)
   const { openEmailSettings } = useSelector(
@@ -126,8 +125,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               fontSize={IS_BIG_SCREEN ? 14 : 13}
               lineHeight={15}
               color="black">
-              {
-              (!user?.subscription || user?.subscription?.from_award)
+              {!user?.subscription || user?.subscription?.from_award
                 ? translate('common.gatherMember')
                 : translate('settings.getherSubscriber')}
             </RestyleText>
@@ -173,8 +171,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             ? translate('settings.hereWhatCome')
             : translate('settings.getSeenSooner')}
         </RestyleText>
-        {
-        (!user?.subscription || user?.subscription?.from_award) ? (
+        {!user?.subscription || user?.subscription?.from_award ? (
           <ReStyleButtonContainer
             style={RNstyles.checkItButtonStyle}
             onPress={() => navigation.navigate('SUBSCRIPTION_SCREEN')}>

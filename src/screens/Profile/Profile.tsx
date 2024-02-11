@@ -23,7 +23,7 @@ import { TUserQuote } from '../../fetchers/user_quotes.types'
 import { getUserQuotes } from '../../fetchers/user_quotes'
 import { FullScreenLoader } from '../../components/Loader/FullScreenLoader'
 import { Box } from '../../components/Box'
-import { SCREEN_HEIGHT } from '../../constants'
+
 import { dynamicCSS } from '../../utils/styleUtils'
 
 const ProfileScreen = ({ navigation }: ProfileProps) => {
@@ -118,7 +118,7 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
               hideUserTitle
               hideHeartIcon
               hideLikeButton
-              from='message'
+              from="message"
             />
           </Box>
           {/* <ProfileInputContainer> */}
@@ -146,7 +146,5 @@ const styles = StyleSheet.create({
   flex: {
     flex: 1,
   },
-  container: { flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',}
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
 })

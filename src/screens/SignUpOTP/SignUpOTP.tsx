@@ -62,7 +62,9 @@ const CELL_COUNT = 6
 
 const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
   const queryClient = useQueryClient()
-  const {initial_data_status} = useSelector((state: RootState) => state.commonStore)
+  const { initial_data_status } = useSelector(
+    (state: RootState) => state.commonStore
+  )
   const { showActionSheetWithOptions } = useActionSheet()
   const { updateBadge } = useNotificationBadge()
   const { phone, requestId } = route.params
@@ -135,7 +137,10 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             'Verify Phone Number'
           )
           if (response.profile_completed) {
-            if(initial_data_status.includes(0) && initial_data_status.includes(1)){
+            if (
+              initial_data_status.includes(0) &&
+              initial_data_status.includes(1)
+            ) {
               dispatch(updateInitialLoader(null))
             }
             // TODO: Ali - What is the difference between having state profile_completed=true & pending_signup_step:SIGN_UP_WELCOME_SCREEN ?

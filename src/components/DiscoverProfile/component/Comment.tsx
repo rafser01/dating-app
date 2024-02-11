@@ -15,7 +15,7 @@ type Props = {
   sendLike: () => void
   mutateUpsertGrade: (v: TUpsertGradeRequest) => void
   friend: TUser
- 
+
   from: 'discover' | 'like'
   close: () => void
   isMatch: boolean
@@ -42,9 +42,11 @@ export const Comment: React.FC<Props> = forwardRef(
     },
     ref
   ) => {
-
-    const {selectedElement} = useSelector((state: RootState) => state.likes)
-    const {id, elementType: type} = selectedElement ?? {id: '', elementType: ''};
+    const { selectedElement } = useSelector((state: RootState) => state.likes)
+    const { id, elementType: type } = selectedElement ?? {
+      id: '',
+      elementType: '',
+    }
     useImperativeHandle(ref, () => ({
       keyboardOpen() {
         setTextBoxStyle({ backgroundColor: 'white' })
@@ -115,14 +117,14 @@ export const Comment: React.FC<Props> = forwardRef(
               if (isMatch) {
                 payload.isMatch = true
               }
-              if(!isMatch){
+              if (!isMatch) {
                 if (type == 'image') {
                   payload.image_id = id
                 } else {
                   payload.quote_id = id
                 }
               }
-              
+
               if (inputText?.length) {
                 if (isMatch) {
                   payload.message = inputText

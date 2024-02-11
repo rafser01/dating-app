@@ -1,6 +1,4 @@
-export interface HowToReachSurveyModalProps {
-
-}
+export interface HowToReachSurveyModalProps {}
 export interface SurveyElementProps {
   title: string
   inputOther: string

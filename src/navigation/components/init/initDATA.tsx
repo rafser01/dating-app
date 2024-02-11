@@ -4,21 +4,45 @@ import { phone } from 'phone'
 import crashlytics from '@react-native-firebase/crashlytics'
 import * as Sentry from '@sentry/react-native'
 import DeviceInfo, { isEmulator } from 'react-native-device-info'
-import { AppDispatch, RootState, getUserPreferenceThunk, getUserThunk, updateCheckScreens, updateReferAward, updateUserQuotes } from '../../../store'
+import {
+  AppDispatch,
+  RootState,
+  getUserPreferenceThunk,
+  getUserThunk,
+  updateCheckScreens,
+  updateReferAward,
+  updateUserQuotes,
+} from '../../../store'
 
 import { normalizePhone } from '../../../utils/normalize-phone'
 import { ampli } from '../../../ampli'
 import { captureException } from '../../../utils/sentry'
 import { useMutation } from 'react-query'
-import { TUserHistoryRequest, TUserUpdateRequest, TUserUpsertPushTokenRequest } from '../../../fetchers/users.types'
-import { checkScreens, createUserEvents, updateUserProfile, upsertUserPushToken } from '../../../fetchers/users'
+import {
+  TUserHistoryRequest,
+  TUserUpdateRequest,
+  TUserUpsertPushTokenRequest,
+} from '../../../fetchers/users.types'
+import {
+  checkScreens,
+  createUserEvents,
+  updateUserProfile,
+  upsertUserPushToken,
+} from '../../../fetchers/users'
 import { Platform, Linking } from 'react-native'
 import { handleDeepLinkAction } from '../../../service/DeepLink.service'
 import { useDispatch } from 'react-redux'
 import { registerForPushNotificationsAsync } from '../../../utils'
-import { registerFCMToken, requestUserPermissionForFCMNotification } from '../../../utils/register-fcm-token'
+import {
+  registerFCMToken,
+  requestUserPermissionForFCMNotification,
+} from '../../../utils/register-fcm-token'
 import { getFeatureFlags } from '../../../fetchers/helper-api'
-import { getSubsCriptionProductThunk, updateFeatureFlags, updateInitialLoader } from '../../../store/common'
+import {
+  getSubsCriptionProductThunk,
+  updateFeatureFlags,
+  updateInitialLoader,
+} from '../../../store/common'
 
 import { getUserQuotes } from '../../../fetchers/user_quotes'
 let deeplinkEvent
@@ -37,7 +61,7 @@ export const Init_Data = () => {
   useEffect(() => {
     const controller = new AbortController()
     if (user?.id) {
-      getUserQuotes(user?.id, controller.signal).then(response => {
+      getUserQuotes(user?.id, controller.signal).then((response) => {
         dispatch(updateUserQuotes(response))
         dispatch(updateInitialLoader(0))
       })

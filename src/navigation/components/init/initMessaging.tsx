@@ -59,7 +59,6 @@ export const InItMessaging = () => {
       await updateBadge(queryClient)
     }
 
-
     sendbird.addChannelHandler('channel', channelHandler)
 
     return () => {
@@ -74,6 +73,4 @@ export const InItMessaging = () => {
   }, [user])
 
   return <></>
-
-
 }
