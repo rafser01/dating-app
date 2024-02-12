@@ -121,18 +121,24 @@ const MatchSlice = createSlice({
           (item) =>
             (item.last_message?.user?.user_id == user?.id ||
               item.last_message?.user?.id == user?.id) &&
-            !item?.last_message?.message.includes('start the chat')
+            !item?.last_message?.message
+              ?.toLowerCase()
+              .includes('start the chat')
         )
         const yourTernMessages = allotment_of_data?.filter((item) => {
           if (item.last_message?.user?.id) {
             return (
               item.last_message?.user?.id != user?.id ||
-              item?.last_message?.message.includes('start the chat')
+              item?.last_message?.message
+                ?.toLowerCase()
+                .includes('start the chat')
             )
           } else if (item.last_message?.user?.user_id) {
             return (
               item.last_message?.user?.user_id != user?.id ||
-              item?.last_message?.message.includes('start the chat')
+              item?.last_message?.message
+                ?.toLowerCase()
+                .includes('start the chat')
             )
           } else {
             return false
@@ -166,18 +172,22 @@ const MatchSlice = createSlice({
         (item) =>
           (item.last_message?.user?.user_id == user?.id ||
             item.last_message?.user?.id == user?.id) &&
-          !item?.last_message?.message.includes('start the chat')
+          !item?.last_message?.message?.toLowerCase().includes('start the chat')
       )
       const yourTernMessages = allotment_of_data?.filter((item) => {
         if (item.last_message?.user?.id) {
           return (
             item.last_message?.user?.id != user?.id ||
-            item?.last_message?.message.includes('start the chat')
+            item?.last_message?.message
+              ?.toLowerCase()
+              .includes('start the chat')
           )
         } else if (item.last_message?.user?.user_id) {
           return (
             item.last_message?.user?.user_id != user?.id ||
-            item?.last_message?.message.includes('start the chat')
+            item?.last_message?.message
+              ?.toLowerCase()
+              .includes('start the chat')
           )
         } else {
           return false
@@ -214,12 +224,16 @@ const MatchSlice = createSlice({
         const theirTernMessages = data?.filter(
           (item) =>
             item.last_message?.user?.user_id == user?.id &&
-            !item?.last_message?.message.includes('start the chat')
+            !item?.last_message?.message
+              ?.toLowerCase()
+              .includes('start the chat')
         )
         const yourTernMessages = data?.filter(
           (item) =>
             item.last_message?.user?.user_id != user?.id ||
-            item?.last_message?.message.includes('start the chat')
+            item?.last_message?.message
+              ?.toLowerCase()
+              .includes('start the chat')
         )
         state.yourTernConversations = yourTernMessages
         state.theirTernConversation = theirTernMessages
