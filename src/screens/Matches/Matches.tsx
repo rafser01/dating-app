@@ -29,7 +29,7 @@ import { PushNotificationPreferencePrompt } from '../../components/Prompts/PushN
 import MatchesEmptyImageSource from '../../assets/images/DeleteSuccess.png'
 import TabHeader from '../../navigation/components/TabHeader'
 
-const REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT = 72 * 60 * 60 * 1000 // 3 days to MS
+const REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT = 24 * 60 * 60 * 1000 // 1 day to MS
 const IMG_WIDTH_SIZE = SCREEN_WIDTH * 0.65
 const IMG_HEIGHT_SIZE = SCREEN_HEIGHT * 0.325
 
