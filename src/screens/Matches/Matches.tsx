@@ -33,7 +33,7 @@ const REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT = 24 * 60 * 60 * 1000 // 1 day to M
 const IMG_WIDTH_SIZE = SCREEN_WIDTH * 0.65
 const IMG_HEIGHT_SIZE = SCREEN_HEIGHT * 0.325
 
-const MatchesScreen = ({ navigation }: MatchesProps) => {
+export const MatchesScreen = ({ navigation }: MatchesProps) => {
   const [isVisibleNotificationEnablePrompt, setVisibleOfNotificationPrompt] =
     useState<boolean>(false)
   const { conversations, isConversationsLoading, loading } = useSelector(
@@ -171,7 +171,6 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   )
 }
 
-export default MatchesScreen
 const styles = StyleSheet.create({
   emptyContainer: {
     alignSelf: 'center',

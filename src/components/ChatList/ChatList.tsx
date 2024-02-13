@@ -72,10 +72,10 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
         duration: 100,
       }
     )
-    if (isExpandingTheirTern.value && !theirTernConversation.length) {
+    if (isExpandingTheirTern.value && !theirTernConversation?.length) {
       isExpandingTheirTern.value = withTiming(0, { duration: 100 })
     }
-    if (isExpandingYourTern.value && !yourTernConversations.length) {
+    if (isExpandingYourTern.value && !yourTernConversations?.length) {
       isExpandingYourTern.value = withTiming(0, { duration: 100 })
     }
   }, [yourTernConversations?.length, theirTernConversation?.length])
@@ -159,10 +159,10 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
                     { duration: 300 }
                   )
                 }}
-                disabled={!yourTernConversations.length ? true : false}
+                disabled={!yourTernConversations?.length ? true : false}
                 style={[
                   styles.sectionHeaderContainer,
-                  dynamicCSS('opacity', yourTernConversations.length ? 1 : 0),
+                  dynamicCSS('opacity', yourTernConversations?.length ? 1 : 0),
                 ]}>
                 <RestyleText style={styles.headerTextStyle}>
                   {`Your turn (${yourTernConversations?.length})`}
@@ -212,10 +212,10 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
                     { duration: 300 }
                   )
                 }}
-                disabled={!theirTernConversation.length ? true : false}
+                disabled={!theirTernConversation?.length ? true : false}
                 style={[
                   styles.sectionHeaderContainer,
-                  dynamicCSS('opacity', theirTernConversation.length ? 1 : 0),
+                  dynamicCSS('opacity', theirTernConversation?.length ? 1 : 0),
                 ]}>
                 <RestyleText style={styles.headerTextStyle}>
                   {`Their turn (${theirTernConversation?.length})`}
