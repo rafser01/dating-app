@@ -4,9 +4,7 @@ import DiscoverProfile from '../../../components/DiscoverProfile'
 
 import { useSelector } from 'react-redux'
 import { RootState } from '../../../store'
-import LinearGradient from 'react-native-linear-gradient'
-import { palette } from '../../../theme'
-import { dynamicCSS } from '../../../utils/styleUtils'
+
 import { getUserQuotes } from '../../../fetchers/user_quotes'
 import { TUser } from '../../../fetchers/users.types'
 import { useQuery } from 'react-query'
@@ -34,24 +32,12 @@ const SettingsProfile = () => {
     return <FullScreenLoader />
   }
   return (
-    <LinearGradient
-      style={dynamicCSS('flex', 1)}
-      colors={[palette.white, palette.gradientBgLight, palette.gradientBg]}
-      locations={[0, 0.06, 0.1]}>
-      {/* <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        style={styles.container}
-        showsVerticalScrollIndicator={false}>
-        {user && ( */}
-      <DiscoverProfile
-        hideHeartIcon={true}
-        hideLikeButton={true}
-        user={user}
-        hideUserTitle
-      />
-      {/* )}
-      </ScrollView> */}
-    </LinearGradient>
+    <DiscoverProfile
+      hideHeartIcon={true}
+      hideLikeButton={true}
+      user={user}
+      hideUserTitle
+    />
   )
 }
 

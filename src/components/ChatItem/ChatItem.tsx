@@ -65,7 +65,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
                 </RestyleText>
               )}
             </Box>
-            {lastMessage?.message?.includes('start the chat') && (
+            {lastMessage?.message?.toLowerCase().includes('start the chat') && (
               <Box style={styles.startChatStyle}>
                 <RestyleText style={styles.startChatFont}>
                   {translate('matches.startChat')}

@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 
 import ChatList from '../../components/ChatList'
-import { MessageListShimmer } from '../../components/MessageList/Shimmer'
+
 import EmptySection from '../../components/EmptySection'
 
 import { MatchesProps } from './Matches.props'
@@ -16,7 +16,7 @@ import { getUserThunk } from '../../store/user'
 
 import { useTheme } from 'styled-components'
 import { translate } from '../../i18n'
-import { setConversation } from '../../store/matches'
+import { getConversationsThunk, setConversation } from '../../store/matches'
 import { Image, StyleSheet } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import TutorialModal from '../../components/TutorialModal'
@@ -58,14 +58,20 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   )
 
   useEffect(() => {
+    let isMounted = true
     if (user?.matches_tutorial_watched === false) {
       setTimeout(() => {
-        setMatchesTutorialOpen(true)
+        if (isMounted) setMatchesTutorialOpen(true)
       }, 1500)
+    }
+    return () => {
+      isMounted = false
     }
   }, [user])
 
   useEffect(() => {
+    let isMounted = true
+    dispatch(getConversationsThunk())
     setTimeout(() => {
       if (!user?.push_enabled_new_matches || !user?.push_enabled_new_messages) {
         if (seenEnablePushNotificationPreferences?.length) {
@@ -77,13 +83,17 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
 
           if (difference > REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT) {
             // 10 days to MS
-            processVisibilityOfEnablePreferencePrompt()
+            if (isMounted) processVisibilityOfEnablePreferencePrompt()
           }
         } else {
-          processVisibilityOfEnablePreferencePrompt()
+          if (isMounted) processVisibilityOfEnablePreferencePrompt()
         }
       }
     }, 1000)
+
+    return () => {
+      isMounted = false
+    }
   }, [])
 
   const processVisibilityOfEnablePreferencePrompt = () => {
@@ -103,8 +113,8 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   if (isUserFetchLoading && !conversations?.data?.length) {
     return <ActivityIndicator color={theme.colors['primary']} size={'large'} />
   }
-  if ((isConversationsLoading || loading) && !conversations?.data?.length)
-    return <MessageListShimmer />
+  // if ((isConversationsLoading || loading) && !conversations?.data?.length)
+  //   return <MessageListShimmer />
 
   return (
     <>

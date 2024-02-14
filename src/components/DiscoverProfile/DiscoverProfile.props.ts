@@ -5,7 +5,6 @@ import { RecommendedUser, TUserUpdateRequest } from '../../fetchers/users.types'
 
 export interface DiscoverProfileProps {
   user: RecommendedUser
-  onPressLike: (id: string, type: LikeType) => void
 
   isOutOfLikes: boolean
   hideLikeButton: boolean
@@ -16,9 +15,8 @@ export interface DiscoverProfileProps {
   mutateUpsertGrade: (v: TUpsertGradeRequest) => void
 
   sendLike: () => void
-  from: 'discover' | 'likes'
-  type: 'image' | 'quote'
-  id: string
+  from: 'discover' | 'likes' | 'message' | 'settings'
+
   remainingSuperLikes?: number
   hideHeartIcon?: boolean
   setScrollEnabled?: (v: boolean) => void
@@ -35,7 +33,7 @@ export interface DiscoverProfileProps {
 
   controlHeaderVisibility?: (value: number, duration: number) => void
   nextRecommendation?: () => void
-  setLoading: (v: boolean) => void
+  // setLoading: (v: boolean) => void
   isEmpty: boolean
   renderComponent: () => ReactElement
   // showTutorialModal: boolean

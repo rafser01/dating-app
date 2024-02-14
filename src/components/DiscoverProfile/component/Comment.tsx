@@ -7,16 +7,17 @@ import { TextBox } from '../../../screens/LikesDecision/component/TextBox'
 import { TUpsertGradeRequest } from '../../../fetchers/grades.types'
 import { TUser } from '../../../fetchers/users.types'
 import { Box } from '../../Box'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../../store'
 
 type Props = {
   remainingSuperLikes: number
   sendLike: () => void
   mutateUpsertGrade: (v: TUpsertGradeRequest) => void
   friend: TUser
-  id: string
+
   from: 'discover' | 'like'
   close: () => void
-  type: 'comment' | 'message'
   isMatch: boolean
   hasSuperLikeFunc: boolean
   isSubscribe?: boolean
@@ -30,10 +31,10 @@ export const Comment: React.FC<Props> = forwardRef(
       sendLike,
       mutateUpsertGrade,
       friend,
-      id,
+      // id,
       from,
       close,
-      type,
+      // type,
       isMatch,
       hasSuperLikeFunc,
       isSubscribe,
@@ -41,6 +42,11 @@ export const Comment: React.FC<Props> = forwardRef(
     },
     ref
   ) => {
+    const { selectedElement } = useSelector((state: RootState) => state.likes)
+    const { id, elementType: type } = selectedElement ?? {
+      id: '',
+      elementType: '',
+    }
     useImperativeHandle(ref, () => ({
       keyboardOpen() {
         setTextBoxStyle({ backgroundColor: 'white' })
@@ -111,11 +117,14 @@ export const Comment: React.FC<Props> = forwardRef(
               if (isMatch) {
                 payload.isMatch = true
               }
-              if (type == 'image') {
-                payload.image_id = id
-              } else {
-                payload.quote_id = id
+              if (!isMatch) {
+                if (type == 'image') {
+                  payload.image_id = id
+                } else {
+                  payload.quote_id = id
+                }
               }
+
               if (inputText?.length) {
                 if (isMatch) {
                   payload.message = inputText

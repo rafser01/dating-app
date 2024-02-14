@@ -1,15 +1,16 @@
 import React from 'react'
-import { StyleSheet, TouchableOpacity } from 'react-native'
+import { Platform, StyleSheet, TouchableOpacity, View } from 'react-native'
 import Image from '../Image'
 import { LikeCardProps } from './LikeCard.props'
 import {
   LikeCardImageContainer,
   LikeCardName,
-  PhotoBlurContainer,
   LikeCardDivider,
 } from './LikeCard.styled'
 import { useNavigation } from '@react-navigation/native'
 import { palette } from '../../theme'
+
+import { BlurView as ExpoBlurView } from 'expo-blur'
 
 const LikeCard = ({
   user,
@@ -38,7 +39,28 @@ const LikeCard = ({
         {user?.avatar_url && (
           <>
             <Image url={user?.avatar_url} style={styles.imageStyle} />
-            {disabled && <PhotoBlurContainer style={styles.blurStyle} />}
+            {disabled && (
+              <View style={styles.blurViewContainer}>
+                {Platform.OS == 'android' ? (
+                  <ExpoBlurView
+                    tint={'light'}
+                    intensity={110}
+                    style={StyleSheet.absoluteFill}></ExpoBlurView>
+                ) : (
+                  <ExpoBlurView
+                    // blurType={'light'}
+                    blurAmount={80}
+                    overlayColor={'rgba(0,0,0,0.25)'}
+                    blurRadius={25}
+                    downsampleFactor={15}
+                    //ios
+                    tint={'dark'}
+                    intensity={60}
+                    style={styles.blurView}
+                  />
+                )}
+              </View>
+            )}
           </>
         )}
       </LikeCardImageContainer>
@@ -56,15 +78,6 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 10.5,
     borderBottomRightRadius: 10.5,
   },
-  blurStyle: {
-    resizeMode: 'cover',
-    height: '100%',
-    width: '100%',
-    borderTopLeftRadius: 0,
-    borderTopRightRadius: 0,
-    borderBottomLeftRadius: 10,
-    borderBottomRightRadius: 10,
-  },
   likeCardCotainer: {
     width: '48%',
     marginRight: 10,
@@ -73,5 +86,23 @@ const styles = StyleSheet.create({
     borderStyle: 'solid',
     borderRadius: 10,
     marginVertical: 10,
+  },
+  blurViewContainer: {
+    position: 'absolute',
+    flex: 1,
+    overflow: 'hidden',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  blurView: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    bottom: 0,
+    right: 0,
+    flex: 1,
+    overflow: 'hidden',
   },
 })

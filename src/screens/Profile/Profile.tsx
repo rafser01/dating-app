@@ -22,6 +22,9 @@ import { getUserProfile } from '../../fetchers/users'
 import { TUserQuote } from '../../fetchers/user_quotes.types'
 import { getUserQuotes } from '../../fetchers/user_quotes'
 import { FullScreenLoader } from '../../components/Loader/FullScreenLoader'
+import { Box } from '../../components/Box'
+
+import { dynamicCSS } from '../../utils/styleUtils'
 
 const ProfileScreen = ({ navigation }: ProfileProps) => {
   const { user: authUser } = useSelector((state: RootState) => state.auth)
@@ -109,17 +112,18 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
         </ProfileContainer>
       ) : (
         <>
-          <ProfileContainer>
+          <Box style={styles.container}>
             <DiscoverProfile
               user={user}
               hideUserTitle
               hideHeartIcon
               hideLikeButton
+              from="message"
             />
-          </ProfileContainer>
+          </Box>
           {/* <ProfileInputContainer> */}
 
-          <Animated.View>
+          <Animated.View style={dynamicCSS('zIndex', 1)}>
             <InputChat
               ref={inputChatRef}
               isSendVisible={conversationUser ? true : false}
@@ -142,4 +146,5 @@ const styles = StyleSheet.create({
   flex: {
     flex: 1,
   },
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
 })

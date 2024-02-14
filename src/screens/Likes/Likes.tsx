@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from '../../components/Image'
 import { useMutation, useQueryClient } from 'react-query'
-import { BlurView } from '@react-native-community/blur'
+
 import {
   Platform,
   View,
@@ -19,7 +19,6 @@ import LikeCard from '../../components/LikeCard'
 import { LikesProps } from './Likes.props'
 import TutorialModal from '../../components/TutorialModal'
 import { UpgradeModalContainer } from './Likes.styled'
-import { Subscription } from '../Settings/SubscriptionModal'
 import { useDispatch, useSelector } from 'react-redux'
 import { AppDispatch, getUserThunk, RootState } from '../../store'
 import { UpgradePrompt } from '../../components/UpgradePrompt'
@@ -33,6 +32,8 @@ import { Box } from '../../components/Box'
 import { RestyleText } from '../../components/ReStyleText'
 import { palette, typography } from '../../theme'
 import { IS_BIG_SCREEN } from '../../constants/breakpoint'
+// import { BlurView as BlurViewCommunityBlur } from '@react-native-community/blur'
+import { BlurView as ExpoBlurView } from 'expo-blur'
 
 /* font size - iPhone11
  * up next font size : 20
@@ -50,17 +51,24 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const dispatch = useDispatch<AppDispatch>()
   const queryClient = useQueryClient()
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
-  const [isSubscriptionVisible, setIsSubscriptionVisible] =
-    useState<boolean>(false)
   const { user } = useSelector((state: RootState) => state.auth)
-  const { interestedUsersData, isLoadingUserInterested } = useSelector(
-    (state: RootState) => state.likes
+  const {
+    interestedUsersData: interestedUsers,
+    isLoadingUserInterested,
+    profile_viewed = [],
+  } = useSelector((state: RootState) => state.likes)
+  const interestedUsersData = interestedUsers.filter(
+    (item) => !profile_viewed.includes(item.id)
   )
   const [subscription, setSubscription] = useState(user?.subscription)
 
   useEffect(() => {
+    let isMounted = true
     if (user?.subscription) {
-      setSubscription(user?.subscription)
+      if (isMounted) setSubscription(user?.subscription)
+    }
+    return () => {
+      isMounted = false
     }
   }, [user?.subscription])
   const { connected } = useIAP()
@@ -78,11 +86,20 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   )
 
   useEffect(() => {
-    refetchCounters()
+    let isMounted = true
+    if (isMounted) refetchCounters()
+
+    return () => {
+      isMounted = false
+    }
   }, [interestedUsersData?.length])
   useEffect(() => {
-    dispatch(getUserInterestedThunk())
-    dispatch(getUserThunk())
+    let isMounted = true
+    if (isMounted) dispatch(getUserInterestedThunk())
+    return () => {
+      isMounted = false
+    }
+    // dispatch(getUserThunk())
   }, [navigation.isFocused])
 
   const refetchCounters = async () => {
@@ -96,6 +113,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
       }, 1500)
     }
   }, !!user)
+  // const DynamicView =
+  //   Platform.OS == 'android' ? BlurViewCommunityBlur : ExpoBlurView
+
   const renderHeader = () => (
     <>
       <TouchableOpacity
@@ -107,7 +127,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           } else {
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
-              index: 0,
+              index: interestedUsers
+                .map((item) => item.id)
+                .findIndex((item) => item == interestedUsersData[0].id),
             })
           }
         }}>
@@ -119,14 +141,27 @@ const LikesScreen = ({ navigation }: LikesProps) => {
             url={interestedUsersData && interestedUsersData[0]?.avatar_url}
             style={styles.imageStyle}
           />
-          {!subscription && (
-            <BlurView
-              blurType={Platform.OS == 'android' ? 'dark' : 'light'}
-              blurAmount={15}
-              overlayColor={'dark'}
-              style={styles.blurView}
-            />
-          )}
+          {!subscription &&
+            (Platform.OS == 'android' ? (
+              <ExpoBlurView
+                tint={'light'}
+                intensity={110}
+                style={StyleSheet.absoluteFill}
+              />
+            ) : (
+              <View style={styles.blurViewContainer}>
+                <ExpoBlurView
+                  blurType={'light'}
+                  blurAmount={25}
+                  overlayColor={'rgba(255,255,255,0.25)'}
+                  blurRadius={25}
+                  downsampleFactor={10}
+                  style={styles.blurView}
+                  intensity={60}
+                  tint={'dark'}
+                />
+              </View>
+            ))}
         </Box>
       </TouchableOpacity>
       {!subscription &&
@@ -194,7 +229,9 @@ const LikesScreen = ({ navigation }: LikesProps) => {
                 onPressed={() => {
                   navigation.navigate('LIKES_PROFILE_SCREEN', {
                     user: item,
-                    index: index + 1,
+                    index: interestedUsers
+                      .map((item) => item.id)
+                      .findIndex((index) => index == item.id),
                   })
                 }}
                 subscription={subscription}
@@ -210,7 +247,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           <UpgradePrompt
             promptText={translate('likes.seeAndMatchByUpgrading')}
             onPressUpgrade={() => {
-              setIsSubscriptionVisible(!isSubscriptionVisible)
+              navigation.navigate('SUBSCRIPTION_SCREEN')
               ampli.openSubscriptionPopUp({
                 source: 'likes_you',
               })
@@ -219,12 +256,6 @@ const LikesScreen = ({ navigation }: LikesProps) => {
         </UpgradeModalContainer>
       ) : null}
 
-      {isSubscriptionVisible && (
-        <Subscription
-          close={() => setIsSubscriptionVisible(false)}
-          isSubscriptionVisible={isSubscriptionVisible}
-        />
-      )}
       <TutorialModal
         visible={showTutorialModal}
         islikedPage={true}
@@ -256,6 +287,8 @@ export const styles = StyleSheet.create({
     left: 0,
     bottom: 0,
     right: 0,
+    flex: 1,
+    overflow: 'hidden',
   },
   likesListContainer: {
     marginBottom: 70,
@@ -292,6 +325,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 10,
     overflow: 'hidden',
+    flex: 1,
   },
   likeCardName: {
     fontFamily: typography.alata,
@@ -303,5 +337,14 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: palette.grey13,
     opacity: 0.9,
+  },
+  blurViewContainer: {
+    position: 'absolute',
+    flex: 1,
+    overflow: 'hidden',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
   },
 })
