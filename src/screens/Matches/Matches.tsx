@@ -16,7 +16,7 @@ import { getUserThunk } from '../../store/user'
 
 import { useTheme } from 'styled-components'
 import { translate } from '../../i18n'
-import { getConversationsThunk, setConversation } from '../../store/matches'
+import { setConversation } from '../../store/matches'
 import { Image, StyleSheet } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import TutorialModal from '../../components/TutorialModal'
@@ -71,7 +71,7 @@ export const MatchesScreen = ({ navigation }: MatchesProps) => {
 
   useEffect(() => {
     let isMounted = true
-    dispatch(getConversationsThunk())
+    // dispatch(getConversationsThunk()) // TODO: moved to initDATA
     setTimeout(() => {
       if (!user?.push_enabled_new_matches || !user?.push_enabled_new_messages) {
         if (seenEnablePushNotificationPreferences?.length) {

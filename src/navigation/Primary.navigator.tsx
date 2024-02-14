@@ -168,7 +168,7 @@ const NavigagtorOfHome = () => {
           name="MATCHES_NAVIGATOR"
           children={() => <MatchesNavigator setShowTab={setShowTab} />}
           options={{
-            unmountOnBlur: true,
+            // unmountOnBlur: true,
             tabBarIcon: ({ focused }) => (
               <Box flexDirection="row" marginBottom={'ten'}>
                 <RNImage
