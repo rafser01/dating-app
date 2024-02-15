@@ -1881,7 +1881,13 @@ const Component = ({
 }
 
 export default DiscoverProfile = memo(Component, (preProps, newProps) => {
-  return preProps?.user?.id == newProps?.user?.id
+  if (preProps?.user?.images?.length != newProps?.user?.images?.length) {
+    return false
+  } else if (preProps?.user?.id != newProps?.user?.id) {
+    return false
+  } else {
+    return true
+  }
 })
 
 export const styles = StyleSheet.create({

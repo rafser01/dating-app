@@ -35,7 +35,7 @@ const SettingsProfile = () => {
     <DiscoverProfile
       hideHeartIcon={true}
       hideLikeButton={true}
-      user={user}
+      user={{ ...user, images: user?.images?.filter((item) => !item.deleted) }}
       hideUserTitle
     />
   )
