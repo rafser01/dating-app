@@ -12,7 +12,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
-import { TouchableOpacity, StyleSheet, ViewStyle } from 'react-native'
+import { TouchableOpacity, StyleSheet } from 'react-native'
 import KeyboardManager from 'react-native-keyboard-manager'
 
 import { RestyleText } from '../ReStyleText'
@@ -41,9 +41,6 @@ type Props = {
   recommend_user: RecommendedUser
   onExtend: (callback: () => void) => void
   // setLoading: (v: boolean) => void
-}
-type Style = {
-  shortViewStyle: (comment: string | null) => ViewStyle
 }
 
 export const CommentedElement: React.FC<Props> = forwardRef(
@@ -130,7 +127,6 @@ export const CommentedElement: React.FC<Props> = forwardRef(
       ],
       opacity: 1,
     }
-
     const containerStyle = useAnimatedStyle(() => ({
       maxWidth: SCREEN_WIDTH * 0.9,
       // marginTop: containerHeight.value + 40,
@@ -269,7 +265,20 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         <>
           {/** Comment */}
           <Animated.View
-            style={[commentShortViewStyle, styles.shortViewStyle(comment)]}>
+            style={[
+              commentShortViewStyle,
+              styles.shortViewStyle(
+                comment
+                  ? comment?.trim()
+                  : recommend_user?.liked_quote_id
+                  ? translate('likesDecision.liked_your_prompt', {
+                      name: recommend_user.first_name,
+                    })
+                  : translate('likesDecision.liked_your_photo', {
+                      name: recommend_user.first_name,
+                    })
+              ),
+            ]}>
             <RestyleText
               numberOfLines={2}
               ellipsizeMode="tail"
@@ -292,14 +301,16 @@ export const CommentedElement: React.FC<Props> = forwardRef(
   }
 )
 
-const styles = StyleSheet.create<Style>({
-  shortViewStyle: (comment: string) => ({
-    marginTop: comment?.length > 35 ? -40 : -22,
-    borderRadius: 10,
-    backgroundColor: palette.yellow1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  }),
+const styles = StyleSheet.create({
+  shortViewStyle: (comment: string) => {
+    return {
+      marginTop: comment?.length > 30 ? -40 : -22,
+      borderRadius: 10,
+      backgroundColor: palette.yellow1,
+      alignItems: 'center',
+      justifyContent: 'center',
+    }
+  },
   commentedStyle: {
     paddingBottom: 10,
     paddingLeft: 5,
