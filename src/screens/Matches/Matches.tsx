@@ -10,14 +10,13 @@ import { MatchesProps } from './Matches.props'
 import { TConversation } from '../../fetchers/conversations.types'
 
 import { AppDispatch, RootState } from '../../store'
-import { ActivityIndicator } from '../../components/AccountModal/AccountModal.styled'
 import { useDispatch } from 'react-redux'
 import { getUserThunk } from '../../store/user'
 
 import { useTheme } from 'styled-components'
 import { translate } from '../../i18n'
 import { setConversation } from '../../store/matches'
-import { Image, StyleSheet } from 'react-native'
+import { Image, StyleSheet, ActivityIndicator } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import TutorialModal from '../../components/TutorialModal'
 import { useMutation } from 'react-query'
@@ -106,12 +105,22 @@ export const MatchesScreen = ({ navigation }: MatchesProps) => {
   }
 
   if (!user) {
-    // TODO: loading
-    dispatch(getUserThunk())
-    return <ActivityIndicator color={theme.colors['primary']} size={'large'} />
+    return (
+      <ActivityIndicator
+        style={styles.loader}
+        color={theme.colors['primary']}
+        size={'large'}
+      />
+    )
   }
   if (isUserFetchLoading && !conversations?.data?.length) {
-    return <ActivityIndicator color={theme.colors['primary']} size={'large'} />
+    return (
+      <ActivityIndicator
+        style={styles.loader}
+        color={theme.colors['primary']}
+        size={'large'}
+      />
+    )
   }
   // if ((isConversationsLoading || loading) && !conversations?.data?.length)
   //   return <MessageListShimmer />
@@ -179,5 +188,15 @@ const styles = StyleSheet.create({
   matchesContainer: {
     flex: 1,
     backgroundColor: palette.background,
+  },
+  loader: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1,
   },
 })
