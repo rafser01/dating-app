@@ -252,6 +252,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
                 key={item.channel_url}
                 authUser={authUser}
                 conversation={item}
+                unread_message_count={item?.unread_message_count || 0}
                 onSelected={() => onChatPress(item)}
               />
             ))}
@@ -306,6 +307,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
                 key={item.channel_url}
                 authUser={authUser}
                 conversation={item}
+                unread_message_count={item?.unread_message_count || 0}
                 onSelected={() => onChatPress(item)}
               />
             ))}
