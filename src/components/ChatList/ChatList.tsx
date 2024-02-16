@@ -192,6 +192,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
           {translate('matches.title')}
         </Animated.Text>
       </Animated.View>
+      {/** End Sticky header  */}
       <Animated.ScrollView
         onScroll={onScroll}
         scrollEventThrottle={20}

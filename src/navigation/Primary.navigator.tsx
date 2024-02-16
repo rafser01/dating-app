@@ -192,6 +192,7 @@ const NavigagtorOfHome = () => {
           name="USER_NAVIGATOR"
           component={UserNavigator}
           options={{
+            lazy: false,
             tabBarIcon: ({ focused }) => (
               <Box flexDirection="row" marginBottom={'ten'}>
                 <Box
