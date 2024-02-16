@@ -12,6 +12,7 @@ import { GroupChannel } from 'sendbird'
 
 import { TUpsertGradeResponse } from '../../fetchers/grades.types'
 import { TUser } from '../../fetchers/users.types'
+import { allocate_your_their_message } from './utilities'
 
 const initialState = {
   conversations: null as TConversationResponse | null,
@@ -117,33 +118,8 @@ const MatchSlice = createSlice({
           (item) => item?.members?.length > 1
         )
 
-        const theirTernMessages = allotment_of_data?.filter(
-          (item) =>
-            (item.last_message?.user?.user_id == user?.id ||
-              item.last_message?.user?.id == user?.id) &&
-            !item?.last_message?.message
-              ?.toLowerCase()
-              .includes('start the chat')
-        )
-        const yourTernMessages = allotment_of_data?.filter((item) => {
-          if (item.last_message?.user?.id) {
-            return (
-              item.last_message?.user?.id != user?.id ||
-              item?.last_message?.message
-                ?.toLowerCase()
-                .includes('start the chat')
-            )
-          } else if (item.last_message?.user?.user_id) {
-            return (
-              item.last_message?.user?.user_id != user?.id ||
-              item?.last_message?.message
-                ?.toLowerCase()
-                .includes('start the chat')
-            )
-          } else {
-            return false
-          }
-        })
+        const { yourTernMessages, theirTernMessages } =
+          allocate_your_their_message(allotment_of_data, user)
         state.yourTernConversations = yourTernMessages
         state.theirTernConversation = theirTernMessages
         state.conversations = {
@@ -168,31 +144,8 @@ const MatchSlice = createSlice({
         (item) => item?.members?.length > 1
       )
 
-      const theirTernMessages = allotment_of_data?.filter(
-        (item) =>
-          (item.last_message?.user?.user_id == user?.id ||
-            item.last_message?.user?.id == user?.id) &&
-          !item?.last_message?.message?.toLowerCase().includes('start the chat')
-      )
-      const yourTernMessages = allotment_of_data?.filter((item) => {
-        if (item.last_message?.user?.id) {
-          return (
-            item.last_message?.user?.id != user?.id ||
-            item?.last_message?.message
-              ?.toLowerCase()
-              .includes('start the chat')
-          )
-        } else if (item.last_message?.user?.user_id) {
-          return (
-            item.last_message?.user?.user_id != user?.id ||
-            item?.last_message?.message
-              ?.toLowerCase()
-              .includes('start the chat')
-          )
-        } else {
-          return false
-        }
-      })
+      const { yourTernMessages, theirTernMessages } =
+        allocate_your_their_message(allotment_of_data, user)
       state.yourTernConversations = yourTernMessages
       state.theirTernConversation = theirTernMessages
     },
@@ -221,20 +174,9 @@ const MatchSlice = createSlice({
         const data = payload.response?.data?.filter(
           (item) => item?.members?.length > 1
         )
-        const theirTernMessages = data?.filter(
-          (item) =>
-            item.last_message?.user?.user_id == user?.id &&
-            !item?.last_message?.message
-              ?.toLowerCase()
-              .includes('start the chat')
-        )
-        const yourTernMessages = data?.filter(
-          (item) =>
-            item.last_message?.user?.user_id != user?.id ||
-            item?.last_message?.message
-              ?.toLowerCase()
-              .includes('start the chat')
-        )
+
+        const { yourTernMessages, theirTernMessages } =
+          allocate_your_their_message(data, user)
         state.yourTernConversations = yourTernMessages
         state.theirTernConversation = theirTernMessages
       }

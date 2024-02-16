@@ -27,7 +27,7 @@ import { TConversation } from '../../fetchers/conversations.types'
 import NotificationAlert from './components/NotificationAlert'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
-import { sendbird } from '../../../AppWrapper'
+
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState, setUsers } from '../../store'
 import {
@@ -167,7 +167,6 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const {
     setUser,
     sendMessageByChannel,
-    saveMessages,
     fetchMessagesByChannelUrl,
     markAsRead,
     listQuery,
@@ -182,27 +181,27 @@ const MessageList = ({ authUser, conversation }: Props) => {
     IMessage[] | SendbirdIncomingMessage[]
   >([])
 
-  useEffect(() => {
-    let isMounted = true
-    if (conversation?.channel_url) {
-      const channelHandler = new sendbird.ChannelHandler()
-      /**
-       * channel {Channel}
-       * message {SendbirdIncomingMessage}
-       * @description onMessageReceived event provide those above arguments.
-       */
-      channelHandler.onMessageReceived = async () => {
-        const listMessages = await fetchMessagesByChannelUrl(
-          conversation?.channel_url
-        )
-        if (isMounted) saveMessages(conversation?.channel_url, listMessages)
-      }
-      sendbird.addChannelHandler(conversation?.channel_url, channelHandler)
-    }
-    return () => {
-      isMounted = false
-    }
-  }, [conversation?.channel_url])
+  // useEffect(() => { TODO: Should test and remove this part
+  //   let isMounted = true
+  //   if (conversation?.channel_url) {
+  //     const channelHandler = new sendbird.ChannelHandler()
+  //     /**
+  //      * channel {Channel}
+  //      * message {SendbirdIncomingMessage}
+  //      * @description onMessageReceived event provide those above arguments.
+  //      */
+  //     channelHandler.onMessageReceived = async () => {
+  //       const listMessages = await fetchMessagesByChannelUrl(
+  //         conversation?.channel_url
+  //       )
+  //       if (isMounted) saveMessages(conversation?.channel_url, listMessages)
+  //     }
+  //     sendbird.addChannelHandler(conversation?.channel_url, channelHandler)
+  //   }
+  //   return () => {
+  //     isMounted = false
+  //   }
+  // }, [conversation?.channel_url])
 
   const isDeleted =
     !conversationUserChat || (conversationUser && conversationUser.deleted)

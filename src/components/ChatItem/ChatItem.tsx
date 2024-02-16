@@ -80,10 +80,18 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
   )
 }
 
-export default memo(
-  ChatItem,
-  (preProps, newProps) => preProps.authUser.id === newProps.authUser.id
-)
+export default memo(ChatItem, (preProps, newProps) => {
+  if (preProps.authUser.id != newProps.authUser.id) {
+    return false
+  } else if (
+    preProps.conversation?.last_message?.message !=
+    newProps?.conversation?.last_message?.message
+  ) {
+    return false
+  } else {
+    return true
+  }
+})
 
 const styles = StyleSheet.create({
   nickNameStyle: {

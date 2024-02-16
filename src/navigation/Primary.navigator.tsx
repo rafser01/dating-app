@@ -168,6 +168,7 @@ const NavigagtorOfHome = () => {
           name="MATCHES_NAVIGATOR"
           children={() => <MatchesNavigator setShowTab={setShowTab} />}
           options={{
+            lazy: false,
             // unmountOnBlur: true,
             tabBarIcon: ({ focused }) => (
               <Box flexDirection="row" marginBottom={'ten'}>
