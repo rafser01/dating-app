@@ -31,9 +31,11 @@ import EmptyLikesImageSrc from '../../assets/icons/EmptyLikesImage.png'
 import { Box } from '../../components/Box'
 import { RestyleText } from '../../components/ReStyleText'
 import { palette, typography } from '../../theme'
-import { IS_BIG_SCREEN } from '../../constants/breakpoint'
-// import { BlurView as BlurViewCommunityBlur } from '@react-native-community/blur'
+import { IS_BIG_SCREEN, IS_IOS } from '../../constants/breakpoint'
+import { BlurView as BlurViewCommunityBlur } from '@react-native-community/blur'
 import { BlurView as ExpoBlurView } from 'expo-blur'
+import Modal from 'react-native-modal'
+import SubscriptionScreen from '../SubscriptionScreen/SubscriptionScreen'
 
 /* font size - iPhone11
  * up next font size : 20
@@ -52,6 +54,8 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   const queryClient = useQueryClient()
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false)
   const { user } = useSelector((state: RootState) => state.auth)
+  const [is_open_subscription_screen, setSubscriptionScreenOpen] =
+    useState(false)
   const {
     interestedUsersData: interestedUsers,
     isLoadingUserInterested,
@@ -123,7 +127,11 @@ const LikesScreen = ({ navigation }: LikesProps) => {
         style={styles.likeCardContainer}
         onPress={() => {
           if (!subscription) {
-            navigation.navigate('SUBSCRIPTION_SCREEN')
+            if (IS_IOS) {
+              navigation.navigate('SUBSCRIPTION_SCREEN')
+            } else {
+              setSubscriptionScreenOpen(true)
+            }
           } else {
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
@@ -143,11 +151,16 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           />
           {!subscription &&
             (Platform.OS == 'android' ? (
-              <ExpoBlurView
-                tint={'light'}
-                intensity={110}
-                style={StyleSheet.absoluteFill}
-              />
+              <View style={styles.blurViewContainer}>
+                <BlurViewCommunityBlur
+                  blurType={'dark'}
+                  blurAmount={32}
+                  blurRadius={25}
+                  downsampleFactor={25}
+                  reducedTransparencyFallbackColor={'white'}
+                  style={styles.blurView}
+                />
+              </View>
             ) : (
               <View style={styles.blurViewContainer}>
                 <ExpoBlurView
@@ -183,93 +196,112 @@ const LikesScreen = ({ navigation }: LikesProps) => {
     </>
   )
   return (
-    <Box style={styles.likesContainer}>
-      {interestedUsersData?.length === 0 ? (
-        <View
-          style={styles.emptyContainerStyle}
-          // refreshControl={
-          //   <RefreshControl
-          //     refreshing={false}
-          //     onRefresh={() => dispatch(getUserInterestedThunk())}
-          //   />
-          // }
-          //showsVerticalScrollIndicator={false}
-        >
-          <EmptySection
-            loading={isLoadingUserInterested}
-            message={translate('likes.noLikesYet')}
-            Image={
-              <RNImage
-                source={EmptyLikesImageSrc}
-                style={{
-                  width: SCREEN_WIDTH * 0.65,
-                  height: SCREEN_HEIGHT * 0.325,
-                }}
-              />
-            }
-            description={translate('likes.WeCanGetYou')}
-          />
-        </View>
-      ) : (
-        interestedUsersData?.length && (
-          <FlatList
-            style={styles.likesListContainer}
-            contentContainerStyle={styles.contentContainerStyle}
-            data={interestedUsersData?.slice(1)}
-            keyExtractor={(item) => item?.id}
-            showsVerticalScrollIndicator={false}
-            numColumns={2}
-            ListHeaderComponent={renderHeader}
-            renderItem={({ item, index }) => (
-              <LikeCard
-                user={item}
-                key={index}
-                index={index}
-                disabled={subscription ? false : true} //Changed to false since moenetisation is postponed.
-                onPressed={() => {
-                  navigation.navigate('LIKES_PROFILE_SCREEN', {
-                    user: item,
-                    index: interestedUsers
-                      .map((item) => item.id)
-                      .findIndex((index) => index == item.id),
-                  })
-                }}
-                subscription={subscription}
-              />
-            )}
-            onRefresh={() => dispatch(getUserInterestedThunk())}
-            refreshing={isLoadingUserInterested}
-          />
-        )
-      )}
-      {interestedUsersData?.length && connected && !subscription ? (
-        <UpgradeModalContainer>
-          <UpgradePrompt
-            promptText={translate('likes.seeAndMatchByUpgrading')}
-            onPressUpgrade={() => {
-              navigation.navigate('SUBSCRIPTION_SCREEN')
-              ampli.openSubscriptionPopUp({
-                source: 'likes_you',
-              })
-            }}
-          />
-        </UpgradeModalContainer>
-      ) : null}
+    <>
+      <Box style={styles.likesContainer}>
+        {interestedUsersData?.length === 0 ? (
+          <View
+            style={styles.emptyContainerStyle}
+            // refreshControl={
+            //   <RefreshControl
+            //     refreshing={false}
+            //     onRefresh={() => dispatch(getUserInterestedThunk())}
+            //   />
+            // }
+            //showsVerticalScrollIndicator={false}
+          >
+            <EmptySection
+              loading={isLoadingUserInterested}
+              message={translate('likes.noLikesYet')}
+              Image={
+                <RNImage
+                  source={EmptyLikesImageSrc}
+                  style={{
+                    width: SCREEN_WIDTH * 0.65,
+                    height: SCREEN_HEIGHT * 0.325,
+                  }}
+                />
+              }
+              description={translate('likes.WeCanGetYou')}
+            />
+          </View>
+        ) : (
+          interestedUsersData?.length && (
+            <FlatList
+              style={styles.likesListContainer}
+              contentContainerStyle={styles.contentContainerStyle}
+              data={interestedUsersData?.slice(1)}
+              keyExtractor={(item) => item?.id}
+              showsVerticalScrollIndicator={false}
+              numColumns={2}
+              ListHeaderComponent={renderHeader}
+              renderItem={({ item, index }) => (
+                <LikeCard
+                  user={item}
+                  key={index}
+                  index={index}
+                  disabled={subscription ? false : true} //Changed to false since moenetisation is postponed.
+                  onPressed={() => {
+                    navigation.navigate('LIKES_PROFILE_SCREEN', {
+                      user: item,
+                      index: interestedUsers
+                        .map((item) => item.id)
+                        .findIndex((index) => index == item.id),
+                    })
+                  }}
+                  showSubscriptionPopUp={() => setSubscriptionScreenOpen(true)}
+                  subscription={subscription}
+                />
+              )}
+              onRefresh={() => dispatch(getUserInterestedThunk())}
+              refreshing={isLoadingUserInterested}
+            />
+          )
+        )}
+        {interestedUsersData?.length && connected && !subscription ? (
+          <UpgradeModalContainer>
+            <UpgradePrompt
+              promptText={translate('likes.seeAndMatchByUpgrading')}
+              onPressUpgrade={() => {
+                navigation.navigate('SUBSCRIPTION_SCREEN')
+                ampli.openSubscriptionPopUp({
+                  source: 'likes_you',
+                })
+              }}
+            />
+          </UpgradeModalContainer>
+        ) : null}
 
-      <TutorialModal
-        visible={showTutorialModal}
-        islikedPage={true}
-        onClose={() => setShowTutorialModal(false)}
-        onOk={async () => {
-          setShowTutorialModal(false)
-          await mutateUpdateUserProfile({
-            likes_tutorial_watched: true,
-          })
-        }}
-        ms={5000}
-        tutorial={translate('likes.youChooseWhetherToConnect')}
-      />
-    </Box>
+        <TutorialModal
+          visible={showTutorialModal}
+          islikedPage={true}
+          onClose={() => setShowTutorialModal(false)}
+          onOk={async () => {
+            setShowTutorialModal(false)
+            await mutateUpdateUserProfile({
+              likes_tutorial_watched: true,
+            })
+          }}
+          ms={5000}
+          tutorial={translate('likes.youChooseWhetherToConnect')}
+        />
+      </Box>
+      <Modal
+        visible={is_open_subscription_screen}
+        animationType="slide"
+        backdropOpacity={0}
+        showContent={false}
+        animationInTiming={450}
+        animationOutTiming={500}
+        useNativeDriver={true}
+        coverScreen={true}
+        hideModalContentWhileAnimating={true}
+        animationIn={'slideInUp'}
+        animationOut={'slideOutDown'}
+        style={styles.modal}
+        presentationStyle="fullScreen">
+        <SubscriptionScreen goBack={() => setSubscriptionScreenOpen(false)} />
+      </Modal>
+    </>
   )
 }
 
@@ -346,5 +378,13 @@ export const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
+  },
+  modal: {
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: palette.white,
+    margin: 0,
   },
 })

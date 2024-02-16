@@ -48,9 +48,19 @@ import useNavigationBack from '../../hooks/use-goBack/useNavigationBack'
 import { formatDate } from '../../utils/dateUtils'
 
 let timer: undefined | ReturnType<typeof setInterval> | number
+type Props = {
+  goBack?: () => void
+}
+const SubscriptionScreen: React.FC<Props> = ({ goBack: goBackScreen }) => {
+  const goBackByNavigator = useNavigationBack()
 
-const SubscriptionScreen = () => {
-  const goBack = useNavigationBack()
+  const goBack = () => {
+    if (goBackScreen) {
+      return goBackScreen()
+    } else {
+      return goBackByNavigator()
+    }
+  }
   const { connected } = useIAP()
   const [selectedProductIndex, setSelectedProductIndex] = useState<number>(2)
   const [isLoading, setLoading] = useState<boolean>(false)

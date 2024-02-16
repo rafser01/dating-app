@@ -8,4 +8,5 @@ export interface LikeCardProps {
   onPressed: () => void
   subscription: boolean
   navigation: NativeStackNavigationProp<ParamListBase>
+  showSubscriptionPopUp?: () => void
 }
