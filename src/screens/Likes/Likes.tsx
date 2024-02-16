@@ -120,6 +120,13 @@ const LikesScreen = ({ navigation }: LikesProps) => {
   // const DynamicView =
   //   Platform.OS == 'android' ? BlurViewCommunityBlur : ExpoBlurView
 
+  const navigateToSubscriptionScreen = () => {
+    if (IS_IOS) {
+      navigation.navigate('SUBSCRIPTION_SCREEN')
+    } else {
+      setSubscriptionScreenOpen(true)
+    }
+  }
   const renderHeader = () => (
     <>
       <TouchableOpacity
@@ -127,11 +134,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
         style={styles.likeCardContainer}
         onPress={() => {
           if (!subscription) {
-            if (IS_IOS) {
-              navigation.navigate('SUBSCRIPTION_SCREEN')
-            } else {
-              setSubscriptionScreenOpen(true)
-            }
+            navigateToSubscriptionScreen()
           } else {
             navigation.navigate('LIKES_PROFILE_SCREEN', {
               user: interestedUsersData && interestedUsersData[0],
@@ -262,7 +265,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
             <UpgradePrompt
               promptText={translate('likes.seeAndMatchByUpgrading')}
               onPressUpgrade={() => {
-                navigation.navigate('SUBSCRIPTION_SCREEN')
+                navigateToSubscriptionScreen()
                 ampli.openSubscriptionPopUp({
                   source: 'likes_you',
                 })
