@@ -62,8 +62,12 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
 
   const AnimatedImage = Animated.createAnimatedComponent(FastImage)
 
-  const numberOfYourTernMessages = useSharedValue(0)
-  const numberOfTheirTernMessages = useSharedValue(0)
+  const numberOfYourTernMessages = useSharedValue(
+    yourTernConversations?.length || 0
+  )
+  const numberOfTheirTernMessages = useSharedValue(
+    theirTernConversation?.length || 0
+  )
   const isExpandingTheirTern = useSharedValue(1)
   const isExpandingYourTern = useSharedValue(1)
   useMemo(() => {
