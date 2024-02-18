@@ -32,7 +32,7 @@ const FeatureList: React.FC<featureProps> = ({
         fontSize={15}
         textAlign="center"
         color="dark">
-        {title}
+        {title || ''}
       </RestyleText>
     </Box>
   )

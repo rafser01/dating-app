@@ -12,7 +12,7 @@ export const Title: React.FC<Props> = ({ friend, hasStar }) => {
   return (
     <View style={styles.titleGroup}>
       {hasStar && <Image style={styles.titleWithIcon} source={StarIcon} />}
-      <Text style={styles.name}>{friend?.first_name}</Text>
+      <Text style={styles.name}>{friend?.first_name || ''}</Text>
     </View>
   )
 }

@@ -778,7 +778,7 @@ const Component = ({
     if (isMatchDecision) {
       return (
         <Animated.View style={styles.titleMatchView}>
-          <Text style={styles.matchDecisionName}>{user?.first_name}</Text>
+          <Text style={styles.matchDecisionName}>{user?.first_name || ''}</Text>
           <TouchableOpacity
             style={Platform.OS == 'android' ? dynamicCSS('marginTop', -5) : {}}
             onPress={showActionSheet}>
@@ -789,7 +789,7 @@ const Component = ({
     } else {
       return (
         <>
-          <Text style={styles.name}>{user?.first_name}</Text>
+          <Text style={styles.name}>{user?.first_name || ''}</Text>
           <TouchableOpacity
             hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
             style={dynamicCSS('alignSelf', 'center')}

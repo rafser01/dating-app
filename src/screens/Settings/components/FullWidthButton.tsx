@@ -75,7 +75,7 @@ const FullWidthButton: React.FC<ButtonProps> = ({
                     fontFamily={typography['poppins-semibold']}
                     fontSize={8}
                     color="white">
-                    {counter}
+                    {counter || ''}
                   </RestyleText>
                 </Box>
               ) : null}
@@ -85,7 +85,7 @@ const FullWidthButton: React.FC<ButtonProps> = ({
                 fontFamily={typography['poppins-semibold']}
                 fontSize={TITLE_FONT_SIZE}
                 marginLeft={'large'}>
-                {title}
+                {title || ''}
               </RestyleText>
               <RestyleText
                 fontFamily={typography.poppins}
@@ -93,7 +93,7 @@ const FullWidthButton: React.FC<ButtonProps> = ({
                 marginLeft={'large'}
                 color="black3"
                 marginTop={'two'}>
-                {subTitle}
+                {subTitle || ''}
               </RestyleText>
             </Box>
           </Box>

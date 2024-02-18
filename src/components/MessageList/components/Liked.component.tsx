@@ -43,12 +43,14 @@ export const LikedComponent: React.FC<Props> = ({
       <Box style={styles.container}>
         {question && (
           <Box style={styles.questionGroup}>
-            <RestyleText style={styles.questionText}>{question}</RestyleText>
+            <RestyleText style={styles.questionText}>
+              {question || ''}
+            </RestyleText>
           </Box>
         )}
         {answer && (
           <Box style={styles.answerGroup}>
-            <RestyleText style={styles.answerText}>{answer}</RestyleText>
+            <RestyleText style={styles.answerText}>{answer || ''}</RestyleText>
           </Box>
         )}
       </Box>
@@ -58,7 +60,7 @@ export const LikedComponent: React.FC<Props> = ({
             styles.likedTextContainer,
             position == 'right' ? styles.rightBubble : styles.leftBubble,
           ]}>
-          <RestyleText style={styles.likedText}>{text}</RestyleText>
+          <RestyleText style={styles.likedText}>{text || ''}</RestyleText>
         </Box>
       )}
     </>

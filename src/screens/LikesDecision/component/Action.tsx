@@ -57,7 +57,7 @@ export const Action: React.FC<Props> = ({
               style={styles.TextStyleForAndrd}
               fontFamily={typography['poppins-semibold']}
               fontSize={15}>
-              {remainingSuperLikes}
+              {remainingSuperLikes || ''}
             </RestyleText>
             <Image source={StarIcon} style={styles.superLikeIndicatorIcon} />
           </TouchableOpacity>
@@ -97,7 +97,9 @@ export const Action: React.FC<Props> = ({
         />
       </View>
       <TouchableOpacity onPress={close} style={styles.cancelBtn}>
-        <RestyleText style={styles.TextStyleForAndrd}>{cancelText}</RestyleText>
+        <RestyleText style={styles.TextStyleForAndrd}>
+          {cancelText || ''}
+        </RestyleText>
       </TouchableOpacity>
     </View>
   )

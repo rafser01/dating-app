@@ -105,7 +105,7 @@ const DeleteReasons: React.FC<Props> = ({
                 <RestyleText
                   fontFamily={typography.poppins}
                   style={styles.descStyle}>
-                  {title}
+                  {title || ''}
                 </RestyleText>
                 <Box
                   style={styles.radioUnselect} //false ? styles.radioSelected :

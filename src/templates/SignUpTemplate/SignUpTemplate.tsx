@@ -79,7 +79,9 @@ const SignUpTemplate = ({
       <SignUpTemplateKeyboard behavior="height">
         {/** Content */}
         <Box style={[dynamicCSS('paddingHorizontal', 25), contentStyle]}>
-          <RestyleText style={[styles.title, titleStyle]}>{title}</RestyleText>
+          <RestyleText style={[styles.title, titleStyle]}>
+            {title || ''}
+          </RestyleText>
           {children}
           <SignUpTemplateSubText>{subtext}</SignUpTemplateSubText>
         </Box>

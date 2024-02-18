@@ -31,7 +31,7 @@ const NewOption: React.FC<props> = ({
   return (
     <Box style={styles.container}>
       <Box style={styles.titleWithSwitchContainer}>
-        <RestyleText style={styles.textStyle}>{title}</RestyleText>
+        <RestyleText style={styles.textStyle}>{title || ''}</RestyleText>
         {IS_IOS ? (
           <Switch
             disabled={disabled}
@@ -63,7 +63,7 @@ const NewOption: React.FC<props> = ({
         )}
       </Box>
 
-      {desc && <RestyleText style={styles.descStyle}>{desc}</RestyleText>}
+      {desc && <RestyleText style={styles.descStyle}>{desc || ''}</RestyleText>}
       <Box height={0.6} bg="grey6" width={SCREEN_WIDTH} marginTop={'ten'} />
     </Box>
   )

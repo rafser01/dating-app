@@ -39,7 +39,7 @@ export const RefreshNotification: React.FC<TRefreshNotification> = ({
       </View>
       <View>
         <Text align="center" style={styles.text}>
-          {message}
+          {message || ''}
         </Text>
       </View>
     </View>

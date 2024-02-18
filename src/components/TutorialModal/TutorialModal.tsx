@@ -60,11 +60,11 @@ const TutorialModal = ({
             letterSpacing={-0.7}
             lineHeight={38}
             style={styles.tutorialText}>
-            {tutorial}
+            {tutorial || ''}
           </RestyleText>
           <View style={styles.selfView}></View>
           <TouchableOpacity onPress={onOk} style={styles.okayContainer}>
-            <Text style={styles.okTextStyle}>{okText}</Text>
+            <Text style={styles.okTextStyle}>{okText || ''}</Text>
           </TouchableOpacity>
         </View>
       </Animated.View>

@@ -66,7 +66,7 @@ const ProfileAnswer = ({
                 : profileAnswerStyle.defaultPromptTitle
             }>
             {answer && answer.prompt && answer.prompt.text !== ''
-              ? answer.prompt && answer.prompt.text
+              ? (answer?.prompt && answer?.prompt?.text) || ''
               : translate('profileAnswers.selectAPrompt')}
           </RestyleText>
           <RestyleText
@@ -78,7 +78,7 @@ const ProfileAnswer = ({
             ]}
             numberOfLines={2}>
             {answer && answer.quote !== ''
-              ? answer.quote
+              ? answer?.quote || ''
               : translate('profileAnswers.writeYourOwnAnswer')}
           </RestyleText>
           <ProfileAnswersRowButtonRound

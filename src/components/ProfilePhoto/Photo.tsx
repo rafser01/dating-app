@@ -47,7 +47,7 @@ export const Photo: React.FC<Props> = ({
             },
           ]}>
           <Text numberOfLines={2} ellipsizeMode={'tail'} size={16}>
-            {comment}
+            {comment || ''}
           </Text>
           <View
             style={[

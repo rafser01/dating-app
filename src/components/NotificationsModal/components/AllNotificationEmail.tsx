@@ -73,7 +73,7 @@ const AllNotificationEmail: React.FC<props> = ({
     <Box style={styles.container}>
       <Box style={styles.titleWithSwitchContainer}>
         <Box flexDirection="row" alignItems="center">
-          <RestyleText style={styles.textStyle}>{title}</RestyleText>
+          <RestyleText style={styles.textStyle}>{title || ''}</RestyleText>
 
           <Animated.View style={alertIconStyle}>
             <Image style={styles.imgStyle} source={DangerImgSrc} />

@@ -22,7 +22,7 @@ const Checkbox = ({ onCheckChange, checked, title }: CheckboxProps) => {
             <RestyleText
               fontFamily={typography['poppins-medium']}
               style={styles.titleStyle}>
-              {title}
+              {title || ''}
             </RestyleText>
           )}
         </Box>

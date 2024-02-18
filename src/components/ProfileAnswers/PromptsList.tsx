@@ -84,7 +84,7 @@ export const PromptsList: React.FC<Props> = ({ onSuccess }) => {
             <RestyleText
               style={dynamicCSS('fontFamily', typography['poppins-medium'])}
               color="font">
-              {item?.text}
+              {item?.text || ''}
             </RestyleText>
             {hasAlreadyAnswered?.length ? (
               <IconButton

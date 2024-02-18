@@ -31,7 +31,7 @@ const Header = ({ navigation, name }) => {
           />
         </Box>
         <Box style={styles.nameGroup}>
-          <RestyleText style={styles.name}>{name}</RestyleText>
+          <RestyleText style={styles.name}>{name || ''}</RestyleText>
         </Box>
 
         <Box style={styles.width33}></Box>

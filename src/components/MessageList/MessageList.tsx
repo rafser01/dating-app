@@ -634,9 +634,11 @@ const MessageList = ({ authUser, conversation }: Props) => {
           ) {
             return (
               <Box style={styles.dateView}>
-                <RestyleText style={styles.dayText}>{dayString}</RestyleText>
+                <RestyleText style={styles.dayText}>
+                  {dayString || ''}
+                </RestyleText>
                 <RestyleText style={styles.timeText}>
-                  {timeStringWithoutLeadingZero(timeString)}
+                  {timeStringWithoutLeadingZero(timeString) || ''}
                 </RestyleText>
               </Box>
             )

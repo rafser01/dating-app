@@ -75,7 +75,7 @@ export const CategoryButton: React.FC<Props> = ({ category, answers }) => {
           color={selectedCategoryButton === category ? 'white' : 'primary'}
           fontSize={15}
           fontFamily="poppins-medium">
-          {category}
+          {category || ''}
         </RestyleText>
       </Box>
     </TouchableOpacity>

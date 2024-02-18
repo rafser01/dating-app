@@ -40,7 +40,7 @@ const LikedImage: React.FC<Props> = ({
             styles.likedTextContainer,
             position == 'right' ? styles.rightBubble : styles.leftBubble,
           ]}>
-          <RestyleText style={styles.likedText}>{text}</RestyleText>
+          <RestyleText style={styles.likedText}>{text || ''}</RestyleText>
         </Box>
       )}
     </View>

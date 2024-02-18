@@ -31,7 +31,7 @@ export const Badge: React.FC<Props> = ({ type }) => {
       return (
         <Box flexDirection="row" style={styles.countContainer}>
           <RestyleText color="white" style={styles.countText}>
-            {countersData?.number_likes}
+            {countersData?.number_likes || ''}
           </RestyleText>
         </Box>
       )
@@ -43,7 +43,7 @@ export const Badge: React.FC<Props> = ({ type }) => {
       return (
         <Box flexDirection="row" style={styles.countContainer}>
           <RestyleText color="white" style={styles.countText}>
-            {countersData?.number_matches}
+            {countersData?.number_matches || ''}
           </RestyleText>
         </Box>
       )

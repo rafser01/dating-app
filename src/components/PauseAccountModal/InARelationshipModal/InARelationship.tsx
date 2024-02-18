@@ -84,7 +84,7 @@ const InARelationship = ({
               <RestyleText
                 fontFamily={typography.poppins}
                 style={styles.descStyle}>
-                {title}
+                {title || ''}
               </RestyleText>
               <Box style={styles.radioUnselect} />
             </ReStyleButtonContainer>

@@ -192,7 +192,7 @@ const MessageHeader = ({ onBack }: MessageHeaderProps) => {
           onPress={handleBack}>
           <Image style={styles.messageHeaderIcon} source={BackIcon} />
           <RestyleText style={styles.messageHeaderTitle}>
-            {conversationUserChat?.nickname}
+            {conversationUserChat?.nickname || ''}
           </RestyleText>
         </TouchableOpacity>
         <ImageWrapper

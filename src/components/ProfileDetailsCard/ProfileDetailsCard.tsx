@@ -53,7 +53,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
                 resizeMode="cover"
                 style={styles.profileDetailsIcon}
               />
-              <Text style={styles.gen_info_text}>{age}</Text>
+              <Text style={styles.gen_info_text}>{age || ''}</Text>
             </View>
             <ProfileDetailsVerticalDivider />
           </>
@@ -68,7 +68,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
                 style={styles.profileDetailsIcon}
               />
               <Text style={styles.gen_info_text}>
-                {convertToFeetAndInchesForGeneralInfo(height)}
+                {convertToFeetAndInchesForGeneralInfo(height) || ''}
               </Text>
             </View>
 
@@ -87,7 +87,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
               style={styles.gen_info_text}
               numberOfLines={1}
               ellipsizeMode="tail">
-              {location}
+              {location || ''}
             </Text>
           </View>
         )}
@@ -131,7 +131,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
                   style={[styles.gen_info_text, dynamicCSS('marginLeft', 14)]}
                   numberOfLines={1}
                   ellipsizeMode="tail">
-                  {school}
+                  {school || ''}
                 </Text>
               </ProfileDetailsWorkContent>
             </ProfileDetailsContentContainer>
@@ -154,7 +154,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
                   style={styles.gen_info_text}
                   numberOfLines={1}
                   ellipsizeMode="tail">
-                  {capitalizeFirstLetter(go_to_mass)}
+                  {capitalizeFirstLetter(go_to_mass) || ''}
                 </Text>
               </ProfileDetailsWorkContent>
             </ProfileDetailsContentContainer>
@@ -178,7 +178,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
                   style={styles.gen_info_text}
                   numberOfLines={1}
                   ellipsizeMode="tail">
-                  {getChurchTeachingLabel(user)}
+                  {getChurchTeachingLabel(user) || ''}
                 </Text>
               </ProfileDetailsWorkContent>
             </ProfileDetailsContentContainer>
@@ -202,7 +202,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
                   style={styles.gen_info_text}
                   numberOfLines={1}
                   ellipsizeMode="tail">
-                  {getDatingIntention(dating_intentions)}
+                  {getDatingIntention(dating_intentions) || ''}
                 </Text>
               </ProfileDetailsWorkContent>
             </ProfileDetailsContentContainer>

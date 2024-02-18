@@ -194,8 +194,12 @@ const UserSlice = createSlice({
       }
     },
     updateReferralShareScreenSeen: (state) => {
-      state.seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile =
-        state.numberOfProfilesExplored.length
+      if (state.numberOfProfilesExplored?.length > 0) {
+        state.seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile =
+          state.numberOfProfilesExplored?.length || 0
+      } else {
+        state.seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile = 0
+      }
     },
     updateCheckScreens: (state, { payload }: PayloadAction<string[]>) => {
       state.check_screens = payload

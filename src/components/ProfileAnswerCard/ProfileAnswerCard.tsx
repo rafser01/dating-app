@@ -37,10 +37,10 @@ function ProfileAnswerCard({
           numberOfLines={1}
           ellipsizeMode="tail"
           style={styles.question}>
-          {question}
+          {question || ''}
         </RestyleText>
         <Text numberOfLines={8} ellipsizeMode="tail" style={styles.answer}>
-          {answer}
+          {answer || ''}
         </Text>
       </Box>
       {loading && (
