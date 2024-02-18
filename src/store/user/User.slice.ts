@@ -231,7 +231,14 @@ const UserSlice = createSlice({
         state.howToReachSurveySeenSequence = all
       }
     },
-    updateSeenEnablePushNotificationPreferences: (state) => {
+    updateSeenEnablePushNotificationPreferences: (
+      state,
+      { payload }: PayloadAction<boolean>
+    ) => {
+      if (payload) {
+        state.seenEnablePushNotificationPreferences = []
+        return
+      }
       const latest = { time: new Date().getTime() }
       const all = [
         ...(state.seenEnablePushNotificationPreferences || []),
