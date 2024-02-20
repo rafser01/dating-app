@@ -1,30 +1,22 @@
 import { useEffect } from 'react'
 import { useMutation } from 'react-query'
-import { useDispatch } from 'react-redux'
+
 import { getLocationName } from '../../fetchers/locations'
 import {
   TGetUserLocationRequest,
   TGetUserLocationResponse,
 } from '../../fetchers/locations.types'
 import { updateUserProfile } from '../../fetchers/users'
-import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
-import { AppDispatch, setUser } from '../../store'
+import { TUserUpdateRequest } from '../../fetchers/users.types'
+
 import { PermissionHandler } from '../../utils/permission-handler'
 import * as Location from 'expo-location'
 import { Platform } from 'react-native'
 
 let isUnmounted = false
 export const useLocations = () => {
-  // const [isUpdated, setUpdated] = useState<boolean>(false)
-  const dispatch = useDispatch<AppDispatch>()
   const { mutate: mutateUpdateUserProfile } = useMutation(
-    (body: TUserUpdateRequest) => updateUserProfile(body),
-    {
-      onSuccess: (response: TUser) => {
-        dispatch(setUser(response))
-        // setUpdated(true)
-      },
-    }
+    (body: TUserUpdateRequest) => updateUserProfile(body)
   )
   const { mutate: mutateGetLocationName } = useMutation(
     (location: TGetUserLocationRequest) => getLocationName(location),
@@ -72,7 +64,5 @@ export const useLocations = () => {
       })
     }
   }
-  return {
-    // isUpdated,
-  }
+  return {}
 }

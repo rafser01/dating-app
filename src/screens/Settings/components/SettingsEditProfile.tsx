@@ -112,11 +112,11 @@ const SettingsEditProfile = () => {
     async (id: string) => await deleteUserImage(id),
     {
       onSuccess: async () => {
+        dispatch(getUserThunk())
         await queryClient.invalidateQueries({
           queryKey: ['UserImages', user?.id],
         })
         setLoadingCompleted(true)
-        dispatch(getUserThunk())
       },
       onError: () => {
         setLoadingCompleted(true)

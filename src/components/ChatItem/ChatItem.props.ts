@@ -5,4 +5,5 @@ export type ChatItemProps = {
   authUser: TUser
   conversation: TConversation
   onSelected: () => void
+  unread_message_count: number
 }

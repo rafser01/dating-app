@@ -32,19 +32,24 @@ const DiscoverEmptyState = ({ onPreferencePopup }: DiscoverEmptyStateProps) => {
     })
   }, [])
   useEffect(() => {
+    let isMounted = true
     if (!user) return
     async function updateLocation() {
-      setStatusOfLoader(true)
+      if (isMounted) setStatusOfLoader(true)
       const permission = await PermissionHandler.requestLocationPermission()
-      setStatusOfLoader(false)
-      setIsLocationEnabled(permission)
+      if (isMounted) setStatusOfLoader(false)
+      if (isMounted) setIsLocationEnabled(permission)
     }
     if (Platform.OS == 'android') {
       setTimeout(() => {
-        updateLocation()
+        if (isMounted) updateLocation()
       }, 2000)
     } else {
       updateLocation()
+    }
+
+    return () => {
+      isMounted = false
     }
   }, [])
 

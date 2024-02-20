@@ -2,7 +2,7 @@ import { View } from 'react-native'
 import styled from 'styled-components/native'
 import { SCREEN_HEIGHT } from '../../constants/layout'
 import Text from '../Text'
-import { BlurView } from 'expo-blur'
+
 import FastImage from 'react-native-fast-image'
 
 export const LikeCardContainer = styled.TouchableOpacity`
@@ -45,14 +45,5 @@ export const LikeCardImage = styled(FastImage)`
 `
 
 export const LikeCardLoader = styled(View)`
-  position: absolute;
-`
-
-export const PhotoBlurContainer = styled(BlurView).attrs(() => ({
-  intensity: 90,
-  BlurTint: 'dark',
-  borderRadius: 8,
-  overflow: 'hidden',
-}))`
   position: absolute;
 `

@@ -14,7 +14,7 @@ import { TUserUpdateRequest } from '../../../fetchers/users.types'
 import { updateUserProfile } from '../../../fetchers/users'
 import { useDispatch } from 'react-redux'
 import { AppDispatch, RootState, getUserThunk } from '../../../store'
-import { setSubscriptionVisibility } from '../../../store/common'
+
 import { ampli } from '../../../ampli'
 import { useSelector } from 'react-redux'
 
@@ -50,7 +50,8 @@ export const Expire30DayTrial: React.FC<Props> = ({ navigation }) => {
             onPress={() => {
               navigation.goBack()
               setTimeout(() => {
-                dispatch(setSubscriptionVisibility(true))
+                // dispatch(setSubscriptionVisibility(true))
+                navigation.navigate('SUBSCRIPTION_SCREEN')
               }, 500)
             }}
             backgroundColor="white"

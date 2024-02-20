@@ -9,7 +9,7 @@ import { FlatList } from 'react-native-gesture-handler'
 import { SurveyCheckbox } from '../../../../types/survey-checkbox'
 import { SurveyElement } from './components/SurveyElement'
 import { HOW_TO_REACH_SURVEY_LIST } from './Survey.constant'
-import { AppDispatch } from '../../../../store'
+import { AppDispatch, RootState } from '../../../../store'
 import { useDispatch } from 'react-redux'
 import {
   getUserThunk,
@@ -28,16 +28,24 @@ import { Box } from '../../../../components/Box'
 
 import { dynamicCSS } from '../../../../utils/styleUtils'
 import { SCREEN_WIDTH } from '../../../../constants'
+import { useSelector } from 'react-redux'
 
 const FONT_SIZE = SCREEN_WIDTH * 0.067 * 0.58
-
-export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
-  isVisible,
-
-  setSurveyVisible,
-}) => {
+const MINIMUM_NUMBER_OF_LIKES_SENT = 5
+const NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN = 240 * 60 * 60 * 1000 // 10 days to MS
+export const HowToReachSurveyModal: React.FC<
+  HowToReachSurveyModalProps
+> = () => {
   const [surveyList, setSurveyList] = useState(HOW_TO_REACH_SURVEY_LIST)
   const dispatch = useDispatch<AppDispatch>()
+  const [isVisible, setSurveyVisible] = useState<boolean>(false)
+  const {
+    // isRefreshTokenLoading,
+    user,
+    numberOfLikesSent,
+
+    howToReachSurveySeenSequence,
+  } = useSelector((state: RootState) => state.auth)
 
   const { mutate: mutateUpdateUserProfile } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
@@ -73,6 +81,40 @@ export const HowToReachSurveyModal: React.FC<HowToReachSurveyModalProps> = ({
     })
     setSurveyList(list)
   }
+  useEffect(() => {
+    let isMounted = true
+    const surveyProcessing = async () => {
+      setTimeout(() => {
+        if (isMounted) {
+          setSurveyVisible(true)
+        }
+      }, 1500)
+    }
+    if (!user?.has_seen_survey) {
+      if (
+        numberOfLikesSent &&
+        numberOfLikesSent >= MINIMUM_NUMBER_OF_LIKES_SENT
+      ) {
+        if (howToReachSurveySeenSequence?.length) {
+          const recentSeenTime =
+            howToReachSurveySeenSequence[
+              howToReachSurveySeenSequence.length - 1
+            ].time
+          const difference = new Date().getTime() - recentSeenTime
+
+          if (difference > NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN) {
+            // 10 days to MS
+            surveyProcessing()
+          }
+        } else {
+          surveyProcessing()
+        }
+      }
+    }
+    return () => {
+      isMounted = false
+    }
+  }, [user?.has_seen_survey, numberOfLikesSent])
 
   const onSubmitHandler = async () => {
     try {

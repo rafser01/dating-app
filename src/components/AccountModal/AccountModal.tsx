@@ -1,12 +1,18 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useQueryClient, useMutation } from 'react-query'
-import { Linking, Platform, Switch, TouchableOpacity, View } from 'react-native'
+import {
+  ActivityIndicator,
+  Linking,
+  Platform,
+  Switch,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { useTheme } from 'styled-components'
 import FastImage from 'react-native-fast-image'
 import { MaterialIndicator as Indicator } from 'react-native-indicators'
 
-import useOnceCall from '../../hooks/use-one-call/use-one-call'
 import { deleteUserAccount, updateUserProfile } from '../../fetchers/users'
 import { TUserUpdateRequest } from '../../fetchers/users.types'
 import { normalizePhone } from '../../utils/normalize-phone'
@@ -21,7 +27,6 @@ import { setConversations as setConversationsAtStore } from '../../store/matches
 import {
   AccountModalContent,
   AccountModalAction,
-  ActivityIndicator,
   MembershipText,
   MembershipDetailText,
   styles,
@@ -77,8 +82,8 @@ import { HIT_SLOP } from '../../constants/staticValue'
 const AccountModal = ({
   visible,
   onRequestClose,
-  expandEmailSettings,
-}: AccountModalProps) => {
+}: // expandEmailSettings,
+AccountModalProps) => {
   const queryClient = useQueryClient()
   const theme = useTheme()
   const navigation = useNavigation()
@@ -110,34 +115,51 @@ const AccountModal = ({
 
   const [isGenericLoading, setGenericLoader] = useState<boolean>(false)
   const [delete_reason, setDeleteReason] = useState<DELETE_REASON | null>(null)
+  const isMountedRef = useRef(true)
   const [delete_reason_in_relation, setDeleteReasonInARelation] =
     useState<DELETE_REASON_IN_A_RELATION_SHIP | null>(null)
   const { mutate: mutateUpdateUserProfile, isLoading } = useMutation(
     (body: TUserUpdateRequest) => updateUserProfile(body),
     {
       onSuccess: (response) => {
-        dispatch(getUserThunk())
+        if (isMountedRef.current) dispatch(getUserThunk())
         if (response?.paused) {
-          setIPauseModalVisible(true)
+          if (isMountedRef.current) setIPauseModalVisible(true)
         }
       },
     }
   )
 
   useEffect(() => {
+    let isMounted = true
+    isMountedRef.current = true
     if (user?.paused != isPaused) {
-      togglePause(user?.paused)
+      if (isMounted) togglePause(user?.paused)
+    }
+    return () => {
+      isMounted = false
+      isMountedRef.current = false
     }
   }, [user?.paused])
 
   useEffect(() => {
+    let isMounted = true
     if (!conversations) return
-    setConversations(conversations)
+    if (isMounted) setConversations(conversations)
+
+    return () => {
+      isMounted = false
+    }
   }, [conversations])
 
   useEffect(() => {
+    let isMounted = true
     if (user) {
-      setUser(user)
+      if (isMounted) setUser(user)
+    }
+
+    return () => {
+      isMounted = false
     }
   }, [
     user,
@@ -148,22 +170,29 @@ const AccountModal = ({
   ])
 
   useEffect(() => {
+    let isMounted = true
     if (user?.subscription?.is_subscribed && !user?.subscription?.from_award) {
       getSubscriptionPackages(user?.subscription?.platform).then((packages) => {
         if (packages?.length > 0) {
-          setProduct(
-            packages?.find(
-              (item) =>
-                item.product_id?.toLowerCase() ==
-                user?.subscription?.product_id?.toLowerCase()
+          if (isMounted)
+            setProduct(
+              packages?.find(
+                (item) =>
+                  item.product_id?.toLowerCase() ==
+                  user?.subscription?.product_id?.toLowerCase()
+              )
             )
-          )
         } else {
-          captureException(new Error('Package data not found'), '', '')
+          if (isMounted)
+            captureException(new Error('Package data not found'), '', '')
         }
       })
     } else if (user?.subscription?.from_award && user?.subscription) {
-      setProduct(user.subscription)
+      if (isMounted) setProduct(user.subscription)
+    }
+
+    return () => {
+      isMounted = false
     }
   }, [user?.subscription])
 
@@ -179,13 +208,14 @@ const AccountModal = ({
     sendbird.disconnect()
     dispatch(updateLikes([]))
     await storage.clear()
+    // dispatch(updateInitialLoader(null))
   }
 
-  useOnceCall(async () => {
-    if (expandEmailSettings) {
-      setExpandedMail(true)
-    }
-  }, !!expandEmailSettings)
+  // useOnceCall(async () => {
+  //   if (expandEmailSettings) {
+  //     setExpandedMail(true)
+  //   }
+  // }, !!expandEmailSettings)
 
   const getExpireDate = (v: Date | undefined) => {
     if (v) {
@@ -221,33 +251,35 @@ const AccountModal = ({
       {
         onSuccess: async () => {
           // navigation.navigate('SURVEY_SCREEN' as never)
-          clearMessagesFromRedux()
-          setCurrentUserRoute(null)
+          if (isMountedRef.current) clearMessagesFromRedux()
+          if (isMountedRef.current) setCurrentUserRoute(null)
 
-          dispatch(setConversationsAtStore(null))
-          dispatch(setNumberOfLikesSentIncrementThunk(0))
-          dispatch(updateLikes([]))
+          if (isMountedRef.current) dispatch(setConversationsAtStore(null))
+          if (isMountedRef.current)
+            dispatch(setNumberOfLikesSentIncrementThunk(0))
+          if (isMountedRef.current) dispatch(updateLikes([]))
 
-          sendbird.disconnect()
-          queryClient.clear()
+          if (isMountedRef.current) sendbird.disconnect()
+          if (isMountedRef.current) queryClient.clear()
           const resetAction = CommonActions.reset({
             index: 0,
             routes: [{ name: 'AUTH_NAVIGATOR' }],
           })
-          navigation.dispatch(resetAction)
-          logout()
+          if (isMountedRef.current) navigation.dispatch(resetAction)
+          if (isMountedRef.current) logout()
 
           await storage.setString('isDeleted', 'true')
           setTimeout(() => {
-            setGenericLoader(false)
-            navigation.navigate('AUTH_NAVIGATOR', {
-              screen: 'LANDING_SCREEN',
-              isDeleted: true,
-            })
+            if (isMountedRef.current) setGenericLoader(false)
+            if (isMountedRef.current)
+              navigation.navigate('AUTH_NAVIGATOR', {
+                screen: 'LANDING_SCREEN',
+                isDeleted: true,
+              })
           }, 1000)
         },
         onError: () => {
-          setGenericLoader(false)
+          if (isMountedRef.current) setGenericLoader(false)
         },
       }
     )
@@ -259,7 +291,11 @@ const AccountModal = ({
         onDismiss={onRequestClose}
         transparent={false}>
         {showLoader ? (
-          <ActivityIndicator size="large" color={theme.colors.primary} />
+          <ActivityIndicator
+            style={styles.loader}
+            size="large"
+            color={theme.colors.primary}
+          />
         ) : null}
         <ScrollView
           testID={testAutomationIds.testAccountModalScrollBarID}

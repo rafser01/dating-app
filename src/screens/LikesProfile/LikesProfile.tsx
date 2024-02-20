@@ -1,5 +1,5 @@
-import React, { memo, useEffect, useState } from 'react'
-import { Alert, StyleSheet } from 'react-native'
+import React, { memo, useEffect, useRef, useState } from 'react'
+import { Alert } from 'react-native'
 
 import { useMutation, useQueryClient, useQuery } from 'react-query'
 
@@ -25,7 +25,7 @@ import {
 } from '../../fetchers/grades.types'
 
 import { LikesProfileProps } from '.'
-import DiscoverProfile, { LikeType } from '../../components/DiscoverProfile'
+import DiscoverProfile from '../../components/DiscoverProfile'
 
 import { storage } from '../../utils/storage'
 import { IS_OUT_OF_LIKES } from '../../constants/storage'
@@ -44,14 +44,11 @@ import { SENTRY_LOG } from '../../constants/sentryLog'
 import { RecommendedUser } from '../../fetchers/users.types'
 
 import { ampli } from '../../ampli'
-import { getUserInterestedThunk } from '../../store/likes'
+import { getUserInterestedThunk, updateProfileViewed } from '../../store/likes'
 import { LikesYouHeader } from './component/LikesYouHeader'
-import { SCREEN_HEIGHT } from '../../constants'
 
 import { Box } from '../../components/Box'
-
-import LinearGradient from 'react-native-linear-gradient'
-import { palette } from '../../theme'
+import { ActionSheetInDiscover } from '../../components/ActionSheet/ActionSheetInDiscover'
 
 let currentIndex = 0
 
@@ -77,7 +74,6 @@ const LikesProfileScreen = ({
   const { user: authUser } = useSelector((state: RootState) => state.auth)
 
   const dispatch = useDispatch<AppDispatch>()
-
   const { mutate: mutateUpsertGrade } = useMutation(
     (body: TUpsertGradeRequest) => upsertGrade(body),
     {
@@ -136,13 +132,12 @@ const LikesProfileScreen = ({
 
     currentIndex = index
     if (index < interestedUsersData?.length) {
-      setUser(interestedUsersData[index])
+      setUser(interestedUsersData[index] as RecommendedUser)
     } else {
       navigation.goBack()
     }
   }
 
-  // eslint-disable-next-line
   const { mutate: mutateReportOrUnmatchGrade } = useMutation(
     (body: TReportOrUnmatchUserRequest) => reportOrUnmatchUser(body),
     {
@@ -153,9 +148,10 @@ const LikesProfileScreen = ({
         })
         dispatch(getUserInterestedThunk())
       },
-      onMutate: async () => {
-        dispatch(getUserInterestedThunk())
-        // advanceToNextRecommendation('dislike')
+      onMutate: async (v) => {
+        if (v.blocked) {
+          nextRecommendation()
+        }
       },
     }
   )
@@ -179,22 +175,14 @@ const LikesProfileScreen = ({
     // TODO:
   }
 
-  const openLikesDecision = (id: string, type: LikeType) => {
-    setLikesMedia({ id, type })
-  }
-
-  const [selectedMedia, setLikesMedia] = useState<{
-    id: string
-    type: 'image' | 'quote'
-  } | null>(null)
-
   const showActionSheet = async () => {
-    // if (!user) {
-    //   return
-    // }
-    // actionSheet.current.show()
+    if (!user) {
+      return
+    }
+    actionSheet.current.show()
   }
 
+  const actionSheet = useRef()
   const headerZIndex = useSharedValue(0)
   const headerStyle = useAnimatedStyle(() => ({
     opacity: interpolate(headerZIndex.value, [0, 1], [0, 1]),
@@ -211,10 +199,7 @@ const LikesProfileScreen = ({
 
   return (
     <>
-      <LinearGradient
-        style={styles.container}
-        colors={[palette.white, palette.gradientBg]}
-        locations={[0.5, 0.75]}>
+      <>
         {
           <Reanimated.View style={headerStyle}>
             <LikesYouHeader
@@ -244,25 +229,25 @@ const LikesProfileScreen = ({
                         ? true
                         : false
                     }
-                    mutateUpsertGrade={mutateUpsertGrade}
+                    mutateUpsertGrade={(v) => {
+                      mutateUpsertGrade(v)
+                      dispatch(updateProfileViewed(v.recipient_user_id))
+                    }}
                     from={'likes'}
-                    id={selectedMedia?.id as string}
-                    type={selectedMedia?.type}
                     setShowTab={setShowTab}
                     showActionSheet={showActionSheet}
                     sendLike={onPressLikeHandler}
                     // ref={discoverProfileRef}
                     user={{ ...user, interested: true }}
-                    onPressLike={openLikesDecision}
                     // isOutOfLikes={isOutOfLikes}
                     hideLikeButton={true}
                     // setAnimationStatus={setAnimationStatus}
                     // parenScrollViewRef={scrollViewRef}
                     // isScrolling={isScrolling?.current}
                     isMatchDecision={user?.interested}
-                    setLoading={() => {
-                      // TODO: add loader
-                    }}
+                    // setLoading={() => {
+
+                    // }}
                     isEmpty={false}
                     isSubscribe={authUser?.subscription?.is_subscribed}
                   />
@@ -271,15 +256,17 @@ const LikesProfileScreen = ({
             )}
           </Reanimated.View>
         }
-      </LinearGradient>
+      </>
+      <ActionSheetInDiscover
+        actionSheet={actionSheet}
+        mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}
+        recommendedUser={user}
+        user={authUser}
+      />
     </>
   )
 }
 
 export default memo(LikesProfileScreen, () => {
   return true
-})
-
-const styles = StyleSheet.create({
-  container: { height: SCREEN_HEIGHT, padding: 0, margin: 0 },
 })

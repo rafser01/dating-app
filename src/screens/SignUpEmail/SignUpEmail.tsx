@@ -39,6 +39,7 @@ import Animated, {
 } from 'react-native-reanimated'
 import { BASIC_INFO_STEPS } from '../../components/ProgressBar/ProgressBar.type'
 import { IS_IOS } from '../../constants/breakpoint'
+import { SCREEN_WIDTH } from '../../constants'
 
 const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
   const [email, setEmail] = useState('')
@@ -128,6 +129,8 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
     marginHorizontal: 25,
     flexDirection: 'row',
     alignItems: 'center',
+    maxWidth: '85%',
+    zIndex: 0,
   }))
 
   return (
@@ -179,7 +182,7 @@ const SignUpEmailScreen = ({ navigation }: SignUpEmailProps) => {
         )}
         <Box paddingHorizontal={'medium'}>
           <RestyleText
-            fontSize={13}
+            fontSize={Math.round(SCREEN_WIDTH / 30)}
             fontFamily={typography.poppins}
             color="grey8">
             {translate('signupEmail.marketingEmailControl')}

@@ -98,7 +98,8 @@
     "whenTwoPeopleAreConnected": "When two people are connected, they can chat",
     "startChat": "Start Chat",
     "noMatchesRightNow": "No matches right now",
-    "matchesAreMoreIntentional": "Matches are more intentional on Gather. We can \n help improve your chances."
+    "matchesAreMoreIntentional": "Matches are more intentional on Gather. We can \n help improve your chances.",
+    "title": "Matches"
   },
   "settings": {
     "upgradeToPremium": "Upgrade to premium",

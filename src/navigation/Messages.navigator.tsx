@@ -27,10 +27,14 @@ export function MessagesNavigator({ route }: any) {
   const { setCurrentUserRoute } = useRouteContext()
 
   useEffect(() => {
+    let isMounted = true
     if (isFocused) {
-      setCurrentUserRoute('CHATS_SCREEN')
+      if (isMounted) setCurrentUserRoute('CHATS_SCREEN')
     } else {
-      setCurrentUserRoute('HOME')
+      if (isMounted) setCurrentUserRoute('HOME')
+    }
+    return () => {
+      isMounted = false
     }
   }, [isFocused])
 
