@@ -21,16 +21,66 @@ import { addFeedback } from '../../fetchers/feedbacks'
 import { TFeedbackRequest } from '../../fetchers/types/feedbacks'
 import { TUserUpdateRequest } from '../../fetchers/users.types'
 import { updateUserProfile } from '../../fetchers/users'
-import { AppDispatch, getUserThunk } from '../../store'
+import { AppDispatch, RootState, getUserThunk } from '../../store'
 import { useDispatch } from 'react-redux'
+import { useSelector } from 'react-redux'
 
-export const Feedback: FC<TFeedback> = ({
-  isVisible,
-  setVisibleRating,
-  ratingVisibleType,
-}) => {
+export const Feedback: FC<TFeedback> = () => {
   const [rating, setRating] = useState<number>(0)
+  const [isVisibleRating, setVisibleRating] = useState<boolean>(false)
   const [isVisibleFeedback, setFeedbackVisibility] = useState<boolean>(false)
+  const [ratingVisibleType, setRatingVisibleType] = useState<
+    'initial' | 'twoWeeks' | 'fourWeeks' | null
+  >(null)
+
+  const { conversations } = useSelector((state: RootState) => state.matches)
+  const { user } = useSelector((state: RootState) => state.auth)
+
+  useEffect(() => {
+    if (!user?.has_responded_rating_prompt && conversations?.data?.length) {
+      const numberOfConversations = conversations?.data?.length
+
+      switch (numberOfConversations) {
+        case 1:
+          if (!user?.has_seen_rating_prompt_initial) {
+            // tasks.current.push({
+            //   type: 'RATING_PUP_UP',
+            //   status: 'pending',
+            //   payload: {
+            //     sequence: 0,
+            //   },
+            // })
+            showRatePopup(0)
+          }
+          break
+        case 50:
+          if (!user?.has_seen_rating_prompt_4_weeks) {
+            // tasks.current.push({
+            //   type: 'RATING_PUP_UP',
+            //   status: 'pending',
+            //   payload: {
+            //     sequence: 1,
+            //   },
+            // })
+            showRatePopup(1)
+          }
+          break
+      }
+    }
+  }, [conversations?.data?.length])
+  const showRatePopup = (sequence: number) => {
+    if (sequence == 0) {
+      setRatingVisibleType('initial')
+    } else {
+      setRatingVisibleType('fourWeeks') // update the variable to 50th match
+    }
+    setTimeout(() => {
+      setVisibleRating(true)
+      // tasks.current = tasks.current.map((item) => {
+      //   return item
+      // })
+    }, 3000)
+  }
 
   const dispatch = useDispatch<AppDispatch>()
 
@@ -142,7 +192,7 @@ export const Feedback: FC<TFeedback> = ({
     )
   }
   return (
-    <Modal style={styles.modal} visible={isVisible}>
+    <Modal style={styles.modal} visible={isVisibleRating}>
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.header_text}>{translate('common.feedback')}</Text>

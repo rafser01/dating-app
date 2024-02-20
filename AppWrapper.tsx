@@ -45,6 +45,7 @@ const AppWrapper = ({ children }: Props) => {
   })
 
   useEffect(() => {
+    let isMounted = true
     const init = async () => {
       if (!ampli.isLoaded) {
         await ampli.load({
@@ -124,7 +125,7 @@ const AppWrapper = ({ children }: Props) => {
               }
             }
           } else if (uri) {
-            handleDeepLinkAction({ path: uri })
+            if (isMounted) handleDeepLinkAction({ path: uri })
           }
         },
       })
@@ -134,19 +135,26 @@ const AppWrapper = ({ children }: Props) => {
       }
     }
     init()
+    return () => {
+      isMounted = false
+    }
   }, [])
 
   useEffect(() => {
+    let isMounted = true
     const init = async () => {
       try {
         await new Promise((resolve) => setTimeout(resolve, 2000))
       } catch (err) {
         // Handle error
       } finally {
-        setAppIsReady(true)
+        if (isMounted) setAppIsReady(true)
       }
     }
     init()
+    return () => {
+      isMounted = false
+    }
   }, [fontsLoaded])
 
   const onLayoutRootView = useCallback(async () => {

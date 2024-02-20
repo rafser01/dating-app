@@ -5,11 +5,11 @@ import {
   useRoute,
 } from '@react-navigation/native'
 
-import MatchesScreen from '../screens/Matches'
 import { MessagesNavigator } from './Messages.navigator'
 import MessageHeader from './components/MessageHeader'
 import { useSelector } from 'react-redux'
 import { RootState } from '../store'
+import { MatchesScreen } from '../screens/Matches/Matches'
 
 export type MatchesParamList = {
   MATCHES_SCREEN: undefined

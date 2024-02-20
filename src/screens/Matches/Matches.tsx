@@ -3,21 +3,20 @@ import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 
 import ChatList from '../../components/ChatList'
-import { MessageListShimmer } from '../../components/MessageList/Shimmer'
+
 import EmptySection from '../../components/EmptySection'
 
 import { MatchesProps } from './Matches.props'
 import { TConversation } from '../../fetchers/conversations.types'
 
 import { AppDispatch, RootState } from '../../store'
-import { ActivityIndicator } from '../../components/AccountModal/AccountModal.styled'
 import { useDispatch } from 'react-redux'
 import { getUserThunk } from '../../store/user'
 
 import { useTheme } from 'styled-components'
 import { translate } from '../../i18n'
 import { setConversation } from '../../store/matches'
-import { Image, StyleSheet } from 'react-native'
+import { Image, StyleSheet, ActivityIndicator } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 import TutorialModal from '../../components/TutorialModal'
 import { useMutation } from 'react-query'
@@ -29,11 +28,11 @@ import { PushNotificationPreferencePrompt } from '../../components/Prompts/PushN
 import MatchesEmptyImageSource from '../../assets/images/DeleteSuccess.png'
 import TabHeader from '../../navigation/components/TabHeader'
 
-const REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT = 72 * 60 * 60 * 1000 // 3 days to MS
+const REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT = 24 * 60 * 60 * 1000 // 1 day to MS
 const IMG_WIDTH_SIZE = SCREEN_WIDTH * 0.65
 const IMG_HEIGHT_SIZE = SCREEN_HEIGHT * 0.325
 
-const MatchesScreen = ({ navigation }: MatchesProps) => {
+export const MatchesScreen = ({ navigation }: MatchesProps) => {
   const [isVisibleNotificationEnablePrompt, setVisibleOfNotificationPrompt] =
     useState<boolean>(false)
   const { conversations, isConversationsLoading, loading } = useSelector(
@@ -58,14 +57,20 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   )
 
   useEffect(() => {
+    let isMounted = true
     if (user?.matches_tutorial_watched === false) {
       setTimeout(() => {
-        setMatchesTutorialOpen(true)
+        if (isMounted) setMatchesTutorialOpen(true)
       }, 1500)
+    }
+    return () => {
+      isMounted = false
     }
   }, [user])
 
   useEffect(() => {
+    let isMounted = true
+    // dispatch(getConversationsThunk()) // TODO: moved to initDATA
     setTimeout(() => {
       if (!user?.push_enabled_new_matches || !user?.push_enabled_new_messages) {
         if (seenEnablePushNotificationPreferences?.length) {
@@ -77,13 +82,17 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
 
           if (difference > REPEAT_ENABLE_PUSH_NOTIFICATION_PROMPT) {
             // 10 days to MS
-            processVisibilityOfEnablePreferencePrompt()
+            if (isMounted) processVisibilityOfEnablePreferencePrompt()
           }
         } else {
-          processVisibilityOfEnablePreferencePrompt()
+          if (isMounted) processVisibilityOfEnablePreferencePrompt()
         }
       }
     }, 1000)
+
+    return () => {
+      isMounted = false
+    }
   }, [])
 
   const processVisibilityOfEnablePreferencePrompt = () => {
@@ -96,19 +105,30 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   }
 
   if (!user) {
-    // TODO: loading
-    dispatch(getUserThunk())
-    return <ActivityIndicator color={theme.colors['primary']} size={'large'} />
+    return (
+      <ActivityIndicator
+        style={styles.loader}
+        color={theme.colors['primary']}
+        size={'large'}
+      />
+    )
   }
   if (isUserFetchLoading && !conversations?.data?.length) {
-    return <ActivityIndicator color={theme.colors['primary']} size={'large'} />
+    return (
+      <ActivityIndicator
+        style={styles.loader}
+        color={theme.colors['primary']}
+        size={'large'}
+      />
+    )
   }
-  if ((isConversationsLoading || loading) && !conversations?.data?.length)
-    return <MessageListShimmer />
+  // if ((isConversationsLoading || loading) && !conversations?.data?.length)
+  //   return <MessageListShimmer />
 
   return (
     <>
       <Box style={styles.matchesContainer}>
+        {/** Empty Screen */}
         {!conversations || conversations?.data?.length == 0 ? (
           <>
             <TabHeader title="Matches" />
@@ -161,7 +181,6 @@ const MatchesScreen = ({ navigation }: MatchesProps) => {
   )
 }
 
-export default MatchesScreen
 const styles = StyleSheet.create({
   emptyContainer: {
     alignSelf: 'center',
@@ -169,5 +188,15 @@ const styles = StyleSheet.create({
   matchesContainer: {
     flex: 1,
     backgroundColor: palette.background,
+  },
+  loader: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1,
   },
 })

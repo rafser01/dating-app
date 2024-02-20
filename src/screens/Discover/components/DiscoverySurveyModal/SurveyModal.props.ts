@@ -1,8 +1,4 @@
-export interface HowToReachSurveyModalProps {
-  isVisible: boolean
-
-  setSurveyVisible: (v: boolean) => void
-}
+export interface HowToReachSurveyModalProps {}
 export interface SurveyElementProps {
   title: string
   inputOther: string

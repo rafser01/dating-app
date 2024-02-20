@@ -1,5 +1,5 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import { ProfileDetailsCardProps } from '.'
 import {
   ProfileDetailsCardContainer,
@@ -44,8 +44,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
   } = user
   return (
     <ProfileDetailsCardContainer>
-      <ProfileDetailsContentContainer
-        style={styles.profileDetailsContentContainer}>
+      <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
         {age ? (
           <>
             <View style={styles.ageContainer}>
@@ -92,7 +91,7 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
             </Text>
           </View>
         )}
-      </ProfileDetailsContentContainer>
+      </ScrollView>
 
       <>
         {job_title_visible && job_title ? (

@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+import { PayloadAction, createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 
 import { RecommendedUser, TUser } from '../../fetchers/users.types'
 import { getUserInterested } from '../../fetchers/users'
@@ -16,12 +16,13 @@ const initialState = {
   interestedUsersData: [] as TUser[],
   isLoadingUserInterested: false,
   profileMeasurement: {} as { [key: KeyType]; [value: TProfileMeasurement] },
-  selectedElement: null as null | TSelectedElement,
+  selectedElement: { id: null, elementType: null } as null | TSelectedElement,
   friendQuotes: [] as TUserQuote[],
   recommendedUsers: [] as RecommendedUser[],
   recommendedUserOnScreen: null as RecommendedUser | null,
   temp_recommendations: [] as RecommendedUser[],
   temp_currentRecommendationIndex: null as number | null,
+  profile_viewed: [] as string[],
 }
 
 export const getUserInterestedThunk = createAsyncThunk(
@@ -70,6 +71,7 @@ const LikesSlice = createSlice({
       state.selectedElement = {
         elementType: payload.elementType,
         index: payload.index,
+        id: payload.id,
       }
     },
     updateFriendQuotes: (state, { payload }) => {
@@ -105,6 +107,13 @@ const LikesSlice = createSlice({
         state.temp_currentRecommendationIndex = payload.index
       }
     },
+    updateProfileViewed: (state, { payload }: PayloadAction<string>) => {
+      if (state?.profile_viewed) {
+        state.profile_viewed.push(payload)
+      } else {
+        state['profile_viewed'] = [payload]
+      }
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(getUserInterestedThunk.pending, (state) => {
@@ -133,5 +142,6 @@ export const {
   updateSelectedElement,
   updateFriendQuotes,
   updateRecommendations,
+  updateProfileViewed,
 } = LikesSlice.actions
 export default LikesSlice.reducer

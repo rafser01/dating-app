@@ -48,9 +48,19 @@ import useNavigationBack from '../../hooks/use-goBack/useNavigationBack'
 import { formatDate } from '../../utils/dateUtils'
 
 let timer: undefined | ReturnType<typeof setInterval> | number
+type Props = {
+  goBack?: () => void
+}
+const SubscriptionScreen: React.FC<Props> = ({ goBack: goBackScreen }) => {
+  const goBackByNavigator = useNavigationBack()
 
-const SubscriptionScreen = () => {
-  const goBack = useNavigationBack()
+  const goBack = () => {
+    if (goBackScreen) {
+      return goBackScreen()
+    } else {
+      return goBackByNavigator()
+    }
+  }
   const { connected } = useIAP()
   const [selectedProductIndex, setSelectedProductIndex] = useState<number>(2)
   const [isLoading, setLoading] = useState<boolean>(false)
@@ -97,18 +107,22 @@ const SubscriptionScreen = () => {
     subscriptionProducts,
   })
   useEffect(() => {
+    let isMounted = true
     if (isPullUser && !user?.subscription) {
-      dispatch(getUserThunk())
-      setPullUser(false)
+      if (isMounted) dispatch(getUserThunk())
+      if (isMounted) setPullUser(false)
     }
 
     if (user?.subscription && timer && timer !== -1) {
-      logAnalytics()
-      setLoading(false)
-      clearInterval(timer)
-      Alert.alert('Thank you for subscribing')
+      if (isMounted) logAnalytics()
+      if (isMounted) setLoading(false)
+      if (isMounted) clearInterval(timer)
+      if (isMounted) Alert.alert('Thank you for subscribing')
       timer = -1
-      goBack()
+      if (isMounted) goBack()
+    }
+    return () => {
+      isMounted = false
     }
   }, [isPullUser])
 

@@ -15,7 +15,12 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
 
 const CHAT_ITEM_HEIGHT = SCREEN_HEIGHT * 0.108
 
-const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
+const ChatItem = ({
+  authUser,
+  conversation,
+  onSelected,
+  unread_message_count,
+}: ChatItemProps) => {
   const { user } = useSelector((state: RootState) => state.auth)
   const { setUser } = useSendbirdContext()
   const currentConversation = conversation
@@ -30,6 +35,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
       setUser(user)
     }
   }, [user?.id])
+
   return (
     <Animated.View style={{ height: CHAT_ITEM_HEIGHT }}>
       {!isDeleted && (
@@ -55,7 +61,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
                   numberOfLines={1}
                   style={
                     lastMessage?.message?.includes('start the chat') ||
-                    conversation?.unread_message_count > 0
+                    unread_message_count > 0
                       ? styles.unSeenLastMsgStyle
                       : styles.lastMsgStyle
                   }>
@@ -65,7 +71,7 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
                 </RestyleText>
               )}
             </Box>
-            {lastMessage?.message?.includes('start the chat') && (
+            {lastMessage?.message?.toLowerCase().includes('start the chat') && (
               <Box style={styles.startChatStyle}>
                 <RestyleText style={styles.startChatFont}>
                   {translate('matches.startChat')}
@@ -80,10 +86,20 @@ const ChatItem = ({ authUser, conversation, onSelected }: ChatItemProps) => {
   )
 }
 
-export default memo(
-  ChatItem,
-  (preProps, newProps) => preProps.authUser.id === newProps.authUser.id
-)
+export default memo(ChatItem, (preProps, newProps) => {
+  if (preProps.authUser.id != newProps.authUser.id) {
+    return false
+  } else if (
+    preProps.conversation?.last_message?.message !=
+    newProps?.conversation?.last_message?.message
+  ) {
+    return false
+  } else if (preProps?.unread_message_count != newProps?.unread_message_count) {
+    return false
+  } else {
+    return true
+  }
+})
 
 const styles = StyleSheet.create({
   nickNameStyle: {

@@ -18,6 +18,7 @@ export interface TUpdateMeasurementPayload {
 export interface TSelectedElement {
   elementType: 'image' | 'quote'
   index: number
+  id: string
 }
 
 export type KeyType =

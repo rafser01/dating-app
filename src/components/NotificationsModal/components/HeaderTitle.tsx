@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   touchBtnStyle: {
     fontFamily: typography['poppins-semibold'],
     color: palette.primary,
-    font: BTN_FONT_SIZE,
+    fontSize: BTN_FONT_SIZE,
   },
   centerTextStyle: {
     fontFamily: typography['poppins-semibold'],
