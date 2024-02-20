@@ -1,5 +1,6 @@
 import React from 'react'
 import { Platform, StyleSheet, TouchableOpacity, View } from 'react-native'
+import { BlurView as BlurViewCommunityBlur } from '@react-native-community/blur'
 import Image from '../Image'
 import { LikeCardProps } from './LikeCard.props'
 import {
@@ -11,12 +12,14 @@ import { useNavigation } from '@react-navigation/native'
 import { palette } from '../../theme'
 
 import { BlurView as ExpoBlurView } from 'expo-blur'
+import { IS_IOS } from '../../constants/breakpoint'
 
 const LikeCard = ({
   user,
   onPressed,
   disabled,
   subscription,
+  showSubscriptionPopUp,
 }: LikeCardProps) => {
   const navigation = useNavigation()
 
@@ -26,7 +29,11 @@ const LikeCard = ({
       style={styles.likeCardCotainer}
       onPress={() => {
         if (!subscription) {
-          navigation.navigate('SUBSCRIPTION_SCREEN')
+          if (IS_IOS) {
+            navigation.navigate('SUBSCRIPTION_SCREEN')
+          } else {
+            showSubscriptionPopUp && showSubscriptionPopUp()
+          }
         } else {
           onPressed()
         }
@@ -42,10 +49,16 @@ const LikeCard = ({
             {disabled && (
               <View style={styles.blurViewContainer}>
                 {Platform.OS == 'android' ? (
-                  <ExpoBlurView
-                    tint={'light'}
-                    intensity={110}
-                    style={StyleSheet.absoluteFill}></ExpoBlurView>
+                  <View style={styles.blurViewContainer}>
+                    <BlurViewCommunityBlur
+                      blurType={'dark'}
+                      blurAmount={25}
+                      blurRadius={10}
+                      downsampleFactor={25}
+                      reducedTransparencyFallbackColor={'white'}
+                      style={styles.blurView}
+                    />
+                  </View>
                 ) : (
                   <ExpoBlurView
                     // blurType={'light'}

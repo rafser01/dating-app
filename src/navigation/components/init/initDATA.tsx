@@ -45,6 +45,7 @@ import {
 } from '../../../store/common'
 
 import { getUserQuotes } from '../../../fetchers/user_quotes'
+import { getConversationsThunk } from '../../../store/matches'
 let deeplinkEvent
 
 export const Init_Data = () => {
@@ -142,7 +143,7 @@ export const Init_Data = () => {
     }
   )
   useEffect(() => {
-    // dispatch(getConversationsThunk())
+    dispatch(getConversationsThunk())
     dispatch(getSubsCriptionProductThunk())
     if (isRequireToken()) {
       const initializeExpoToken = async () => {

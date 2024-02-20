@@ -27,7 +27,7 @@ import { TConversation } from '../../fetchers/conversations.types'
 import NotificationAlert from './components/NotificationAlert'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
-import { sendbird } from '../../../AppWrapper'
+
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState, setUsers } from '../../store'
 import {
@@ -167,7 +167,6 @@ const MessageList = ({ authUser, conversation }: Props) => {
   const {
     setUser,
     sendMessageByChannel,
-    saveMessages,
     fetchMessagesByChannelUrl,
     markAsRead,
     listQuery,
@@ -182,27 +181,27 @@ const MessageList = ({ authUser, conversation }: Props) => {
     IMessage[] | SendbirdIncomingMessage[]
   >([])
 
-  useEffect(() => {
-    let isMounted = true
-    if (conversation?.channel_url) {
-      const channelHandler = new sendbird.ChannelHandler()
-      /**
-       * channel {Channel}
-       * message {SendbirdIncomingMessage}
-       * @description onMessageReceived event provide those above arguments.
-       */
-      channelHandler.onMessageReceived = async () => {
-        const listMessages = await fetchMessagesByChannelUrl(
-          conversation?.channel_url
-        )
-        if (isMounted) saveMessages(conversation?.channel_url, listMessages)
-      }
-      sendbird.addChannelHandler(conversation?.channel_url, channelHandler)
-    }
-    return () => {
-      isMounted = false
-    }
-  }, [conversation?.channel_url])
+  // useEffect(() => { TODO: Should test and remove this part
+  //   let isMounted = true
+  //   if (conversation?.channel_url) {
+  //     const channelHandler = new sendbird.ChannelHandler()
+  //     /**
+  //      * channel {Channel}
+  //      * message {SendbirdIncomingMessage}
+  //      * @description onMessageReceived event provide those above arguments.
+  //      */
+  //     channelHandler.onMessageReceived = async () => {
+  //       const listMessages = await fetchMessagesByChannelUrl(
+  //         conversation?.channel_url
+  //       )
+  //       if (isMounted) saveMessages(conversation?.channel_url, listMessages)
+  //     }
+  //     sendbird.addChannelHandler(conversation?.channel_url, channelHandler)
+  //   }
+  //   return () => {
+  //     isMounted = false
+  //   }
+  // }, [conversation?.channel_url])
 
   const isDeleted =
     !conversationUserChat || (conversationUser && conversationUser.deleted)
@@ -250,14 +249,12 @@ const MessageList = ({ authUser, conversation }: Props) => {
       const formatMsgs =
         formatMessages(messagesList[conversation?.channel_url]) || []
 
-      const conversationUserGrades =
-        matches &&
-        matches.grades?.filter((item) => item?.user_id != authUser.id)[0]
       const sortedGrades = matches?.grades?.sort(
         (a, b) => new Date(a.created_at) - new Date(b.created_at)
       )
       if (sortedGrades && sortedGrades?.length > 1) {
         const first_like_or_prompt = sortedGrades[0]
+
         const isInitialMessage = formatMsgs?.filter((item) =>
           item?.text?.toLowerCase().includes('start the chat'.toLowerCase())
         )
@@ -274,6 +271,8 @@ const MessageList = ({ authUser, conversation }: Props) => {
               name: first_acted_user?.first_name,
             },
           }
+          const is_first_element_liked_by_me =
+            first_like_or_prompt?.user_id == authUser?.id
           if (first_like_or_prompt?.image_id) {
             let url = ''
             if (
@@ -299,13 +298,12 @@ const MessageList = ({ authUser, conversation }: Props) => {
               first_like_or_prompt?.created_at
             ).getTime()
 
-            payload.text = conversationUserGrades?.comment || `Liked your photo`
+            payload.text = first_like_or_prompt?.comment || `Liked your photo`
 
             formatMsgs?.splice(formatMsgs?.length, 0, payload)
           } else if (first_like_or_prompt?.quote_id) {
             if (!userQuotesData || !conversationUserQuotesData) return
-            payload.text =
-              conversationUserGrades?.comment || `Liked your answer`
+            payload.text = first_like_or_prompt?.comment || `Liked your answer`
             let quote
             if (
               userQuotesData &&
@@ -331,6 +329,19 @@ const MessageList = ({ authUser, conversation }: Props) => {
             payload.createdAt = new Date(
               first_like_or_prompt?.created_at
             ).getTime()
+            formatMsgs?.splice(formatMsgs?.length, 0, payload)
+          } else {
+            // No liked element available.
+            const url = is_first_element_liked_by_me
+              ? conversationUser?.images[0].url
+              : authUser?.images[0].url
+            if (!url) return
+            payload.image = url
+            payload.createdAt = new Date(
+              first_like_or_prompt?.created_at
+            ).getTime()
+
+            payload.text = first_like_or_prompt?.comment || `Liked your photo`
             formatMsgs?.splice(formatMsgs?.length, 0, payload)
           }
         }

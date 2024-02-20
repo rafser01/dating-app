@@ -88,9 +88,12 @@ const SignUpTemplate = ({
             isLoaction={title}
             disabled={disabled}
             onPress={() => !loading && onNextPress && onNextPress()}
-            style={{
-              bottom: inputPadding,
-            }}>
+            style={[
+              {
+                bottom: inputPadding,
+              },
+              dynamicCSS('zIndex', 100),
+            ]}>
             {loading ? (
               <ActivityIndicator color={palette.background} />
             ) : (
