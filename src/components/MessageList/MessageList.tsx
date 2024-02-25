@@ -24,7 +24,7 @@ import {
 import formatMessages, { sortMessageBy } from '../../utils/format-messages'
 import { TConversation } from '../../fetchers/conversations.types'
 
-import NotificationAlert from './components/NotificationAlert'
+// import NotificationAlert from './components/NotificationAlert'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 
@@ -43,7 +43,7 @@ import { TUserQuote } from '../../fetchers/user_quotes.types'
 import { getUserQuotes } from '../../fetchers/user_quotes'
 import { LikedComponent } from './components/Liked.component'
 import { translate } from '../../i18n'
-import { setMessages, updateConversations } from '../../store/matches'
+import { setMessages, updateConversations, updateMessageConfigs } from '../../store/matches'
 import {
   domesticPhoneNumberContained,
   foreignPhoneNumberContained,
@@ -67,6 +67,7 @@ import { Box } from '../Box'
 
 import useKeyboardListener from '../../hooks/use-keyboardListener'
 import LikedImage from './components/LikedImage'
+import { INIT_MESSAGE } from './components/INIT_MESSAGE'
 type Props = {
   authUser: TUser
   conversation: TConversation
@@ -76,37 +77,44 @@ type Props = {
  */
 const FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.48)
 
-const MessageList = ({ authUser, conversation }: Props) => {
+const MessageList = ({  }: Props) => {
   const { numberOfLine } = useSelector(
     (state: RootState) => state.keyboardSlice
   )
+  const { messages: messagesList, isSendBirdConnected, conversation } = useSelector(
+    (state: RootState) => state.matches
+  )
+  const [is_initialization_completed, setInitializationStatus] = useState(messagesList[conversation?.channel_url] ? true : false)
   const { keyboardVisible } = useKeyboardListener()
-  const [bottomOffset, setBottomOffset] = useState(undefined)
+  // const [bottomOffset, setBottomOffset] = useState(undefined)
   const composerInputRef = useRef(null)
-  const pushToken = registerForPushNotificationsAsync()
-  const [showNotification, setShowNotification] = useState<boolean>(false)
+  const init_ref = useRef()
+
+  // const [showNotification, setShowNotification] = useState<boolean>(false)
   const [isLoadingEarlierMessage, setLoadingEarlierMessage] =
     useState<boolean>(false)
   const [hasMoreMessages, setNoMoreMessages] = useState<boolean>(true)
   const netInfo = useNetInfo()
-  const conversationUserChat = conversation?.members?.find(
-    (member) => member?.user_id !== authUser?.id
-  )
-  const { users, user } = useSelector((state: RootState) => state.auth)
+  
+  const { users, user: authUser, userQuotes: userQuotesData } = useSelector((state: RootState) => state.auth)
 
+    const friend = conversation?.members?.find(
+      (member) => member?.user_id !== authUser?.id
+    )
   const [conversationUser, setConversationUser] = useState<TUser | null>(null)
-  const { data: readConversationUserData, isLoading } = useQuery<TUser, Error>({
-    queryKey: ['UserProfile', conversationUserChat?.user_id],
-    queryFn: () => getUserProfile(conversationUserChat?.user_id || ''),
-    enabled: !!conversationUserChat,
-  })
+  // const { data: readConversationUserData, isLoading } = useQuery<TUser, Error>({
+  //   queryKey: ['UserProfile', friend?.user_id],
+  //   queryFn: () => getUserProfile(friend?.user_id || ''),
+  //   enabled: !!friend,
+  // })
 
   const compareAndUpdate = (origin: TUser | unknown, updated: TUser) => {
-    if (origin && updated) {
-      if (Object.keys(diff(origin, updated))?.length) {
+    const exist = conversationUser ? conversationUser : origin
+    // if (exist && updated) {
+      if (Object.keys(diff(exist, updated))?.length) {
         setConversationUser(updated)
       }
-    }
+    // }
   }
 
   useEffect(() => {
@@ -115,37 +123,43 @@ const MessageList = ({ authUser, conversation }: Props) => {
       KeyboardManager && KeyboardManager.setEnableAutoToolbar(true)
     }
   }, [])
-  useEffect(() => {
-    let isMounted = true
-    if (readConversationUserData) {
-      if (isMounted)
-        compareAndUpdate(conversationUser || {}, readConversationUserData)
-      if (isMounted) dispatch(setUsers(readConversationUserData))
-    }
-    if (
-      conversationUserChat &&
-      conversationUserChat?.user_id &&
-      users &&
-      Object.keys(users).includes(conversationUserChat?.user_id)
-    ) {
-      compareAndUpdate(
-        conversationUser || {},
-        users[conversationUserChat?.user_id]
-      )
-    }
-    return () => {
-      isMounted = false
-    }
-  }, [readConversationUserData, isLoading])
+  // TODO: DONE
+  // useEffect(() => {
+  //   let isMounted = true
+  //   if (readConversationUserData) {
+  //     if (isMounted)
+  //       compareAndUpdate(conversationUser || {}, readConversationUserData)
+  //     if (isMounted) dispatch(setUsers(readConversationUserData))
+  //   }
+  //   if (
+  //     friend &&
+  //     friend?.user_id &&
+  //     users &&
+  //     Object.keys(users).includes(friend?.user_id)
+  //   ) {
+  //     compareAndUpdate(
+  //       conversationUser || {},
+  //       users[friend?.user_id]
+  //     )
+  //   }
+  //   return () => {
+  //     isMounted = false
+  //   }
+  // }, [readConversationUserData, isLoading])
 
-  const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
-    queryKey: [`UserQuotes${authUser?.id}`],
-    queryFn: () => getUserQuotes(authUser.id),
-  })
+// store user quotes to redux
+  // const { data: userQuotesData } = useQuery<TUserQuote[], Error>({
+  //   queryKey: [`UserQuotes${authUser?.id}`],
+  //   queryFn: () => getUserQuotes(authUser.id),
+  // })
+
+  // we can remove it now
+  // store conversationUserQuotesData in redux, so next time should not refetch
   const { data: conversationUserQuotesData } = useQuery<TUserQuote[], Error>({
     queryKey: [`UserQuotes${conversationUser?.id}`],
     queryFn: () => getUserQuotes(conversationUser?.id),
   })
+  // NOTE: store matches in redux. So next time should not refetch
   const {
     data: matches,
     isLoading: isMatchDataLoading,
@@ -164,17 +178,17 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
   }, [isMatchDataLoading, isMatchError])
 
-  const {
-    setUser,
-    sendMessageByChannel,
-    fetchMessagesByChannelUrl,
-    markAsRead,
-    listQuery,
-  } = useSendbirdContext()
+  // const {
+  //   // setUser,
+  //   // sendMessageByChannel,
+  //   // fetchMessagesByChannelUrl,
+  //   // markAsRead,
+  //   // listQuery,
+  // } = useSendbirdContext()
 
-  const { messages: messagesList, isSendBirdConnected } = useSelector(
-    (state: RootState) => state.matches
-  )
+  // const { messages: messagesList, isSendBirdConnected } = useSelector(
+  //   (state: RootState) => state.matches
+  // )
   const dispatch = useDispatch<AppDispatch>()
 
   const [messages, setConversationMessages] = useState<
@@ -204,14 +218,14 @@ const MessageList = ({ authUser, conversation }: Props) => {
   // }, [conversation?.channel_url])
 
   const isDeleted =
-    !conversationUserChat || (conversationUser && conversationUser.deleted)
+    !friend || (conversationUser && conversationUser.deleted)
 
   useEffect(() => {
     let isMounted = true
     const formatMsgs = getFormattedMessages()
     let generatedMessageOccupied = false
     const formatMsgsWithStartTheChat = formatMsgs?.map((message) => {
-      const otherUser = conversationUserChat?.nickname
+      const otherUser = friend?.nickname
       if (
         (message?.text
           ?.toLowerCase()
@@ -230,8 +244,8 @@ const MessageList = ({ authUser, conversation }: Props) => {
       }
       return message
     })
-
     if (messages?.length != formatMsgsWithStartTheChat?.length) {
+      console.log('in setter------setConversationMessages-')
       if (formatMsgsWithStartTheChat && isMounted)
         setConversationMessages(formatMsgsWithStartTheChat)
     }
@@ -239,26 +253,29 @@ const MessageList = ({ authUser, conversation }: Props) => {
       isMounted = false
     }
   }, [
-    messagesList[conversation?.channel_url],
+    // messagesList[conversation?.channel_url],
     messagesList[conversation?.channel_url]?.length,
     matches?.id,
     conversationUserQuotesData,
+    conversation?.channel_url
   ])
+  console.log('render')
   const getFormattedMessages = () => {
-    if (messagesList[conversation?.channel_url]) {
+    if (messagesList[conversation?.channel_url] && conversationUser) {
       const formatMsgs =
         formatMessages(messagesList[conversation?.channel_url]) || []
-
+      
       const sortedGrades = matches?.grades?.sort(
         (a, b) => new Date(a.created_at) - new Date(b.created_at)
       )
+      
       if (sortedGrades && sortedGrades?.length > 1) {
         const first_like_or_prompt = sortedGrades[0]
 
         const isInitialMessage = formatMsgs?.filter((item) =>
           item?.text?.toLowerCase().includes('start the chat'.toLowerCase())
         )
-
+        
         if (isInitialMessage?.length > 0) {
           const first_acted_user =
             first_like_or_prompt?.user_id == authUser?.id
@@ -274,6 +291,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
           const is_first_element_liked_by_me =
             first_like_or_prompt?.user_id == authUser?.id
           if (first_like_or_prompt?.image_id) {
+      
             let url = ''
             if (
               authUser?.images?.filter(
@@ -292,7 +310,12 @@ const MessageList = ({ authUser, conversation }: Props) => {
                 (item) => item.id == first_like_or_prompt?.image_id
               )[0].url
             }
-            if (!url) return
+            if(!url){
+               url = is_first_element_liked_by_me
+              ? conversationUser?.images[0].url
+              : authUser?.images[0].url
+            }
+            // if (!url) return
             payload.image = url
             payload.createdAt = new Date(
               first_like_or_prompt?.created_at
@@ -324,6 +347,21 @@ const MessageList = ({ authUser, conversation }: Props) => {
                 (item) => item.id == first_like_or_prompt.quote_id
               )
             }
+            if(!quote){
+              // NOTE: selected  quote is updated. So selected quote not available in api response
+              const url = is_first_element_liked_by_me
+              ? conversationUser?.images[0].url
+              : authUser?.images[0].url
+ 
+            payload.image = url
+            payload.createdAt = new Date(
+              first_like_or_prompt?.created_at
+            ).getTime()
+
+            payload.text = first_like_or_prompt?.comment || `Liked your photo`
+            formatMsgs?.splice(formatMsgs?.length, 0, payload)
+            return
+            }
             payload.question = quote && quote.length && quote[0].prompt.text
             payload.answer = quote && quote.length && quote[0].quote
             payload.createdAt = new Date(
@@ -331,6 +369,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
             ).getTime()
             formatMsgs?.splice(formatMsgs?.length, 0, payload)
           } else {
+ 
             // No liked element available.
             const url = is_first_element_liked_by_me
               ? conversationUser?.images[0].url
@@ -348,32 +387,32 @@ const MessageList = ({ authUser, conversation }: Props) => {
       }
 
       return formatMsgs
-    }
+    } 
   }
   // whole screen up when text box increase
-  useEffect(() => {
-    let isMounted = true
-    let offset
-    if (Platform.OS === 'ios') {
-      switch (numberOfLine) {
-        case 1:
-          offset = 0
-          break
-        case 2:
-          offset = 3
-          break
-        case 3:
-          offset = 6
-          break
-        default:
-          offset = numberOfLine >= 4 ? 7 : undefined
-      }
-    }
-    if (isMounted) setBottomOffset(offset)
-    return () => {
-      isMounted = false
-    }
-  }, [numberOfLine, bottomOffset])
+  // useEffect(() => {
+  //   let isMounted = true
+  //   let offset
+  //   if (Platform.OS === 'ios') {
+  //     switch (numberOfLine) {
+  //       case 1:
+  //         offset = 0
+  //         break
+  //       case 2:
+  //         offset = 3
+  //         break
+  //       case 3:
+  //         offset = 6
+  //         break
+  //       default:
+  //         offset = numberOfLine >= 4 ? 7 : undefined
+  //     }
+  //   }
+  //   if (isMounted) setBottomOffset(offset)
+  //   return () => {
+  //     isMounted = false
+  //   }
+  // }, [numberOfLine, bottomOffset])
 
   // dynamic padding style
 
@@ -426,74 +465,74 @@ const MessageList = ({ authUser, conversation }: Props) => {
       })
     }
 
-    try {
-      const messageResponse = await sendMessageByChannel(
-        conversation?.channel_url,
-        conversationUser,
-        message
-      )
-      dispatch(
-        updateConversations({
-          url: messageResponse?.channelUrl,
-          lastMessage: { ...messageResponse, user: user },
-          unreadMessageCount: 0,
-          sort: true,
-          user: user,
-        })
-      )
-      const previousMessages = messagesList[conversation?.channel_url]
-      if (
-        previousMessages &&
-        !previousMessages.some(
-          (message) => message?.messageId == messageResponse?.messageId
-        )
-      ) {
-        const withLatestMessage = [messageResponse, ...previousMessages]
-        dispatch(
-          setMessages({
-            ...messagesList,
-            [conversation?.channel_url]: withLatestMessage,
-          })
-        )
-      }
-    } catch (error) {
-      captureException(new Error(`Send message error in 325 ${error}`), '', '')
-    }
+    // try {
+    //   const messageResponse = await sendMessageByChannel(
+    //     conversation?.channel_url,
+    //     conversationUser,
+    //     message
+    //   )
+    //   dispatch(
+    //     updateConversations({
+    //       url: messageResponse?.channelUrl,
+    //       lastMessage: { ...messageResponse, user: user },
+    //       unreadMessageCount: 0,
+    //       sort: true,
+    //       user: user,
+    //     })
+    //   )
+    //   const previousMessages = messagesList[conversation?.channel_url]
+    //   if (
+    //     previousMessages &&
+    //     !previousMessages.some(
+    //       (message) => message?.messageId == messageResponse?.messageId
+    //     )
+    //   ) {
+    //     const withLatestMessage = [messageResponse, ...previousMessages]
+    //     dispatch(
+    //       setMessages({
+    //         ...messagesList,
+    //         [conversation?.channel_url]: withLatestMessage,
+    //       })
+    //     )
+    //   }
+    // } catch (error) {
+    //   captureException(new Error(`Send message error in 325 ${error}`), '', '')
+    // }
   }
 
-  useEffect(() => {
-    let isMounted = true
-    if (authUser) {
-      if (isMounted) setShowNotification(!authUser.push_enabled_new_messages)
-      if (isMounted) setUser(authUser)
-    }
-    return () => {
-      isMounted = false
-    }
-  }, [authUser])
+  // useEffect(() => {
+  //   let isMounted = true
+  //   if (authUser) {
+  //     if (isMounted) setShowNotification(!authUser.push_enabled_new_messages)
+  //     if (isMounted) setUser(authUser)
+  //   }
+  //   return () => {
+  //     isMounted = false
+  //   }
+  // }, [authUser])
 
-  useEffect(() => {
-    let isMounted = true
-    if (conversation?.channel_url && isSendBirdConnected) {
-      isMessageLoading.value = withTiming(1, { duration: 100 })
-      if (!isMounted) return
-      fetchMessagesByChannelUrl(conversation?.channel_url)
-        .then(() => {
-          isMessageLoading.value = withTiming(0, { duration: 100 })
-          markAsRead(conversation?.channel_url)
-        })
-        .catch(() => {
-          isMessageLoading.value = withTiming(0, { duration: 100 })
-        })
-    }
-    return () => {
-      isMounted = false
-    }
-  }, [
-    conversation?.channel_url,
-    conversation?.last_message,
-    isSendBirdConnected,
-  ])
+  // useEffect(() => {
+  //   let isMounted = true
+  //   if (conversation?.channel_url && isSendBirdConnected) {
+  //     isMessageLoading.value = withTiming(1, { duration: 100 })
+  //     if (!isMounted) return
+  //     // fetchMessagesByChannelUrl(conversation?.channel_url)
+  //     //   .then(() => {
+  //     //     isMessageLoading.value = withTiming(0, { duration: 100 })
+  //     //     markAsRead(conversation?.channel_url)
+  //     //   })
+  //     //   .catch(() => {
+  //     //     isMessageLoading.value = withTiming(0, { duration: 100 })
+  //     //   })
+  //   }
+  //   return () => {
+  //     isMounted = false
+  //   }
+  // }, [
+  //   conversation?.channel_url,
+  //   conversation?.last_message,
+  //   isSendBirdConnected,
+  // ])
 
   useEffect(() => {
     if (keyboardVisible) {
@@ -503,47 +542,51 @@ const MessageList = ({ authUser, conversation }: Props) => {
     }
   }, [keyboardVisible])
 
-  const refetchEarlierMessage = async () => {
-    const channelUrl = conversation?.channel_url
-    if (!channelUrl) {
-      captureException(new Error('Channel not found'), '', '')
-    }
-    if (listQuery?.hasMore) {
-      setLoadingEarlierMessage(true)
-      listQuery.limit = MESSAGE_QUERY_LIMIT
-      listQuery.reverse = true
+  // const refetchEarlierMessage = async () => {
+  //   const channelUrl = conversation?.channel_url
+  //   if (!channelUrl) {
+  //     captureException(new Error('Channel not found'), '', '')
+  //   }
 
-      listQuery.load((listMessages, error) => {
-        setLoadingEarlierMessage(false)
-        if (error) {
-          captureException(
-            error,
-            SENTRY_LOG.SENDBIRD,
-            'Error during fetch messages'
-          )
-          return
-        }
-        const channelMessages = messagesList[channelUrl]
-        // Merge and Remove duplicate messages
-        const allMessages = [
-          ...new Map(
-            [...channelMessages, ...listMessages].map((message) => [
-              message['messageId'],
-              message,
-            ])
-          ).values(),
-        ]
-        dispatch(
-          setMessages({
-            ...messagesList,
-            [channelUrl]: sortMessageBy(allMessages, 'createdAt'), // Sorted based on created date
-          })
-        )
-      })
-    } else {
-      setNoMoreMessages(false)
-    }
-  }
+  //   if (listQuery?.hasMore) {
+  //     setLoadingEarlierMessage(true)
+  //     listQuery.limit = MESSAGE_QUERY_LIMIT
+  //     listQuery.reverse = true
+
+  //     listQuery.load((listMessages, error) => {
+  //       setLoadingEarlierMessage(false)
+  //       if (error) {
+  //         captureException(
+  //           error,
+  //           SENTRY_LOG.SENDBIRD,
+  //           'Error during fetch messages'
+  //         )
+  //         return
+  //       }
+  //       const channelMessages = messagesList[channelUrl]
+  //       // Merge and Remove duplicate messages
+  //       const allMessages = [
+  //         ...new Map(
+  //           [...channelMessages, ...listMessages].map((message) => [
+  //             message['messageId'],
+  //             message,
+  //           ])
+  //         ).values(),
+  //       ]
+  //       dispatch(
+  //         setMessages({
+  //           ...messagesList,
+  //           [channelUrl]: sortMessageBy(allMessages, 'createdAt'), // Sorted based on created date
+  //         })
+  //       )
+  //     })
+  //   } else {
+  //     setNoMoreMessages(false)
+  //     dispatch(updateMessageConfigs({
+  //       key: channelUrl, hasMore: false
+  //     }))
+  //   }
+  // }
 
   const getMessageContainerStyle = (numberOfLine: number) => {
     if (numberOfLine == 1) {
@@ -576,19 +619,16 @@ const MessageList = ({ authUser, conversation }: Props) => {
     backgroundColor: palette.transparent,
     opacity: interpolate(isMessageLoading.value, [0, 1], [0, 1]),
   }))
+
   const isKeyboardVisible = useSharedValue(0)
   return (
+    <>
     <Animated.View
       style={useAnimatedStyle(() => ({
         marginBottom: interpolate(isKeyboardVisible.value, [0, 1], [24, 16]),
         flex: 1,
       }))}>
-      {showNotification && conversationUser && !pushToken ? (
-        <NotificationAlert
-          onClose={() => setShowNotification(false)}
-          conversationUser={conversationUser}
-        />
-      ) : null}
+    
       <Animated.View style={loaderStyle}>
         <Indicator color={palette.grey5} size={40} />
       </Animated.View>
@@ -605,7 +645,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
         onSend={(ms: IMessage[]) => {
           ms.forEach(async (message: IMessage) => {
             await handleSend(message.text)
-            setShowNotification(false)
+            // setShowNotification(false)
           })
           setConversationMessages(GiftedChat.append(messages, ms))
           composerInputRef?.current?.clear()
@@ -681,7 +721,7 @@ const MessageList = ({ authUser, conversation }: Props) => {
           }
           return null
         }}
-        onLoadEarlier={refetchEarlierMessage}
+        onLoadEarlier={() => init_ref?.current?.refetchEarlierMessage()}
         renderLoadEarlier={({ onLoadEarlier, isLoadingEarlier }) => {
           if (
             messagesList &&
@@ -730,6 +770,8 @@ const MessageList = ({ authUser, conversation }: Props) => {
         minInputToolbarHeight={isDeleted ? 0 : undefined}
       />
     </Animated.View>
+    <INIT_MESSAGE setInitializationStatus={setInitializationStatus} compareAndUpdate={compareAndUpdate} ref={init_ref}  setLoadingEarlierMessage={setLoadingEarlierMessage} setNoMoreMessages={setNoMoreMessages} />
+    </>
   )
 }
 

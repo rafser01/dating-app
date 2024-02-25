@@ -7,24 +7,27 @@ import {
 } from '../../fetchers/conversations.types'
 import { captureException } from '../../utils/sentry'
 import { SendbirdIncomingMessage } from '../../contexts/senbird/sendbird.types'
-import { differenceBy } from 'lodash'
+import { differenceBy, keysIn } from 'lodash'
 import { GroupChannel } from 'sendbird'
 
 import { TUpsertGradeResponse } from '../../fetchers/grades.types'
 import { TUser } from '../../fetchers/users.types'
 import { allocate_your_their_message } from './utilities'
+import { Matches } from '../../fetchers/matches/Maches.props'
 
 const initialState = {
   conversations: null as TConversationResponse | null,
   channelIds: [] as string[],
   isConversationsLoading: true as boolean,
   loading: false as boolean,
-  messages: {} as { [key: string]; [value: SendbirdIncomingMessage[]] },
+  messages: {} as { [key: string]: [value: SendbirdIncomingMessage[]] },
   isSendBirdConnected: false as boolean,
   conversation: null as TConversation | null,
   matchedApiResponse: null as TUpsertGradeResponse | null,
   yourTernConversations: [] as TConversation[],
   theirTernConversation: [] as TConversation[],
+  message_configs: {} as { [key: string]: [value: {hasMore: boolean}] },
+  grades: {} as {[key: string] : Matches}
 }
 export const getConversationsThunk = createAsyncThunk(
   'matches/getConversations',
@@ -158,6 +161,57 @@ const MatchSlice = createSlice({
     ) => {
       state.matchedApiResponse = payload
     },
+    updateMessageConfigs: (state, {payload}: PayloadAction<{hasMore?: boolean, key: string, init_status?: boolean}>) => {
+      if(keysIn(payload).includes('hasMore')){
+
+        if(state.message_configs?.[payload.key]){
+
+          state.message_configs = {
+            ...state.message_configs,
+            [payload.key]: {
+              ...state.message_configs,
+              hasMore: payload.hasMore
+            }
+          }
+          return 
+        } else {
+
+          state.message_configs = {
+            ...state.message_configs,
+            [payload.key]: {
+              hasMore: payload.hasMore
+            }
+          }
+        }
+        
+      } else if(keysIn(payload).includes('init_status')){
+        if(state.message_configs?.[payload.key]){
+          state.message_configs = {
+            ...state.message_configs,
+            [payload.key]: {
+              ...state.message_configs,
+              init_status: payload.init_status
+            }
+          }
+          return 
+        } else {
+          state.message_configs = {
+            ...state.message_configs,
+            [payload.key]: {
+              init_status: payload.init_status
+            }
+          }
+        }
+      }
+    },
+    setGrades: (state, {payload}: PayloadAction<{key: string; value: Matches}>) => {
+      if(!state.grades?.[payload.key]){
+        state.grades = {
+          ...state.grades,
+          [payload.key]: payload.value
+        }
+      }
+    }
   },
   extraReducers: (builder) => {
     builder.addCase(
@@ -203,5 +257,7 @@ export const {
   updateConversation,
   setConversation,
   updateMatchedApiResponse,
+  updateMessageConfigs,
+  setGrades
 } = MatchSlice.actions
 export default MatchSlice.reducer

@@ -46,7 +46,8 @@ export function MatchesNavigator({ setShowTab }: Props) {
       initialRouteName={matchesNavigationDefaultRootName || 'MATCHES_SCREEN'}
       screenOptions={{
         headerMode: 'screen',
-      }}>
+      }}
+      >
       <Stack.Screen
         name="MATCHES_SCREEN"
         children={(props) => <MatchesScreen {...props} />}
@@ -61,6 +62,7 @@ export function MatchesNavigator({ setShowTab }: Props) {
           header: ({ navigation, route }) => (
             <MessageHeader onBack={navigation.goBack} params={route.params} />
           ),
+          animationEnabled: false
         }}
       />
     </Stack.Navigator>

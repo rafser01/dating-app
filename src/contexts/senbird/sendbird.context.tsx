@@ -265,7 +265,7 @@ const SendbirdProvider = ({ children }: SendBirdProviderProps) => {
               if (user) await sendMessageAnalytics(user)
               // TODO: once PUSH notification resolve on android, remove this
               pushNotificationNewMessage({ user_id: user?.id })
-              fetchMessagesByChannelUrl(channelUrl).then(
+              fetchMessagesByChannelUrl(channelUrl).then( // TODO: should be removed
                 async (messagesForChannel: []) => {
                   const sourceUser = store?.getState()?.auth?.user
                   const sourceId =

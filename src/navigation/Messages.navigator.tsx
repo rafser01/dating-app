@@ -2,12 +2,13 @@ import React, { useEffect } from 'react'
 import { useTheme } from 'styled-components'
 import { useIsFocused } from '@react-navigation/native'
 
-import ChatScreen from '../screens/Chat'
+// import ChatScreen from '../screens/Chat'
 import ProfileScreen from '../screens/Profile'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { SCREEN_WIDTH } from '../constants/layout'
 import { TConversation } from '../fetchers/conversations.types'
 import { useRouteContext } from '../contexts/route'
+import MessageList from '../components/MessageList'
 
 export type MessagesParamList = {
   CHATS_SCREEN: {
@@ -40,6 +41,7 @@ export function MessagesNavigator({ route }: any) {
 
   return (
     <Tab.Navigator
+      
       initialRouteName="CHATS_SCREEN"
       screenOptions={{
         tabBarActiveTintColor: theme.colors.primary,
@@ -56,10 +58,11 @@ export function MessagesNavigator({ route }: any) {
           height: 1.5,
           width: 65,
         },
-      }}>
+      }}
+      >
       <Tab.Screen
         name="CHATS_SCREEN"
-        component={ChatScreen}
+        component={MessageList}
         options={{
           tabBarLabel: 'Chat',
         }}

@@ -25,11 +25,6 @@ const useNotificationBadge = () => {
     } else {
       await Notifications.setBadgeCountAsync(0)
     }
-    if (queryClient) {
-      await queryClient.invalidateQueries({ queryKey: ['Counters'] })
-      store?.dispatch(getUserInterestedThunk())
-      await queryClient.invalidateQueries({ queryKey: ['UserRecommendations'] })
-    }
   }
 
   return {

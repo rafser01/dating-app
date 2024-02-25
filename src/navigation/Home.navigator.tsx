@@ -45,7 +45,7 @@ export function HomeNavigator({ setShowTab }: Props) {
         )}
         options={{ headerShown: false }}
       />
-      <Stack.Screen
+      {/* <Stack.Screen
         name="MESSAGES_NAVIGATOR"
         component={MessagesNavigator}
         options={{
@@ -56,7 +56,7 @@ export function HomeNavigator({ setShowTab }: Props) {
             />
           ),
         }}
-      />
+      /> */}
       <Stack.Screen
         name="ADD_EMAIL"
         options={{
