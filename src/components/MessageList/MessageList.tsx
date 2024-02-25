@@ -81,9 +81,10 @@ const MessageList = ({  }: Props) => {
   const { numberOfLine } = useSelector(
     (state: RootState) => state.keyboardSlice
   )
-  const { messages: messagesList, isSendBirdConnected, conversation } = useSelector(
+  const { messages: messagesList, isSendBirdConnected, conversation, grades } = useSelector(
     (state: RootState) => state.matches
   )
+  
   const [is_initialization_completed, setInitializationStatus] = useState(messagesList[conversation?.channel_url] ? true : false)
   const { keyboardVisible } = useKeyboardListener()
   // const [bottomOffset, setBottomOffset] = useState(undefined)
@@ -96,7 +97,7 @@ const MessageList = ({  }: Props) => {
   const [hasMoreMessages, setNoMoreMessages] = useState<boolean>(true)
   const netInfo = useNetInfo()
   
-  const { users, user: authUser, userQuotes: userQuotesData } = useSelector((state: RootState) => state.auth)
+  const { users, user: authUser, userQuotes: userQuotesData, matchedUserQuotes } = useSelector((state: RootState) => state.auth)
 
     const friend = conversation?.members?.find(
       (member) => member?.user_id !== authUser?.id
@@ -155,28 +156,30 @@ const MessageList = ({  }: Props) => {
 
   // we can remove it now
   // store conversationUserQuotesData in redux, so next time should not refetch
-  const { data: conversationUserQuotesData } = useQuery<TUserQuote[], Error>({
-    queryKey: [`UserQuotes${conversationUser?.id}`],
-    queryFn: () => getUserQuotes(conversationUser?.id),
-  })
+  // const { data: conversationUserQuotesData } = useQuery<TUserQuote[], Error>({
+  //   queryKey: [`UserQuotes${conversationUser?.id}`],
+  //   queryFn: () => getUserQuotes(conversationUser?.id),
+  // })
+  const conversationUserQuotesData = matchedUserQuotes[conversationUser?.id || '']
   // NOTE: store matches in redux. So next time should not refetch
-  const {
-    data: matches,
-    isLoading: isMatchDataLoading,
-    isError: isMatchError,
-    error: getMatchError,
-  } = useQuery<Matches, Error>({
-    enabled: !!conversation?.channel_url,
-    queryKey: ['Matches', conversation?.channel_url],
-    queryFn: () => getMatch(conversation?.channel_url),
-  })
+  // const {
+  //   data: matches,
+  //   isLoading: isMatchDataLoading,
+  //   isError: isMatchError,
+  //   error: getMatchError,
+  // } = useQuery<Matches, Error>({
+  //   enabled: !!conversation?.channel_url,
+  //   queryKey: ['Matches', conversation?.channel_url],
+  //   queryFn: () => getMatch(conversation?.channel_url),
+  // })
 
-  useEffect(() => {
-    if (isMatchDataLoading || !matches) return
-    if (isMatchError) {
-      captureException(getMatchError, SENTRY_LOG.GET_MATCH_API_ERROR, '')
-    }
-  }, [isMatchDataLoading, isMatchError])
+
+  // useEffect(() => {
+  //   if (isMatchDataLoading || !matches) return
+  //   if (isMatchError) {
+  //     captureException(getMatchError, SENTRY_LOG.GET_MATCH_API_ERROR, '')
+  //   }
+  // }, [isMatchDataLoading, isMatchError])
 
   // const {
   //   // setUser,
@@ -255,17 +258,19 @@ const MessageList = ({  }: Props) => {
   }, [
     // messagesList[conversation?.channel_url],
     messagesList[conversation?.channel_url]?.length,
-    matches?.id,
+    // matches?.id,
     conversationUserQuotesData,
     conversation?.channel_url
   ])
+  // TODO: move formattedMessages code to Match.slice. So it will not update while rendering. 2. do not update state without changing data
   console.log('render')
   const getFormattedMessages = () => {
-    if (messagesList[conversation?.channel_url] && conversationUser) {
+    if (conversation?.channel_url && messagesList[conversation?.channel_url] && conversationUser && grades[conversation?.channel_url]?.grades) {
+
       const formatMsgs =
         formatMessages(messagesList[conversation?.channel_url]) || []
-      
-      const sortedGrades = matches?.grades?.sort(
+ 
+      const sortedGrades =  [...grades[conversation?.channel_url].grades].sort(
         (a, b) => new Date(a.created_at) - new Date(b.created_at)
       )
       
@@ -511,28 +516,16 @@ const MessageList = ({  }: Props) => {
   //   }
   // }, [authUser])
 
-  // useEffect(() => {
-  //   let isMounted = true
-  //   if (conversation?.channel_url && isSendBirdConnected) {
-  //     isMessageLoading.value = withTiming(1, { duration: 100 })
-  //     if (!isMounted) return
-  //     // fetchMessagesByChannelUrl(conversation?.channel_url)
-  //     //   .then(() => {
-  //     //     isMessageLoading.value = withTiming(0, { duration: 100 })
-  //     //     markAsRead(conversation?.channel_url)
-  //     //   })
-  //     //   .catch(() => {
-  //     //     isMessageLoading.value = withTiming(0, { duration: 100 })
-  //     //   })
-  //   }
-  //   return () => {
-  //     isMounted = false
-  //   }
-  // }, [
-  //   conversation?.channel_url,
-  //   conversation?.last_message,
-  //   isSendBirdConnected,
-  // ])
+  useEffect(() => {
+      const toValue = is_initialization_completed ? 0 : 1
+    
+      isMessageLoading.value = withTiming(toValue, { duration: 100 })
+      
+    
+   
+  }, [
+    is_initialization_completed
+  ])
 
   useEffect(() => {
     if (keyboardVisible) {
