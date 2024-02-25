@@ -6,27 +6,30 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import _ from 'lodash'
 import rootReducer from './rootReducer'
 import { MESSAGE_QUERY_LIMIT } from '../constants'
-
-const persistConfig = {
-  key: 'root',
-  storage: AsyncStorage,
-  // Add Redux reducers to be whitelisted here
-  whitelist: ['auth', 'matches', 'likes'], // mathes and  auth will be persisted
-  
-}
 const messageTransform = createTransform(
-  // Transform state on its way to being serialized and persisted.
+
   (inboundState, key) => {
-    // Apply transformation only to the messages part of the state
-    if (key === 'messages') {
-      const transformedMessages = {};
+    
+
+    if (key === 'matches') {
+      
+      const matches: { [key: string]: any } = {}; // Define matches with an index signature
+      const transformedMessages: { [key: string]: any[] } = {};
       Object.keys(inboundState).forEach((messageKey) => {
-        // Ensure messages are sorted by date, assuming each message has a `date` property
-        const sortedMessages = _.orderBy(inboundState[messageKey], ['date'], ['desc']);
-        // Keep only the latest 30 messages
-        transformedMessages[messageKey] = sortedMessages.slice(0, MESSAGE_QUERY_LIMIT);
+        if(messageKey == 'messages'){
+          const messages = inboundState[messageKey]
+          Object.keys(messages).forEach((mKey) => {
+            const sortedMessages = _.orderBy(messages[mKey], ['date'], ['desc']); 
+            transformedMessages[mKey] = sortedMessages.slice(0, MESSAGE_QUERY_LIMIT);
+          })
+         
+          matches['messages'] = transformedMessages
+        } else {
+          matches[messageKey] = inboundState[messageKey]
+        }
+        
       });
-      return transformedMessages;
+      return matches;
     }
     return inboundState;
   },
@@ -34,7 +37,7 @@ const messageTransform = createTransform(
   null,
   // Define a custom state reconciler if needed
 );
-const persistedReducer = persistReducer({
+const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
   // Add Redux reducers to be whitelisted here
@@ -42,7 +45,9 @@ const persistedReducer = persistReducer({
   transforms: [
     messageTransform
   ]
-}, rootReducer)
+}
+
+const persistedReducer = persistReducer(persistConfig, rootReducer)
 
 const store = configureStore({
   reducer: persistedReducer,
