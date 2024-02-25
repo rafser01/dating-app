@@ -78,9 +78,11 @@ import { INIT_MESSAGE } from './components/INIT_MESSAGE'
 const FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.48)
 
 const MessageList = () => {
-  const { numberOfLine } = useSelector(
-    (state: RootState) => state.keyboardSlice
-  )
+  // const { numberOfLine } = useSelector(
+  //   (state: RootState) => state.keyboardSlice
+  // )
+  const [numberOfLine, setNumberOfLine] = useState<number>(0)
+
   const { messages: messagesList, isSendBirdConnected, conversation, grades } = useSelector(
     (state: RootState) => state.matches
   )
@@ -160,7 +162,7 @@ const MessageList = () => {
   //   queryKey: [`UserQuotes${conversationUser?.id}`],
   //   queryFn: () => getUserQuotes(conversationUser?.id),
   // })
-  const conversationUserQuotesData = matchedUserQuotes[conversationUser?.id || '']
+  const conversationUserQuotesData = matchedUserQuotes && matchedUserQuotes[conversationUser?.id || '']
   // NOTE: store matches in redux. So next time should not refetch
   // const {
   //   data: matches,
@@ -194,9 +196,7 @@ const MessageList = () => {
   // )
   // const dispatch = useDispatch<AppDispatch>()
 
-  const [messages, setConversationMessages] = useState<
-    IMessage[] | SendbirdIncomingMessage[]
-  >([])
+  
 
   // useEffect(() => { TODO: Should test and remove this part
   //   let isMounted = true
@@ -223,8 +223,7 @@ const MessageList = () => {
   const isDeleted =
     !friend || (conversationUser && conversationUser.deleted)
 
-  useEffect(() => {
-    let isMounted = true
+  const getMessages = () => {
     const formatMsgs = getFormattedMessages()
     let generatedMessageOccupied = false
     const formatMsgsWithStartTheChat = formatMsgs?.map((message) => {
@@ -247,26 +246,33 @@ const MessageList = () => {
       }
       return message
     })
+    return formatMsgsWithStartTheChat
+  }
+  useEffect(() => {
+    let isMounted = true
+
+    const formatMsgsWithStartTheChat = getFormattedMessages()
+    
     if (messages?.length != formatMsgsWithStartTheChat?.length) {
-      console.log('in setter------setConversationMessages-')
       if (formatMsgsWithStartTheChat && isMounted)
+
         setConversationMessages(formatMsgsWithStartTheChat)
     }
     return () => {
       isMounted = false
     }
   }, [
-    // messagesList[conversation?.channel_url],
-    messagesList[conversation?.channel_url]?.length,
-    // matches?.id,
+    messagesList[conversation?.channel_url],
+    // messagesList[conversation?.channel_url]?.length,
+    grades,
     conversationUserQuotesData,
-    conversation?.channel_url
+    // conversation?.channel_url,
+    conversationUser
   ])
-  // TODO: move formattedMessages code to Match.slice. So it will not update while rendering. 2. do not update state without changing data
-  console.log('render')
-  const getFormattedMessages = () => {
-    if (conversation?.channel_url && messagesList[conversation?.channel_url] && conversationUser && grades[conversation?.channel_url]?.grades) {
 
+  const getFormattedMessages = () => {
+    if (conversation?.channel_url &&grades && messagesList[conversation?.channel_url] && conversationUser && grades[conversation?.channel_url]?.grades) {
+      
       const formatMsgs =
         formatMessages(messagesList[conversation?.channel_url]) || []
  
@@ -275,6 +281,7 @@ const MessageList = () => {
       )
       
       if (sortedGrades && sortedGrades?.length > 1) {
+        
         const first_like_or_prompt = sortedGrades[0]
 
         const isInitialMessage = formatMsgs?.filter((item) =>
@@ -390,10 +397,14 @@ const MessageList = () => {
           }
         }
       }
+  
 
       return formatMsgs
     } 
   }
+  const [messages, setConversationMessages] = useState<
+    IMessage[] | SendbirdIncomingMessage[]
+  >(getMessages() || [])
   // whole screen up when text box increase
   // useEffect(() => {
   //   let isMounted = true
@@ -582,20 +593,25 @@ const MessageList = () => {
   //   }
   // }
 
-  const getMessageContainerStyle = (numberOfLine: number) => {
-    if (numberOfLine == 1) {
-      return styles.messageContainerPaddingLineOne
-    } else if (numberOfLine == 2) {
+  const getMessageContainerStyle = () => {
+    // if (numberOfLine == 1) {
+    //   return styles.messageContainerPaddingLineOne 
+  // }
+    if (numberOfLine == 2) {
       return styles.messageContainerPaddingLineTwo
     } else if (numberOfLine == 3) {
       return styles.messageContainerPaddingLineThree
     } else if (numberOfLine >= 4) {
       return styles.messageContainerPaddingLineFour
     } else {
-      return styles.messageContainerPaddingZero
+      return {paddingBottom: 12}
     }
+    // else {
+    //   return styles.messageContainerPaddingZero
+    // }
   }
 
+console.log('numberOfLine',numberOfLine)
   const isMessageLoading = useSharedValue(0)
   const loaderStyle = useAnimatedStyle(() => ({
     width: SCREEN_WIDTH,
@@ -618,8 +634,10 @@ const MessageList = () => {
   const containerStyle = useAnimatedStyle(() => ({
     marginBottom: interpolate(isKeyboardVisible.value, [0, 1], [24, 16]),
     flex: 1,
-    backgroundColor: palette.white
+    backgroundColor: palette.white,
   }))
+
+  
   return (
     <>
     <Animated.View
@@ -629,7 +647,7 @@ const MessageList = () => {
       </Animated.View>
 
       <GiftedChat
-        messagesContainerStyle={getMessageContainerStyle(numberOfLine)}
+        messagesContainerStyle={getMessageContainerStyle()}
         dateFormat="llll"
         scrollToBottom
         isTyping
@@ -756,6 +774,11 @@ const MessageList = () => {
                 onSend([{ text: message }])
               }}
               onTextChanged={props?.onTextChanged}
+              onLineNumberChange={(e) => {
+                if(e != numberOfLine){
+                  setNumberOfLine(e)
+                }
+              }}
               props={props}
               text={props?.text}
             />

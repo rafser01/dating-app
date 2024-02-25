@@ -14,7 +14,7 @@ import { TUpsertGradeResponse } from '../../fetchers/grades.types'
 import { TUser } from '../../fetchers/users.types'
 import { allocate_your_their_message } from './utilities'
 import { Matches } from '../../fetchers/matches/Maches.props'
-import { RootState } from '..'
+
 
 const initialState = {
   conversations: null as TConversationResponse | null,

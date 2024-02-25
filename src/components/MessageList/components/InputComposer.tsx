@@ -22,16 +22,18 @@ type Props = {
   composerProps: unknown
   onTextChanged: (v: string) => void
   setBottomOffset?: (v: number) => void
+  onLineNumberChange?: (v: number) => void
 }
 
 export const InputComposer: React.FC<Props> = ({
   composerInputRef,
   composerProps,
   onTextChanged,
+  onLineNumberChange
 }) => {
   const [text, setText] = useState('')
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const lineCount = useLineCount(text)
+  // const lineCount = useLineCount(text)
   const borderRadius = useSharedValue(30)
   const composerMinHeight = useSharedValue(44)
   const perLineHeight = useRef(Platform.OS == 'ios' ? 1 : 17)
@@ -59,6 +61,9 @@ export const InputComposer: React.FC<Props> = ({
         {...composerProps}
         multiline={true}
         onContentSizeChange={(event) => {
+          const contentHeight = event.nativeEvent.contentSize.height;
+          const lines = Math.trunc(contentHeight / FONT_SIZE);
+          onLineNumberChange && onLineNumberChange(lines)
           composerMinHeight.value = withTiming(
             default_height + event.nativeEvent.contentSize.height,
             { duration: 500 }

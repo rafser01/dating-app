@@ -60,7 +60,7 @@ const Component: React.FC<Props> = forwardRef(({ setLoadingEarlierMessage, setNo
 
       // 1
       const fetUserQuotes = (callBack) => {
-        if (!matchedUserQuotes[friend?.user_id] && friend?.user_id) {
+        if (matchedUserQuotes &&friend?.user_id && !matchedUserQuotes[friend?.user_id]) {
           getUserQuotes(friend.user_id).then((response: TUserQuote[]) => {
             dispatch(setMatchedUserQuotes({
               key: friend.user_id,
@@ -75,8 +75,10 @@ const Component: React.FC<Props> = forwardRef(({ setLoadingEarlierMessage, setNo
 
       // 2
       const fetchMatches = (callBack) => {
-        if (grades &&  !grades[channel_url]) {
+    
+        if ( !grades || !grades[channel_url]) {
           getMatch(channel_url).then((response: Matches) => {
+            
             dispatch(setGrades({
               key: channel_url, value: response
             }))
