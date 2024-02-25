@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, memo } from 'react'
 import { GiftedChat, IMessage, DayProps } from 'react-native-gifted-chat'
 import { useQuery } from 'react-query'
 import { Alert, Platform, StyleSheet, View } from 'react-native'
@@ -68,16 +68,16 @@ import { Box } from '../Box'
 import useKeyboardListener from '../../hooks/use-keyboardListener'
 import LikedImage from './components/LikedImage'
 import { INIT_MESSAGE } from './components/INIT_MESSAGE'
-type Props = {
-  authUser: TUser
-  conversation: TConversation
-}
+// type Props = {
+//   authUser: TUser
+//   conversation: TConversation
+// }
 /* Font Size - iPhone 11
  * Date & Time Font: 12.5
  */
 const FONT_SIZE = SCREEN_WIDTH * 0.0675 * (IS_BIG_SCREEN ? 0.425 : 0.48)
 
-const MessageList = ({  }: Props) => {
+const MessageList = () => {
   const { numberOfLine } = useSelector(
     (state: RootState) => state.keyboardSlice
   )
@@ -192,7 +192,7 @@ const MessageList = ({  }: Props) => {
   // const { messages: messagesList, isSendBirdConnected } = useSelector(
   //   (state: RootState) => state.matches
   // )
-  const dispatch = useDispatch<AppDispatch>()
+  // const dispatch = useDispatch<AppDispatch>()
 
   const [messages, setConversationMessages] = useState<
     IMessage[] | SendbirdIncomingMessage[]
@@ -460,6 +460,7 @@ const MessageList = ({  }: Props) => {
 
     const domesticPhoneNumber = domesticPhoneNumberContained(message)
     const foreignPhoneNumber = foreignPhoneNumberContained(message)
+    init_ref?.current?.sendMessage(conversationUser, message)
     if (domesticPhoneNumber) {
       ampli.sendDomesticPhoneNumber({
         phone: domesticPhoneNumber,
@@ -614,14 +615,15 @@ const MessageList = ({  }: Props) => {
   }))
 
   const isKeyboardVisible = useSharedValue(0)
+  const containerStyle = useAnimatedStyle(() => ({
+    marginBottom: interpolate(isKeyboardVisible.value, [0, 1], [24, 16]),
+    flex: 1,
+    backgroundColor: palette.white
+  }))
   return (
     <>
     <Animated.View
-      style={useAnimatedStyle(() => ({
-        marginBottom: interpolate(isKeyboardVisible.value, [0, 1], [24, 16]),
-        flex: 1,
-      }))}>
-    
+      style={containerStyle}>
       <Animated.View style={loaderStyle}>
         <Indicator color={palette.grey5} size={40} />
       </Animated.View>
@@ -768,7 +770,7 @@ const MessageList = ({  }: Props) => {
   )
 }
 
-export default MessageList
+export default  memo(MessageList, (preProps, newProps) => (true))
 
 export const styles = StyleSheet.create({
   imageStyle: {
