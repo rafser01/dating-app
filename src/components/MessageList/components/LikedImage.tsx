@@ -5,6 +5,7 @@ import { RestyleText } from '../../ReStyleText'
 import { Box } from '../../Box'
 import { SCREEN_WIDTH } from '../../../constants'
 import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
+import FastImage from 'react-native-fast-image'
 
 /*
  * font size - iphone 11
@@ -33,7 +34,7 @@ const LikedImage: React.FC<Props> = ({
 }) => {
   return (
     <View style={styles.imageContainer}>
-      <Image style={imageStyle} source={{ uri: source }} />
+      <FastImage style={imageStyle} source={{ uri: source }} />
       {text && (
         <Box
           style={[
