@@ -8,8 +8,11 @@ import Animated, {
 } from 'react-native-reanimated'
 import { palette, typography } from '../../../theme'
 import { SCREEN_WIDTH } from '../../../constants'
-import { IS_BIG_SCREEN, MAX_NUMBER_OF_LINES, MINIMUM_HEIGHT } from '../../../constants/breakpoint'
-import { useLineCount } from '../../../hooks/use-inputLineCount/useLineCount'
+import {
+  IS_BIG_SCREEN,
+  MAX_NUMBER_OF_LINES,
+  MINIMUM_HEIGHT,
+} from '../../../constants/breakpoint'
 
 /*
  * font size - iphone 11
@@ -29,11 +32,10 @@ export const InputComposer: React.FC<Props> = ({
   composerInputRef,
   composerProps,
   onTextChanged,
-  onLineNumberChange
+  onLineNumberChange,
 }) => {
   const [text, setText] = useState('')
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  // const lineCount = useLineCount(text)
+
   const borderRadius = useSharedValue(30)
   const composerMinHeight = useSharedValue(MINIMUM_HEIGHT)
   const perLineHeight = useRef(Platform.OS == 'ios' ? 1 : 17)
@@ -48,7 +50,7 @@ export const InputComposer: React.FC<Props> = ({
     height: composerMinHeight.value,
     justifyContent: 'center',
     paddingHorizontal: 20,
-    maxHeight:composerMinHeight.value,
+    maxHeight: composerMinHeight.value,
     //   default_height + perLineHeight.current * MAX_NUMBER_OF_LINES <= (MAX_NUMBER_OF_LINES * FONT_SIZE)
     //     ? 43
     //     : default_height + perLineHeight.current * MAX_NUMBER_OF_LINES,
@@ -62,10 +64,13 @@ export const InputComposer: React.FC<Props> = ({
         multiline={true}
         value={text}
         onContentSizeChange={(event) => {
-          const contentHeight = event.nativeEvent.contentSize.height;
-          const lines = Math.trunc(contentHeight / FONT_SIZE);
+          const contentHeight = event.nativeEvent.contentSize.height
+          const lines = Math.trunc(contentHeight / FONT_SIZE)
           onLineNumberChange && onLineNumberChange(lines)
-          const height = lines <= MAX_NUMBER_OF_LINES ? lines * (FONT_SIZE * 1.5) : MAX_NUMBER_OF_LINES * (FONT_SIZE* 1.5) 
+          const height =
+            lines <= MAX_NUMBER_OF_LINES
+              ? lines * (FONT_SIZE * 1.5)
+              : MAX_NUMBER_OF_LINES * (FONT_SIZE * 1.5)
           composerMinHeight.value = withTiming(
             height < MINIMUM_HEIGHT ? MINIMUM_HEIGHT : height,
             { duration: 300 }

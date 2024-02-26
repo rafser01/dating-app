@@ -1,14 +1,11 @@
-import { QueryClient } from 'react-query'
 import * as Notifications from 'expo-notifications'
 
 import { getCounters } from '../../fetchers/users'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
-import store from '../../store'
-import { getUserInterestedThunk } from '../../store/likes'
 
 const useNotificationBadge = () => {
-  const updateBadge = async (queryClient: null | QueryClient) => {
+  const updateBadge = async () => {
     let countersData
     try {
       countersData = await getCounters()

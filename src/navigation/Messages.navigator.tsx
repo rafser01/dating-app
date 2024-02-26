@@ -41,7 +41,6 @@ export function MessagesNavigator({ route }: any) {
 
   return (
     <Tab.Navigator
-      
       initialRouteName="CHATS_SCREEN"
       screenOptions={{
         tabBarActiveTintColor: theme.colors.primary,
@@ -58,8 +57,7 @@ export function MessagesNavigator({ route }: any) {
           height: 1.5,
           width: 65,
         },
-      }}
-      >
+      }}>
       <Tab.Screen
         name="CHATS_SCREEN"
         component={MessageList}

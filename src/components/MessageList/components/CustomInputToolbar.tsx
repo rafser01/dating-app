@@ -40,7 +40,7 @@ export const CustomInputToolbar: React.FC<Props> = ({
   onTextChanged,
   composerInputRef,
   source = 'chat',
-  onLineNumberChange
+  onLineNumberChange,
 }) => {
   const DynamicView = Platform.OS == 'ios' ? KeyboardAvoidingView : View
   const dispatch = useDispatch()

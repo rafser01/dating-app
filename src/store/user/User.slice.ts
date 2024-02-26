@@ -42,7 +42,7 @@ const initialState = {
   howToReachSurveySeenSequence: [] as { time: number }[],
   seenEnablePushNotificationPreferences: [] as { time: number }[],
   userQuotes: [] as TUserQuote[],
-  matchedUserQuotes: {} as {[key: string]: TUserQuote[]}
+  matchedUserQuotes: {} as { [key: string]: TUserQuote[] },
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -251,14 +251,17 @@ const UserSlice = createSlice({
     updateUserQuotes: (state, { payload }: PayloadAction<TUserQuote[]>) => {
       state.userQuotes = payload
     },
-    setMatchedUserQuotes: (state, {payload}: PayloadAction<{key: string, value: TUserQuote[]}>) => {
-      if(!state.matchedUserQuotes?.[payload.key]) {
+    setMatchedUserQuotes: (
+      state,
+      { payload }: PayloadAction<{ key: string; value: TUserQuote[] }>
+    ) => {
+      if (!state.matchedUserQuotes?.[payload.key]) {
         state.matchedUserQuotes = {
           ...state.matchedUserQuotes,
-          [payload.key]: payload.value
+          [payload.key]: payload.value,
         }
       }
-    }
+    },
   },
   name: 'authSlice',
   extraReducers: (builder) => {
@@ -320,6 +323,6 @@ export const {
   updateHowToReachSurveySeenSequence,
   updateSeenEnablePushNotificationPreferences,
   updateUserQuotes,
-  setMatchedUserQuotes
+  setMatchedUserQuotes,
 } = UserSlice.actions
 export default UserSlice.reducer

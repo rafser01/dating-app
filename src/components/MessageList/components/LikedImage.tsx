@@ -1,4 +1,4 @@
-import { Image, ImageStyle, StyleProp, StyleSheet, View } from 'react-native'
+import { ImageStyle, StyleProp, StyleSheet, View } from 'react-native'
 import React from 'react'
 import { palette, typography } from '../../../theme'
 import { RestyleText } from '../../ReStyleText'

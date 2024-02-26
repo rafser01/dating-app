@@ -3,8 +3,7 @@ import React, { Dispatch, SetStateAction } from 'react'
 
 import DiscoverScreen from '../screens/Discover'
 import { palette } from '../theme/palette'
-import MessageHeader from './components/MessageHeader'
-import { MessagesNavigator } from './Messages.navigator'
+
 import { HomeParamList } from './Navigation.type'
 import { AddEmail } from '../screens/SignUpEmail/AddEmail'
 import { useSelector } from 'react-redux'
