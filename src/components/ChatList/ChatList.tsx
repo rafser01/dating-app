@@ -86,7 +86,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
       isExpandingTheirTern.value = withTiming(0, { duration: 100 })
     }
     if (isExpandingYourTern.value && !yourTernConversations?.length) {
-      isExpandingYourTern.value = withTiming(0, { duration: 100 })
+      isExpandingYourTern.value = withTiming(0, { duration: 300 })
     }
   }, [yourTernConversations?.length, theirTernConversation?.length])
 
@@ -141,10 +141,12 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
       marginTop: theirTurnViewGroupMarginTop.value,
       paddingTop: 10,
     }
-  }, [yourTernConversations?.length])
+  }, [yourTernConversations])
   useEffect(() => {
+    
     if (yourTernConversations?.length == 0) {
-      theirTurnViewGroupMarginTop.value = -70
+      
+      theirTurnViewGroupMarginTop.value = withTiming(-70, {duration: 300})
     } else {
       theirTurnViewGroupMarginTop.value = 0
     }
@@ -186,7 +188,18 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
     borderBottomColor: palette.grey13,
     borderBottomWidth: interpolate(stickyHeaderOpacity.value, [0, 1], [0, 0.2]),
   }))
-
+  
+  const yourTurnDividerStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(
+      isExpandingYourTern.value,
+      [0, 1],
+      [0, 1]
+    ),
+    marginHorizontal: 20,
+    height: 1,
+    backgroundColor: palette.grey6,
+    marginTop: 10,
+  }), [isExpandingYourTern.value])
   return (
     <>
       {isConversationsLoading && <FullScreenLoader />}
@@ -205,7 +218,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
         <Box style={dynamicCSS('marginBottom', '5%')}>
           <TabHeader title={translate('matches.title')}></TabHeader>
         </Box>
-        <Box style={dynamicCSS('marginBottom', 10)}>
+        <Animated.View style={dynamicCSS('marginBottom', 10)}>
           {/** Your Tern */}
           {
             <>
@@ -231,17 +244,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
               </TouchableOpacity>
 
               <Animated.View
-                style={useAnimatedStyle(() => ({
-                  opacity: interpolate(
-                    isExpandingYourTern.value,
-                    [0, 1],
-                    [0, 1]
-                  ),
-                  marginHorizontal: 20,
-                  height: 1,
-                  backgroundColor: palette.grey6,
-                  marginTop: 10,
-                }))}
+                style={yourTurnDividerStyle}
               />
             </>
           }
@@ -257,7 +260,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
               />
             ))}
           </Animated.View>
-        </Box>
+        </Animated.View>
 
         <Animated.View style={theirTurnViewGroup}>
           {/** Their Tern */}
