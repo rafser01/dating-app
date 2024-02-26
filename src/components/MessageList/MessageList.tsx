@@ -81,7 +81,7 @@ const MessageList = () => {
   // const { numberOfLine } = useSelector(
   //   (state: RootState) => state.keyboardSlice
   // )
-  const [numberOfLine, setNumberOfLine] = useState<number>(0)
+
 
   const { messages: messagesList, isSendBirdConnected, conversation, grades } = useSelector(
     (state: RootState) => state.matches
@@ -593,25 +593,29 @@ const MessageList = () => {
   //   }
   // }
 
-  const getMessageContainerStyle = () => {
-    // if (numberOfLine == 1) {
-    //   return styles.messageContainerPaddingLineOne 
+  // const getMessageContainerStyle = () => {
+  //   // if (numberOfLine == 1) {
+  //   //   return styles.messageContainerPaddingLineOne 
+  // // }
+  //   if (numberOfLine == 2) {
+  //     return styles.messageContainerPaddingLineTwo
+  //   } else if (numberOfLine == 3) {
+  //     return styles.messageContainerPaddingLineThree
+  //   } else if (numberOfLine >= 4) {
+  //     return styles.messageContainerPaddingLineFour
+  //   } else {
+  //     return {paddingBottom: 12}
+  //   }
+  //   // else {
+  //   //   return styles.messageContainerPaddingZero
+  //   // }
   // }
-    if (numberOfLine == 2) {
-      return styles.messageContainerPaddingLineTwo
-    } else if (numberOfLine == 3) {
-      return styles.messageContainerPaddingLineThree
-    } else if (numberOfLine >= 4) {
-      return styles.messageContainerPaddingLineFour
-    } else {
-      return {paddingBottom: 12}
-    }
-    // else {
-    //   return styles.messageContainerPaddingZero
-    // }
-  }
+  const paddingBottomValueOfMessageContainer = useSharedValue(12)
+  const messageContainerStyle = useAnimatedStyle(() => ({
+    paddingBottom: paddingBottomValueOfMessageContainer.value
+  }))
 
-console.log('numberOfLine',numberOfLine)
+
   const isMessageLoading = useSharedValue(0)
   const loaderStyle = useAnimatedStyle(() => ({
     width: SCREEN_WIDTH,
@@ -647,7 +651,7 @@ console.log('numberOfLine',numberOfLine)
       </Animated.View>
 
       <GiftedChat
-        messagesContainerStyle={getMessageContainerStyle()}
+        messagesContainerStyle={messageContainerStyle}
         dateFormat="llll"
         scrollToBottom
         isTyping
@@ -775,8 +779,26 @@ console.log('numberOfLine',numberOfLine)
               }}
               onTextChanged={props?.onTextChanged}
               onLineNumberChange={(e) => {
-                if(e != numberOfLine){
-                  setNumberOfLine(e)
+                // if(e != numberOfLine){
+                //   setNumberOfLine(e)
+                // }
+                // if (numberOfLine == 2) {
+                //   return styles.messageContainerPaddingLineTwo
+                // } else if (numberOfLine == 3) {
+                //   return styles.messageContainerPaddingLineThree
+                // } else if (numberOfLine >= 4) {
+                //   return styles.messageContainerPaddingLineFour
+                const duration = 200
+                if(e == 2){
+                  paddingBottomValueOfMessageContainer.value = withTiming(25, {duration})
+                } else if(e == 3){
+                  paddingBottomValueOfMessageContainer.value = withTiming(45, {duration})
+                } else if(e == 4){
+                  paddingBottomValueOfMessageContainer.value = withTiming(55, {duration})
+                } else if(e >= 4){
+                  paddingBottomValueOfMessageContainer.value = withTiming(65, {duration})
+                }else {
+                  paddingBottomValueOfMessageContainer.value = withTiming(12, {duration})
                 }
               }}
               props={props}
@@ -793,7 +815,7 @@ console.log('numberOfLine',numberOfLine)
   )
 }
 
-export default  memo(MessageList, (preProps, newProps) => (true))
+export default  memo(MessageList, () => (true))
 
 export const styles = StyleSheet.create({
   imageStyle: {
@@ -839,19 +861,19 @@ export const styles = StyleSheet.create({
    * Line 3: 45
    * Line 4: 50
    */
-  messageContainerPaddingZero: {
-    paddingBottom: 0,
-  },
-  messageContainerPaddingLineOne: {
-    paddingBottom: 12,
-  },
-  messageContainerPaddingLineTwo: {
-    paddingBottom: 25,
-  },
-  messageContainerPaddingLineThree: {
-    paddingBottom: 45,
-  },
-  messageContainerPaddingLineFour: {
-    paddingBottom: 50,
-  },
+  // messageContainerPaddingZero: {
+  //   paddingBottom: 0,
+  // },
+  // messageContainerPaddingLineOne: {
+  //   paddingBottom: 12,
+  // },
+  // messageContainerPaddingLineTwo: {
+  //   paddingBottom: 25,
+  // },
+  // messageContainerPaddingLineThree: {
+  //   paddingBottom: 45,
+  // },
+  // messageContainerPaddingLineFour: {
+  //   paddingBottom: 50,
+  // },
 })

@@ -27,35 +27,38 @@ import { Box } from '../../components/Box'
 import { dynamicCSS } from '../../utils/styleUtils'
 
 const ProfileScreen = ({ navigation }: ProfileProps) => {
-  const { user: authUser } = useSelector((state: RootState) => state.auth)
+  const { user: authUser, users, matchedUserQuotes } = useSelector((state: RootState) => state.auth)
   const { conversation } = useSelector((state: RootState) => state.matches)
   const inputChatRef = useRef()
   const conversationUserChat = conversation?.members?.find(
     (member) => member?.user_id !== authUser?.id
   )
-  const [user, setUser] = useState<RecommendedUser>()
+  const u = users[conversationUserChat?.user_id || ""] || {}
+  const [user, ] = useState<RecommendedUser>({...u , quotes: matchedUserQuotes[u.id]}|| {})
 
-  const { data: conversationUser } = useQuery<TUser, Error>({
-    queryKey: ['UserProfile', conversationUserChat?.user_id],
-    queryFn: () => getUserProfile(conversationUserChat?.user_id || ''),
-    enabled: !!conversationUserChat,
-  })
-  const { data: userQuotesData, isLoading } = useQuery<TUserQuote[], Error>({
-    queryKey: [`UserQuotes${conversationUser?.id}`],
-    queryFn: () => getUserQuotes(conversationUser?.id),
-    enabled: !conversationUser,
-  })
+  // const { data: conversationUser } = useQuery<TUser, Error>({
+  //   queryKey: ['UserProfile', conversationUserChat?.user_id],
+  //   queryFn: () => getUserProfile(conversationUserChat?.user_id || ''),
+  //   enabled: !!conversationUserChat,
+  // })
+  // const { data: userQuotesData, isLoading } = useQuery<TUserQuote[], Error>({
+  //   queryKey: [`UserQuotes${user?.id}`],
+  //   queryFn: () => getUserQuotes(user?.id),
+  //   enabled: true,
+  // })
 
-  useEffect(() => {
-    if (conversationUser) {
-      if (userQuotesData) {
-        setUser({ ...conversationUser, quotes: userQuotesData })
-      }
-    }
-  }, [conversationUser, userQuotesData, isLoading])
+  // useEffect(() => {
+    
+  //   // if (conversationUser) {
+  //     if (userQuotesData) {
+  //       console.log('-----------', '', user?.id, userQuotesData?.length)
+  //       setUser({ ...user, quotes: userQuotesData })
+  //     }
+  //   // }
+  // }, [ userQuotesData, isLoading])
 
   const isDeleted =
-    !conversationUserChat || (conversationUser && conversationUser.deleted)
+    !conversationUserChat || (user && user.deleted)
 
   const { sendMessageByChannel } = useSendbirdContext()
 
@@ -69,7 +72,7 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
       )
       return
     }
-    if (!conversationUser) {
+    if (!user) {
       Alert.alert(translate('common.conversationUserNotFound'))
       captureException(
         new Error('conversationUser not found'),
@@ -81,21 +84,18 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
     if (!message) {
       return
     }
-    sendMessageByChannel(conversation?.channel_url, conversationUser, message)
+    sendMessageByChannel(conversation?.channel_url, user, message)
     setTimeout(() => {
       navigation.navigate('CHATS_SCREEN')
       Keyboard.dismiss()
     }, 500)
   }
 
-  if (!conversationUser && !isDeleted) {
-    // TODO: loading
-    return null
-  }
-  if (isLoading) {
-    return <FullScreenLoader />
-  }
-
+ 
+  // if (isLoading) {
+  //   return <FullScreenLoader />
+  // }
+  console.log('null')
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -106,7 +106,7 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
         <ProfileContainer>
           <ProfileCenteredText>
             <Text>
-              {conversationUser?.first_name || 'User'} has deleted their account
+              {user?.first_name || 'User'} has deleted their account
             </Text>
           </ProfileCenteredText>
         </ProfileContainer>
@@ -126,7 +126,7 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
           <Animated.View style={dynamicCSS('zIndex', 1)}>
             <InputChat
               ref={inputChatRef}
-              isSendVisible={conversationUser ? true : false}
+              isSendVisible={user ? true : false}
               onSend={(message: string) => {
                 handleSend(message)
               }}

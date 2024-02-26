@@ -1,0 +1,30 @@
+diff --git a/node_modules/react-native-gifted-chat/lib/GiftedChat.js b/node_modules/react-native-gifted-chat/lib/GiftedChat.js
+index 9951cd8..a9810f7 100644
+--- a/node_modules/react-native-gifted-chat/lib/GiftedChat.js
++++ b/node_modules/react-native-gifted-chat/lib/GiftedChat.js
+@@ -23,6 +23,7 @@ import { Send } from './Send';
+ import { SystemMessage } from './SystemMessage';
+ import { Time } from './Time';
+ import * as utils from './utils';
++import Animated from 'react-native-reanimated';
+ dayjs.extend(localizedFormat);
+ function GiftedChat(props) {
+     const { messages = [], text = undefined, initialText = '', isTyping, messageIdGenerator = () => uuid.v4(), user = {}, onSend = () => { }, locale = 'en', renderLoading = null, actionSheet = null, textInputProps = {}, renderChatFooter = null, renderInputToolbar = null, renderAccessory = null, isKeyboardInternallyHandled = true, bottomOffset = null, minInputToolbarHeight = 44, keyboardShouldPersistTaps = Platform.select({
+@@ -181,7 +182,7 @@ function GiftedChat(props) {
+     };
+     const renderMessages = () => {
+         const { messagesContainerStyle, ...messagesContainerProps } = props;
+-        const fragment = (<View style={[
++        const fragment = (<Animated.View style={[
+                 typeof state.messagesContainerHeight === 'number' && {
+                     height: state.messagesContainerHeight,
+                 },
+@@ -196,7 +197,7 @@ function GiftedChat(props) {
+                 onKeyboardDidHide: onKeyboardDidHide,
+             }} messages={state.messages} forwardRef={messageContainerRef} isTyping={isTyping}/>
+         {_renderChatFooter()}
+-      </View>);
++      </Animated.View>);
+         return isKeyboardInternallyHandled ? (<KeyboardAvoidingView enabled>{fragment}</KeyboardAvoidingView>) : (fragment);
+     };
+     const _onSend = (messages = [], shouldResetInputToolbar = false) => {
