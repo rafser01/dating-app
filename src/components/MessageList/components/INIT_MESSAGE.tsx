@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useEffect, useImperativeHandle } from 'react'
+import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { useSelector } from 'react-redux'
 import { AppDispatch, RootState, setMatchedUserQuotes, setUsers } from '../../../store'
 import { useSendbirdContext } from '../../../contexts/senbird'
@@ -14,6 +14,7 @@ import { getUserQuotes } from '../../../fetchers/user_quotes'
 import { TUserQuote } from '../../../fetchers/user_quotes.types'
 import { getMatch } from '../../../fetchers/matches'
 import { Matches } from '../../../fetchers/matches/Maches.props'
+import { compareAndDispatchIfChanged } from '../../../navigation/utils/diffs'
 
 /**
  * Checklist
@@ -26,9 +27,10 @@ type Props = {
   setLoadingEarlierMessage: SetFunction
   setNoMoreMessages: SetFunction
   compareAndUpdate: (me: TUser, friend: TUser) => void
+  is_initialization_completed?: boolean
 }
 
-const Component: React.FC<Props> = forwardRef(({ setLoadingEarlierMessage, setNoMoreMessages, setInitializationStatus, compareAndUpdate }, ref) => {
+const Component: React.FC<Props> = forwardRef(({ setLoadingEarlierMessage, setNoMoreMessages, setInitializationStatus, compareAndUpdate, is_initialization_completed }, ref) => {
 
   const {
     setUser,
@@ -45,7 +47,7 @@ const Component: React.FC<Props> = forwardRef(({ setLoadingEarlierMessage, setNo
     (member) => member?.user_id !== logged_in_user?.id
   )
 
-
+  const existing_data = useRef([]) // ['users', 'quotes']
 
   const init = () => {
     if (!friend?.user_id || !channel_url) return
@@ -60,7 +62,7 @@ const Component: React.FC<Props> = forwardRef(({ setLoadingEarlierMessage, setNo
 
       // 1
       const fetUserQuotes = (callBack) => {
-        if (matchedUserQuotes &&friend?.user_id && !matchedUserQuotes[friend?.user_id]) {
+        if (matchedUserQuotes && friend?.user_id && !matchedUserQuotes[friend?.user_id]) {
           getUserQuotes(friend.user_id).then((response: TUserQuote[]) => {
             dispatch(setMatchedUserQuotes({
               key: friend.user_id,
@@ -70,15 +72,16 @@ const Component: React.FC<Props> = forwardRef(({ setLoadingEarlierMessage, setNo
           })
         } else {
           callBack()
+          existing_data.current.push('quotes')
         }
       }
 
       // 2
       const fetchMatches = (callBack) => {
-    
-        if ( !grades || !grades[channel_url]) {
+
+        if (!grades || !grades[channel_url]) {
           getMatch(channel_url).then((response: Matches) => {
-            
+
             dispatch(setGrades({
               key: channel_url, value: response
             }))
@@ -98,10 +101,11 @@ const Component: React.FC<Props> = forwardRef(({ setLoadingEarlierMessage, setNo
       } else {
         compareAndUpdate({}, users[friend?.user_id])
         fetUserQuotes(() => fetchMatches(fetchMessages))
+        existing_data.current.push('users')
       }
 
 
-      
+
     }
 
 
@@ -112,7 +116,7 @@ const Component: React.FC<Props> = forwardRef(({ setLoadingEarlierMessage, setNo
 
 
 
- 
+
 
 
 
@@ -120,14 +124,38 @@ const Component: React.FC<Props> = forwardRef(({ setLoadingEarlierMessage, setNo
   useEffect(() => {
     init()
   }, [channel_url, friend?.user_id])
+  useEffect(() => {
+    if (is_initialization_completed) {
+      if (existing_data.current.includes('users') && friend?.user_id) {
+        getUserProfile(friend.user_id).then(response => {
+          console.log('inside getUserProfile')
+          compareAndDispatchIfChanged(response, users[friend?.user_id], () => {
+            dispatch(setUsers(response))
+          })
+        })
+      }
+      if (existing_data.current.includes('quotes') && friend?.user_id) {
+        getUserQuotes(friend.user_id).then((response: TUserQuote[]) => {
+          console.log('inside getUserQuotes')
+          compareAndDispatchIfChanged(response, matchedUserQuotes[friend?.user_id], () => {
+            dispatch(setMatchedUserQuotes({
+              key: friend.user_id,
+              value: response
+            }))
+          })
+        })
+      }
+    }
+  }, [is_initialization_completed])
+
   useImperativeHandle(ref, () => ({
     refetchEarlierMessage: () => {
 
       const channelUrl = channel_url
       if (!channelUrl) return
       const config = message_configs[channel_url]
-      if (config && config?.hasMore ) return
-      if(listQuery?.isLoading) return
+      if (config && config?.hasMore) return
+      if (listQuery?.isLoading) return
 
       if (listQuery?.hasMore) {
         setLoadingEarlierMessage(true)
@@ -168,7 +196,7 @@ const Component: React.FC<Props> = forwardRef(({ setLoadingEarlierMessage, setNo
         }))
       }
     },
-    
+
     sendMessage: async (user: TUser,
       message: string) => {
       try {

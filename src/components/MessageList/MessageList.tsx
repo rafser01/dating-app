@@ -810,7 +810,8 @@ const MessageList = () => {
         minInputToolbarHeight={isDeleted ? 0 : undefined}
       />
     </Animated.View>
-    <INIT_MESSAGE setInitializationStatus={setInitializationStatus} compareAndUpdate={compareAndUpdate} ref={init_ref}  setLoadingEarlierMessage={setLoadingEarlierMessage} setNoMoreMessages={setNoMoreMessages} />
+    <INIT_MESSAGE is_initialization_completed={is_initialization_completed}  setInitializationStatus={setInitializationStatus} compareAndUpdate={compareAndUpdate} ref={init_ref} 
+     setLoadingEarlierMessage={setLoadingEarlierMessage} setNoMoreMessages={setNoMoreMessages} />
     </>
   )
 }
