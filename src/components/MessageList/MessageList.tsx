@@ -610,7 +610,7 @@ const MessageList = () => {
   //   //   return styles.messageContainerPaddingZero
   //   // }
   // }
-  const paddingBottomValueOfMessageContainer = useSharedValue(12)
+  const paddingBottomValueOfMessageContainer = useSharedValue((1 * FONT_SIZE * 1.6))
   const messageContainerStyle = useAnimatedStyle(() => ({
     paddingBottom: paddingBottomValueOfMessageContainer.value
   }))
@@ -658,7 +658,7 @@ const MessageList = () => {
         infiniteScroll
         isCustomViewBottom={true}
         placeholder={translate('common.sendAMessage')}
-        // bottomOffset={IS_IOS ? bottomOffset : undefined}
+        bottomOffset={-10}
         onSend={(ms: IMessage[]) => {
           ms.forEach(async (message: IMessage) => {
             await handleSend(message.text)
@@ -788,18 +788,23 @@ const MessageList = () => {
                 //   return styles.messageContainerPaddingLineThree
                 // } else if (numberOfLine >= 4) {
                 //   return styles.messageContainerPaddingLineFour
-                const duration = 200
-                if(e == 2){
-                  paddingBottomValueOfMessageContainer.value = withTiming(25, {duration})
-                } else if(e == 3){
-                  paddingBottomValueOfMessageContainer.value = withTiming(45, {duration})
-                } else if(e == 4){
-                  paddingBottomValueOfMessageContainer.value = withTiming(55, {duration})
-                } else if(e >= 4){
-                  paddingBottomValueOfMessageContainer.value = withTiming(65, {duration})
-                }else {
-                  paddingBottomValueOfMessageContainer.value = withTiming(12, {duration})
+                const duration = 300
+                if(e <=5){
+                  paddingBottomValueOfMessageContainer.value = withTiming(e * (FONT_SIZE * 1.6), {duration})
+                  
                 }
+                // return
+                // if(e == 2){
+                //   paddingBottomValueOfMessageContainer.value = withTiming(25, {duration})
+                // } else if(e == 3){
+                //   paddingBottomValueOfMessageContainer.value = withTiming(45, {duration})
+                // } else if(e == 4){
+                //   paddingBottomValueOfMessageContainer.value = withTiming(55, {duration})
+                // } else if(e >= 4){
+                //   paddingBottomValueOfMessageContainer.value = withTiming(65, {duration})
+                // }else {
+                //   paddingBottomValueOfMessageContainer.value = withTiming(12, {duration})
+                // }
               }}
               props={props}
               text={props?.text}

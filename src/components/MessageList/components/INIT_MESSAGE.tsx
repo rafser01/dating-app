@@ -128,7 +128,7 @@ const Component: React.FC<Props> = forwardRef(({ setLoadingEarlierMessage, setNo
     if (is_initialization_completed) {
       if (existing_data.current.includes('users') && friend?.user_id) {
         getUserProfile(friend.user_id).then(response => {
-          console.log('inside getUserProfile')
+         
           compareAndDispatchIfChanged(response, users[friend?.user_id], () => {
             dispatch(setUsers(response))
           })
@@ -136,7 +136,7 @@ const Component: React.FC<Props> = forwardRef(({ setLoadingEarlierMessage, setNo
       }
       if (existing_data.current.includes('quotes') && friend?.user_id) {
         getUserQuotes(friend.user_id).then((response: TUserQuote[]) => {
-          console.log('inside getUserQuotes')
+         
           compareAndDispatchIfChanged(response, matchedUserQuotes[friend?.user_id], () => {
             dispatch(setMatchedUserQuotes({
               key: friend.user_id,

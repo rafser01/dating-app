@@ -8,7 +8,7 @@ import Animated, {
 } from 'react-native-reanimated'
 import { palette, typography } from '../../../theme'
 import { SCREEN_WIDTH } from '../../../constants'
-import { IS_BIG_SCREEN } from '../../../constants/breakpoint'
+import { IS_BIG_SCREEN, MAX_NUMBER_OF_LINES, MINIMUM_HEIGHT } from '../../../constants/breakpoint'
 import { useLineCount } from '../../../hooks/use-inputLineCount/useLineCount'
 
 /*
@@ -35,9 +35,9 @@ export const InputComposer: React.FC<Props> = ({
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   // const lineCount = useLineCount(text)
   const borderRadius = useSharedValue(30)
-  const composerMinHeight = useSharedValue(44)
+  const composerMinHeight = useSharedValue(MINIMUM_HEIGHT)
   const perLineHeight = useRef(Platform.OS == 'ios' ? 1 : 17)
-  const default_height = Platform.OS == 'ios' ? 26 : 17
+  const default_height = Platform.OS == 'ios' ? 30 : 17
   const containerStyle = useAnimatedStyle(() => ({
     borderRadius: borderRadius.value,
     borderWidth: 1,
@@ -48,10 +48,10 @@ export const InputComposer: React.FC<Props> = ({
     height: composerMinHeight.value,
     justifyContent: 'center',
     paddingHorizontal: 20,
-    maxHeight:
-      default_height + perLineHeight.current * 4 <= 50
-        ? 43
-        : default_height + perLineHeight.current * 4,
+    maxHeight:composerMinHeight.value,
+    //   default_height + perLineHeight.current * MAX_NUMBER_OF_LINES <= (MAX_NUMBER_OF_LINES * FONT_SIZE)
+    //     ? 43
+    //     : default_height + perLineHeight.current * MAX_NUMBER_OF_LINES,
     maxWidth: SCREEN_WIDTH - SCREEN_WIDTH * 0.07 - SCREEN_WIDTH * 0.15,
   }))
   return (
@@ -60,13 +60,15 @@ export const InputComposer: React.FC<Props> = ({
         ref={composerInputRef}
         {...composerProps}
         multiline={true}
+        value={text}
         onContentSizeChange={(event) => {
           const contentHeight = event.nativeEvent.contentSize.height;
           const lines = Math.trunc(contentHeight / FONT_SIZE);
           onLineNumberChange && onLineNumberChange(lines)
+          const height = lines <= MAX_NUMBER_OF_LINES ? lines * (FONT_SIZE * 1.5) : MAX_NUMBER_OF_LINES * (FONT_SIZE* 1.5) 
           composerMinHeight.value = withTiming(
-            default_height + event.nativeEvent.contentSize.height,
-            { duration: 500 }
+            height < MINIMUM_HEIGHT ? MINIMUM_HEIGHT : height,
+            { duration: 300 }
           )
           if (default_height + event.nativeEvent.contentSize.height > 55) {
             borderRadius.value = withTiming(15, { duration: 500 })
