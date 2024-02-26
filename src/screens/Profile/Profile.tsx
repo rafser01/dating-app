@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Alert, Keyboard } from 'react-native'
 import { KeyboardAvoidingView, Platform, StyleSheet } from 'react-native'
 
@@ -21,6 +21,7 @@ import { RootState } from '../../store'
 import { Box } from '../../components/Box'
 
 import { dynamicCSS } from '../../utils/styleUtils'
+import { isEqual } from 'lodash'
 
 const ProfileScreen = ({ navigation }: ProfileProps) => {
   const {
@@ -34,9 +35,15 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
     (member) => member?.user_id !== authUser?.id
   )
   const u = users[conversationUserChat?.user_id || ''] || {}
-  const [user] = useState<RecommendedUser>(
+  const [user, setUser] = useState<RecommendedUser>(
     { ...u, quotes: matchedUserQuotes[u.id] } || {}
   )
+  useEffect(() => {
+    if (!conversationUserChat) return
+    if (!isEqual(user, users[conversationUserChat?.user_id])) {
+      setUser(users[conversationUserChat?.user_id])
+    }
+  }, [users])
 
   const isDeleted = !conversationUserChat || (user && user.deleted)
 

@@ -76,7 +76,7 @@ const MessageList = () => {
   } = useSelector((state: RootState) => state.matches)
 
   const [is_initialization_completed, setInitializationStatus] = useState(
-    messagesList[conversation?.channel_url] ? true : false
+    messagesList?.[conversation?.channel_url ?? ''] ? true : false
   )
   const { keyboardVisible } = useKeyboardListener()
 
@@ -102,7 +102,7 @@ const MessageList = () => {
   const compareAndUpdate = (origin: TUser | unknown, updated: TUser) => {
     const exist = conversationUser ? conversationUser : origin
 
-    if (Object.keys(diff(exist, updated))?.length) {
+    if (Object.keys(diff(exist as TUser, updated))?.length) {
       setConversationUser(updated)
     }
   }
@@ -115,7 +115,10 @@ const MessageList = () => {
   }, [])
 
   const conversationUserQuotesData =
-    matchedUserQuotes && matchedUserQuotes[conversationUser?.id || '']
+    (conversationUser?.id &&
+      matchedUserQuotes &&
+      matchedUserQuotes?.[conversationUser?.id ?? '']) ||
+    []
 
   const isDeleted = !friend || (conversationUser && conversationUser.deleted)
 
@@ -157,7 +160,7 @@ const MessageList = () => {
       isMounted = false
     }
   }, [
-    messagesList[conversation?.channel_url],
+    messagesList?.[conversation?.channel_url ?? ''],
     // messagesList[conversation?.channel_url]?.length,
     grades,
     conversationUserQuotesData,
@@ -174,10 +177,13 @@ const MessageList = () => {
       grades[conversation?.channel_url]?.grades
     ) {
       const formatMsgs =
-        formatMessages(messagesList[conversation?.channel_url]) || []
+        (conversation?.channel_url &&
+          messagesList?.[conversation?.channel_url] &&
+          formatMessages(messagesList[conversation.channel_url])) ||
+        []
 
       const sortedGrades = [...grades[conversation?.channel_url].grades].sort(
-        (a, b) => new Date(a.created_at) - new Date(b.created_at)
+        (a, b) => new Date(a?.created_at) - new Date(b?.created_at)
       )
 
       if (sortedGrades && sortedGrades?.length > 1) {
@@ -205,19 +211,19 @@ const MessageList = () => {
             let url = ''
             if (
               authUser?.images?.filter(
-                (item) => item.id == first_like_or_prompt?.image_id
-              ).length
+                (item) => item?.id == first_like_or_prompt?.image_id
+              )?.length
             ) {
               url = authUser?.images?.filter(
-                (item) => item.id == first_like_or_prompt?.image_id
+                (item) => item?.id == first_like_or_prompt?.image_id
               )[0].url
             } else if (
               conversationUser?.images?.filter(
-                (item) => item.id == first_like_or_prompt?.image_id
-              ).length
+                (item) => item?.id == first_like_or_prompt?.image_id
+              )?.length
             ) {
               url = conversationUser?.images?.filter(
-                (item) => item.id == first_like_or_prompt?.image_id
+                (item) => item?.id == first_like_or_prompt?.image_id
               )[0].url
             }
             if (!url) {
@@ -241,20 +247,20 @@ const MessageList = () => {
             if (
               userQuotesData &&
               userQuotesData.filter(
-                (item) => item.id == first_like_or_prompt.quote_id
+                (item) => item?.id == first_like_or_prompt?.quote_id
               )
             ) {
               quote = userQuotesData.filter(
-                (item) => item.id == first_like_or_prompt.quote_id
+                (item) => item?.id == first_like_or_prompt?.quote_id
               )
             } else if (
               conversationUserQuotesData &&
               conversationUserQuotesData.filter(
-                (item) => item.id == first_like_or_prompt.quote_id
+                (item) => item?.id == first_like_or_prompt?.quote_id
               )
             ) {
               quote = conversationUserQuotesData.filter(
-                (item) => item.id == first_like_or_prompt.quote_id
+                (item) => item?.id == first_like_or_prompt?.quote_id
               )
             }
             if (!quote) {
@@ -425,7 +431,7 @@ const MessageList = () => {
           }}
           messages={messages}
           user={{
-            _id: authUser.id,
+            _id: authUser?.id,
           }}
           renderDay={(
             props: Readonly<DayProps<IMessage>> &
@@ -433,7 +439,7 @@ const MessageList = () => {
                 children?: React.ReactNode
               }>
           ) => {
-            const previousMessageDate = props.previousMessage
+            const previousMessageDate = props?.previousMessage
               ?.createdAt as number
             const messageDate = props.currentMessage?.createdAt as number
             const dayString = isToday(messageDate)
