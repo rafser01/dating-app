@@ -97,11 +97,10 @@ const Component: React.FC<Props> = forwardRef(
         // 1
         const fetUserQuotes = (callBack) => {
           if (
-            matchedUserQuotes &&
-            friend?.user_id &&
-            !matchedUserQuotes[friend?.user_id]
+            !matchedUserQuotes ||
+            (friend?.user_id && !matchedUserQuotes[friend?.user_id])
           ) {
-            getUserQuotes(friend.user_id).then((response: TUserQuote[]) => {
+            getUserQuotes(friend?.user_id).then((response: TUserQuote[]) => {
               dispatch(
                 setMatchedUserQuotes({
                   key: friend.user_id,

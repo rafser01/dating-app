@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import {
   StyleSheet,
   TouchableOpacity,
@@ -33,6 +33,7 @@ const CHAT_ITEM_HEIGHT = SCREEN_HEIGHT * 0.108
 
 import TabHeader from '../../navigation/components/TabHeader'
 import { translate } from '../../i18n'
+import { IS_IOS } from '../../constants/breakpoint'
 const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
   // const dispatch = useDispatch<AppDispatch>()
   const {
@@ -70,7 +71,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
   )
   const isExpandingTheirTern = useSharedValue(1)
   const isExpandingYourTern = useSharedValue(1)
-  useMemo(() => {
+  useEffect(() => {
     if (!conversations?.data) return
 
     numberOfYourTernMessages.value = withTiming(yourTernConversations?.length, {
@@ -144,7 +145,8 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
   }, [yourTernConversations])
   useEffect(() => {
     if (yourTernConversations?.length == 0) {
-      theirTurnViewGroupMarginTop.value = withTiming(-70, { duration: 300 })
+      const value = IS_IOS ? -70 : -100
+      theirTurnViewGroupMarginTop.value = withTiming(value, { duration: 300 })
     } else {
       theirTurnViewGroupMarginTop.value = 0
     }

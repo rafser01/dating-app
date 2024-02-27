@@ -11,7 +11,7 @@ import { useSendbirdContext } from '../../contexts/senbird'
 import { ProfileProps } from './Profile.props'
 import { ProfileContainer, ProfileCenteredText } from './Profile.styled'
 
-import { RecommendedUser } from '../../fetchers/users.types'
+import { RecommendedUser, TUser } from '../../fetchers/users.types'
 import { captureException } from '../../utils/sentry'
 import { SENTRY_LOG } from '../../constants/sentryLog'
 import { translate } from '../../i18n'
@@ -22,6 +22,7 @@ import { Box } from '../../components/Box'
 
 import { dynamicCSS } from '../../utils/styleUtils'
 import { isEqual } from 'lodash'
+import { FullScreenLoader } from '../../components/Loader/FullScreenLoader'
 
 const ProfileScreen = ({ navigation }: ProfileProps) => {
   const {
@@ -34,16 +35,26 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
   const conversationUserChat = conversation?.members?.find(
     (member) => member?.user_id !== authUser?.id
   )
-  const u = users[conversationUserChat?.user_id || ''] || {}
+  const u = (users && users[conversationUserChat?.user_id || '']) || null
   const [user, setUser] = useState<RecommendedUser>(
-    { ...u, quotes: matchedUserQuotes[u.id] } || {}
+    u && matchedUserQuotes ? { ...u, quotes: matchedUserQuotes[u?.id] } : null
   )
   useEffect(() => {
-    if (!conversationUserChat) return
-    if (!isEqual(user, users[conversationUserChat?.user_id])) {
-      setUser(users[conversationUserChat?.user_id])
+    if (
+      !conversationUserChat ||
+      !users ||
+      !matchedUserQuotes ||
+      !conversationUserChat?.user_id
+    )
+      return
+    const u = {
+      ...users[conversationUserChat.user_id],
+      quotes: matchedUserQuotes[conversationUserChat?.user_id],
+    } as TUser
+    if (!isEqual(user, u)) {
+      setUser(u)
     }
-  }, [users])
+  }, [users, matchedUserQuotes])
 
   const isDeleted = !conversationUserChat || (user && user.deleted)
 
@@ -77,7 +88,13 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
       Keyboard.dismiss()
     }, 500)
   }
-
+  if (
+    !user ||
+    !matchedUserQuotes ||
+    (matchedUserQuotes && user && user.id && !user?.quotes)
+  ) {
+    return <FullScreenLoader />
+  }
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
