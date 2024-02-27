@@ -69,8 +69,8 @@ export const InputComposer: React.FC<Props> = ({
           onLineNumberChange && onLineNumberChange(lines)
           const height =
             lines <= MAX_NUMBER_OF_LINES
-              ? lines * (FONT_SIZE * 1.5)
-              : MAX_NUMBER_OF_LINES * (FONT_SIZE * 1.5)
+              ? lines * (FONT_SIZE * 1.7)
+              : MAX_NUMBER_OF_LINES * (FONT_SIZE * 1.7)
           composerMinHeight.value = withTiming(
             height < MINIMUM_HEIGHT ? MINIMUM_HEIGHT : height,
             { duration: 300 }
