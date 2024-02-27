@@ -50,7 +50,7 @@ export const InputComposer: React.FC<Props> = ({
     height: composerMinHeight.value,
     justifyContent: 'center',
     paddingHorizontal: 20,
-    maxHeight: composerMinHeight.value,
+    minHeight: composerMinHeight.value,
     //   default_height + perLineHeight.current * MAX_NUMBER_OF_LINES <= (MAX_NUMBER_OF_LINES * FONT_SIZE)
     //     ? 43
     //     : default_height + perLineHeight.current * MAX_NUMBER_OF_LINES,
