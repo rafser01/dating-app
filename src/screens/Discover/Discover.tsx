@@ -100,6 +100,7 @@ import { UserInPauseMode } from './components/UserInPauseMode'
 import { UpdateLocation } from './components/UpdateLocation'
 import { SubscribingFromEmail } from './components/SubscribingFromEmail'
 import { ControlAwardsAndScreens } from './components/ControlAwardsAndScreens'
+import { ControlSubscriptionPrompt } from './components/ControlSubscriptionPrompt'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -749,6 +750,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       <UpdateLocation />
       <SubscribingFromEmail />
       <ControlAwardsAndScreens />
+      <ControlSubscriptionPrompt />
     </>
   )
 }

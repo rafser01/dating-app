@@ -43,6 +43,7 @@ const initialState = {
   seenEnablePushNotificationPreferences: [] as { time: number }[],
   userQuotes: [] as TUserQuote[],
   matchedUserQuotes: {} as { [key: string]: TUserQuote[] },
+  total_number_of_sessions: 0 as number
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -175,6 +176,7 @@ const UserSlice = createSlice({
           state.numberOfSessionsOfTheCurrentWeek = newCount
         }
       }
+      state.total_number_of_sessions = state.total_number_of_sessions + 1
     },
     updateNumberOfProfilesExplored: (
       state,
