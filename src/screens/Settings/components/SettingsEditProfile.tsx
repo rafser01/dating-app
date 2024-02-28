@@ -514,7 +514,7 @@ const SettingsEditProfile = () => {
                 setModalVisible(true)
               }}
               placeHolder={translate('common.none')}
-              value={getChurchTeachingLabel(user) || undefined}
+              value={(user && getChurchTeachingLabel(user)) || undefined}
               visibility={user?.church_teaching_visible ? 'Visible' : 'Hidden'}
               hasNEWBubble={isLessThan1MonthCompareToJune > 0}
             />

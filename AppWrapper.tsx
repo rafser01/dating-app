@@ -42,6 +42,8 @@ const AppWrapper = ({ children }: Props) => {
     'TiemposHeadline-Bold': require('./src/assets/fonts/TiemposHeadline-Bold.ttf'),
     Goulong: require('./src/assets/fonts/Goulong.ttf'),
     GoulongBold: require('./src/assets/fonts/GoulongBold.ttf'),
+    'SourceSerif4_18pt-SemiBold': require('./src/assets/fonts/SourceSerif4_18pt-SemiBold.ttf'),
+    'SourceSerif4_18pt-Bold': require('./src/assets/fonts/SourceSerif4_18pt-Bold.ttf'),
   })
 
   useEffect(() => {

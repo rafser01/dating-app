@@ -43,7 +43,9 @@ const initialState = {
   seenEnablePushNotificationPreferences: [] as { time: number }[],
   userQuotes: [] as TUserQuote[],
   matchedUserQuotes: {} as { [key: string]: TUserQuote[] },
-  total_number_of_sessions: 0 as number
+  total_number_of_sessions: 0 as number,
+  seen_subscription_prompt_at_10th_session: false as boolean,
+  seen_subscription_prompt_at_signup: false as boolean,
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -125,6 +127,9 @@ const UserSlice = createSlice({
       state.seen_REFERRAL_SHARE_TO_FRIENDS_at_explored_profile = 0
       state.userQuotes = []
       state.matchedUserQuotes = {}
+      state.total_number_of_sessions = 0
+      state.seen_subscription_prompt_at_signup = false
+      state.seen_subscription_prompt_at_10th_session = false
     },
     updateRefreshNotificationVisibility: (
       state,
@@ -264,6 +269,16 @@ const UserSlice = createSlice({
         }
       }
     },
+    updateSubscriptionPromptSeen: (
+      state,
+      { payload }: PayloadAction<'signup' | '10th_session'>
+    ) => {
+      if (payload == 'signup') {
+        state.seen_subscription_prompt_at_signup = true
+      } else if (payload == '10th_session') {
+        state.seen_subscription_prompt_at_10th_session = true
+      }
+    },
   },
   name: 'authSlice',
   extraReducers: (builder) => {
@@ -326,5 +341,6 @@ export const {
   updateSeenEnablePushNotificationPreferences,
   updateUserQuotes,
   setMatchedUserQuotes,
+  updateSubscriptionPromptSeen,
 } = UserSlice.actions
 export default UserSlice.reducer

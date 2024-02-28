@@ -459,7 +459,7 @@
     "slogan": "It pays to have friends here.",
     "refer_explanation": "Refer someone to Gather and once they get started, you can both get 10 free Super Likes.",
     "get_rewards": "GET REWARDS",
-    "maybe_later": "Maybe Later",
+    "maybe_later": "Maybe later",
     "do_not_qualify": "You do not qualify for this promotion",
     "you_are_not_eligible": "You aren't eligible for this promotion because you already created an account",
     "close_send_likes": "CLOSE & SEND LIKES",
@@ -510,5 +510,16 @@
     "updateGather": "Update the Gather app",
     "youAreUsingAnOld": "You're using an old version of the app. \nUpdate now to enjoy the best version of Gather.",
     "updateNow": "Update now"
+  },
+  "subscriptionPrompt": {
+    "subscribersGoOnTwice": "Subscribers go on twice as many as dates.",
+    "Send unlimited likes": "Send unlimited likes",
+    "Connect for more potential dates": "Connect for more potential dates",
+    "See everyone who likes you": "See everyone who likes you",
+    "Match instantly and start chatting": "Match instantly and start chatting",
+    "Skip the line": "Skip the line",
+    "Get recommended sooner": "Get recommended sooner",
+    "No ads": "No ads",
+    "Focus on what really matters": "Focus on what really matters"
   }
 }
