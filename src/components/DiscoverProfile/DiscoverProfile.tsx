@@ -1223,7 +1223,7 @@ const Component = ({
         },
       ],
       // opacity: interpolate(discoverContentOpacity.value, [1, 0], [1, 0]),
-      marginTop: margin_top,
+      // marginTop: margin_top,
     }
   })
 
@@ -1302,6 +1302,11 @@ const Component = ({
               // scrollEnabled={isScrollEnabled}
               keyboardDismissMode={'interactive'}
               ref={topRef}>
+                {
+                  is_from_discover_or_likes ? <Box height={SCREEN_HEIGHT * 0.125}>
+
+                  </Box> : <></>
+                }
               {renderFullScreenBlur()}
 
               {renderCommentedElement()}
