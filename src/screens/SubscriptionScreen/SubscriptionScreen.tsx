@@ -21,7 +21,7 @@ import Loader from './../../components/Loader'
 import WebViewModal from './../../components/WebViewModal'
 import { useDispatch, useSelector } from 'react-redux'
 import { AppDispatch, RootState } from './../../store'
-import { getUserThunk } from './../../store/user'
+import { getUserThunk, setUser } from './../../store/user'
 
 import { Url } from './../../constants'
 import { SENTRY_LOG } from './../../constants/sentryLog'
@@ -46,6 +46,8 @@ import { useIAP } from 'react-native-iap'
 import { FullScreenLoader } from '../../components/Loader/FullScreenLoader'
 import useNavigationBack from '../../hooks/use-goBack/useNavigationBack'
 import { formatDate } from '../../utils/dateUtils'
+import { useNavigation, useRoute } from '@react-navigation/native'
+import { updateUserProfile } from '../../fetchers/users'
 
 let timer: undefined | ReturnType<typeof setInterval> | number
 type Props = {
@@ -53,12 +55,27 @@ type Props = {
 }
 const SubscriptionScreen: React.FC<Props> = ({ goBack: goBackScreen }) => {
   const goBackByNavigator = useNavigationBack()
-
+  const route = useRoute()
+  const navigation = useNavigation()
   const goBack = () => {
     if (goBackScreen) {
       return goBackScreen()
     } else {
       return goBackByNavigator()
+    }
+  }
+  const navigateToScreen = () => {
+    if (route?.params?.type) {
+      if (route.params.type == 'signup') {
+        updateUserProfile({
+          pending_signup_step: 'SIGN_UP_WELCOME_SCREEN',
+        }).then((response) => {
+          dispatch(setUser(response))
+          navigation.navigate('SIGN_UP_WELCOME_SCREEN')
+        })
+      } else if (route.params.type == '10th_session') {
+        navigation.navigate('PRIMARY_NAVIGATOR')
+      }
     }
   }
   const { connected } = useIAP()
@@ -93,7 +110,6 @@ const SubscriptionScreen: React.FC<Props> = ({ goBack: goBackScreen }) => {
           )
         )
         setLoading(false)
-
         Alert.alert('Failed', e?.response?.data?.msg || 'Subscription')
       },
     }
@@ -119,7 +135,13 @@ const SubscriptionScreen: React.FC<Props> = ({ goBack: goBackScreen }) => {
       if (isMounted) clearInterval(timer)
       if (isMounted) Alert.alert('Thank you for subscribing')
       timer = -1
-      if (isMounted) goBack()
+      if (isMounted) {
+        if (!route.params || !Object.keys(route.params).includes('type')) {
+          goBack()
+          return
+        }
+        navigateToScreen()
+      }
     }
     return () => {
       isMounted = false
@@ -167,6 +189,7 @@ const SubscriptionScreen: React.FC<Props> = ({ goBack: goBackScreen }) => {
       title: translate('upgradePremium.enjoyGather'),
     },
   ]
+
   return (
     <View style={styles.container}>
       {/** Loader */}

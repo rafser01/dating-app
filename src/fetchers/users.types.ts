@@ -146,6 +146,7 @@ export type PENDING_STEP =
   | 'SIGN_UP_OPTIONS_LIST_SCREEN_DATING_INTENTION'
   | 'SIGN_UP_OPTIONS_LIST_SCREEN_CHURCH_TEACHING'
   | 'SIGN_UP_OPTIONS_LIST_SCREEN'
+  | 'SIGN_UP_SUBSCRIPTION_PROMPT'
 export type RecommendedUser = TUser & {
   interested: boolean // for recommendations api
   comment: string | null
