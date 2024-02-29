@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Box } from '../../components/Box'
 import FastImage from 'react-native-fast-image'
 import SubscriptionPromptImage from '../../assets/images/SubscriptionPrompt.png'
@@ -17,15 +17,41 @@ import { useNavigation, useRoute } from '@react-navigation/native'
 import { useDispatch } from 'react-redux'
 
 import { updateSubscriptionPromptSeen } from '../../store'
+import { useMutation } from 'react-query'
+import { TUserUpdateRequest } from '../../fetchers/users.types'
+import { updateUserProfile } from '../../fetchers/users'
+import { FullScreenLoader } from '../../components/Loader/FullScreenLoader'
+import { getSubsCriptionProductThunk } from '../../store/common'
 export const SubscriptionPrompt = () => {
   const dispatch = useDispatch<AppDispatch>()
   const route = useRoute()
+  const navigation = useNavigation()
+  const [isLoading, setLoader] = useState<boolean>(false)
 
-  const navigtion = useNavigation()
+  const {
+    mutate: mutateUpdateUserProfile,
+    isLoading: loadingUpdateUserProfile,
+  } = useMutation(
+    (body: TUserUpdateRequest) =>
+      updateUserProfile({
+        ...body,
+        pending_signup_step: 'SIGN_UP_WELCOME_SCREEN', // 'SIGN_UP_WELCOME_SCREEN',
+      }),
+    {
+      onSuccess: (response: TUser) => {
+        setLoader(false)
+        navigation.navigate(
+          response.pending_signup_step || 'SIGN_UP_WELCOME_SCREEN' // 'SIGN_UP_WELCOME_SCREEN'
+        )
+      },
+    }
+  )
+
   useEffect(() => {
     if (!route.params || !Object.keys(route.params).includes('type')) return
     dispatch(updateSubscriptionPromptSeen(route.params.type))
-  }, [])
+    dispatch(getSubsCriptionProductThunk())
+  }, [route?.params])
   return (
     <SafeAreaView style={styles.safeArea}>
       <Box style={styles.imageContainer}>
@@ -73,8 +99,13 @@ export const SubscriptionPrompt = () => {
         <Button
           variant="text"
           onPress={() => {
-            navigtion.navigate('SUBSCRIPTION_SCREEN')
+            if (!route.params || !Object.keys(route.params).includes('type'))
+              return
+            navigation.navigate('SUBSCRIPTION_SCREEN', {
+              type: route.params.type,
+            })
           }}
+          disabled={loadingUpdateUserProfile}
           textProps={{
             color: palette.white,
             font: 'poppins-semibold',
@@ -88,8 +119,17 @@ export const SubscriptionPrompt = () => {
         <Button
           variant="text"
           onPress={() => {
-            navigtion.goBack()
+            if (!route.params || !Object.keys(route.params).includes('type'))
+              return
+            if (route?.params?.type == 'signup') {
+              // update pending step to welcome screen
+              mutateUpdateUserProfile({})
+              // add a loader
+              return
+            }
+            navigation.goBack()
           }}
+          disabled={loadingUpdateUserProfile}
           textProps={{
             color: palette.black,
             font: 'GoulongBold',
@@ -101,6 +141,7 @@ export const SubscriptionPrompt = () => {
           style={dynamicCSS('height', 40)}
         />
       </Box>
+      {isLoading && <FullScreenLoader />}
     </SafeAreaView>
   )
 }

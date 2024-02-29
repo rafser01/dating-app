@@ -25,6 +25,7 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH, SIGN_UP_SCREENS } from '../constants'
 import SignUpOptionsListScreen from '../screens/SignUpOptionsList/SignUpOptionsList'
 import { SignUpOptionsListVersion } from '../screens/SignUpOptionsList'
 import { Box } from '../components/Box'
+import { SubscriptionPrompt } from '../screens/SubscriptionPrompt/SubscriptionPrompt.screen'
 
 export type AuthParamList = {
   LANDING_SCREEN: undefined
@@ -59,6 +60,7 @@ export type AuthParamList = {
   SIGN_UP_OPTIONS_LIST_SCREEN_MASS: undefined
   SIGN_UP_OPTIONS_LIST_SCREEN_CHURCH_TEACHING: undefined
   SIGN_UP_OPTIONS_LIST_SCREEN_DATING_INTENTION: undefined
+  SIGN_UP_SUBSCRIPTION_PROMPT: undefined
 }
 
 const Stack = createNativeStackNavigator<AuthParamList>()
@@ -258,6 +260,13 @@ export function AuthNavigator() {
         component={SignUpWelcomeScreen}
         initialParams={{
           version: 3,
+        }}
+      />
+      <Stack.Screen
+        name="SIGN_UP_SUBSCRIPTION_PROMPT"
+        component={SubscriptionPrompt}
+        initialParams={{
+          type: 'signup',
         }}
       />
       <Stack.Screen name="AUTH_LOADING" component={Loader} />

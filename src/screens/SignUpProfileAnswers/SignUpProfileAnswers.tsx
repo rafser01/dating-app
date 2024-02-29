@@ -47,7 +47,7 @@ const SignUpProfileAnswersScreen = ({
     (body: TUserUpdateRequest) =>
       updateUserProfile({
         ...body,
-        pending_signup_step: 'SIGN_UP_WELCOME_SCREEN',
+        pending_signup_step: 'SIGN_UP_SUBSCRIPTION_PROMPT', // 'SIGN_UP_WELCOME_SCREEN',
       }),
     {
       onSuccess: (response: TUser) => {
@@ -55,7 +55,7 @@ const SignUpProfileAnswersScreen = ({
         dispatch(setUser(response))
         AppEventsLogger.logEvent('Finish Signup')
         navigation.navigate(
-          response.pending_signup_step || 'SIGN_UP_WELCOME_SCREEN'
+          response.pending_signup_step || 'SIGN_UP_SUBSCRIPTION_PROMPT' // 'SIGN_UP_WELCOME_SCREEN'
         )
       },
     }
