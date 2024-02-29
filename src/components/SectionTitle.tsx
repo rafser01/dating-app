@@ -23,7 +23,7 @@ export const SectionTitle: React.FC<Props> = ({
         marginTop={'twenty'}
         color="grey8"
         fontSize={16}>
-        {title}
+        {title || ''}
       </RestyleText>
       {hasDivider && (
         <Box marginTop="small">

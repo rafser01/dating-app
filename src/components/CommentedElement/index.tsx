@@ -287,10 +287,10 @@ export const CommentedElement: React.FC<Props> = forwardRef(
                 ? comment?.trim()
                 : recommend_user?.liked_quote_id
                 ? translate('likesDecision.liked_your_prompt', {
-                    name: recommend_user.first_name,
+                    name: recommend_user?.first_name,
                   })
                 : translate('likesDecision.liked_your_photo', {
-                    name: recommend_user.first_name,
+                    name: recommend_user?.first_name,
                   })}
             </RestyleText>
           </Animated.View>

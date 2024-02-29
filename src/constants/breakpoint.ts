@@ -12,3 +12,6 @@ export const MEDIA_VALUE = {
   SCREEN_PIXEL: 1.273,
   LARGE_SCREEN_WIDTH: 786,
 }
+
+export const MAX_NUMBER_OF_LINES = 5
+export const MINIMUM_HEIGHT = 44

@@ -38,11 +38,11 @@ EmptySectionProps) => {
           <RestyleText
             fontFamily={typography['TiemposHeadline-Semibold']}
             style={styles.titleStyle}>
-            {message}
+            {message || ''}
           </RestyleText>
           {description && (
             <RestyleText style={styles.descriptionStyle}>
-              {description}
+              {description || ''}
             </RestyleText>
           )}
         </Box>

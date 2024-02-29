@@ -229,7 +229,7 @@ const SignUpLocationScreen = ({ navigation, route }: SignUpLocationProps) => {
                 color="grey8"
                 testID={testAutomationIds.testLocationName}>
                 {translate('signupLocation.currentLocation', {
-                  location: location.location,
+                  location: location?.location,
                 })}
               </RestyleText>
             )}

@@ -31,7 +31,7 @@ const TabHeader = ({ title, iconProps, renderIcon }: TabHeaderProps) => {
         </Box>
       )}
 
-      <RestyleText style={styles.title}>{title}</RestyleText>
+      <RestyleText style={styles.title}>{title || ''}</RestyleText>
     </Box>
   )
 }

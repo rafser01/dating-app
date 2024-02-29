@@ -153,7 +153,7 @@ const SettingsEditProfile = () => {
                 fontFamily={typography['poppins-medium']}
                 fontSize={14}
                 fontWeight={IS_IOS ? '500' : '100'}>
-                {title}
+                {title || ''}
               </RestyleText>
               {hasNEWBubble ? (
                 <Box
@@ -191,7 +191,7 @@ const SettingsEditProfile = () => {
                 fontFamily={typography['poppins-medium']}
                 paddingRight="small"
                 color="grey8">
-                {visibility}
+                {visibility || ''}
               </RestyleText>
             )}
             <Entypo name="chevron-right" size={18} />

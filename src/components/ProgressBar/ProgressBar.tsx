@@ -176,7 +176,7 @@ const ProgressBar: React.FC<Props> = ({ text, type, step, hasCloseIcon }) => {
             fontFamily={typography.poppins}
             fontSize={12}
             color="grey9">
-            {text}
+            {text || ''}
           </RestyleText>
         )}
       </Box>

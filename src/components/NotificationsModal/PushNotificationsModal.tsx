@@ -10,6 +10,11 @@ import NewOption from './components/NewOption'
 import { translate } from '../../i18n'
 import { SCREEN_HEIGHT } from '../../constants'
 import { TUser, TUserUpdateRequest } from '../../fetchers/users.types'
+import { useDispatch } from 'react-redux'
+import {
+  AppDispatch,
+  updateSeenEnablePushNotificationPreferences,
+} from '../../store'
 type PushNotificationsProps = {
   visible: boolean
   onCloseModal: () => void
@@ -43,6 +48,7 @@ const PushNotificationsModal: React.FC<PushNotificationsProps> = ({
   }, [])
   const [isEnableAllNotification, setIsEnableAllNotification] = useState(false)
   const [isEnableALikes, setIsEnableALikes] = useState(push_enabled_new_likes)
+  const dispatch = useDispatch<AppDispatch>()
   const [isEnableMatches, setIsEnableMatches] = useState(
     push_enabled_new_matches
   )
@@ -113,6 +119,7 @@ const PushNotificationsModal: React.FC<PushNotificationsProps> = ({
             updateAll(false)
           }
           mutateUpdateUserProfile(reqData)
+          dispatch(updateSeenEnablePushNotificationPreferences(true))
         }}
         isEnabled={isEnableAllNotification}
         type={'notification'}

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Alert, Keyboard } from 'react-native'
 import { KeyboardAvoidingView, Platform, StyleSheet } from 'react-native'
-import { useQuery } from 'react-query'
+
 import { Text } from 'react-native-paper'
 import Animated from 'react-native-reanimated'
 
@@ -17,45 +17,46 @@ import { SENTRY_LOG } from '../../constants/sentryLog'
 import { translate } from '../../i18n'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store'
-import { getUserProfile } from '../../fetchers/users'
 
-import { TUserQuote } from '../../fetchers/user_quotes.types'
-import { getUserQuotes } from '../../fetchers/user_quotes'
-import { FullScreenLoader } from '../../components/Loader/FullScreenLoader'
 import { Box } from '../../components/Box'
 
 import { dynamicCSS } from '../../utils/styleUtils'
+import { isEqual } from 'lodash'
+import { FullScreenLoader } from '../../components/Loader/FullScreenLoader'
 
 const ProfileScreen = ({ navigation }: ProfileProps) => {
-  const { user: authUser } = useSelector((state: RootState) => state.auth)
+  const {
+    user: authUser,
+    users,
+    matchedUserQuotes,
+  } = useSelector((state: RootState) => state.auth)
   const { conversation } = useSelector((state: RootState) => state.matches)
   const inputChatRef = useRef()
   const conversationUserChat = conversation?.members?.find(
     (member) => member?.user_id !== authUser?.id
   )
-  const [user, setUser] = useState<RecommendedUser>()
-
-  const { data: conversationUser } = useQuery<TUser, Error>({
-    queryKey: ['UserProfile', conversationUserChat?.user_id],
-    queryFn: () => getUserProfile(conversationUserChat?.user_id || ''),
-    enabled: !!conversationUserChat,
-  })
-  const { data: userQuotesData, isLoading } = useQuery<TUserQuote[], Error>({
-    queryKey: [`UserQuotes${conversationUser?.id}`],
-    queryFn: () => getUserQuotes(conversationUser?.id),
-    enabled: !conversationUser,
-  })
-
+  const u = (users && users[conversationUserChat?.user_id || '']) || null
+  const [user, setUser] = useState<RecommendedUser>(
+    u && matchedUserQuotes ? { ...u, quotes: matchedUserQuotes[u?.id] } : null
+  )
   useEffect(() => {
-    if (conversationUser) {
-      if (userQuotesData) {
-        setUser({ ...conversationUser, quotes: userQuotesData })
-      }
+    if (
+      !conversationUserChat ||
+      !users ||
+      !matchedUserQuotes ||
+      !conversationUserChat?.user_id
+    )
+      return
+    const u = {
+      ...users[conversationUserChat.user_id],
+      quotes: matchedUserQuotes[conversationUserChat?.user_id],
+    } as TUser
+    if (!isEqual(user, u)) {
+      setUser(u)
     }
-  }, [conversationUser, userQuotesData, isLoading])
+  }, [users, matchedUserQuotes])
 
-  const isDeleted =
-    !conversationUserChat || (conversationUser && conversationUser.deleted)
+  const isDeleted = !conversationUserChat || (user && user.deleted)
 
   const { sendMessageByChannel } = useSendbirdContext()
 
@@ -69,7 +70,7 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
       )
       return
     }
-    if (!conversationUser) {
+    if (!user) {
       Alert.alert(translate('common.conversationUserNotFound'))
       captureException(
         new Error('conversationUser not found'),
@@ -81,21 +82,19 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
     if (!message) {
       return
     }
-    sendMessageByChannel(conversation?.channel_url, conversationUser, message)
+    sendMessageByChannel(conversation?.channel_url, user, message)
     setTimeout(() => {
       navigation.navigate('CHATS_SCREEN')
       Keyboard.dismiss()
     }, 500)
   }
-
-  if (!conversationUser && !isDeleted) {
-    // TODO: loading
-    return null
-  }
-  if (isLoading) {
+  if (
+    !user ||
+    !matchedUserQuotes ||
+    (matchedUserQuotes && user && user.id && !user?.quotes)
+  ) {
     return <FullScreenLoader />
   }
-
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -105,9 +104,7 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
       {isDeleted ? (
         <ProfileContainer>
           <ProfileCenteredText>
-            <Text>
-              {conversationUser?.first_name || 'User'} has deleted their account
-            </Text>
+            <Text>{user?.first_name || 'User'} has deleted their account</Text>
           </ProfileCenteredText>
         </ProfileContainer>
       ) : (
@@ -121,19 +118,16 @@ const ProfileScreen = ({ navigation }: ProfileProps) => {
               from="message"
             />
           </Box>
-          {/* <ProfileInputContainer> */}
 
           <Animated.View style={dynamicCSS('zIndex', 1)}>
             <InputChat
               ref={inputChatRef}
-              isSendVisible={conversationUser ? true : false}
+              isSendVisible={user ? true : false}
               onSend={(message: string) => {
                 handleSend(message)
               }}
             />
           </Animated.View>
-
-          {/* </ProfileInputContainer> */}
         </>
       )}
     </KeyboardAvoidingView>

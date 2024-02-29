@@ -87,13 +87,19 @@ export const MatchesScreen = ({ navigation }: MatchesProps) => {
         } else {
           if (isMounted) processVisibilityOfEnablePreferencePrompt()
         }
+      } else if (
+        user?.push_enabled_new_matches &&
+        user?.push_enabled_new_messages &&
+        isVisibleNotificationEnablePrompt
+      ) {
+        setVisibleOfNotificationPrompt(false)
       }
     }, 1000)
 
     return () => {
       isMounted = false
     }
-  }, [])
+  }, [user?.push_enabled_new_matches, !user?.push_enabled_new_messages])
 
   const processVisibilityOfEnablePreferencePrompt = () => {
     setVisibleOfNotificationPrompt(true)
@@ -188,6 +194,7 @@ const styles = StyleSheet.create({
   matchesContainer: {
     flex: 1,
     backgroundColor: palette.background,
+    zIndex: 1,
   },
   loader: {
     position: 'absolute',

@@ -145,7 +145,7 @@ const LikesScreen = ({ navigation }: LikesProps) => {
           }
         }}>
         <RestyleText style={styles.likeCardName}>
-          {interestedUsersData && interestedUsersData[0]?.first_name}
+          {(interestedUsersData && interestedUsersData[0]?.first_name) || ''}
         </RestyleText>
         <Box style={styles.photoCardContainer}>
           <Image

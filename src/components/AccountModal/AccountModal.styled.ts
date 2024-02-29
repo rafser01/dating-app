@@ -65,16 +65,16 @@ export const AccountModalRemoveContainer = styled.View`
   margin-top: 15px;
 `
 
-// export const ActivityIndicator = styled.ActivityIndicator`
-//   position: absolute;
-//   left: 0;
-//   right: 0;
-//   top: 0;
-//   bottom: 0;
-//   align-items: center;
-//   justify-content: center;
-//   z-index: 1;
-// `
+export const ActivityIndicator = styled.ActivityIndicator`
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+`
 
 export const MembershipText = styled(Text)`
   font-size: 14px;

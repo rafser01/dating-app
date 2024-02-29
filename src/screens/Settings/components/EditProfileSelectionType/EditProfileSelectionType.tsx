@@ -217,7 +217,7 @@ export const EditProfileSelectionType: React.FC<Props> = ({
                 justifyContent="space-between">
                 <Box flex={0.9}>
                   <RestyleText fontFamily="Poppins-Medium" fontSize={14}>
-                    {item}
+                    {item || ''}
                   </RestyleText>
                 </Box>
                 <Box justifyContent="flex-end">

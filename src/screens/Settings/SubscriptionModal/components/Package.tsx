@@ -59,7 +59,7 @@ export const Package: React.FC<PackageProps> = ({
             fontSize={IS_BIG_SCREEN ? 12 : 11}
             fontWeight={IS_IOS ? 'normal' : '700'}>
             {' '}
-            {PROMOTIONAL_TEXT[index]}
+            {PROMOTIONAL_TEXT[index] || ''}
           </RestyleText>
         </Box>
       ) : null}
@@ -72,7 +72,7 @@ export const Package: React.FC<PackageProps> = ({
             textAlign="center"
             color="black3"
             style={dynamicCSS('marginTop', 5)}>
-            {MONTH_TEXT[index]}
+            {MONTH_TEXT[index] || ''}
           </RestyleText>
         </Box>
       ) : null}
@@ -83,7 +83,7 @@ export const Package: React.FC<PackageProps> = ({
           style={[styles.priceText, styles.fontWeightForAndroid]}
           fontSize={IS_BIG_SCREEN ? 15 : 13}
           textAlign="center">
-          {getPriceByWeek()}
+          {getPriceByWeek() || ''}
         </RestyleText>
       </Box>
 

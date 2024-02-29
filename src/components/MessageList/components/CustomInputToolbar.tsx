@@ -29,6 +29,7 @@ type Props = {
   onTextChanged: (v: string) => void
   composerInputRef?: MutableRefObject<TextInput>
   source: 'chat' | 'profile'
+  onLineNumberChange?: (v: number) => void
 }
 
 const HEIGHT = SCREEN_HEIGHT * (IS_LONG_SCREEN ? 0.068 : 0.06)
@@ -39,6 +40,7 @@ export const CustomInputToolbar: React.FC<Props> = ({
   onTextChanged,
   composerInputRef,
   source = 'chat',
+  onLineNumberChange,
 }) => {
   const DynamicView = Platform.OS == 'ios' ? KeyboardAvoidingView : View
   const dispatch = useDispatch()
@@ -98,6 +100,7 @@ export const CustomInputToolbar: React.FC<Props> = ({
               composerInputRef={composerInputRef}
               composerProps={composerProps}
               onTextChanged={onTextChanged}
+              onLineNumberChange={onLineNumberChange}
             />
           )
         }}

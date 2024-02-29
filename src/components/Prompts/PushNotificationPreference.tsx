@@ -60,6 +60,7 @@ export const PushNotificationPreferencePrompt: React.FC<Props> = ({
         scale: interpolate(scaling.value, [0, 1], [-0, 1]),
       },
     ],
+    zIndex: interpolate(scaling.value, [0, 1], [-0, 2]),
   }))
 
   return (

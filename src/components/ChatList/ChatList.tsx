@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import {
   StyleSheet,
   TouchableOpacity,
@@ -33,6 +33,7 @@ const CHAT_ITEM_HEIGHT = SCREEN_HEIGHT * 0.108
 
 import TabHeader from '../../navigation/components/TabHeader'
 import { translate } from '../../i18n'
+import { IS_IOS } from '../../constants/breakpoint'
 const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
   // const dispatch = useDispatch<AppDispatch>()
   const {
@@ -70,7 +71,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
   )
   const isExpandingTheirTern = useSharedValue(1)
   const isExpandingYourTern = useSharedValue(1)
-  useMemo(() => {
+  useEffect(() => {
     if (!conversations?.data) return
 
     numberOfYourTernMessages.value = withTiming(yourTernConversations?.length, {
@@ -86,7 +87,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
       isExpandingTheirTern.value = withTiming(0, { duration: 100 })
     }
     if (isExpandingYourTern.value && !yourTernConversations?.length) {
-      isExpandingYourTern.value = withTiming(0, { duration: 100 })
+      isExpandingYourTern.value = withTiming(0, { duration: 300 })
     }
   }, [yourTernConversations?.length, theirTernConversation?.length])
 
@@ -141,10 +142,11 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
       marginTop: theirTurnViewGroupMarginTop.value,
       paddingTop: 10,
     }
-  }, [yourTernConversations?.length])
+  }, [yourTernConversations])
   useEffect(() => {
     if (yourTernConversations?.length == 0) {
-      theirTurnViewGroupMarginTop.value = -70
+      const value = IS_IOS ? -70 : -100
+      theirTurnViewGroupMarginTop.value = withTiming(value, { duration: 300 })
     } else {
       theirTurnViewGroupMarginTop.value = 0
     }
@@ -187,6 +189,16 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
     borderBottomWidth: interpolate(stickyHeaderOpacity.value, [0, 1], [0, 0.2]),
   }))
 
+  const yourTurnDividerStyle = useAnimatedStyle(
+    () => ({
+      opacity: interpolate(isExpandingYourTern.value, [0, 1], [0, 1]),
+      marginHorizontal: 20,
+      height: 1,
+      backgroundColor: palette.grey6,
+      marginTop: 10,
+    }),
+    [isExpandingYourTern.value]
+  )
   return (
     <>
       {isConversationsLoading && <FullScreenLoader />}
@@ -205,7 +217,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
         <Box style={dynamicCSS('marginBottom', '5%')}>
           <TabHeader title={translate('matches.title')}></TabHeader>
         </Box>
-        <Box style={dynamicCSS('marginBottom', 10)}>
+        <Animated.View style={dynamicCSS('marginBottom', 10)}>
           {/** Your Tern */}
           {
             <>
@@ -230,19 +242,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
                 />
               </TouchableOpacity>
 
-              <Animated.View
-                style={useAnimatedStyle(() => ({
-                  opacity: interpolate(
-                    isExpandingYourTern.value,
-                    [0, 1],
-                    [0, 1]
-                  ),
-                  marginHorizontal: 20,
-                  height: 1,
-                  backgroundColor: palette.grey6,
-                  marginTop: 10,
-                }))}
-              />
+              <Animated.View style={yourTurnDividerStyle} />
             </>
           }
 
@@ -257,7 +257,7 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
               />
             ))}
           </Animated.View>
-        </Box>
+        </Animated.View>
 
         <Animated.View style={theirTurnViewGroup}>
           {/** Their Tern */}

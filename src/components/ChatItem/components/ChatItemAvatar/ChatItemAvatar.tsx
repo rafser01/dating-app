@@ -15,10 +15,9 @@ const ChatItemAvatar: React.FC<ChatItemAvatarProps> = ({
 
   return !avatarUrl ? (
     <View style={styles.emptyAvatarContainer}>
-      <RestyleText
-        style={RNstyles.chatName}>{`${conversationMember.nickname.charAt(
-        0
-      )}`}</RestyleText>
+      <RestyleText style={RNstyles.chatName}>{`${
+        conversationMember?.nickname?.charAt(0) || ''
+      }`}</RestyleText>
     </View>
   ) : (
     <View>

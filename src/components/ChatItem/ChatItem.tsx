@@ -67,7 +67,7 @@ const ChatItem = ({
                   }>
                   {lastMessage?.message?.includes('start the chat')
                     ? `Start the chat with ${otherUser?.nickname}`
-                    : lastMessage?.message}
+                    : lastMessage?.message || ''}
                 </RestyleText>
               )}
             </Box>

@@ -46,7 +46,7 @@ DiscoverHeaderProps) => {
         // }}
       >
         <DiscoverHeaderTitleContainer>
-          <Text style={styles.titleScrolled}>{name}</Text>
+          <Text style={styles.titleScrolled}>{name || ''}</Text>
         </DiscoverHeaderTitleContainer>
 
         <DiscoverHeaderIconContainer
@@ -56,7 +56,7 @@ DiscoverHeaderProps) => {
         </DiscoverHeaderIconContainer>
 
         <Margin mt={SCREEN_HEIGHT * 0.055} />
-        {!remove && <Text style={styles.title}>{title}</Text>}
+        {!remove && <Text style={styles.title}>{title || ''}</Text>}
         {/*{!remove && <Divider mt={7.5} style={{ width: SCREEN_WIDTH }} />} */}
       </Animated.View>
     </>

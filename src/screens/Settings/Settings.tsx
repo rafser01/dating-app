@@ -118,7 +118,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
               ellipsizeMode="tail"
               numberOfLines={1}
               color="black">
-              {user?.first_name}
+              {user?.first_name || ''}
             </RestyleText>
             <RestyleText
               style={styles.fontWeightForAndroidSub}
@@ -302,7 +302,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                 fontWeight={Platform.OS === 'ios' ? 'bold' : '100'}
                 fontFamily={typography['poppins-semibold']}
                 color="black">
-                {user?.first_name}
+                {user?.first_name || ''}
               </RestyleText>
             </View>
             <TouchableOpacity
