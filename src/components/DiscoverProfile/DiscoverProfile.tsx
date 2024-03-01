@@ -1299,7 +1299,6 @@ const Component = ({
                   {renderNonScrolledTitle()}
                 </Animated.View>
               ) : null}
-              {/* {renderTitleAnimation()} */}
 
               {/* pic 1 */}
               {imageUrls[0] && (
