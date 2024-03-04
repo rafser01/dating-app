@@ -1,5 +1,5 @@
 import React from 'react'
-import { Image, StyleSheet } from 'react-native'
+import { Image, StyleSheet, ViewStyle } from 'react-native'
 
 import { translate } from '../../../../../i18n'
 
@@ -8,13 +8,19 @@ import { ReStyleButtonContainer } from '../../../../../components/ButtonContaine
 import { RestyleText } from '../../../../../components/ReStyleText'
 import { palette, typography } from '../../../../../theme'
 import GatherLogo from '../../../../../assets/icons/BottomTab/gather.png'
-import CloseIcon from '../../../../../assets/icons/CloseOrX.png'
+import CloseIcon from '../../../../../assets/icons/x_letter.png'
 import { SCREEN_HEIGHT } from '../../../../../constants'
 interface Props {
   closeAction: () => void
+  title?: string
+  titleContainerStyle?: ViewStyle
 }
 
-export const SurveyHeaderContainer: React.FC<Props> = ({ closeAction }) => {
+export const SurveyHeaderContainer: React.FC<Props> = ({
+  closeAction,
+  title,
+  titleContainerStyle = {},
+}) => {
   return (
     <Box bg="white" style={RNstyles.container}>
       {/* =-=-= logo wrapper =-=- */}
@@ -31,11 +37,11 @@ export const SurveyHeaderContainer: React.FC<Props> = ({ closeAction }) => {
       </Box>
 
       {/* =-=-= title container =-=-=*/}
-      <Box alignItems="center">
+      <Box alignItems="center" style={titleContainerStyle}>
         <RestyleText
-          fontFamily={typography['TiemposHeadline-Bold']}
+          fontFamily={typography['TiemposHeadline-Semibold']}
           style={RNstyles.titleStyle}>
-          {translate('discover.howDidYouHearAboutUs')}
+          {title ? title : translate('discover.howDidYouHearAboutUs')}
         </RestyleText>
       </Box>
     </Box>
@@ -68,8 +74,8 @@ const RNstyles = StyleSheet.create({
     position: 'absolute',
   },
   closeButtonStyle: {
-    height: 12,
-    width: 12,
+    height: 20,
+    width: 20,
     tintColor: palette.black,
   },
   titleStyle: {

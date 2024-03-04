@@ -37,7 +37,8 @@
     "exclamatory_sign": "!",
     "viewAll": "View all",
     "gatherMember": "Gather member",
-    "enable": "Enable"
+    "enable": "Enable",
+    "Learn more": "Learn more"
   },
   "landing": {
     "signupAgree": "By tapping ‘Sign in’ / Create account’, you agree to our ",
@@ -520,6 +521,8 @@
     "Skip the line": "Skip the line",
     "Get recommended sooner": "Get recommended sooner",
     "No ads": "No ads",
-    "Focus on what really matters": "Focus on what really matters"
+    "Focus on what really matters": "Focus on what really matters",
+    "Your likes at the top": "Your likes at the top",
+    "Gather+ gives your likes priority and increases your chances of a match": "Gather+ gives your likes priority and increases your chances of a match."
   }
 }

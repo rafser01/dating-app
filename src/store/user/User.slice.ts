@@ -46,6 +46,10 @@ const initialState = {
   total_number_of_sessions: 0 as number,
   seen_subscription_prompt_at_10th_session: false as boolean,
   seen_subscription_prompt_at_signup: false as boolean,
+  yourLikesAtTopPrompt: {
+    hasShownAt10thRecommendation: false,
+    lastShownAt: [],
+  } as { hasShownAt10thRecommendation: boolean; lastShownAt: number[] },
 }
 
 export const getUserThunk = createAsyncThunk(
@@ -130,6 +134,10 @@ const UserSlice = createSlice({
       state.total_number_of_sessions = 0
       state.seen_subscription_prompt_at_signup = false
       state.seen_subscription_prompt_at_10th_session = false
+      state['yourLikesAtTopPrompt'] = {
+        hasShownAt10thRecommendation: false,
+        lastShownAt: [],
+      }
     },
     updateRefreshNotificationVisibility: (
       state,
@@ -279,6 +287,21 @@ const UserSlice = createSlice({
         state.seen_subscription_prompt_at_10th_session = true
       }
     },
+    updateSubscriptionPromptOfYourLikesAtTop: (state) => {
+      if (!Object.keys(state).includes('yourLikesAtTopPrompt')) {
+        state['yourLikesAtTopPrompt'] = {
+          hasShownAt10thRecommendation: true,
+          lastShownAt: [new Date().getTime()],
+        }
+        return
+      }
+      state.yourLikesAtTopPrompt.hasShownAt10thRecommendation = true
+      const seen_at = state.yourLikesAtTopPrompt.lastShownAt || []
+      state.yourLikesAtTopPrompt.lastShownAt = [
+        ...seen_at,
+        new Date().getTime(),
+      ]
+    },
   },
   name: 'authSlice',
   extraReducers: (builder) => {
@@ -342,5 +365,6 @@ export const {
   updateUserQuotes,
   setMatchedUserQuotes,
   updateSubscriptionPromptSeen,
+  updateSubscriptionPromptOfYourLikesAtTop,
 } = UserSlice.actions
 export default UserSlice.reducer

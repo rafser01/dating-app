@@ -13,6 +13,7 @@ export const LoaderScreen = () => {
   const { initial_data_status, isImageLoading } = useSelector(
     (state: RootState) => state.commonStore
   )
+  const { user } = useSelector((state: RootState) => state.auth)
 
   const navigation = useNavigation()
   useEffect(() => {
@@ -21,6 +22,8 @@ export const LoaderScreen = () => {
       initial_data_status.includes(1) &&
       !isImageLoading
     ) {
+      navigation.goBack()
+    } else if (initial_data_status.includes(0) && user?.paused) {
       navigation.goBack()
     }
   }, [initial_data_status?.length, isImageLoading])

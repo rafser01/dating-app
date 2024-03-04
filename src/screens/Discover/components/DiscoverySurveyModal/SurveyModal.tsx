@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { HowToReachSurveyModalProps } from './SurveyModal.props'
 import Modal from 'react-native-modal'
-import { SurveyHeaderContainer } from './components/SurveyHeader'
+
 import { KeyboardAvoidingView, StyleSheet } from 'react-native'
 
 import { SurveyContainer } from '../../../Survey/Survey.styled'
@@ -29,10 +29,12 @@ import { Box } from '../../../../components/Box'
 import { dynamicCSS } from '../../../../utils/styleUtils'
 import { SCREEN_WIDTH } from '../../../../constants'
 import { useSelector } from 'react-redux'
+import { SurveyHeaderContainer } from './components/SurveyHeader'
+import { NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN } from '../../../../constants/config'
 
 const FONT_SIZE = SCREEN_WIDTH * 0.067 * 0.58
 const MINIMUM_NUMBER_OF_LIKES_SENT = 5
-const NUMBER_OF_DAYS_TO_SEE_SURVEY_AGAIN = 240 * 60 * 60 * 1000 // 10 days to MS
+
 export const HowToReachSurveyModal: React.FC<
   HowToReachSurveyModalProps
 > = () => {

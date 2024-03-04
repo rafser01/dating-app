@@ -101,6 +101,7 @@ import { UpdateLocation } from './components/UpdateLocation'
 import { SubscribingFromEmail } from './components/SubscribingFromEmail'
 import { ControlAwardsAndScreens } from './components/ControlAwardsAndScreens'
 import { ControlSubscriptionPrompt } from './components/ControlSubscriptionPrompt'
+import { YourLikesAtTop } from './components/SubscriptionPrompt'
 
 const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
   const { StatusBarManager } = NativeModules
@@ -149,6 +150,12 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       captureException(error as Error, '', '')
     },
   })
+
+  useEffect(() => {
+    if (user?.subscription && isOutOfLikes) {
+      setOutOfLikes(false)
+    }
+  }, [user?.subscription])
 
   useEffect(() => {
     let isMounted = true
@@ -751,6 +758,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
       <SubscribingFromEmail />
       <ControlAwardsAndScreens />
       <ControlSubscriptionPrompt />
+      <YourLikesAtTop />
     </>
   )
 }
