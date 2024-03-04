@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     width: '100%',
     position: 'absolute',
     backgroundColor: palette.white,
-    marginTop:
+    paddingTop:
       Platform.OS == 'ios'
         ? NativeModules?.StatusBarManager?.HEIGHT - 15
         : NativeModules?.StatusBarManager?.HEIGHT,

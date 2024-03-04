@@ -162,41 +162,7 @@ const Component = ({
     showHideHeader && showHideHeader(v, duration)
   }
   const userQuotesData = user?.quotes || []
-  //  || [
-  //   {
-  //     id: '621eb1c2-2682-4031-8622-aa5bf111e979',
-  //     quote: 'God first',
-  //     order_index: 0,
-  //     prompt: {
-  //       id: '03a3cfec-05a5-41dd-b7e3-ce56b569838e',
-  //       text: "I'm most thankful for",
-  //       category: 'My faith',
-  //       preview: 'Christ dying for our sins',
-  //     },
-  //   },
-  //   {
-  //     id: '799c38a9-8007-4038-b713-9a0f0c75a001',
-  //     quote: 'That believe in God',
-  //     order_index: 1,
-  //     prompt: {
-  //       id: '95e18697-f367-4b11-adc5-efd00f65ef06',
-  //       text: "I'm the type of Catholic who",
-  //       category: 'My faith',
-  //       preview: 'Prays to St. Anthony when I lose something.',
-  //     },
-  //   },
-  //   {
-  //     id: 'd57e541f-1993-4f46-90c4-abb49697873a',
-  //     quote: 'Ready for a serious and long term relationship',
-  //     order_index: 2,
-  //     prompt: {
-  //       id: 'ac06e794-3cbd-4cac-9b2f-f764d7b6684d',
-  //       text: 'I want someone who',
-  //       category: 'My type',
-  //       preview: 'Can call me on my BS.',
-  //     },
-  //   },
-  // ]
+
   const { calculate, marginTopOfTitle, marginTopOfComment } =
     useAnimationUtilities({ component: { width: 0, height: 0 } })
   const userQuotes = userQuotesData || []
@@ -889,6 +855,7 @@ const Component = ({
           <>
             <Animated.View style={styles.likedElementView}></Animated.View>
             <ChildBlurView style={commentedElementStyle}>
+              <Box style={dynamicCSS('height', SCROLL_VIEW_TOP_DISCOVER)}></Box>
               <Animated.View ref={likedElementViewRef}>
                 <CommentedElement
                   // setLoading={setLoading}
@@ -1211,7 +1178,6 @@ const Component = ({
   const discoverContentTranslateY = useSharedValue(0)
   // const discoverContentOpacity = useSharedValue(1)
   const discoverContentStyle = useAnimatedStyle(() => {
-    const margin_top = is_from_discover_or_likes ? SCROLL_VIEW_TOP_DISCOVER : 0
     return {
       transform: [
         {
@@ -1223,7 +1189,7 @@ const Component = ({
         },
       ],
       // opacity: interpolate(discoverContentOpacity.value, [1, 0], [1, 0]),
-      marginTop: margin_top,
+      // marginTop: margin_top,
     }
   })
 
@@ -1302,6 +1268,11 @@ const Component = ({
               // scrollEnabled={isScrollEnabled}
               keyboardDismissMode={'interactive'}
               ref={topRef}>
+              {is_from_discover_or_likes ? (
+                <Box height={SCROLL_VIEW_TOP_DISCOVER}></Box>
+              ) : (
+                <></>
+              )}
               {renderFullScreenBlur()}
 
               {renderCommentedElement()}
