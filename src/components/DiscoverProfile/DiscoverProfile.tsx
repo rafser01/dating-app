@@ -97,6 +97,7 @@ import { LikeAnimation } from '../LikeSkipMatchAnimation/LikeAnimation'
 import { MatchAnimation } from '../LikeSkipMatchAnimation/MatchAnimation'
 import { Box } from '../Box'
 import { captureException } from '@sentry/react-native'
+import { isArrayValidAndIndexInBounds } from '../../utils/extract'
 
 let elementPosition = null
 let elementZIndex = null
@@ -851,7 +852,7 @@ const Component = ({
   const renderCommentedElement = () => {
     return (
       <>
-        {user?.interested ? ( //(user?.liked_image_id || user?.liked_quote_id)
+        {user?.interested ? (
           <>
             <Animated.View style={styles.likedElementView}></Animated.View>
             <ChildBlurView style={commentedElementStyle}>
@@ -860,7 +861,7 @@ const Component = ({
                 <CommentedElement
                   // setLoading={setLoading}
                   ref={likedElementRef}
-                  comment={user?.comment || null}
+                  comment={user?.comment || ''}
                   onExtend={(callback) => {
                     // commentedElementHeight.value = withTiming(WIDTH_HEIGHT_ELEMENT, {duration: 200})
                     // titleViewGroupOpacity.value = withTiming(0, { duration: DURATION_D })
@@ -904,7 +905,9 @@ const Component = ({
               </Animated.View>
             </ChildBlurView>
           </>
-        ) : null}
+        ) : (
+          <></>
+        )}
       </>
     )
   }
@@ -1074,7 +1077,7 @@ const Component = ({
         <Animated.View
           style={[
             styles.roundButtonContainer,
-            user?.interested && styles.width100,
+            user?.interested ? styles.width100 : {},
           ]}>
           <RoundButton
             image={DislikeIcon}
@@ -1109,7 +1112,9 @@ const Component = ({
                 animateMatchSkipCircleButton(-1)
               }}
             />
-          ) : null}
+          ) : (
+            <></>
+          )}
         </Animated.View>
       </Animated.View>
     )
@@ -1208,7 +1213,7 @@ const Component = ({
     }
   }, [containerScale.value])
   const renderPromptsLoader = () => {
-    return <Box />
+    return <></>
   }
   const isDiscoverEmptyScreenVisible = useSharedValue(0)
   const discoverEmptyScreenZIndex = useSharedValue(-1)
@@ -1234,7 +1239,7 @@ const Component = ({
   const renderDiscoverEmptyScreen = () => {
     return (
       <Animated.View style={discoverEmptyScreenStyle}>
-        {isEmpty && renderComponent ? renderComponent() : null}
+        {isEmpty && renderComponent ? renderComponent() : <></>}
       </Animated.View>
     )
   }
@@ -1298,10 +1303,12 @@ const Component = ({
                   ]}>
                   {renderNonScrolledTitle()}
                 </Animated.View>
-              ) : null}
+              ) : (
+                <></>
+              )}
 
               {/* pic 1 */}
-              {imageUrls[0] && (
+              {isArrayValidAndIndexInBounds(imageUrls, 0) ? (
                 <ChildBlurView style={image1Style}>
                   <Animated.View ref={pic1ViewRef} collapsable={false}>
                     <PhotoCard
@@ -1326,7 +1333,7 @@ const Component = ({
                             fontSize={IS_TINY_SCREEN ? 24 : 26}
                             letterSpacing={-0.7}
                             fontWeight={IS_IOS ? '600' : '600'}>
-                            {translate('discover.seeSomeYouAre')}
+                            {translate('discover.seeSomeYouAre') || ''}
                           </RestyleText>
                           <View style={styles.dividerStyle} />
                           <ReStyleButtonContainer
@@ -1344,7 +1351,7 @@ const Component = ({
                               fontSize={tutorialOkFontSize}
                               color="primary"
                               paddingHorizontal={'ten'}>
-                              {translate('discover.okGotIt')}
+                              {translate('discover.okGotIt') || ''}
                             </RestyleText>
                           </ReStyleButtonContainer>
                         </Animated.View>
@@ -1384,13 +1391,15 @@ const Component = ({
                     }
                   </Animated.View>
                 </ChildBlurView>
+              ) : (
+                <></>
               )}
 
               {/* prompt 1 */}
               {
                 <ChildBlurView style={prompt1Style}>
                   <Animated.View ref={quote1ViewRef} collapsable={false}>
-                    {userQuotesData && userQuotesData[0] ? (
+                    {isArrayValidAndIndexInBounds(userQuotesData, 0) ? (
                       <ProfileAnswerCard
                         source={'discover'}
                         question={userQuotes[0].prompt.text}
@@ -1434,18 +1443,20 @@ const Component = ({
               }
               {/* general info */}
               {user &&
-                (user?.age ||
-                  user?.location ||
-                  user?.company ||
-                  user?.occupation ||
-                  user?.education) && (
-                  <View>
-                    <ProfileDetailsCard user={user} />
-                  </View>
-                )}
+              (user?.age ||
+                user?.location ||
+                user?.company ||
+                user?.occupation ||
+                user?.education) ? (
+                <View>
+                  <ProfileDetailsCard user={user} /> {/** in progress */}
+                </View>
+              ) : (
+                <></>
+              )}
 
               {/* pic 2 */}
-              {imageUrls[1] && (
+              {isArrayValidAndIndexInBounds(imageUrls, 1) ? (
                 <>
                   <ChildBlurView style={image2Style}>
                     <Animated.View ref={pic2ViewRef} collapsable={false}>
@@ -1488,13 +1499,15 @@ const Component = ({
                     </Animated.View>
                   </ChildBlurView>
                 </>
+              ) : (
+                <></>
               )}
 
               {/* prompt 2 - Logical*/}
-              {user && totalImage && totalImage < 5 && (
+              {user && totalImage && totalImage < 5 ? (
                 <ChildBlurView style={prompt2Style}>
                   <Animated.View ref={quote2ViewRef} collapsable={false}>
-                    {userQuotesData && userQuotesData[1] ? (
+                    {isArrayValidAndIndexInBounds(userQuotesData, 1) ? (
                       <ProfileAnswerCard
                         source={'discover'}
                         question={userQuotes[1].prompt.text}
@@ -1536,10 +1549,12 @@ const Component = ({
                     </Animated.View>
                   </Animated.View>
                 </ChildBlurView>
+              ) : (
+                <></>
               )}
 
               {/* pic 3 */}
-              {imageUrls[2] && (
+              {isArrayValidAndIndexInBounds(imageUrls, 2) ? (
                 <ChildBlurView style={image3Style}>
                   <Animated.View ref={pic3ViewRef} collapsable={false}>
                     <PhotoCard
@@ -1578,10 +1593,12 @@ const Component = ({
                     </Animated.View>
                   </Animated.View>
                 </ChildBlurView>
+              ) : (
+                <></>
               )}
 
               {/* prompt 2 - Logical*/}
-              {user && totalImage && totalImage >= 5 && (
+              {user && totalImage && totalImage >= 5 ? (
                 <ChildBlurView style={prompt2Style}>
                   <Animated.View ref={quote2ViewRef} collapsable={false}>
                     {userQuotes && userQuotes[1] ? (
@@ -1625,10 +1642,12 @@ const Component = ({
                     </Animated.View>
                   </Animated.View>
                 </ChildBlurView>
+              ) : (
+                <></>
               )}
 
               {/* prompt 3 - Logical*/}
-              {user && totalImage && totalImage < 5 && (
+              {user && totalImage && totalImage < 5 ? (
                 <ChildBlurView style={prompt3Style}>
                   <Animated.View ref={quote3ViewRef} collapsable={false}>
                     {userQuotes && userQuotes[2] ? (
@@ -1672,10 +1691,12 @@ const Component = ({
                     </Animated.View>
                   </Animated.View>
                 </ChildBlurView>
+              ) : (
+                <></>
               )}
 
               {/* pic 4 */}
-              {imageUrls[3] && (
+              {imageUrls[3] ? (
                 <ChildBlurView style={image4Style}>
                   <Animated.View ref={pic4ViewRef} collapsable={false}>
                     <PhotoCard imageUrl={imageUrls[3]} />
@@ -1709,10 +1730,12 @@ const Component = ({
                     </Animated.View>
                   </Animated.View>
                 </ChildBlurView>
+              ) : (
+                <></>
               )}
 
               {/* prompt 3 - Logical*/}
-              {user && totalImage && totalImage >= 5 && (
+              {user && totalImage && totalImage >= 5 ? (
                 <ChildBlurView style={prompt3Style}>
                   <Animated.View ref={quote3ViewRef} collapsable={false}>
                     {userQuotes && userQuotes[2] ? (
@@ -1756,10 +1779,12 @@ const Component = ({
                     </Animated.View>
                   </Animated.View>
                 </ChildBlurView>
+              ) : (
+                <></>
               )}
 
               {/* pic 5 */}
-              {imageUrls[4] && (
+              {imageUrls[4] ? (
                 <ChildBlurView style={image5Style}>
                   <Animated.View ref={pic5ViewRef} collapsable={false}>
                     <PhotoCard imageUrl={imageUrls[4]} />
@@ -1793,10 +1818,12 @@ const Component = ({
                     </Animated.View>
                   </Animated.View>
                 </ChildBlurView>
+              ) : (
+                <></>
               )}
 
               {/* pic 6 */}
-              {imageUrls[5] && (
+              {imageUrls[5] ? (
                 <ChildBlurView style={image6Style}>
                   <Animated.View ref={pic6ViewRef} collapsable={false}>
                     <PhotoCard imageUrl={imageUrls[5]} />
@@ -1830,6 +1857,8 @@ const Component = ({
                     </Animated.View>
                   </Animated.View>
                 </ChildBlurView>
+              ) : (
+                <></>
               )}
             </Animated.ScrollView>
           </DynamicGradientView>

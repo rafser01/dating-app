@@ -59,6 +59,7 @@ import { Box } from '../Box'
 import useKeyboardListener from '../../hooks/use-keyboardListener'
 import LikedImage from './components/LikedImage'
 import { INIT_MESSAGE } from './components/INIT_MESSAGE'
+import { getNestedProperty } from '../../utils/extract'
 // type Props = {
 //   authUser: TUser
 //   conversation: TConversation
@@ -228,8 +229,8 @@ const MessageList = () => {
             }
             if (!url) {
               url = is_first_element_liked_by_me
-                ? conversationUser?.images[0].url
-                : authUser?.images[0].url
+                ? getNestedProperty(conversationUser, 'images[0].url', '')
+                : getNestedProperty(authUser, 'images[0].url', '')
             }
             // if (!url) return
             payload.image = url
@@ -266,8 +267,8 @@ const MessageList = () => {
             if (!quote) {
               // NOTE: selected  quote is updated. So selected quote not available in api response
               const url = is_first_element_liked_by_me
-                ? conversationUser?.images[0].url
-                : authUser?.images[0].url
+                ? getNestedProperty(conversationUser, 'images[0].url', '')
+                : getNestedProperty(authUser, 'images[0].url', '')
 
               payload.image = url
               payload.createdAt = new Date(
@@ -287,8 +288,8 @@ const MessageList = () => {
           } else {
             // No liked element available.
             const url = is_first_element_liked_by_me
-              ? conversationUser?.images[0].url
-              : authUser?.images[0].url
+              ? getNestedProperty(conversationUser, 'images[0].url', '')
+              : getNestedProperty(authUser, 'images[0].url', '')
             if (!url) return
             payload.image = url
             payload.createdAt = new Date(
