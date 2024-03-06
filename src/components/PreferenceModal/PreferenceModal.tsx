@@ -106,7 +106,7 @@ const PreferenceModal = ({
         onRequestClose={onRequestClose}
         animationType="slide">
         <Margin mt={`${top}px`} />
-        {/* =-=-= Modal Header :: text = Settings =-=-= */}
+
         {shouldLoading ? (
           <Box style={[StyleSheet.absoluteFill, styles.loader]}>
             <Indicator color={palette.grey5} size={40} />
@@ -123,8 +123,7 @@ const PreferenceModal = ({
             paddingVertical={'small'}>
             {translate('preferenceModal.datingPreferences')}
           </RestyleText>
-          {/* <AccountModalCloseIcon onPress={onRequestClose} />
-           */}
+
           <TouchableOpacity
             onPress={onRequestClose}
             hitSlop={HIT_SLOP}
@@ -133,7 +132,7 @@ const PreferenceModal = ({
           </TouchableOpacity>
         </Box>
         <Divider />
-        {/* =-=-= slider Saction =-=-= */}
+
         <Box marginTop={'thirty'} marginHorizontal={'xl'}>
           <RestyleText
             fontFamily={typography['poppins-semibold']}

@@ -151,9 +151,8 @@ export const HowToReachSurveyModal: React.FC<
       onBackdropPress={() => setSurveyVisible(false)}
       animationOut={'slideOutDown'}>
       <KeyboardAvoidingView behavior="position" enabled>
-        {/** Header */}
         <SurveyHeaderContainer closeAction={() => setSurveyVisible(false)} />
-        {/** Body */}
+
         {
           <SurveyContainer style={styles.elementContainer}>
             <FlatList

@@ -301,7 +301,6 @@ AccountModalProps) => {
           testID={testAutomationIds.testAccountModalScrollBarID}
           showsVerticalScrollIndicator={false}>
           <Box position="relative" style={{ marginTop: SCREEN_HEIGHT * 0.05 }}>
-            {/* =-=-= Modal Header :: text = Settings =-=-= */}
             <Box
               flexDirection="row"
               alignItems="center"
@@ -322,12 +321,11 @@ AccountModalProps) => {
                 <FastImage source={XIcon} style={styles.closeImage} />
               </TouchableOpacity>
             </Box>
-            {/* ::: modal container ::: */}
+
             <Box
               paddingTop={'xl'}
               paddingHorizontal={'twenty'}
               justifyContent="center">
-              {/* =-=-= Profile =-=-= */}
               <RestyleText
                 fontFamily={typography['poppins-medium']}
                 color="grey8"
@@ -374,7 +372,7 @@ AccountModalProps) => {
                 </Box>
               </Box>
               <DynamicDivider />
-              {/* =-=-= Phone & Email =-=-= */}
+
               <RestyleText
                 fontFamily={typography['poppins-medium']}
                 color="grey8"
@@ -397,7 +395,7 @@ AccountModalProps) => {
               </RestyleText>
               <DynamicDivider expandRight={true} />
               <EmailInput defaultEmail={user?.email as string | ''} />
-              {/* =-=-= Notification =-=-= */}
+
               <RestyleText
                 fontFamily={typography['poppins-medium']}
                 color="grey8"
@@ -442,7 +440,7 @@ AccountModalProps) => {
                   style={styles.arrowIcon}
                 />
               </TouchableOpacity>
-              {/* =-=-= Subscription =-=-= */}
+
               {isSubscribed ? (
                 <TouchableOpacity
                   onPress={() => {
@@ -485,7 +483,7 @@ AccountModalProps) => {
               ) : (
                 <RestorePurchase />
               )}
-              {/* =-=-= Legal =-=-= */}
+
               <RestyleText
                 fontFamily={typography['poppins-medium']}
                 color="grey8"
@@ -530,7 +528,7 @@ AccountModalProps) => {
               </LegalItem>
               <DynamicDivider />
             </Box>
-            {/* =-=-= Log out =-=-= */}
+
             <Box style={dynamicCSS('marginVertical', SCREEN_HEIGHT * 0.1)}>
               <Box
                 height={0.6}
@@ -593,7 +591,7 @@ AccountModalProps) => {
           visible={isPauseModalVisible}
           onCloseModal={() => setIPauseModalVisible(false)}
         />
-        {/* =-=-= just test  =-=-= */}
+
         {showDeleteModal ? (
           <DeleteReasons
             setVisibleOfDelteOrPauseDecision={setVisibleOfDelteOrPauseDecision}

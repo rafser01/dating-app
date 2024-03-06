@@ -28,10 +28,6 @@ EmptySectionProps) => {
     <>
       <Box style={styles.emptySectionContainer}>
         <Box style={styles.emptySectionImgContainer}>
-          {/* {loading && (
-          <ActivityIndicator color={palette.primary} size={'large'} />
-        )} */}
-
           {Image ? Image : <Svg width={100} height={100} />}
         </Box>
         <Box style={styles.EmptySectionTitleContainer}>

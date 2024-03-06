@@ -215,17 +215,25 @@ const MessageList = () => {
                 (item) => item?.id == first_like_or_prompt?.image_id
               )?.length
             ) {
-              url = authUser?.images?.filter(
-                (item) => item?.id == first_like_or_prompt?.image_id
-              )[0].url
+              url = getNestedProperty(
+                authUser?.images?.filter(
+                  (item) => item?.id == first_like_or_prompt?.image_id
+                )[0],
+                'url',
+                ''
+              )
             } else if (
               conversationUser?.images?.filter(
                 (item) => item?.id == first_like_or_prompt?.image_id
               )?.length
             ) {
-              url = conversationUser?.images?.filter(
-                (item) => item?.id == first_like_or_prompt?.image_id
-              )[0].url
+              url = getNestedProperty(
+                conversationUser?.images?.filter(
+                  (item) => item?.id == first_like_or_prompt?.image_id
+                )[0],
+                'url',
+                ''
+              )
             }
             if (!url) {
               url = is_first_element_liked_by_me

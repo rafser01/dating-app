@@ -147,7 +147,7 @@ export const TextBox: React.FC<Props> = ({
         }}
         onContentSizeChange={(event) => {
           if (isUnmounted == true) return
-          setHeight(Math.floor(event.nativeEvent.contentSize.height))
+          setHeight(Math.floor(event.nativeEvent.contentSize.height)) // ISSUE detected. setState in  unmount component
         }}
         style={[
           type == 'comment' ? styles.commentInput : styles.messageInput,
@@ -158,7 +158,6 @@ export const TextBox: React.FC<Props> = ({
       {type == 'comment' && remainingCharacterLimit < 50 ? (
         <View style={styles.doneGroup}>
           <View style={styles.height}>
-            {/* {remainingCharacterLimit < 50 ? ( */}
             <Animatable.Text
               easing={'ease-in-out'}
               useNativeDriver={true}
@@ -169,7 +168,6 @@ export const TextBox: React.FC<Props> = ({
               }}>
               {remainingCharacterLimit}
             </Animatable.Text>
-            {/* ): null} */}
           </View>
         </View>
       ) : null}

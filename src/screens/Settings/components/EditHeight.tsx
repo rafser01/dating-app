@@ -53,7 +53,7 @@ export const EditHeight: React.FC<Props> = ({ defaultValue, backAction }) => {
           onValueChange={(item) => setSelectedHeight(item)}
         />
       </Box>
-      {/* </ScrollView> */}
+
       <AlwaysVisibleLabel />
     </EditProfileContainer>
   )

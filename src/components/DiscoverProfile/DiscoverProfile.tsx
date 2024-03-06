@@ -1307,7 +1307,6 @@ const Component = ({
                 <></>
               )}
 
-              {/* pic 1 */}
               {isArrayValidAndIndexInBounds(imageUrls, 0) ? (
                 <ChildBlurView style={image1Style}>
                   <Animated.View ref={pic1ViewRef} collapsable={false}>
@@ -1320,8 +1319,6 @@ const Component = ({
                     />
                     {
                       <Animated.View>
-                        {/** Tutorial Modal */}
-
                         <Animated.View style={tutorialStyle}>
                           <RestyleText
                             style={dynamicCSS('marginTop', '5%')}
@@ -1395,7 +1392,6 @@ const Component = ({
                 <></>
               )}
 
-              {/* prompt 1 */}
               {
                 <ChildBlurView style={prompt1Style}>
                   <Animated.View ref={quote1ViewRef} collapsable={false}>
@@ -1441,7 +1437,7 @@ const Component = ({
                   </Animated.View>
                 </ChildBlurView>
               }
-              {/* general info */}
+
               {user &&
               (user?.age ||
                 user?.location ||
@@ -1449,13 +1445,12 @@ const Component = ({
                 user?.occupation ||
                 user?.education) ? (
                 <View>
-                  <ProfileDetailsCard user={user} /> {/** in progress */}
+                  <ProfileDetailsCard user={user} />
                 </View>
               ) : (
                 <></>
               )}
 
-              {/* pic 2 */}
               {isArrayValidAndIndexInBounds(imageUrls, 1) ? (
                 <>
                   <ChildBlurView style={image2Style}>
@@ -1503,7 +1498,6 @@ const Component = ({
                 <></>
               )}
 
-              {/* prompt 2 - Logical*/}
               {user && totalImage && totalImage < 5 ? (
                 <ChildBlurView style={prompt2Style}>
                   <Animated.View ref={quote2ViewRef} collapsable={false}>
@@ -1553,7 +1547,6 @@ const Component = ({
                 <></>
               )}
 
-              {/* pic 3 */}
               {isArrayValidAndIndexInBounds(imageUrls, 2) ? (
                 <ChildBlurView style={image3Style}>
                   <Animated.View ref={pic3ViewRef} collapsable={false}>
@@ -1597,7 +1590,6 @@ const Component = ({
                 <></>
               )}
 
-              {/* prompt 2 - Logical*/}
               {user && totalImage && totalImage >= 5 ? (
                 <ChildBlurView style={prompt2Style}>
                   <Animated.View ref={quote2ViewRef} collapsable={false}>
@@ -1646,7 +1638,6 @@ const Component = ({
                 <></>
               )}
 
-              {/* prompt 3 - Logical*/}
               {user && totalImage && totalImage < 5 ? (
                 <ChildBlurView style={prompt3Style}>
                   <Animated.View ref={quote3ViewRef} collapsable={false}>
@@ -1695,7 +1686,6 @@ const Component = ({
                 <></>
               )}
 
-              {/* pic 4 */}
               {imageUrls[3] ? (
                 <ChildBlurView style={image4Style}>
                   <Animated.View ref={pic4ViewRef} collapsable={false}>
@@ -1734,7 +1724,6 @@ const Component = ({
                 <></>
               )}
 
-              {/* prompt 3 - Logical*/}
               {user && totalImage && totalImage >= 5 ? (
                 <ChildBlurView style={prompt3Style}>
                   <Animated.View ref={quote3ViewRef} collapsable={false}>
@@ -1783,7 +1772,6 @@ const Component = ({
                 <></>
               )}
 
-              {/* pic 5 */}
               {imageUrls[4] ? (
                 <ChildBlurView style={image5Style}>
                   <Animated.View ref={pic5ViewRef} collapsable={false}>
@@ -1822,7 +1810,6 @@ const Component = ({
                 <></>
               )}
 
-              {/* pic 6 */}
               {imageUrls[5] ? (
                 <ChildBlurView style={image6Style}>
                   <Animated.View ref={pic6ViewRef} collapsable={false}>
@@ -1873,8 +1860,6 @@ const Component = ({
       {renderMatchAnimation()}
 
       {!isEmpty && is_from_discover_or_likes && renderCircleFloatingButtons()}
-
-      {/* <DiscoverProfileBottomView /> */}
     </>
   )
 }
