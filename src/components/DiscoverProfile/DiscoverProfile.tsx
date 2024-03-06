@@ -97,7 +97,10 @@ import { LikeAnimation } from '../LikeSkipMatchAnimation/LikeAnimation'
 import { MatchAnimation } from '../LikeSkipMatchAnimation/MatchAnimation'
 import { Box } from '../Box'
 import { captureException } from '@sentry/react-native'
-import { isArrayValidAndIndexInBounds } from '../../utils/extract'
+import {
+  getNestedProperty,
+  isArrayValidAndIndexInBounds,
+} from '../../utils/extract'
 
 let elementPosition = null
 let elementZIndex = null
@@ -1395,11 +1398,15 @@ const Component = ({
               {
                 <ChildBlurView style={prompt1Style}>
                   <Animated.View ref={quote1ViewRef} collapsable={false}>
-                    {isArrayValidAndIndexInBounds(userQuotesData, 0) ? (
+                    {isArrayValidAndIndexInBounds(userQuotes, 0) ? (
                       <ProfileAnswerCard
                         source={'discover'}
-                        question={userQuotes[0].prompt.text}
-                        answer={userQuotes[0].quote}
+                        question={getNestedProperty(
+                          userQuotes[0],
+                          'prompt.text',
+                          ''
+                        )}
+                        answer={getNestedProperty(userQuotes[0], 'quote,', '')}
                       />
                     ) : (
                       renderPromptsLoader()
@@ -1501,11 +1508,15 @@ const Component = ({
               {user && totalImage && totalImage < 5 ? (
                 <ChildBlurView style={prompt2Style}>
                   <Animated.View ref={quote2ViewRef} collapsable={false}>
-                    {isArrayValidAndIndexInBounds(userQuotesData, 1) ? (
+                    {isArrayValidAndIndexInBounds(userQuotes, 1) ? (
                       <ProfileAnswerCard
                         source={'discover'}
-                        question={userQuotes[1].prompt.text}
-                        answer={userQuotes[1].quote}
+                        question={getNestedProperty(
+                          userQuotes[1],
+                          'prompt.text,',
+                          ''
+                        )}
+                        answer={getNestedProperty(userQuotes[1], 'quote', '')}
                       />
                     ) : (
                       renderPromptsLoader()
@@ -1593,11 +1604,15 @@ const Component = ({
               {user && totalImage && totalImage >= 5 ? (
                 <ChildBlurView style={prompt2Style}>
                   <Animated.View ref={quote2ViewRef} collapsable={false}>
-                    {userQuotes && userQuotes[1] ? (
+                    {isArrayValidAndIndexInBounds(userQuotes, 1) ? (
                       <ProfileAnswerCard
                         source={'discover'}
-                        question={userQuotes[1].prompt.text}
-                        answer={userQuotes[1].quote}
+                        question={getNestedProperty(
+                          userQuotes[1],
+                          'prompt.text',
+                          ''
+                        )}
+                        answer={getNestedProperty(userQuotes[1], 'quote', '')}
                       />
                     ) : (
                       renderPromptsLoader()
@@ -1641,11 +1656,15 @@ const Component = ({
               {user && totalImage && totalImage < 5 ? (
                 <ChildBlurView style={prompt3Style}>
                   <Animated.View ref={quote3ViewRef} collapsable={false}>
-                    {userQuotes && userQuotes[2] ? (
+                    {isArrayValidAndIndexInBounds(userQuotes, 2) ? (
                       <ProfileAnswerCard
                         source={'discover'}
-                        question={userQuotes[2].prompt.text}
-                        answer={userQuotes[2].quote}
+                        question={getNestedProperty(
+                          userQuotes[2],
+                          'prompt.text',
+                          ''
+                        )}
+                        answer={getNestedProperty(userQuotes[2], 'quote', '')}
                       />
                     ) : (
                       renderPromptsLoader()
@@ -1727,11 +1746,15 @@ const Component = ({
               {user && totalImage && totalImage >= 5 ? (
                 <ChildBlurView style={prompt3Style}>
                   <Animated.View ref={quote3ViewRef} collapsable={false}>
-                    {userQuotes && userQuotes[2] ? (
+                    {isArrayValidAndIndexInBounds(userQuotes, 2) ? (
                       <ProfileAnswerCard
                         source={'discover'}
-                        question={userQuotes[2].prompt.text}
-                        answer={userQuotes[2].quote}
+                        question={getNestedProperty(
+                          userQuotes[2],
+                          'prompt.text',
+                          ''
+                        )}
+                        answer={getNestedProperty(userQuotes[2], 'quote', '')}
                       />
                     ) : (
                       renderPromptsLoader()
