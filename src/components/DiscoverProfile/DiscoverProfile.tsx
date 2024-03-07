@@ -64,6 +64,7 @@ import {
   DURATION_C,
   DURATION_D,
   SCROLL_VIEW_TOP_DISCOVER,
+  SCROLL_VIEW_TOP_IN_DISCOVER_FOR_INTERESTED_USER,
   Z_INDEX_ANIMATED_ELEMENT,
   Z_INDEX_OF_COMMENT,
   Z_INDEX_OF_IMAGE,
@@ -859,7 +860,11 @@ const Component = ({
           <>
             <Animated.View style={styles.likedElementView}></Animated.View>
             <ChildBlurView style={commentedElementStyle}>
-              <Box style={dynamicCSS('height', SCROLL_VIEW_TOP_DISCOVER)}></Box>
+              <Box
+                style={dynamicCSS(
+                  'height',
+                  SCROLL_VIEW_TOP_IN_DISCOVER_FOR_INTERESTED_USER
+                )}></Box>
               <Animated.View ref={likedElementViewRef}>
                 <CommentedElement
                   // setLoading={setLoading}
@@ -962,7 +967,11 @@ const Component = ({
           StyleSheet.absoluteFill,
           styles.marginHorizontal20,
           rootBlurViewStyle,
-          { marginTop: -SCROLL_VIEW_TOP_DISCOVER },
+          {
+            marginTop: -(user?.interested
+              ? SCROLL_VIEW_TOP_IN_DISCOVER_FOR_INTERESTED_USER
+              : SCROLL_VIEW_TOP_DISCOVER),
+          },
           // dynamicCSS('backgroundColor', palette.grey2),
           // {position: 'absolute'}
         ]}
@@ -1277,7 +1286,12 @@ const Component = ({
               keyboardDismissMode={'interactive'}
               ref={topRef}>
               {is_from_discover_or_likes ? (
-                <Box height={SCROLL_VIEW_TOP_DISCOVER}></Box>
+                <Box
+                  height={
+                    user?.interested
+                      ? SCROLL_VIEW_TOP_IN_DISCOVER_FOR_INTERESTED_USER
+                      : SCROLL_VIEW_TOP_DISCOVER
+                  }></Box>
               ) : (
                 <></>
               )}
