@@ -1406,7 +1406,7 @@ const Component = ({
                           'prompt.text',
                           ''
                         )}
-                        answer={getNestedProperty(userQuotes[0], 'quote,', '')}
+                        answer={getNestedProperty(userQuotes[0], 'quote', '')}
                       />
                     ) : (
                       renderPromptsLoader()
@@ -1513,7 +1513,7 @@ const Component = ({
                         source={'discover'}
                         question={getNestedProperty(
                           userQuotes[1],
-                          'prompt.text,',
+                          'prompt.text',
                           ''
                         )}
                         answer={getNestedProperty(userQuotes[1], 'quote', '')}
