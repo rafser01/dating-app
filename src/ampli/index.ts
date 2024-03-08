@@ -871,6 +871,18 @@ export interface SurveyResponseProperties {
   media: string
 }
 
+export interface UserFeedbackSubmittedProperties {
+  feedback?: string
+  /**
+   * | Rule | Value |
+   * |---|---|
+   * | Type | number |
+   * | Min Value | 0 |
+   * | Max Value | 5 |
+   */
+  rating: number
+}
+
 export interface VerifyPhoneNumberProperties {
   phone: any
 }
@@ -1417,6 +1429,14 @@ export class SurveyResponse implements BaseEvent {
 
 export class UploadPhotos implements BaseEvent {
   event_type = 'Upload Photos'
+}
+
+export class UserFeedbackSubmitted implements BaseEvent {
+  event_type = 'User_Feedback_Submitted'
+
+  constructor(public event_properties: UserFeedbackSubmittedProperties) {
+    this.event_properties = event_properties
+  }
 }
 
 export class VerifyPhoneNumber implements BaseEvent {
@@ -2795,6 +2815,23 @@ export class Ampli {
     options?: EventOptions,
   ) {
     return this.track(new UploadPhotos(), options);
+  }
+
+  /**
+   * User_Feedback_Submitted
+   *
+   * [View in Tracking Plan](https://data.amplitude.com/linkedlist/Gather%20-%20Production/events/main/latest/User_Feedback_Submitted)
+   *
+   * Event has no description in tracking plan.
+   *
+   * @param properties The event's properties (e.g. feedback)
+   * @param options Amplitude event options.
+   */
+  userFeedbackSubmitted(
+    properties: UserFeedbackSubmittedProperties,
+    options?: EventOptions,
+  ) {
+    return this.track(new UserFeedbackSubmitted(properties), options);
   }
 
   /**
