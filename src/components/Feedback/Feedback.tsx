@@ -71,7 +71,7 @@ export const Feedback: FC<TFeedback> = () => {
           break
       }
     }
-  }, [conversations?.data?.length])
+  }, [conversations])
   const showRatePopup = (sequence: number) => {
     if (sequence == 0) {
       setRatingVisibleType('initial')
