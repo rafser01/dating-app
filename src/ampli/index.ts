@@ -1,4 +1,5 @@
 /* tslint:disable */
+
 /* eslint-disable */
 // @ts-nocheck
 /**
@@ -76,6 +77,7 @@ export interface IdentifyProperties {
   '[Branch] feature'?: any
   '[Branch] tags'?: any
   Age?: any
+  appVersion?: string
   delete_reasons?: any
   dob?: any
   email?: any
