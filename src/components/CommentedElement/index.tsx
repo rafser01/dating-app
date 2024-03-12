@@ -263,7 +263,6 @@ export const CommentedElement: React.FC<Props> = forwardRef(
         )}
 
         <>
-          {/** Comment */}
           <Animated.View
             style={[
               commentShortViewStyle,

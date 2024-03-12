@@ -1,6 +1,6 @@
 import { Platform, StyleSheet } from 'react-native'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants'
-import { palette } from '../../theme'
+import { palette, typography } from '../../theme'
 
 export const styles = StyleSheet.create({
   modal: { alignItems: 'center', flex: 1 },
@@ -16,8 +16,18 @@ export const styles = StyleSheet.create({
   },
   header: { padding: 10, marginBottom: 10 },
   header_text: { fontWeight: '600', fontSize: 20 },
-  sub_line: { padding: 20, justifyContent: 'center', alignItems: 'center' },
-  sub_line_text: { color: palette.grey, fontWeight: '600', fontSize: 16 },
+  sub_line: {
+    padding: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 50,
+    paddingHorizontal: 40,
+  },
+  sub_line_text: {
+    fontSize: 14,
+    textAlign: 'center',
+    fontFamily: typography['poppins-medium'],
+  },
   divider: { height: 2, backgroundColor: palette.white, width: '100%' },
   not_now: { padding: 10, justifyContent: 'center', alignContent: 'center' },
   not_now_text: {
@@ -25,9 +35,10 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     textTransform: 'uppercase',
+    marginBottom: 40,
   },
   feedback_input: {
-    backgroundColor: palette.white,
+    backgroundColor: palette.grey12,
     height: 60,
     width: '80%',
     borderRadius: 10,

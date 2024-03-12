@@ -48,7 +48,6 @@ export const Referrer = () => {
   return (
     <View style={styles.notQualifyContainer}>
       <View>
-        {/** header  Banner & explanations */}
         <TouchableOpacity>
           <EvilIcons
             onPress={navigateToPrimaryNav}
@@ -89,7 +88,6 @@ export const Referrer = () => {
           styles.notQualifyAction,
           commonStyles('space-between').justifyContent,
         ]}>
-        {/** actions */}
         <Button
           onPress={() => {
             ampli.clickInviteContacts()

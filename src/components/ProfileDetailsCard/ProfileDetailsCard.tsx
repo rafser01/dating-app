@@ -57,7 +57,9 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
             </View>
             <ProfileDetailsVerticalDivider />
           </>
-        ) : null}
+        ) : (
+          <></>
+        )}
 
         {height ? (
           <>
@@ -74,7 +76,9 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
 
             <ProfileDetailsVerticalDivider />
           </>
-        ) : null}
+        ) : (
+          <></>
+        )}
 
         {location && (
           <View style={styles.locationContainer}>
@@ -112,7 +116,9 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
               </ProfileDetailsWorkContent>
             </ProfileDetailsContentContainer>
           </>
-        ) : null}
+        ) : (
+          <></>
+        )}
       </>
 
       <>
@@ -136,7 +142,9 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
               </ProfileDetailsWorkContent>
             </ProfileDetailsContentContainer>
           </>
-        ) : null}
+        ) : (
+          <></>
+        )}
       </>
       <>
         {go_to_mass_visible && go_to_mass ? (
@@ -159,7 +167,9 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
               </ProfileDetailsWorkContent>
             </ProfileDetailsContentContainer>
           </>
-        ) : null}
+        ) : (
+          <></>
+        )}
       </>
 
       <>
@@ -183,7 +193,9 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
               </ProfileDetailsWorkContent>
             </ProfileDetailsContentContainer>
           </>
-        ) : null}
+        ) : (
+          <></>
+        )}
       </>
 
       <>
@@ -207,7 +219,9 @@ const ProfileDetailsCard: React.FC<ProfileDetailsCardProps> = ({ user }) => {
               </ProfileDetailsWorkContent>
             </ProfileDetailsContentContainer>
           </>
-        ) : null}
+        ) : (
+          <></>
+        )}
       </>
     </ProfileDetailsCardContainer>
   )

@@ -323,9 +323,7 @@ const SignUpOTPScreen = ({ route, navigation }: SignUpOTPProps) => {
             width={4}
             height={4}
             borderRadius={2}
-            backgroundColor="grey8">
-            {/* <Text color={palette.grey8} size={24}>{} .</Text> */}
-          </Box>
+            backgroundColor="grey8"></Box>
           <RestyleText
             fontFamily={'Poppins-SemiBold'}
             fontSize={14}

@@ -94,7 +94,7 @@ export const SubscriptionPrompt = () => {
           />
         </Box>
       </Box>
-      {/* Moved this Box outside and applied position absolute to make it fixed at the bottom */}
+
       <Box style={styles.buttonContainer}>
         <Button
           variant="text"

@@ -87,7 +87,6 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
    */
   return (
     <SettingsContainer>
-      {/* =-=-=-= user info =-=-= */}
       <Box
         justifyContent="space-between"
         flexDirection="row"
@@ -146,7 +145,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           </ReStyleButtonContainer>
         </Box>
       </Box>
-      {/* =-=-=-= hero bg =-=-=-= */}
+
       <ImageBackground
         source={require('../../assets/images/settingsHeader.png')}
         style={styles.headerBgImgStyle}>
@@ -193,16 +192,15 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
           </ReStyleButtonContainer>
         )}
       </ImageBackground>
-      {/* =-=-=-= Boost and Superlikes container =-=-=-=- */}
+
       <Box>
-        {/* ---= Boost =--- */}
         {/* <FullWidthButton
           title={translate('settings.boost')}
           subTitle={translate('upgradePremium.2xAsLikely')}
           imgSrc={require('../../assets/icons/boost.png')}
           bg={'green1'}
         /> */}
-        {/* ---= superLikes=---- */}
+
         {/* <FullWidthButton
           title={translate('settings.superLikes')}
           subTitle={translate('upgradePremium.2xAsLikely')}
@@ -212,7 +210,6 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
         /> */}
       </Box>
 
-      {/* =-=-=-= what works start =-=-=-= */}
       <Box
         flexDirection="row"
         justifyContent="space-between"
@@ -321,7 +318,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
             </TouchableOpacity>
           </View>
         </>
-        {/* ::: Edit View ::: */}
+
         <SettingsNavigator />
       </Modal>
 

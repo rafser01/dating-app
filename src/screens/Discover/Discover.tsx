@@ -744,7 +744,7 @@ const DiscoverScreen = ({ navigation, setShowTab }: DiscoverProps) => {
           userRecommendation={recommendedUser}
         />
       )}
-      {/* <Test ref={discoverProfileRef} /> */}
+
       <ActionSheetInDiscover
         actionSheet={actionSheet}
         mutateReportOrUnmatchGrade={mutateReportOrUnmatchGrade}

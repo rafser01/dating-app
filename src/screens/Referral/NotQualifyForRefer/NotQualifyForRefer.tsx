@@ -18,7 +18,6 @@ export const NotQualifyForRefer = () => {
   return (
     <View style={styles.notQualifyContainer}>
       <View>
-        {/** header  Banner & explanations */}
         <TouchableOpacity>
           <EvilIcons
             style={styles.closeScreen}
@@ -46,7 +45,6 @@ export const NotQualifyForRefer = () => {
         </View>
       </View>
       <View style={styles.notQualifyAction}>
-        {/** actions */}
         <Button
           onPress={() => {
             ampli.clickCloseSendLikes()
@@ -54,7 +52,6 @@ export const NotQualifyForRefer = () => {
           }}
           text={translate('refer.close_send_likes')}
         />
-        {/* <Button color="#55ADFF" text={translate('refer.get_super_likes')} /> */}
       </View>
     </View>
   )
