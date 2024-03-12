@@ -8,8 +8,8 @@ import { SCREEN_HEIGHT } from '../../../../constants'
 import { IS_BIG_SCREEN, IS_IOS } from '../../../../constants/breakpoint'
 import { dynamicCSS } from '../../../../utils/styleUtils'
 
-const PROMOTIONAL_TEXT = [' ', 'Save 50%', 'Save 67%', ' Save 75%']
-const MONTH_TEXT = ['1 week', '1 month', '3 months', '6 months']
+const PROMOTIONAL_TEXT = [' ', 'Save 33%', 'Save 50%', ' Save 60%']
+const MONTH_TEXT = ['1 month', '3 months', '6 months', '12 months']
 export const Package: React.FC<PackageProps> = ({
   item,
   index,
@@ -19,13 +19,13 @@ export const Package: React.FC<PackageProps> = ({
   const getPriceByWeek = () => {
     switch (item.order) {
       case 1:
-        return `$${item.price}/wk`
+        return `$6.77/wk`
       case 2:
-        return `$7.49/wk`
+        return `$4.56/wk`
       case 3:
-        return `$4.99/wk`
+        return `$3.39/wk`
       case 4:
-        return `$3.74/wk`
+        return `$2.68/wk`
     }
   }
   /*
@@ -94,7 +94,7 @@ export const Package: React.FC<PackageProps> = ({
           color="black3"
           fontSize={IS_BIG_SCREEN ? 13 : 12}
           textAlign="center">
-          {`${item.price} total`}
+          {`$${item.price} total`}
         </RestyleText>
       </Box>
     </PackagePressable>
