@@ -84,7 +84,6 @@ export const AgeComponent: React.FC<Props> = ({
       )}
       {Platform.OS === 'android' && (!showDatePicker || !valid) && (
         <View>
-          {/* <Text>Birth: {birthdate.toDateString()}</Text> */}
           <SignUpBirthdayButton
             onPress={() => setShowDatePicker && setShowDatePicker(true)}>
             <RestyleText

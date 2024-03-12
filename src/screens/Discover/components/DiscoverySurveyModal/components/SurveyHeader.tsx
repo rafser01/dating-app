@@ -23,11 +23,10 @@ export const SurveyHeaderContainer: React.FC<Props> = ({
 }) => {
   return (
     <Box bg="white" style={RNstyles.container}>
-      {/* =-=-= logo wrapper =-=- */}
       <Box bg="primary" style={RNstyles.imgContainer}>
         <Image style={RNstyles.imgStyle} source={GatherLogo} />
       </Box>
-      {/*  =-=-= close button =-=-= */}
+
       <Box style={RNstyles.closeContainer}>
         <ReStyleButtonContainer
           hitSlop={{ top: 20, right: 20, bottom: 20, left: 20 }}
@@ -36,7 +35,6 @@ export const SurveyHeaderContainer: React.FC<Props> = ({
         </ReStyleButtonContainer>
       </Box>
 
-      {/* =-=-= title container =-=-=*/}
       <Box alignItems="center" style={titleContainerStyle}>
         <RestyleText
           fontFamily={typography['TiemposHeadline-Semibold']}

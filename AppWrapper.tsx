@@ -29,6 +29,7 @@ export const sendbird = initializeSendbird()
 const AppWrapper = ({ children }: Props) => {
   const { top } = useSafeAreaInsets()
   const [appIsReady, setAppIsReady] = useState<boolean>(false)
+
   const [fontsLoaded] = useFonts({
     'Aclonica-Regular': require('./src/assets/fonts/Aclonica-Regular.ttf'),
     'Alata-Regular': require('./src/assets/fonts/Alata-Regular.ttf'),
@@ -46,48 +47,61 @@ const AppWrapper = ({ children }: Props) => {
     'SourceSerif4_18pt-Bold': require('./src/assets/fonts/SourceSerif4_18pt-Bold.ttf'),
   })
 
+  const getUTMData = async () => {
+    // utm_source, -> marketing channel (where)
+    // utm_campaign -> campaign name, (name of the campaign)
+    // utm_medium -> type of promotion like social_media, cpc,
+    const latestReferringParams = await branch.getLatestReferringParams()
+
+    if (
+      latestReferringParams &&
+      latestReferringParams['+clicked_branch_link']
+    ) {
+      const utm_source = latestReferringParams['utm_source'] // Replace this with the actual parameter name used in your deep link
+      const utm_medium = latestReferringParams['utm_medium']
+      const utm_campaign = latestReferringParams['utm_campaign']
+      const channel = latestReferringParams['~channel'] // Replace this with the actual parameter name used in your deep link
+      const feature = latestReferringParams['~feature']
+      const campaign = latestReferringParams['~campaign']
+
+      if (utm_source || channel) {
+        ampli.fillMarketingChannel({
+          utm_source: (utm_source as string) || (channel as string),
+        })
+      }
+      if (utm_medium || feature) {
+        ampli.fillTheMediumOfTraffic({
+          utm_medium: (utm_medium as string) || (feature as string),
+        })
+      }
+      if (utm_campaign || campaign) {
+        ampli.fillCampaignName({
+          utm_campaign: (utm_campaign as string) || (campaign as string),
+        })
+      }
+    }
+  }
+
   useEffect(() => {
     let isMounted = true
     const init = async () => {
       if (!ampli.isLoaded) {
-        await ampli.load({
+        ampli.load({
           client: { apiKey: Config.AMPLITUDE_API_KEY },
         })
       }
 
-      // utm_source, -> marketing channel (where)
-      // utm_campaign -> campaign name, (name of the campaign)
-      // utm_medium -> type of promotion like social_media, cpc,
-      const latestReferringParams = await branch.getLatestReferringParams()
-      if (
-        latestReferringParams &&
-        latestReferringParams['+clicked_branch_link']
-      ) {
-        const utm_source = latestReferringParams['utm_source'] // Replace this with the actual parameter name used in your deep link
-        const utm_medium = latestReferringParams['utm_medium']
-        const utm_campaign = latestReferringParams['utm_campaign']
-        if (utm_source) {
-          ampli.fillMarketingChannel({
-            utm_source: utm_source as string,
-          })
-        }
-        if (utm_medium) {
-          ampli.fillTheMediumOfTraffic({
-            utm_medium: utm_medium as string,
-          })
-        }
-        if (utm_campaign) {
-          ampli.fillCampaignName({
-            utm_campaign: utm_campaign as string,
-          })
-        }
-      }
       branch.subscribe({
         // eslint-disable-next-line
         onOpenStart: ({ uri, cachedInitialEvent }) => {},
         onOpenComplete: async ({ error, params, uri }) => {
           if (error) {
             captureException(new Error(error), 'DEEP_LINK', '')
+          }
+          try {
+            getUTMData()
+          } catch (error) {
+            captureException(error, 'UTM DATA', '')
           }
           if (params && params['$deeplink_path']) {
             captureMessage(
@@ -146,7 +160,7 @@ const AppWrapper = ({ children }: Props) => {
     let isMounted = true
     const init = async () => {
       try {
-        await new Promise((resolve) => setTimeout(resolve, 2000))
+        await new Promise((resolve) => setTimeout(resolve, 3000))
       } catch (err) {
         // Handle error
       } finally {

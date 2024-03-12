@@ -202,13 +202,13 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
   return (
     <>
       {isConversationsLoading && <FullScreenLoader />}
-      {/** Sticky Header */}
+
       <Animated.View style={stickyView}>
         <Animated.Text style={stickyTextStyle}>
           {translate('matches.title')}
         </Animated.Text>
       </Animated.View>
-      {/** End Sticky header  */}
+
       <Animated.ScrollView
         onScroll={onScroll}
         scrollEventThrottle={20}
@@ -218,7 +218,6 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
           <TabHeader title={translate('matches.title')}></TabHeader>
         </Box>
         <Animated.View style={dynamicCSS('marginBottom', 10)}>
-          {/** Your Tern */}
           {
             <>
               <TouchableOpacity
@@ -260,7 +259,6 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
         </Animated.View>
 
         <Animated.View style={theirTurnViewGroup}>
-          {/** Their Tern */}
           {
             <>
               <TouchableOpacity

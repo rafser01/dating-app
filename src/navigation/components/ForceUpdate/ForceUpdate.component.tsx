@@ -68,11 +68,10 @@ export const ForceUpdate = ({
       backdropTransitionOutTiming={400}
       onBackdropPress={() => setIsLowerThanMinimumVersion(false)}>
       <Box bg="white" style={styles.container}>
-        {/* =-=-= logo wrapper =-=- */}
         <Box bg="primary" style={styles.imgContainer}>
           <Image style={styles.imgStyle} source={GatherLogo} />
         </Box>
-        {/*  =-=-= close button =-=-= */}
+
         <Box style={styles.closeContainer}>
           <ReStyleButtonContainer
             hitSlop={{ top: 20, left: 20, right: 20, bottom: 20 }}
@@ -80,7 +79,7 @@ export const ForceUpdate = ({
             <Image style={styles.closeButtonStyle} source={CloseIcon} />
           </ReStyleButtonContainer>
         </Box>
-        {/* =-=-= title container */}
+
         <Box alignItems="center">
           <RestyleText style={styles.titleStyle}>
             {translate('forceUpdateModal.updateGather')}

@@ -51,7 +51,7 @@ export const EditProfile = () => {
           </TouchableOpacity>
         </View>
       </>
-      {/* ::: Edit View ::: */}
+
       <SettingsNavigator />
     </Box>
   )

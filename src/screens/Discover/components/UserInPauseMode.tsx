@@ -17,13 +17,12 @@ export const UserInPauseMode: React.FC<Props> = ({ unpauseAction }) => {
   return (
     <>
       <Box style={styles.container}>
-        {/** Title */}
         <Box>
           <RestyleText style={styles.titleText}>
             {translate('discover.discover')}
           </RestyleText>
         </Box>
-        {/** Paused image and text */}
+
         <Box style={styles.imageTextGroup}>
           <Box style={styles.imageGroup}>
             <FastImage source={PauseImage} style={styles.image} />
@@ -34,7 +33,7 @@ export const UserInPauseMode: React.FC<Props> = ({ unpauseAction }) => {
             </RestyleText>
           </Box>
         </Box>
-        {/** Unpause action/button */}
+
         <Box>
           <TouchableOpacity
             onPress={() => {

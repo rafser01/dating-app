@@ -39,13 +39,9 @@ const HeartButton = ({ onPressed, hide, ...props }: HeartButtonProps) => {
           {...props}
           as={Animated.View}
           style={heartBounceButtonStyle}>
-          {/* {loading ? (
-            <ActivityIndicator size={'small'} color={palette.yellow6} />
-          ) : ( */}
           <>
             <FastImage source={HeartIcon} style={styles.image} />
           </>
-          {/* )} */}
         </HeartContainer>
       </RoundButton>
     </TouchableWithoutFeedback>

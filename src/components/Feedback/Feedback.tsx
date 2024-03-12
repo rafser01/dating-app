@@ -1,6 +1,6 @@
 import React, { FC, useEffect, useState } from 'react'
 import { AirbnbRating } from 'react-native-ratings'
-import Modal from 'react-native-modal'
+
 import {
   View,
   TouchableOpacity,
@@ -11,7 +11,7 @@ import {
 } from 'react-native'
 import InAppReview from 'react-native-in-app-review'
 import { TFeedback } from './Feedback.props'
-import Text from '../Text'
+
 import { translate } from '../../i18n'
 import { styles } from './Feedback.style'
 import { captureException } from '../../utils/sentry'
@@ -24,6 +24,10 @@ import { updateUserProfile } from '../../fetchers/users'
 import { AppDispatch, RootState, getUserThunk } from '../../store'
 import { useDispatch } from 'react-redux'
 import { useSelector } from 'react-redux'
+import { BottomPrompt } from '../Prompts/BottomPrompt'
+import { Box } from '../Box'
+import { RestyleText } from '../ReStyleText'
+import { ampli } from '../../ampli'
 
 export const Feedback: FC<TFeedback> = () => {
   const [rating, setRating] = useState<number>(0)
@@ -67,7 +71,7 @@ export const Feedback: FC<TFeedback> = () => {
           break
       }
     }
-  }, [conversations?.data?.length])
+  }, [conversations])
   const showRatePopup = (sequence: number) => {
     if (sequence == 0) {
       setRatingVisibleType('initial')
@@ -139,6 +143,9 @@ export const Feedback: FC<TFeedback> = () => {
         setFeedbackVisibility(true)
       } else if (rating == 5) {
         mutateFeedback({ rating, text: '' })
+        ampli.userFeedbackSubmitted({
+          rating,
+        })
         setFeedbackVisibility(false)
         if (InAppReview.isAvailable()) {
           setFeedbackVisibility(false)
@@ -162,7 +169,7 @@ export const Feedback: FC<TFeedback> = () => {
 
   const getFeedbackComponent = () => {
     return (
-      <>
+      <Box alignItems="center">
         <TextInput
           multiline={true}
           placeholder={translate('common.feedback_input_placeholder')}
@@ -182,47 +189,41 @@ export const Feedback: FC<TFeedback> = () => {
             mutateFeedback({ rating, text: feedback })
             setFeedbackVisibility(false)
             setVisibleRating(false)
+            ampli.userFeedbackSubmitted({
+              rating,
+              feedback,
+            })
           }}
           style={styles.not_now}>
-          <Text style={styles.not_now_text}>
+          <RestyleText style={styles.not_now_text}>
             {translate('common.continue')}
-          </Text>
+          </RestyleText>
         </TouchableOpacity>
-      </>
+      </Box>
     )
   }
   return (
-    <Modal style={styles.modal} visible={isVisibleRating}>
-      <View style={styles.container}>
-        <View style={styles.header}>
-          <Text style={styles.header_text}>{translate('common.feedback')}</Text>
-        </View>
-        <AirbnbRating
-          defaultRating={0}
-          onFinishRating={setRating}
-          showRating={false}
-        />
-        {isVisibleFeedback ? (
-          getFeedbackComponent()
-        ) : (
-          <>
-            <View style={styles.sub_line}>
-              <Text align="center" style={styles.sub_line_text}>
-                {translate('common.feedback_placeholder')}
-              </Text>
-            </View>
-
-            <View style={styles.divider}></View>
-            <TouchableOpacity
-              onPress={() => setVisibleRating(false)}
-              style={styles.not_now}>
-              <Text style={styles.not_now_text}>
-                {translate('common.not_now')}
-              </Text>
-            </TouchableOpacity>
-          </>
-        )}
-      </View>
-    </Modal>
+    <BottomPrompt
+      title={translate('common.feedback')}
+      isVisible={isVisibleRating}
+      setPromptVisible={setVisibleRating}>
+      <AirbnbRating
+        defaultRating={0}
+        onFinishRating={setRating}
+        showRating={false}
+        // starImage={StarImage}
+      />
+      {isVisibleFeedback ? (
+        getFeedbackComponent()
+      ) : (
+        <>
+          <View style={styles.sub_line}>
+            <RestyleText style={styles.sub_line_text}>
+              {translate('common.feedback_placeholder')}
+            </RestyleText>
+          </View>
+        </>
+      )}
+    </BottomPrompt>
   )
 }

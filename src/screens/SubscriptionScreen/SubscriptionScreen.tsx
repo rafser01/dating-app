@@ -192,9 +192,8 @@ const SubscriptionScreen: React.FC<Props> = ({ goBack: goBackScreen }) => {
 
   return (
     <View style={styles.container}>
-      {/** Loader */}
       {isSubscriptionListLoading ? <FullScreenLoader /> : null}
-      {/* =-=-= Terms and condition :: modal =-=-= */}
+
       <WebViewModal
         uri={Url.TERMS_OF_SERVICE}
         visible={termsOfServiceVisible}
@@ -202,7 +201,7 @@ const SubscriptionScreen: React.FC<Props> = ({ goBack: goBackScreen }) => {
           setTermsOfServiceVisible(false)
         }}
       />
-      {/* * -=-=-= header bg image =-=-=- * */}
+
       <ImageBackground
         resizeMode="cover"
         style={styles.headerBg}
@@ -215,7 +214,7 @@ const SubscriptionScreen: React.FC<Props> = ({ goBack: goBackScreen }) => {
               style={styles.gatherPlusImg}
               source={require('../../assets/images/gatherPlus.png')}
             />
-            {/* --- close view --- */}
+
             <Box style={styles.closeButtonContainer}>
               <IconButton
                 onPress={() => {
@@ -244,7 +243,7 @@ const SubscriptionScreen: React.FC<Props> = ({ goBack: goBackScreen }) => {
           </RestyleText>
         </Box>
       </ImageBackground>
-      {/* =-=-= Package Container =-=-= */}
+
       <Box style={styles.packageContainer}>
         <Box marginVertical={'medium'} style={dynamicCSS('height', '33%')}>
           {featureList.map((feature) => (
@@ -285,7 +284,7 @@ const SubscriptionScreen: React.FC<Props> = ({ goBack: goBackScreen }) => {
                 )
               })}
             </Box>
-            {/* UI bug: settings screen subscribe button are overwidth in android platform */}
+
             <ReStyleButtonContainer
               backgroundColor={
                 selectedProductIndex == -1 ? 'subscribeDisable' : 'activeLink'

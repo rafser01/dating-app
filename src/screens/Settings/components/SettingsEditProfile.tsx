@@ -364,7 +364,6 @@ const SettingsEditProfile = () => {
             </Animated.View>
           }
 
-          {/* -=-=- My photos -=-=- */}
           <>
             <SectionTitle
               title={translate('settings.myPhotos')}
@@ -411,7 +410,6 @@ const SettingsEditProfile = () => {
             )}
           </>
 
-          {/* =-=-= Profile Answare =-=-= */}
           <>
             <SectionTitle
               title={translate('settings.writePrompts3')}
@@ -431,7 +429,6 @@ const SettingsEditProfile = () => {
             )}
           </>
 
-          {/* =-=-= My Details =-=-= */}
           <>
             <SectionTitle
               title={translate('settings.myDetails')}
@@ -539,10 +536,6 @@ const SettingsEditProfile = () => {
 
           <Box marginTop="twenty" />
 
-          {/* <SettingTitleText>{translate('settings.aboutMe')}</SettingTitleText>
-          <AboutMe /> */}
-
-          {/* -=-=- My Basics -=-=- */}
           <>
             <SectionTitle
               title={translate('settings.myBasics')}
