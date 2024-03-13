@@ -268,7 +268,7 @@ const SettingsScreen = ({ navigation, ...props }: SettingsProps) => {
                 borderRadius={25}
                 bg="grey12">
                 <RNImage
-                  source={require('../../assets/icons/question.png')}
+                  source={require('../../assets/images/Settings/Misc.png')}
                   style={[dynamicCSS('height', 30), dynamicCSS('width', 30)]}
                 />
               </Box>
