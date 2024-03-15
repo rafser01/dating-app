@@ -15,8 +15,6 @@ import { initializeSendbird } from './src/utils/initSendBird'
 import { ampli } from './src/ampli'
 import { palette } from './src/theme'
 
-import store from './src/store'
-import { setSubscriptionVisibility } from './src/store/common'
 import { handleDeepLinkAction } from './src/service/DeepLink.service'
 import { storage } from './src/utils'
 import { REFERRAL_LINK, REFERRAL_LINK_PREMIUM_1 } from './src/constants'
@@ -112,7 +110,8 @@ const AppWrapper = ({ children }: Props) => {
               if (deep_link_path.includes('one_month_trail_has_expired')) {
                 ampli.clickEmailLink({ type: 'one_month_trial_expire' })
               }
-              store.dispatch(setSubscriptionVisibility(true))
+              // store.dispatch(setSubscriptionVisibility(true))
+              // setSubscriptionVisibility is deprecated. Navigate  or open subscription popup
             } else if (deep_link_path.includes('signup?type=one_month_trail')) {
               if (params?.referral) {
                 await storage.setString(
