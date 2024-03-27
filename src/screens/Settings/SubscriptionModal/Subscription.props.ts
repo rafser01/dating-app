@@ -9,6 +9,7 @@ export interface SubscriptionProduct {
   order: number
   platform: string
   product_id: string
+  price_week: number
 }
 export interface PackageProps {
   item: SubscriptionProduct
