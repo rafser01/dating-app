@@ -171,7 +171,7 @@
     "showOffYourPersonality": "Show off your personality!",
     "aVarietyOfPosesAndSettings": "A variety of poses and settings work best.",
     "whatWorks": "What works",
-    "HelpCenter": "Help Center",
+    "HelpCenter": "Get Help",
     "boost": "Boost",
     "superLikes": "Superlikes",
     "whyAreYouLeaving": "Why are you leaving Gather?",
@@ -181,7 +181,9 @@
     "checkItOut": "Check it out",
     "Upgrade": "Upgrade",
     "getherSubscriber": "Gather+ Subscriber",
-    "getSeenSooner": "Get seen sooner and go on 3x as many dates"
+    "getSeenSooner": "Get seen sooner and go on 3x as many dates",
+    "changePreferences": "Change preferences",
+    "reviewSkippedProfiles": "Review skipped profiles"
   },
   "signupBirthday": {
     "whatIsYourBirthday": "What's your date of birth?",

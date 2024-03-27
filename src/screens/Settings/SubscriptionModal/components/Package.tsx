@@ -17,16 +17,17 @@ export const Package: React.FC<PackageProps> = ({
   setSelected,
 }) => {
   const getPriceByWeek = () => {
-    switch (item.order) {
-      case 1:
-        return `$6.77/wk`
-      case 2:
-        return `$4.56/wk`
-      case 3:
-        return `$3.39/wk`
-      case 4:
-        return `$2.68/wk`
-    }
+    // switch (item.order) {
+    //   case 1:
+    //     return `$6.77/wk`
+    //   case 2:
+    //     return `$4.56/wk`
+    //   case 3:
+    //     return `$3.39/wk`
+    //   case 4:
+    //     return `$2.68/wk`
+    // }
+    return `$${item?.price_week || ''}/wk`
   }
   /*
    * fix: upgrade screen package title and other text style

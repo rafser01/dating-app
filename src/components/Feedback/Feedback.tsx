@@ -138,33 +138,33 @@ export const Feedback: FC<TFeedback> = () => {
   }, [ratingVisibleType])
 
   useEffect(() => {
-    setTimeout(() => {
-      if (rating < 5 && rating > 0) {
-        setFeedbackVisibility(true)
-      } else if (rating == 5) {
-        mutateFeedback({ rating, text: '' })
-        ampli.userFeedbackSubmitted({
-          rating,
-        })
+    // setTimeout(() => {
+    if (rating < 5 && rating > 0) {
+      setFeedbackVisibility(true)
+    } else if (rating == 5) {
+      mutateFeedback({ rating, text: '' })
+      ampli.userFeedbackSubmitted({
+        rating,
+      })
+      setFeedbackVisibility(false)
+      if (InAppReview.isAvailable()) {
         setFeedbackVisibility(false)
-        if (InAppReview.isAvailable()) {
-          setFeedbackVisibility(false)
-          setVisibleRating(false)
-          InAppReview.RequestInAppReview()
-            .then((response) => {
-              if (!response) {
-                sendToFeedback()
-              }
-            })
-            .catch((error) => {
-              captureException(error as Error, '', '')
+        setVisibleRating(false)
+        InAppReview.RequestInAppReview()
+          .then((response) => {
+            if (!response) {
               sendToFeedback()
-            })
-        } else {
-          sendToFeedback()
-        }
+            }
+          })
+          .catch((error) => {
+            captureException(error as Error, '', '')
+            sendToFeedback()
+          })
+      } else {
+        sendToFeedback()
       }
-    }, 2000)
+    }
+    // }, 2000)
   }, [rating])
 
   const getFeedbackComponent = () => {

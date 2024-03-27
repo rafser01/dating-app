@@ -14,14 +14,7 @@ export const DiscoverEmptyStateConatainer = styled.View`
   padding-vertical: 20px;
   padding-horizontal: ${SCREEN_WIDTH * 0.05}px;
 `
-export const DiscoverEmptyStateIcon = styled.Image`
-  width: 120px;
-  resize-mode: contain;
-  margin-bottom: ${SCREEN_WIDTH * 0.1}px;
-`
-export const DiscoverEmptyStateTexts = styled.View`
-  margin-bottom: ${MARGIN_BOTTOM}px;
-`
+
 export const DiscoverEmptyStateText = styled(Text).attrs(() => ({
   size: 16,
   align: 'center',
@@ -29,22 +22,4 @@ export const DiscoverEmptyStateText = styled(Text).attrs(() => ({
   line-height: 24px;
   font-family: ${typography.alata};
   margin-bottom: ${MARGIN_BOTTOM}px;
-`
-export const DiscoverEmptyStateButton = styled.Pressable.attrs(({ theme }) => ({
-  color: theme.colors.primary,
-}))`
-  font-family: ${typography.alata};
-  padding-vertical: 16px;
-  padding-horizontal: 56px;
-  background-color: ${({ theme }) => theme.colors.primary};
-  border-radius: 50px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-`
-export const DiscoverEmptyStateButtonText = styled(Text).attrs(() => ({
-  size: 22,
-}))`
-  color: white;
-  line-height: 28px;
 `

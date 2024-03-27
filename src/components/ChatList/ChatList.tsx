@@ -83,11 +83,17 @@ const ChatList = ({ authUser, onChatPress }: ChatListProps) => {
         duration: 100,
       }
     )
+
     if (isExpandingTheirTern.value && !theirTernConversation?.length) {
       isExpandingTheirTern.value = withTiming(0, { duration: 100 })
+    } else if (!isExpandingTheirTern.value && theirTernConversation?.length) {
+      isExpandingTheirTern.value = withTiming(1, { duration: 100 })
     }
+
     if (isExpandingYourTern.value && !yourTernConversations?.length) {
       isExpandingYourTern.value = withTiming(0, { duration: 300 })
+    } else if (!isExpandingYourTern.value && yourTernConversations?.length) {
+      isExpandingYourTern.value = withTiming(1, { duration: 300 })
     }
   }, [yourTernConversations?.length, theirTernConversation?.length])
 

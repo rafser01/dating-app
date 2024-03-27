@@ -60,12 +60,15 @@ const ChatItem = ({
                 <RestyleText
                   numberOfLines={1}
                   style={
-                    lastMessage?.message?.includes('start the chat') ||
-                    unread_message_count > 0
+                    lastMessage?.message
+                      ?.toLowerCase()
+                      .includes('start the chat') || unread_message_count > 0
                       ? styles.unSeenLastMsgStyle
                       : styles.lastMsgStyle
                   }>
-                  {lastMessage?.message?.includes('start the chat')
+                  {lastMessage?.message
+                    ?.toLowerCase()
+                    .includes('start the chat')
                     ? `Start the chat with ${otherUser?.nickname}`
                     : lastMessage?.message || ''}
                 </RestyleText>
